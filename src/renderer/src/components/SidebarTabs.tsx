@@ -9,6 +9,7 @@ const TABS: { key: SidebarTab; labelKey: string; icon: IconName }[] = [
   { key: 'terminal', labelKey: 'sidebar.terminal', icon: 'terminal' },
   // The engine's own record of the conversation, read only.
   { key: 'history',  labelKey: 'sidebar.history',  icon: 'clock' },
+  { key: 'chat', labelKey: 'sidebar.chat', icon: 'chat' },
   { key: 'git',      labelKey: 'sidebar.git',      icon: 'code' },
   { key: 'messages', labelKey: 'sidebar.messages', icon: 'bell' },
   { key: 'traces',   labelKey: 'sidebar.traces',   icon: 'web' }

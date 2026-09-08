@@ -65,6 +65,7 @@ import { MemoryReflector, type ReflectSettings } from './reflect';
 import { HandoffJob } from './handoffJob';
 import { PersistStore } from './db';
 import { readAgentUsage, readContextTokens, resolveSessionCwd } from './transcript';
+import { readChatTranscript } from './chatTranscript';
 import { listIssues, listCIRuns } from './github';
 import { SlackWebhookServer, SlackReplyServer, postSlackReply, setSlackPostSink, type SlackInboundMessage } from './slack';
 import { downloadSlackFiles } from '../core/slackFiles';
@@ -5649,6 +5650,16 @@ ipcMain.handle('hive:agentContext', (_evt, agentId: unknown) => {
 });
 ipcMain.handle('hive:agentContextLimit', (_evt, agentId: unknown) =>
   (typeof agentId === 'string' ? hookServer.contextFor(agentId)?.limit ?? null : null));
+// The "Chat" tab's data source: the same transcript path the context gauge
+// already reads, but parsed into plain user/assistant turns instead of a
+// token count — the clean, desktop-app-style view of what the terminal panel
+// shows as a raw, scrolling TUI.
+ipcMain.handle('hive:agentChat', (_evt, agentId: unknown) => {
+  if (typeof agentId !== 'string') return [];
+  const tp = hookServer.transcriptPath(agentId);
+  if (!tp) return [];
+  return readChatTranscript(tp);
+});
 ipcMain.handle('hive:agentDirectory', () => {
   if (!hive.enabled()) return { godId: null, agents: [] };
   const reg = hive.registry();

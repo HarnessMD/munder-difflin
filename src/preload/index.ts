@@ -535,6 +535,14 @@ export interface AgentUsage {
   model?: string;
 }
 
+/** One plain-text conversation turn, tool traffic stripped out. Mirrors
+ * ChatMessage in main/chatTranscript.ts. */
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  text: string;
+  ts: number;
+}
+
 /** Live cumulative cost/token snapshot from the OTel collector (the locked
  *  cross-lane seam). PII-free by construction. Mirrors telemetry.ts. */
 export interface AgentUsageSample {
@@ -1465,6 +1473,11 @@ const api = {
    *  growth (byte cursors). The agent is named by id, never by a path. */
   historyPage: (req: HistoryRequest): Promise<HistoryPage> =>
     ipcRenderer.invoke('hive:history', req),
+  /** Plain user/assistant turns from an agent's live transcript, tool traffic
+   *  stripped out — the data behind the Chat tab. Empty until the agent's
+   *  hooks have fired at least once (same precondition as agentContext). */
+  agentChat: (agentId: string): Promise<ChatMessage[]> =>
+    ipcRenderer.invoke('hive:agentChat', agentId),
 
   // ─── Live telemetry (OTel collector — the usage-provider seam + spans) ──────
   /** Live cumulative usage for an agent (OTel-preferred, transcript fallback). */
