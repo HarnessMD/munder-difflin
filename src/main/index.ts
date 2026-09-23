@@ -123,7 +123,7 @@ import { appKeyFilesIn } from './sealedStore';
 import { CUSTOM_SECRET_PREFIX, customSecretNames, customSecretRef, secretNameProblem } from '../shared/customSecrets';
 import { validateBaseUrl, buildAuthRequest, resolveUpstreamUrl, probePathFor, probeQueryFor, INTEGRATION_TEMPLATES } from '../shared/integrations';
 import { guardNavigation } from './navigationGuard';
-import { debugSwitch, devRendererUrl, floorFoldersAllowed, floorRefusedWords, FLOOR_REFUSED_TITLE } from './packagedRoads';
+import { debugSwitch, devRendererUrl, floorFoldersAllowed, floorRefusedWords } from './packagedRoads';
 import { RosterStore } from './roster';
 import { buildWorkerLaunch, cloneBrief, cloneEngine, savedCardOf } from './workerLaunch';
 import { INBOUND_TEMP_WAIT_MS, resolveMaxTempsPerAgent } from '../shared/responder';
@@ -153,6 +153,7 @@ import { ClearHistory, type PendingSave } from '../shared/lastSession';
 import { handoffPathOf, lastSessionPathOf, saveLastSessionAt } from '../core/lastSessionSave';
 import { stat as statFile } from 'node:fs/promises';
 import { resolveGodName } from '../shared/godIdentity';
+import { makeT, SUPPORTED_LOCALES } from '../shared/enFallback';
 import { fetchHireManifest, readHireManifestFiles } from './hire';
 import { parseHireDeepLink, type HireManifest } from '../shared/hire';
 import {
@@ -197,6 +198,10 @@ if (startedWithDebug) {
 // The dev renderer address is used only by a build that is not packaged (packagedRoads.ts).
 const rendererUrl = devRendererUrl(app.isPackaged, process.env);
 
+// The renderer owns the language choice; main speaks English until the first IPC update.
+let uiLanguage = 'en';
+let tr = makeT(uiLanguage);
+
 // DEV ONLY, AND FIRST: a dev instance pointed at its own userData can run
 // beside the packaged app without sharing its state or its single instance
 // lock (the lock scopes to userData). Must precede every userData read and
@@ -225,7 +230,7 @@ setGitPrivateRoot(() => join(app.getPath('userData'), 'git-private'));
 const floorCheck = floorArgs && app.isPackaged ? floorFoldersAllowed(floorArgs, app.getPath('userData'), (p) => realpathSync(p)) : null;
 if (floorCheck && !floorCheck.ok) {
   console.error(`[floor] refused: ${floorCheck.why}`);
-  dialog.showErrorBox(FLOOR_REFUSED_TITLE, floorRefusedWords(floorCheck.why));
+  dialog.showErrorBox(tr('main.dialog.floorRefusedTitle'), floorRefusedWords(floorCheck.why, tr));
   process.exit(1);
 }
 if (floorArgs) {
@@ -875,7 +880,8 @@ const hookServer = new HookServer(
   // always true).
   // 0.5.6: the same stream tells wakeFiling when a turn ends (Stop), which is
   // when the mail that turn's wake printed is filed.
-  (agentId, event, message, tool, source) => { loginPastOnHook(agentId, event); if (agentId && event !== 'Status') agentDemand.touch(agentId); workerWake.noteHook(agentId, event, message, undefined, tool); wakeFiling.noteHook(agentId, event, source); }
+  (agentId, event, message, tool, source) => { loginPastOnHook(agentId, event); if (agentId && event !== 'Status') agentDemand.touch(agentId); workerWake.noteHook(agentId, event, message, undefined, tool); wakeFiling.noteHook(agentId, event, source); },
+  () => tr
 );
 // The toast itself is Electron's; the hook server decides when.
 hookServer.setNotifier((title, body) => {
@@ -1251,7 +1257,7 @@ ipcMain.on('ide:dirty', (evt, n: unknown) => {
 function confirmLosingIdeEdits(win: BrowserWindow | null, unsaved: number): boolean {
   if (unsaved <= 0) return true;
   if (Date.now() - ideLossAcceptedAt < 10_000) return true;
-  const text = ideQuitWarning(unsaved);
+  const text = ideQuitWarning(unsaved, tr);
   const opts = { type: 'warning' as const, buttons: text.buttons, defaultId: 0, cancelId: 0, message: text.message, detail: text.detail };
   const choice = win && !win.isDestroyed() ? dialog.showMessageBoxSync(win, opts) : dialog.showMessageBoxSync(opts);
   if (choice !== 1) return false;
@@ -2550,7 +2556,7 @@ function stopUncounted(agentId: string, name: string): void {
   if (ptyId) { try { ptyManager.kill(ptyId); } catch { /* already gone */ } teardownPty(ptyId, 'guardrail'); }
   const message = 'Its token count is switched off. Remove CLAUDE_CODE_ENABLE_TELEMETRY and any OTEL_ settings from the env block of ~/.claude/settings.json and from the command that starts it, then start it again. If your organization manages your Claude Code settings, ask your administrator.';
   try { hive.emitDegraded(agentId, name, 'telemetry-off', message); } catch { /* the toast below still says it */ }
-  breakerToast(`${name} stopped`, message);
+  breakerToast(tr('main.notify.agentStopped', { name }), tr('main.notify.telemetryOff'));
 }
 
 function runBreakerBeat(progressWindowMs: number): void {
@@ -2652,13 +2658,13 @@ function runBreakerBeat(progressWindowMs: number): void {
     } else if (d.action === 'constrain') {
       hive.send({ to: d.state.agentId, act: 'request', subject: 'Circuit breaker: constrain',
         body: `Automated guardrail escalated: ${reason}. Stop active work now: switch to read-only/plan, write a short plan of your next step, and send it to god for sign-off BEFORE running more tools.` }, 'breaker');
-      breakerToast(`${name} constrained`, reason);
+      breakerToast(tr('main.notify.agentConstrained', { name }), reason);
     } else if (d.action === 'stop') {
       const ptyId = ptyForAgent(d.state.agentId);
       // A guardrail, not a person: nobody is at the keyboard, and an agent that is
       // looping or over budget is the likeliest of all to be halfway through an edit.
       if (ptyId) { try { ptyManager.kill(ptyId); } catch { /* already gone */ } teardownPty(ptyId, 'guardrail'); }
-      breakerToast(`${name} stopped by circuit breaker`, reason);
+      breakerToast(tr('main.notify.agentBreakerStopped', { name }), reason);
     }
   }
 }
@@ -4144,8 +4150,8 @@ ipcMain.handle('hire:drainPending', () => {
 // is validated independently; valid neighbours survive an invalid manifest.
 ipcMain.handle('hire:openFile', async () => {
   const res = await dialog.showOpenDialog({
-    title: 'Import hire manifests',
-    filters: [{ name: 'Hire manifest', extensions: ['json'] }],
+    title: tr('main.dialog.importHireManifests'),
+    filters: [{ name: tr('main.dialog.hireManifestFilter'), extensions: ['json'] }],
     properties: ['openFile', 'multiSelections']
   });
   if (res.canceled || res.filePaths.length === 0) {
@@ -4272,6 +4278,7 @@ function createWindow(opts: { floor?: boolean } = {}): BrowserWindow {
   // tree) as the only way out. See rendererHealth.ts.
   installWindowHealth(win, {
     label: isFloor ? 'floor' : 'primary',
+    getT: () => tr,
     // A reload keeps the same webContents object, so PTY ownership and the
     // default sink stay valid; re-assert the sink anyway so the primary's
     // routing survives even if that ever stops being true.
@@ -4360,11 +4367,11 @@ function createWindow(opts: { floor?: boolean } = {}): BrowserWindow {
       if (owned > 0) {
         const choice = dialog.showMessageBoxSync(win, {
           type: 'warning',
-          buttons: ['Close floor', 'Cancel'],
+          buttons: [tr('main.dialog.closeFloorButton'), tr('main.dialog.cancelButton')],
           defaultId: 1,
           cancelId: 1,
-          message: `Close this floor? ${owned} running terminal${owned === 1 ? '' : 's'} on it will be stopped.`,
-          detail: 'Other floors keep running.'
+          message: tr(owned === 1 ? 'main.dialog.closeFloor' : 'main.dialog.closeFloorPlural', { count: owned }),
+          detail: tr('main.dialog.otherFloorsKeepRunning')
         });
         if (choice === 1) e.preventDefault();
       }
@@ -4377,11 +4384,11 @@ function createWindow(opts: { floor?: boolean } = {}): BrowserWindow {
       if (stopping > 0) {
         const choice = dialog.showMessageBoxSync(win, {
           type: 'warning',
-          buttons: ['Close window', 'Cancel'],
+          buttons: [tr('main.dialog.closeWindowButton'), tr('main.dialog.cancelButton')],
           defaultId: 1,
           cancelId: 1,
-          message: `Close this window? ${stopping} running terminal${stopping === 1 ? '' : 's'} on it will stop.`,
-          detail: 'Your other windows stay open.'
+          message: tr(stopping === 1 ? 'main.dialog.closeWindow' : 'main.dialog.closeWindowPlural', { count: stopping }),
+          detail: tr('main.dialog.otherWindowsStayOpen')
         });
         if (choice === 1) e.preventDefault();
       }
@@ -4500,7 +4507,7 @@ ipcMain.handle('window:controls', (evt, c: unknown) => {
 function installAppMenu(): void {
   const isMac = process.platform === 'darwin';
   const newFloorItem = {
-    label: 'New Floor',
+    label: tr('main.menu.newFloor'),
     accelerator: 'CmdOrCtrl+Shift+N',
     // 0.5.3, B21: ask where to start (the picker in the focused window), not
     // a second window of this floor.
@@ -4509,10 +4516,10 @@ function installAppMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     ...(isMac ? [{ role: 'appMenu' as const }] : []),
     {
-      label: 'File',
+      label: tr('main.menu.file'),
       submenu: isMac
-        ? [newFloorItem, { type: 'separator' as const }, { role: 'close' as const }]
-        : [newFloorItem, { type: 'separator' as const }, { role: 'quit' as const }]
+        ? [newFloorItem, { type: 'separator' as const }, { role: 'close' as const, label: tr('main.menu.closeWindow') }]
+        : [newFloorItem, { type: 'separator' as const }, { role: 'quit' as const, label: tr(process.platform === 'win32' ? 'main.menu.quit' : 'main.menu.quitLinux') }]
     },
     // The Edit menu is spelled out rather than `{ role: 'editMenu' }` for one
     // reason: `registerAccelerator: false` on the clipboard items.
@@ -4531,19 +4538,41 @@ function installAppMenu(): void {
     // handler and the textarea's native paste event both read the clipboard
     // synchronously, inside the keystroke, before any restore can land.
     {
-      label: 'Edit',
+      label: tr('main.menu.edit'),
       submenu: [
-        { role: 'undo' as const, registerAccelerator: false },
-        { role: 'redo' as const, registerAccelerator: false },
+        { role: 'undo' as const, label: tr('main.menu.undo'), registerAccelerator: false },
+        { role: 'redo' as const, label: tr('main.menu.redo'), registerAccelerator: false },
         { type: 'separator' as const },
-        { role: 'cut' as const, registerAccelerator: false },
-        { role: 'copy' as const, registerAccelerator: false },
-        { role: 'paste' as const, registerAccelerator: false },
-        { role: 'selectAll' as const, registerAccelerator: false }
+        { role: 'cut' as const, label: tr('main.menu.cut'), registerAccelerator: false },
+        { role: 'copy' as const, label: tr('main.menu.copy'), registerAccelerator: false },
+        { role: 'paste' as const, label: tr('main.menu.paste'), registerAccelerator: false },
+        { role: 'selectAll' as const, label: tr('main.menu.selectAll'), registerAccelerator: false }
       ]
     },
-    { role: 'viewMenu' },
-    { role: 'windowMenu' }
+    {
+      label: tr('main.menu.view'),
+      submenu: [
+        { role: 'reload', label: tr('main.menu.reload') },
+        { role: 'forceReload', label: tr('main.menu.forceReload') },
+        { role: 'toggleDevTools', label: tr('main.menu.toggleDevTools') },
+        { type: 'separator' },
+        { role: 'resetZoom', label: tr('main.menu.resetZoom') },
+        { role: 'zoomIn', label: tr('main.menu.zoomIn') },
+        { role: 'zoomOut', label: tr('main.menu.zoomOut') },
+        { type: 'separator' },
+        { role: 'togglefullscreen', label: tr('main.menu.togglefullscreen') }
+      ]
+    },
+    ...(isMac
+      ? [{ role: 'windowMenu' as const }]
+      : [{
+          label: tr('main.menu.window'),
+          submenu: [
+            { role: 'minimize' as const, label: tr('main.menu.minimize') },
+            { role: 'zoom' as const, label: tr('main.menu.zoom') },
+            { role: 'close' as const, label: tr('main.menu.close') }
+          ]
+        }])
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
@@ -5033,6 +5062,13 @@ ipcMain.handle('analytics:messageSent', (_evt, surface: unknown) => {
 // at the sign in door). Taking them clears them, so each is shown once (degradedPending.ts).
 ipcMain.handle('hive:takeDegraded', () => hive.takeDegraded());
 
+ipcMain.handle('i18n:set-language', (_evt, lng: unknown) => {
+  if (typeof lng !== 'string' || !SUPPORTED_LOCALES.includes(lng) || lng === uiLanguage) return;
+  uiLanguage = lng;
+  tr = makeT(uiLanguage);
+  if (readConfig().multiWindow) installAppMenu();
+});
+
 // Resolve a pasted Claude session id to the cwd it originally ran in, so the Add
 // Agent dialog can auto-fill the folder for a resume (#2 zero-step resume). Reads
 // the cwd from a transcript record; null when the id is invalid/unknown.
@@ -5070,7 +5106,7 @@ ipcMain.handle('dialog:chooseFolder', async (evt) => {
   if (!win) return { ok: false as const, error: 'no window' };
   const res = await dialog.showOpenDialog(win, {
     properties: ['openDirectory', 'createDirectory'],
-    title: 'Pick a folder'
+    title: tr('main.dialog.pickFolder')
   });
   if (res.canceled || res.filePaths.length === 0) return { ok: false as const, error: 'cancelled' };
   return { ok: true as const, path: res.filePaths[0] };
@@ -5977,7 +6013,7 @@ ipcMain.handle('kg:addFiles', async (evt) => {
   if (!win) return { ok: false as const, error: 'no window' };
   const res = await dialog.showOpenDialog(win, {
     properties: ['openFile', 'multiSelections'],
-    title: 'Add documents to the Knowledge Graph'
+    title: tr('main.dialog.addKnowledgeDocuments')
   });
   if (res.canceled || res.filePaths.length === 0) return { ok: false as const, error: 'cancelled' };
   const results = res.filePaths.map((srcPath) => {
@@ -6001,7 +6037,7 @@ ipcMain.handle('kg:addFiles', async (evt) => {
 ipcMain.handle('dialog:attachFiles', async (evt, want: unknown) => {
   const win = BrowserWindow.fromWebContents(evt.sender);
   if (!win) return { ok: false as const, error: 'no window' };
-  const res = await dialog.showOpenDialog(win, attachDialogOptions(process.platform, asAttachWant(want)));
+  const res = await dialog.showOpenDialog(win, attachDialogOptions(process.platform, asAttachWant(want), tr));
   if (res.canceled || res.filePaths.length === 0) return { ok: false as const, error: 'cancelled' };
   const isFolder = (p: string): boolean => { try { return statSync(p).isDirectory(); } catch { return false; } };
   return { ok: true as const, files: res.filePaths.map((p) => ({ path: p, name: attachName(p, isFolder(p)) })) };
@@ -7748,6 +7784,7 @@ ipcMain.handle('workers:stop', (_evt, workerId: string): { ok: boolean; error?: 
  *  (config:changeHome tears these down before copying). No-op without a home. */
 const floorGateDeps = (): FloorGateDeps => ({
   hiveRoot: () => hive.root(),
+  getT: () => tr,
   currentHome: () => readConfig().harnessHome ?? null,
   hiveRootOf: (home) => join(home, 'hive'),
   ensureHome: ensureHarnessHome,
@@ -8152,7 +8189,7 @@ function healthCheckPtys(reason: string, awayMs: number | null): void {
   const away = awayMs != null ? ` (away ~${Math.round(awayMs / 1000)}s)` : '';
   if (dead.length) {
     console.warn(`[power] ${reason}${away}: ${dead.length}/${ptys.length} PTY(s) look wedged (process gone):`, dead.join(', '));
-    breakerToast('Agents need a restart', `${dead.length} agent terminal(s) didn't survive sleep — re-open them to resume.`);
+    breakerToast(tr('main.notify.restartTitle'), tr('main.notify.restartBody', { count: dead.length }));
   } else {
     console.log(`[power] ${reason}${away}: ${ptys.length} PTY(s) healthy`);
   }

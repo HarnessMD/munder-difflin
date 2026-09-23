@@ -30,6 +30,7 @@ import type { ControlRegistry } from '../main/control';
 import type { CircuitBreaker } from '../main/breaker';
 import { estimateCostUsd } from '../main/pricing';
 import { validateHookEvent } from '../shared/hookEvents';
+import { enT } from '../shared/enFallback';
 import type { HookSink } from '../main/hookSink';
 
 import { liveModelOf } from '../shared/liveModel';
@@ -199,7 +200,8 @@ export class HookServer {
     /** Optional observer of every hook boundary (agentId, event, message). The
      *  worker inbox-wake watchdog (workerWake.ts) feeds on this to learn when an
      *  agent is parked on a permission/HITL prompt so it never types into it. */
-    private onEvent?: (agentId: string | undefined, event: string, message: string | undefined, tool?: string, source?: string) => void
+    private onEvent?: (agentId: string | undefined, event: string, message: string | undefined, tool?: string, source?: string) => void,
+    private getT: () => typeof enT = () => enT
   ) {}
 
   /** Bind the hook socket. Asynchronous and safe to call repeatedly — a
@@ -365,7 +367,7 @@ export class HookServer {
       this.retryTimer.unref();
     } else if (!this.alerted) {
       this.alerted = true;
-      this.notify('Hive hooks are down', `Nothing is listening at ${sock} (${code}). Every agent hook is being allowed and no cost is recorded until this recovers.`);
+      this.notify(this.getT()('main.notify.hooksDownTitle'), this.getT()('main.notify.hooksDownBody', { sock, code }));
     }
   }
 
@@ -726,7 +728,7 @@ export class HookServer {
       // path bypassed terminal-draft/HITL safety and could spend credits while a
       // user was answering a question. Inbox files remain durable; the renderer
       // wakes the agent later through its guarded idle-only delivery path.
-      this.notify(agentId ?? 'Agent', 'finished — idle');
+      this.notify(agentId ?? 'Agent', this.getT()('main.notify.finishedIdle'));
       this.emit(agentId, event, p);
       return {};
     }
@@ -866,7 +868,7 @@ export class HookServer {
       (p.notification_type === 'idle' ||
         (p.message ?? '').toLowerCase().includes('waiting for your input'))
     ) {
-      this.notify(agentId ?? 'Agent', p.message ?? 'needs your attention');
+      this.notify(agentId ?? 'Agent', p.message ?? this.getT()('main.notify.needsAttention'));
     }
 
     // Forward everything else to the renderer so avatars reflect real activity.
