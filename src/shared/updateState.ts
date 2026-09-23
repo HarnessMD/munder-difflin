@@ -11,6 +11,9 @@
  * without booting Electron.
  */
 
+import type { TFunction } from 'i18next';
+import { enT } from './enFallback';
+
 export type UpdateStatus =
   /** Nothing known yet (fresh window, or dev build where we never check). */
   | { state: 'idle' }
@@ -144,7 +147,8 @@ export function reduceStatus(prev: UpdateStatus | null, next: UpdateStatus): Upd
  * `currentVersion` is the running app's version — it is always rendered next to
  * the logo, so every one of these views is "v0.3.6" plus at most one extra chip.
  */
-export function describeUpdate(status: UpdateStatus | null, currentVersion: string): UpdateBadgeView {
+export function describeUpdate(status: UpdateStatus | null, currentVersion: string, t?: TFunction): UpdateBadgeView {
+  const tr = t ?? enT;
   const v = currentVersion;
   const pending = pendingVersion(status, v);
   if (pending) {
@@ -155,19 +159,19 @@ export function describeUpdate(status: UpdateStatus | null, currentVersion: stri
   }
   switch (status?.state) {
     case 'checking':
-      return { label: 'checking…', action: 'none', tone: 'busy', busy: true, title: `Checking for updates (you're on v${v})` };
+      return { label: tr('updates.state.checkingLabel'), action: 'none', tone: 'busy', busy: true, title: tr('updates.state.checkingTitle', { version: v }) };
     case 'error':
       return {
-        label: 'update check failed', action: 'check', tone: 'warn', busy: false,
-        title: `${status.message} — click to try again`
+        label: tr('updates.state.checkFailedLabel'), action: 'check', tone: 'warn', busy: false,
+        title: tr('updates.state.checkFailedTitle', { message: status.message })
       };
     case 'not-available':
     case 'just-updated':
       // A check has confirmed it, so say so. Idle (no check yet) stays bare.
-      return { label: 'latest', action: 'check', tone: 'idle', busy: false, title: `v${v} is the latest version — click to check again` };
+      return { label: tr('updates.state.latestLabel'), action: 'check', tone: 'idle', busy: false, title: tr('updates.state.latestTitle', { version: v }) };
     case 'idle':
     default:
-      return { label: null, action: 'check', tone: 'idle', busy: false, title: `v${v} — click to check for updates` };
+      return { label: null, action: 'check', tone: 'idle', busy: false, title: tr('updates.state.idleTitle', { version: v }) };
   }
 }
 
@@ -196,46 +200,48 @@ export interface UpdateSettingsView {
  */
 export function describeUpdateSettings(
   status: UpdateStatus | null,
-  currentVersion: string
+  currentVersion: string,
+  t?: TFunction
 ): UpdateSettingsView {
+  const tr = t ?? enT;
   const v = currentVersion;
   switch (status?.state) {
     case 'checking':
       return {
-        headline: `You're on v${v}`,
-        detail: 'Checking for a newer release…',
+        headline: tr('updatesSection.onVersion', { v }),
+        detail: tr('updatesSection.checkingDetail'),
         button: null, action: 'none', busy: true, tone: 'busy'
       };
     case 'available':
       return {
-        headline: `v${status.version} is available`,
+        headline: tr('updatesSection.availableHeadline', { version: status.version }),
         detail: `You're on v${v}. Releases ship as source, so build it the way you built this one.`,
-        button: 'Open release page', action: 'open-release', busy: false, tone: 'ready'
+        button: tr('updatesSection.openReleaseBtn'), action: 'open-release', busy: false, tone: 'ready'
       };
     case 'just-updated':
       return {
-        headline: `You're on v${v}`,
-        detail: 'Freshly updated. This is the latest release.',
-        button: 'Check for updates', action: 'check', busy: false, tone: 'idle'
+        headline: tr('updatesSection.onVersion', { v }),
+        detail: tr('updatesSection.freshlyUpdatedDetail'),
+        button: tr('updatesSection.checkBtn'), action: 'check', busy: false, tone: 'idle'
       };
     case 'error':
       return {
-        headline: 'Update check failed',
-        detail: `${status.message} (you're on v${v}).`,
-        button: 'Try again', action: 'check', busy: false, tone: 'warn'
+        headline: tr('updatesSection.errorHeadline'),
+        detail: tr('updatesSection.errorDetail', { message: status.message, v }),
+        button: tr('updatesSection.retryBtn'), action: 'check', busy: false, tone: 'warn'
       };
     case 'not-available':
       return {
-        headline: `v${v} is the latest version`,
-        detail: "You're already up to date — nothing to install.",
-        button: 'Check again', action: 'check', busy: false, tone: 'idle'
+        headline: tr('updatesSection.latestHeadline', { v }),
+        detail: tr('updatesSection.latestDetail'),
+        button: tr('updatesSection.checkAgainBtn'), action: 'check', busy: false, tone: 'idle'
       };
     case 'idle':
     default:
       return {
-        headline: `You're on v${v}`,
-        detail: 'Updates are checked automatically every 6 hours. Check now if you want to be sure.',
-        button: 'Check for updates', action: 'check', busy: false, tone: 'idle'
+        headline: tr('updatesSection.onVersion', { v }),
+        detail: tr('updatesSection.idleDetail'),
+        button: tr('updatesSection.checkBtn'), action: 'check', busy: false, tone: 'idle'
       };
   }
 }

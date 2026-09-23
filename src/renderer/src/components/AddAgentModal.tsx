@@ -834,8 +834,8 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
                               </button>
                               <button
                                 onClick={() => unregisterProject(r)}
-                                title={`Remove ${basename(r)} from this list. The folder itself is left alone.`}
-                                aria-label={`Remove ${basename(r)} from the project list`}
+                                title={tr('addAgent.removeProjectTitle', { name: basename(r) })}
+                                aria-label={tr('addAgent.removeProjectAria', { name: basename(r) })}
                                 style={{
                                   padding: '3px 6px 1px 2px',
                                   background: 'transparent',
@@ -937,7 +937,7 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
                                     ? tr('addAgent.providerCodex')
                                     : p.id === 'custom'
                                       ? tr('addAgent.providerCustom')
-                                      : p.label
+                                      : p.labelSuffixKey ? `${p.displayLabel ?? p.label} (${tr(p.labelSuffixKey)})` : p.label
                               }
                               style={{
                                 padding: '3px 8px 1px',
@@ -951,7 +951,7 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
                               }}
                             >
                               <ProviderLogo provider={p.id} size={14} />
-                              {p.label}
+                              {p.displayLabel ?? p.label}{p.labelSuffixKey && <> ({tr(p.labelSuffixKey)})</>}
                             </button>
                           );
                         })}

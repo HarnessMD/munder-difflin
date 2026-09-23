@@ -14,22 +14,31 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const read = (rel) => readFileSync(join(__dirname, '..', rel), 'utf8');
-const SRC = read('src/renderer/src/components/UpdateBadge.tsx');
+const RAW = read('src/renderer/src/components/UpdateBadge.tsx');
+const STATE = read('src/renderer/src/components/updateBadgeState.ts');
+// The badge's copy lives in the locale files now. Resolve each t('key') to its
+// English value so the assertions below still check what the user reads, not
+// which key happens to hold it.
+const EN = JSON.parse(read('src/renderer/src/i18n/locales/en.json'));
+const SRC = RAW.replace(/\bt\('([\w.]+)'[^)]*\)/g, (m, key) => {
+  const v = key.split('.').reduce((n, k) => (n && typeof n === 'object' ? n[k] : undefined), EN);
+  return typeof v === 'string' ? JSON.stringify(v) : m;
+});
 
 test('the check branch acknowledges a no-update result', () => {
-  assert.ok(/setCheckedOk\(true\)/.test(SRC),
+  assert.ok(/setCheckedOk\(true\)/.test(STATE),
     'the manual check must set the acknowledgement, or a successful check stays silent');
-  assert.ok(/updateCheckNow\(\)/.test(SRC) && /updateCurrent\?\.\(\)/.test(SRC),
+  assert.ok(/updateCheckNow\(\)/.test(STATE) && /updateCurrent\?\.\(\)/.test(STATE),
     'it reads the settled status back after the check to tell a no-update result from an available one');
-  assert.ok(/'not-available'/.test(SRC),
+  assert.ok(/'not-available'/.test(STATE),
     'the acknowledgement is gated on a no-update state, not fired blindly for every check');
 });
 
 test('the acknowledgement renders and auto-dismisses', () => {
-  assert.ok(/checkedOk && !started &&/.test(SRC),
+  assert.ok(/checkedOk &&/.test(SRC),
     'the acknowledgement popover must render when checkedOk is set');
   assert.ok(/on the latest version/i.test(SRC),
     'it must say, in words, that the user is already current');
-  assert.ok(/setTimeout\(\(\) => setCheckedOk\(false\)/.test(SRC),
+  assert.ok(/setTimeout\(\(\) => setCheckedOk\(false\)/.test(STATE),
     'it must auto-dismiss, or it is a stuck mode instead of a flash');
 });

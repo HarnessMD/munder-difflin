@@ -177,7 +177,8 @@ function WebhookRow({ hook, url, serverRunning, onPatch, onDelete }: {
     setTimeout(() => setSchemaSaved(false), 1300);
   };
 
-  const modeLabel = TRIGGER_MODES.find((m) => m.value === hook.mode)?.label ?? hook.mode;
+  const mode = TRIGGER_MODES.find((m) => m.value === hook.mode);
+  const modeLabel = mode ? t(`triggerModes.${mode.value}.label`) : hook.mode;
 
   return (
     <SubCard>

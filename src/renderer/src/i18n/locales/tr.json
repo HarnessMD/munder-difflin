@@ -18,6 +18,42 @@
     "restarting": "yeniden başlatılıyor…",
     "add": "ekle"
   },
+  "missions": {
+    "heartbeat": "Kat nabzı",
+    "compact-maintenance": "Otomatik sıkıştırma (bakım)"
+  },
+  "hivePicker": {
+    "title": "BİR HARNESS YAPILANDIRMASI SEÇİN",
+    "current": "MEVCUT",
+    "description": "<strong>Harness yapılandırması</strong>, uygulamanın bir çalışma alanına ait her şeyi sakladığı klasördür — ayarlar, ajanlarınız ve hafızaları, görevler, tetikleyiciler ve geçmiş. Her yapılandırma ayrı ve bağımsızdır; böylece farklı düzenleri yan yana çalıştırabilirsiniz. Üzerinde çalıştığınız yapılandırmayı açın, başka birine geçin veya yeni bir tane oluşturun.",
+    "switchTitle": "{{path}} konumuna geçin (uygulama yeniden yüklenir)",
+    "openingConfig": "{{name}} açılıyor — uygulama yeniden yüklenecek…",
+    "openExisting": "mevcut yapılandırmayı aç…",
+    "createNew": "yeni yapılandırma oluştur…"
+  },
+  "agentNameEditor": {
+    "rename": "{{name}} adını değiştir",
+    "doubleClick": "{{name}} — adını değiştirmek için çift tıklayın"
+  },
+  "completionToast": {
+    "completed": "· tamamlandı",
+    "dismiss": "Kapat"
+  },
+  "app": {
+    "autoModeOn": "otomatik mod açık",
+    "autoModeOff": "otomatik mod kapalı",
+    "lightTheme": "Açık tema",
+    "darkTheme": "Koyu tema",
+    "settings": "Ayarlar",
+    "focusMode": "Odak modu",
+    "toggleFocusMode": "Odak modunu aç/kapat",
+    "emptyFloorTitle": "BOŞ KAT",
+    "emptyFloorBody": "Katta henüz ajan yok. Claude çıktısını burada canlı görmek için bir ajan başlatın.",
+    "wakingFloor": "KAT UYANIYOR",
+    "bootingSidebar": "{{name}} mesaiye başlıyor.<br/>Yerine oturunca terminal burada görünecek.",
+    "noAgentSelected": "AJAN SEÇİLMEDİ",
+    "noAgentBody": "Aşağıdaki çubuktan bir ajan başlatın.<br/>Terminal ve komut çubuğu burada görünecek."
+  },
   "commandBar": {
     "free": "serbest",
     "skill": "/skill",
@@ -165,7 +201,8 @@
     "history": "geçmiş",
     "git": "git",
     "messages": "mesajlar",
-    "traces": "izler"
+    "traces": "izler",
+    "resizeTitle": "Boyutlandırmak için sürükleyin · sıfırlamak için çift tıklayın"
   },
   "toolWaterfall": {
     "fresh": "yeni {{tokens}}t",
@@ -190,7 +227,30 @@
     "terminalTip": "Sistem terminal uygulamanızı {{cwd}} konumunda açar: bu ajanın klasöründe, ajanın kendi terminalinden ayrı, normal bir kabuk.",
     "openIde": "IDE'yi aç",
     "ide": "IDE",
-    "openTerminalAria": "Bu ajanın klasöründe sistem terminali aç"
+    "openTerminalAria": "Bu ajanın klasöründe sistem terminali aç",
+    "editTip": "{{name}} adlı ajanı düzenleyin: adı ve görünümü, kullandığı motor ve ne iş yaptığını anlatan brifingi.",
+    "edit": "düzenle"
+  },
+  "officeCast": {
+    "michael": "Dünyanın en iyi patronu",
+    "jim": "Satışçı, şakacı",
+    "pam": "Resepsiyonist, sanatçı",
+    "dwight": "Bölge müdür(ünün) yardımcısı",
+    "kevin": "Muhasebe",
+    "angela": "Muhasebe müdürü",
+    "oscar": "Muhasebeci",
+    "stanley": "Satış, bulmaca",
+    "phyllis": "Satış",
+    "andy": "Cornell, akapella",
+    "kelly": "Müşteri hizmetleri",
+    "ryan": "Geçici çalışan",
+    "toby": "İnsan kaynakları",
+    "creed": "Kalite güvencesi",
+    "meredith": "Tedarikçi ilişkileri"
+  },
+  "officeTheme": {
+    "orchestrator": "orkestratör",
+    "current": "mevcut"
   },
   "settings": {
     "codexFolders": {
@@ -289,6 +349,11 @@
       "hardStopDesc": "Tetiklendiğinde ajanı yalnızca kısıtlamak yerine SONLANDIRIR. Kapalı = önce yönlendir (önerilen).",
       "killOnTrip": "tetiklenince sonlandır",
       "steerFirst": "önce yönlendir",
+      "whoCanAddAgents": "Kim ajan ekleyebilir",
+      "godCanHire": "{{godName}} kendi başına ajan alabilir. Başlattığı her ajan, onaylamadığınız token'ları harcar.",
+      "onlyYouDesc": "Yalnızca siz. {{godName}} yine istekte bulunabilir; isteği başarısız olmak yerine sırada bekler.",
+      "meAndGod": "ben ve {{godName}}",
+      "onlyMe": "yalnızca ben",
       "hygiene": "Arşivleme",
       "hygieneDesc": "Eski kartlar defterin yanındaki bir arşive taşınır ve Görevler ekranında Arşivlenenler altında aranabilir kalır. Çok uzun süre bekleyen bir soru işaretlenir, asla arşivlenmez. Token sınırı aşılınca {{godName}} panoyu özetlemesi için bir kez uyarılır; panonun tam metni önce board-archive.md dosyasına kaydedilir.",
       "ticketPrefix": "Talep anahtarı ön eki",
@@ -933,7 +998,21 @@
     "errFolder": "Önce bir klasör seçin",
     "errCommand": "Komut gerekli",
     "hireProgress": "işe alım {{current}}/{{total}}",
-    "skipHire": "işe alımı atla"
+    "skipHire": "işe alımı atla",
+    "removeProjectTitle": "{{name}} projesini bu listeden kaldırın. Klasörün kendisine dokunulmaz.",
+    "removeProjectAria": "{{name}} projesini proje listesinden kaldır"
+  },
+  "editAgent": {
+    "title": "AJANI DÜZENLE",
+    "engineHint": "sağlayıcı · model · sonraki yeniden başlatma",
+    "engineChanges": "Motor değişiklikleri sonraki yeniden başlatma için kaydedilir. Canlı bir oturumu şimdi yeni bir sağlayıcı/model ile yeniden başlatmak için Komuta Merkezi → İzleme yolunu kullanın.",
+    "descriptionPlaceholder": "bu ajan ne iş yapıyor",
+    "saveChanges": "değişiklikleri kaydet",
+    "editAria": "Bu ajanı düzenle"
+  },
+  "michaelBooting": {
+    "title": "MESAİ BAŞLIYOR",
+    "body": "{{godName}} köşe ofisine yerleşip katı hazırlıyor. Biraz bekleyin…"
   },
   "onboarding": {
     "homeHoldsWorkspace": "{{path}} klasöründe zaten bir çalışma alanı var. Olduğu gibi açmak için devam edin veya başka bir klasör seçin.",
@@ -1023,7 +1102,14 @@
       "workersOnly": "YALNIZCA GEÇİCİ AJANLAR",
       "workersOnlyHint": "Henüz kovan postasını işleyemediği için klonunuzu çalıştıramaz. Geçici ajan alırken yine de kullanılabilir.",
       "model": "Model",
-      "modelNote": "Bu yalnızca {{godName}} için motoru ayarlar. Diğer sağlayıcıları daha sonra ajan başına çalıştırabilirsiniz."
+      "modelNote": "Bu yalnızca {{godName}} için motoru ayarlar. Diğer sağlayıcıları daha sonra ajan başına çalıştırabilirsiniz.",
+      "installed": "YÜKLÜ",
+      "installsOnFirstRun": "İLK ÇALIŞTIRMADA YÜKLENİR",
+      "notInstalled": "YÜKLÜ DEĞİL",
+      "notInstalledMessage": "{{label}} bu bilgisayarda yüklü değil ve uygulama onu yükleyemiyor; bu yüzden {{godName}} başlatılamadı. Önce yükleyin, sonra \"yeniden kontrol et\" düğmesine basın. Ya da ilk çalıştırmada kendini yükleyen Claude Code'u seçin.",
+      "checking": "kontrol ediliyor...",
+      "checkAgain": "yeniden kontrol et",
+      "installInstructions": "kurulum talimatları"
     },
     "repos": {
       "descPlain": "Projelerinizi ekleyin. Proje yalnızca bir klasördür: kod, belgeler, notlar veya ajanlarınızın üzerinde çalışmasını istediğiniz her türlü dosyayı içerebilir. Yepyeni bir klasör oluşturabilir veya var olan birini seçebilir, istediğiniz zaman daha fazlasını ekleyebilirsiniz.",
@@ -1227,6 +1313,7 @@
   },
   "aiEngines": {
     "providers": "YAPAY ZEKÂ MOTOR SAĞLAYICILARI (BYOK)",
+    "localAvailable": "yerel kullanım mevcut",
     "providersDesc": "OpenCode, Crush, pi.dev ve Qwen motorları için yerel uç noktalar ve varsayılan modeller. API anahtarları Entegrasyonlar'da, Anahtarlar ve gizli değerler altında. Claude Code ve Codex kendi girişlerini kullanır.",
     "keyPlaceholder": "{{label}} anahtarını yapıştır",
     "localEndpoint": "YEREL UÇ NOKTA · VARSAYILAN MODEL (MOTOR BAŞINA)",
@@ -1263,6 +1350,7 @@
     "title": "Güncellemeler",
     "onVersion": "Kullandığınız sürüm: v{{v}}",
     "checkingDetail": "Daha yeni bir sürüm denetleniyor…",
+    "freshlyUpdatedDetail": "Yeni güncellendi. Bu, en son sürüm.",
     "availableHeadline": "v{{version}} kullanılabilir",
     "openReleaseBtn": "Sürüm sayfasını aç",
     "errorHeadline": "Güncelleme denetimi başarısız oldu",
@@ -1273,6 +1361,26 @@
     "checkAgainBtn": "Yeniden denetle",
     "idleDetail": "Güncellemeler her 6 saatte bir otomatik olarak denetlenir. Emin olmak isterseniz şimdi denetleyin.",
     "checkBtn": "Güncellemeleri denetle"
+  },
+  "updates": {
+    "latestVersion": "En son sürümü kullanıyorsunuz.",
+    "newestRelease": "En yeni sürüm v{{version}}. Az önce kontrol edildi.",
+    "whatsNew": "Yenilikler",
+    "readMore": "Devamını oku",
+    "starGitHub": "⭐ GitHub'da bize yıldız verin",
+    "whatsNewInProduct": "Munder Difflin {{version}} yenilikleri",
+    "closeReleaseNotes": "Sürüm notlarını kapat",
+    "whatsNewInVersion": "{{version}} sürümündeki yenilikler",
+    "loading": "Yükleniyor",
+    "state": {
+      "checkingLabel": "kontrol ediliyor…",
+      "checkingTitle": "Güncellemeler kontrol ediliyor (v{{version}} sürümündesiniz)",
+      "checkFailedLabel": "güncelleme kontrolü başarısız",
+      "checkFailedTitle": "{{message}} — yeniden denemek için tıklayın",
+      "latestLabel": "en son",
+      "latestTitle": "En son sürüm v{{version}} — yeniden kontrol etmek için tıklayın",
+      "idleTitle": "v{{version}} — güncellemeleri kontrol etmek için tıklayın"
+    }
   },
   "triggersTab": {
     "intro": "Siz yazmadan işi başlatabilen her şey.",
@@ -1382,7 +1490,22 @@
     "at": "saat",
     "weekdays": "hafta içi",
     "everyDay": "her gün",
-    "pickDayHint": "En az bir gün seçin, yoksa bu hiç çalışmaz."
+    "pickDayHint": "En az bir gün seçin, yoksa bu hiç çalışmaz.",
+    "weekly": "haftalık"
+  },
+  "triggerModes": {
+    "strict": {
+      "label": "sıkı",
+      "blurb": "Kovana herhangi bir şey ulaşmadan önce bana sorun."
+    },
+    "allow-all": {
+      "label": "tümüne izin ver",
+      "blurb": "Mesajlar, yönergeler ve iletişim serbestçe iletilir."
+    },
+    "communication-only": {
+      "label": "yalnızca iletişim",
+      "blurb": "Sohbet serbest; yönergeler onayımı gerektirir."
+    }
   },
   "triggerHistory": {
     "justNow": "az önce",
@@ -1439,6 +1562,14 @@
     "copyPath": "Yolu kopyala",
     "moveToBin": "Çöp Kutusu'na taşı"
   },
+  "fileEditor": {
+    "closeTitle": "Kapat (Esc)",
+    "noFileOpen": "Açık dosya yok",
+    "pickFile": "Burada görüntülemek için ağaçtan bir dosya seçin.",
+    "copyAbsolutePath": "Mutlak yolu kopyala",
+    "saveShortcut": "Kaydet (Cmd-S)",
+    "openInTheIde": "IDE'de aç"
+  },
   "gitTab": {
     "notARepo": "Bir git deposu değil.",
     "notARepoHint": "Ajanın terminalinde git init çalıştırın.",
@@ -1460,6 +1591,7 @@
     "copyPath": "Yolu kopyala"
   },
   "fullscreenTerminal": {
+    "title": "MUNDER DIFFLIN · ODAK MODU",
     "showAgentList": "Ajan listesini göster",
     "hideAgentList": "Ajan listesini gizle (tam genişlikte terminal)",
     "lightTheme": "Açık temaya geç",
@@ -1474,7 +1606,9 @@
     "ideTip": "IDE'yi aç: {{name}} adlı ajanın çalışma alanındaki dosyalara göz atın, onları düzenleyin ve commit edilmemiş değişiklikleri fark olarak görün.",
     "openIdeAria": "IDE'yi aç",
     "openTerminalTip": "Sistem terminal uygulamanızı {{cwd}} konumunda açın: bu ajanın klasöründe, ajanın kendi terminalinden ayrı normal bir kabuk.",
-    "openTerminalAria": "Bu ajanın klasöründe bir sistem terminali aç"
+    "openTerminalAria": "Bu ajanın klasöründe bir sistem terminali aç",
+    "privateNote": "ÖZEL NOT",
+    "editAria": "{{name}} adlı ajanı düzenle"
   },
   "memoryPanel": {
     "pill": "🧠 hafıza",
@@ -1572,6 +1706,10 @@
     "knowsAbout": "{{a}}, “{{b}}” hakkında bilgi sahibi",
     "messagesLast": "{{count}} mesaj · son: {{act}}",
     "noMemory": "Henüz kaydedilmiş hafıza yok.",
+    "broadcast": "genel yayın",
+    "human": "insan",
+    "quiet": "Henüz mesaj kaydı yok — kovan sessiz. Ajanlar kadro olarak gösteriliyor.",
+    "sharedBy": "{{count}} ajan tarafından paylaşılıyor",
     "legendRequest": "istek",
     "legendQuery": "sorgu",
     "legendPropose": "öneri",
@@ -1580,6 +1718,34 @@
     "legendInformTopic": "bilgi/konu"
   },
   "integrations": {
+    "templates": {
+      "github": {
+        "secretHelp": "github.com/settings/tokens adresinde çalışan ajanlarınızın ihtiyaç duyduğu kapsamlarla ayrıntılı veya klasik bir PAT oluşturun."
+      },
+      "linear": {
+        "secretHelp": "Linear → Ayarlar → Güvenlik ve erişim → Kişisel API anahtarları. Authorization içinde aynen gönderilir (\"Bearer\" olmadan). Her çağrı /graphql adresine POST gönderir."
+      },
+      "jira": {
+        "secretLabel": "Authorization üstbilgisi (Basic …)",
+        "secretHelp": "Basic kimlik doğrulama: \"Basic \" + base64(\"<email>:<api-token>\") yapıştırın. Token: id.atlassian.com → Güvenlik → API token'ları. your-domain yerine kendi Atlassian sitenizi yazın."
+      },
+      "notion": {
+        "secretHelp": "notion.so/my-integrations → Dahili entegrasyon gizli anahtarı; hedef sayfaları/veritabanlarını entegrasyonla paylaşın. Her istek ayrıca \"Notion-Version: 2022-06-28\" üstbilgisini gerektirir (çalışan ajan her istekte gönderir)."
+      },
+      "stripe": {
+        "secretHelp": "dashboard.stripe.com → Geliştiriciler → API anahtarları → Gizli anahtar (sk_live_/sk_test_). Kısıtlı anahtarlar önerilir. Gövdeler JSON değil, form kodlamasındadır."
+      },
+      "confluence": {
+        "secretLabel": "Authorization üstbilgisi (Basic …)",
+        "secretHelp": "Basic kimlik doğrulama: \"Basic \" + base64(\"<email>:<api-token>\") yapıştırın (Jira ile aynı Atlassian token'ı). your-domain yerine kendi sitenizi yazın."
+      },
+      "sentry": {
+        "secretHelp": "sentry.io → Ayarlar → Kimlik doğrulama token'ları. Kuruluşa özel yollar, yol içinde kuruluşunuzun kısa adını taşır; örneğin /organizations/<org>/issues/."
+      },
+      "hubspot": {
+        "secretHelp": "HubSpot → Ayarlar → Entegrasyonlar → Özel uygulamalar → uygulama oluştur → Erişim token'ı (crm.objects.* kapsamları)."
+      }
+    },
     "where": {
       "slack": {
         "postLine": "Ajanlar Slack'te yalnızca yanıtlamakla kalmaz, mesaj da başlatabilir."
@@ -1887,6 +2053,8 @@
     "viewImage": "görseli göster",
     "copyPath": "yolu kopyala",
     "saved": "kaydedildi",
+    "diffFailed": "fark alınamadı",
+    "loadingEditor": "düzenleyici yükleniyor…",
     "switchWorkspace": "değiştir",
     "switchBlocked": "Çalışma alanını değiştirmeden önce değişikliklerinizi kaydedin",
     "unsaved": {
@@ -1930,7 +2098,14 @@
     "literalDifference": "birebir fark",
     "switchToTitle": "'{{head}}' dalına geç",
     "switchTo": "{{branch}} dalına geç",
-    "noDifferences": "fark yok"
+    "noDifferences": "fark yok",
+    "relative": {
+      "seconds": "{{count}}sn",
+      "minutes": "{{count}}dk",
+      "hours": "{{count}}sa",
+      "days": "{{count}}g",
+      "months": "{{count}}ay"
+    }
   },
   "imagePreview": {
     "fitTitle": "Görseli bölmeye sığacak şekilde küçült",
@@ -1940,6 +2115,21 @@
     "viewSource": "kaynağı göster",
     "loading": "görsel yükleniyor…",
     "decodeFailed": "bu görsel çözülemedi: dosya bozuk ya da yanlış adlandırılmış olabilir"
+  },
+  "ptyTerminalView": {
+    "live": "canlı · pty {{ptyId}}",
+    "zoomOut": "Uzaklaştır (Cmd -)",
+    "resetZoom": "Yakınlaştırmayı sıfırla (Cmd 0)",
+    "zoomIn": "Yakınlaştır (Cmd +)"
+  },
+  "terminalView": {
+    "live": "canlı · pipe-pane"
+  },
+  "usePtyParser": {
+    "waitingForReply": "Yanıtınız bekleniyor",
+    "waitingDetail": "Claude girdinizi bekliyor. Tam istemi görmek için terminali kontrol edin.",
+    "approve": "Onayla",
+    "deny": "Reddet"
   },
   "pro": {
     "agentSleep": {

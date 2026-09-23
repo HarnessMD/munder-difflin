@@ -385,9 +385,9 @@ function EndpointEditor({ hook: w, url, onPatch, telegramToken, onTelegramToken 
         <textarea value={w.prompt ?? ''} onChange={(e) => onPatch({ prompt: e.target.value })} placeholder={t(`settings.integ.promptPlaceholder.${w.source ?? 'custom'}`)} style={{ ...textareaStyle, minHeight: 56 }} />
       </FieldRow>
       <Disclosure title={t('settings.integ.more')}>
-        <FieldRow label={t('settings.connections.mode')} info={modes.find((m) => m.value === w.mode)?.blurb}>
+        <FieldRow label={t('settings.connections.mode')} info={modes.find((m) => m.value === w.mode) ? t(`triggerModes.${w.mode}.blurb`) : undefined}>
           <select aria-label={t('settings.connections.mode')} value={w.mode} onChange={(e) => onPatch({ mode: e.target.value as TriggerMode })} style={{ ...inputStyle, maxWidth: 240 }}>
-            {modes.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+            {modes.map((m) => <option key={m.value} value={m.value}>{t(`triggerModes.${m.value}.label`)}</option>)}
           </select>
         </FieldRow>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

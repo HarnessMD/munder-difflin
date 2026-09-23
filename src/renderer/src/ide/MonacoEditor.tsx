@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Editor, { type OnMount } from '@monaco-editor/react';
 import { setupMonaco, useMonacoTheme, languageForPath } from './monaco';
+import { useTranslation } from 'react-i18next';
 
 // Pin @monaco-editor/react to the bundled monaco + register themes at module load,
 // before any <Editor/> mounts (avoids a CDN fetch / unthemed first paint).
@@ -58,6 +59,7 @@ export type Editor = Parameters<OnMount>[0];
 
 export function MonacoEditor({ path, value, onChange, onSave, readOnly, reveal, onCaret, onEditor, onRevealed }: MonacoEditorProps) {
   const monacoTheme = useMonacoTheme();
+  const { t } = useTranslation();
   // Keep the latest onSave in a ref so the editor command (bound once at mount)
   // always calls the current handler without rebinding.
   const onSaveRef = useRef(onSave);
@@ -134,7 +136,7 @@ export function MonacoEditor({ path, value, onChange, onSave, readOnly, reveal, 
       // Monaco inherited the direction, drew no text and mirrored its find bar
       // into itself, so the editor keeps its own direction.
       wrapperProps={{ dir: 'ltr' }}
-      loading={<div style={{ padding: 12, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-ui)' }}>loading editor…</div>}
+      loading={<div style={{ padding: 12, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-ui)' }}>{t('idePanel.loadingEditor')}</div>}
       options={{
         readOnly,
         fontFamily: '"JetBrains Mono", "SF Mono", Menlo, monospace',

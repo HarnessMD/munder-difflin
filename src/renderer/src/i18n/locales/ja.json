@@ -18,6 +18,42 @@
     "restarting": "再起動中…",
     "add": "追加"
   },
+  "missions": {
+    "heartbeat": "オフィスのハートビート",
+    "compact-maintenance": "自動コンパクト（メンテナンス）"
+  },
+  "hivePicker": {
+    "title": "ハーネス設定を選択",
+    "current": "現在使用中",
+    "description": "<strong>ハーネス設定</strong>は、1つのワークスペースの設定、エージェントとそのメモリ、タスク、トリガー、履歴などをアプリが保存するフォルダーです。各設定は独立しているため、異なる構成を並行して使えます。以前使っていたものを開くか、別の設定に切り替えるか、新しく作成してください。",
+    "switchTitle": "{{path}} に切り替える（アプリを再読み込み）",
+    "openingConfig": "{{name}} を開いています — アプリを再読み込みします…",
+    "openExisting": "既存の設定を開く…",
+    "createNew": "新しい設定を作成…"
+  },
+  "agentNameEditor": {
+    "rename": "{{name}} の名前を変更",
+    "doubleClick": "{{name}} — ダブルクリックで名前を変更"
+  },
+  "completionToast": {
+    "completed": "· 完了",
+    "dismiss": "閉じる"
+  },
+  "app": {
+    "autoModeOn": "自動モード オン",
+    "autoModeOff": "自動モード オフ",
+    "lightTheme": "ライトテーマ",
+    "darkTheme": "ダークテーマ",
+    "settings": "設定",
+    "focusMode": "集中モード",
+    "toggleFocusMode": "集中モードを切り替え",
+    "emptyFloorTitle": "オフィスにエージェントがいません",
+    "emptyFloorBody": "まだオフィスにエージェントがいません。エージェントを起動すると、Claude の実際の出力がここに流れます。",
+    "wakingFloor": "オフィスを起動中",
+    "bootingSidebar": "{{name}} が出勤中です。<br/>席に着くと、ここにターミナルが表示されます。",
+    "noAgentSelected": "エージェントが選択されていません",
+    "noAgentBody": "下のバーからエージェントを起動してください。<br/>ここにターミナルとコマンドバーが表示されます。"
+  },
   "commandBar": {
     "free": "自由入力",
     "skill": "/skill",
@@ -165,7 +201,8 @@
     "history": "履歴",
     "git": "git",
     "messages": "メッセージ",
-    "traces": "トレース"
+    "traces": "トレース",
+    "resizeTitle": "ドラッグでサイズ変更 · ダブルクリックでリセット"
   },
   "toolWaterfall": {
     "fresh": "新規 {{tokens}}t",
@@ -190,7 +227,30 @@
     "terminalTip": "{{cwd}}でシステムのターミナルアプリを開きます。このエージェントのフォルダーで動く通常のシェルで、エージェント自身のターミナルとは別です。",
     "openIde": "IDE を開く",
     "ide": "IDE",
-    "openTerminalAria": "このエージェントのフォルダーでシステムのターミナルを開く"
+    "openTerminalAria": "このエージェントのフォルダーでシステムのターミナルを開く",
+    "editTip": "{{name}} を編集：名前と外見、使用するエンジン、役割を伝えるブリーフィングを変更します。",
+    "edit": "編集"
+  },
+  "officeCast": {
+    "michael": "世界一のボス",
+    "jim": "営業担当、いたずら好き",
+    "pam": "受付担当、アーティスト",
+    "dwight": "地域マネージャー（の）補佐",
+    "kevin": "経理",
+    "angela": "経理責任者",
+    "oscar": "会計担当",
+    "stanley": "営業、クロスワード",
+    "phyllis": "営業",
+    "andy": "コーネル大学、アカペラ",
+    "kelly": "カスタマーサービス",
+    "ryan": "派遣社員",
+    "toby": "人事",
+    "creed": "品質保証",
+    "meredith": "仕入先との関係管理"
+  },
+  "officeTheme": {
+    "orchestrator": "オーケストレーター",
+    "current": "現在使用中"
   },
   "settings": {
     "codexFolders": {
@@ -289,6 +349,11 @@
       "hardStopDesc": "作動時、制限するだけでなくエージェントを強制終了します。オフ = 指示を優先（推奨）。",
       "killOnTrip": "作動時に強制終了",
       "steerFirst": "指示を優先",
+      "whoCanAddAgents": "エージェントを追加できる人",
+      "godCanHire": "{{godName}} が自分でエージェントを雇えます。起動したエージェントは、あなたが承認していないトークンを消費します。",
+      "onlyYouDesc": "あなただけです。{{godName}} は引き続き依頼できます。依頼は失敗せず、キューで待機します。",
+      "meAndGod": "自分と {{godName}}",
+      "onlyMe": "自分だけ",
       "hygiene": "アーカイブ",
       "hygieneDesc": "古いカードは台帳の横のアーカイブに移り、タスク画面の「アーカイブ済み」で引き続き検索できます。長く待たされている質問にはフラグが付き、アーカイブされることはありません。トークン上限を超えると、{{godName}}にボードの要約が一度だけ依頼されます。その前に全文が board-archive.md に保存されます。",
       "ticketPrefix": "チケットキーのプレフィックス",
@@ -933,7 +998,21 @@
     "errFolder": "先にフォルダーを選んでください",
     "errCommand": "コマンドは必須です",
     "hireProgress": "採用 {{current}} / {{total}}",
-    "skipHire": "この採用をスキップ"
+    "skipHire": "この採用をスキップ",
+    "removeProjectTitle": "{{name}} をこの一覧から削除します。フォルダー自体は変更されません。",
+    "removeProjectAria": "{{name}} をプロジェクト一覧から削除"
+  },
+  "editAgent": {
+    "title": "エージェントを編集",
+    "engineHint": "プロバイダー · モデル · 次回の再起動",
+    "engineChanges": "エンジンの変更は次回の再起動時に適用されます。実行中のセッションを今すぐ新しいプロバイダーやモデルで再起動するには、コマンドセンター → モニターを使ってください。",
+    "descriptionPlaceholder": "このエージェントの役割",
+    "saveChanges": "変更を保存",
+    "editAria": "このエージェントを編集"
+  },
+  "michaelBooting": {
+    "title": "出勤中",
+    "body": "{{godName}} が角のオフィスに落ち着き、みんなを迎える準備をしています。少々お待ちください…"
   },
   "onboarding": {
     "homeHoldsWorkspace": "{{path}} にはすでにワークスペースがあります。そのまま開くか、別のフォルダーを選んでください。",
@@ -1023,7 +1102,14 @@
       "workersOnly": "臨時エージェントのみ",
       "workersOnlyHint": "まだ共有メールボックスを処理できないため、クローンには使えません。臨時エージェントの採用には使えます。",
       "model": "モデル",
-      "modelNote": "ここで設定するのは {{godName}} のエンジンだけです。ほかのプロバイダーは後からエージェントごとに使えます。"
+      "modelNote": "ここで設定するのは {{godName}} のエンジンだけです。ほかのプロバイダーは後からエージェントごとに使えます。",
+      "installed": "インストール済み",
+      "installsOnFirstRun": "初回起動時にインストール",
+      "notInstalled": "未インストール",
+      "notInstalledMessage": "このコンピューターには {{label}} がインストールされておらず、アプリにもインストーラーがないため、{{godName}} を起動できませんでした。先にインストールしてから「再確認」を押してください。または、初回起動時に自動でインストールされる Claude Code を選んでください。",
+      "checking": "確認中...",
+      "checkAgain": "再確認",
+      "installInstructions": "インストール手順"
     },
     "repos": {
       "descPlain": "プロジェクトを追加します。プロジェクトはただのフォルダーで、コード、文書、メモなど、エージェントに扱わせたいファイルを何でも入れられます。新しいフォルダーを作るか、既存のフォルダーを選んでください。いつでも追加できます。",
@@ -1227,6 +1313,7 @@
   },
   "aiEngines": {
     "providers": "AI エンジンのプロバイダー（BYOK）",
+    "localAvailable": "ローカル利用可能",
     "providersDesc": "OpenCode、Crush、pi.dev、Qwen の各エンジンのローカルエンドポイントと既定モデルです。API キーは「連携」の「キーとシークレット」にあります。Claude Code と Codex は独自のサインインを使います。",
     "keyPlaceholder": "{{label}} のキーを貼り付け",
     "localEndpoint": "ローカルエンドポイント · 既定モデル（エンジンごと）",
@@ -1263,6 +1350,7 @@
     "title": "アップデート",
     "onVersion": "現在のバージョン：v{{v}}",
     "checkingDetail": "新しいリリースを確認中…",
+    "freshlyUpdatedDetail": "更新が完了しました。最新のリリースです。",
     "availableHeadline": "v{{version}} が利用可能です",
     "openReleaseBtn": "リリースページを開く",
     "errorHeadline": "アップデートの確認に失敗しました",
@@ -1273,6 +1361,26 @@
     "checkAgainBtn": "再確認",
     "idleDetail": "アップデートは6時間ごとに自動で確認されます。念のため、今すぐ確認することもできます。",
     "checkBtn": "アップデートを確認"
+  },
+  "updates": {
+    "latestVersion": "最新バージョンを使用しています。",
+    "newestRelease": "v{{version}} が最新のリリースです。たった今確認しました。",
+    "whatsNew": "新機能",
+    "readMore": "続きを読む",
+    "starGitHub": "⭐ GitHub でスターを付ける",
+    "whatsNewInProduct": "Munder Difflin {{version}} の新機能",
+    "closeReleaseNotes": "リリースノートを閉じる",
+    "whatsNewInVersion": "{{version}} の新機能",
+    "loading": "読み込み中",
+    "state": {
+      "checkingLabel": "確認中…",
+      "checkingTitle": "更新を確認中（現在は v{{version}}）",
+      "checkFailedLabel": "更新の確認に失敗しました",
+      "checkFailedTitle": "{{message}} — クリックして再試行",
+      "latestLabel": "最新",
+      "latestTitle": "v{{version}} は最新バージョンです — クリックして再確認",
+      "idleTitle": "v{{version}} — クリックして更新を確認"
+    }
   },
   "triggersTab": {
     "intro": "入力しなくても作業を始められる仕組みの一覧です。",
@@ -1382,7 +1490,22 @@
     "at": "時刻",
     "weekdays": "平日",
     "everyDay": "毎日",
-    "pickDayHint": "少なくとも1日を選んでください。選ばないと実行されません。"
+    "pickDayHint": "少なくとも1日を選んでください。選ばないと実行されません。",
+    "weekly": "毎週"
+  },
+  "triggerModes": {
+    "strict": {
+      "label": "厳格",
+      "blurb": "何かがハイブに届く前に、必ず確認を求めます。"
+    },
+    "allow-all": {
+      "label": "すべて許可",
+      "blurb": "メッセージ、指示、やり取りをすべて通します。"
+    },
+    "communication-only": {
+      "label": "やり取りのみ",
+      "blurb": "会話は通しますが、指示には自分の承認が必要です。"
+    }
   },
   "triggerHistory": {
     "justNow": "たった今",
@@ -1439,6 +1562,14 @@
     "copyPath": "パスをコピー",
     "moveToBin": "ゴミ箱に移動"
   },
+  "fileEditor": {
+    "closeTitle": "閉じる（Esc）",
+    "noFileOpen": "ファイルが開かれていません",
+    "pickFile": "ツリーからファイルを選ぶと、ここに表示されます。",
+    "copyAbsolutePath": "絶対パスをコピー",
+    "saveShortcut": "保存（Cmd-S）",
+    "openInTheIde": "IDE で開く"
+  },
   "gitTab": {
     "notARepo": "Git リポジトリではありません。",
     "notARepoHint": "エージェントのターミナルで git init を実行してください。",
@@ -1460,6 +1591,7 @@
     "copyPath": "パスをコピー"
   },
   "fullscreenTerminal": {
+    "title": "MUNDER DIFFLIN · 集中モード",
     "showAgentList": "エージェント一覧を表示",
     "hideAgentList": "エージェント一覧を隠す：ターミナルを全幅で表示",
     "lightTheme": "ライトテーマに切り替え",
@@ -1474,7 +1606,9 @@
     "ideTip": "IDE を開く：{{name}} のワークスペースのファイルを閲覧・編集し、未コミットの変更を差分で確認できます。",
     "openIdeAria": "IDE を開く",
     "openTerminalTip": "{{cwd}} でシステムのターミナルアプリを開きます。このエージェントのフォルダーで動く通常のシェルで、エージェント自身のターミナルとは別物です。",
-    "openTerminalAria": "このエージェントのフォルダーでシステムのターミナルを開く"
+    "openTerminalAria": "このエージェントのフォルダーでシステムのターミナルを開く",
+    "privateNote": "非公開メモ",
+    "editAria": "{{name}} を編集"
   },
   "memoryPanel": {
     "pill": "🧠 メモリ",
@@ -1572,6 +1706,10 @@
     "knowsAbout": "{{a}} は「{{b}}」について知っています",
     "messagesLast": "{{count}} 件のメッセージ · 最新：{{act}}",
     "noMemory": "まだメモリは記録されていません。",
+    "broadcast": "一斉送信",
+    "human": "人間",
+    "quiet": "まだメッセージの記録はありません — ハイブは静かです。エージェントの一覧を表示しています。",
+    "sharedBy": "{{count}} 体のエージェントが共有",
     "legendRequest": "依頼",
     "legendQuery": "問い合わせ",
     "legendPropose": "提案",
@@ -1580,6 +1718,34 @@
     "legendInformTopic": "通知/トピック"
   },
   "integrations": {
+    "templates": {
+      "github": {
+        "secretHelp": "github.com/settings/tokens で、ワーカーに必要なスコープを付けた fine-grained または classic PAT を作成してください。"
+      },
+      "linear": {
+        "secretHelp": "Linear → 設定 → セキュリティとアクセス → 個人用 API キー。Authorization にそのまま送信されます（「Bearer」は付きません）。すべての呼び出しは /graphql に POST します。"
+      },
+      "jira": {
+        "secretLabel": "Authorization ヘッダー（Basic …）",
+        "secretHelp": "Basic 認証：「Basic 」+ base64(\"<email>:<api-token>\") を貼り付けてください。トークンは id.atlassian.com → セキュリティ → API トークンで取得できます。your-domain を自分の Atlassian サイトに置き換えてください。"
+      },
+      "notion": {
+        "secretHelp": "notion.so/my-integrations → 内部インテグレーションシークレット。対象のページや DB をそのインテグレーションと共有してください。各リクエストには「Notion-Version: 2022-06-28」ヘッダーも必要です（ワーカーがリクエストごとに送信します）。"
+      },
+      "stripe": {
+        "secretHelp": "dashboard.stripe.com → 開発者 → API キー → シークレットキー（sk_live_/sk_test_）。制限付きキーを推奨します。本文は JSON ではなくフォームエンコード形式です。"
+      },
+      "confluence": {
+        "secretLabel": "Authorization ヘッダー（Basic …）",
+        "secretHelp": "Basic 認証：「Basic 」+ base64(\"<email>:<api-token>\") を貼り付けてください（Jira と同じ Atlassian トークン）。your-domain を自分のサイトに置き換えてください。"
+      },
+      "sentry": {
+        "secretHelp": "sentry.io → 設定 → 認証トークン。組織単位のルートでは、/organizations/<org>/issues/ のようにパスに組織のスラッグが入ります。"
+      },
+      "hubspot": {
+        "secretHelp": "HubSpot → 設定 → 連携 → プライベートアプリ → アプリを作成 → アクセストークン（スコープ crm.objects.*）。"
+      }
+    },
     "where": {
       "slack": {
         "postLine": "エージェントは返信だけでなく、Slack でメッセージを始められます。"
@@ -1887,6 +2053,8 @@
     "viewImage": "画像を表示",
     "copyPath": "パスをコピー",
     "saved": "保存しました",
+    "diffFailed": "差分の取得に失敗しました",
+    "loadingEditor": "エディターを読み込み中…",
     "switchWorkspace": "切り替え",
     "switchBlocked": "ワークスペースを切り替える前に変更を保存してください",
     "unsaved": {
@@ -1930,7 +2098,14 @@
     "literalDifference": "差分そのもの",
     "switchToTitle": "「{{head}}」をチェックアウト",
     "switchTo": "{{branch}} に切り替え",
-    "noDifferences": "差分なし"
+    "noDifferences": "差分なし",
+    "relative": {
+      "seconds": "{{count}}秒",
+      "minutes": "{{count}}分",
+      "hours": "{{count}}時間",
+      "days": "{{count}}日",
+      "months": "{{count}}か月"
+    }
   },
   "imagePreview": {
     "fitTitle": "ペインに合わせて画像を縮小",
@@ -1940,6 +2115,21 @@
     "viewSource": "ソースを表示",
     "loading": "画像を読み込み中…",
     "decodeFailed": "この画像をデコードできませんでした。ファイルが壊れているか、名前（拡張子）が正しくない可能性があります"
+  },
+  "ptyTerminalView": {
+    "live": "ライブ · pty {{ptyId}}",
+    "zoomOut": "縮小（Cmd -）",
+    "resetZoom": "ズームをリセット（Cmd 0）",
+    "zoomIn": "拡大（Cmd +）"
+  },
+  "terminalView": {
+    "live": "ライブ · pipe-pane"
+  },
+  "usePtyParser": {
+    "waitingForReply": "返答を待っています",
+    "waitingDetail": "Claude が入力を待っています。正確なプロンプトはターミナルで確認してください。",
+    "approve": "承認",
+    "deny": "拒否"
   },
   "pro": {
     "agentSleep": {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { PixelButton } from '../PixelButton';
@@ -9,6 +9,7 @@ import {
   type WeeklyDraft
 } from './ui';
 import { formatWeekly, nextWeeklyFireMs, withSavedZone } from '@shared/weeklySchedule';
+import { displayMissionLabel } from '@shared/missionLabel';
 import { receiverOptions, receiverShown, receiverWords, tempReceiverLabel, type ReceiverAgent, type ReceiverOption } from './receiverOptions';
 import { useRtl } from '@/i18n/useDirection';
 
@@ -204,8 +205,12 @@ function MissionRow({ mission, targetName, agents, onPatch, onDelete }: {
   const { t } = useTranslation();
   const targets = missionTargets(agents, t);
   const rtl = useRtl();
+  const shownLabel = displayMissionLabel(mission, t);
   const [open, setOpen] = useState(false);
-  const [label, setLabel] = useState(mission.label);
+  const [label, setLabel] = useState(shownLabel);
+  // The translated label the draft started from: a language switch while the
+  // editor is open changes shownLabel, and the untouched draft must still count as untouched.
+  const draftStart = useRef(shownLabel);
   const [to, setTo] = useState(mission.to);
   const [intervalMs, setIntervalMs] = useState(mission.intervalMs);
   const [weekly, setWeekly] = useState<WeeklyDraft | null>(weeklyDraft(mission.weekly));
@@ -216,7 +221,8 @@ function MissionRow({ mission, targetName, agents, onPatch, onDelete }: {
   // stamping `lastFiredAt` mid-edit would wipe what you are typing.
   useEffect(() => {
     if (!open) return;
-    setLabel(mission.label);
+    setLabel(shownLabel);
+    draftStart.current = shownLabel;
     setTo(mission.to);
     setIntervalMs(mission.intervalMs);
     setWeekly(weeklyDraft(mission.weekly));
@@ -230,7 +236,7 @@ function MissionRow({ mission, targetName, agents, onPatch, onDelete }: {
   // Compare the CANONICAL form, not the raw object: [1,3] and [3,1] mean the
   // same schedule, and a row that reads as dirty after a no-op click is noise.
   const weeklyKey = (w: WeeklyDraft | null) => (w ? `${[...w.days].sort((a, b) => a - b).join(',')}@${w.minute}` : '');
-  const dirty = label !== mission.label || to !== mission.to
+  const dirty = label !== shownLabel || to !== mission.to
     || intervalMs !== mission.intervalMs || body !== mission.body
     || weeklyKey(weekly) !== weeklyKey(storedWeekly);
   const whenIsUsable = !weekly || weeklyIsUsable(weekly);
@@ -257,7 +263,11 @@ function MissionRow({ mission, targetName, agents, onPatch, onDelete }: {
     // `weekly: undefined` is the switch back to interval mode. It has to be sent
     // explicitly — the backend merges by id and spreads, so simply omitting the
     // key would leave the old schedule in place and the row would snap back.
-    onPatch({ label: trimmed, to, intervalMs, body, weekly: weekly && weeklyKey(weekly) !== weeklyKey(storedWeekly) ? withSavedZone(weekly) : weekly ?? undefined });
+    // An untouched built-in label is shown translated, but must be stored as the
+    // shipped original: writing the translation back would make it count as
+    // user-renamed and freeze today's UI language into the config for good.
+    const storedLabel = trimmed === shownLabel || trimmed === draftStart.current ? mission.label : trimmed;
+    onPatch({ label: storedLabel, to, intervalMs, body, weekly: weekly && weeklyKey(weekly) !== weeklyKey(storedWeekly) ? withSavedZone(weekly) : weekly ?? undefined });
     setSaved(true);
     setTimeout(() => setSaved(false), 1300);
   };
@@ -273,7 +283,7 @@ function MissionRow({ mission, targetName, agents, onPatch, onDelete }: {
               {heartbeat ? t('schedulesSection.beat') : storedWeekly ? formatWeekly(storedWeekly) : fmtInterval(mission.intervalMs)}
             </Chip>
             <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {mission.label}
+              {shownLabel}
             </span>
           </span>
         }

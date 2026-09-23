@@ -34,6 +34,7 @@
  * out here even though the drop itself holds none.
  */
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { buildDropSrcDoc } from '../../../shared/releaseDrop';
 import { useAppTheme } from '../design/theme';
 
@@ -110,6 +111,7 @@ const MONO = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monosp
 const REVEAL_TIMEOUT_MS = 2500;
 
 export function ReleaseDrop({ version, html, onDismiss }: ReleaseDropProps) {
+  const { t } = useTranslation();
   // The drop follows the APP's theme, not the computer's (shared/releaseDrop.ts,
   // pinColorScheme). Switching the theme with the drop open rebuilds the frame.
   const theme = useAppTheme();
@@ -157,7 +159,7 @@ export function ReleaseDrop({ version, html, onDismiss }: ReleaseDropProps) {
     >
       <div
         role="dialog"
-        aria-label={`What's new in Munder Difflin ${version}`}
+        aria-label={t('updates.whatsNewInProduct', { version })}
         onClick={(e) => e.stopPropagation()}
         style={{
           margin: 'auto',
@@ -214,8 +216,8 @@ export function ReleaseDrop({ version, html, onDismiss }: ReleaseDropProps) {
           </span>
           <button
             onClick={onDismiss}
-            aria-label="Close release notes"
-            title="Close (Esc)"
+            aria-label={t('updates.closeReleaseNotes')}
+            title={t('fileEditor.closeTitle')}
             style={{
               // Flat: no fill, a 1px border, the same 26 px hit size.
               flexShrink: 0, width: 26, height: 26, padding: 0,
@@ -237,7 +239,7 @@ export function ReleaseDrop({ version, html, onDismiss }: ReleaseDropProps) {
               authored <a target="_blank"> reach the OS browser, and it carries no
               script, same-origin, form or navigation rights with it. */}
           <iframe
-            title={`What's new in ${version}`}
+            title={t('updates.whatsNewInVersion', { version })}
             srcDoc={srcDoc}
             sandbox="allow-popups"
             referrerPolicy="no-referrer"
@@ -263,6 +265,7 @@ export function ReleaseDrop({ version, html, onDismiss }: ReleaseDropProps) {
  *  chrome — it carries no control; dismissal stays Esc / close / backdrop. It is
  *  removed the instant the frame is revealed, so it is only ever seen briefly. */
 function DropLoader() {
+  const { t } = useTranslation();
   const ground = useAppTheme() === 'dark' ? DROP_DARK : PAPER;
   return (
     <div
@@ -303,7 +306,7 @@ function DropLoader() {
         fontFamily: MONO, fontSize: 11, fontWeight: 500, letterSpacing: '.18em',
         textTransform: 'uppercase', color: INK_FAINT
       }}>
-        Loading
+        {t('updates.loading')}
       </span>
     </div>
   );
