@@ -196,10 +196,11 @@ export class HookServer {
     /** Standing goal text for an agent (from the durable roster). Optional so
      *  tests can omit it; when set, injected at session start and when changed. */
     private getStandingGoal?: (agentId: string) => string | null,
-    /** Optional observer of every hook boundary (agentId, event, message). The
-     *  worker inbox-wake watchdog (workerWake.ts) feeds on this to learn when an
-     *  agent is parked on a permission/HITL prompt so it never types into it. */
-    private onEvent?: (agentId: string | undefined, event: string, message: string | undefined, tool?: string, source?: string) => void
+    /** Optional observer of every hook boundary (agentId, event, message, tool,
+     *  source, notificationType). The worker inbox-wake watchdog (workerWake.ts)
+     *  feeds on this to learn when an agent is parked on a permission/HITL
+     *  prompt so it never types into it. */
+    private onEvent?: (agentId: string | undefined, event: string, message: string | undefined, tool?: string, source?: string, notificationType?: unknown) => void
   ) {}
 
   /** Bind the hook socket. Asynchronous and safe to call repeatedly — a
@@ -586,7 +587,7 @@ export class HookServer {
     if (LOGGED_HOOKS.has(event)) try {
       this.hive.appendLog({ kind: 'hook-seen', event, agentId: agentId ?? null, ...(event === 'UserPromptSubmit' && typeof p.prompt === 'string' ? { tailLen: promptTail(p.prompt).length } : {}) });
     } catch { /* the log never affects the reply */ }
-    this.onEvent?.(agentId, event, p.message, p.tool_name, p.source);
+    this.onEvent?.(agentId, event, p.message, p.tool_name, p.source, p.notification_type);
     try {
       this.onFacts?.({ agentId, event, tool: p.tool_name, toolInput: p.tool_input, sessionId: p.session_id, agentType: p.agent_type, source: p.source });
     } catch { /* an observer must never affect the hook reply */ }
