@@ -62,8 +62,17 @@ async function post(
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), timeoutMs);
   try {
-    const r = await fetch(url, { method: 'POST', headers, body, signal: ac.signal });
+    // Never follow a redirect: plain http:// is allowed only for a private address
+    // (checkRealtimeBaseUrl), and that check sees the configured URL only. A
+    // followed 3xx would carry the body (the SDP offer lists this machine's network
+    // addresses) to wherever the server points.
+    const r = await fetch(url, { method: 'POST', headers, body, signal: ac.signal, redirect: 'error' });
     return { status: r.status, ok: r.ok, text: await r.text(), location: r.headers.get('Location') };
+  } catch (e) {
+    if ((e as { cause?: { message?: unknown } })?.cause?.message === 'unexpected redirect') {
+      throw new Error('the server answered with a redirect, which Talk does not follow; use the final address as the base URL');
+    }
+    throw e;
   } finally {
     clearTimeout(timer);
   }

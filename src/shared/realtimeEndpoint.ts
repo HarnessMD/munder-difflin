@@ -40,7 +40,10 @@ const PRIVATE_NAME_SUFFIXES = ['.localhost', '.local', '.lan', '.home.arpa', '.i
 export function isPrivateHost(hostname: string): boolean {
   const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
   if (h === 'localhost' || PRIVATE_NAME_SUFFIXES.some((s) => h.endsWith(s))) return true;
-  // A name with no dot resolves only through the local network's own DNS.
+  // A name with no dot (`nas`, `ms-s1`) is how a home server is usually reached,
+  // so it counts as private. It is looked up through this computer's DNS search
+  // domains, and on a work network those can lead to a host outside the LAN.
+  // Accepted on purpose: the person typed the name, and https:// covers the rest.
   if (/^[a-z0-9-]+$/.test(h) && !/^\d+$/.test(h)) return true;
   const v4 = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
   if (v4) {

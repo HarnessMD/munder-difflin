@@ -226,6 +226,22 @@ test('a refused exchange reports the status and never repeats the key', async ()
   await s.close();
 });
 
+test('a redirect is never followed, so the offer does not leave the configured server', async () => {
+  const elsewhere = await stub();
+  const s = await stub({
+    '/v1/realtime/calls': (req, res) => {
+      res.writeHead(307, { Location: `${elsewhere.base}/realtime/calls` });
+      res.end();
+    }
+  });
+  const r = await exchangeSdp({ sdp: OFFER, base: s.base, model: 'm', direct: false, bearer: 'server-key' });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /redirect/);
+  assert.equal(elsewhere.seen.length, 0);
+  await s.close();
+  await elsewhere.close();
+});
+
 test('a missing offer, a missing bearer or a non-SDP answer is refused', async () => {
   const s = await stub({
     '/v1/realtime/calls': (req, res) => { res.writeHead(200); res.end('<html>login</html>'); }
