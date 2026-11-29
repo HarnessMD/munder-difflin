@@ -42,3 +42,24 @@ export function classifyHook(
     ? 'needsHuman'
     : 'idle';
 }
+
+/** Whether a Notification is the "done, waiting for you" idle prompt that
+ *  earns a desktop toast. Not every non-HITL notification qualifies: an
+ *  auth_success or an empty message classifies as idle but is no reason to
+ *  ping the person. A known Claude type decides; without one, the idle
+ *  wording counts only when the message is not a HITL prompt, which surfaces
+ *  natively in the agent's own session instead. */
+export function isIdleWaitNotification(
+  event: unknown,
+  message?: unknown,
+  notificationType?: unknown
+): boolean {
+  if (event !== 'Notification') return false;
+
+  const type = normalizeString(notificationType);
+  if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type)) return true;
+  if (CLAUDE_BLOCKING_NOTIFICATION_TYPES.has(type)) return false;
+
+  return classifyHook(event, message, type) === 'idle'
+    && normalizeString(message).includes('waiting for your input');
+}

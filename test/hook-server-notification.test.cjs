@@ -78,6 +78,50 @@ test('a permission_prompt through HookServer.handle arms the HITL hold despite i
   assert.deepEqual(w.decide([fact()], now), []);
 });
 
+/** Run one Notification through handle() with toasts on; return the toasts. */
+function toastsFor(fields) {
+  const toasts = [];
+  const server = new HookServer({ appendLog() {} }, () => null, () => ({ notifications: true }));
+  server.setNotifier((title, body) => toasts.push({ title, body }));
+  server.handle({ hook_event_name: 'Notification', agent_id: 'alice', ...fields });
+  return toasts;
+}
+
+test('toast: Claude idle_prompt notifies, whatever the wording', () => {
+  assert.deepEqual(
+    toastsFor({ message: 'Claude is waiting for your input', notification_type: 'idle_prompt' }),
+    [{ title: 'alice', body: 'Claude is waiting for your input' }]
+  );
+  assert.equal(toastsFor({ message: 'Claude has finished', notification_type: 'idle_prompt' }).length, 1);
+});
+
+test('toast: a blocking type never notifies, even with idle wording', () => {
+  for (const notification_type of ['permission_prompt', 'elicitation_dialog']) {
+    assert.deepEqual(
+      toastsFor({ message: 'Claude is waiting for your input', notification_type }),
+      [],
+      notification_type
+    );
+  }
+});
+
+test('toast: without a known type, only non-HITL idle wording notifies', () => {
+  assert.equal(toastsFor({ message: 'Claude is waiting for your input' }).length, 1);
+  assert.equal(toastsFor({ message: 'Claude is waiting for your input', notification_type: 'future_type' }).length, 1);
+  assert.deepEqual(toastsFor({ message: 'Permission required — waiting for your input' }), []);
+  assert.deepEqual(toastsFor({ message: 'Authentication succeeded', notification_type: 'auth_success' }), []);
+  assert.deepEqual(toastsFor({ message: '' }), []);
+});
+
+test('toast: the idle-prompt toast belongs to Notification only', () => {
+  const toasts = [];
+  const server = new HookServer({ appendLog() {} }, () => null, () => ({ notifications: true }));
+  server.setNotifier((title, body) => toasts.push({ title, body }));
+  server.handle({ hook_event_name: 'Stop', agent_id: 'alice', message: 'waiting for your input', notification_type: 'idle_prompt' });
+  // Stop has its own "finished — idle" toast; the Notification body must not appear.
+  assert.ok(toasts.every((t) => t.body !== 'waiting for your input'), JSON.stringify(toasts));
+});
+
 test('an idle_prompt through HookServer.handle does not arm the HITL hold despite HITL wording', () => {
   const { w, server } = watchdogServer();
   w.noteSpawn('pty-alice', 0);

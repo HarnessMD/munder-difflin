@@ -30,6 +30,7 @@ import type { ControlRegistry } from '../main/control';
 import type { CircuitBreaker } from '../main/breaker';
 import { estimateCostUsd } from '../main/pricing';
 import { validateHookEvent } from '../shared/hookEvents';
+import { isIdleWaitNotification } from '../shared/hookClassify';
 import type { HookSink } from '../main/hookSink';
 
 import { liveModelOf } from '../shared/liveModel';
@@ -861,12 +862,9 @@ export class HookServer {
     // A Notification hook that means "the agent is blocked waiting for the user"
     // (idle prompt) deserves a desktop toast too — distinct from a permission
     // request, which surfaces natively in the agent's own Claude Code session
-    // (approvable remotely via /remote-control).
-    if (
-      event === 'Notification' &&
-      (p.notification_type === 'idle' ||
-        (p.message ?? '').toLowerCase().includes('waiting for your input'))
-    ) {
+    // (approvable remotely via /remote-control). Claude Code tags this one
+    // `idle_prompt`; isIdleWaitNotification shares the watchdog's type rules.
+    if (isIdleWaitNotification(event, p.message, p.notification_type)) {
       this.notify(agentId ?? 'Agent', p.message ?? 'needs your attention');
     }
 
