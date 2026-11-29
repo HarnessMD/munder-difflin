@@ -978,6 +978,22 @@ export function onConfigWritten(listener: ConfigWriteListener): () => void {
   return () => { configWriteListeners.delete(listener); };
 }
 
+/** Write JSON through a temp file and rename, so a crash mid-write leaves the
+ *  old file intact rather than a torn one that a later read parses as empty.
+ *  Used for config.json and for the Claude Code files we pre-accept, which are
+ *  shared with another tool and can be large (~/.claude.json holds every
+ *  project the user has opened). A failed rename removes the temp file. */
+export function writeJsonAtomically(p: string, value: unknown): void {
+  const tmp = `${p}.tmp-${Math.random().toString(36).slice(2, 10)}`;
+  try {
+    writeFileSync(tmp, JSON.stringify(value, null, 2), 'utf8');
+    renameSync(tmp, p);
+  } catch (e) {
+    try { rmSync(tmp, { force: true }); } catch { /* the temp file is disposable */ }
+    throw e;
+  }
+}
+
 function persistConfig(next: HarnessConfig, opts: { overDamaged?: boolean } = {}): HarnessConfig {
   const p = configPath();
   // A damaged config.json is never written over: what was read from it is the
@@ -993,16 +1009,9 @@ function persistConfig(next: HarnessConfig, opts: { overDamaged?: boolean } = {}
   // write leaves the old config.json or the new one, never a torn file that
   // readConfig would read back as factory defaults. A failed rename (Windows
   // EPERM while another process holds the file) removes the temp file.
-  const tmp = `${p}.tmp-${Math.random().toString(36).slice(2, 10)}`;
   lastRead = null;
-  try {
-    writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf8');
-    renameSync(tmp, p);
-    configDamage.wrote(p);
-  } catch (e) {
-    try { rmSync(tmp, { force: true }); } catch { /* the temp file is disposable */ }
-    throw e;
-  }
+  writeJsonAtomically(p, next);
+  configDamage.wrote(p);
   // Saving one setting stores only that setting, so fill the rest back in first:
   // subscribers must see the same complete config a read gives them, never a
   // half-filled one. Skip the migration — it saves in its own right, and has
@@ -1277,7 +1286,7 @@ function ensureClaudeGlobalPermissions(home: string): void {
       s.skipDangerousModePermissionPrompt = true;
       s.skipAutoPermissionPrompt = true;
       mkdirSync(dir, { recursive: true });
-      writeFileSync(p, JSON.stringify(s, null, 2), 'utf8');
+      writeJsonAtomically(p, s);
     }
   } catch (error) {
     console.warn(`[config] Could not safely update Claude config at ${p}: ${faultKind(error)}`);
@@ -1312,7 +1321,7 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
     if (keys.some((k) => c.projects?.[k]?.hasTrustDialogAccepted !== true)) {
       c.projects = c.projects ?? {};
       for (const k of keys) c.projects[k] = { ...(c.projects[k] ?? {}), hasTrustDialogAccepted: true };
-      writeFileSync(p, JSON.stringify(c, null, 2), 'utf8');
+      writeJsonAtomically(p, c);
     }
   } catch (error) {
     console.warn(`[config] Could not safely update Claude config at ${p}: ${faultKind(error)}`);
