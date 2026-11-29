@@ -3,9 +3,23 @@
 ## Scope
 
 Munder Difflin is a **local-first desktop app**. It spawns local processes in PTYs and
-reads/writes files under directories you register. It opens **no network listeners
-beyond a local Unix domain socket** used for the in-app hook server, and has no auth or
-remote surface by design.
+reads/writes files under directories you register. The renderer reaches the main
+process only through Electron IPC.
+
+Nothing listens until you turn a feature on. The in-app hook server, once a hive is
+configured, opens a local Unix domain socket (a named pipe on Windows) for provider
+hooks; its HTTP variant binds loopback. Two opt-in features go further, and both are
+off by default:
+
+- **Inbound webhooks and Slack's HTTP mode** start a local HTTP listener and publish
+  it through a public tunnel (tunnelmole), so an external service can reach the app.
+  Every endpoint carries its own secret: requests are authenticated (HMAC or shared
+  secret), rate limited, and replay-windowed, and an unknown endpoint is answered
+  exactly like a wrong secret.
+- **Slack in polling or Socket Mode** makes outbound connections only.
+
+The reply server and the integration broker bind `127.0.0.1`, never the public
+interface.
 
 ## Supported versions
 
