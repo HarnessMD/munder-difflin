@@ -16,7 +16,7 @@ import { openQuestion } from './TasksKanban';
 import { dismissAllAtOnce, type DismissAllResult } from './askMeBulk';
 import { chosenLine, rawChosen } from './humanQuestion';
 import { askLabels } from '@shared/askOptions';
-import { answerRecipient, type AnswerRoster } from '@shared/askMeBadge';
+import { answerRecipient, godGetsCopy, type AnswerRoster } from '@shared/askMeBadge';
 
 /** The card's humanQA with the open entry answered, for the caller's own view.
  *  `open` is matched by identity only: a text match could mark another entry. */
@@ -58,10 +58,18 @@ export function saveDismissal(task: HiveTask, open: HumanQA, now = new Date().to
   return window.cth.hiveAnswerQuestion(task.id, askRef(task, open), { dismissedAt: now });
 }
 
+interface AskNotice { to: string; act: 'inform'; subject: string; body: string }
+
+/** The last words of the god's copy of a notice (godGetsCopy): who has it. */
+function copyLine(temp: string): string {
+  return `Also sent to ${temp}, the temp on this card; act on it only if that temp ends without doing so.`;
+}
+
 /** The message that carries the answer to the agent that asked (or the god)
  *  so it picks the answer up and unblocks the card. `chosen`: the options
- *  picked, as the card showed them (humanQuestion.ts). */
-export function answerNotice(task: HiveTask, open: HumanQA, text: string, chosen?: number[], to = 'god'): { to: string; act: 'inform'; subject: string; body: string } {
+ *  picked, as the card showed them (humanQuestion.ts). `temp`: this is the
+ *  god's copy of what that temp was sent. */
+export function answerNotice(task: HiveTask, open: HumanQA, text: string, chosen?: number[], to = 'god', temp?: string): AskNotice {
   const chose = chosenLine(open, chosen);
   return {
     to,
@@ -72,7 +80,7 @@ export function answerNotice(task: HiveTask, open: HumanQA, text: string, chosen
       `Q: ${open.q}`,
       ...(chose ? [chose] : []),
       `A: ${text}`,
-      'The answer is also recorded in the card\'s humanQA. Act on it, unblock the card, and continue the work.'
+      `The answer is also recorded in the card's humanQA. ${temp ? copyLine(temp) : 'Act on it, unblock the card, and continue the work.'}`
     ].join('\n')
   };
 }
@@ -104,16 +112,26 @@ export async function answerOpenQuestion(task: HiveTask, text: string, chosen?: 
  *  The asker is read from `task` as the caller had it, before the answer was
  *  written. */
 export async function sendAnswerNotice(task: HiveTask, open: HumanQA, text: string, chosen?: number[]): Promise<void> {
+  await sendNotices(task, 'answer', (to, temp) => answerNotice(task, open, text, chosen, to, temp));
+}
+
+/** Send a notice to the agent that asked and, when that is a temp with no
+ *  `from` (godGetsCopy), its copy to the god. Each is sent on its own, so one
+ *  that fails does not hold back the other. */
+async function sendNotices(task: HiveTask, what: 'answer' | 'decline', notice: (to: string, temp?: string) => AskNotice): Promise<void> {
   let roster: AnswerRoster | null = null;
   try { roster = await window.cth.hiveRegistry(); } catch { /* unread: the god hears it */ }
   const to = answerRecipient(task, roster);
-  try { await window.cth.hiveSend(answerNotice(task, open, text, chosen, to), 'human'); }
-  catch (e) { console.error(`[askme] the answer on ${task.id} is saved, but the notice to ${to} failed:`, e); }
+  for (const msg of godGetsCopy(task, to) ? [notice(to), notice('god', to)] : [notice(to)]) {
+    try { await window.cth.hiveSend(msg, 'human'); }
+    catch (e) { console.error(`[askme] the ${what} on ${task.id} is saved, but the notice to ${msg.to} failed:`, e); }
+  }
 }
 
 /** The message that tells the agent that asked its question was declined, with
- *  the person's reason (Decline is the dismissal plus this notice). */
-export function declineNotice(task: HiveTask, open: HumanQA, reason: string, to = 'god'): { to: string; act: 'inform'; subject: string; body: string } {
+ *  the person's reason (Decline is the dismissal plus this notice). `temp`: as
+ *  in answerNotice. */
+export function declineNotice(task: HiveTask, open: HumanQA, reason: string, to = 'god', temp?: string): AskNotice {
   return {
     to,
     act: 'inform',
@@ -122,7 +140,7 @@ export function declineNotice(task: HiveTask, open: HumanQA, reason: string, to 
       `The human declined the open question on task ${task.id} ("${task.title}"):`,
       `Q: ${open.q}`,
       `Reason: ${reason}`,
-      'The question is closed on the card\'s humanQA (dismissedAt). Do not wait for an answer: act on the reason and continue the work.'
+      `The question is closed on the card's humanQA (dismissedAt). ${temp ? copyLine(temp) : 'Do not wait for an answer: act on the reason and continue the work.'}`
     ].join('\n')
   };
 }
@@ -138,11 +156,7 @@ export async function declineOpenQuestion(task: HiveTask, reason: string): Promi
   if (!why) return 'failed';
   const result = await saveDismissal(task, open);
   if (!result.ok) return result.error === 'gone' ? 'gone' : 'failed';
-  let roster: AnswerRoster | null = null;
-  try { roster = await window.cth.hiveRegistry(); } catch { /* unread: the god hears it */ }
-  const to = answerRecipient(task, roster);
-  try { await window.cth.hiveSend(declineNotice(task, open, why, to), 'human'); }
-  catch (e) { console.error(`[askme] the decline on ${task.id} is saved, but the notice to ${to} failed:`, e); }
+  await sendNotices(task, 'decline', (to, temp) => declineNotice(task, open, why, to, temp));
   return 'sent';
 }
 
