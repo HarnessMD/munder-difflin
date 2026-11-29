@@ -66,7 +66,12 @@ jobs:
           ACTOR: ${{ github.actor }}
         run: |
           set -euo pipefail
-          perm=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq .permission 2>/dev/null || echo none)
+          # If the API refuses, fail this job so the run shows red in the
+          # Actions tab, rather than skipping quietly as if access were missing.
+          if ! perm=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq .permission); then
+            echo "::error::Could not read the access of $ACTOR from the GitHub API (error above), so no review was started."
+            exit 1
+          fi
           case "$perm" in
             admin|maintain|write) allowed=true ;;
             *) allowed=false ;;
@@ -154,14 +159,16 @@ jobs:
             echo "model=$model"
           } >> "$GITHUB_OUTPUT"
 
+      # Both actions are pinned to a full commit, as the job holds the Copilot
+      # token. To bump: take the commit a newer release tag points to.
       - name: check out the base the change goes into
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ steps.pr.outputs.base }}
           persist-credentials: false
           fetch-depth: 1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
@@ -213,6 +220,13 @@ jobs:
             echo "The review text held the Copilot token, so it was not posted. Rotate the token." | tee "$RUNNER_TEMP/why.txt" >&2
             exit 1
           fi
+          # The review is model output shaped by the diff, so a hostile pull
+          # request could make it @mention people. Outside code fences, put a
+          # zero-width space after each @ that starts a name: it still reads
+          # as @name but notifies no one.
+          perl -CSD -pe 'if (/^\s*(```|~~~)/) { $f = !$f; next } s/(?<![\w`\/.\@-])\@(?=[A-Za-z0-9])/\@\x{200B}/g unless $f' \
+            "$DIR/review.md" > "$DIR/review.safe.md"
+          mv "$DIR/review.safe.md" "$DIR/review.md"
 
       - name: post the review
         env:
