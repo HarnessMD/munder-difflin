@@ -352,8 +352,6 @@ jobs:
             echo "## What Copilot says it changed"
             echo
             cat "$DIR/summary.md"
-            echo
-            echo "<sub>[Run]($RUN_URL). Billed to the Copilot plan behind this repository's COPILOT_GITHUB_TOKEN.</sub>"
           } > "$DIR/pr.md"
           title=$(cat "$DIR/title.txt")
           url=$(gh pr create --repo "$REPO" --base "$BASE" --head "$BRANCH" --draft \
@@ -372,8 +370,6 @@ jobs:
             echo "Copilot made no change for this issue. What it said:"
             echo
             cat "$DIR/summary.md"
-            echo
-            echo "<sub>[Run]($RUN_URL).</sub>"
           } > "$DIR/comment.md"
           gh issue comment "$ISSUE" --repo "$REPO" --body-file "$DIR/comment.md"
 
