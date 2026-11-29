@@ -59,7 +59,7 @@ jobs:
     if: >-
       (github.event_name == 'issue_comment'
         && github.event.issue.pull_request
-        && startsWith(github.event.comment.body, '/copilot-review'))
+        && contains(github.event.comment.body, '/copilot-review'))
       || (github.event_name == 'pull_request' && github.event.label.name == 'copilot-review')
       || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -76,11 +76,15 @@ jobs:
           REPO: ${{ github.repository }}
           ACTOR: ${{ github.actor }}
           COMMENT: ${{ github.event.comment.body }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          # The job's `if` only checks the comment starts with the command, so
-          # `/copilot-reviewer` would pass it. Ask for the exact word.
-          if [ -n "${COMMENT:-}" ]; then
+          # The job's `if` only checks that the comment mentions the command.
+          # Here it must be the first word, after any spaces or blank lines, so
+          # `/copilot-reviewer` or a quote of the command later on does not count.
+          if [ "$EVENT" = "issue_comment" ]; then
+            COMMENT="${COMMENT:-}"
+            COMMENT="${COMMENT#"${COMMENT%%[![:space:]]*}"}"
             first_line="${COMMENT%%$'\n'*}"
             first=""
             read -r first _ <<< "${first_line%$'\r'}" || true
@@ -172,8 +176,10 @@ jobs:
           model="${MODEL_INPUT:-}"
           effort="${EFFORT_INPUT:-}"
           if [ "$effort" = "default" ]; then effort=""; fi
-          first_line="${COMMENT:-}"
-          first_line="${first_line%%$'\n'*}"
+          # Ignore spaces and blank lines before the command.
+          COMMENT="${COMMENT:-}"
+          COMMENT="${COMMENT#"${COMMENT%%[![:space:]]*}"}"
+          first_line="${COMMENT%%$'\n'*}"
           words=()
           read -r -a words <<< "${first_line%$'\r'}" || true
           for word in "${words[@]:1}"; do
@@ -286,8 +292,6 @@ jobs:
             fi
             echo
             cat "$DIR/review.md"
-            echo
-            echo "<sub>[Run]($RUN_URL). Billed to the Copilot plan behind this repository's COPILOT_GITHUB_TOKEN.</sub>"
           } > "$DIR/comment.md"
           gh pr comment "$PR" --repo "$REPO" --body-file "$DIR/comment.md"
 

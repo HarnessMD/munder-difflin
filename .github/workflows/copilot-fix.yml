@@ -60,7 +60,7 @@ jobs:
     if: >-
       (github.event_name == 'issue_comment'
         && !github.event.issue.pull_request
-        && startsWith(github.event.comment.body, '/copilot-fix'))
+        && contains(github.event.comment.body, '/copilot-fix'))
       || (github.event_name == 'issues' && github.event.label.name == 'copilot-fix')
       || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -77,9 +77,14 @@ jobs:
           REPO: ${{ github.repository }}
           ACTOR: ${{ github.actor }}
           COMMENT: ${{ github.event.comment.body }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if [ -n "${COMMENT:-}" ]; then
+          # The job's `if` only checks that the comment mentions the command.
+          # Here it must be the first word, after any spaces or blank lines.
+          if [ "$EVENT" = "issue_comment" ]; then
+            COMMENT="${COMMENT:-}"
+            COMMENT="${COMMENT#"${COMMENT%%[![:space:]]*}"}"
             first_line="${COMMENT%%$'\n'*}"
             first=""
             read -r first _ <<< "${first_line%$'\r'}" || true
@@ -167,8 +172,10 @@ jobs:
           model="${MODEL_INPUT:-}"
           effort="${EFFORT_INPUT:-}"
           if [ "$effort" = "default" ]; then effort=""; fi
-          first_line="${COMMENT:-}"
-          first_line="${first_line%%$'\n'*}"
+          # Ignore spaces and blank lines before the command.
+          COMMENT="${COMMENT:-}"
+          COMMENT="${COMMENT#"${COMMENT%%[![:space:]]*}"}"
+          first_line="${COMMENT%%$'\n'*}"
           words=()
           read -r -a words <<< "${first_line%$'\r'}" || true
           for word in "${words[@]:1}"; do
@@ -345,8 +352,6 @@ jobs:
             echo "## What Copilot says it changed"
             echo
             cat "$DIR/summary.md"
-            echo
-            echo "<sub>[Run]($RUN_URL). Billed to the Copilot plan behind this repository's COPILOT_GITHUB_TOKEN.</sub>"
           } > "$DIR/pr.md"
           title=$(cat "$DIR/title.txt")
           url=$(gh pr create --repo "$REPO" --base "$BASE" --head "$BRANCH" --draft \
@@ -365,8 +370,6 @@ jobs:
             echo "Copilot made no change for this issue. What it said:"
             echo
             cat "$DIR/summary.md"
-            echo
-            echo "<sub>[Run]($RUN_URL).</sub>"
           } > "$DIR/comment.md"
           gh issue comment "$ISSUE" --repo "$REPO" --body-file "$DIR/comment.md"
 
