@@ -1,7 +1,12 @@
 # Copilot review on demand. A maintainer comments `/copilot-review` on a pull
-# request (a model name may follow: `/copilot-review claude-haiku-4.5`), adds the
-# `copilot-review` label, or runs this workflow by hand with a pull request
-# number. Copilot CLI reviews the change and posts what it found as a comment.
+# request, adds the `copilot-review` label, or runs this workflow by hand with a
+# pull request number. Copilot CLI reviews the change and posts what it found as
+# a comment.
+#
+# MODEL AND EFFORT: a model id, an effort, or both may follow the command, in
+# any order: `/copilot-review claude-opus-5.5 high`, `/copilot-review low`.
+# Effort is one of low, medium, high, xhigh, max. Leave either out for Copilot's
+# default. A run by hand has a field for each.
 #
 # WHO PAYS: Copilot CLI signs in with the repository secret COPILOT_GITHUB_TOKEN,
 # a fine-grained personal access token whose only permission is "Copilot
@@ -37,9 +42,15 @@ on:
         required: true
         type: number
       model:
-        description: Copilot model (leave empty for the default)
+        description: Copilot model id, for example claude-opus-5.5 (leave empty for the default)
         required: false
         type: string
+      effort:
+        description: Reasoning effort
+        required: false
+        type: choice
+        default: default
+        options: [default, low, medium, high, xhigh, max]
 
 permissions: {}
 
@@ -64,8 +75,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           ACTOR: ${{ github.actor }}
+          COMMENT: ${{ github.event.comment.body }}
         run: |
           set -euo pipefail
+          # The job's `if` only checks the comment starts with the command, so
+          # `/copilot-reviewer` would pass it. Ask for the exact word.
+          if [ -n "${COMMENT:-}" ]; then
+            first_line="${COMMENT%%$'\n'*}"
+            first=""
+            read -r first _ <<< "${first_line%$'\r'}" || true
+            if [ "$first" != "/copilot-review" ]; then
+              echo "The comment starts with $first, not /copilot-review."
+              echo "allowed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           # If the API refuses, fail this job so the run shows red in the
           # Actions tab, rather than skipping quietly as if access were missing.
           if ! perm=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq .permission); then
@@ -123,6 +147,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           COMMENT: ${{ github.event.comment.body }}
           MODEL_INPUT: ${{ inputs.model }}
+          EFFORT_INPUT: ${{ inputs.effort }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/review"
@@ -142,17 +167,28 @@ jobs:
           else
             cp "$dir/full.diff" "$dir/pr.diff"
           fi
-          # A model may follow the command on its first line: `/copilot-review claude-haiku-4.5`.
+          # A model id, an effort, or both may follow the command on its first
+          # line, in any order: `/copilot-review claude-opus-5.5 high`.
           model="${MODEL_INPUT:-}"
-          if [ -z "$model" ] && [ -n "${COMMENT:-}" ]; then
-            model=$(printf '%s\n' "$COMMENT" | head -1 | awk '{print $2}')
-          fi
+          effort="${EFFORT_INPUT:-}"
+          if [ "$effort" = "default" ]; then effort=""; fi
+          first_line="${COMMENT:-}"
+          first_line="${first_line%%$'\n'*}"
+          words=()
+          read -r -a words <<< "${first_line%$'\r'}" || true
+          for word in "${words[@]:1}"; do
+            case "$word" in
+              low|medium|high|xhigh|max) if [ -z "$effort" ]; then effort="$word"; fi ;;
+              *) if [ -z "$model" ]; then model="$word"; fi ;;
+            esac
+          done
           if [ -n "$model" ] && ! printf '%s' "$model" | grep -Eq '^[A-Za-z0-9._-]{1,64}$'; then
-            echo "Not a model name, using the default: $model"
+            echo "Not a model id, using the default: $model"
             model=""
           fi
           {
             echo "dir=$dir"
+            echo "effort=$effort"
             echo "base=$(jq -r .baseRefOid "$dir/pr.json")"
             echo "head=$(jq -r .headRefOid "$dir/pr.json")"
             echo "truncated=$truncated"
@@ -178,7 +214,7 @@ jobs:
       # (no -N suffix) that is at least two weeks old, put it in COPILOT_CLI_VERSION
       # below, and check that `copilot --help` still lists every flag the review
       # step uses (-p, -s, --no-ask-user, --no-auto-update, --add-dir,
-      # --allow-tool, --deny-tool, --model).
+      # --allow-tool, --deny-tool, --model, --reasoning-effort).
       - name: install Copilot CLI
         env:
           COPILOT_CLI_VERSION: 1.0.112
@@ -190,6 +226,7 @@ jobs:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           DIR: ${{ steps.pr.outputs.dir }}
           MODEL: ${{ steps.pr.outputs.model }}
+          EFFORT: ${{ steps.pr.outputs.effort }}
           TRUNCATED: ${{ steps.pr.outputs.truncated }}
         run: |
           set -euo pipefail
@@ -203,13 +240,14 @@ jobs:
           @$DIR/pr.diff
 
           Report only real problems: bugs, crashes, security holes, data loss, wrong behaviour, error handling that matters, and tests that no longer test what they claim. For each one give the file and line, what goes wrong, and a concrete case that shows it, most serious first. Skip style and naming unless they cause a bug. If nothing is worth fixing, say so in one line. Write GitHub Markdown, at most 600 words, with no preamble."
-          model_flag=()
-          if [ -n "$MODEL" ]; then model_flag=(--model="$MODEL"); fi
+          choice=()
+          if [ -n "$MODEL" ]; then choice+=(--model="$MODEL"); fi
+          if [ -n "$EFFORT" ]; then choice+=(--reasoning-effort="$EFFORT"); fi
           copilot -p "$prompt" -s --no-ask-user --no-auto-update \
             --add-dir "$DIR" \
             --allow-tool='read' \
-            --deny-tool='shell' --deny-tool='write' --deny-tool='url' --deny-tool='memory' \
-            "${model_flag[@]}" > "$DIR/review.md"
+            --deny-tool='shell,write,url,memory' \
+            "${choice[@]}" > "$DIR/review.md"
           if [ ! -s "$DIR/review.md" ]; then
             echo "Copilot returned an empty review." | tee "$RUNNER_TEMP/why.txt" >&2
             exit 1
@@ -233,6 +271,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DIR: ${{ steps.pr.outputs.dir }}
           MODEL: ${{ steps.pr.outputs.model }}
+          EFFORT: ${{ steps.pr.outputs.effort }}
           HEAD_SHA: ${{ steps.pr.outputs.head }}
           TRUNCATED: ${{ steps.pr.outputs.truncated }}
         run: |
@@ -240,7 +279,7 @@ jobs:
           {
             echo "### Copilot review"
             echo
-            echo "Asked by @$ASKED_BY. Model: ${MODEL:-default}. Head: \`${HEAD_SHA:0:9}\`."
+            echo "Asked by @$ASKED_BY. Model: ${MODEL:-default}. Effort: ${EFFORT:-default}. Head: \`${HEAD_SHA:0:9}\`."
             if [ "$TRUNCATED" = "1" ]; then
               echo
               echo "> The diff was over $MAX_DIFF_BYTES bytes, so Copilot saw only its first part."
