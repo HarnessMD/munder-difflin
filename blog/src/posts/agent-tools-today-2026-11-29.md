@@ -38,7 +38,7 @@ Agent tools today, 29 Nov 2026: a preliminary study of whether task framing chan
 
 ## Top rising repo
 
-1. **Claude-BugHunter.** It was in the 27 Nov brief. A commit on 28 Nov at 22:47 UTC fixes three scope checks that failed open: a host written as `adm%69n.example.com` "dodged the admin.example.com deny yet the request went to admin". 1,367 stars in a day on GitHub trending on 29 Nov, 27,494 in total; MIT. [Source](https://github.com/elementalsouls/Claude-BugHunter/commit/f84b3a4d4944350f3428d31e2366ea29cea78db4)
+1. **Claude-BugHunter.** It was in the 27 Nov brief. A commit on 28 Nov at 22:47 UTC fixes three scope checks that failed open: a host written as `adm%69n.example.com` "dodged the `admin.example.com` deny yet the request went to admin". 1,367 stars in a day on GitHub trending on 29 Nov, 27,494 in total; MIT. [Source](https://github.com/elementalsouls/Claude-BugHunter/commit/f84b3a4d4944350f3428d31e2366ea29cea78db4)
 
 Stars can rise for reasons other than use: names to watch, not picks.
 
