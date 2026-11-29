@@ -7086,5 +7086,16 @@
       "prompt": "Title card: the hero scene in assets/media/bgsub-remove-background/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "agent-tools-today-2026-11-29": {
+    "inline": {},
+    "title": "Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth's Moratorium",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-11-29/hero.png",
+      "alt": "Title card on white. A yellow pill reading Daily brief, the title Agent Tools Today, 29 Nov 2026, the line Claude Code, GGUF, Knuth, and a Checked 29 Nov line, beside a small blue beam with three lilac bells, the first one mint.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-11-29/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
