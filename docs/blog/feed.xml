@@ -4,9 +4,25 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-11-29T00:00:00.000Z</updated>
+  <updated>2026-11-30T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>How to clean up a noisy recording free with Adobe Enhance Speech</title>
+    <link href="https://munderdiffl.in/blog/adobe-enhance-speech-free/" />
+    <id>https://munderdiffl.in/blog/adobe-enhance-speech-free/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Enhance Speech in Adobe Podcast cleans up a noisy voice recording for free. The steps, the free limits, the file types and what each message means.</summary>
+  </entry>
+  <entry>
+    <title>How to remove a person from a photo with Magic Eraser, free</title>
+    <link href="https://munderdiffl.in/blog/magic-eraser-google-photos/" />
+    <id>https://munderdiffl.in/blog/magic-eraser-google-photos/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</summary>
+  </entry>
   <entry>
     <title>Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</title>
     <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
@@ -470,21 +486,5 @@
     <published>2026-11-19T00:00:00.000Z</published>
     <updated>2026-11-19T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>A GTA 6 content creator kit: PS5 and Xbox capture settings, YouTube thumbnail and banner sizes, spoiler free titles and an agent team&#39;s posting plan.</summary>
-  </entry>
-  <entry>
-    <title>GTA 6 Day Off Work? Skip the Excuse, Let AI Agents Prep Your Queue</title>
-    <link href="https://munderdiffl.in/blog/gta-6-day-off-work/" />
-    <id>https://munderdiffl.in/blog/gta-6-day-off-work/</id>
-    <published>2026-11-19T00:00:00.000Z</published>
-    <updated>2026-11-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Want a GTA 6 day off work? Skip the excuse: what a good leave request says, a short template, and AI agents that keep work moving while you play.</summary>
-  </entry>
-  <entry>
-    <title>GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/gta-6-discord-server/" />
-    <id>https://munderdiffl.in/blog/gta-6-discord-server/</id>
-    <published>2026-11-19T00:00:00.000Z</published>
-    <updated>2026-11-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Set up a GTA 6 Discord server from Discord&#39;s own help pages: a spoiler channel, AutoMod, onboarding, a mod rota, and AI agents that draft for you to approve.</summary>
   </entry>
 </feed>
