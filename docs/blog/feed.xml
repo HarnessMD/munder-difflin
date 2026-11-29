@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
+    <id>https://munderdiffl.in/blog/advent-of-code-2026-prep/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-11-29T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Advent of Code 2026 starts Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a Day 1 checklist to copy.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-29/" />
     <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-29/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-19T00:00:00.000Z</published>
     <updated>2026-11-19T00:00:00.000Z</updated><category term="Guides" />
     <summary>Set up a GTA 6 Discord server from Discord&#39;s own help pages: a spoiler channel, AutoMod, onboarding, a mod rota, and AI agents that draft for you to approve.</summary>
-  </entry>
-  <entry>
-    <title>GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</title>
-    <link href="https://munderdiffl.in/blog/gta-6-download-size/" />
-    <id>https://munderdiffl.in/blog/gta-6-download-size/</id>
-    <published>2026-11-19T00:00:00.000Z</published>
-    <updated>2026-11-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>GTA 6 download size is up to 212 GB on PS5 and Xbox Series X|S. The free space you need, download times at common speeds, and what to delete first.</summary>
   </entry>
 </feed>
