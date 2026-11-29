@@ -7086,5 +7086,16 @@
       "prompt": "Title card: the hero scene in assets/media/bgsub-remove-background/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "advent-of-code-2026-prep": {
+    "inline": {},
+    "title": "Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/advent-of-code-2026-prep/hero.png",
+      "alt": "Title card on white. A yellow pill reading Use Cases, the title Advent of Code 2026, the line Get your repo, alarm and team leaderboard ready, and two cards: a mint card reading Day 1 opens at 05:00 UTC under a small blue puzzle box, and a lilac card reading Puzzle text and inputs stay out of public repos under a small sky ribbon.",
+      "prompt": "Title card: the hero scene in assets/media/advent-of-code-2026-prep/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

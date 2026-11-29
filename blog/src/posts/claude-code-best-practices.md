@@ -39,7 +39,7 @@ Give Claude a check it can run: tests, a build, or a screenshot to compare. Anth
 write a validateEmail function. example test cases: user@example.com is true, invalid is false, user@.com is false. run the tests after implementing
 ```
 
-For harder gates, the same page lists a `/goal` condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success.
+For harder gates, the same page lists a `/goal` condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success. The same habit of checking against a known example first carries over to December puzzles, where our [Advent of Code 2026 prep](/blog/advent-of-code-2026-prep/) keeps every puzzle with you and hands agents only the chores around them.
 
 <figure class="mg" data-scene="sieve"><img src="/blog/assets/media/claude-code-best-practices/sieve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round sieve shakes over a tray. Fine sand falls through, while three pebbles marked failing test, build error and eslint stay caught in the mesh."><figcaption>A check catches the bad pebbles before you do. Anthropic's best practices page, checked 15 Oct 2026.</figcaption></figure>
 
