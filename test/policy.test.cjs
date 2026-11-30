@@ -983,3 +983,11 @@ test('F2. a path typed in another case is judged in the case it has on disk', (t
   assert.equal(e.evaluate(pre('Write', { file_path: path.join(root, 'HOME', '.SSH', 'known_hosts') })).ruleId, 'ssh');
   assert.equal(e.evaluate({ ...pre('Bash', { command: `echo x > ${root}/home/.Ssh/k` }), cwd: root }).ruleId, 'ssh');
 });
+
+test('G2. on Windows the on-disk case is taken, but a subst or mapped drive keeps its letter', () => {
+  const { windowsReal } = loadTs('src/main/shell.ts');
+  assert.equal(windowsReal('C:\\Users\\ME\\.SSH\\k', 'C:\\Users\\me\\.ssh\\k'), 'C:\\Users\\me\\.ssh\\k', 'the case fix');
+  assert.equal(windowsReal('Z:\\work\\docs', 'C:\\real\\work\\docs'), 'Z:\\work\\docs', 'a subst drive keeps Z:');
+  assert.equal(windowsReal('Z:\\work\\docs', '\\\\server\\share\\work\\docs'), 'Z:\\work\\docs', 'a mapped drive keeps Z:');
+  assert.ok(globToRegExp('Z:/work/**').test(winAbs(windowsReal('Z:\\work\\docs\\a.md', '\\\\server\\share\\work\\docs\\a.md'))));
+});

@@ -568,7 +568,7 @@ export function absoluteWith(api: typeof posix, p: string, cwd: string): string 
   for (let i = 0; i < 64; i++) {
     // .native, not the JS walk: on a disk that ignores case (APFS, NTFS by default) it
     // returns the case on disk, so `/USERS/me/.SSH/k` is judged as `/Users/me/.ssh/k`.
-    try { probe = realpathSync.native(probe); break; } catch { /* does not exist yet */ }
+    try { probe = onDisk(probe, windows); break; } catch { /* does not exist yet */ }
     const parent = api.dirname(probe);
     if (parent === probe) break;
     parts.unshift(api.basename(probe));
@@ -577,6 +577,22 @@ export function absoluteWith(api: typeof posix, p: string, cwd: string): string 
   abs = parts.length ? api.resolve(probe, ...parts) : probe;
   const fwd = windows ? abs.replace(/\\/g, '/').replace(/^[a-z]:/, (d) => d.toUpperCase()) : abs;
   return trailing && !fwd.endsWith('/') ? fwd + '/' : fwd;
+}
+
+/** An existing path as the disk spells it. Throws when it does not exist. */
+function onDisk(p: string, windows: boolean): string {
+  const native = realpathSync.native(p);
+  return windows ? windowsReal(realpathSync(p), native) : native;
+}
+
+/**
+ * On Windows, .native also turns a subst or mapped drive into its target (`Z:\x` into
+ * `C:\real\x` or `\\server\share\x`), which a rule written against `Z:/` never matches.
+ * So its answer is taken only when it is the JS walk's answer in another case: the case
+ * fix, and nothing more. The JS walk leaves drive letters as they are.
+ */
+export function windowsReal(js: string, native: string): string {
+  return js.toLowerCase() === native.toLowerCase() ? native : js;
 }
 
 /** Git Bash (MSYS) writes the C: drive as `/c/`: `/c/work/x` is `C:/work/x`. */
