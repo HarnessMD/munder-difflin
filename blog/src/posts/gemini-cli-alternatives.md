@@ -28,7 +28,7 @@ Our view: Antigravity CLI is the first Gemini CLI alternative to try, because Go
 
 ## What is Gemini CLI, and what does it cost now?
 
-Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys".
+Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys". Our [Gemini CLI explainer](/blog/what-is-gemini-cli/) covers what it does day to day.
 
 [Google's announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) of 19 May 2026 set that date and said Gemini CLI "will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys." Stable [v0.67.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0) shipped on 4 Nov 2026.
 
