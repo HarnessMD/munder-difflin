@@ -153,7 +153,7 @@ Its [README](https://github.com/HarnessMD/munder-difflin), read 29 Nov 2026, lis
 
 [harnessmd.com](https://harnessmd.com), read 29 Nov 2026, adds "Close your laptop and a Cloud Office keeps going" and "The free plan lets you use Pro features up to a monthly allowance of work tokens."
 
-We are not connected to Advent of Code; we just like December. More teams: [every agent on our floor](/blog/ai-agent-use-cases-our-office/).
+We are not connected to Advent of Code; we just like December. More teams: [every agent on our floor](/blog/ai-agent-use-cases-our-office/). For AWS re:Invent, meet our [re:Invent digest team](/blog/aws-reinvent-2026-agent-team/).
 
 Get [Munder Difflin](https://harnessmd.com/download) before Tuesday and let the Calendar Keeper set your Day 1 alarm.
 
