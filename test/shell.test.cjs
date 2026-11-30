@@ -640,3 +640,35 @@ test('F3. find -exec runs its command, and -exec sh -c runs its script', () => w
   assert.ok(writes('find /x -execdir sh -c \'echo y > "$1"\' _ {} \;').includes('/x/'), '$1 is the path find hands over');
   assert.deepEqual(writes('find /x -exec grep -l a {} +'), [], 'a reader still writes nothing');
 }));
+
+// --- Dwight's second review: G1 and G3 ------------------------------------------
+
+test('G1. "$@" and $* are the operands, one word each, never one path with a space', () => withHome(() => {
+  for (const cmd of [
+    `sh -c 'rm -rf "$@"' _ /tmp/ok ~`,
+    `sh -c 'rm -rf $@' _ /tmp/ok ~`,
+    `sh -c 'rm -rf "\${@}"' _ /tmp/ok ~`,
+    `sh -c 'rm -rf $*' _ /tmp/ok ~`,
+  ]) {
+    const w = writes(cmd);
+    assert.ok(w.includes('/example'), `${cmd}: the home folder is seen (${JSON.stringify(w)})`);
+    assert.equal(w.some((x) => x.includes(' ')), false, `${cmd}: no joined path`);
+  }
+}));
+
+test('G1b. "$@" inside a larger word is not guessed: it is reported', () => {
+  const [c] = effectiveCommands(`sh -c 'touch "$@"/x' _ /a /b`, '/work');
+  assert.ok(c.unresolved.some((u) => u.code === 'unexpanded_variable' && u.detail === '@'), JSON.stringify(c.unresolved));
+  assert.equal(c.writes.some((x) => x.includes('/a /b')), false);
+});
+
+test('G1c. with no operands "$@" binds nothing, and a quoted one is text', () => {
+  assert.deepEqual(texts(`sh -c 'echo "$@"' _`), ['echo $@']);
+  assert.deepEqual(texts(`sh -c "echo '\\$@'" _ a b`), ['echo $@']);
+});
+
+test('G3. -c in a flag cluster (-ec, -euc, -xc) still runs its script', () => withHome(() => {
+  for (const cmd of [`bash -ec 'rm -rf ~'`, `bash -euc 'rm -rf ~'`, `sh -xc 'rm -rf ~'`, `bash -lc 'rm -rf ~'`]) {
+    assert.deepEqual(writes(cmd), ['/example'], cmd);
+  }
+}));

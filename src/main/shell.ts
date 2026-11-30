@@ -299,6 +299,8 @@ function resolveEcho(src: string): string {
  * in their place.
  */
 const LIT_DOLLAR = '\uE000';
+/** The env key for `sh -c`'s operands ("$@"), NUL-separated. Not a name a script can write. */
+const POSITIONAL = '\u0000@';
 const LIT_TILDE = '\uE001';
 const literal = (s: string): string => s.replace(/\$/g, LIT_DOLLAR).replace(/~/g, LIT_TILDE);
 const unliteral = (s: string): string => s.replace(/\uE000/g, '$').replace(/\uE001/g, '~');
@@ -525,7 +527,7 @@ const SKIP_FIRST_OPERAND = new Set(['chmod', 'chown', 'chgrp']);
  *  are left as written: an unset variable silently becoming '' would turn
  *  `rm -rf "$DIR"/x` into a different path than the one the rule should judge. */
 function expand(word: string, env: Map<string, string>): string {
-  let out = word.replace(/\$\{(\w+|[@*])\}|\$(\w+|[@*])/g, (m, a, b) => {
+  let out = word.replace(/\$\{(\w+)\}|\$(\w+)/g, (m, a, b) => {
     const name = a ?? b;
     const v = env.get(name) ?? (AMBIENT.includes(name) ? process.env[name] : undefined);
     return v === undefined ? m : v;
@@ -631,6 +633,7 @@ function simple(toks: Tok[], ctx: Ctx): void {
   const redirects: string[] = [];
   let herestring: string | null = null;
   const subs: string[] = [];
+  const hiddenHere: Unresolved[] = [];
   let leading = true;
 
   for (let i = 0; i < toks.length; i++) {
@@ -651,6 +654,14 @@ function simple(toks: Tok[], ctx: Ctx): void {
       if (!t.subs.length) ctx.env.set(t.v.slice(0, eq), expand(t.v.slice(eq + 1), ctx.env));
       continue;
     }
+    const positional = ctx.env.get(POSITIONAL);
+    if (positional !== undefined && /\$(?:\{[@*]\}|[@*])/.test(t.v)) {
+      // `"$@"` and `$*` as a whole word are the script's operands, each its own word, as
+      // Bash splits them: `rm -rf "$@"` with `/tmp/ok ~` removes both, not one path with
+      // a space in it. Inside a larger word (`"$@"/x`) we do not guess: say so instead.
+      if (/^\$(?:\{[@*]\}|[@*])$/.test(t.v)) { leading = false; argv.push(...positional.split('\u0000')); continue; }
+      hiddenHere.push({ code: 'unexpanded_variable', detail: '@' });
+    }
     const w = expand(t.v, ctx.env);
     if (leading && !argv.length && KEYWORDS.has(w)) continue; // `do mempalace sync` → `mempalace sync`
     leading = false;
@@ -662,7 +673,7 @@ function simple(toks: Tok[], ctx: Ctx): void {
   // …and the OUTER word is that command's output, which we do not have. resolveEcho
   // has already handled the one case we can compute, so anything left here is a real
   // blind spot: `$(cat which) sync` is a command whose name we never learn.
-  const hidden: Unresolved[] = subs.map((x) => ({ code: 'substitution_output', detail: programOf(x) }));
+  const hidden: Unresolved[] = [...subs.map((x): Unresolved => ({ code: 'substitution_output', detail: programOf(x) })), ...hiddenHere];
 
   if (!argv.length) {
     if (redirects.length) record(ctx, [], redirects, hidden);
@@ -751,7 +762,8 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
   const raw = basename(head);
   const base = BASENAME_ALIAS[raw] ?? raw;
   if (SHELL_DASH_C.has(base)) {
-    const ci = argv.findIndex((a, k) => k > 0 && (a === '-c' || a === '-lc' || a === '-cl'));
+    // `-c` alone or in a cluster: -lc, -ec, -euc, -xc all take the next word as the script.
+    const ci = argv.findIndex((a, k) => k > 0 && /^-[a-zA-Z]*c[a-zA-Z]*$/.test(a));
     if (ci !== -1 && argv[ci + 1] !== undefined) {
       // The words after the script are its $0, $1, … and "$@": `find d -exec sh -c
       // 'rm "$@"' _ {} +` removes what find hands it, not a file called `$@`. The child
@@ -759,8 +771,9 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
       const env = new Map(ctx.env);
       const args = argv.slice(ci + 2);
       args.slice(0, 10).forEach((a, k) => env.set(String(k), a));
-      // With no operands "$@" is no word at all in Bash; an empty one here would be the cwd.
-      if (args.length > 1) { env.set('@', args.slice(1).join(' ')); env.set('*', args.slice(1).join(' ')); }
+      // The operands themselves, one per word: simple() spreads `"$@"` into them. With
+      // none, "$@" is no word at all in Bash, so nothing is bound and it stays as written.
+      if (args.length > 1) env.set(POSITIONAL, args.slice(1).join('\u0000'));
       walk(prepare(argv[ci + 1]), { ...deeper, env });
       return;
     }
