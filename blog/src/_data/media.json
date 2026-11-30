@@ -7185,5 +7185,16 @@
       "prompt": "Title card: the hero scene in assets/media/aws-quick-alternatives/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "what-is-kiro": {
+    "inline": {},
+    "title": "What Is Kiro? AWS's Agentic IDE, CLI and Plans, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-kiro/hero.png",
+      "alt": "Title card on white. The title What is Kiro? over a yellow underline, the line Built and run by AWS, and two soft white pills with lilac shadows reading Kiro Free, $0 per month, 50 credits and Kiro CLI 3.6.2, dated 25 Nov 2026, beside three soft white sheets with mint checks and a sky roll, a blue box with a lilac spring and a mint flag, and a yellow purse of soft white coins.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-kiro/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
