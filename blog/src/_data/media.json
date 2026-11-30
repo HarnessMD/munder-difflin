@@ -7130,5 +7130,38 @@
       "prompt": "Title card: the hero scene in assets/media/magic-eraser-google-photos/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "agent-tools-today-2026-11-30": {
+    "inline": {},
+    "title": "Agent Tools Today, 30 Nov 2026: Antigravity Custom Agent Quota, Vibe Kanban v0.1.47 and a Dwarf Planet Candidate",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-11-30/hero.png",
+      "alt": "Title card on white. A yellow pill reading Daily brief, the title Agent Tools Today, 30 Nov 2026, the line Antigravity, Vibe Kanban, Dwarf planet, and a Checked 30 Nov line, beside a blue star chart with a lilac shadow, three stars joined by a sky line, the first one mint and the others lilac.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-11-30/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-gemini-cli": {
+    "inline": {},
+    "title": "What Is Gemini CLI? Google's Open Source Terminal Agent, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-gemini-cli/hero.png",
+      "alt": "Title card on white. The title What Is Gemini CLI? over a yellow underline, the line Google's open source AI agent for your terminal, a mint pill reading Stable v0.71.1, 24 Nov 2026 and a sky pill reading No free tier since 18 Jun 2026, beside a yellow typewriter with soft white keys, a lilac space bar and a lilac sheet of blue and yellow lines.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-gemini-cli/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-google-antigravity": {
+    "inline": {},
+    "title": "What Is Google Antigravity? The Agent App, IDE and CLI, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-google-antigravity/hero.png",
+      "alt": "Title card on white. The title What Is Google Antigravity? over a lilac underline, the line Google's agent app, IDE and CLI, a yellow pill reading Individual plan: $0/month and a sky pill reading CLI 1.5.20, 29 Nov 2026, beside a soft white compass with a yellow needle and three dots in blue, sky and lilac.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-google-antigravity/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
