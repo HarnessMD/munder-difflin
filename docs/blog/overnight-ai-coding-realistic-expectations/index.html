@@ -19,7 +19,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Overnight AI Coding: What&#39;s Realistic (and What&#39;s Not) — Munder Difflin Blog</title>
-<meta name="description" content="An honest look at letting AI coding agents run overnight — what works today, where guardrails matter, and what still needs a human in the morning." />
+<meta name="description" content="Can AI coding agents work overnight? Yes, on narrow tasks they can check themselves, behind guardrails, with a human review in the morning." />
 <link rel="canonical" href="https://munderdiffl.in/blog/overnight-ai-coding-realistic-expectations/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Overnight AI Coding: What&#39;s Realistic (and What&#39;s Not) — Munder Difflin Blog" />
-<meta property="og:description" content="An honest look at letting AI coding agents run overnight — what works today, where guardrails matter, and what still needs a human in the morning." />
+<meta property="og:description" content="Can AI coding agents work overnight? Yes, on narrow tasks they can check themselves, behind guardrails, with a human review in the morning." />
 <meta property="og:url" content="https://munderdiffl.in/blog/overnight-ai-coding-realistic-expectations/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/overnight-ai-coding-realistic-expectations/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -48,7 +48,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Overnight AI Coding: What&#39;s Realistic (and What&#39;s Not) — Munder Difflin Blog" />
-<meta name="twitter:description" content="An honest look at letting AI coding agents run overnight — what works today, where guardrails matter, and what still needs a human in the morning." />
+<meta name="twitter:description" content="Can AI coding agents work overnight? Yes, on narrow tasks they can check themselves, behind guardrails, with a human review in the morning." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/overnight-ai-coding-realistic-expectations/hero.png" />
 <meta name="twitter:image:alt" content="Illustration: Overnight AI Coding: What&#39;s Realistic (and What&#39;s Not)" />
 
@@ -63,10 +63,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Overnight AI Coding: What's Realistic (and What's Not)",
-  "description": "An honest look at letting AI coding agents run overnight — what works today, where guardrails matter, and what still needs a human in the morning.",
+  "description": "Can AI coding agents work overnight? Yes, on narrow tasks they can check themselves, behind guardrails, with a human review in the morning.",
   "image": ["https://munderdiffl.in/blog/assets/media/overnight-ai-coding-realistic-expectations/hero.png"],
   "datePublished": "2026-06-04T00:00:00.000Z",
-  "dateModified": "2026-06-04T00:00:00.000Z",
+  "dateModified": "2026-11-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,10 +97,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can AI coding agents really work overnight?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, for well-scoped, verifiable work — tests, migrations, refactors, doc sweeps — agents can make real progress unattended. They struggle with ambiguous goals, decisions that need taste, and anything they can't check themselves." } },
-    { "@type": "Question", "name": "Is it safe to let coding agents run while you sleep?", "acceptedAnswer": { "@type": "Answer", "text": "It's safe when you set guardrails: branch-only changes (never straight to main), human approval for spend and destructive actions, and an audit log you can read in the morning. Without those, unattended agents can do unattended damage." } },
-    { "@type": "Question", "name": "What's the biggest mistake with overnight AI coding?", "acceptedAnswer": { "@type": "Answer", "text": "Giving a vague goal with no way for the agent to verify success. Agents that can run tests and check their own output make progress; agents told to 'improve the app' wander." } },
-    { "@type": "Question", "name": "Will I wake up to finished features?", "acceptedAnswer": { "@type": "Answer", "text": "Sometimes — but expect to wake up to progress that needs review, not merged production code. The realistic win is a reviewable branch and a clear log, not a hands-off release." } }
+    { "@type": "Question", "name": "Can AI coding agents really work overnight?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, on narrow work they can check themselves: tests, migrations, refactors and doc sweeps. They struggle with vague goals, decisions that need taste, and anything they cannot verify." } },
+    { "@type": "Question", "name": "Is it safe to let coding agents run while you sleep?", "acceptedAnswer": { "@type": "Answer", "text": "It is safe when you set guardrails: changes on their own branches (never straight to main), human approval for spending and destructive actions, and a log you can read in the morning. Without those, unattended agents can do unattended damage." } },
+    { "@type": "Question", "name": "What's the biggest mistake with overnight AI coding?", "acceptedAnswer": { "@type": "Answer", "text": "Giving a vague goal with no way for the agent to check success. Agents that can run tests and check their own output make progress; agents told to 'improve the app' wander." } },
+    { "@type": "Question", "name": "Will I wake up to finished features?", "acceptedAnswer": { "@type": "Answer", "text": "Sometimes, but expect progress that needs review, not merged production code. The realistic win is a branch you can review and a clear log, not a release that shipped itself." } }
     
   ]
 }
@@ -170,7 +170,7 @@
       <a href="/blog/topics/use-cases/">Use Cases</a>
     </nav>
     <h1>Overnight AI Coding: What&#39;s Realistic (and What&#39;s Not)</h1>
-    <p class="dek">An honest look at letting AI coding agents run overnight — what works today, where guardrails matter, and what still needs a human in the morning.</p>
+    <p class="dek">Can AI coding agents work overnight? Yes, on narrow tasks they can check themselves, behind guardrails, with a human review in the morning.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
       <strong>Chaitanya Giri</strong>
@@ -186,109 +186,99 @@
 
   <div class="post-wrap wrap">
     <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>Overnight AI coding is <strong>real</strong>,
-but the honest version isn't "wake up to shipped features." It's: agents make genuine progress on
-<strong>well-scoped, verifiable</strong> work while you sleep, behind guardrails — branch-only changes,
-human approval for the dangerous stuff, and an audit log you read with coffee. Set the scope and the
-guardrails right and it's a force multiplier. Skip them and you wake up to a mess. Here's what actually
-works, what doesn't, and how to set it up so morning-you is happy.</p></div>
-<p>The pitch writes itself: close the laptop, let a hive of agents code through the night, wake up to
-finished work. It’s a good pitch — and like most good pitches, the truth is more interesting than the
-slogan. Agents <em>can</em> do real work overnight. They also fail in specific, predictable ways. This is the
-realistic version, so you can get the upside without the 3 a.m. surprises. If you want the optimistic
-companion, read <a href="/blog/claude-code-automation-while-you-sleep/">letting agents build while you sleep</a> —
-this post is the counterweight that keeps it honest.</p>
-<h2 id="what-overnight-agents-actually-do-well" tabindex="-1">What overnight agents actually do well <a class="anchor" href="#what-overnight-agents-actually-do-well" aria-hidden="true">#</a></h2>
-<p>The work that survives unattended has one thing in common: <strong>the agent can tell whether it succeeded.</strong>
-When success is checkable, an agent can iterate toward it without you. That covers a lot:</p>
+      <div class="callout tldr"><span class="ic">TL;DR</span><p>Overnight AI coding is <strong>real</strong>, but not as "wake up to shipped features." Agents make genuine progress on <strong>narrow tasks they can check themselves</strong> while you sleep, behind guardrails: their own branches, human approval for risky steps, and a log you read with coffee. You still review and merge.</p></div>
+<p>Can AI code overnight? Yes, on narrow tasks the agents can check themselves, behind guardrails, with you
+reviewing in the morning. They also fail in specific, predictable ways, and this is the realistic version.
+For the optimistic companion, read <a href="/blog/claude-code-automation-while-you-sleep/">letting agents build while you sleep</a>;
+this post is the counterweight.</p>
+<h2 id="what-do-overnight-agents-actually-do-well" tabindex="-1">What do overnight agents actually do well? <a class="anchor" href="#what-do-overnight-agents-actually-do-well" aria-hidden="true">#</a></h2>
+<p>They do well on work where <strong>the agent can tell whether it succeeded.</strong> When success is checkable, an
+agent can iterate toward it without you. That covers a lot:</p>
 <ul>
-<li><strong>Test-guarded changes.</strong> Writing tests, fixing failing ones, raising coverage — the test suite is
-the oracle, so the agent knows when it’s done.</li>
-<li><strong>Mechanical migrations.</strong> Renames, dependency bumps, codemods, framework upgrades across many files
-— repetitive, verifiable, and exactly the kind of tedium you’d rather not do by hand.</li>
-<li><strong>Refactors with a safety net.</strong> Extracting modules, deleting dead code, tightening types — anything
+<li><strong>Changes guarded by tests.</strong> Writing tests, fixing failing ones, raising coverage: the test suite is
+the judge, so the agent knows when it is done.</li>
+<li><strong>Mechanical migrations.</strong> Renames, dependency bumps, codemods, framework upgrades across many files:
+repetitive, checkable, and exactly the tedium you would rather not do by hand.</li>
+<li><strong>Refactors with a safety net.</strong> Extracting modules, deleting dead code, tightening types: anything
 where “still compiles, tests still pass” is a real signal.</li>
-<li><strong>Documentation and cleanup.</strong> Doc sweeps, changelog drafting, comment passes, fixing lint — low-risk,
-high-toil, easy to review in the morning.</li>
+<li><strong>Documentation and cleanup.</strong> Doc sweeps, changelog drafts, comment passes, lint fixes: low risk,
+lots of toil, easy to review in the morning.</li>
 </ul>
-<p>Give a team of agents a stack of these with clear acceptance criteria and they’ll genuinely chip
-through it overnight. That’s the realistic win, and it’s a good one.</p>
-<h2 id="where-it-breaks" tabindex="-1">Where it breaks <a class="anchor" href="#where-it-breaks" aria-hidden="true">#</a></h2>
-<p>The failure modes are just as predictable. Overnight agents struggle when:</p>
+<p>Give a team of agents a stack of these with clear acceptance criteria and they will genuinely chip
+through it overnight. That is the realistic win, and it is a good one.</p>
+<h2 id="where-does-overnight-ai-coding-break" tabindex="-1">Where does overnight AI coding break? <a class="anchor" href="#where-does-overnight-ai-coding-break" aria-hidden="true">#</a></h2>
+<p>It breaks in ways just as predictable. Overnight agents struggle when:</p>
 <ul>
-<li><strong>The goal is ambiguous.</strong> “Improve the dashboard” has no finish line, so the agent wanders or
-gilds. “Make the dashboard’s first paint under 1s, verified by the perf test” has one.</li>
-<li><strong>The work needs taste.</strong> Product judgment, API design, naming that future humans will live with —
+<li><strong>The goal is vague.</strong> “Improve the dashboard” has no finish line, so the agent wanders or
+polishes the wrong thing. “Make the dashboard’s first paint under 1s, verified by the perf test” has one.</li>
+<li><strong>The work needs taste.</strong> Product judgment, API design, names that future humans will live with:
 these need a person. An agent will <em>pick something</em>, but unattended is the wrong time to discover you
 disagree.</li>
-<li><strong>Verification is impossible.</strong> If the agent can’t check its own output — no tests, no types, no
-reproducible run — it’s flying blind, and you’re reviewing blind in the morning.</li>
+<li><strong>Checking is impossible.</strong> If the agent cannot check its own output (no tests, no types, no
+repeatable run), it is flying blind, and you are reviewing blind in the morning.</li>
 <li><strong>It hits a real decision.</strong> Spending money, deleting data, a destructive migration, a scope change
-nobody anticipated. The right move here isn’t “guess confidently” — it’s “stop and ask.”</li>
+nobody planned for. The right move here is not “guess confidently”; it is “stop and ask.”</li>
 </ul>
-<p>Notice the pattern: the failures aren’t about raw capability. They’re about <strong>scope and judgment</strong>. The
-fix isn’t a smarter model; it’s a better setup.</p>
+<p>Notice the pattern: the failures are not about raw capability. They are about <strong>scope and judgment</strong>. The
+fix is not a smarter model; it is a better setup.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/overnight-ai-coding-realistic-expectations/note-1.png" alt="Hand-drawn sketch from “Overnight AI Coding: What's Realistic (and What's Not)”" loading="lazy" decoding="async" /></figure>
-<h2 id="the-guardrails-that-make-overnight-work-safe" tabindex="-1">The guardrails that make overnight work safe <a class="anchor" href="#the-guardrails-that-make-overnight-work-safe" aria-hidden="true">#</a></h2>
-<p>Unattended doesn’t have to mean ungoverned. The difference between “wake up to progress” and “wake up
-to a mess” is a handful of guardrails — and they’re the same ones a good
-<a href="/#what">multi-agent harness</a> builds in:</p>
+<h2 id="which-guardrails-make-overnight-work-safe" tabindex="-1">Which guardrails make overnight work safe? <a class="anchor" href="#which-guardrails-make-overnight-work-safe" aria-hidden="true">#</a></h2>
+<p>A handful of guardrails make the difference between “wake up to progress” and “wake up to a mess”,
+and they are the same ones a good <a href="/blog/what-is-a-multi-agent-harness/">multi agent harness</a> builds in:</p>
 <ul>
-<li><strong>Branch-only, never straight to main.</strong> Overnight agents commit to their own branches/worktrees. The
-worst case is a branch you delete, not a broken <code>main</code>. Merging stays a deliberate, human-gated step.</li>
-<li><strong>Human-in-the-loop for the dangerous stuff.</strong> The system runs autonomously on routine work but
-<em>pauses for approval</em> on the things that matter — spend, destructive operations, scope changes. Done
-right, this doesn’t slow you down; it just stops the few actions you’d regret. (More on designing
-that: <a href="/blog/human-in-the-loop-ai-agents/">human-in-the-loop AI agents</a>.)</li>
+<li><strong>Own branches, never straight to main.</strong> Overnight agents commit to their own branches or worktrees.
+The worst case is a branch you delete, not a broken <code>main</code>. Merging stays a deliberate step for a human.</li>
+<li><strong>A human in the loop for the dangerous stuff.</strong> The system runs on its own for routine work but
+<em>pauses for approval</em> on the things that matter: spending, destructive operations, scope changes.
+Done right, this does not slow you down; it just stops the few actions you would regret. (More on
+designing that: <a href="/blog/human-in-the-loop-ai-agents/">human in the loop AI agents</a>.)</li>
 <li><strong>An orchestrator that escalates instead of guessing.</strong> When an agent gets blocked or two agents
-conflict, a coordinator should resolve the routine cases and <em>escalate</em> the genuine decisions to a
-queue you read in the morning — not paper over them with a confident wrong answer.</li>
-<li><strong>An audit log you can actually read.</strong> The single most valuable overnight artifact isn’t the diff —
-it’s a chronological record of what each agent did and why, so morning review takes minutes, not
-hours.</li>
-<li><strong>Durable memory for continuity.</strong> Agents that record what they learned (and recall it) don’t loop on
-the same dead end all night or re-litigate a decision they already made.</li>
+conflict, a coordinator should settle the routine cases and <em>escalate</em> the genuine decisions to a
+queue you read in the morning, not paper over them with a confident wrong answer.</li>
+<li><strong>A log you can actually read.</strong> The most valuable thing left overnight is not the diff; it is a
+record in time order of what each agent did and why, so morning review takes minutes, not hours.</li>
+<li><strong>Durable memory for continuity.</strong> Agents that record what they learned (and recall it) do not loop on
+the same dead end all night or reopen a decision they already made.</li>
 </ul>
-<p>None of these are exotic. They’re the boring infrastructure that turns “agents running unsupervised”
+<p>None of these are exotic. They are the boring infrastructure that turns “agents running unsupervised”
 into “agents running <em>supervised by design</em>.”</p>
-<h2 id="a-realistic-overnight-setup" tabindex="-1">A realistic overnight setup <a class="anchor" href="#a-realistic-overnight-setup" aria-hidden="true">#</a></h2>
-<p>If you want to try it tonight, here’s the honest checklist:</p>
+<h2 id="how-do-you-set-up-a-realistic-overnight-run" tabindex="-1">How do you set up a realistic overnight run? <a class="anchor" href="#how-do-you-set-up-a-realistic-overnight-run" aria-hidden="true">#</a></h2>
+<p>You set it up with small, checkable tasks and clear rules. Here is the honest checklist:</p>
 <ol>
-<li><strong>Queue verifiable tasks, not vibes.</strong> Each task gets a one-line goal <em>and</em> a way to check it
-(“tests green,” “build passes,” “endpoint returns 200”). If you can’t state the check, it’s not an
-overnight task — it’s a morning conversation.</li>
+<li><strong>Queue checkable tasks, not vibes.</strong> Each task gets a one line goal <em>and</em> a way to check it
+(“tests green,” “build passes,” “endpoint returns 200”). If you cannot state the check, it is not an
+overnight task; it is a morning conversation.</li>
 <li><strong>Scope small.</strong> Several narrow tasks beat one sprawling one. Small tasks fail cheaply and review
 fast.</li>
-<li><strong>Isolate the blast radius.</strong> Branches or worktrees per agent, never the shared main checkout.</li>
-<li><strong>Set the escalation rules.</strong> Decide up front what the agents may do autonomously and what must wait
-for you. Default the ambiguous cases to “ask.”</li>
-<li><strong>Leave breadcrumbs for morning-you.</strong> Make sure there’s a log and a short status per task. You’re
-optimizing your <em>review time</em>, not just the agents’ run time.</li>
+<li><strong>Contain the damage.</strong> Branches or worktrees per agent, never the shared main checkout.</li>
+<li><strong>Set the escalation rules.</strong> Decide up front what the agents may do alone and what must wait
+for you. Send the unclear cases to “ask.”</li>
+<li><strong>Leave notes for your morning self.</strong> Make sure there is a log and a short status per task. You are
+saving your <em>review time</em>, not just the agents’ run time.</li>
 </ol>
 <figure class="fig fig-inline"><img src="/blog/assets/media/overnight-ai-coding-realistic-expectations/note-2.png" alt="Hand-drawn sketch from “Overnight AI Coding: What's Realistic (and What's Not)”" loading="lazy" decoding="async" /></figure>
-<h2 id="what-still-needs-you-in-the-morning" tabindex="-1">What still needs you in the morning <a class="anchor" href="#what-still-needs-you-in-the-morning" aria-hidden="true">#</a></h2>
-<p>This is the part the slogans skip. Overnight agents change <em>when</em> the work happens, not <em>whether you’re
-accountable for it</em>. You still:</p>
+<h2 id="what-still-needs-you-in-the-morning" tabindex="-1">What still needs you in the morning? <a class="anchor" href="#what-still-needs-you-in-the-morning" aria-hidden="true">#</a></h2>
+<p>You still own the review, the taste calls and the merge. Overnight agents change <em>when</em> the work
+happens, not <em>whether you are accountable for it</em>. You still:</p>
 <ul>
-<li><strong>Review the diffs.</strong> “Tests pass” is necessary, not sufficient — read the change.</li>
+<li><strong>Review the diffs.</strong> “Tests pass” is necessary, not sufficient: read the change.</li>
 <li><strong>Make the taste calls</strong> the agents correctly deferred.</li>
-<li><strong>Decide what merges.</strong> The realistic deliverable is a reviewable branch plus a clear log, not an
-auto-merged release.</li>
+<li><strong>Decide what merges.</strong> The realistic deliverable is a branch you can review plus a clear log, not a
+release that merged itself.</li>
 </ul>
-<p>That’s not a limitation to apologize for — it’s the right division of labor. Agents are spectacular at
-toil and iteration; you’re irreplaceable at judgment and accountability. Overnight coding works best
-when the setup respects that line instead of pretending it doesn’t exist.</p>
+<p>That is not a limitation to apologize for; it is the right division of labor. Agents are great at
+toil and iteration; you are irreplaceable at judgment and accountability. The same split holds outside
+work: in our <a href="/blog/advent-of-code-2026-prep/">Advent of Code 2026 guide</a>, the puzzles stay yours and
+the agents only help with the setup around them.</p>
 <h2 id="the-honest-bottom-line" tabindex="-1">The honest bottom line <a class="anchor" href="#the-honest-bottom-line" aria-hidden="true">#</a></h2>
-<p><strong>Can AI code overnight? Yes — for well-scoped, verifiable work, behind guardrails, with you reviewing
-in the morning.</strong> Treat it as a tireless junior team that needs clear tickets and a review gate, and
-you’ll get a real multiplier. Treat it as a magic “ship while I sleep” button and you’ll get a cleanup
-job. The technology is ready for the first framing today; the second is still a slogan.</p>
-<p>If watching that team work (and reading its log) sounds useful, that’s exactly what
+<p><strong>Can AI code overnight? Yes: on narrow tasks it can check, behind guardrails, with you reviewing in
+the morning.</strong> Treat it as a tireless junior team that needs clear tickets and a review gate, and
+you will get a real multiplier. Treat it as a magic “ship while I sleep” button and you will get a cleanup
+job. Our view: the first framing works today; the second is still a slogan.</p>
+<p>If watching that team work (and reading its log) sounds useful, that is what
 <a href="/blog/run-an-office-of-ai-agents/">running an office of AI agents</a> is about.</p>
 <hr>
-<p>Munder Difflin is a local, open-source <a href="/#why">multi-agent harness</a> built for exactly this: agents that
-work on isolated branches, escalate the decisions that matter, and leave a readable trail.
-<a href="/#install">Download Munder Difflin</a> to run your own overnight team — free and MIT-licensed.</p>
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> shows how to set it up.</p>
 
 
       
@@ -297,22 +287,22 @@ work on isolated branches, escalate the decisions that matter, and leave a reada
         
         <div class="qa">
           <p class="q">Can AI coding agents really work overnight?</p>
-          <p class="a">Yes, for well-scoped, verifiable work — tests, migrations, refactors, doc sweeps — agents can make real progress unattended. They struggle with ambiguous goals, decisions that need taste, and anything they can&#39;t check themselves.</p>
+          <p class="a">Yes, on narrow work they can check themselves: tests, migrations, refactors and doc sweeps. They struggle with vague goals, decisions that need taste, and anything they cannot verify.</p>
         </div>
         
         <div class="qa">
           <p class="q">Is it safe to let coding agents run while you sleep?</p>
-          <p class="a">It&#39;s safe when you set guardrails: branch-only changes (never straight to main), human approval for spend and destructive actions, and an audit log you can read in the morning. Without those, unattended agents can do unattended damage.</p>
+          <p class="a">It is safe when you set guardrails: changes on their own branches (never straight to main), human approval for spending and destructive actions, and a log you can read in the morning. Without those, unattended agents can do unattended damage.</p>
         </div>
         
         <div class="qa">
           <p class="q">What&#39;s the biggest mistake with overnight AI coding?</p>
-          <p class="a">Giving a vague goal with no way for the agent to verify success. Agents that can run tests and check their own output make progress; agents told to &#39;improve the app&#39; wander.</p>
+          <p class="a">Giving a vague goal with no way for the agent to check success. Agents that can run tests and check their own output make progress; agents told to &#39;improve the app&#39; wander.</p>
         </div>
         
         <div class="qa">
           <p class="q">Will I wake up to finished features?</p>
-          <p class="a">Sometimes — but expect to wake up to progress that needs review, not merged production code. The realistic win is a reviewable branch and a clear log, not a hands-off release.</p>
+          <p class="a">Sometimes, but expect progress that needs review, not merged production code. The realistic win is a branch you can review and a clear log, not a release that shipped itself.</p>
         </div>
         
       </section>
@@ -331,7 +321,7 @@ work on isolated branches, escalate the decisions that matter, and leave a reada
     <aside class="toc-rail" aria-label="Table of contents">
       <div class="tt">On this page</div>
       <ol>
-        <li class="lvl-2"><a href="#what-overnight-agents-actually-do-well">What overnight agents actually do well</a></li><li class="lvl-2"><a href="#where-it-breaks">Where it breaks</a></li><li class="lvl-2"><a href="#the-guardrails-that-make-overnight-work-safe">The guardrails that make overnight work safe</a></li><li class="lvl-2"><a href="#a-realistic-overnight-setup">A realistic overnight setup</a></li><li class="lvl-2"><a href="#what-still-needs-you-in-the-morning">What still needs you in the morning</a></li><li class="lvl-2"><a href="#the-honest-bottom-line">The honest bottom line</a></li>
+        <li class="lvl-2"><a href="#what-do-overnight-agents-actually-do-well">What do overnight agents actually do well?</a></li><li class="lvl-2"><a href="#where-does-overnight-ai-coding-break">Where does overnight AI coding break?</a></li><li class="lvl-2"><a href="#which-guardrails-make-overnight-work-safe">Which guardrails make overnight work safe?</a></li><li class="lvl-2"><a href="#how-do-you-set-up-a-realistic-overnight-run">How do you set up a realistic overnight run?</a></li><li class="lvl-2"><a href="#what-still-needs-you-in-the-morning">What still needs you in the morning?</a></li><li class="lvl-2"><a href="#the-honest-bottom-line">The honest bottom line</a></li>
       </ol>
     </aside>
     
@@ -345,6 +335,22 @@ work on isolated branches, escalate the decisions that matter, and leave a reada
       <h2>Related in Use Cases</h2>
       <div class="post-grid">
         <article class="card t-use-cases">
+  <a class="thumb t-use-cases" href="/blog/aws-reinvent-2026-agent-team/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/aws-reinvent-2026-agent-team/hero.png" alt="" loading="lazy" decoding="async" /></a>
+  <div class="body">
+    <div class="meta">
+      <time datetime="2026-11-30">Nov 30, 2026</time>
+      <span class="dot" aria-hidden="true"></span>
+      <span>5 min</span>
+    </div>
+    <h3><a href="/blog/aws-reinvent-2026-agent-team/">AWS re:Invent 2026: Keep Up All Week With an AI Agent Team</a></h3>
+    <p class="dek">AWS re:Invent 2026 runs 30 Nov to 4 Dec in Las Vegas, with free keynote streams. Keynote times in PT, UTC and IST, plus a daily digest prompt.</p>
+    <div class="foot">
+      <span class="tag kind">Use Cases</span>
+      <a class="more" href="/blog/aws-reinvent-2026-agent-team/" aria-label="Read: AWS re:Invent 2026: Keep Up All Week With an AI Agent Team">Read →</a>
+    </div>
+  </div>
+</article>
+<article class="card t-use-cases">
   <a class="thumb t-use-cases" href="/blog/advent-of-code-2026-prep/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/advent-of-code-2026-prep/hero.png" alt="" loading="lazy" decoding="async" /></a>
   <div class="body">
     <div class="meta">
@@ -373,22 +379,6 @@ work on isolated branches, escalate the decisions that matter, and leave a reada
     <div class="foot">
       <span class="tag kind">Use Cases</span>
       <a class="more" href="/blog/giving-tuesday-charity-checker/" aria-label="Read: Giving Tuesday 2026: Check a Charity Before You Give, With AI Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-use-cases">
-  <a class="thumb t-use-cases" href="/blog/holiday-shipping-deadlines-gift-planner/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/holiday-shipping-deadlines-gift-planner/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/holiday-shipping-deadlines-gift-planner/">Holiday Shipping Deadlines 2026: Plan Gifts With an AI Agent Team</a></h3>
-    <p class="dek">Ship by Thursday, 17 Dec for USPS Ground Advantage. The 2026 USPS, FedEx and UPS Christmas ship by dates, a gift list template and a checklist.</p>
-    <div class="foot">
-      <span class="tag kind">Use Cases</span>
-      <a class="more" href="/blog/holiday-shipping-deadlines-gift-planner/" aria-label="Read: Holiday Shipping Deadlines 2026: Plan Gifts With an AI Agent Team">Read →</a>
     </div>
   </div>
 </article>
