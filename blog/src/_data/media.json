@@ -7175,6 +7175,28 @@
       "status": "ready"
     }
   },
+  "aws-quick-alternatives": {
+    "inline": {},
+    "title": "AWS Quick Alternatives: 5 AI Workspaces for Work (2026)",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/aws-quick-alternatives/hero.png",
+      "alt": "Title card on white. The title AWS Quick Alternatives over a yellow underline, the line Five other places to work with AI agents, and two white pills with lilac shadows reading Quick Docs, Sheets and Slides and Announced 30 Nov 2026, beside a soft white pencil case with a blue zip and a lilac tag, holding a fan of blue, yellow, sky, mint and lilac cards.",
+      "prompt": "Title card: the hero scene in assets/media/aws-quick-alternatives/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-kiro": {
+    "inline": {},
+    "title": "What Is Kiro? AWS's Agentic IDE, CLI and Plans, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-kiro/hero.png",
+      "alt": "Title card on white. The title What is Kiro? over a yellow underline, the line Built and run by AWS, and two soft white pills with lilac shadows reading Kiro Free, $0 per month, 50 credits and Kiro CLI 3.6.2, dated 25 Nov 2026, beside three soft white sheets with mint checks and a sky roll, a blue box with a lilac spring and a mint flag, and a yellow purse of soft white coins.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-kiro/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "seek-inaturalist-identify-plant": {
     "inline": {},
     "title": "How to identify a plant with Seek by iNaturalist, free",
