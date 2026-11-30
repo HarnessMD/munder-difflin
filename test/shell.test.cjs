@@ -555,3 +555,58 @@ test('an inline script\'s open() is a write even when its path is built by a cal
   assert.equal(scriptWrites("print(open(os.path.join('/a', 'b')).read())"), false, 'read mode is not a write');
   assert.equal(scriptWrites("print(open('/a/b').read())"), false);
 });
+
+// --- quoting: what Bash leaves as text stays text ----------------------------
+// HsienW's cases from #892, with HOME=/example. Each quoting style gets its own test, and
+// each asserts the word Bash itself would hand the program.
+
+/** Run fn with HOME (and, for `~` on Windows, USERPROFILE) pointing at /example. */
+function withHome(fn) {
+  const saved = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
+  process.env.HOME = '/example';
+  process.env.USERPROFILE = '/example';
+  try { return fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+const argvOf = (cmd) => effectiveCommands(cmd, '/work')[0].argv;
+
+test('quoting: unquoted $HOME and ~ still expand (the control for the three below)', () => withHome(() => {
+  assert.deepEqual(argvOf('echo $HOME'), ['echo', '/example']);
+  assert.deepEqual(argvOf('echo ~/x'), ['echo', '/example/x']);
+  assert.deepEqual(writes('echo x > $HOME/.ssh/k'), ['/example/.ssh/k']);
+}));
+
+test("quoting: single quotes expand nothing, not $HOME and not ~", () => withHome(() => {
+  assert.deepEqual(argvOf("echo '$HOME'"), ['echo', '$HOME']);
+  assert.deepEqual(argvOf("echo '${HOME}/x'"), ['echo', '${HOME}/x']);
+  assert.deepEqual(argvOf("echo '~/x'"), ['echo', '~/x']);
+  assert.deepEqual(argvOf("echo '~'"), ['echo', '~']);
+}));
+
+test('quoting: double quotes expand $HOME but not ~', () => withHome(() => {
+  assert.deepEqual(argvOf('echo "$HOME/x"'), ['echo', '/example/x']);
+  assert.deepEqual(argvOf('echo "~/x"'), ['echo', '~/x']);
+  assert.deepEqual(argvOf('echo "~"'), ['echo', '~']);
+}));
+
+test('quoting: a backslash-escaped $ or ~ is text', () => withHome(() => {
+  assert.deepEqual(argvOf('echo \\$HOME'), ['echo', '$HOME']);
+  assert.deepEqual(argvOf('echo \\~/x'), ['echo', '~/x']);
+  assert.deepEqual(argvOf('echo "\\$HOME"'), ['echo', '$HOME']);
+}));
+
+test('quoting: a redirect target in single quotes is the literal relative path', () => withHome(() => {
+  const [c] = effectiveCommands("echo x > '$HOME/.ssh/k'", '/work');
+  assert.deepEqual(c.writes, ['/work/$HOME/.ssh/k'], 'Bash writes ./$HOME/.ssh/k');
+  assert.equal(c.unresolved.some((u) => u.code === 'unexpanded_variable'), false,
+    'a quoted $ is text, not a variable we failed to see');
+  assert.deepEqual(writes('echo x > "~/k"'), ['/work/~/k']);
+  assert.deepEqual(writes('echo x > "$HOME/k"'), ['/example/k']);
+}));
+
+test('quoting: a string run again (eval, bash -c) is expanded afresh, as Bash does', () => withHome(() => {
+  assert.deepEqual(writes("eval 'touch $HOME/k'"), ['/example/k']);
+  assert.deepEqual(writes("bash -c 'touch ~/k'"), ['/example/k']);
+  assert.deepEqual(writes(`bash -c "touch '\\$HOME/k'"`), ['/work/$HOME/k']);
+}));
