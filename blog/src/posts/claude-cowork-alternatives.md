@@ -28,6 +28,8 @@ If you are comparing Marblism's named AI employees for your business, see our [M
 
 If you are also weighing AionUi, a free desktop app over many agent CLIs, see our [AionUi alternatives](/blog/aionui-alternatives/).
 
+If you are weighing AWS Quick, see our [AWS Quick alternatives](/blog/aws-quick-alternatives/).
+
 [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to Cowork? Start with [What is Claude Cowork?](/blog/what-is-claude-cowork/). Every fact below comes from pages opened on 27 Oct 2026.
 
 ## Why look for a Claude Cowork alternative?
