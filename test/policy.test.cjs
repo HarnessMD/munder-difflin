@@ -913,3 +913,81 @@ test('23c. N2: cross-agent-write catches removing a folder, or a container of fo
   assert.equal(run(`cp notes.md ${base}/hive/`), 'none', 'writing INTO the hive root destroys nothing');
   assert.equal(run(`cat ${base}/hive/agents/kelly/memory.md`), 'none');
 });
+
+// --- Windows: a drive-letter glob, and the path forms the parser emits there ---
+// HsienW on #893 (Windows 11): `C:/work/docs/**` was refused as not absolute, so the
+// whole file loaded 0 rules. These run on any machine: the parser's Windows path rules
+// are path.win32, named through absoluteWith().
+
+const { absoluteWith, gitBashDrive } = loadTs('src/main/shell.ts');
+const winAbs = (p, cwd = 'C:\\work') => absoluteWith(path.win32, p, cwd);
+const DOCS = (glob) => ({ ...OWN_FOLDER_RULE, id: 'docs', match: { tool: 'Write', path_glob: glob } });
+
+test('win-1. a drive-letter glob loads, in either case and with either separator', () => {
+  for (const glob of ['C:/work/docs/**', 'c:/work/docs/**', 'C:\\work\\docs\\**']) {
+    const { e, rows } = engine([DOCS(glob)]);
+    assert.equal(e.ruleCount, 1, `${glob} should load; got ${JSON.stringify(rows.find((r) => r.kind === 'policy-load-failed'))}`);
+  }
+});
+
+test('win-1b. a drive with no root after it is still refused: C:work is relative', () => {
+  const { e, rows } = engine([DOCS('C:work/docs/**')]);
+  assert.equal(e.ruleCount, 0);
+  assert.match(String(rows.find((r) => r.kind === 'policy-load-failed').error), /must be absolute \(\/… or C:\/…\)/);
+});
+
+test('win-2. the parser writes every Windows form of a path as C:/…', () => {
+  assert.equal(winAbs('C:\\work\\docs\\a.md'), 'C:/work/docs/a.md', 'backslashes');
+  assert.equal(winAbs('c:/work/docs/a.md'), 'C:/work/docs/a.md', 'a lower-case drive');
+  assert.equal(winAbs('c:\\work\\docs\\a.md'), 'C:/work/docs/a.md', 'both');
+  assert.equal(winAbs('/c/work/docs/a.md'), 'C:/work/docs/a.md', 'Git Bash');
+  assert.equal(winAbs('docs\\a.md'), 'C:/work/docs/a.md', 'relative to a backslash cwd');
+  assert.equal(winAbs('docs/a.md', 'c:/work'), 'C:/work/docs/a.md', 'relative to a lower-case cwd');
+  assert.equal(winAbs('a.md', '/c/work/docs'), 'C:/work/docs/a.md', 'relative to a Git Bash cwd');
+  assert.equal(winAbs('C:\\work\\docs\\'), 'C:/work/docs/', 'a trailing separator still means "inside here"');
+  assert.equal(gitBashDrive('/c'), 'C:/');
+  assert.equal(gitBashDrive('/cc/x'), '/cc/x', 'only a one-letter first segment is a drive');
+});
+
+test('win-3. a drive glob matches every form of a path under it, and nothing else', () => {
+  for (const glob of ['C:/work/docs/**', 'c:/work/docs/**', 'C:\\work\\docs\\**']) {
+    const re = globToRegExp(glob);
+    for (const p of ['C:\\work\\docs\\a.md', 'c:/work/docs/a.md', '/c/work/docs/sub/a.md', 'C:/Work/Docs/a.md', 'C:/work/docs']) {
+      assert.ok(re.test(winAbs(p)), `${glob} should match ${p} (as ${winAbs(p)})`);
+    }
+    for (const p of ['D:/work/docs/a.md', 'C:/work/other/a.md', 'C:/work/docsx/a.md', '/d/work/docs/a.md']) {
+      assert.equal(re.test(winAbs(p)), false, `${glob} must not match ${p}`);
+    }
+  }
+});
+
+test('win-3b. a POSIX glob keeps matching case-sensitively', () => {
+  const re = globToRegExp('/work/docs/**');
+  assert.ok(re.test('/work/docs/a.md'));
+  assert.equal(re.test('/Work/docs/a.md'), false);
+});
+
+// --- F2 (Dwight): the case on disk, not the case typed ---------------------------
+// APFS and NTFS ignore case by default, so `/USERS/me/.SSH/k` IS `~/.ssh/k`. A glob
+// compares strings, so the path has to be written in the case the disk has.
+
+test('F2. a path typed in another case is judged in the case it has on disk', (t) => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-case-')));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'Home', '.ssh'), { recursive: true });
+  if (!fs.existsSync(path.join(root, 'HOME', '.SSH'))) return t.skip('this disk is case-sensitive, so the two spellings are two folders');
+  const { realAbsolute } = loadTs('src/main/shell.ts');
+  assert.equal(realAbsolute(path.join(root, 'HOME', '.SSH', 'known_hosts'), '/'), `${root}/Home/.ssh/known_hosts`,
+    'the existing part takes the case on disk; the new file keeps its own');
+  const { e } = engine([{ id: 'ssh', reason: 'Leave ssh keys alone.', match: { tool: ['Write', 'Bash'], path_glob: '**/.ssh/**' } }]);
+  assert.equal(e.evaluate(pre('Write', { file_path: path.join(root, 'HOME', '.SSH', 'known_hosts') })).ruleId, 'ssh');
+  assert.equal(e.evaluate({ ...pre('Bash', { command: `echo x > ${root}/home/.Ssh/k` }), cwd: root }).ruleId, 'ssh');
+});
+
+test('G2. on Windows the on-disk case is taken, but a subst or mapped drive keeps its letter', () => {
+  const { windowsReal } = loadTs('src/main/shell.ts');
+  assert.equal(windowsReal('C:\\Users\\ME\\.SSH\\k', 'C:\\Users\\me\\.ssh\\k'), 'C:\\Users\\me\\.ssh\\k', 'the case fix');
+  assert.equal(windowsReal('Z:\\work\\docs', 'C:\\real\\work\\docs'), 'Z:\\work\\docs', 'a subst drive keeps Z:');
+  assert.equal(windowsReal('Z:\\work\\docs', '\\\\server\\share\\work\\docs'), 'Z:\\work\\docs', 'a mapped drive keeps Z:');
+  assert.ok(globToRegExp('Z:/work/**').test(winAbs(windowsReal('Z:\\work\\docs\\a.md', '\\\\server\\share\\work\\docs\\a.md'))));
+});

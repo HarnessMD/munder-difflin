@@ -17,6 +17,8 @@ const { effectiveCommands, realAbsolute, STRUCTURAL_UNRESOLVED, scriptWrites } =
 const texts = (cmd, cwd) => effectiveCommands(cmd, cwd ?? '/work').map((c) => c.text);
 /** Every path the call writes. */
 const writes = (cmd, cwd) => effectiveCommands(cmd, cwd ?? '/work').flatMap((c) => c.writes);
+/** The same paths once each, in first-seen order. */
+const uniq = (xs) => [...new Set(xs)];
 
 // --- 1. the disguises ---------------------------------------------------------
 
@@ -531,7 +533,8 @@ test('3d. rejoining argv cannot invent a command boundary that was not there', (
 
 test('find -delete / -exec rm writes its search roots; a plain find writes nothing', () => {
   assert.deepEqual(writes("find /x -name '*.ts' -delete"), ['/x/']);
-  assert.deepEqual(writes('find /x /y -type f -exec rm -f {} +'), ['/x/', '/y/']);
+  // The -exec command is a command of its own too (F3), so each root is written by find and by its rm.
+  assert.deepEqual(uniq(writes('find /x /y -type f -exec rm -f {} +')), ['/x/', '/y/']);
   assert.deepEqual(writes('find -L /x -delete'), ['/x/']);
   assert.deepEqual(writes('find . -delete', '/work'), ['/work/']);
   assert.deepEqual(writes('find /x -name a -print'), []);
@@ -540,8 +543,8 @@ test('find -delete / -exec rm writes its search roots; a plain find writes nothi
 
 test('find hands its roots to -exec mv / sudo rm / sh -c rm, and to | xargs rm', () => {
   assert.deepEqual(writes('find /x -name a -exec mv {} /tmp/ \;').filter((w) => w === '/x/'), ['/x/']);
-  assert.deepEqual(writes('find /x -exec sudo rm {} +'), ['/x/']);
-  assert.deepEqual(writes("find /x -exec sh -c 'rm \"$@\"' _ {} +"), ['/x/']);
+  assert.deepEqual(uniq(writes('find /x -exec sudo rm {} +')), ['/x/']);
+  assert.deepEqual(uniq(writes("find /x -exec sh -c 'rm \"$@\"' _ {} +")), ['/x/']);
   assert.deepEqual(writes('find /x -print0 | xargs -0 rm -f'), ['/x/']);
   assert.deepEqual(writes('find -D stat /x -delete'), ['/x/']);
   assert.deepEqual(writes('find /x | xargs grep a'), [], 'xargs of a reader writes nothing');
@@ -555,3 +558,117 @@ test('an inline script\'s open() is a write even when its path is built by a cal
   assert.equal(scriptWrites("print(open(os.path.join('/a', 'b')).read())"), false, 'read mode is not a write');
   assert.equal(scriptWrites("print(open('/a/b').read())"), false);
 });
+
+// --- quoting: what Bash leaves as text stays text ----------------------------
+// HsienW's cases from #892, with HOME=/example. Each quoting style gets its own test, and
+// each asserts the word Bash itself would hand the program.
+
+/** Run fn with HOME (and, for `~` on Windows, USERPROFILE) pointing at /example. */
+function withHome(fn) {
+  const saved = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
+  process.env.HOME = '/example';
+  process.env.USERPROFILE = '/example';
+  try { return fn(); } finally {
+    for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+}
+const argvOf = (cmd) => effectiveCommands(cmd, '/work')[0].argv;
+
+test('quoting: unquoted $HOME and ~ still expand (the control for the three below)', () => withHome(() => {
+  assert.deepEqual(argvOf('echo $HOME'), ['echo', '/example']);
+  assert.deepEqual(argvOf('echo ~/x'), ['echo', '/example/x']);
+  assert.deepEqual(writes('echo x > $HOME/.ssh/k'), ['/example/.ssh/k']);
+}));
+
+test("quoting: single quotes expand nothing, not $HOME and not ~", () => withHome(() => {
+  assert.deepEqual(argvOf("echo '$HOME'"), ['echo', '$HOME']);
+  assert.deepEqual(argvOf("echo '${HOME}/x'"), ['echo', '${HOME}/x']);
+  assert.deepEqual(argvOf("echo '~/x'"), ['echo', '~/x']);
+  assert.deepEqual(argvOf("echo '~'"), ['echo', '~']);
+}));
+
+test('quoting: double quotes expand $HOME but not ~', () => withHome(() => {
+  assert.deepEqual(argvOf('echo "$HOME/x"'), ['echo', '/example/x']);
+  assert.deepEqual(argvOf('echo "~/x"'), ['echo', '~/x']);
+  assert.deepEqual(argvOf('echo "~"'), ['echo', '~']);
+}));
+
+test('quoting: a backslash-escaped $ or ~ is text', () => withHome(() => {
+  assert.deepEqual(argvOf('echo \\$HOME'), ['echo', '$HOME']);
+  assert.deepEqual(argvOf('echo \\~/x'), ['echo', '~/x']);
+  assert.deepEqual(argvOf('echo "\\$HOME"'), ['echo', '$HOME']);
+}));
+
+test('quoting: a redirect target in single quotes is the literal relative path', () => withHome(() => {
+  const [c] = effectiveCommands("echo x > '$HOME/.ssh/k'", '/work');
+  assert.deepEqual(c.writes, ['/work/$HOME/.ssh/k'], 'Bash writes ./$HOME/.ssh/k');
+  assert.equal(c.unresolved.some((u) => u.code === 'unexpanded_variable'), false,
+    'a quoted $ is text, not a variable we failed to see');
+  assert.deepEqual(writes('echo x > "~/k"'), ['/work/~/k']);
+  assert.deepEqual(writes('echo x > "$HOME/k"'), ['/example/k']);
+}));
+
+test('quoting: a string run again (eval, bash -c) is expanded afresh, as Bash does', () => withHome(() => {
+  assert.deepEqual(writes("eval 'touch $HOME/k'"), ['/example/k']);
+  assert.deepEqual(writes("bash -c 'touch ~/k'"), ['/example/k']);
+  assert.deepEqual(writes(`bash -c "touch '\\$HOME/k'"`), ['/work/$HOME/k']);
+}));
+
+// --- Dwight's review of the quoting fix: F1 and F3 ----------------------------
+
+test('F1. a quoted assignment before a command is an assignment, and the command still runs', () => withHome(() => {
+  // Bash reads the unquoted NAME= at the start of the word; quotes in the value do not change that.
+  assert.deepEqual(texts("X='1' rm -rf ~/x"), ['rm -rf /example/x']);
+  assert.deepEqual(writes("X='1' rm -rf ~/x"), ['/example/x']);
+  assert.deepEqual(writes('X="$HOME" rm -rf ~'), ['/example'], 'not a command called "example"');
+  assert.deepEqual(writes('D="/nowhere/etc"; rm -rf $D'), ['/nowhere/etc'], 'the quoted value is bound and judged');
+  assert.deepEqual(writes("FOO='$HOME' bash -c 'rm -rf $FOO'"), ['/work/$HOME'],
+    'the -c script is walked, and $FOO holds the text $HOME, as in Bash');
+  assert.deepEqual(writes(`D='a b'; touch "$D"`), ['/work/a b']);
+}));
+
+test('F1b. a word whose NAME= is itself quoted or escaped is a command, as in Bash', () => {
+  assert.deepEqual(texts("'X=1' rm"), ['X=1 rm']);
+  assert.deepEqual(texts('"X"=1 rm'), ['X=1 rm']);
+  assert.deepEqual(texts('X\\=1 rm'), ['X=1 rm']);
+});
+
+test('F3. find -exec runs its command, and -exec sh -c runs its script', () => withHome(() => {
+  assert.ok(writes("find /x -exec sh -c 'rm -rf ~/x' \;").includes('/example/x'));
+  assert.ok(texts("find /x -exec sh -c 'mempalace sync' \;").includes('mempalace sync'));
+  assert.ok(writes('find /x -name a -exec cp {} /dest \;').includes('/dest'), '{} stands for a path under the root');
+  assert.ok(writes('find /x -execdir sh -c \'echo y > "$1"\' _ {} \;').includes('/x/'), '$1 is the path find hands over');
+  assert.deepEqual(writes('find /x -exec grep -l a {} +'), [], 'a reader still writes nothing');
+}));
+
+// --- Dwight's second review: G1 and G3 ------------------------------------------
+
+test('G1. "$@" and $* are the operands, one word each, never one path with a space', () => withHome(() => {
+  for (const cmd of [
+    `sh -c 'rm -rf "$@"' _ /tmp/ok ~`,
+    `sh -c 'rm -rf $@' _ /tmp/ok ~`,
+    `sh -c 'rm -rf "\${@}"' _ /tmp/ok ~`,
+    `sh -c 'rm -rf $*' _ /tmp/ok ~`,
+  ]) {
+    const w = writes(cmd);
+    assert.ok(w.includes('/example'), `${cmd}: the home folder is seen (${JSON.stringify(w)})`);
+    assert.equal(w.some((x) => x.includes(' ')), false, `${cmd}: no joined path`);
+  }
+}));
+
+test('G1b. "$@" inside a larger word is not guessed: it is reported', () => {
+  const [c] = effectiveCommands(`sh -c 'touch "$@"/x' _ /a /b`, '/work');
+  assert.ok(c.unresolved.some((u) => u.code === 'unexpanded_variable' && u.detail === '@'), JSON.stringify(c.unresolved));
+  assert.equal(c.writes.some((x) => x.includes('/a /b')), false);
+});
+
+test('G1c. with no operands "$@" binds nothing, and a quoted one is text', () => {
+  assert.deepEqual(texts(`sh -c 'echo "$@"' _`), ['echo $@']);
+  assert.deepEqual(texts(`sh -c "echo '\\$@'" _ a b`), ['echo $@']);
+});
+
+test('G3. -c in a flag cluster (-ec, -euc, -xc) still runs its script', () => withHome(() => {
+  for (const cmd of [`bash -ec 'rm -rf ~'`, `bash -euc 'rm -rf ~'`, `sh -xc 'rm -rf ~'`, `bash -lc 'rm -rf ~'`]) {
+    assert.deepEqual(writes(cmd), ['/example'], cmd);
+  }
+}));
