@@ -553,7 +553,8 @@ export function realAbsolute(p: string, cwd: string): string {
 
 /**
  * realAbsolute under one platform's path rules, named so the Windows forms can be
- * tested on any machine. On Windows the result is `C:/a/b`: forward slashes, and the
+ * tested on any machine. The part of the path that exists takes the case it has on
+ * disk; a part that does not exist yet keeps the case it was written in. On Windows the result is `C:/a/b`: forward slashes, and the
  * drive letter upper case, so `c:\a` and `C:/a` are one subject for a glob. A Git Bash
  * path `/c/a` is the C: drive there, not a folder called `c` on the current drive.
  */
@@ -565,7 +566,9 @@ export function absoluteWith(api: typeof posix, p: string, cwd: string): string 
   const parts: string[] = [];
   let probe = abs;
   for (let i = 0; i < 64; i++) {
-    try { probe = realpathSync(probe); break; } catch { /* does not exist yet */ }
+    // .native, not the JS walk: on a disk that ignores case (APFS, NTFS by default) it
+    // returns the case on disk, so `/USERS/me/.SSH/k` is judged as `/Users/me/.ssh/k`.
+    try { probe = realpathSync.native(probe); break; } catch { /* does not exist yet */ }
     const parent = api.dirname(probe);
     if (parent === probe) break;
     parts.unshift(api.basename(probe));

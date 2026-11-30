@@ -966,3 +966,20 @@ test('win-3b. a POSIX glob keeps matching case-sensitively', () => {
   assert.ok(re.test('/work/docs/a.md'));
   assert.equal(re.test('/Work/docs/a.md'), false);
 });
+
+// --- F2 (Dwight): the case on disk, not the case typed ---------------------------
+// APFS and NTFS ignore case by default, so `/USERS/me/.SSH/k` IS `~/.ssh/k`. A glob
+// compares strings, so the path has to be written in the case the disk has.
+
+test('F2. a path typed in another case is judged in the case it has on disk', (t) => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-case-')));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'Home', '.ssh'), { recursive: true });
+  if (!fs.existsSync(path.join(root, 'HOME', '.SSH'))) return t.skip('this disk is case-sensitive, so the two spellings are two folders');
+  const { realAbsolute } = loadTs('src/main/shell.ts');
+  assert.equal(realAbsolute(path.join(root, 'HOME', '.SSH', 'known_hosts'), '/'), `${root}/Home/.ssh/known_hosts`,
+    'the existing part takes the case on disk; the new file keeps its own');
+  const { e } = engine([{ id: 'ssh', reason: 'Leave ssh keys alone.', match: { tool: ['Write', 'Bash'], path_glob: '**/.ssh/**' } }]);
+  assert.equal(e.evaluate(pre('Write', { file_path: path.join(root, 'HOME', '.SSH', 'known_hosts') })).ruleId, 'ssh');
+  assert.equal(e.evaluate({ ...pre('Bash', { command: `echo x > ${root}/home/.Ssh/k` }), cwd: root }).ruleId, 'ssh');
+});
