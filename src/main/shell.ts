@@ -288,12 +288,30 @@ function resolveEcho(src: string): string {
   return out;
 }
 
+/**
+ * A quoted or backslash-escaped `$` or `~` is text, not an expansion: Bash prints
+ * `echo '$HOME'` as `$HOME`, and `echo "~/x"` as `~/x`. The tokeniser writes such a
+ * character as one of these two private-use characters, so expand() passes it by and
+ * a variable assigned from it stays text too. record() turns them back before anything
+ * leaves this module, and prepare() does the same to a string it is handed again
+ * (`eval`, `bash -c`), because that string is expanded afresh, as Bash would.
+ * One cost: a command that itself contains U+E000 or U+E001 is read with `$` or `~`
+ * in their place.
+ */
+const LIT_DOLLAR = '\uE000';
+/** The env key for `sh -c`'s operands ("$@"), NUL-separated. Not a name a script can write. */
+const POSITIONAL = '\u0000@';
+const LIT_TILDE = '\uE001';
+const literal = (s: string): string => s.replace(/\$/g, LIT_DOLLAR).replace(/~/g, LIT_TILDE);
+const unliteral = (s: string): string => s.replace(/\uE000/g, '$').replace(/\uE001/g, '~');
+
 /** Tokenise, with the one substitution we can resolve without running it. */
 function prepare(src: string): Tok[] {
-  return tokenise(resolveEcho(src));
+  return tokenise(resolveEcho(unliteral(src)));
 }
 
-type Tok = { t: 'word'; v: string; q: boolean; subs: string[] } | { t: 'op'; v: string };
+/** `a`: the word is an assignment, `NAME=` written before any quote (`X='1'`, `D="$HOME"`). */
+type Tok = { t: 'word'; v: string; q: boolean; a: boolean; subs: string[] } | { t: 'op'; v: string };
 
 /**
  * Tokenise, tracking quoting so that a MENTION of a command inside a string stays
@@ -306,13 +324,24 @@ function tokenise(src: string): Tok[] {
   let word = '';
   let quoted = false;
   let started = false;
+  // The word as it stood when its first quote opened: `X=` in `X='1'`. Bash decides
+  // whether a word is an assignment from the unquoted `NAME=` at its start, so a quote
+  // later in the value does not stop `X='1' rm -rf ~/x` being an assignment and a command.
+  let beforeQuote: string | null = null;
+  // An escaped character before the `=` (`X\=1`) makes the word not an assignment.
+  let escapedEarly = false;
   const subs: string[] = [];
   const pendingHeredocs: Array<{ delim: string; strip: boolean }> = [];
 
   const flush = () => {
-    if (started) out.push({ t: 'word', v: word, q: quoted, subs: subs.slice() });
-    word = ''; quoted = false; started = false; subs.length = 0;
+    if (started) {
+      const head = beforeQuote ?? word;
+      const a = !escapedEarly && /^\w+=/.test(head);
+      out.push({ t: 'word', v: word, q: quoted, a, subs: subs.slice() });
+    }
+    word = ''; quoted = false; started = false; subs.length = 0; beforeQuote = null; escapedEarly = false;
   };
+  const openQuote = () => { if (!quoted) beforeQuote = word; quoted = true; };
   const op = (v: string) => { flush(); out.push({ t: 'op', v }); };
 
   let i = 0;
@@ -338,23 +367,26 @@ function tokenise(src: string): Tok[] {
     if (c === '\\' && i + 1 < src.length) {
       // A backslash-newline is a line continuation, not a character.
       if (src[i + 1] === '\n') { i += 2; continue; }
-      started = true; word += src[i + 1]; i += 2; continue;
+      if (!quoted && !word.includes('=')) escapedEarly = true;
+      started = true; word += literal(src[i + 1]); i += 2; continue;
     }
     if (c === "'") {
-      started = true; quoted = true;
+      // Single quotes: nothing inside expands.
+      started = true; openQuote();
       const end = src.indexOf("'", i + 1);
-      word += src.slice(i + 1, end === -1 ? src.length : end);
+      word += literal(src.slice(i + 1, end === -1 ? src.length : end));
       i = end === -1 ? src.length : end + 1;
       continue;
     }
     if (c === '"') {
-      started = true; quoted = true;
+      started = true; openQuote();
       i++;
       while (i < src.length && src[i] !== '"') {
-        if (src[i] === '\\' && i + 1 < src.length) { word += src[i + 1]; i += 2; continue; }
+        if (src[i] === '\\' && i + 1 < src.length) { word += literal(src[i + 1]); i += 2; continue; }
         if (src[i] === '$' && src[i + 1] === '(') { const [body, next] = readBalanced(src, i + 2, '(', ')'); subs.push(body); i = next; continue; }
         if (src[i] === '`') { const end = src.indexOf('`', i + 1); subs.push(src.slice(i + 1, end === -1 ? src.length : end)); i = end === -1 ? src.length : end + 1; continue; }
-        word += src[i]; i++;
+        // Double quotes: `$NAME` still expands, `~` does not.
+        word += src[i] === '~' ? LIT_TILDE : src[i]; i++;
       }
       i++;
       continue;
@@ -601,6 +633,7 @@ function simple(toks: Tok[], ctx: Ctx): void {
   const redirects: string[] = [];
   let herestring: string | null = null;
   const subs: string[] = [];
+  const hiddenHere: Unresolved[] = [];
   let leading = true;
 
   for (let i = 0; i < toks.length; i++) {
@@ -613,13 +646,21 @@ function simple(toks: Tok[], ctx: Ctx): void {
       continue;
     }
     for (const s of t.subs) subs.push(s);
-    if (leading && !t.q && /^\w+=/.test(t.v)) {
+    if (leading && t.a) {
       const eq = t.v.indexOf('=');
       // `D=$(cat who)` — the value is a command's output. Binding the rest of the word
       // ('' here) would make `$D/memory.md` resolve to `/memory.md`: a real absolute
       // path that nobody wrote. Leave the name unset so `$D` stays visible instead.
       if (!t.subs.length) ctx.env.set(t.v.slice(0, eq), expand(t.v.slice(eq + 1), ctx.env));
       continue;
+    }
+    const positional = ctx.env.get(POSITIONAL);
+    if (positional !== undefined && /\$(?:\{[@*]\}|[@*])/.test(t.v)) {
+      // `"$@"` and `$*` as a whole word are the script's operands, each its own word, as
+      // Bash splits them: `rm -rf "$@"` with `/tmp/ok ~` removes both, not one path with
+      // a space in it. Inside a larger word (`"$@"/x`) we do not guess: say so instead.
+      if (/^\$(?:\{[@*]\}|[@*])$/.test(t.v)) { leading = false; argv.push(...positional.split('\u0000')); continue; }
+      hiddenHere.push({ code: 'unexpanded_variable', detail: '@' });
     }
     const w = expand(t.v, ctx.env);
     if (leading && !argv.length && KEYWORDS.has(w)) continue; // `do mempalace sync` → `mempalace sync`
@@ -632,7 +673,7 @@ function simple(toks: Tok[], ctx: Ctx): void {
   // …and the OUTER word is that command's output, which we do not have. resolveEcho
   // has already handled the one case we can compute, so anything left here is a real
   // blind spot: `$(cat which) sync` is a command whose name we never learn.
-  const hidden: Unresolved[] = subs.map((x) => ({ code: 'substitution_output', detail: programOf(x) }));
+  const hidden: Unresolved[] = [...subs.map((x): Unresolved => ({ code: 'substitution_output', detail: programOf(x) })), ...hiddenHere];
 
   if (!argv.length) {
     if (redirects.length) record(ctx, [], redirects, hidden);
@@ -721,8 +762,21 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
   const raw = basename(head);
   const base = BASENAME_ALIAS[raw] ?? raw;
   if (SHELL_DASH_C.has(base)) {
-    const ci = argv.findIndex((a, k) => k > 0 && (a === '-c' || a === '-lc' || a === '-cl'));
-    if (ci !== -1 && argv[ci + 1] !== undefined) { walk(prepare(argv[ci + 1]), deeper); return; }
+    // `-c` alone or in a cluster: -lc, -ec, -euc, -xc all take the next word as the script.
+    const ci = argv.findIndex((a, k) => k > 0 && /^-[a-zA-Z]*c[a-zA-Z]*$/.test(a));
+    if (ci !== -1 && argv[ci + 1] !== undefined) {
+      // The words after the script are its $0, $1, … and "$@": `find d -exec sh -c
+      // 'rm "$@"' _ {} +` removes what find hands it, not a file called `$@`. The child
+      // shell gets its own copy of the variables, as a child process does.
+      const env = new Map(ctx.env);
+      const args = argv.slice(ci + 2);
+      args.slice(0, 10).forEach((a, k) => env.set(String(k), a));
+      // The operands themselves, one per word: simple() spreads `"$@"` into them. With
+      // none, "$@" is no word at all in Bash, so nothing is bound and it stays as written.
+      if (args.length > 1) env.set(POSITIONAL, args.slice(1).join('\u0000'));
+      walk(prepare(argv[ci + 1]), { ...deeper, env });
+      return;
+    }
     // No -c: the program is a script FILE we do not open, or it is stdin — which is
     // what `curl … | sh` is. Either way every command it runs is invisible here.
     //
@@ -769,7 +823,7 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
       return;
     }
   }
-  if (base === 'cd' && argv[1]) { ctx.cwd = realAbsolute(argv[1], ctx.cwd); record(ctx, [base, ...argv.slice(1)], redirects, hidden); return; }
+  if (base === 'cd' && argv[1]) { ctx.cwd = realAbsolute(unliteral(argv[1]), ctx.cwd); record(ctx, [base, ...argv.slice(1)], redirects, hidden); return; }
 
   // `git -C dir …` runs in dir; it writes no path we track, but a later command in
   // the same line does not inherit that, so only argv is normalised here.
@@ -779,6 +833,9 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
   const destructive = destructiveGitVerb(base, argv);
   if (destructive) hidden = [...hidden, destructive];
   record(ctx, [base, ...argv.slice(1)], [...redirects, ...verbWrites], hidden, verbWrites, sourceTargets(base, argv));
+  // `find … -exec CMD … ;` runs CMD itself, and `-exec sh -c '…'` runs a whole script:
+  // each is a command of its own, or `rm -rf ~/x` inside one is never seen.
+  if (base === 'find') for (const inner of findExecCommands(argv)) dispatch(inner, [], null, { ...ctx, depth: ctx.depth + 1 });
 }
 
 /** Paths a known mutating verb writes, given its argv. */
@@ -878,6 +935,30 @@ function findSearchRoots(argv: string[]): string[] {
   }
   if (!roots.length) roots.push('.');
   return roots;
+}
+
+/**
+ * The commands `find`'s `-exec`, `-execdir`, `-ok` and `-okdir` run, one argv each.
+ *
+ * `{}` is each path find yields, which we cannot list. Every one of them lies under a
+ * search root, so `{}` becomes the root with a trailing `/` ("inside here", as a glob
+ * reads it), once per root: `find d -exec cp {} /x ;` writes /x, and
+ * `find d -exec chmod 600 {} +` mutates what is inside d.
+ */
+function findExecCommands(argv: string[]): string[][] {
+  const out: string[][] = [];
+  const roots = findSearchRoots(argv).slice(0, 4).map((r) => (/[/\\]$/.test(r) ? r : r + '/'));
+  for (let i = 1; i < argv.length; i++) {
+    if (!['-exec', '-execdir', '-ok', '-okdir'].includes(argv[i])) continue;
+    let end = i + 1;
+    while (end < argv.length && argv[end] !== ';' && argv[end] !== '+') end++;
+    const inner = argv.slice(i + 1, end);
+    i = end;
+    if (!inner.length) continue;
+    if (!inner.some((a) => a.includes('{}'))) { out.push(inner); continue; }
+    for (const r of roots) out.push(inner.map((a) => a.split('{}').join(r)));
+  }
+  return out;
 }
 
 /**
@@ -1132,7 +1213,7 @@ function record(
   verbWrites: string[] = [], removes: string[] = []
 ): void {
   if (ctx.out.length >= MAX_COMMANDS) return;
-  const abs = (w: string) => realAbsolute(w, ctx.cwd);
+  const abs = (w: string) => realAbsolute(unliteral(w), ctx.cwd);
   // A relative target is only as good as the directory we resolved it against. With no
   // cwd from the caller that directory is this process's, which is not the agent's.
   const guessed = ctx.cwdKnown
@@ -1140,14 +1221,17 @@ function record(
     : [...writes, ...removes]
         .filter((w) => !isAbsolute(w) && !w.startsWith('~') && !w.includes('$'))
         .map((w): Unresolved => ({ code: 'missing_cwd', detail: w.slice(0, 200) }));
+  const plain = argv.map(unliteral);
   ctx.out.push({
-    argv,
-    text: argv.map(requote).join(' '),
+    argv: plain,
+    text: plain.map(requote).join(' '),
     writes: writes.map(abs),
     verbWrites: verbWrites.map(abs),
     removes: removes.map(abs),
     // A target holding `$SOMETHING` was resolved against a name we never saw, so the
     // absolute path above is a guess at best. Say so rather than only recording it.
-    unresolved: [...unresolved, ...unexpandedVars(writes), ...guessed],
+    // A quoted `$` is still LIT_DOLLAR here, so `'$HOME/k'` is not reported: it is text.
+    unresolved: [...unresolved, ...unexpandedVars(writes), ...guessed]
+      .map((u) => ({ ...u, detail: unliteral(u.detail) })),
   });
 }
