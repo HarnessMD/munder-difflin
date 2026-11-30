@@ -7174,5 +7174,16 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-google-antigravity/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "aws-quick-alternatives": {
+    "inline": {},
+    "title": "AWS Quick Alternatives: 5 AI Workspaces for Work (2026)",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/aws-quick-alternatives/hero.png",
+      "alt": "Title card on white. The title AWS Quick Alternatives over a yellow underline, the line Five other places to work with AI agents, and two white pills with lilac shadows reading Quick Docs, Sheets and Slides and Announced 30 Nov 2026, beside a soft white pencil case with a blue zip and a lilac tag, holding a fan of blue, yellow, sky, mint and lilac cards.",
+      "prompt": "Title card: the hero scene in assets/media/aws-quick-alternatives/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
