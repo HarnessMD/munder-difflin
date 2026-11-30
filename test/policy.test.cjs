@@ -913,3 +913,56 @@ test('23c. N2: cross-agent-write catches removing a folder, or a container of fo
   assert.equal(run(`cp notes.md ${base}/hive/`), 'none', 'writing INTO the hive root destroys nothing');
   assert.equal(run(`cat ${base}/hive/agents/kelly/memory.md`), 'none');
 });
+
+// --- Windows: a drive-letter glob, and the path forms the parser emits there ---
+// HsienW on #893 (Windows 11): `C:/work/docs/**` was refused as not absolute, so the
+// whole file loaded 0 rules. These run on any machine: the parser's Windows path rules
+// are path.win32, named through absoluteWith().
+
+const { absoluteWith, gitBashDrive } = loadTs('src/main/shell.ts');
+const winAbs = (p, cwd = 'C:\\work') => absoluteWith(path.win32, p, cwd);
+const DOCS = (glob) => ({ ...OWN_FOLDER_RULE, id: 'docs', match: { tool: 'Write', path_glob: glob } });
+
+test('win-1. a drive-letter glob loads, in either case and with either separator', () => {
+  for (const glob of ['C:/work/docs/**', 'c:/work/docs/**', 'C:\\work\\docs\\**']) {
+    const { e, rows } = engine([DOCS(glob)]);
+    assert.equal(e.ruleCount, 1, `${glob} should load; got ${JSON.stringify(rows.find((r) => r.kind === 'policy-load-failed'))}`);
+  }
+});
+
+test('win-1b. a drive with no root after it is still refused: C:work is relative', () => {
+  const { e, rows } = engine([DOCS('C:work/docs/**')]);
+  assert.equal(e.ruleCount, 0);
+  assert.match(String(rows.find((r) => r.kind === 'policy-load-failed').error), /must be absolute \(\/… or C:\/…\)/);
+});
+
+test('win-2. the parser writes every Windows form of a path as C:/…', () => {
+  assert.equal(winAbs('C:\\work\\docs\\a.md'), 'C:/work/docs/a.md', 'backslashes');
+  assert.equal(winAbs('c:/work/docs/a.md'), 'C:/work/docs/a.md', 'a lower-case drive');
+  assert.equal(winAbs('c:\\work\\docs\\a.md'), 'C:/work/docs/a.md', 'both');
+  assert.equal(winAbs('/c/work/docs/a.md'), 'C:/work/docs/a.md', 'Git Bash');
+  assert.equal(winAbs('docs\\a.md'), 'C:/work/docs/a.md', 'relative to a backslash cwd');
+  assert.equal(winAbs('docs/a.md', 'c:/work'), 'C:/work/docs/a.md', 'relative to a lower-case cwd');
+  assert.equal(winAbs('a.md', '/c/work/docs'), 'C:/work/docs/a.md', 'relative to a Git Bash cwd');
+  assert.equal(winAbs('C:\\work\\docs\\'), 'C:/work/docs/', 'a trailing separator still means "inside here"');
+  assert.equal(gitBashDrive('/c'), 'C:/');
+  assert.equal(gitBashDrive('/cc/x'), '/cc/x', 'only a one-letter first segment is a drive');
+});
+
+test('win-3. a drive glob matches every form of a path under it, and nothing else', () => {
+  for (const glob of ['C:/work/docs/**', 'c:/work/docs/**', 'C:\\work\\docs\\**']) {
+    const re = globToRegExp(glob);
+    for (const p of ['C:\\work\\docs\\a.md', 'c:/work/docs/a.md', '/c/work/docs/sub/a.md', 'C:/Work/Docs/a.md', 'C:/work/docs']) {
+      assert.ok(re.test(winAbs(p)), `${glob} should match ${p} (as ${winAbs(p)})`);
+    }
+    for (const p of ['D:/work/docs/a.md', 'C:/work/other/a.md', 'C:/work/docsx/a.md', '/d/work/docs/a.md']) {
+      assert.equal(re.test(winAbs(p)), false, `${glob} must not match ${p}`);
+    }
+  }
+});
+
+test('win-3b. a POSIX glob keeps matching case-sensitively', () => {
+  const re = globToRegExp('/work/docs/**');
+  assert.ok(re.test('/work/docs/a.md'));
+  assert.equal(re.test('/Work/docs/a.md'), false);
+});

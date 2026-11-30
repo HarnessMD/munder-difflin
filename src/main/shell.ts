@@ -33,7 +33,7 @@
  */
 import { homedir } from 'node:os';
 import { realpathSync } from 'node:fs';
-import { isAbsolute, resolve, dirname, basename, sep } from 'node:path';
+import { isAbsolute, basename, posix, win32 } from 'node:path';
 
 /**
  * Something in this command the parser could not pin down.
@@ -548,20 +548,38 @@ function requote(w: string): string {
  *  Resolves the longest existing prefix so a path that does not exist yet (the
  *  usual case for a write) still normalises through any symlinked parent. */
 export function realAbsolute(p: string, cwd: string): string {
+  return absoluteWith(process.platform === 'win32' ? win32 : posix, p, cwd);
+}
+
+/**
+ * realAbsolute under one platform's path rules, named so the Windows forms can be
+ * tested on any machine. On Windows the result is `C:/a/b`: forward slashes, and the
+ * drive letter upper case, so `c:\a` and `C:/a` are one subject for a glob. A Git Bash
+ * path `/c/a` is the C: drive there, not a folder called `c` on the current drive.
+ */
+export function absoluteWith(api: typeof posix, p: string, cwd: string): string {
+  const windows = api.sep === '\\';
+  if (windows) { p = gitBashDrive(p); cwd = gitBashDrive(cwd); }
   const trailing = /[/\\]$/.test(p);
-  let abs = isAbsolute(p) ? resolve(p) : resolve(cwd, p);
+  let abs = api.isAbsolute(p) ? api.resolve(p) : api.resolve(cwd, p);
   const parts: string[] = [];
   let probe = abs;
   for (let i = 0; i < 64; i++) {
     try { probe = realpathSync(probe); break; } catch { /* does not exist yet */ }
-    const parent = dirname(probe);
+    const parent = api.dirname(probe);
     if (parent === probe) break;
-    parts.unshift(basename(probe));
+    parts.unshift(api.basename(probe));
     probe = parent;
   }
-  abs = parts.length ? resolve(probe, ...parts) : probe;
-  const fwd = sep === '\\' ? abs.replace(/\\/g, '/') : abs;
+  abs = parts.length ? api.resolve(probe, ...parts) : probe;
+  const fwd = windows ? abs.replace(/\\/g, '/').replace(/^[a-z]:/, (d) => d.toUpperCase()) : abs;
   return trailing && !fwd.endsWith('/') ? fwd + '/' : fwd;
+}
+
+/** Git Bash (MSYS) writes the C: drive as `/c/`: `/c/work/x` is `C:/work/x`. */
+export function gitBashDrive(p: string): string {
+  const m = /^\/([a-zA-Z])(?=\/|$)/.exec(p);
+  return m ? `${m[1].toUpperCase()}:${p.slice(2) || '/'}` : p;
 }
 
 /**

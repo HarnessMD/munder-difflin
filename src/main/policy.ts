@@ -167,6 +167,10 @@ export interface PolicyVerdict {
  * dependency to evaluate three rules is a harder sell than one that adds none.
  */
 export function globToRegExp(glob: string): RegExp {
+  const windows = isDriveGlob(glob);
+  // A Windows glob (`C:/work/**`, `c:\\work\\**`) matches as Windows names files: the
+  // backslash is a separator, and case does not matter, so `c:/Work` is `C:/work`.
+  if (windows) glob = glob.replace(/\\/g, '/');
   let out = '';
   for (let i = 0; i < glob.length; i++) {
     const c = glob[i];
@@ -192,7 +196,12 @@ export function globToRegExp(glob: string): RegExp {
       out += c;
     }
   }
-  return new RegExp('^' + out + '$');
+  return new RegExp('^' + out + '$', windows ? 'i' : '');
+}
+
+/** `C:/…` or `C:\\…`: a glob anchored at a Windows drive. */
+export function isDriveGlob(glob: string): boolean {
+  return /^[A-Za-z]:[\\/]/.test(glob);
 }
 
 /**
@@ -384,7 +393,8 @@ export class PolicyEngine {
     for (const k of ['path_glob', 'path_not_glob'] as const) {
       const g = rule.match[k];
       // An unanchored glob such as "agents/*/**" would match relative to nothing.
-      if (g && !g.startsWith('/') && !g.startsWith('**')) return `${k} must be absolute or start with ** (got "${g}")`;
+      // Absolute is `/…`, or a Windows drive, `C:/…` or `C:\\…`.
+      if (g && !g.startsWith('/') && !g.startsWith('**') && !isDriveGlob(g)) return `${k} must be absolute (/… or C:/…) or start with ** (got "${g}")`;
     }
     for (const k of ['command_matches', 'command_not_matches'] as const) {
       const r = rule.match[k];
@@ -704,9 +714,14 @@ export class PolicyEngine {
  */
 export function globContains(dir: string, glob: string, negative: RegExp | null): boolean {
   const full = globToRegExp(glob);
+  const windows = isDriveGlob(glob);
+  if (windows) glob = glob.replace(/\\/g, '/');
+  // A segment (or the head `C:/work`) is matched with the whole glob's case rule.
+  const segRe = (seg: string) => (windows ? new RegExp(globToRegExp(seg).source, 'i') : globToRegExp(seg));
   const segs = glob.split('/');
   const probe = (d: string) => {
-    const leaf = d.replace(/\/+$/, '') + '/\u0001';
+    // join() writes `\\` on Windows; the glob is in `/`.
+    const leaf = (windows ? d.replace(/\\/g, '/') : d).replace(/\/+$/, '') + '/\u0001';
     return full.test(leaf) && !(negative && negative.test(leaf));
   };
   const isDir = (d: string) => { try { return statSync(d).isDirectory(); } catch { return false; } };
@@ -715,7 +730,7 @@ export function globContains(dir: string, glob: string, negative: RegExp | null)
     if (!rest.length || rest[0] === '**') return probe(d);
     const [seg, ...tail] = rest;
     if (!/[*?]/.test(seg)) return walk(join(d, seg), tail, depth + 1);
-    const re = globToRegExp(seg);
+    const re = segRe(seg);
     let names: string[] = [];
     try { names = readdirSync(d).slice(0, 500); } catch { return false; }
     return names.some((n) => re.test(n) && walk(join(d, n), tail, depth + 1));
@@ -723,7 +738,7 @@ export function globContains(dir: string, glob: string, negative: RegExp | null)
   for (let k = segs.length - 2; k >= 0; k--) {
     const head = segs.slice(0, k + 1).join('/');
     if (!head || head === '**') continue;
-    if (!globToRegExp(head).test(dir)) continue;
+    if (!segRe(head).test(dir)) continue;
     if (walk(dir, segs.slice(k + 1), 0)) return true;
   }
   return false;
