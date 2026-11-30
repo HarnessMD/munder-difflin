@@ -4,9 +4,25 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-11-30T00:00:00.000Z</updated>
+  <updated>2026-12-01T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>How to have a printed letter read aloud with Seeing AI, free</title>
+    <link href="https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/" />
+    <id>https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Seeing AI from Microsoft reads a printed page aloud and answers questions about it. The steps, questions to ask, the limits and what Microsoft does not say.</summary>
+  </entry>
+  <entry>
+    <title>How to identify a plant with Seek by iNaturalist, free</title>
+    <link href="https://munderdiffl.in/blog/seek-inaturalist-identify-plant/" />
+    <id>https://munderdiffl.in/blog/seek-inaturalist-identify-plant/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</summary>
+  </entry>
   <entry>
     <title>How to clean up a noisy recording free with Adobe Enhance Speech</title>
     <link href="https://munderdiffl.in/blog/adobe-enhance-speech-free/" />
@@ -470,21 +486,5 @@
     <published>2026-11-19T00:00:00.000Z</published>
     <updated>2026-11-19T00:00:00.000Z</updated><category term="Comparisons" />
     <summary>Amp swapped its Dial for a model selector on 12 Nov 2026. Five Amp alternatives by fit, price and release, checked 19 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini 4 Neon vs Claude Opus 5.5: Price and Limits (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-neon-vs-claude-opus-5-5/" />
-    <id>https://munderdiffl.in/blog/gemini-4-neon-vs-claude-opus-5-5/</id>
-    <published>2026-11-19T00:00:00.000Z</published>
-    <updated>2026-11-19T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Gemini 4 Neon costs $18 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, agent tools and vendor scores, checked 19 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini 4 Neon: Price, API and How It Compares (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-neon/" />
-    <id>https://munderdiffl.in/blog/gemini-4-neon/</id>
-    <published>2026-11-19T00:00:00.000Z</published>
-    <updated>2026-11-19T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini 4 Neon came out on 18 Nov 2026: $3 input and $15 output per 1M tokens, the gemini-4-neon model code, where to use it and how it compares.</summary>
   </entry>
 </feed>

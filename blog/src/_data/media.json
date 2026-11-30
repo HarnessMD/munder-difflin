@@ -7174,5 +7174,27 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-google-antigravity/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "seek-inaturalist-identify-plant": {
+    "inline": {},
+    "title": "How to identify a plant with Seek by iNaturalist, free",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/seek-inaturalist-identify-plant/hero.png",
+      "alt": "Title card on white. The title Seek by iNaturalist over a yellow underline, the line Names a plant while you point your phone at it, a mint pill reading completely free to use and a sky pill reading No account required, beside a soft white phone with a lilac shadow whose sky screen shows a mint leaf, a yellow name tag and a row of lilac dots.",
+      "prompt": "Title card: the hero scene in assets/media/seek-inaturalist-identify-plant/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "seeing-ai-read-letter-aloud": {
+    "inline": {},
+    "title": "How to have a printed letter read aloud with Seeing AI, free",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/seeing-ai-read-letter-aloud/hero.png",
+      "alt": "Title card on white. The title Seeing AI over a yellow underline, the line Reads a printed document aloud on iPhone, iPad and Android, a mint pill reading Requires iOS 15.0 or later and a sky pill reading English and 18 more, beside a yellow envelope with a lilac shadow holding a soft white letter with blue lines, and three sky sound waves above it.",
+      "prompt": "Title card: the hero scene in assets/media/seeing-ai-read-letter-aloud/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
