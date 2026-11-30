@@ -67,4 +67,5 @@ export interface GuardrailView {
   engine: { loaded: boolean; rulesLoaded: number; error: string | null };
 }
 
-export type GuardrailResult = { ok: true; view: GuardrailView } | { ok: false; errors: string[] };
+/** `view` on a failure: the state changed anyway (approved, or switched on), so the screen shows it. */
+export type GuardrailResult = { ok: true; view: GuardrailView } | { ok: false; errors: string[]; view?: GuardrailView };

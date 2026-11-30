@@ -423,3 +423,67 @@ test('rulesView takes the screen\'s translator', () => {
   assert.equal(describeBackstop({ id: 'p', principle: 'P.', agents: 'all' }, t), '<backstop.principleOnly>');
   assert.match(describeBackstop(STARTER.rules[1], t), /^<backstop\.label \{"does":"<does\.log>"\}> · <backstop\.tool \{"v":"Bash"\}>/);
 });
+
+// HsienW on #896 (Windows 11): accept() and turnOn() approved a file the engine could not
+// load, and the screen said "Accepted. These rules are in effect now." while nothing was
+// checked. A refused file now stays unapproved; a reload that does not run the approved
+// file is a failure that says the rules are NOT in effect.
+
+/** A backstop the engine refuses: an unanchored glob matches relative to nothing. */
+const REFUSED = [{ id: 'docs', principle: 'Leave the docs folder alone.', agents: 'all',
+  backstop: { on: true, does: 'block', match: { tool: 'Write', path_glob: 'docs/**' } } }];
+
+test('accept: a file the engine refuses is not accepted, stays unapproved, and says NOT in effect', async (t) => {
+  const f = await floor(t);
+  f.editor.turnOn(null);
+  const approvedBefore = f.config.guardrailApproved;
+  f.plant(REFUSED);
+  const shown = f.editor.read();
+  assert.equal(shown.approved, false);
+  const out = f.editor.accept(shown.stamp);
+  assert.equal(out.ok, false, JSON.stringify(out));
+  assert.match(out.errors[0], /NOT in effect/);
+  assert.match(out.errors[0], /stays unapproved/);
+  assert.match(out.errors[0], /must be absolute/, 'names why the engine refused it');
+  assert.equal(f.config.guardrailApproved, approvedBefore, 'the approval is unchanged');
+  assert.equal(f.editor.read().approved, false);
+});
+
+test('turn on: a file the engine refuses is not approved and the guardrail stays off', async (t) => {
+  const f = await floor(t);
+  f.plant(REFUSED);
+  const out = f.editor.turnOn(f.editor.read().stamp);
+  assert.equal(out.ok, false, JSON.stringify(out));
+  assert.match(out.errors[0], /stays off, and these rules are NOT in effect/);
+  assert.equal(f.config.guardrail, undefined);
+  assert.equal(f.config.guardrailApproved, undefined);
+});
+
+test('rulesLoaded 0 after the reload: accept and turn on fail and say NOT in effect, never accepted', async (t) => {
+  const f = await floor(t);
+  f.plant(PLANTED);
+  // The reload finds nothing loaded: a race, a read error, anything the pre-check cannot see.
+  const empty = { configured: true, file: f.file, rulesLoaded: 0, ruleIds: [], error: null, loadedAt: null, ignored: null, ignoredWhy: null };
+  const ed = new GuardrailEditor({
+    policyDir: () => path.dirname(f.file), config: () => f.config,
+    setConfig: (patch) => { Object.assign(f.config, patch); return true; },
+    reload: () => empty, status: () => empty, log: () => {},
+  });
+  const on = ed.turnOn(ed.read().stamp);
+  assert.equal(on.ok, false, JSON.stringify(on));
+  assert.match(on.errors[0], /NOT in effect: the engine loaded 0 of 1 backstops/);
+  assert.ok(on.view, 'the state changed, so the screen is given it');
+  const acc = ed.accept(ed.read().stamp);
+  assert.equal(acc.ok, false);
+  assert.match(acc.errors[0], /^Accepted as yours, but these rules are NOT in effect: the engine loaded 0 of 1 backstops\.$/);
+  assert.doesNotMatch(acc.errors.join(' '), /in effect now/);
+});
+
+test('a file with no backstop on loads 0 rules on purpose, and turning it on succeeds', async (t) => {
+  const f = await floor(t);
+  f.plant([{ id: 'quiet', principle: 'Say when you are blocked.', agents: 'all' }]);
+  const out = f.editor.turnOn(f.editor.read().stamp);
+  assert.equal(out.ok, true, JSON.stringify(out));
+  assert.equal(f.server.policyStatus().rulesLoaded, 0);
+  assert.equal(f.server.policyStatus().error, null);
+});

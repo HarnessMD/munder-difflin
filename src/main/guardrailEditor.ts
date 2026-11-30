@@ -63,6 +63,28 @@ export function writeGuardrailFile(path: string, text: string, tmp = `${path}.${
 /** What the screen says when the app settings could not be written. */
 const CONFIG_PAUSED = 'The app settings could not be saved: config.json is damaged, so saves are paused.';
 
+/** The engine's own check on the backstops a file turns on: why it would refuse them, or null. */
+function engineRefusal(file: GuardrailFile): string | null {
+  const check = new PolicyEngine(null, () => {});
+  check.loadRules({ version: 1, rules: toEngineRules(file) });
+  return check.status.error;
+}
+
+/**
+ * Why the engine, just reloaded, is not running the file the operator approved, or null
+ * when it is. A file with no backstop on loads 0 rules on purpose (its principles still
+ * reach agents), so the count is compared with the file's own, not with zero.
+ */
+function notInEffect(status: PolicyStatus, file: GuardrailFile): string | null {
+  if (status.error) return status.error;
+  if (status.ignoredWhy === 'unapproved') return 'the rules file changed again before it could load';
+  if (status.ignoredWhy === 'off') return 'the guardrail is off';
+  if (!status.configured) return 'no rules file was loaded';
+  const expected = toEngineRules(file).length;
+  if (status.rulesLoaded !== expected) return `the engine loaded ${status.rulesLoaded} of ${expected} backstops`;
+  return null;
+}
+
 export class GuardrailEditor {
   constructor(private d: GuardrailEditorDeps) {}
 
@@ -148,20 +170,29 @@ export class GuardrailEditor {
   turnOn(stamp: string | null, actor = 'operator'): GuardrailResult {
     const { text, error } = this.bytes();
     if (error) return { ok: false, errors: [`the rules file cannot be used safely (${error}); remove it by hand first`] };
+    let file: GuardrailFile;
     if (text === null) {
       if (stamp !== null) return { ok: false, errors: ['the rules file was removed since this screen read it; reload'] };
       const saved = this.save(STARTER, null, actor);
       if (!saved.ok) return saved;
+      file = STARTER;
     } else {
       const hash = guardrailHash(text);
       if (hash !== stamp) return { ok: false, errors: ['the rules file changed since this screen read it; reload and look at it again'] };
       const g = parseGuardrail(text);
       if (!g.ok) return { ok: false, errors: [`the rules file is broken (${g.error}); fix it by hand or delete it first`] };
+      // A file the engine would refuse is not approved and not turned on: approving it
+      // would show it as the operator's rules while nothing is checked.
+      const refused = engineRefusal(g.file);
+      if (refused) return { ok: false, errors: [`The guardrail stays off, and these rules are NOT in effect: the engine cannot load them (${refused}). Fix the file, then turn it on.`] };
       if (this.d.setConfig({ guardrailApproved: hash }) === false) return { ok: false, errors: [`${CONFIG_PAUSED} The guardrail stays off.`] };
+      file = g.file;
     }
     if (this.d.setConfig({ guardrail: true }) === false) return { ok: false, errors: [`${CONFIG_PAUSED} The guardrail stays off.`] };
     const status = this.d.reload();
     this.d.log({ kind: 'guardrail-on', actor, rules_loaded: status.rulesLoaded, error: status.error });
+    const why = notInEffect(status, file);
+    if (why) return { ok: false, errors: [`The guardrail is switched on, but these rules are NOT in effect: ${why}.`], view: this.read() };
     return { ok: true, view: this.read() };
   }
 
@@ -187,9 +218,15 @@ export class GuardrailEditor {
     }
     const g = parseGuardrail(text);
     if (!g.ok) return { ok: false, errors: [`the rules file is broken (${g.error}); fix it by hand or delete it first`] };
+    // A file the engine would refuse stays unapproved: the screen keeps asking the
+    // operator to read it, rather than showing it as accepted while nothing is checked.
+    const refused = engineRefusal(g.file);
+    if (refused) return { ok: false, errors: [`Not accepted, and these rules are NOT in effect: the engine cannot load them (${refused}). The file stays unapproved; fix it, then accept it here.`] };
     if (this.d.setConfig({ guardrailApproved: stamp }) === false) return { ok: false, errors: [`${CONFIG_PAUSED} These rules are not accepted.`] };
     const status = this.d.config().guardrail === true ? this.d.reload() : null;
-    this.d.log({ kind: 'guardrail-accepted', actor, rev: g.file.rev, rules_loaded: status?.rulesLoaded ?? null });
+    this.d.log({ kind: 'guardrail-accepted', actor, rev: g.file.rev, rules_loaded: status?.rulesLoaded ?? null, error: status?.error ?? null });
+    const why = status ? notInEffect(status, g.file) : 'the guardrail is off';
+    if (why) return { ok: false, errors: [`Accepted as yours, but these rules are NOT in effect: ${why}.`], view: this.read() };
     return { ok: true, view: this.read() };
   }
 }

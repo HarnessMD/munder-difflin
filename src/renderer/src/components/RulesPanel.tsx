@@ -78,7 +78,7 @@ export function RulesPanel() {
     try {
       const out = await act();
       if (out.ok) { setDraft(null); setView(out.view); setNote(done); }
-      else setErrors(out.errors);
+      else { setErrors(out.errors); if (out.view) setView(out.view); }
     } catch (e) { setErrors([e instanceof Error ? e.message : String(e)]); }
     setBusy(false);
     if (!view) await load();
