@@ -7130,5 +7130,16 @@
       "prompt": "Title card: the hero scene in assets/media/magic-eraser-google-photos/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "aws-reinvent-2026-agent-team": {
+    "inline": {},
+    "title": "AWS re:Invent 2026: Keep Up All Week With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/aws-reinvent-2026-agent-team/hero.png",
+      "alt": "Title card on white. The title AWS re:Invent 2026: Keep Up All Week With an AI Agent Team over a yellow underline, the line Read AWS's own news pages once a day and turn them into a short digest, and two lilac pills reading Mon 30 Nov to Fri 4 Dec, Las Vegas and online and Developer Keynote: Mon 30 Nov, 7:30 PM PT, beside a blue postbox with a sky window, a yellow envelope and a mint check.",
+      "prompt": "Title card: the hero scene in assets/media/aws-reinvent-2026-agent-team/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
