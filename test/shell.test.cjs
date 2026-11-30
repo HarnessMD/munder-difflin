@@ -17,6 +17,8 @@ const { effectiveCommands, realAbsolute, STRUCTURAL_UNRESOLVED, scriptWrites } =
 const texts = (cmd, cwd) => effectiveCommands(cmd, cwd ?? '/work').map((c) => c.text);
 /** Every path the call writes. */
 const writes = (cmd, cwd) => effectiveCommands(cmd, cwd ?? '/work').flatMap((c) => c.writes);
+/** The same paths once each, in first-seen order. */
+const uniq = (xs) => [...new Set(xs)];
 
 // --- 1. the disguises ---------------------------------------------------------
 
@@ -531,7 +533,8 @@ test('3d. rejoining argv cannot invent a command boundary that was not there', (
 
 test('find -delete / -exec rm writes its search roots; a plain find writes nothing', () => {
   assert.deepEqual(writes("find /x -name '*.ts' -delete"), ['/x/']);
-  assert.deepEqual(writes('find /x /y -type f -exec rm -f {} +'), ['/x/', '/y/']);
+  // The -exec command is a command of its own too (F3), so each root is written by find and by its rm.
+  assert.deepEqual(uniq(writes('find /x /y -type f -exec rm -f {} +')), ['/x/', '/y/']);
   assert.deepEqual(writes('find -L /x -delete'), ['/x/']);
   assert.deepEqual(writes('find . -delete', '/work'), ['/work/']);
   assert.deepEqual(writes('find /x -name a -print'), []);
@@ -540,8 +543,8 @@ test('find -delete / -exec rm writes its search roots; a plain find writes nothi
 
 test('find hands its roots to -exec mv / sudo rm / sh -c rm, and to | xargs rm', () => {
   assert.deepEqual(writes('find /x -name a -exec mv {} /tmp/ \;').filter((w) => w === '/x/'), ['/x/']);
-  assert.deepEqual(writes('find /x -exec sudo rm {} +'), ['/x/']);
-  assert.deepEqual(writes("find /x -exec sh -c 'rm \"$@\"' _ {} +"), ['/x/']);
+  assert.deepEqual(uniq(writes('find /x -exec sudo rm {} +')), ['/x/']);
+  assert.deepEqual(uniq(writes("find /x -exec sh -c 'rm \"$@\"' _ {} +")), ['/x/']);
   assert.deepEqual(writes('find /x -print0 | xargs -0 rm -f'), ['/x/']);
   assert.deepEqual(writes('find -D stat /x -delete'), ['/x/']);
   assert.deepEqual(writes('find /x | xargs grep a'), [], 'xargs of a reader writes nothing');
@@ -609,4 +612,31 @@ test('quoting: a string run again (eval, bash -c) is expanded afresh, as Bash do
   assert.deepEqual(writes("eval 'touch $HOME/k'"), ['/example/k']);
   assert.deepEqual(writes("bash -c 'touch ~/k'"), ['/example/k']);
   assert.deepEqual(writes(`bash -c "touch '\\$HOME/k'"`), ['/work/$HOME/k']);
+}));
+
+// --- Dwight's review of the quoting fix: F1 and F3 ----------------------------
+
+test('F1. a quoted assignment before a command is an assignment, and the command still runs', () => withHome(() => {
+  // Bash reads the unquoted NAME= at the start of the word; quotes in the value do not change that.
+  assert.deepEqual(texts("X='1' rm -rf ~/x"), ['rm -rf /example/x']);
+  assert.deepEqual(writes("X='1' rm -rf ~/x"), ['/example/x']);
+  assert.deepEqual(writes('X="$HOME" rm -rf ~'), ['/example'], 'not a command called "example"');
+  assert.deepEqual(writes('D="/nowhere/etc"; rm -rf $D'), ['/nowhere/etc'], 'the quoted value is bound and judged');
+  assert.deepEqual(writes("FOO='$HOME' bash -c 'rm -rf $FOO'"), ['/work/$HOME'],
+    'the -c script is walked, and $FOO holds the text $HOME, as in Bash');
+  assert.deepEqual(writes(`D='a b'; touch "$D"`), ['/work/a b']);
+}));
+
+test('F1b. a word whose NAME= is itself quoted or escaped is a command, as in Bash', () => {
+  assert.deepEqual(texts("'X=1' rm"), ['X=1 rm']);
+  assert.deepEqual(texts('"X"=1 rm'), ['X=1 rm']);
+  assert.deepEqual(texts('X\\=1 rm'), ['X=1 rm']);
+});
+
+test('F3. find -exec runs its command, and -exec sh -c runs its script', () => withHome(() => {
+  assert.ok(writes("find /x -exec sh -c 'rm -rf ~/x' \;").includes('/example/x'));
+  assert.ok(texts("find /x -exec sh -c 'mempalace sync' \;").includes('mempalace sync'));
+  assert.ok(writes('find /x -name a -exec cp {} /dest \;').includes('/dest'), '{} stands for a path under the root');
+  assert.ok(writes('find /x -execdir sh -c \'echo y > "$1"\' _ {} \;').includes('/x/'), '$1 is the path find hands over');
+  assert.deepEqual(writes('find /x -exec grep -l a {} +'), [], 'a reader still writes nothing');
 }));

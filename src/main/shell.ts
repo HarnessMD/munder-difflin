@@ -308,7 +308,8 @@ function prepare(src: string): Tok[] {
   return tokenise(resolveEcho(unliteral(src)));
 }
 
-type Tok = { t: 'word'; v: string; q: boolean; subs: string[] } | { t: 'op'; v: string };
+/** `a`: the word is an assignment, `NAME=` written before any quote (`X='1'`, `D="$HOME"`). */
+type Tok = { t: 'word'; v: string; q: boolean; a: boolean; subs: string[] } | { t: 'op'; v: string };
 
 /**
  * Tokenise, tracking quoting so that a MENTION of a command inside a string stays
@@ -321,13 +322,24 @@ function tokenise(src: string): Tok[] {
   let word = '';
   let quoted = false;
   let started = false;
+  // The word as it stood when its first quote opened: `X=` in `X='1'`. Bash decides
+  // whether a word is an assignment from the unquoted `NAME=` at its start, so a quote
+  // later in the value does not stop `X='1' rm -rf ~/x` being an assignment and a command.
+  let beforeQuote: string | null = null;
+  // An escaped character before the `=` (`X\=1`) makes the word not an assignment.
+  let escapedEarly = false;
   const subs: string[] = [];
   const pendingHeredocs: Array<{ delim: string; strip: boolean }> = [];
 
   const flush = () => {
-    if (started) out.push({ t: 'word', v: word, q: quoted, subs: subs.slice() });
-    word = ''; quoted = false; started = false; subs.length = 0;
+    if (started) {
+      const head = beforeQuote ?? word;
+      const a = !escapedEarly && /^\w+=/.test(head);
+      out.push({ t: 'word', v: word, q: quoted, a, subs: subs.slice() });
+    }
+    word = ''; quoted = false; started = false; subs.length = 0; beforeQuote = null; escapedEarly = false;
   };
+  const openQuote = () => { if (!quoted) beforeQuote = word; quoted = true; };
   const op = (v: string) => { flush(); out.push({ t: 'op', v }); };
 
   let i = 0;
@@ -353,18 +365,19 @@ function tokenise(src: string): Tok[] {
     if (c === '\\' && i + 1 < src.length) {
       // A backslash-newline is a line continuation, not a character.
       if (src[i + 1] === '\n') { i += 2; continue; }
+      if (!quoted && !word.includes('=')) escapedEarly = true;
       started = true; word += literal(src[i + 1]); i += 2; continue;
     }
     if (c === "'") {
       // Single quotes: nothing inside expands.
-      started = true; quoted = true;
+      started = true; openQuote();
       const end = src.indexOf("'", i + 1);
       word += literal(src.slice(i + 1, end === -1 ? src.length : end));
       i = end === -1 ? src.length : end + 1;
       continue;
     }
     if (c === '"') {
-      started = true; quoted = true;
+      started = true; openQuote();
       i++;
       while (i < src.length && src[i] !== '"') {
         if (src[i] === '\\' && i + 1 < src.length) { word += literal(src[i + 1]); i += 2; continue; }
@@ -512,7 +525,7 @@ const SKIP_FIRST_OPERAND = new Set(['chmod', 'chown', 'chgrp']);
  *  are left as written: an unset variable silently becoming '' would turn
  *  `rm -rf "$DIR"/x` into a different path than the one the rule should judge. */
 function expand(word: string, env: Map<string, string>): string {
-  let out = word.replace(/\$\{(\w+)\}|\$(\w+)/g, (m, a, b) => {
+  let out = word.replace(/\$\{(\w+|[@*])\}|\$(\w+|[@*])/g, (m, a, b) => {
     const name = a ?? b;
     const v = env.get(name) ?? (AMBIENT.includes(name) ? process.env[name] : undefined);
     return v === undefined ? m : v;
@@ -630,7 +643,7 @@ function simple(toks: Tok[], ctx: Ctx): void {
       continue;
     }
     for (const s of t.subs) subs.push(s);
-    if (leading && !t.q && /^\w+=/.test(t.v)) {
+    if (leading && t.a) {
       const eq = t.v.indexOf('=');
       // `D=$(cat who)` — the value is a command's output. Binding the rest of the word
       // ('' here) would make `$D/memory.md` resolve to `/memory.md`: a real absolute
@@ -739,7 +752,18 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
   const base = BASENAME_ALIAS[raw] ?? raw;
   if (SHELL_DASH_C.has(base)) {
     const ci = argv.findIndex((a, k) => k > 0 && (a === '-c' || a === '-lc' || a === '-cl'));
-    if (ci !== -1 && argv[ci + 1] !== undefined) { walk(prepare(argv[ci + 1]), deeper); return; }
+    if (ci !== -1 && argv[ci + 1] !== undefined) {
+      // The words after the script are its $0, $1, … and "$@": `find d -exec sh -c
+      // 'rm "$@"' _ {} +` removes what find hands it, not a file called `$@`. The child
+      // shell gets its own copy of the variables, as a child process does.
+      const env = new Map(ctx.env);
+      const args = argv.slice(ci + 2);
+      args.slice(0, 10).forEach((a, k) => env.set(String(k), a));
+      // With no operands "$@" is no word at all in Bash; an empty one here would be the cwd.
+      if (args.length > 1) { env.set('@', args.slice(1).join(' ')); env.set('*', args.slice(1).join(' ')); }
+      walk(prepare(argv[ci + 1]), { ...deeper, env });
+      return;
+    }
     // No -c: the program is a script FILE we do not open, or it is stdin — which is
     // what `curl … | sh` is. Either way every command it runs is invisible here.
     //
@@ -796,6 +820,9 @@ function dispatch(argv: string[], redirects: string[], herestring: string | null
   const destructive = destructiveGitVerb(base, argv);
   if (destructive) hidden = [...hidden, destructive];
   record(ctx, [base, ...argv.slice(1)], [...redirects, ...verbWrites], hidden, verbWrites, sourceTargets(base, argv));
+  // `find … -exec CMD … ;` runs CMD itself, and `-exec sh -c '…'` runs a whole script:
+  // each is a command of its own, or `rm -rf ~/x` inside one is never seen.
+  if (base === 'find') for (const inner of findExecCommands(argv)) dispatch(inner, [], null, { ...ctx, depth: ctx.depth + 1 });
 }
 
 /** Paths a known mutating verb writes, given its argv. */
@@ -895,6 +922,30 @@ function findSearchRoots(argv: string[]): string[] {
   }
   if (!roots.length) roots.push('.');
   return roots;
+}
+
+/**
+ * The commands `find`'s `-exec`, `-execdir`, `-ok` and `-okdir` run, one argv each.
+ *
+ * `{}` is each path find yields, which we cannot list. Every one of them lies under a
+ * search root, so `{}` becomes the root with a trailing `/` ("inside here", as a glob
+ * reads it), once per root: `find d -exec cp {} /x ;` writes /x, and
+ * `find d -exec chmod 600 {} +` mutates what is inside d.
+ */
+function findExecCommands(argv: string[]): string[][] {
+  const out: string[][] = [];
+  const roots = findSearchRoots(argv).slice(0, 4).map((r) => (/[/\\]$/.test(r) ? r : r + '/'));
+  for (let i = 1; i < argv.length; i++) {
+    if (!['-exec', '-execdir', '-ok', '-okdir'].includes(argv[i])) continue;
+    let end = i + 1;
+    while (end < argv.length && argv[end] !== ';' && argv[end] !== '+') end++;
+    const inner = argv.slice(i + 1, end);
+    i = end;
+    if (!inner.length) continue;
+    if (!inner.some((a) => a.includes('{}'))) { out.push(inner); continue; }
+    for (const r of roots) out.push(inner.map((a) => a.split('{}').join(r)));
+  }
+  return out;
 }
 
 /**
