@@ -24,6 +24,14 @@
     <summary>Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</summary>
   </entry>
   <entry>
+    <title>What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</title>
+    <link href="https://munderdiffl.in/blog/what-is-amazon-ergo/" />
+    <id>https://munderdiffl.in/blog/what-is-amazon-ergo/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" />
     <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-01/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-24T00:00:00.000Z</published>
     <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Claude Ship is Anthropic&#39;s set of GitHub pull request agents: Code Review, PR Steward and Claude Approvals. Plans, billing, limits and the /ship command.</summary>
-  </entry>
-  <entry>
-    <title>What is Shirudo? OpenAI and Cisco&#39;s open source Linux shield</title>
-    <link href="https://munderdiffl.in/blog/what-is-shirudo/" />
-    <id>https://munderdiffl.in/blog/what-is-shirudo/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Shirudo is OpenAI and Cisco&#39;s open source eBPF runtime that shields running Linux systems until a patch lands. How shields work, Codex&#39;s role, limits.</summary>
   </entry>
 </feed>
