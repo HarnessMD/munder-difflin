@@ -7218,5 +7218,38 @@
       "prompt": "Title card: the hero scene in assets/media/seeing-ai-read-letter-aloud/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "anthropic-lattice-cryptography-ml-kem": {
+    "inline": {},
+    "title": "Anthropic's Lattice Cryptography Papers: Is ML-KEM Still Safe?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/anthropic-lattice-cryptography-ml-kem/hero.png",
+      "alt": "Title card on white. A small lilac pill reading Explainers, the title Anthropic's lattice cryptography papers over a yellow underline, the line Post quantum encryption: still safe, for now, a sky chip reading Published 30 Nov 2026 and a yellow chip reading Attack scale: galactic, beside a soft white padlock with a lilac keyhole on a blue lattice of dots.",
+      "prompt": "Title card: the hero scene in assets/media/anthropic-lattice-cryptography-ml-kem/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-code-ffmpeg-skill-video-editing": {
+    "inline": {},
+    "title": "How to Edit Video With Claude Code Using an FFmpeg Skill",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-code-ffmpeg-skill-video-editing/hero.png",
+      "alt": "Title card on white. A small lilac pill reading How To, the title How to Edit Video With Claude Code Using an FFmpeg Skill, the line Install the skill, ask in plain words, check the file., a yellow chip reading 41 tools and a sky chip reading Licence: MIT, beside a mint film reel and blue scissors.",
+      "prompt": "Title card: the hero scene in assets/media/claude-code-ffmpeg-skill-video-editing/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "agent-tools-today-2026-12-01": {
+    "inline": {},
+    "title": "Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-01/hero.png",
+      "alt": "Title card on white. A yellow pill reading Daily brief with a lilac shadow, the title Agent Tools Today, 1 Dec 2026 over a yellow underline, the line Lattice, Pace, Claude Code, and a Checked 1 Dec line, beside a blue metronome with a yellow weight and a lilac shadow, and three dots below it, the first one mint and the others lilac.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-01/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
