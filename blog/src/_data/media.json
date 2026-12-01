@@ -7306,5 +7306,16 @@
       "prompt": "Title card: the hero scene in assets/media/google-ai-edge-gallery-offline/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "what-is-amazon-ergo": {
+    "inline": {},
+    "title": "What Is Amazon Ergo? Amazon's Open Weights Coding Model",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-amazon-ergo/hero.png",
+      "alt": "Title card on white. The title What is Amazon Ergo? over a yellow underline, the lilac line Open weights model for coding and agents, a mint pill reading 1.1T total, 55B active and a sky pill reading Released 1 Dec 2026. On the right a soft white crate with its lid lifted, three small lilac, blue and mint blocks peeking out and a yellow tag on its side.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-amazon-ergo/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
