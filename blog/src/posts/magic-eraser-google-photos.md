@@ -2,6 +2,7 @@
 title: "How to remove a person from a photo with Magic Eraser, free"
 description: "Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs."
 date: 2026-11-30
+updated: 2026-12-02
 category: ai-tools
 categoryLabel: "AI tools"
 type: Guide
@@ -23,7 +24,7 @@ faq:
 
 This guide is on the blog of [Munder Difflin](https://harnessmd.com/download), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You do not need it for this guide; its [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
-Checked on 29 Nov 2026 against Google Photos Help for [Android](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid) and for [iPhone](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DiOS), the Google Photos product pages for [editing](https://www.google.com/photos/editing/) and [about](https://www.google.com/photos/about/), and Google's [blog](https://blog.google/products-and-platforms/products/photos/google-photos-editing-features-availability/). Names in quotes are Google's. The labels come from those pages, so check them against what you see.
+Checked on 29 Nov 2026 against Google Photos Help for [Android](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid) and for [iPhone](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DiOS), the Google Photos product pages for [editing](https://www.google.com/photos/editing/) and [about](https://www.google.com/photos/about/), and Google's [blog](https://blog.google/products-and-platforms/products/photos/google-photos-editing-features-availability/). Both help pages were read again on 2 Dec 2026. Names in quotes are Google's. The labels come from those pages, so check them against what you see.
 
 ## What is Magic Eraser?
 
@@ -31,10 +32,9 @@ Magic Eraser is a tool inside the Google Photos app that removes a person or obj
 
 ## What do you need?
 
-You need the Google Photos app, a personal Google Account and a phone that meets Google's floor.
+You need the Google Photos app and a phone that meets Google's floor.
 
 * The app. Google's [about page](https://www.google.com/photos/about/) says Magic Eraser is "only available in the Google Photos app".
-* A personal account. The [help page](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid) says "These features aren't available to Google Workspace or school accounts."
 * On Android: "To use most features, you must have at least 3 GB RAM and Android 8.0 and up" ([Android help](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid)).
 * On iPhone or iPad: "To use most features, you must have at least 3 GB RAM and iOS 18 and up" ([iPhone help](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DiOS)).
 * Free space. Google says some tools must be downloaded first.
@@ -89,9 +89,9 @@ Our view: do not use it to change what a photo proves.
 
 ## What if it does not work?
 
-Start with the account, which we think is the quickest thing to check.
+Find what you see in the list below; each fix comes from Google's help pages.
 
-* No Magic Eraser at all. Check that you are signed in with a personal account, not a work or school one.
+* Magic Eraser shows "Install". Google says "To use some editing tools, you must download the tool first." Tap "Install" and wait for the download.
 * Only "Crop" and "Rotate" appear. Google's [Android help](https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid) says phones on "Android 10 or lower" have "limited functions".
 * The tool will not install. Connect to wifi and free up storage. Google says you "may need to close and reopen the photo editor" afterwards.
 * The tool vanished. Google says "Unused editing tools may be removed. You must reinstall the tool to use it again."
