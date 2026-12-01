@@ -27,7 +27,7 @@ The release went out on GitHub at 10:20 UTC on 13 Nov 2026, with a [ggml-org blo
 
 ## What is llama.cpp?
 
-llama.cpp is an open source C/C++ engine for running large language models, locally or in the cloud. Its [README](https://github.com/ggml-org/llama.cpp) describes it as "LLM inference in C/C++", built on the [ggml](https://github.com/ggml-org/ggml) library, with the goal "to enable LLM (and VLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware".
+llama.cpp is an open source C/C++ engine for running large language models, locally or in the cloud. Its [README](https://github.com/ggml-org/llama.cpp) describes it as "LLM inference in C/C++", built on the [ggml](https://github.com/ggml-org/ggml) library, with the goal "to enable LLM (and VLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware". For AMD Radeon cards, our guide to [running llama.cpp on AMD GPUs](/blog/llama-cpp-amd-gpu/) covers the Vulkan and ROCm routes.
 
 The repo is MIT licensed and showed 134,841 GitHub stars on 13 Nov 2026. The [Hacker News](https://news.ycombinator.com/item?id=50483765) launch thread had 12 points at 16:12 UTC on 13 Nov 2026, two hours after it was posted.
 
