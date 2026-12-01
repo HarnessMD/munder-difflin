@@ -82,7 +82,15 @@ export type UnresolvedCode =
    * tell from a branch name (`git checkout somefile`) is still silent by design, so read
    * the number as a floor rather than a census.
    */
-  | 'destructive_verb';
+  | 'destructive_verb'
+  /**
+   * The command was cut off: past MAX_COMMANDS, or nested deeper than MAX_DEPTH, the
+   * parser stops reading so a pathological string cannot hang a hook call. What it did
+   * not read may be anything, so the cut is reported rather than hidden: 200 harmless
+   * commands in front of `mempalace sync` would otherwise make the sync invisible.
+   * `detail` is `commands` or `depth`.
+   */
+  | 'truncated';
 
 /**
  * Codes that mean the command's STRUCTURE may be wrong — we could not see which program
@@ -96,6 +104,7 @@ export type UnresolvedCode =
  */
 export const STRUCTURAL_UNRESOLVED: ReadonlySet<UnresolvedCode> = new Set<UnresolvedCode>([
   'stdin_operand', 'substitution_output', 'piped_program', 'program_from_file', 'alias_definition',
+  'truncated',
 ]);
 
 export interface Unresolved {
@@ -483,6 +492,9 @@ interface Ctx {
   cwdKnown: boolean;
   depth: number;
   out: EffectiveCommand[];
+  /** Which cap stopped the parse, if one did. Shared by every nested copy of the
+   *  context (it is the same object), so a cut deep inside is seen at the top. */
+  cut: { commands: boolean; depth: boolean };
   /** The command on the LEFT of a `|` feeding this one, when it was recorded. Lets
    *  `find <dir> | xargs rm` know what xargs is being handed. Never inherited. */
   pipeIn?: EffectiveCommand | null;
@@ -570,24 +582,30 @@ export function realAbsolute(p: string, cwd: string): string {
  * Returns at most MAX_COMMANDS entries. When parsing yields nothing at all the raw
  * string is handed back as a single command, so a caller's regex still has a
  * subject — degrading to the old behaviour rather than to "no command at all".
+ * When a cap cut the parse short, the last entry carries a `truncated` blind spot.
  */
 export function effectiveCommands(command: string, cwd?: string): EffectiveCommand[] {
-  const ctx: Ctx = { env: new Map(), cwd: cwd || process.cwd(), cwdKnown: !!cwd, depth: 0, out: [] };
+  const ctx: Ctx = { env: new Map(), cwd: cwd || process.cwd(), cwdKnown: !!cwd, depth: 0, out: [], cut: { commands: false, depth: false } };
   try {
     walk(prepare(command), ctx);
   } catch {
     // Total by contract: a parser bug must not reach a rule with on_error: deny.
   }
+  // A cap that was hit goes on the last entry: the out list is full, and a made-up
+  // entry with no program would be a subject for a caller's regex.
+  const cut: Unresolved[] = (['commands', 'depth'] as const)
+    .filter((k) => ctx.cut[k]).map((k): Unresolved => ({ code: 'truncated', detail: k }));
   if (!ctx.out.length) {
     const argv = command.trim().split(/\s+/).filter(Boolean);
-    return [{ argv, text: command.trim(), writes: [], verbWrites: [], removes: [], unresolved: [] as Unresolved[] }];
+    return [{ argv, text: command.trim(), writes: [], verbWrites: [], removes: [], unresolved: cut }];
   }
+  if (cut.length) ctx.out[ctx.out.length - 1].unresolved.push(...cut);
   return ctx.out;
 }
 
 /** Split a token stream on control operators and dispatch each simple command. */
 function walk(toks: Tok[], ctx: Ctx): void {
-  if (ctx.depth > MAX_DEPTH) return;
+  if (ctx.depth > MAX_DEPTH) { if (toks.some((t) => t.t === 'word')) ctx.cut.depth = true; return; }
   let seg: Tok[] = [];
   let piped = false;
   let last: EffectiveCommand | null = null;
@@ -628,7 +646,7 @@ function walk(toks: Tok[], ctx: Ctx): void {
 
 /** One simple command: assignments, redirections, wrapper unwrapping, then record. */
 function simple(toks: Tok[], ctx: Ctx): void {
-  if (ctx.out.length >= MAX_COMMANDS) return;
+  if (ctx.out.length >= MAX_COMMANDS) { ctx.cut.commands = true; return; }
   const argv: string[] = [];
   const redirects: string[] = [];
   let herestring: string | null = null;
@@ -684,7 +702,8 @@ function simple(toks: Tok[], ctx: Ctx): void {
 
 /** Resolve wrappers down to the command that actually runs, then record it. */
 function dispatch(argv: string[], redirects: string[], herestring: string | null, ctx: Ctx, hidden: Unresolved[] = []): void {
-  if (ctx.depth > MAX_DEPTH || ctx.out.length >= MAX_COMMANDS) return;
+  if (ctx.depth > MAX_DEPTH) { ctx.cut.depth = true; return; }
+  if (ctx.out.length >= MAX_COMMANDS) { ctx.cut.commands = true; return; }
   const deeper = { ...ctx, depth: ctx.depth + 1 };
 
   // `for c in sync; do …` arrives as the segment `for c in sync`: bind the loop
@@ -1212,7 +1231,7 @@ function record(
   ctx: Ctx, argv: string[], writes: string[], unresolved: Unresolved[],
   verbWrites: string[] = [], removes: string[] = []
 ): void {
-  if (ctx.out.length >= MAX_COMMANDS) return;
+  if (ctx.out.length >= MAX_COMMANDS) { ctx.cut.commands = true; return; }
   const abs = (w: string) => realAbsolute(unliteral(w), ctx.cwd);
   // A relative target is only as good as the directory we resolved it against. With no
   // cwd from the caller that directory is this process's, which is not the agent's.
