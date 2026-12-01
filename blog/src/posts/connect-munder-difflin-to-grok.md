@@ -17,7 +17,7 @@ faq:
   - q: "How do I make Grok use Munder Difflin?"
     a: "Ask about your Munder Difflin office by name. xAI's page says Grok uses a connector's tools automatically when your question relates to that service."
   - q: "Can Grok send work to my agents?"
-    a: "Only if you turn on hand offs in Integrations, AI tools. Search only is the default, and each hand off waits for your approval in the Inbox unless you turn that off."
+    a: "Only if you pick Search and hand off work in Integrations, AI tools. A new install starts on Search only, and a hand off goes straight to the agent unless you turn on Ask me before each hand off."
   - q: "Is there a link that fills in the connector for me?"
     a: "Not for grok.com. xAI's connector pages describe none, so add it by hand with the three steps on this page."
 ---
@@ -66,15 +66,15 @@ The app names directory listings only for Claude and ChatGPT ("Find us in the Cl
 
 ## What can Grok do in your office?
 
-Grok can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. The app offers "nothing, search only, or search and hand offs":
+Grok can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. Under **AI tools may**, the app offers three choices:
 
 * **Nothing:** "Nothing reaches this office from an AI tool."
 * **Search only:** "They can search what your office knows and see its status. They cannot start work."
-* **Search and hand offs:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
+* **Search and hand off work:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
 
-Search only is the default, so turn on hand offs if you want to send work from Grok. With hand offs on, each one waits for your approval in the Inbox, unless you turn that off. When it is off, "a hand off goes straight to the agent the AI tool names."
+A new install starts on **Search only**, so pick **Search and hand off work** to send work from Grok. A switch, **Ask me before each hand off**, then appears, and it starts off: "Off: a hand off goes straight to the agent the AI tool names. Turn this on to approve each one in the Inbox first." Turn it on and "Each hand off waits in the Inbox until you approve it."
 
-The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens.
+The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens. That allowance does not cover connecting an AI app: it needs a Pro licence, on trial or paid, your own or your team's.
 
 ## Who answers when Grok asks?
 

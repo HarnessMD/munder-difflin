@@ -79,15 +79,15 @@ The page says app selection "applies to the message where you use it". Mention t
 
 ## What can ChatGPT do in your office?
 
-ChatGPT can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. The app offers "nothing, search only, or search and hand offs":
+ChatGPT can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. Under **AI tools may**, the app offers three choices:
 
 * **Nothing:** "Nothing reaches this office from an AI tool."
 * **Search only:** "They can search what your office knows and see its status. They cannot start work."
-* **Search and hand offs:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
+* **Search and hand off work:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
 
-Search only is the default, so turn on hand offs if you want to send work. With hand offs on, each one waits for your approval in the Inbox, unless you turn that off. On ChatGPT Pro, remember the read/fetch limit above.
+A new install starts on **Search only**, so pick **Search and hand off work** to send work. A switch, **Ask me before each hand off**, then appears, and it starts off: "Off: a hand off goes straight to the agent the AI tool names. Turn this on to approve each one in the Inbox first." Turn it on and "Each hand off waits in the Inbox until you approve it." On ChatGPT Pro, remember the read/fetch limit above.
 
-The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens.
+The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens. That allowance does not cover connecting an AI app: it needs a Pro licence, on trial or paid, your own or your team's.
 
 ## How do you check it worked?
 

@@ -15,7 +15,7 @@ faq:
   - q: "Do I need Munder Difflin Pro?"
     a: "Yes. Without it, the AI tools tab says \"No address yet. This computer needs Pro and a sign in first.\" Max adds your Cloud Office."
   - q: "Does my AI app see everything in my office?"
-    a: "It sees what you allow. Search only is the default. You can switch it to nothing, or to search and hand offs, in Integrations, AI tools."
+    a: "It sees what you allow. A new install starts on Search only. You can switch it to Nothing, or to Search and hand off work, in Integrations, AI tools."
   - q: "Does it work when my computer is off?"
     a: "Search does: your cloud copy answers and says when it was synced. Hand offs wait up to 7 days for your computer, or on Max can go to your Cloud Office."
   - q: "Which email do I sign in with?"
@@ -38,7 +38,7 @@ It gives you three things.
 2. **Your favourite AI reaches it.** Claude, ChatGPT, Grok or Gemini adds your office as a connector, and you ask it questions in the chat you already use.
 3. **You send work to your office on your computer.** In the app's words: "Hand a task to the agent you name. It lands on your board and the result comes back to the chat."
 
-The board is the same one your agents work from. The free plan lets you use Pro features up to a monthly allowance of work tokens.
+The board is the same one your agents work from. The free plan lets you use Pro features up to a monthly allowance of work tokens. That allowance does not cover connecting an AI app: it needs a Pro licence, on trial or paid, your own or your team's.
 
 ## Where do you add it in each AI app?
 
@@ -64,13 +64,13 @@ The Munder Difflin account picks which office answers. Do the whole flow in one 
 
 ## What can your AI do in your office?
 
-Your AI can do only what you allow. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. The app offers "nothing, search only, or search and hand offs":
+Your AI can do only what you allow. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. Under **AI tools may**, the app offers three choices:
 
 * **Nothing:** "Nothing reaches this office from an AI tool."
 * **Search only:** "They can search what your office knows and see its status. They cannot start work."
-* **Search and hand offs:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
+* **Search and hand off work:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
 
-Search only is the default, so turn on hand offs to send work. With hand offs on, each one waits for your approval in the Inbox, unless you turn that off.
+A new install starts on **Search only**, so pick **Search and hand off work** to send work. A switch, **Ask me before each hand off**, then appears, and it starts off: "Off: a hand off goes straight to the agent the AI tool names. Turn this on to approve each one in the Inbox first." Turn it on and "Each hand off waits in the Inbox until you approve it."
 
 ## Who answers: your computer or the cloud copy?
 

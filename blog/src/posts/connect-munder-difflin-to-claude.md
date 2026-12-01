@@ -17,7 +17,7 @@ faq:
   - q: "Why did Claude show Error Starting Authentication?"
     a: "It happens when the sign in opens in a browser that is not signed in to Claude. In the browser where you use Claude, open Customize, Connectors, Munder Difflin, and click Connect."
   - q: "Can Claude start work in my office?"
-    a: "Only if you allow it. Search only is the default. Turn on hand offs in Integrations, AI tools, and Claude can hand a task to the agent it names."
+    a: "Only if you allow it. A new install starts on Search only. Pick Search and hand off work in Integrations, AI tools, and Claude can hand a task to the agent it names. Turn on Ask me before each hand off to approve each one in the Inbox first."
   - q: "Is Munder Difflin in the Claude directory?"
     a: "Not yet. The app says \"Find us in the Claude and ChatGPT directories, once listed.\" Until then, add it as a custom connector with the steps on this page."
 ---
@@ -71,15 +71,15 @@ Until the directory listings are approved, these manual steps are the way in. Th
 
 ## What can Claude do in your office?
 
-Claude can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. The app offers "nothing, search only, or search and hand offs":
+Claude can do only what you allow in the app. In Munder Difflin, open **Integrations**, then the **AI tools** tab, and find **What AI tools may do**. Under **AI tools may**, the app offers three choices:
 
 * **Nothing:** "Nothing reaches this office from an AI tool."
 * **Search only:** "They can search what your office knows and see its status. They cannot start work."
-* **Search and hand offs:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
+* **Search and hand off work:** "They can search, and hand a task to the agent they name. Each hand off becomes a task on your board."
 
-Search only is the default, so turn on hand offs if you want to send work from Claude. With hand offs on, each one waits for your approval in the Inbox, unless you turn that off. When it is off, "a hand off goes straight to the agent the AI tool names."
+A new install starts on **Search only**, so pick **Search and hand off work** to send work from Claude. A switch, **Ask me before each hand off**, then appears, and it starts off: "Off: a hand off goes straight to the agent the AI tool names. Turn this on to approve each one in the Inbox first." Turn it on and "Each hand off waits in the Inbox until you approve it."
 
-The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens.
+The board is where your agents pick up that work. The free plan lets you use Pro features up to a monthly allowance of work tokens. That allowance does not cover connecting an AI app: it needs a Pro licence, on trial or paid, your own or your team's.
 
 ## How do you check it worked?
 
