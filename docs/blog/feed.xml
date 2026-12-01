@@ -32,12 +32,28 @@
     <summary>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
+    <title>Gemini API File Slicing: Read Only the Part of a File You Need</title>
+    <link href="https://munderdiffl.in/blog/gemini-api-file-slicing/" />
+    <id>https://munderdiffl.in/blog/gemini-api-file-slicing/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>Hanukkah 2026 Planner: Eight Nights of Gifts and Food With AI Agents</title>
     <link href="https://munderdiffl.in/blog/hanukkah-2026-planner/" />
     <id>https://munderdiffl.in/blog/hanukkah-2026-planner/</id>
     <published>2026-12-01T00:00:00.000Z</published>
     <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>Hanukkah 2026 runs from sundown Friday 4 Dec to nightfall Saturday 12 Dec. An eight night planner for gifts, food and guests, plus a budget template.</summary>
+  </entry>
+  <entry>
+    <title>How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</title>
+    <link href="https://munderdiffl.in/blog/llama-cpp-amd-gpu/" />
+    <id>https://munderdiffl.in/blog/llama-cpp-amd-gpu/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
     <title>How to have a printed letter read aloud with Seeing AI, free</title>
@@ -124,8 +140,8 @@
     <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
     <id>https://munderdiffl.in/blog/advent-of-code-2026-prep/</id>
     <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Advent of Code 2026 starts Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a Day 1 checklist to copy.</summary>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</summary>
   </entry>
   <entry>
     <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
@@ -470,21 +486,5 @@
     <published>2026-11-22T00:00:00.000Z</published>
     <updated>2026-11-26T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Levent Alpöge says he found a Riemann Hypothesis proof working with Claude. Lean&#39;s community certified it on 21 Nov 2026. What happened and how it was checked.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 21 Nov 2026: Inkling 2 Mini, Claude Code v2.1.330 and DreamCoder</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-21/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-21/</id>
-    <published>2026-11-21T00:00:00.000Z</published>
-    <updated>2026-11-21T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 20 to 21 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Devin Alternatives: 6 Picks for Autonomous Coding (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/devin-alternatives/" />
-    <id>https://munderdiffl.in/blog/devin-alternatives/</id>
-    <published>2026-11-21T00:00:00.000Z</published>
-    <updated>2026-11-21T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Devin&#39;s prices run from $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, checked 21 Nov 2026.</summary>
   </entry>
 </feed>

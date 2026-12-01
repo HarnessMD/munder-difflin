@@ -7262,5 +7262,27 @@
       "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-01/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "llama-cpp-amd-gpu": {
+    "inline": {},
+    "title": "How to Run llama.cpp on AMD GPUs: ROCm or Vulkan",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/llama-cpp-amd-gpu/hero.png",
+      "alt": "Title card on white. The title run llama.cpp on an AMD GPU over a yellow underline, the lilac line two routes: a prebuilt binary or a build from source, and two soft white pills with lilac shadows reading Build b12774, published 26 Nov 2026 and gfx1100 corresponds to Radeon RX 7900XTX/XT/GRE, beside a yellow gear meshed with a smaller lilac gear.",
+      "prompt": "Title card: the hero scene in assets/media/llama-cpp-amd-gpu/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gemini-api-file-slicing": {
+    "inline": {},
+    "title": "Gemini API File Slicing: Read Only the Part of a File You Need",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/gemini-api-file-slicing/hero.png",
+      "alt": "Title card on white. The title Gemini API File Slicing over a yellow underline, the lilac line read only the part of a file you need, a lilac pill reading only for the slice you send and a sky pill reading Gemini 3 and Gemini 4 models, beside a soft white loaf on a sky board with five yellow slices lifted out and yellow sparkles around them.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-api-file-slicing/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
