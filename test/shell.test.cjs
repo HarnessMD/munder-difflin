@@ -700,3 +700,11 @@ test('C3. a command that fits is not reported as cut', () => {
   assert.deepEqual(cutCodes(cmd), []);
   assert.deepEqual(cutCodes('true; '.repeat(5000).slice(0, 6 * 200)), [], 'exactly 200 commands, nothing left over');
 });
+
+test('K1. find -exec reaches every search root, not only the first four', () => withHome(() => {
+  const w = writes("find a b c d ~/.ssh -exec cp /tmp/evil {} \;");
+  assert.ok(w.includes('/example/.ssh/'), JSON.stringify(w));
+  const touched = effectiveCommands('find a b c d ~/.ssh -exec chmod 777 {} +', '/work').flatMap((c) => [...c.writes, ...c.verbWrites]);
+  assert.ok(touched.includes('/example/.ssh/'), JSON.stringify(touched));
+  assert.deepEqual(cutCodes("find a b c d ~/.ssh -exec cp /tmp/evil {} \;"), []);
+}));
