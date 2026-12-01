@@ -74,7 +74,7 @@ One row per person, dates first. Copy this:
 | Gran | Your number | Jigsaw puzzle | 12 Dec | 17 Dec (USPS Ground Advantage) | Idea |
 | Sam, abroad | Your number | Paperback | 4 Dec | 9 Dec (Priority Mail International) | Ordered |
 
-Our view: set Order by a few days before Ship by, so the gift reaches you with time to wrap. If the store ships straight to the person, use its own last order date.
+Our view: set Order by a few days before Ship by, so the gift reaches you with time to wrap. If the store ships straight to the person, use its last order date. See our [Hanukkah planner](/blog/hanukkah-2026-planner/).
 
 <figure class="mg" data-scene="giftbox"><img src="/blog/assets/media/holiday-shipping-deadlines-gift-planner/giftbox.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A yellow gift box with a lilac ribbon sits on a white background. A soft white tag swings from the bow and fills in line by line: Person, Budget, Idea, Order by, Ship by, Status. A blue pencil writes each line, and a mint tick lands beside Status when it reads Ordered. Tapping the tag clears it so you can fill it again."><figcaption>One row per person: the gift list columns, with ship by dates from the USPS page read 27 Nov 2026.</figcaption></figure>
 
