@@ -7229,5 +7229,27 @@
       "prompt": "Title card: the hero scene in assets/media/hanukkah-2026-planner/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "signal-blur-faces": {
+    "inline": {},
+    "title": "How to blur faces in a photo before you send it, with Signal",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/signal-blur-faces/hero.png",
+      "alt": "Title card on white. The title Signal's blur tool over a yellow underline, the line Blur faces in a photo before you send it, and two lines with mint ticks reading It is free and easy to use and all of the processing happens locally on your own device, beside a sky picture frame with a lilac shadow holding three soft lilac frosted discs.",
+      "prompt": "Title card: the hero scene in assets/media/signal-blur-faces/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "google-ai-edge-gallery-offline": {
+    "inline": {},
+    "title": "Ask AI about a photo with no signal: Google AI Edge Gallery",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/google-ai-edge-gallery-offline/hero.png",
+      "alt": "Title card on white. The title Ask AI about a photo with no signal over a yellow underline, the line Google AI Edge Gallery, Ask Image, a mint chip reading No internet is required and a sky chip reading Android 12 and up, and iOS 17 and up, beside a soft white polaroid with a lilac shadow showing a yellow teapot, a sky question bubble above it and a mint answer card with blue lines below.",
+      "prompt": "Title card: the hero scene in assets/media/google-ai-edge-gallery-offline/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
