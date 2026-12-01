@@ -293,6 +293,24 @@ test('12b. a rule that cannot match simply abstains; later rules still run', () 
   assert.equal(e.evaluate(pre('Bash', { command: 'mempalace sync' })).ruleId, 'destructive-shared-state');
 });
 
+test('C4. a command the parser cut off at its cap is not read as clean: on_error decides', () => {
+  const padded = 'true; '.repeat(200) + 'mempalace sync';
+  // on_error deny: counted as a match, as for any rule that could not be evaluated.
+  const closed = engine([{ ...MEMPALACE_RULE, on_error: 'deny' }]);
+  const v = closed.e.evaluate(pre('Bash', { command: padded }));
+  assert.equal(v.ruleId, 'destructive-shared-state');
+  assert.equal(v.matchedOn, 'error');
+  assert.ok(closed.rows.some((r) => r.kind === 'policy-rule-error' && /cut off/.test(r.error)));
+  // on_error allow (the default): the rule abstains, but the error row says why.
+  const open = engine([MEMPALACE_RULE]);
+  assert.equal(open.e.evaluate(pre('Bash', { command: padded })).ruleId, undefined);
+  assert.ok(open.rows.some((r) => r.kind === 'policy-rule-error' && r.rule_id === 'destructive-shared-state'));
+  // A command that fits is read as before, and a rule for another tool is not involved.
+  assert.equal(closed.e.evaluate(pre('Bash', { command: 'true; '.repeat(199) + 'mempalace sync' })).matchedOn, 'command_matches');
+  const other = engine([{ ...OWN_FOLDER_RULE, on_error: 'deny' }]);
+  assert.equal(other.e.evaluate(pre('Bash', { command: padded })).ruleId, undefined);
+});
+
 // --- ordering and load-time reporting --------------------------------------
 
 test('rules are evaluated in file order and first match wins', () => {
