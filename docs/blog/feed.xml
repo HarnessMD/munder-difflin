@@ -4,9 +4,49 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-01T00:00:00.000Z</updated>
+  <updated>2026-12-02T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Connect Your AI to Your Munder Difflin Office With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Claude, ChatGPT, Grok or Gemini to your Munder Difflin office with one MCP address: where to add it, which plan you need, and who answers.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to ChatGPT With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Claude With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-claude/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-claude/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Gemini With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Gemini as a custom app with the MCP address, or use Gemini CLI if Google&#39;s US, age or account rules leave you out.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Grok With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-grok/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-grok/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Grok: add a custom connector at grok.com/connectors with the MCP address, then sign in with your Munder Difflin account.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" />
@@ -446,45 +486,5 @@
     <published>2026-11-24T00:00:00.000Z</published>
     <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Claude Ship is Anthropic&#39;s set of GitHub pull request agents: Code Review, PR Steward and Claude Approvals. Plans, billing, limits and the /ship command.</summary>
-  </entry>
-  <entry>
-    <title>What is Shirudo? OpenAI and Cisco&#39;s open source Linux shield</title>
-    <link href="https://munderdiffl.in/blog/what-is-shirudo/" />
-    <id>https://munderdiffl.in/blog/what-is-shirudo/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Shirudo is OpenAI and Cisco&#39;s open source eBPF runtime that shields running Linux systems until a patch lands. How shields work, Codex&#39;s role, limits.</summary>
-  </entry>
-  <entry>
-    <title>What is Superpowers? The skills library for coding agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-superpowers/" />
-    <id>https://munderdiffl.in/blog/what-is-superpowers/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Superpowers (obra/superpowers) is an open source skills library that gives coding agents a set workflow. What is inside, how to install it, its limits.</summary>
-  </entry>
-  <entry>
-    <title>Riemann Hypothesis Proof With Claude, Checked in Lean (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/riemann-hypothesis-ai-proof/" />
-    <id>https://munderdiffl.in/blog/riemann-hypothesis-ai-proof/</id>
-    <published>2026-11-22T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Levent Alpöge says he found a Riemann Hypothesis proof working with Claude. Lean&#39;s community certified it on 21 Nov 2026. What happened and how it was checked.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 21 Nov 2026: Inkling 2 Mini, Claude Code v2.1.330 and DreamCoder</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-21/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-21/</id>
-    <published>2026-11-21T00:00:00.000Z</published>
-    <updated>2026-11-21T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 20 to 21 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Devin Alternatives: 6 Picks for Autonomous Coding (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/devin-alternatives/" />
-    <id>https://munderdiffl.in/blog/devin-alternatives/</id>
-    <published>2026-11-21T00:00:00.000Z</published>
-    <updated>2026-11-21T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Devin&#39;s prices run from $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, checked 21 Nov 2026.</summary>
   </entry>
 </feed>
