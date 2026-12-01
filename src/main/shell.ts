@@ -88,7 +88,7 @@ export type UnresolvedCode =
    * parser stops reading so a pathological string cannot hang a hook call. What it did
    * not read may be anything, so the cut is reported rather than hidden: 200 harmless
    * commands in front of `mempalace sync` would otherwise make the sync invisible.
-   * `detail` is `commands` or `depth`.
+   * `detail` is `commands` or `depth`, or `error` when a parser bug stopped it.
    */
   | 'truncated';
 
@@ -494,7 +494,7 @@ interface Ctx {
   out: EffectiveCommand[];
   /** Which cap stopped the parse, if one did. Shared by every nested copy of the
    *  context (it is the same object), so a cut deep inside is seen at the top. */
-  cut: { commands: boolean; depth: boolean };
+  cut: { commands: boolean; depth: boolean; error: boolean };
   /** The command on the LEFT of a `|` feeding this one, when it was recorded. Lets
    *  `find <dir> | xargs rm` know what xargs is being handed. Never inherited. */
   pipeIn?: EffectiveCommand | null;
@@ -622,15 +622,17 @@ export function gitBashDrive(p: string): string {
  * When a cap cut the parse short, the last entry carries a `truncated` blind spot.
  */
 export function effectiveCommands(command: string, cwd?: string): EffectiveCommand[] {
-  const ctx: Ctx = { env: new Map(), cwd: cwd || process.cwd(), cwdKnown: !!cwd, depth: 0, out: [], cut: { commands: false, depth: false } };
+  const ctx: Ctx = { env: new Map(), cwd: cwd || process.cwd(), cwdKnown: !!cwd, depth: 0, out: [], cut: { commands: false, depth: false, error: false } };
   try {
     walk(prepare(command), ctx);
   } catch {
-    // Total by contract: a parser bug must not reach a rule with on_error: deny.
+    // Total by contract: a parser bug must not reach a rule with on_error: deny as a
+    // throw. What came after it was not read, though, so it is a cut like a cap.
+    ctx.cut.error = true;
   }
   // A cap that was hit goes on the last entry: the out list is full, and a made-up
   // entry with no program would be a subject for a caller's regex.
-  const cut: Unresolved[] = (['commands', 'depth'] as const)
+  const cut: Unresolved[] = (['commands', 'depth', 'error'] as const)
     .filter((k) => ctx.cut[k]).map((k): Unresolved => ({ code: 'truncated', detail: k }));
   if (!ctx.out.length) {
     const argv = command.trim().split(/\s+/).filter(Boolean);
@@ -1003,7 +1005,8 @@ function findSearchRoots(argv: string[]): string[] {
  */
 function findExecCommands(argv: string[]): string[][] {
   const out: string[][] = [];
-  const roots = findSearchRoots(argv).slice(0, 4).map((r) => (/[/\\]$/.test(r) ? r : r + '/'));
+  // Every root: MAX_COMMANDS bounds the fan-out, and says so when it is reached.
+  const roots = findSearchRoots(argv).map((r) => (/[/\\]$/.test(r) ? r : r + '/'));
   for (let i = 1; i < argv.length; i++) {
     if (!['-exec', '-execdir', '-ok', '-okdir'].includes(argv[i])) continue;
     let end = i + 1;

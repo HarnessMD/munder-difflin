@@ -116,6 +116,13 @@ const MAX_UNRESOLVED_PER_ROW = 20;
  *  not become a steady stream into the shared log. */
 const MAX_UNRESOLVED_ROWS_PER_INTERVAL = 50;
 
+/** Thrown by matches() for a Bash command the parser did not read in full. */
+class CutOff extends Error {}
+
+/** The reason given for a fail-closed rule when the command was cut off. */
+const CUT_OFF_REASON = 'This command is too long or nested too deep for the guardrail to read in full. '
+  + 'Run it as shorter separate commands.';
+
 /** The ledger beside guardrail.json: every match and every blind-spot row. */
 export const LEDGER_FILE = 'guardrail.jsonl';
 
@@ -914,7 +921,11 @@ export class PolicyEngine {
         if (posture === 'deny') {
           // Fail closed means "count it as a match", so a dry_run rule still only logs.
           const mode = rule.mode ?? this.defaults.mode;
-          const reason = `${rule.reason} (this rule could not be evaluated and is configured to fail closed)`;
+          // A cut-off command is not this rule's subject, so its reason would mislead:
+          // say what the agent can do about it instead.
+          const reason = e instanceof CutOff
+            ? CUT_OFF_REASON
+            : `${rule.reason} (this rule could not be evaluated and is configured to fail closed)`;
           const verdict: PolicyVerdict = mode === 'dry_run'
             ? { decision: 'allow', ruleId: rule.id, mode, matchedOn: 'error', reason, wouldDeny: true }
             : { decision: rule.decision ?? 'deny', ruleId: rule.id, mode, matchedOn: 'error', reason };
@@ -953,7 +964,7 @@ export class PolicyEngine {
     if (m.tool !== undefined && !(Array.isArray(m.tool) ? m.tool : [m.tool]).includes('Bash')) return null;
     if (m.command_matches === undefined && m.path_glob === undefined) return null;
     if (this.commands(p, ctx).some((c) => c.unresolved.some((u) => u.code === 'truncated'))) {
-      throw new Error('the command was cut off at the parser\'s cap, so the rest of it was not read');
+      throw new CutOff('the command was cut off at the parser\'s cap, so the rest of it was not read');
     }
     return null;
   }
