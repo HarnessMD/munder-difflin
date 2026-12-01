@@ -55,7 +55,7 @@ Google's [transition post](https://developers.googleblog.com/an-important-update
 
 On 30 Nov 2026, Google lists at most 1,500 model requests per user per day on Gemini Code Assist Standard and 2,000 on Gemini Code Assist Enterprise. Its [quota and pricing page](https://geminicli.com/docs/resources/quota-and-pricing/) puts both under the heading "Through your organization", for a work licence. The page was last updated 18 Jun 2026 and also says "Requests are limited per user per minute and are subject to the availability of the service in times of high demand."
 
-On a paid Gemini API key the quota "Varies by pricing tier", and Vertex AI uses "a dynamic shared quota system or pre-purchased provisioned throughput." The page says the `/stats model` command shows your session's token usage and the limits on your quota.
+On a paid Gemini API key the quota "Varies by pricing tier", and Vertex AI uses "a dynamic shared quota system or pre-purchased provisioned throughput." The page says the `/stats model` command shows your session's token usage and the limits on your quota. If you call the Gemini API from your own code, our guide to [Gemini API file slicing](/blog/gemini-api-file-slicing/) shows how to send only part of a file.
 
 Read that page with care. Its banner says "Unpaid tier and Google One users: Gemini CLI was replaced by Antigravity CLI on June 18th, 2026", yet its table still shows rows for the old free and personal plans. We think the banner is the current word.
 
