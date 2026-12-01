@@ -223,7 +223,7 @@
       const ul = el("path", { d: "M66 252 H470", stroke: YEL, "stroke-width": 12, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "1 1" }, svg);
       const s1 = txt(svg, 64, 304, "Remove a person from a photo,", { "font-size": 26, "font-weight": 500, fill: MUTE });
       const s2 = txt(svg, 64, 338, "no subscription required", { "font-size": 26, "font-weight": 500, fill: MUTE });
-      const chips = [["3 GB RAM, Android 8.0 or iOS 18", MINT, 384], ["App only, personal account", SKY, 446]].map(([s, c, y]) => {
+      const chips = [["3 GB RAM, Android 8.0 or iOS 18", MINT, 384], ["App only", SKY, 446]].map(([s, c, y]) => {
         const g = el("g", {}, svg), w = s.length * 12 + 44;
         el("rect", { x: 68, y: y + 5, width: w, height: 46, rx: 23, fill: LIL }, g);
         el("rect", { x: 64, y, width: w, height: 46, rx: 23, fill: c, stroke: INK, "stroke-width": 2.5 }, g);

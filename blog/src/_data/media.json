@@ -7126,7 +7126,7 @@
     "category": "ai-tools",
     "hero": {
       "file": "assets/media/magic-eraser-google-photos/hero.png",
-      "alt": "Title card on white. The title Magic Eraser in Google Photos over a yellow underline, the line Remove a person from a photo, no subscription required, a mint pill reading 3 GB RAM, Android 8.0 or iOS 18 and a sky pill reading App only, personal account. On the right a soft white polaroid with a yellow clip holding a sky and mint lawn photo with two yellow sparkles.",
+      "alt": "Title card on white. The title Magic Eraser in Google Photos over a yellow underline, the line Remove a person from a photo, no subscription required, a mint pill reading 3 GB RAM, Android 8.0 or iOS 18 and a sky pill reading App only. On the right a soft white polaroid with a yellow clip holding a sky and mint lawn photo with two yellow sparkles.",
       "prompt": "Title card: the hero scene in assets/media/magic-eraser-google-photos/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
