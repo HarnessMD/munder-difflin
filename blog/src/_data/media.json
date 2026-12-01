@@ -7218,5 +7218,16 @@
       "prompt": "Title card: the hero scene in assets/media/seeing-ai-read-letter-aloud/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "hanukkah-2026-planner": {
+    "inline": {},
+    "title": "Hanukkah 2026 Planner: Eight Nights of Gifts and Food With AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/hanukkah-2026-planner/hero.png",
+      "alt": "Title card on white. A small lilac pill reading Use Cases, the title Hanukkah 2026 Planner over a yellow underline, the line Eight nights of gifts, food and guests inside your budget, a sky chip reading Night 1: Fri 4 Dec and a mint chip reading Night 8: Fri 11 Dec, beside a blue menorah with soft white candles and yellow flames.",
+      "prompt": "Title card: the hero scene in assets/media/hanukkah-2026-planner/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
