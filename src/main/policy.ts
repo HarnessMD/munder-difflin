@@ -522,8 +522,27 @@ export class PolicyEngine {
     return {};
   }
 
-  /** Which matcher key fired, or null if the rule does not match. */
+  /**
+   * Which matcher key fired, or null if the rule does not match.
+   *
+   * Throws, so the rule's on_error decides, when a Bash rule found nothing in a command
+   * the parser cut off at its cap: what it did not read may be the very command the
+   * rule is about (200 harmless commands, then `mempalace sync`). A rule that matches
+   * the part that was read still matches.
+   */
   private matches(rule: PolicyRule, p: PolicyPayload, ctx: EvalContext): string | null {
+    const hit = this.matchesRead(rule, p, ctx);
+    if (hit || p.tool_name !== 'Bash') return hit;
+    const m = rule.match;
+    if (m.tool !== undefined && !(Array.isArray(m.tool) ? m.tool : [m.tool]).includes('Bash')) return null;
+    if (m.command_matches === undefined && m.path_glob === undefined) return null;
+    if (this.commands(p, ctx).some((c) => c.unresolved.some((u) => u.code === 'truncated'))) {
+      throw new Error('the command was cut off at the parser\'s cap, so the rest of it was not read');
+    }
+    return null;
+  }
+
+  private matchesRead(rule: PolicyRule, p: PolicyPayload, ctx: EvalContext): string | null {
     const m = rule.match;
     let matchedOn: string | null = null;
 
