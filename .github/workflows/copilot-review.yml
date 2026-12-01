@@ -15,9 +15,9 @@
 # and this workflow does not ask for `copilot-requests`, so the organization is
 # never billed. The token cannot read or write any repository.
 #
-# WHO CAN ASK: anyone with write access or more (write, maintain, admin), checked
-# against the GitHub API for whoever commented, added the label or started the
-# run. Anyone else's request ends in the `gate` job before Copilot is installed,
+# WHO CAN ASK: anyone with the Triage role or more (triage, write, maintain,
+# admin), checked against the GitHub API for whoever commented, added the label
+# or started the run. Running it by hand needs write access, GitHub's own rule. Anyone else's request ends in the `gate` job before Copilot is installed,
 # without a comment. A pull request from a fork gets no secrets on the label
 # route, so that route fails there; use a comment.
 #
@@ -69,7 +69,7 @@ jobs:
     outputs:
       allowed: ${{ steps.who.outputs.allowed }}
     steps:
-      - name: check that whoever asked has write access
+      - name: check that whoever asked has the Triage role or more
         id: who
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,15 +96,20 @@ jobs:
           fi
           # If the API refuses, fail this job so the run shows red in the
           # Actions tab, rather than skipping quietly as if access were missing.
-          if ! perm=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq .permission); then
+          # `permission` is GitHub's older field: it reports Maintain as write
+          # and Triage as read. `role_name` names the role itself, so Triage,
+          # the role this repository's maintainers have, is let in by name.
+          if ! access=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq '"\(.permission) \(.role_name)"'); then
             echo "::error::Could not read the access of $ACTOR from the GitHub API (error above), so no review was started."
             exit 1
           fi
-          case "$perm" in
-            admin|maintain|write) allowed=true ;;
+          perm="${access%% *}"
+          role="${access#* }"
+          case "$perm:$role" in
+            admin:*|write:*|*:triage) allowed=true ;;
             *) allowed=false ;;
           esac
-          echo "$ACTOR has $perm access, so allowed=$allowed."
+          echo "$ACTOR has the $role role ($perm access), so allowed=$allowed."
           echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
 
   review:

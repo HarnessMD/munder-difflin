@@ -10,7 +10,8 @@
 #
 # WHO PAYS AND WHO CAN ASK: as in copilot-review.yml. Copilot signs in only with
 # the COPILOT_GITHUB_TOKEN secret, so its owner's Copilot plan pays. The `gate`
-# job lets through only people with write access or more.
+# job lets through only people with the Triage role or more (triage, write,
+# maintain, admin). Running it by hand needs write access, GitHub's own rule.
 #
 # WHAT COPILOT CAN DO: read and write files in a copy of the default branch that
 # has no .git folder, nothing else. Shell, web and memory are denied, so it
@@ -70,7 +71,7 @@ jobs:
     outputs:
       allowed: ${{ steps.who.outputs.allowed }}
     steps:
-      - name: check that whoever asked has write access
+      - name: check that whoever asked has the Triage role or more
         id: who
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,15 +97,20 @@ jobs:
           fi
           # If the API refuses, fail this job so the run shows red in the
           # Actions tab, rather than skipping quietly as if access were missing.
-          if ! perm=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq .permission); then
+          # `permission` is GitHub's older field: it reports Maintain as write
+          # and Triage as read. `role_name` names the role itself, so Triage,
+          # the role this repository's maintainers have, is let in by name.
+          if ! access=$(gh api "repos/$REPO/collaborators/$ACTOR/permission" --jq '"\(.permission) \(.role_name)"'); then
             echo "::error::Could not read the access of $ACTOR from the GitHub API (error above), so no fix was started."
             exit 1
           fi
-          case "$perm" in
-            admin|maintain|write) allowed=true ;;
+          perm="${access%% *}"
+          role="${access#* }"
+          case "$perm:$role" in
+            admin:*|write:*|*:triage) allowed=true ;;
             *) allowed=false ;;
           esac
-          echo "$ACTOR has $perm access, so allowed=$allowed."
+          echo "$ACTOR has the $role role ($perm access), so allowed=$allowed."
           echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
 
   fix:
