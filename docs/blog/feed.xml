@@ -8,6 +8,30 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-01/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 30 Nov to 1 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>Anthropic&#39;s Lattice Cryptography Papers: Is ML-KEM Still Safe?</title>
+    <link href="https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/" />
+    <id>https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Yes, for now. Anthropic&#39;s lattice papers give a quantum attack on some Module-LWE problems that cryptographers call galactic in scale. Checked 1 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>How to Edit Video With Claude Code Using an FFmpeg Skill</title>
+    <link href="https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/" />
+    <id>https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>Hanukkah 2026 Planner: Eight Nights of Gifts and Food With AI Agents</title>
     <link href="https://munderdiffl.in/blog/hanukkah-2026-planner/" />
     <id>https://munderdiffl.in/blog/hanukkah-2026-planner/</id>
@@ -462,29 +486,5 @@
     <published>2026-11-21T00:00:00.000Z</published>
     <updated>2026-11-21T00:00:00.000Z</updated><category term="Comparisons" />
     <summary>Devin&#39;s prices run from $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, checked 21 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Inkling 2 Mini: Size, Benchmarks and How to Run It (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/inkling-2-mini/" />
-    <id>https://munderdiffl.in/blog/inkling-2-mini/</id>
-    <published>2026-11-21T00:00:00.000Z</published>
-    <updated>2026-11-21T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Inkling 2 Mini is Thinking Machines&#39; open weights looped model: 26.4B parameters, about 20GB, its benchmarks, Hugging Face, Tinker and coding agents.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 20 Nov 2026: Codex 0.171.0, Claude Code v2.1.329 and Claude on Black Holes</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-20/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-20/</id>
-    <published>2026-11-20T00:00:00.000Z</published>
-    <updated>2026-11-20T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 19 to 20 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Aider Alternatives: 6 Tools Compared (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/aider-alternatives/" />
-    <id>https://munderdiffl.in/blog/aider-alternatives/</id>
-    <published>2026-11-20T00:00:00.000Z</published>
-    <updated>2026-11-20T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Aider&#39;s repo shows no commits since 22 May 2026. Six alternatives by licence, latest release and model choice, checked 20 Nov 2026.</summary>
   </entry>
 </feed>
