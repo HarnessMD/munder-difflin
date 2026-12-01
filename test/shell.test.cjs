@@ -672,3 +672,31 @@ test('G3. -c in a flag cluster (-ec, -euc, -xc) still runs its script', () => wi
     assert.deepEqual(writes(cmd), ['/example'], cmd);
   }
 }));
+
+// --- Copilot's review: a cap that is hit is said, not hidden ---------------------
+
+const cutCodes = (cmd) => effectiveCommands(cmd, '/work')
+  .flatMap((c) => c.unresolved).filter((u) => u.code === 'truncated').map((u) => u.detail);
+
+test('C1. past the command cap the rest is reported as unread, and it is structural', () => {
+  const r = effectiveCommands('true; '.repeat(200) + 'mempalace sync', '/work');
+  assert.ok(r.length <= 200, `${r.length} commands`);
+  assert.equal(r.some((c) => c.text === 'mempalace sync'), false, 'still bounded');
+  assert.deepEqual(cutCodes('true; '.repeat(200) + 'mempalace sync'), ['commands']);
+  assert.ok(STRUCTURAL_UNRESOLVED.has('truncated'), 'a caller can fall back to the whole string');
+});
+
+test('C2. past the depth cap the rest is reported as unread', () => {
+  let cmd = 'mempalace sync';
+  for (let i = 0; i < 8; i++) cmd = `eval ${cmd.replace(/ /g, '\\ ')}`;
+  assert.deepEqual(cutCodes(cmd), ['depth']);
+  assert.deepEqual(cutCodes('('.repeat(8) + 'mempalace sync' + ')'.repeat(8)), ['depth']);
+});
+
+test('C3. a command that fits is not reported as cut', () => {
+  assert.deepEqual(cutCodes('true; '.repeat(199) + 'mempalace sync'), []);
+  let cmd = 'mempalace sync';
+  for (let i = 0; i < 3; i++) cmd = `eval ${cmd.replace(/ /g, '\\ ')}`;
+  assert.deepEqual(cutCodes(cmd), []);
+  assert.deepEqual(cutCodes('true; '.repeat(5000).slice(0, 6 * 200)), [], 'exactly 200 commands, nothing left over');
+});
