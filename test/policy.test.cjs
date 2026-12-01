@@ -300,6 +300,8 @@ test('C4. a command the parser cut off at its cap is not read as clean: on_error
   const v = closed.e.evaluate(pre('Bash', { command: padded }));
   assert.equal(v.ruleId, 'destructive-shared-state');
   assert.equal(v.matchedOn, 'error');
+  assert.match(v.reason, /too long or nested too deep/, 'the reason is about the command, not the rule');
+  assert.doesNotMatch(v.reason, /mempalace/);
   assert.ok(closed.rows.some((r) => r.kind === 'policy-rule-error' && /cut off/.test(r.error)));
   // on_error allow (the default): the rule abstains, but the error row says why.
   const open = engine([MEMPALACE_RULE]);
