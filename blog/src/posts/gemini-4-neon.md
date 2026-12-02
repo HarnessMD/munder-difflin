@@ -83,6 +83,8 @@ Against Hydrogen, Google's own figures on HLE-Diamond, which both model cards ta
 
 Our view: these are Google's launch day numbers, and the price gap with Carbon flips on 1 Dec 2026. Test both on your own jobs before you budget.
 
+Neon writes text. For voice, Google announced [Gemini 4 Live](/blog/gemini-4-live/) on 2 Dec 2026, a real time voice model, with Gemini 4 Live Translate for live speech translation.
+
 ## How do you use Gemini 4 Neon with agents?
 
 Pass the model code `gemini-4-neon` to the Gemini API on the paid tier. Google's developer guide, read 19 Nov 2026, says it works with `generateContent` and the Interactions API, and defaults to the `high` thinking level with a 64K synchronous output limit. Google's example at the deepest level:
