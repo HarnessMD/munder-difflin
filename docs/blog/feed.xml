@@ -24,6 +24,14 @@
     <summary>Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</summary>
   </entry>
   <entry>
+    <title>The Game Awards 2026: Predictions, Clips and Recaps With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/the-game-awards-2026-content-plan/" />
+    <id>https://munderdiffl.in/blog/the-game-awards-2026-content-plan/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>The Game Awards 2026 is Thursday 10 December at the Peacock Theater, Los Angeles. The nominees, a predictions template and a clip and recap plan.</summary>
+  </entry>
+  <entry>
     <title>What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</title>
     <link href="https://munderdiffl.in/blog/what-is-amazon-ergo/" />
     <id>https://munderdiffl.in/blog/what-is-amazon-ergo/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-24T00:00:00.000Z</published>
     <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
     <summary>OpenCode 2.4 adds a desktop browser the agent can drive, automations on a timer, cron or MCP event, and generate_video. Upgrade notes, checked 24 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What is Claude Ship? Anthropic&#39;s pull request agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-claude-ship/" />
-    <id>https://munderdiffl.in/blog/what-is-claude-ship/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Ship is Anthropic&#39;s set of GitHub pull request agents: Code Review, PR Steward and Claude Approvals. Plans, billing, limits and the /ship command.</summary>
   </entry>
 </feed>

@@ -101,6 +101,6 @@ Munder Difflin adds the team. Its [README](https://github.com/HarnessMD/munder-d
 
 <figure class="mg" data-scene="storyboard"><img src="/blog/assets/media/gta-6-content-creator/storyboard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A comic strip reveals one panel at a time: You play, Cutter, Captions, Titles, Calendar and Tracker, each with a small prop. The final panel shows a stamp landing with the words You approve. Tapping a panel enlarges it to show that agent's one job."><figcaption>Five agents prepare and one person approves. The README's Kanban line was read on 19 Nov 2026.</figcaption></figure>
 
-Next, give viewers somewhere to talk with our [GTA 6 Discord server guide](/blog/gta-6-discord-server/), or go live with the [GTA 6 streaming setup](/blog/gta-6-streaming-setup/).
+Next, give viewers somewhere to talk with our [GTA 6 Discord server guide](/blog/gta-6-discord-server/), or go live with the [GTA 6 streaming setup](/blog/gta-6-streaming-setup/). For The Game Awards 2026, use our [predictions, clips and recap plan](/blog/the-game-awards-2026-content-plan/).
 
 <link rel="stylesheet" href="/blog/assets/media/gta-6-content-creator/motion.css"><script defer src="/blog/assets/media/gta-6-content-creator/motion.js"></script>
