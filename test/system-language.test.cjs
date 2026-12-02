@@ -14,13 +14,13 @@ const ALL = ['en', 'de', 'es', 'fr', 'it', 'pt-BR', 'tr', 'ar', 'ja', 'ko', 'zh-
 const NO_TW = ALL.filter((c) => c !== 'zh-TW');
 
 test('a zh-TW system picks zh-TW', () => {
-  for (const tag of ['zh-TW', 'zh-tw', 'zh_TW']) {
+  for (const tag of ['zh-TW', 'zh-tw', 'zh_TW', 'zh-Hant-TW']) {
     assert.equal(systemLanguageOf([tag], ALL), 'zh-TW', tag);
   }
 });
 
 test('other Traditional Chinese systems go on to their next language', () => {
-  for (const tag of ['zh-HK', 'zh-MO', 'zh-Hant']) {
+  for (const tag of ['zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-HK']) {
     assert.equal(systemLanguageOf([tag, 'ja'], ALL), 'ja', tag);
   }
 });
@@ -34,6 +34,7 @@ test('Simplified Chinese systems pick zh-CN', () => {
 test('a zh-TW system is never moved to Simplified', () => {
   assert.equal(systemLanguageOf(['zh-TW'], NO_TW), 'en');
   assert.equal(systemLanguageOf(['zh-TW', 'ja'], NO_TW), 'ja');
+  assert.equal(systemLanguageOf(['zh-Hant-TW'], NO_TW), 'en');
 });
 
 test('a Simplified Chinese system is never moved to Traditional', () => {
