@@ -23,6 +23,8 @@ faq:
 
 Cursor costs $0 on Free, $8 a month on Plus, $30 on Premium, $100 on Super and $200 on Ultra, and Teams seats cost $30, $100 or $200 each, as of 26 Oct 2026. Our view: Premium is the real starting plan for coding, because Plus runs Cursor's own models only.
 
+On 30 Nov 2026 Cursor became the Grok Build desktop app, as [grok.com announced](https://grok.com/news/cursor-is-now-grok-build); read [what changes](/blog/cursor-is-now-grok-build/).
+
 If you run Cursor's CLI next to other agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, and Cursor's `cursor-agent` is one of the engines it can run ([setup guide](/blog/how-to-install-and-use-munder-difflin/)).
 
 ## How much does Cursor cost?

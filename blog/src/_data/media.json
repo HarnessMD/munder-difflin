@@ -7318,6 +7318,39 @@
       "status": "ready"
     }
   },
+  "agent-tools-today-2026-12-02": {
+    "inline": {},
+    "title": "Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-02/hero.png",
+      "alt": "Title card on white. Ink text reads Agent Tools Today, 2 Dec 2026, with three small chips reading Ergo, Bedrock and Grok Build beside a still pinwheel with three lilac blades on a blue stick with a yellow pin.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-02/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "cursor-is-now-grok-build": {
+    "inline": {},
+    "title": "Cursor Is Now Grok Build: What Changes and What Stays the Same",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/cursor-is-now-grok-build/hero.png",
+      "alt": "Title card on white. Ink text reads Cursor Is Now Grok Build and What changes and what stays the same, with two small chips reading Announced 30 Nov 2026 and Agents Window in open beta, beside a lilac label maker printing a soft white label that reads Grok Build.",
+      "prompt": "Title card: the hero scene in assets/media/cursor-is-now-grok-build/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "why-anthropic-delayed-its-next-model": {
+    "inline": {},
+    "title": "Why Anthropic Delayed Its Next Model: We Must Pace the Frontier",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/why-anthropic-delayed-its-next-model/hero.png",
+      "alt": "Title card on white. Ink text reads Why Anthropic Delayed Its Next Model and We Must Pace the Frontier, Part 2, with two small chips reading At least six weeks and From November to January, beside a yellow speed bump on a sky road.",
+      "prompt": "Title card: the hero scene in assets/media/why-anthropic-delayed-its-next-model/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "the-game-awards-2026-content-plan": {
     "inline": {},
     "title": "The Game Awards 2026: Predictions, Clips and Recaps With AI Agents",
