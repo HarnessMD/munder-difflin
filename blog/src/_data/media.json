@@ -7350,5 +7350,16 @@
       "prompt": "Title card: the hero scene in assets/media/why-anthropic-delayed-its-next-model/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "the-game-awards-2026-content-plan": {
+    "inline": {},
+    "title": "The Game Awards 2026: Predictions, Clips and Recaps With AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/the-game-awards-2026-content-plan/hero.png",
+      "alt": "Title card on white. Ink text reads The Game Awards 2026 and Predictions, clips and recaps with an AI agent team, with two small chips reading Thu 10 Dec, Peacock Theater, Los Angeles and Grand Theft Auto VI leads with eight nominations, beside a yellow trophy on a lilac stand.",
+      "prompt": "Title card: the hero scene in assets/media/the-game-awards-2026-content-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
