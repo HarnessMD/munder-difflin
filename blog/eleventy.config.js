@@ -101,7 +101,8 @@ export default function (eleventyConfig) {
     api
       .getFilteredByGlob("src/posts/*.md")
       .filter((p) => !p.data.draft && p.data.featured)
-      .sort((a, b) => b.date - a.date)
+      // `featuredLead: true` keeps a post at the front of the board (the 0.6.0 launch post, founder 2 Dec 2026)
+      .sort((a, b) => (b.data.featuredLead ? 1 : 0) - (a.data.featuredLead ? 1 : 0) || b.date - a.date)
   );
 
   // Topic clusters (categories) — derived from each post's `category` field.
