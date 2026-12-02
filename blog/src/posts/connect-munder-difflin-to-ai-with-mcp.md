@@ -86,9 +86,9 @@ So a question you ask and the answer it gets pass through the relay as readable 
 
 ## What do Pro and Max add?
 
-You need Pro to connect at all. The app puts the plans in one line: "Pro: search and hand offs to this computer. Max adds your Cloud Office."
+You need Pro to connect at all. The app puts the plans in one line: "Pro: search and hand offs to this computer. Max adds your Cloud Office." The plans are on the [pricing page](https://munderdiffl.in/pricing.html), and the [0.6.0 launch post](/blog/munder-difflin-0-6-0/) covers everything new in this release.
 
-The Cloud Office is a computer of your own in the cloud that, as [harnessmd.com](https://harnessmd.com/pricing) puts it, "keeps your agents working while yours is off". On Max, hand offs from your AI app can go there.
+The [Cloud Office](/blog/munder-difflin-cloud-office/) is a computer of your own in the cloud that, as [harnessmd.com](https://harnessmd.com/pricing) puts it, "keeps your agents working while yours is off". On Max, hand offs from your AI app can go there.
 
 ## Why are the steps manual?
 

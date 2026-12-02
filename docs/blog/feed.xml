@@ -4,9 +4,81 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-02T00:00:00.000Z</updated>
+  <updated>2026-12-03T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Munder Difflin 0.6.0: Your Office, Wherever You Are</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-0/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-0/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.0 brings a remote office, webhooks with a fixed address, the Cloud Office on Max, Teams, and better Messages on every plan.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Automations: Run Your Agents on a Schedule</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-automations/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-automations/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-cloud-office/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-cloud-office/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Integrations: Agents Use Your Apps, Not Your Passwords</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-integrations/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-integrations/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin integrations let agents use Gmail, Google Calendar, Drive and any REST API, while the app keeps your keys and sign ins away from them.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Office Memory: Shared Memory, Searched by Meaning</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-office-memory/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-office-memory/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin Office Memory lets your agents share notes searched by meaning, with a private cloud copy your AI can search while your computer is off.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Orchestrator: Route Work to the Right Agent</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-orchestrator/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-orchestrator/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin orchestrator hands each request to the agent that fits. Set it up on Pro, hire agents for it, and point webhooks and schedules at it.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Stapler: Capture, Record or Dictate From Any App</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-stapler/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-stapler/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin Stapler floats above every app. Take a screenshot, record a meeting or dictate, and send it to an agent. How to set it up on Pro.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Teams: Pro on Every Seat, Agents Across Offices</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-teams/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-teams/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin Teams gives every seat Pro and lets teammates&#39; agents talk, share files and pass work. How to set up seats, invite codes and permissions.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Webhooks: Start Work in Your Office From Any App</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-webhooks/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-webhooks/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin webhooks give any app one fixed address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-02/" />
@@ -14,6 +86,46 @@
     <published>2026-12-02T00:00:00.000Z</published>
     <updated>2026-12-02T00:00:00.000Z</updated><category term="News" />
     <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 1 to 2 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>Connect Your AI to Your Munder Difflin Office With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Claude, ChatGPT, Grok or Gemini to your Munder Difflin office with one MCP address: where to add it, which plan you need, and who answers.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to ChatGPT With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Claude With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-claude/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-claude/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Gemini With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Gemini as a custom app with the MCP address, or use Gemini CLI if Google&#39;s US, age or account rules leave you out.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Munder Difflin to Grok With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-grok/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-grok/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Grok: add a custom connector at grok.com/connectors with the MCP address, then sign in with your Munder Difflin account.</summary>
   </entry>
   <entry>
     <title>Cursor Is Now Grok Build: What Changes and What Stays the Same</title>
@@ -374,117 +486,5 @@
     <published>2026-11-26T00:00:00.000Z</published>
     <updated>2026-11-26T00:00:00.000Z</updated><category term="Guides" />
     <summary>Google Workspace MCP servers went GA on 24 Nov 2026: the eight servers and their tools, setup for Claude and Antigravity, the agent OAuth rule and tiers.</summary>
-  </entry>
-  <entry>
-    <title>How to talk instead of typing with Handy, free speech to text</title>
-    <link href="https://munderdiffl.in/blog/handy-speech-to-text/" />
-    <id>https://munderdiffl.in/blog/handy-speech-to-text/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Handy is a free, open source app that types what you say into any text box, on your own computer. Setup, which model to pick, limits and fixes.</summary>
-  </entry>
-  <entry>
-    <title>What is CLI-Anything? A Command Line for Any App, for AI Agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-cli-anything/" />
-    <id>https://munderdiffl.in/blog/what-is-cli-anything/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>CLI-Anything (HKUDS/CLI-Anything) gives AI agents a command line for existing software. What it is, how CLI-Hub works and how to install it.</summary>
-  </entry>
-  <entry>
-    <title>What is Cogentic? Google&#39;s AI Agent Team That Writes Math Proofs</title>
-    <link href="https://munderdiffl.in/blog/what-is-cogentic/" />
-    <id>https://munderdiffl.in/blog/what-is-cogentic/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Cogentic is a Google research harness where AI agents find and check proofs. Its factoring paper&#39;s bound is subexponential, not polynomial; it never names RSA.</summary>
-  </entry>
-  <entry>
-    <title>What is diagram-design? The Diagram Skill for Claude Code and Codex</title>
-    <link href="https://munderdiffl.in/blog/what-is-diagram-design/" />
-    <id>https://munderdiffl.in/blog/what-is-diagram-design/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>diagram-design is an open source agent skill that draws diagrams as one HTML + SVG file. What it makes, how to install it, which agents it names.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 25 Nov 2026: Skills over MCP, Claude Apps and Ternary Bonsai 2.5</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-25/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-25/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 24 to 25 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/firecrawl-alternatives/" />
-    <id>https://munderdiffl.in/blog/firecrawl-alternatives/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini Notebook: turn a long contract into an audio summary</title>
-    <link href="https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/" />
-    <id>https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits.</summary>
-  </entry>
-  <entry>
-    <title>How to use Upscayl to make a small photo sharp again</title>
-    <link href="https://munderdiffl.in/blog/upscayl-make-a-small-photo-sharp/" />
-    <id>https://munderdiffl.in/blog/upscayl-make-a-small-photo-sharp/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Upscayl is a free, open source app that enlarges small or pixelated photos on your own computer. Steps for Windows, Mac and Linux, limits and fixes.</summary>
-  </entry>
-  <entry>
-    <title>What is Caveman? The token saving skill for coding agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-caveman/" />
-    <id>https://munderdiffl.in/blog/what-is-caveman/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Caveman (JuliusBrussee/caveman) is an open source skill and local proxy that makes coding agents say less and read less. Install, levels, limits.</summary>
-  </entry>
-  <entry>
-    <title>What is last30days? The research skill for AI agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-last30days-skill/" />
-    <id>https://munderdiffl.in/blog/what-is-last30days-skill/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>last30days (mvanhorn/last30days-skill) is an MIT licensed skill that researches a topic across Reddit, X, YouTube, HN and more. Install, keys, limits.</summary>
-  </entry>
-  <entry>
-    <title>What is Skills over MCP? Plus MCP Tasks and Elicitation</title>
-    <link href="https://munderdiffl.in/blog/what-is-skills-over-mcp/" />
-    <id>https://munderdiffl.in/blog/what-is-skills-over-mcp/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Skills over MCP lets an MCP server ship skills with its tools. What it is, plus MCP Tasks, Elicitation and File Uploads, who gets them, and the docs.</summary>
-  </entry>
-  <entry>
-    <title>What is UI UX Pro Max? The design skill for coding agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-ui-ux-pro-max-skill/" />
-    <id>https://munderdiffl.in/blog/what-is-ui-ux-pro-max-skill/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) is an open source design skill for coding agents. What is inside, how to install it, which agents it names.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 24 Nov 2026: GLM-5.4, OpenCode v2.4.0 and Shirudo</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-24/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-24/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 21 to 24 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>AGENTS.md Best Practices: What to Write, Who Reads It (Nov 2026)</title>
-    <link href="https://munderdiffl.in/blog/agents-md-best-practices/" />
-    <id>https://munderdiffl.in/blog/agents-md-best-practices/</id>
-    <published>2026-11-24T00:00:00.000Z</published>
-    <updated>2026-11-24T00:00:00.000Z</updated><category term="Guides" />
-    <summary>AGENTS.md best practices from the format&#39;s site and vendor docs, checked 24 Nov 2026: what to write, where files go, which tools read it.</summary>
   </entry>
 </feed>
