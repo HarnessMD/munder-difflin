@@ -108,6 +108,8 @@ html[data-theme="dark"] .kicker b{background:#2A2824}
 .price s{font-size:17px;color:var(--ink3);font-weight:600;text-decoration-thickness:1.5px}
 .year{margin-top:8px;font-size:14px;color:var(--ink2);min-height:42px}
 .year small{display:block;color:var(--ink3);font-size:12.5px}
+.year a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.year a:hover{text-decoration-color:var(--acc-text,currentColor)}
 .plan .btn{margin-top:18px;width:100%}
 .plan ul{list-style:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line2);display:grid;gap:10px;font-size:14px;line-height:1.45;color:var(--ink2)}
 .plan li{position:relative;padding-left:24px}
@@ -218,8 +220,8 @@ html[data-theme="dark"] .foot{border-top:1px solid #2C2A26}
         <div class="plan-h"><h2 id="pPro">Pro</h2><span class="chip ink">Recommended</span><span class="chip acc">Launch price</span></div>
         <p class="for">Your agents work all month, with no token cap.</p>
         <div class="price"><s>$49</s><span class="amt">$39</span><span class="per">a month</span></div>
-        <p class="year">or $350 a year<small>List price $49 a month or $490 a year</small></p>
-        <a class="btn btn-acc" href="https://harnessmd.com/account/plan?plan=pro">Get Pro</a>
+        <p class="year">or <a href="https://harnessmd.com/pro/checkout/go?plan=pro&amp;period=annual">$350 a year</a><small>List price $49 a month or $490 a year</small></p>
+        <a class="btn btn-acc" href="https://harnessmd.com/pro/checkout/go?plan=pro&amp;period=monthly">Get Pro</a>
         <ul>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><b>No token cap</b></li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>An orchestrator that routes the work</li>
@@ -235,8 +237,8 @@ html[data-theme="dark"] .foot{border-top:1px solid #2C2A26}
         <div class="plan-h"><h2 id="pMax">Max</h2><span class="chip acc">Launch price</span></div>
         <p class="for">Your office on our computer, day and night.</p>
         <div class="price"><span class="from">from</span><span class="amt">$138</span><span class="per">a month</span></div>
-        <p class="year">or from $1,150 a year<small>List price $148 a month or $1,480 a year</small></p>
-        <a class="btn btn-line" href="https://harnessmd.com/account/plan?plan=cloud">Get Max</a>
+        <p class="year">or <a href="https://harnessmd.com/pro/checkout/go?plan=cloud&amp;period=annual">from $1,150 a year</a><small>List price $148 a month or $1,480 a year</small></p>
+        <a class="btn btn-line" href="https://harnessmd.com/pro/checkout/go?plan=cloud&amp;period=monthly">Get Max</a>
         <ul>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><b>Everything in Pro</b>, with no token cap</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>A Cloud Office of your own: 2 vCPU, 4 GB memory, 100 GB disk</li>
