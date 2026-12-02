@@ -173,6 +173,7 @@
     });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { document.body.classList.add('ready'); });
 
+    if (!$('#heroMap')) return; // 0.6.0 landing: the hero has no app window
     var layout = SMALL ? 'tall' : 'wide', names = SMALL ? TALL_TEAM : WIDE_TEAM;
     var cv = $('#heroMap'), scene = new O.Scene(cv, { layout: layout, theme: 'office', agents: team(names, layout), time: 11, seed: 3 });
     var frame = $('#heroFrame');
@@ -297,6 +298,7 @@
 
   /* ---------- team ---------- */
   (function teamSection() {
+    if (!$('#faces')) return; // 0.6.0 landing: no Your office section
     var NAMES = ['Nova', 'Remy', 'Juno', 'Kai', 'Ivy', 'Otis', 'Mila', 'Theo', 'Zara', 'Leo', 'Ada', 'Rio', 'Wren', 'Arlo', 'Nell', 'Sol', 'Bea', 'Ezra'];
     var ROLES = [
       ['Product designer', 'You own how a screen works and reads. You build three directions as real pages, check each by keyboard and at each size, and hand back one pick with reasons.'],
@@ -603,6 +605,7 @@
 
   /* ---------- plug and play ---------- */
   (function plug() {
+    if (!$('#carts')) return; // 0.6.0 landing: no Plug and play section
     var C = [['slack', 'Slack'], ['gmail', 'Gmail'], ['gcal', 'Google Calendar'], ['gdrive', 'Google Drive'], ['github', 'GitHub'], ['notion', 'Notion'], ['linear', 'Linear'], ['atlassian', 'Atlassian'],
       ['hubspot', 'HubSpot'], ['stripe', 'Stripe'], ['sentry', 'Sentry'], ['figma', 'Figma'], ['supabase', 'Supabase'], ['brave', 'Brave Search'], ['canva', 'Canva'], ['airtable', 'Airtable']];
     var SAY = { Slack: 'Kelly can answer in your Slack threads now.', Gmail: 'Kelly can read the support inbox and draft replies.', 'Google Calendar': 'Kelly can see when a customer call is booked.', 'Google Drive': 'Kelly can find the policy docs in your Drive.', GitHub: 'Kelly can link a ticket to the issue that fixes it.', Notion: 'Kelly can read the help pages in Notion.', Linear: 'Kelly can file a bug as a Linear issue.', Atlassian: 'Kelly can file the bug as a Jira ticket.', HubSpot: 'Kelly can see the account before replying.', Stripe: 'Kelly can look up a payment before replying.', Sentry: 'Kelly can match a ticket to the error behind it.', Figma: 'Kelly can check the latest design before answering.', Supabase: 'Kelly can look up the customer record.', 'Brave Search': 'Kelly can search the web for an answer.', Canva: 'Kelly can make a quick graphic for a reply.', Airtable: 'Kelly can update the tracker in Airtable.' };
@@ -647,6 +650,7 @@
   /* ---------- Stapler ---------- */
   var looks = { seed: 'puck', shape: 'capsule', expression: 'idle', color: '#FFC94F' }; // the app's Stapler: seed and colour from shared/puck.ts, capsule as the founder showed (7 Nov)
   (function stapler() {
+    if (!$('#stage')) return; // 0.6.0 landing: no Stapler section
     var stage = $('#stage'), ring = $('#ring'), disc = $('#disc'), demo = $('#demo'), size = SMALL ? 104 : 128, open = false, invisible = false;
     function paint() { disc.innerHTML = S.face(looks, size, true, 'always'); }
     paint();
@@ -738,6 +742,7 @@
 
   /* ---------- 24x7 ---------- */
   var always = (function () {
+    if (!$('#always')) return null; // 0.6.0 landing: no 24x7 section
     var sec = $('#always'), layout = SMALL ? 'tall' : 'wide';
     var names = (SMALL ? TALL_TEAM : WIDE_TEAM).slice(0, O.LAYOUTS[layout].desks.length - 1);
     var ag = team(names, layout); ag.push({ id: 'you', name: 'You', recipe: A.presetRecipe(5), desk: names.length });
@@ -857,7 +862,7 @@
 
   /* ---------- film ---------- */
   (function film() {
-    if ($('#film').hidden) return;
+    var box = $('#film'); if (!box || box.hidden) return; /* v4 has no film section */
     var tv = $('#tv'), v = $('#vid'), play = $('#play'), loaded = false;
     function load() { if (loaded) return; loaded = true; v.src = 'media/office-real.mp4'; }
     function go() { load(); var pr = v.play(); if (pr && pr.then) pr.then(function () { tv.classList.add('playing'); }, function () { }); }
@@ -898,8 +903,8 @@
     if (always) always();
     var heroGone = heroCta.getBoundingClientRect().bottom < 0, nearEnd = getSec.getBoundingClientRect().top < innerHeight * .7;
     if (OS === 'phone' || SMALL) sendbar.classList.toggle('on', OS === 'phone' && heroGone && !nearEnd);
-    var stapVis = (function () { var r = $('#stapler').getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; })();
-    var appGone = stageW.getBoundingClientRect().bottom < innerHeight * .45;
+    var stapVis = (function () { var st = $('#stapler'); if (!st) return false; var r = st.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; })();
+    var appGone = (stageW || $('.hero')).getBoundingClientRect().bottom < innerHeight * .45;
     // Off the FAQ cards too (god, 9 Nov): its bubble and face sat on the questions' titles and buttons.
     var faqVis = (function () { var f = $('#faq'); if (!f) return false; var r = f.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; })();
     window.__buddy(appGone && !stapVis && !faqVis && !(SMALL && nearEnd));
