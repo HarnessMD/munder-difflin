@@ -28,7 +28,7 @@ This list is for people who use Cursor, or nearly did, and want something else. 
 
 ## Why look for a Cursor alternative?
 
-We see three reasons people look elsewhere: price, licence and plan limits. Since 12 Oct 2026 Cursor is sold as part of The X Subscription. On 26 Oct 2026 [Cursor's pricing page](https://cursor.com/pricing) listed Free at $0, Plus at $8 a month with "Only Grok models", Premium at $30, Super at $100 and Ultra at $200; other labs' models start on Premium at API list price. Older plans keep working. [Cursor pricing](/blog/cursor-pricing/) has the full table.
+We see three reasons people look elsewhere: price, licence and plan limits. Since 12 Oct 2026 Cursor is sold as part of The X Subscription. On 26 Oct 2026 [Cursor's pricing page](https://cursor.com/pricing) listed Free at $0, Plus at $8 a month with "Only Grok models", Premium at $30, Super at $100 and Ultra at $200; other labs' models start on Premium at API list price. Older plans keep working. On 30 Nov 2026, per [grok.com](https://grok.com/news/cursor-is-now-grok-build), Cursor became the [Grok Build desktop app](/blog/cursor-is-now-grok-build/). [Cursor pricing](/blog/cursor-pricing/) has the full table.
 
 <figure class="mg" data-scene="rack"><img src="/blog/assets/media/cursor-alternatives/rack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An empty coat rack with three hooks. Three coats swing in and hang up one by one, labelled price, licence and plan limits, and the rack leans a little further with each coat."><figcaption>Three reasons, one rack. Plans from Cursor's pricing page, 26 Oct 2026.</figcaption></figure>
 

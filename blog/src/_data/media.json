@@ -7361,5 +7361,38 @@
       "prompt": "Title card: the hero scene in assets/media/the-game-awards-2026-content-plan/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "fortnite-on-linux": {
+    "inline": {},
+    "title": "Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/fortnite-on-linux/hero.png",
+      "alt": "Title card on white. The title Fortnite on Linux over a yellow underline, the line In beta since 2 Dec 2026, through Proton and the Epic Games Launcher, a soft white chip with a yellow key reading Secure Boot: enabled with a key we recognize and a soft white chip with a blue and a lilac lamp reading Steam Deck: not supported yet, beside a small sky blue and white door with a yellow key in its lock.",
+      "prompt": "Title card: the hero scene in assets/media/fortnite-on-linux/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-managed-agents-amazon-bedrock": {
+    "inline": {},
+    "title": "Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-managed-agents-amazon-bedrock/hero.png",
+      "alt": "Title card on white. The title Claude Managed Agents on Amazon Bedrock over a yellow underline, the line AWS operates it, in preview, a sky chip reading 14 AWS Regions and a mint chip reading No additional charge for Claude Managed Agents, beside a small mint crate holding sky cards and a yellow bell.",
+      "prompt": "Title card: the hero scene in assets/media/claude-managed-agents-amazon-bedrock/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "codex-hooks": {
+    "inline": {},
+    "title": "Codex Hooks: How to Block a Tool Call Before It Runs",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/codex-hooks/hero.png",
+      "alt": "Title card on white. The title Codex Hooks over a yellow underline, the line Block a tool call before it runs, a sky chip reading 14 events and a lilac chip reading onFailure: block, beside a yellow hook hanging from a blue plate with a lilac tag below it.",
+      "prompt": "Title card: the hero scene in assets/media/codex-hooks/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

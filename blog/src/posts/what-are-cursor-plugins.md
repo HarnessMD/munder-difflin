@@ -22,7 +22,7 @@ faq:
     a: "Neither vendor's plugins page says so. Claude Code's plugins docs describe their own manifest at `.claude-plugin/plugin.json`, while a Cursor Plugin uses `.cursor-plugin/plugin.json`. Cursor's docs say Cursor also loads plugins that follow the Agent Plugins open standard. Checked 28 Nov 2026."
 ---
 
-Cursor plugins are bundles that "package rules, skills, agents, commands, MCP servers, and hooks" for Cursor, per [Cursor's plugins docs](https://cursor.com/docs/plugins). The official [cursor/plugins](https://github.com/cursor/plugins) repo lists 150 plugins in its README table. Checked 28 Nov 2026.
+Cursor plugins are bundles that "package rules, skills, agents, commands, MCP servers, and hooks" for Cursor, per [Cursor's plugins docs](https://cursor.com/docs/plugins). The official [cursor/plugins](https://github.com/cursor/plugins) repo lists 150 plugins in its README table. Checked 28 Nov 2026. On 30 Nov 2026, per [grok.com](https://grok.com/news/cursor-is-now-grok-build), Cursor became the [Grok Build desktop app](/blog/cursor-is-now-grok-build/).
 
 If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
