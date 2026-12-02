@@ -696,7 +696,7 @@
     }
     ring.addEventListener('click', function (e) { var b = e.target.closest('.puck-btn'); if (b) act(b.dataset.action, true); });
     // the action list beside it
-    var ACTS = [['screenshot', 'Screenshot', 'Capture a region and send it with a note.'], ['meeting', 'Record meeting', 'The microphone into a folder of transcripts, one per meeting.'], ['message', 'Record message', 'Speak it. It is written down and shown to you before it goes.'], ['invisible', 'Leave invisible', 'Hide Stapler from screen shares and recordings in one click.'], ['computerUse', 'Computer use', 'Coming soon.']];
+    var ACTS = [['screenshot', 'Screenshot', 'Capture a region and send it with a note.'], ['meeting', 'Record meeting', 'The microphone into a folder of transcripts, one per meeting.'], ['message', 'Record message', 'Speak it. It is written down and shown to you before it goes.'], ['invisible', 'Make invisible', 'Hide Stapler from screen shares and recordings in one click.'], ['computerUse', 'Computer use', 'Coming soon.']];
     var host = $('#actions');
     ACTS.forEach(function (x) {
       var b = el('button', 'act' + (x[0] === 'computerUse' ? ' dis' : ''), '<span class="g">' + S.glyph(S.ICON[x[0]], 16) + '</span><span><b>' + x[1] + '</b><span>' + x[2] + '</span></span>');

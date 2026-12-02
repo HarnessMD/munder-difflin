@@ -104,7 +104,7 @@ function O({l:t,c:e,h:s}){let n=s*Math.PI/180,r=e*Math.cos(n),o=e*Math.sin(n),c=
   var look = { seed: 'stapler', shape: 'round', expression: STAPLER_EXPRESSION, color: STAPLER_COLOR };
   var RING = { radius: 1.1, button: 0.62, closeRadius: 1.0, closeButton: 0.42 };
   var RING_ANGLE = { screenshot: 0, meeting: 60, invisible: 130, computerUse: 230, message: 300 };
-  var RING_LABEL = { screenshot: 'Screenshot', message: 'Record message', meeting: 'Record meeting', invisible: 'Leave invisible', computerUse: 'Computer use', close: 'Close' };
+  var RING_LABEL = { screenshot: 'Screenshot', message: 'Record message', meeting: 'Record meeting', invisible: 'Make invisible', computerUse: 'Computer use', close: 'Close' };
   var RING_SUB = { computerUse: 'Coming soon' };
   var ICON = { screenshot: 'screenshot', message: 'mic', meeting: 'video', invisible: 'eye', computerUse: 'computer' };
   var GLYPH = {
