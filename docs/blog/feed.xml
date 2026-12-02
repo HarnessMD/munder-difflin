@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Ask AI about a web page with Brave Leo, no account needed</title>
+    <link href="https://munderdiffl.in/blog/brave-leo-ai/" />
+    <id>https://munderdiffl.in/blog/brave-leo-ai/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</summary>
+  </entry>
+  <entry>
     <title>Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</title>
     <link href="https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/" />
     <id>https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/</id>
@@ -30,6 +38,14 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</summary>
+  </entry>
+  <entry>
+    <title>Translate a menu offline with the Google Translate camera</title>
+    <link href="https://munderdiffl.in/blog/google-translate-camera-offline/" />
+    <id>https://munderdiffl.in/blog/google-translate-camera-offline/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</summary>
   </entry>
   <entry>
     <title>Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</title>
@@ -470,21 +486,5 @@
     <published>2026-11-25T00:00:00.000Z</published>
     <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Caveman (JuliusBrussee/caveman) is an open source skill and local proxy that makes coding agents say less and read less. Install, levels, limits.</summary>
-  </entry>
-  <entry>
-    <title>What is last30days? The research skill for AI agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-last30days-skill/" />
-    <id>https://munderdiffl.in/blog/what-is-last30days-skill/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>last30days (mvanhorn/last30days-skill) is an MIT licensed skill that researches a topic across Reddit, X, YouTube, HN and more. Install, keys, limits.</summary>
-  </entry>
-  <entry>
-    <title>What is Skills over MCP? Plus MCP Tasks and Elicitation</title>
-    <link href="https://munderdiffl.in/blog/what-is-skills-over-mcp/" />
-    <id>https://munderdiffl.in/blog/what-is-skills-over-mcp/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Skills over MCP lets an MCP server ship skills with its tools. What it is, plus MCP Tasks, Elicitation and File Uploads, who gets them, and the docs.</summary>
   </entry>
 </feed>

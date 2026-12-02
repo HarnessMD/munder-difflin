@@ -7362,6 +7362,28 @@
       "status": "ready"
     }
   },
+  "brave-leo-ai": {
+    "inline": {},
+    "title": "Ask AI about a web page with Brave Leo, no account needed",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/brave-leo-ai/hero.png",
+      "alt": "Title card on white. The title Ask AI about a web page with Brave Leo, no account needed over a yellow underline, the line You open the page, open Leo beside it, and type a question., a mint chip reading Brave Leo is free to use and a sky chip reading No account or login is required, beside a soft white page card with lilac lines and a sky picture next to a plain side panel holding a mint answer card and a chat box.",
+      "prompt": "Title card: the hero scene in assets/media/brave-leo-ai/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "google-translate-camera-offline": {
+    "inline": {},
+    "title": "Translate a menu offline with the Google Translate camera",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/google-translate-camera-offline/hero.png",
+      "alt": "Title card on white. The title Translate a menu offline with the Google Translate camera over a yellow underline, the line Abroad, point the camera at the menu., a soft white card reading Requires iOS 18.0 or later. with a small App Store label, and a soft white card reading even when you're disconnected from the internet in quote marks with a small Android help page label, beside a soft white menu card with ink squiggles and a yellow tag, and a soft white phone showing blue lines.",
+      "prompt": "Title card: the hero scene in assets/media/google-translate-camera-offline/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "fortnite-on-linux": {
     "inline": {},
     "title": "Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck",
