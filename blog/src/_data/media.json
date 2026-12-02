@@ -7416,5 +7416,16 @@
       "prompt": "Title card: the hero scene in assets/media/codex-hooks/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "gemini-4-live": {
+    "inline": {},
+    "title": "Gemini 4 Live: Price, API and Where to Use It (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gemini-4-live/hero.png",
+      "alt": "Title card on white. Ink text reads What is Gemini 4 Live? and Google's real time voice model, with two small chips reading 0.39 seconds to first audio and Announced 2 Dec 2026, beside a soft white radio with a sky dial and a yellow tag.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-4-live/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

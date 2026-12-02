@@ -40,6 +40,14 @@
     <summary>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</summary>
   </entry>
   <entry>
+    <title>Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gemini-4-live/" />
+    <id>https://munderdiffl.in/blog/gemini-4-live/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</summary>
+  </entry>
+  <entry>
     <title>Translate a menu offline with the Google Translate camera</title>
     <link href="https://munderdiffl.in/blog/google-translate-camera-offline/" />
     <id>https://munderdiffl.in/blog/google-translate-camera-offline/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-25T00:00:00.000Z</published>
     <updated>2026-11-25T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Upscayl is a free, open source app that enlarges small or pixelated photos on your own computer. Steps for Windows, Mac and Linux, limits and fixes.</summary>
-  </entry>
-  <entry>
-    <title>What is Caveman? The token saving skill for coding agents</title>
-    <link href="https://munderdiffl.in/blog/what-is-caveman/" />
-    <id>https://munderdiffl.in/blog/what-is-caveman/</id>
-    <published>2026-11-25T00:00:00.000Z</published>
-    <updated>2026-11-25T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Caveman (JuliusBrussee/caveman) is an open source skill and local proxy that makes coding agents say less and read less. Install, levels, limits.</summary>
   </entry>
 </feed>
