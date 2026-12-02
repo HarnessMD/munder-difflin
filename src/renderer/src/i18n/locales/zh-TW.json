@@ -1034,7 +1034,7 @@
       "addRepo": "新增儲存庫"
     },
     "permissions": {
-      "autonomyHead": "AI 代理人可以自行做到什麼程度？",
+      "autonomyHead": "ＡＩ代理人可以自行做到什麼程度？",
       "autoLabelPlain": "讓ＡＩ代理人自主工作",
       "autoLabel": "自主工作（自動模式）",
       "autoOnPlain": "開。AI 代理人不停下來詢問就執行任務——最順暢的體驗。",
@@ -1226,7 +1226,7 @@
     }
   },
   "aiEngines": {
-    "providers": "AI 引擎供應商（BYOK）",
+    "providers": "ＡＩ引擎供應商（BYOK）",
     "providersDesc": "OpenCode、Crush、pi.dev 和 Qwen 引擎的本機端點和預設模型。它們的 API 金鑰在「整合」的「金鑰與憑證」下。Claude Code 和 Codex 使用各自的登入。",
     "keyPlaceholder": "貼上 {{label}} 金鑰",
     "localEndpoint": "本機端點 · 預設模型（依引擎）",
@@ -2339,8 +2339,8 @@
   },
   "quitWarning": {
     "title": "現在結束？",
-    "runningOne": "還有 1 個 AI 代理人在執行",
-    "runningMany": "還有 {{count}} 個 AI 代理人在執行",
+    "runningOne": "還有 1 個ＡＩ代理人在執行",
+    "runningMany": "還有 {{count}} 個ＡＩ代理人在執行",
     "killBody": "全部終止並結束會立刻結束所有正在執行的 AI 代理人工作階段。AI 代理人在記憶體中尚未儲存的內容會遺失。",
     "killKeeps": "已儲存的一切都會保留：任務、記憶、檔案，以及磁碟上已有的對話記錄。隨後應用程式關閉。",
     "keep": "讓它們繼續執行",
