@@ -28,7 +28,7 @@ You can run Codex on its own, or inside [Munder Difflin](https://harnessmd.com/d
 
 ## What is OpenAI Codex?
 
-OpenAI Codex is an agent rather than a chat window: it works inside your project, with your files and your terminal, within the permissions you give it. You sign in with a ChatGPT account or an OpenAI API key. Project instructions go in an `AGENTS.md` file, which has [its own page](https://developers.openai.com/codex/agent-configuration/agents-md) in OpenAI's Codex docs.
+OpenAI Codex is an agent rather than a chat window: it works inside your project, with your files and your terminal, within the permissions you give it. You sign in with a ChatGPT account or an OpenAI API key. Project instructions go in an `AGENTS.md` file, which has [its own page](https://developers.openai.com/codex/agent-configuration/agents-md) in OpenAI's Codex docs. Codex can also run your own scripts at set points in a session, such as just before a tool call; our [Codex hooks guide](/blog/codex-hooks/) shows how.
 
 The models change often. OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing) lists GPT-6.1 Sol and GPT-6 Luna on Plus. The same page says GPT-5.5 retired from Codex with ChatGPT sign in on 14 Oct 2026 at 19:00 UTC, and that the OpenAI API and Codex sessions signed in with an API key were not affected.
 

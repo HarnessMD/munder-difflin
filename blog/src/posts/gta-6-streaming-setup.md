@@ -55,7 +55,7 @@ A capture card sits between console and TV and copies the picture to your PC, wh
 4. Card to computer by USB.
 5. In [OBS Studio](https://obsproject.com/) (free and open source), add a Video Capture Device source and pick the card.
 
-HDCP is copy protection. A capture card's whole job is copying. Hence step 1. The PC only streams: no PC version of GTA 6 has been announced. YouTube's [encoder page](https://support.google.com/youtube/answer/2853702) (read 19 Nov 2026) recommends 17 Mbps for 1080p at 60fps in H.264, 6 Mbps minimum.
+HDCP is copy protection. A capture card's whole job is copying. Hence step 1. The PC only streams: no PC version of GTA 6 has been announced. If that PC runs Linux, note that Fortnite [came to Linux in beta on 2 Dec 2026](/blog/fortnite-on-linux/). YouTube's [encoder page](https://support.google.com/youtube/answer/2853702) (read 19 Nov 2026) recommends 17 Mbps for 1080p at 60fps in H.264, 6 Mbps minimum.
 
 <figure class="mg" data-scene="signal"><img src="/blog/assets/media/gta-6-streaming-setup/signal.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a lilac grid under a yellow bar sun, a switch labelled HDCP flips to Off, then a pulse runs from a box marked Console into Capture card, splits to TV and PC, and goes from PC through OBS to a tag marked Live. A last label reads HDCP off, capture on. Tapping the switch flips HDCP back On and the pulse stops at the card."><figcaption>Elgato's PS5 guide, read 19 Nov 2026: HDCP off first, PS5 straight into the TV.</figcaption></figure>
 
