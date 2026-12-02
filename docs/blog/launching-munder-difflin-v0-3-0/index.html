@@ -57,8 +57,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -145,55 +146,120 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-story">
-  <header class="post-head wrap">
+
+<article class="post t-story" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/story/">Story</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/story/">Story</a></li>
+        <li aria-current="page">Launching Munder Difflin v0.3.0</li>
+      </ol>
     </nav>
-    <h1>Launching Munder Difflin v0.3.0: Selectable Engines, Integrations &amp; Slack-Spawned Workers</h1>
+    <h1 id="post-title" class="long">Launching Munder Difflin v0.3.0: Selectable Engines, Integrations &amp; Slack-Spawned Workers</h1>
     <p class="dek">Munder Difflin v0.3.0 makes every hire — and Michael himself — a pluggable engine, adds an integrations registry with a write-only secret broker, and lets the god orchestrator spawn an ephemeral worker straight from Slack.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-06-21">Jun 21, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-06-21">21 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
-      <span class="tag kind">Story</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-story" href="/blog/topics/story/">Story</a>
+      <a class="chip c-plain" href="/blog/tags/release/">Release</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/mcp/">MCP</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
     </div>
   </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p><strong>Munder Difflin v0.3.0</strong> makes the floor <strong>engine-agnostic</strong>. Every hire — and Michael himself — runs on a <strong>pluggable engine</strong> (Claude Code, Antigravity, Codex, or a local provider), each with its own consented <strong>skills + MCP catalog</strong>. A new <strong>integrations registry</strong> connects your tools behind a <strong>write-only secret broker</strong>. And Michael can now <strong>spawn an ephemeral worker straight from Slack</strong> — reply, then tear it down safely (worktree GC + token caps), all visible in a new <strong>Workers tab</strong>. Plus <strong>temporal date-range skills</strong>, a <strong>worker capability catalog</strong>, a visual <strong>Provider/Hive picker</strong>, and the <strong>Agent Gallery</strong> with six off-the-shelf hires. Free, open source, local-first.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-21">21 Jun 2026</time></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/launching-munder-difflin-v0-3-0/hero.png" alt="Illustration: Launching Munder Difflin v0.3.0: Selectable Engines, Integrations & Slack-Spawned Workers" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#selectable-engines-pick-the-brain-behind-every-coworker">selectable engines: pick the brain behind every coworker</a></li>
+          <li><a href="#integrations-connect-a-service-without-leaking-the-key">integrations: connect a service without leaking the key</a></li>
+          <li><a href="#slack-spawn-reply-safe-teardown">Slack → spawn → reply → safe teardown</a></li>
+          <li><a href="#the-smaller-things-that-add-up">the smaller things that add up</a></li>
+          <li><a href="#reliability-the-floor-survives-a-closed-lid">reliability: the floor survives a closed lid</a></li>
+          <li><a href="#everything-from-028-is-still-in-the-box">everything from 0.2.8 is still in the box</a></li>
+          <li><a href="#get-v030">get v0.3.0</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p><strong>Munder Difflin v0.3.0</strong> makes the floor <strong>engine-agnostic</strong>. Every hire — and Michael himself — runs on a <strong>pluggable engine</strong> (Claude Code, Antigravity, Codex, or a local provider), each with its own consented <strong>skills + MCP catalog</strong>. A new <strong>integrations registry</strong> connects your tools behind a <strong>write-only secret broker</strong>. And Michael can now <strong>spawn an ephemeral worker straight from Slack</strong> — reply, then tear it down safely (worktree GC + token caps), all visible in a new <strong>Workers tab</strong>. Plus <strong>temporal date-range skills</strong>, a <strong>worker capability catalog</strong>, a visual <strong>Provider/Hive picker</strong>, and the <strong>Agent Gallery</strong> with six off-the-shelf hires. Free, open source, local-first.</p></div>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#selectable-engines-pick-the-brain-behind-every-coworker">selectable engines: pick the brain behind every coworker</a></li>
+            <li><a href="#integrations-connect-a-service-without-leaking-the-key">integrations: connect a service without leaking the key</a></li>
+            <li><a href="#slack-spawn-reply-safe-teardown">Slack → spawn → reply → safe teardown</a></li>
+            <li><a href="#the-smaller-things-that-add-up">the smaller things that add up</a></li>
+            <li><a href="#reliability-the-floor-survives-a-closed-lid">reliability: the floor survives a closed lid</a></li>
+            <li><a href="#everything-from-028-is-still-in-the-box">everything from 0.2.8 is still in the box</a></li>
+            <li><a href="#get-v030">get v0.3.0</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/launching-munder-difflin-v0-3-0/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: Launching Munder Difflin v0.3.0: Selectable Engines, Integrations &amp; Slack-Spawned Workers">
+          </figure>
+        </div>
+
+        
 <p>for a while now the floor has had a not-so-secret default. Michael — the GOD orchestrator who routes work like a slightly unhinged regional manager — and most of his coworkers were, deep down, <em>Claude-shaped</em>. you could bring Antigravity and Codex to the party (and they were first-class), but the orchestrator at the center of it all was wired to one CLI. the team was multi-provider; the brain wasn’t.</p>
 <p><strong>v0.3.0 fixes that.</strong> this is the biggest platform release we’ve shipped — the version where the floor stops assuming what runs it.</p>
-<h2 id="selectable-engines-pick-the-brain-behind-every-coworker" tabindex="-1">selectable engines: pick the brain behind every coworker <a class="anchor" href="#selectable-engines-pick-the-brain-behind-every-coworker" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="selectable-engines-pick-the-brain-behind-every-coworker">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="selectable-engines-pick-the-brain-behind-every-coworker" tabindex="-1">selectable engines: pick the brain behind every coworker <a class="anchor" href="#selectable-engines-pick-the-brain-behind-every-coworker" aria-hidden="true">#</a></h2>
 <p>the headline is <strong>selectable agent engines</strong>. the runtime behind each agent is now <em>pluggable</em>:</p>
 <ul>
 <li>🟣 <strong>Claude Code</strong></li>
@@ -205,7 +271,11 @@
 <h3 id="every-hire-brings-its-own-skills-mcp-with-a-consent-step" tabindex="-1">every hire brings its own skills + MCP — with a consent step <a class="anchor" href="#every-hire-brings-its-own-skills-mcp-with-a-consent-step" aria-hidden="true">#</a></h3>
 <p>an engine is <em>what</em> runs a hire. but a hire also needs to know <em>what it’s allowed to touch</em>. so each hire now carries its own <strong>manifest</strong> of allowed <strong>skills</strong> and <strong>MCP servers</strong> — a default-deny allowlist over a shared catalog. some skills are <strong>bundled</strong> right into the app; others come from the catalog.</p>
 <p>the part we care about most: a <strong>consent UI</strong>. before a hire can use a skill or an MCP server, you see exactly what it’s asking for and approve it. a hire you imported from someone else doesn’t get to quietly wire itself into a tool — its requests are <em>reviewed</em>, never auto-granted. (if you want the why-this-matters version, we wrote about <a href="/blog/mcp-and-skills-in-a-hive/">MCP and skills in a hive</a> and the <a href="/blog/mcp-security-tool-poisoning/">tool-poisoning surface</a> separately.)</p>
-<h2 id="integrations-connect-a-service-without-leaking-the-key" tabindex="-1">integrations: connect a service without leaking the key <a class="anchor" href="#integrations-connect-a-service-without-leaking-the-key" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="integrations-connect-a-service-without-leaking-the-key">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="integrations-connect-a-service-without-leaking-the-key" tabindex="-1">integrations: connect a service without leaking the key <a class="anchor" href="#integrations-connect-a-service-without-leaking-the-key" aria-hidden="true">#</a></h2>
 <p>the second big thing is an <strong>integrations registry</strong> plus a <strong>loopback secret broker</strong>.</p>
 <p>before, “connect a service” meant hand-wiring something and hoping the credential stayed put. now there’s a proper registry: a declarative spec drives a <strong>Settings UI</strong> that renders each integration’s config form, and v0.3.0 ships a <strong>first wave of templates</strong> so common services are a few clicks instead of a research project.</p>
 <p>the bit that matters is how secrets are handled:</p>
@@ -214,7 +284,11 @@
 </blockquote>
 <p>so the UI can let you configure an integration without the secret ever round-tripping through the part of the app that draws windows. and the connectivity-<strong>test</strong> path — the “is this hooked up right?” button — is <strong>confined</strong>, so it can’t be bent into a secret-exfiltration or <a href="/blog/agent-security-and-sandboxing/">SSRF</a> trick. write-only in, brokered access out.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/launching-munder-difflin-v0-3-0/note-1.png" alt="Hand-drawn sketch from “Launching Munder Difflin v0.3.0: Selectable Engines, Integrations & Slack-Spawned Workers”" loading="lazy" decoding="async" /></figure>
-<h2 id="slack-spawn-reply-safe-teardown" tabindex="-1">Slack → spawn → reply → safe teardown <a class="anchor" href="#slack-spawn-reply-safe-teardown" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="slack-spawn-reply-safe-teardown">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="slack-spawn-reply-safe-teardown" tabindex="-1">Slack → spawn → reply → safe teardown <a class="anchor" href="#slack-spawn-reply-safe-teardown" aria-hidden="true">#</a></h2>
 <p>the third headline is the one that feels like magic the first time: <strong>Michael can spawn a worker straight from Slack.</strong></p>
 <p>here’s the loop. a request lands in Slack. Michael spins up an <strong>isolated, ephemeral worker</strong> to handle it. the worker does the job and <strong>posts its reply back into the thread itself</strong>. then — and this is the whole trick — it gets <strong>torn down safely</strong>.</p>
 <p>“safely” is doing real work in that sentence:</p>
@@ -225,7 +299,26 @@
 <li>🪟 <strong>the Workers tab.</strong> a new tab in the UI shows the ephemeral workers that are live right now, so the loop is watchable instead of invisible.</li>
 </ul>
 <p>if you want to wire this up, the <a href="/blog/run-ai-agent-hive-from-slack-setup/">Slack setup guide</a> and <a href="/blog/trigger-ai-agents-from-slack/">triggering agents from Slack</a> still apply — v0.3.0 just makes the worker on the other end <em>ephemeral and self-cleaning</em>.</p>
-<h2 id="the-smaller-things-that-add-up" tabindex="-1">the smaller things that add up <a class="anchor" href="#the-smaller-things-that-add-up" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="the-smaller-things-that-add-up">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="the-smaller-things-that-add-up" tabindex="-1">the smaller things that add up <a class="anchor" href="#the-smaller-things-that-add-up" aria-hidden="true">#</a></h2>
 <p>a release this big has a long tail of quality-of-life wins:</p>
 <ul>
 <li>⏱️ <strong>temporal date-range skills</strong> — <code>today</code>, <code>yesterday</code>, <code>thisWeek</code>, <code>lastWeek</code>, <code>thisMonth</code>, <code>thisQuarter</code>, <code>thisYear</code>, <code>lastMonth</code>, <code>last7Days</code>, <code>last30Days</code>, and an arbitrary-range resolver. ask for “last 30 days” and an agent gets concrete ISO dates instead of doing date math by hand.</li>
@@ -236,14 +329,22 @@
 <li>🔧 <strong>a visible engine-CLI installer</strong> — if the engine binary for your chosen provider is missing, the installer runs <em>visibly</em> and self-heals instead of failing in silence.</li>
 </ul>
 <figure class="fig fig-inline"><img src="/blog/assets/media/launching-munder-difflin-v0-3-0/note-2.png" alt="Hand-drawn sketch from “Launching Munder Difflin v0.3.0: Selectable Engines, Integrations & Slack-Spawned Workers”" loading="lazy" decoding="async" /></figure>
-<h2 id="reliability-the-floor-survives-a-closed-lid" tabindex="-1">reliability: the floor survives a closed lid <a class="anchor" href="#reliability-the-floor-survives-a-closed-lid" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="reliability-the-floor-survives-a-closed-lid">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="reliability-the-floor-survives-a-closed-lid" tabindex="-1">reliability: the floor survives a closed lid <a class="anchor" href="#reliability-the-floor-survives-a-closed-lid" aria-hidden="true">#</a></h2>
 <p>if you run agents overnight, two fixes are for you:</p>
 <ul>
 <li>💤 <strong>auto-revive wedged terminals on wake.</strong> a terminal that wedged while your machine slept is now detected and revived when the machine wakes — instead of sitting dead until you notice and restart it.</li>
 <li>⏰ <strong>catch up missed schedules on wake.</strong> a scheduled mission whose fire time elapsed while the laptop was asleep is now <em>caught up</em> on wake, not silently skipped. (we wrote a verifier for this so it stays fixed.)</li>
 </ul>
 <p>close the lid with confidence. the floor picks itself back up.</p>
-<h2 id="everything-from-028-is-still-in-the-box" tabindex="-1">everything from 0.2.8 is still in the box <a class="anchor" href="#everything-from-028-is-still-in-the-box" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="everything-from-028-is-still-in-the-box">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="everything-from-028-is-still-in-the-box" tabindex="-1">everything from 0.2.8 is still in the box <a class="anchor" href="#everything-from-028-is-still-in-the-box" aria-hidden="true">#</a></h2>
 <p>v0.3.0 is purely <strong>additive</strong>. nothing got removed. you still get <strong><a href="/blog/launching-munder-difflin-v0-2-8/">shareable hires</a></strong> (now spawning from the Agent Gallery), and everything from v0.2.7 and earlier:</p>
 <ul>
 <li>🎙️ <strong>voice dictation</strong> — hold Option to talk to your floor</li>
@@ -252,154 +353,78 @@
 <li>✍️ <strong>the rich composer</strong>, ⏯️ <strong>session resume</strong>, plus observability, the circuit breaker, durable persistence, the Command Center, task kanban, GitHub/CI integration, and the Schedules tab</li>
 </ul>
 <p>the floor you already love — now engine-agnostic, with a front door for your tools and a self-cleaning worker on the other end of Slack.</p>
-<h2 id="get-v030" tabindex="-1">get v0.3.0 <a class="anchor" href="#get-v030" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="get-v030">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="get-v030" tabindex="-1">get v0.3.0 <a class="anchor" href="#get-v030" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is <strong>free, open source, and local-first</strong> on macOS, Windows, and Linux. no account, no cloud — your machine, your subscriptions, your floor.</p>
 <p><a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest"><strong>Download v0.3.0</strong></a>, then pick an engine for your first hire, browse the <a href="https://munderdiffl.in/hires"><strong>Agent Gallery</strong></a>, and — if you’re feeling brave — point a Slack channel at Michael and watch him spawn a worker, answer, and tidy up after himself.</p>
 <p>curious how the orchestrator decides any of this? read <a href="/blog/how-the-god-orchestrator-works/">how the god orchestrator works</a>. want the local-first philosophy? that’s <a href="/blog/why-local-first-matters-for-ai-agents/">why local-first matters</a>. missed the last launch? <a href="/blog/launching-munder-difflin-v0-2-8/">v0.2.8 shareable hires is right here</a>.</p>
 <p>full release notes live in the <a href="https://github.com/chaitanyagiri/munder-difflin/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 <p>that’s it. go pick a brain, plug in a tool, and let Michael run the floor. (he’d like you to know the engine is now <em>his</em> choice too.)</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What&#39;s new in Munder Difflin v0.3.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The floor stops being Claude-shaped. Three big things: selectable agent engines (every hire — and Michael, the god orchestrator — runs on a pluggable engine: Claude Code, Antigravity, Codex, or a local provider), each carrying its own consented skills + MCP catalog; an integrations registry with a loopback secret broker that keeps secrets write-only; and a god-triggered ephemeral Slack worker loop where Michael spawns an isolated worker straight from a Slack message, replies in-thread, and tears it down safely. Plus temporal date-range skills, a worker capability catalog, a visual Provider/Hive picker, the Agent Gallery (the rebranded Hiring Fair) with six off-the-shelf hires, feature-aware onboarding, and wake-reliability hardening.</p></details>
+          <details><summary>What does &#39;selectable agent engines&#39; mean?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Until now the runtime behind an agent was effectively fixed. In v0.3.0 the engine is pluggable per hire: you choose Claude Code, Antigravity, OpenAI Codex, or a local provider (a claw/qwen backend proxy) from a visual picker. Even Michael — the god orchestrator you talk to — is swappable, with an engine picker in onboarding and a change-engine flow. Each hire also carries a manifest of allowed skills + MCP servers, surfaced through a consent UI before anything can use them.</p></details>
+          <details><summary>How does the integrations registry keep my secrets safe?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Secrets are write-only. You set a credential once through a registry-driven Settings form, and it&#39;s reached only through a loopback secret broker — it&#39;s never read back into the renderer. The connectivity-test path is confined so it can&#39;t be turned into a secret-exfiltration or SSRF primitive. v0.3.0 ships a first wave of declarative integration templates.</p></details>
+          <details><summary>Michael can spawn a worker from Slack — is that safe?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, and safety is the point. Michael spawns an isolated, ephemeral worker in response to a Slack request; the worker does the job, posts its reply back into the thread, and is then torn down. Teardown is gated so it never auto-discards a worker&#39;s unintegrated work, every worker runs under a token cap, and abandoned worktrees are garbage-collected. Live workers show up in a new Workers tab.</p></details>
+          <details><summary>Does v0.3.0 still include shareable hires and the gallery?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Everything from v0.2.8 — shareable hires and the community gallery — is included. The Hiring Fair is rebranded the Agent Gallery and now ships six off-the-shelf hires, with a visual Provider/Hive picker in onboarding and add-agent. Import still only pre-fills the Add-Agent modal; the human always clicks spawn.</p></details>
+          <details><summary>Do I still get everything from v0.2.7 and earlier?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. v0.3.0 is additive. Free Flow voice dictation, the enterprise Knowledge Graph, multi-window floors, the rich composer, agent session resume, observability, the circuit breaker, durable persistence, the Command Center, task kanban, GitHub/CI integration, and the Schedules tab all remain functional and shipping.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What&#39;s new in Munder Difflin v0.3.0?</p>
-          <p class="a">The floor stops being Claude-shaped. Three big things: selectable agent engines (every hire — and Michael, the god orchestrator — runs on a pluggable engine: Claude Code, Antigravity, Codex, or a local provider), each carrying its own consented skills + MCP catalog; an integrations registry with a loopback secret broker that keeps secrets write-only; and a god-triggered ephemeral Slack worker loop where Michael spawns an isolated worker straight from a Slack message, replies in-thread, and tears it down safely. Plus temporal date-range skills, a worker capability catalog, a visual Provider/Hive picker, the Agent Gallery (the rebranded Hiring Fair) with six off-the-shelf hires, feature-aware onboarding, and wake-reliability hardening.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What does &#39;selectable agent engines&#39; mean?</p>
-          <p class="a">Until now the runtime behind an agent was effectively fixed. In v0.3.0 the engine is pluggable per hire: you choose Claude Code, Antigravity, OpenAI Codex, or a local provider (a claw/qwen backend proxy) from a visual picker. Even Michael — the god orchestrator you talk to — is swappable, with an engine picker in onboarding and a change-engine flow. Each hire also carries a manifest of allowed skills + MCP servers, surfaced through a consent UI before anything can use them.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How does the integrations registry keep my secrets safe?</p>
-          <p class="a">Secrets are write-only. You set a credential once through a registry-driven Settings form, and it&#39;s reached only through a loopback secret broker — it&#39;s never read back into the renderer. The connectivity-test path is confined so it can&#39;t be turned into a secret-exfiltration or SSRF primitive. v0.3.0 ships a first wave of declarative integration templates.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Michael can spawn a worker from Slack — is that safe?</p>
-          <p class="a">Yes, and safety is the point. Michael spawns an isolated, ephemeral worker in response to a Slack request; the worker does the job, posts its reply back into the thread, and is then torn down. Teardown is gated so it never auto-discards a worker&#39;s unintegrated work, every worker runs under a token cap, and abandoned worktrees are garbage-collected. Live workers show up in a new Workers tab.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does v0.3.0 still include shareable hires and the gallery?</p>
-          <p class="a">Yes. Everything from v0.2.8 — shareable hires and the community gallery — is included. The Hiring Fair is rebranded the Agent Gallery and now ships six off-the-shelf hires, with a visual Provider/Hive picker in onboarding and add-agent. Import still only pre-fills the Add-Agent modal; the human always clicks spawn.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Do I still get everything from v0.2.7 and earlier?</p>
-          <p class="a">Yes. v0.3.0 is additive. Free Flow voice dictation, the enterprise Knowledge Graph, multi-window floors, the rich composer, agent session resume, observability, the circuit breaker, durable persistence, the Command Center, task kanban, GitHub/CI integration, and the Schedules tab all remain functional and shipping.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/story/">Story</a><a class="tag" href="/blog/tags/release/">Release</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a><a class="tag" href="/blog/tags/mcp/">MCP</a><a class="tag" href="/blog/tags/open-source/">Open Source</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-story" href="/blog/topics/story/">Story</a><a class="chip c-plain" href="/blog/tags/release/">Release</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/mcp/">MCP</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#selectable-engines-pick-the-brain-behind-every-coworker">selectable engines: pick the brain behind every coworker</a></li><li class="lvl-3"><a href="#every-hire-brings-its-own-skills-mcp-with-a-consent-step">every hire brings its own skills + MCP — with a consent step</a></li><li class="lvl-2"><a href="#integrations-connect-a-service-without-leaking-the-key">integrations: connect a service without leaking the key</a></li><li class="lvl-2"><a href="#slack-spawn-reply-safe-teardown">Slack → spawn → reply → safe teardown</a></li><li class="lvl-2"><a href="#the-smaller-things-that-add-up">the smaller things that add up</a></li><li class="lvl-2"><a href="#reliability-the-floor-survives-a-closed-lid">reliability: the floor survives a closed lid</a></li><li class="lvl-2"><a href="#everything-from-028-is-still-in-the-box">everything from 0.2.8 is still in the box</a></li><li class="lvl-2"><a href="#get-v030">get v0.3.0</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/hire-manifest-untrusted-input/"><span class="k">← Older</span><span class="t">Treating a Hire Manifest as Untrusted Input</span></a>
-      <a class="pn next" href="/blog/run-munder-difflin-on-open-models/"><span class="k">Newer →</span><span class="t">Run Munder Difflin on Open Source Models: Fully Local or Through a Provider</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Story</h2>
-      <div class="post-grid">
-        <article class="card t-story">
-  <a class="thumb t-story" href="/blog/gta-6-for-ai-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-for-ai-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Story</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-for-ai-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-11-19">19 Nov 2026</time></p>
     <h3><a href="/blog/gta-6-for-ai-agents/">I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6</a></h3>
-    <p class="dek">On GTA 6 launch night, I gave my AI agent office one request: 21 posts and a sunny caper crew office. Here is the overnight playbook.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/gta-6-for-ai-agents/" aria-label="Read: I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6">Read →</a>
-    </div>
+    <p>On GTA 6 launch night, I gave my AI agent office one request: 21 posts and a sunny caper crew office. Here is the overnight playbook.</p>
   </div>
-</article>
-<article class="card t-story">
-  <a class="thumb t-story" href="/blog/munder-difflin-0-5-10/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-0-5-10/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-5-10/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-17">Nov 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-11-17">17 Nov 2026</time></p>
     <h3><a href="/blog/munder-difflin-0-5-10/">Munder Difflin 0.5.10: Sleeping Agents and a Drag to the Cloud Office</a></h3>
-    <p class="dek">In 0.5.10 only the orchestrator starts with the app and other agents wake when a message arrives. You can also drag an agent to your Cloud Office and back.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/munder-difflin-0-5-10/" aria-label="Read: Munder Difflin 0.5.10: Sleeping Agents and a Drag to the Cloud Office">Read →</a>
-    </div>
+    <p>In 0.5.10 only the orchestrator starts with the app and other agents wake when a message arrives. You can also drag an agent to your Cloud Office and back.</p>
   </div>
-</article>
-<article class="card t-story">
-  <a class="thumb t-story" href="/blog/munder-difflin-0-5-3/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-0-5-3/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-5-3/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-26">Sep 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>11 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-09-26">26 Sep 2026</time></p>
     <h3><a href="/blog/munder-difflin-0-5-3/">Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally</a></h3>
-    <p class="dek">0.5.3 turns the Stapler into dictation for any app and a meeting recorder that hears both sides of a call, all on your machine. Plus the new sidebar, a Tasks tab with real ticket keys, two floors on one computer, Opus 5.5 as the default, and a long list of fixes.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/munder-difflin-0-5-3/" aria-label="Read: Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally">Read →</a>
-    </div>
+    <p>0.5.3 turns the Stapler into dictation for any app and a meeting recorder that hears both sides of a call, all on your machine. Plus the new sidebar, a Tasks tab with real ticket keys, two floors on one computer, Opus 5.5 as the default, and a long list of fixes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -428,6 +453,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

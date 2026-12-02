@@ -54,8 +54,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,54 +142,103 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</li>
+      </ol>
     </nav>
-    <h1>What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</h1>
+    <h1 id="post-title" class="long">What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</h1>
     <p class="dek">NanoClaw explained on 17 Oct 2026: what the MIT licensed assistant does, how it differs from OpenClaw, how to install it and which models it works with.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-10-17">17 Oct 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>4 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/what-is-nanoclaw/hero.png" alt="What is NanoClaw: three chat app tiles labelled WhatsApp, Telegram and Slack are wired on white into a box labelled container, with a yellow agent tile inside." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-nanoclaw">What is NanoClaw?</a></li>
+          <li><a href="#how-is-nanoclaw-different-from-openclaw">How is NanoClaw different from OpenClaw?</a></li>
+          <li><a href="#how-do-you-install-nanoclaw">How do you install NanoClaw?</a></li>
+          <li><a href="#which-models-and-chat-apps-does-it-support">Which models and chat apps does it support?</a></li>
+          <li><a href="#is-nanoclaw-safe-to-use">Is NanoClaw safe to use?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>NanoClaw is a free, MIT licensed personal AI assistant that runs its agents inside Docker containers and answers you in chat apps such as WhatsApp, Telegram, Slack and Discord. Pick it over OpenClaw if you want a much smaller codebase; NanoClaw’s website says it takes “An afternoon” to understand. Checked 17 Oct 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>6 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-nanoclaw">What is NanoClaw?</a></li>
+            <li><a href="#how-is-nanoclaw-different-from-openclaw">How is NanoClaw different from OpenClaw?</a></li>
+            <li><a href="#how-do-you-install-nanoclaw">How do you install NanoClaw?</a></li>
+            <li><a href="#which-models-and-chat-apps-does-it-support">Which models and chat apps does it support?</a></li>
+            <li><a href="#is-nanoclaw-safe-to-use">Is NanoClaw safe to use?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-nanoclaw/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="What is NanoClaw: three chat app tiles labelled WhatsApp, Telegram and Slack are wired on white into a box labelled container, with a yellow agent tile inside.">
+          </figure>
+        </div>
+
+        <p>NanoClaw is a free, MIT licensed personal AI assistant that runs its agents inside Docker containers and answers you in chat apps such as WhatsApp, Telegram, Slack and Discord. Pick it over OpenClaw if you want a much smaller codebase; NanoClaw’s website says it takes “An afternoon” to understand. Checked 17 Oct 2026.</p>
 <p>If you want a team of agents rather than one assistant in chat, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/openclaw-alternatives/">OpenClaw alternatives</a> page compares both with five other tools, and our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
-<h2 id="what-is-nanoclaw" tabindex="-1">What is NanoClaw? <a class="anchor" href="#what-is-nanoclaw" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-nanoclaw">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-nanoclaw" tabindex="-1">What is NanoClaw? <a class="anchor" href="#what-is-nanoclaw" aria-hidden="true">#</a></h2>
 <p>NanoClaw is a personal AI assistant that you run yourself and talk to through chat apps. The <a href="https://github.com/nanocoai/nanoclaw">GitHub repo</a> calls it “A lightweight alternative to OpenClaw that runs in containers for security.” The README sums it up as “An AI assistant that runs agents securely in their own containers.” You give it jobs in a chat app, it runs them in a sandbox, and it can repeat them on a schedule.</p>
 <p>The project now ships dated releases. The notes for 2026.10.0 say it “is the first release with calendar version numbers”, and the first one that <code>/update-nanoclaw</code> installs by default, so updates follow published releases instead of the newest code.</p>
 <div class="table-scroll">
@@ -233,7 +283,11 @@
 </div>
 <p>The README lists what each agent group gets: “its own <code>CLAUDE.md</code>, its own memory, its own container, and only the mounts you allow.” It also lists scheduled tasks, web search and fetch, and agent templates you can stamp out with one command.</p>
 <figure class="mg" data-scene="box"><img src="/blog/assets/media/what-is-nanoclaw/box.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a clear box labelled container holds an agent tile. Three folders sit outside it; one folder labelled mounted slides in through a door in the box and the other two stay outside. A button toggles the mount."><figcaption>Agents see only the folders you mount, per NanoClaw's README.</figcaption></figure>
-<h2 id="how-is-nanoclaw-different-from-openclaw" tabindex="-1">How is NanoClaw different from OpenClaw? <a class="anchor" href="#how-is-nanoclaw-different-from-openclaw" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-is-nanoclaw-different-from-openclaw">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-is-nanoclaw-different-from-openclaw" tabindex="-1">How is NanoClaw different from OpenClaw? <a class="anchor" href="#how-is-nanoclaw-different-from-openclaw" aria-hidden="true">#</a></h2>
 <p>NanoClaw is the smaller of the two by design. Its <a href="https://nanoclaw.dev">website</a> sets out these figures, which are NanoClaw’s own:</p>
 <div class="table-scroll">
 <table>
@@ -277,158 +331,109 @@
 <p>Under the hood, the README describes one host process that routes each message to a per session agent container, with “Two SQLite files per session, each with exactly one writer”. The host writes your message to one file, the agent writes its reply to the other, and the host delivers it back to your chat app.</p>
 <figure class="mg" data-scene="scale"><img src="/blog/assets/media/what-is-nanoclaw/scale.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two stacks of paper sheets grow on white. The NanoClaw stack stops low at about 29,300 lines; the OpenClaw stack keeps rising to 434,453 lines. A button switches the count to config files, 0 against 53."><figcaption>NanoClaw's own comparison with OpenClaw, from nanoclaw.dev on 17 Oct 2026.</figcaption></figure>
 <p>For a closer look at OpenClaw and one of its main rivals, see <a href="/blog/hermes-agent-vs-openclaw/">Hermes Agent vs OpenClaw</a>.</p>
-<h2 id="how-do-you-install-nanoclaw" tabindex="-1">How do you install NanoClaw? <a class="anchor" href="#how-do-you-install-nanoclaw" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-install-nanoclaw">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-do-you-install-nanoclaw" tabindex="-1">How do you install NanoClaw? <a class="anchor" href="#how-do-you-install-nanoclaw" aria-hidden="true">#</a></h2>
 <p>The README’s quick start is three lines:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/nanocoai/nanoclaw.git nanoclaw-v2
 <span class="token builtin class-name">cd</span> nanoclaw-v2
 <span class="token function">bash</span> nanoclaw.sh</code></pre>
 <p>The README says <code>nanoclaw.sh</code> “walks you from a fresh machine to a named agent you can message.” It installs Node, pnpm and Docker if they are missing, installs a credential gateway and registers your Anthropic credential with it, builds the agent container and pairs your first channel. If a step fails, Claude Code is called to diagnose it and resume. To remove it, <code>bash nanoclaw.sh --uninstall</code> deletes only what belongs to that copy.</p>
 <figure class="mg" data-scene="setup"><img src="/blog/assets/media/what-is-nanoclaw/setup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A terminal on white types the setup command. Beside it a checklist ticks off Node and pnpm, Docker, credential gateway, agent container and first channel, one at a time."><figcaption>What the setup script does, from NanoClaw's README on 17 Oct 2026.</figcaption></figure>
-<h2 id="which-models-and-chat-apps-does-it-support" tabindex="-1">Which models and chat apps does it support? <a class="anchor" href="#which-models-and-chat-apps-does-it-support" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="which-models-and-chat-apps-does-it-support">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="which-models-and-chat-apps-does-it-support" tabindex="-1">Which models and chat apps does it support? <a class="anchor" href="#which-models-and-chat-apps-does-it-support" aria-hidden="true">#</a></h2>
 <p>Claude comes first. The README says NanoClaw “natively uses Claude Code via Anthropic’s official Claude Agent SDK”. Other providers are skills: <code>/add-codex</code> for OpenAI’s Codex with a ChatGPT subscription or API key, <code>/add-opencode</code> for OpenRouter, Google, DeepSeek and more, and <code>/add-ollama-provider</code> for local models through Ollama. Different agents in one install can use different backends.</p>
 <p>For chat, the README lists WhatsApp, Telegram, Discord, Slack, Microsoft Teams, iMessage, Matrix, Google Chat, Webex, Linear, GitHub, WeChat and email through Resend. Each is installed on demand with its own <code>/add</code> skill.</p>
-<h2 id="is-nanoclaw-safe-to-use" tabindex="-1">Is NanoClaw safe to use? <a class="anchor" href="#is-nanoclaw-safe-to-use" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="is-nanoclaw-safe-to-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="is-nanoclaw-safe-to-use" tabindex="-1">Is NanoClaw safe to use? <a class="anchor" href="#is-nanoclaw-safe-to-use" aria-hidden="true">#</a></h2>
 <p>Its safety case rests on isolation. The README says agents “can only access explicitly mounted directories”, and that “agents never hold raw API keys”: outbound requests go through a credential gateway that adds the key at request time. It also says “You should still review what you’re running”.</p>
 <p>Two details are worth knowing before you install. The README says NanoClaw “has no user accounts” and by default reports only anonymous setup diagnostics, which <code>NANOCLAW_NO_DIAGNOSTICS=1</code> turns off; a free account is needed only for opt in extras such as a prebuilt agent image. And the 2026.10.0 release notes tell OneCLI users to upgrade the gateway to exactly 1.42.0, “which closes a credential-injection bypass”, before updating.</p>
 <p>Our view: NanoClaw suits someone who wants an assistant in their chat apps and is happy to run Docker and read code. If you want a team of coding agents instead, see <a href="/blog/open-source-ai-agents/">open source AI agents</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/what-is-nanoclaw/motion.css"><script defer src="/blog/assets/media/what-is-nanoclaw/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What is NanoClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>NanoClaw is a free, MIT licensed personal AI assistant. Its README describes it as an assistant &quot;that runs agents securely in their own containers&quot;. You talk to it through chat apps such as WhatsApp, Telegram, Slack or Discord, and it runs on Anthropic&#39;s Claude Agent SDK by default.</p></details>
+          <details><summary>Is NanoClaw free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The code is free under the MIT License, and the README says NanoClaw has no user accounts. NanoClaw&#39;s website says your agent provider may charge for model usage, and that local Ollama models can run without a hosted model bill. A free account is needed only for opt in extras, such as fetching a prebuilt agent image instead of building it locally.</p></details>
+          <details><summary>What is the difference between NanoClaw and OpenClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both are personal assistants you message from chat apps. NanoClaw&#39;s website compares about 29,300 lines of runtime TypeScript for NanoClaw with 434,453 for OpenClaw, and container isolation for NanoClaw with application level checks for OpenClaw. Those are NanoClaw&#39;s own figures.</p></details>
+          <details><summary>Does NanoClaw work with models other than Claude?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The README says it uses Claude through the Claude Agent SDK natively, and lists /add-codex for OpenAI&#39;s Codex, /add-opencode for OpenRouter, Google, DeepSeek and others, and /add-ollama-provider for local models through Ollama.</p></details>
+          <details><summary>What do you need to run NanoClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>macOS or Linux, or Windows through WSL2, with Node 22 or later, pnpm 10 or later and Docker. The setup script installs Node, pnpm and Docker if they are missing. Claude Code is needed for /customize, /debug, error recovery during setup and the /add channel skills.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What is NanoClaw?</p>
-          <p class="a">NanoClaw is a free, MIT licensed personal AI assistant. Its README describes it as an assistant &quot;that runs agents securely in their own containers&quot;. You talk to it through chat apps such as WhatsApp, Telegram, Slack or Discord, and it runs on Anthropic&#39;s Claude Agent SDK by default.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is NanoClaw free?</p>
-          <p class="a">The code is free under the MIT License, and the README says NanoClaw has no user accounts. NanoClaw&#39;s website says your agent provider may charge for model usage, and that local Ollama models can run without a hosted model bill. A free account is needed only for opt in extras, such as fetching a prebuilt agent image instead of building it locally.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is the difference between NanoClaw and OpenClaw?</p>
-          <p class="a">Both are personal assistants you message from chat apps. NanoClaw&#39;s website compares about 29,300 lines of runtime TypeScript for NanoClaw with 434,453 for OpenClaw, and container isolation for NanoClaw with application level checks for OpenClaw. Those are NanoClaw&#39;s own figures.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does NanoClaw work with models other than Claude?</p>
-          <p class="a">Yes. The README says it uses Claude through the Claude Agent SDK natively, and lists /add-codex for OpenAI&#39;s Codex, /add-opencode for OpenRouter, Google, DeepSeek and others, and /add-ollama-provider for local models through Ollama.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What do you need to run NanoClaw?</p>
-          <p class="a">macOS or Linux, or Windows through WSL2, with Node 22 or later, pnpm 10 or later and Docker. The setup script installs Node, pnpm and Docker if they are missing. Claude Code is needed for /customize, /debug, error recovery during setup and the /add channel skills.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a><a class="tag" href="/blog/tags/open-source/">Open Source</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-nanoclaw">What is NanoClaw?</a></li><li class="lvl-2"><a href="#how-is-nanoclaw-different-from-openclaw">How is NanoClaw different from OpenClaw?</a></li><li class="lvl-2"><a href="#how-do-you-install-nanoclaw">How do you install NanoClaw?</a></li><li class="lvl-2"><a href="#which-models-and-chat-apps-does-it-support">Which models and chat apps does it support?</a></li><li class="lvl-2"><a href="#is-nanoclaw-safe-to-use">Is NanoClaw safe to use?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/what-is-roo-code/"><span class="k">← Older</span><span class="t">What Is Roo Code? The Archived VS Code Agent, Explained</span></a>
-      <a class="pn next" href="/blog/deepseek-v4-1-flash-1017/"><span class="k">Newer →</span><span class="t">DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-amazon-ergo/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/what-is-amazon-ergo/">What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</a></h3>
-    <p class="dek">Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-amazon-ergo/" aria-label="Read: What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model">Read →</a>
-    </div>
+    <p>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/why-anthropic-delayed-its-next-model/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/why-anthropic-delayed-its-next-model/">Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</a></h3>
-    <p class="dek">Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/why-anthropic-delayed-its-next-model/" aria-label="Read: Why Anthropic Delayed Its Next Model: We Must Pace the Frontier">Read →</a>
-    </div>
+    <p>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -457,6 +462,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

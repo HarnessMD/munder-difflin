@@ -56,8 +56,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -145,57 +146,121 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-story">
-  <header class="post-head wrap">
+
+<article class="post t-story" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/story/">Story</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/story/">Story</a></li>
+        <li aria-current="page">Launching Munder Difflin v0.2.8</li>
+      </ol>
     </nav>
-    <h1>Launching Munder Difflin v0.2.8: Shareable Hires</h1>
+    <h1 id="post-title">Launching Munder Difflin v0.2.8: Shareable Hires</h1>
     <p class="dek">Munder Difflin v0.2.8 ships Shareable Hires: a one-click, portable agent role manifest + The Hiring Fair gallery. Click a hire link, review every field, then spawn it yourself.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-06-15">Jun 15, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-06-15">15 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
-      <span class="tag kind">Story</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-story" href="/blog/topics/story/">Story</a>
+      <a class="chip c-plain" href="/blog/tags/release/">Release</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
     </div>
   </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p><strong>Munder Difflin v0.2.8</strong> ships <strong>Shareable Hires</strong>. A <strong>hire</strong> is a portable JSON manifest — a job description for an AI coworker (provider, model, flags, goal, capability tags, token budget) — that you can share as a <strong>link</strong> or a <strong>file</strong>. Click a hire, and the Add-Agent modal opens <em>pre-filled</em>. It never spawns anything on its own: <strong>you</strong> review every field and hit spawn. Plus <strong>The Hiring Fair</strong> at <a href="https://munderdiffl.in/hires">munderdiffl.in/hires</a> — a no-login gallery of ready-made roles (Pam writes docs, Dwight does QA, Creed audits security…). Browse → ⚡hire → review → spawn. Free, open source, local-first.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-15">15 Jun 2026</time></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/launching-munder-difflin-v0-2-8/hero.png" alt="Illustration: Launching Munder Difflin v0.2.8: Shareable Hires" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#whats-a-hire">what’s a “hire”?</a></li>
+          <li><a href="#two-ways-to-hire-one-pipeline">two ways to hire, one pipeline</a></li>
+          <li><a href="#the-part-that-matters-import-never-spawns-anything">the part that matters: import never spawns anything</a></li>
+          <li><a href="#the-hiring-fair-">The Hiring Fair 🎪</a></li>
+          <li><a href="#why-this-is-secretly-a-growth-thing">why this is secretly a growth thing</a></li>
+          <li><a href="#everything-from-027-is-still-in-the-box">everything from 0.2.7 is still in the box</a></li>
+          <li><a href="#get-v028">get v0.2.8</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p><strong>Munder Difflin v0.2.8</strong> ships <strong>Shareable Hires</strong>. A <strong>hire</strong> is a portable JSON manifest — a job description for an AI coworker (provider, model, flags, goal, capability tags, token budget) — that you can share as a <strong>link</strong> or a <strong>file</strong>. Click a hire, and the Add-Agent modal opens <em>pre-filled</em>. It never spawns anything on its own: <strong>you</strong> review every field and hit spawn. Plus <strong>The Hiring Fair</strong> at <a href="https://munderdiffl.in/hires">munderdiffl.in/hires</a> — a no-login gallery of ready-made roles (Pam writes docs, Dwight does QA, Creed audits security…). Browse → ⚡hire → review → spawn. Free, open source, local-first.</p></div>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#whats-a-hire">what’s a “hire”?</a></li>
+            <li><a href="#two-ways-to-hire-one-pipeline">two ways to hire, one pipeline</a></li>
+            <li><a href="#the-part-that-matters-import-never-spawns-anything">the part that matters: import never spawns anything</a></li>
+            <li><a href="#the-hiring-fair-">The Hiring Fair 🎪</a></li>
+            <li><a href="#why-this-is-secretly-a-growth-thing">why this is secretly a growth thing</a></li>
+            <li><a href="#everything-from-027-is-still-in-the-box">everything from 0.2.7 is still in the box</a></li>
+            <li><a href="#get-v028">get v0.2.8</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/launching-munder-difflin-v0-2-8/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: Launching Munder Difflin v0.2.8: Shareable Hires">
+          </figure>
+        </div>
+
+        
 <p>ok so picture this. you’ve got a whole floor of pixel coworkers — Claude Code agents, Antigravity (Gemini) workers, Codex CLIs — all run by Michael, the GOD orchestrator who routes work like a slightly unhinged regional manager. it’s great. but here’s the part nobody tells you about a fresh, empty office:</p>
 <p><strong>the first hire is the hard one.</strong></p>
 <p>a blank floor is intimidating. what model? what provider? what flags? what should this thing’s <em>job</em> even be? for a newcomer, that’s a lot of staring at an empty Add-Agent dialog before anything fun happens. you basically have to know how to write an orchestrator brief before you can watch a single agent do a single thing.</p>
 <p><strong>v0.2.8 fixes the cold start.</strong> meet <strong>Shareable Hires</strong>.</p>
-<h2 id="whats-a-hire" tabindex="-1">what’s a “hire”? <a class="anchor" href="#whats-a-hire" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="whats-a-hire">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="whats-a-hire" tabindex="-1">what’s a “hire”? <a class="anchor" href="#whats-a-hire" aria-hidden="true">#</a></h2>
 <p>a hire is a tiny, portable <strong>JSON manifest</strong> — format id <code>munder-difflin/hire@1</code> — that captures a <em>fully role-configured agent</em>. not just “an agent,” but a coworker with a job already figured out:</p>
 <ul>
 <li>🏷️ a <strong>name</strong> and an <strong>avatar/sprite</strong> (yes, the little pixel face)</li>
@@ -207,7 +272,11 @@
 </ul>
 <p>think of it as a <strong>job description you can hand to anyone’s office</strong>. someone figured out a great “PR reviewer” setup once? they export it as a hire, you drop it into your floor, and now you’ve got that exact coworker — without reverse-engineering anyone’s prompt.</p>
 <p>the neat trick: a manifest maps <strong>1:1</strong> onto what the Add-Agent modal already sends. it’s not a new system bolted on the side — it’s just a portable snapshot of the per-agent config you’ve always had. “hire Pam” is a <em>way</em> easier first step than writing an orchestrator prompt from a cold start.</p>
-<h2 id="two-ways-to-hire-one-pipeline" tabindex="-1">two ways to hire, one pipeline <a class="anchor" href="#two-ways-to-hire-one-pipeline" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="two-ways-to-hire-one-pipeline">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="two-ways-to-hire-one-pipeline" tabindex="-1">two ways to hire, one pipeline <a class="anchor" href="#two-ways-to-hire-one-pipeline" aria-hidden="true">#</a></h2>
 <p>there are two front doors, but they both end at the same place: a modal you review and a spawn button <strong>you</strong> press.</p>
 <h3 id="-the-deep-link" tabindex="-1">🔗 the deep link <a class="anchor" href="#-the-deep-link" aria-hidden="true">#</a></h3>
 <p>click a <code>munderdifflin://hire?src=&lt;https-url&gt;</code> link — say, from the gallery — and the app does the legwork: it <strong>fetches</strong> the manifest, <strong>validates</strong> it, and pops open the Add-Agent modal <strong>pre-filled</strong> with everything that hire describes. one click from “ooh, that’s a nice role” to “let me look this over.”</p>
@@ -215,7 +284,11 @@
 <p>prefer files? there’s an <strong>import hire…</strong> button right inside the Add-Agent modal. point it at a local <code>.hire.json</code> file and it reads it in. same destination: the modal, pre-filled.</p>
 <p>both paths converge. link or file, you land in the same review screen.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/launching-munder-difflin-v0-2-8/note-1.png" alt="Hand-drawn sketch from “Launching Munder Difflin v0.2.8: Shareable Hires”" loading="lazy" decoding="async" /></figure>
-<h2 id="the-part-that-matters-import-never-spawns-anything" tabindex="-1">the part that matters: import never spawns anything <a class="anchor" href="#the-part-that-matters-import-never-spawns-anything" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="the-part-that-matters-import-never-spawns-anything">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="the-part-that-matters-import-never-spawns-anything" tabindex="-1">the part that matters: import never spawns anything <a class="anchor" href="#the-part-that-matters-import-never-spawns-anything" aria-hidden="true">#</a></h2>
 <p>read this twice, because it’s the whole trust promise:</p>
 <blockquote>
 <p><strong>importing a hire does not start an agent. ever.</strong></p>
@@ -223,7 +296,26 @@
 <p>all it does is <strong>pre-fill the modal</strong> — and it slaps an explicit <em>“imported”</em> banner on it so you’re never confused about where these values came from. then <strong>you</strong> read every field. you check the goal. you eyeball the provider and the budget. and then <strong>you</strong> click spawn. yourself. on purpose.</p>
 <p><strong>a hire you got off the internet can’t run itself.</strong> the human is always the trigger. that’s not a setting you can flip off; it’s how the feature is built. it’s the difference between “here’s a job description, want to hire this person?” and “this résumé is now a manager.” we are firmly the former.</p>
 <p>🔒 on the security of it: a manifest is treated as <strong>untrusted input</strong> — there’s no executable field, no auto-spawn, and the fetch is validated and bounded. that’s the short version. we wrote a whole post on the trust model so this one can stay fun — go read the <a href="/blog/hire-manifest-untrusted-input/">hire manifest security deep-dive</a> if you want the bolts and the threat model.</p>
-<h2 id="the-hiring-fair-" tabindex="-1">The Hiring Fair 🎪 <a class="anchor" href="#the-hiring-fair-" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="the-hiring-fair-">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="the-hiring-fair-" tabindex="-1">The Hiring Fair 🎪 <a class="anchor" href="#the-hiring-fair-" aria-hidden="true">#</a></h2>
 <p>ok, the fun part. all of this would be a neat plumbing feature with nothing to plug into — so we built the thing to plug into.</p>
 <p><strong>The Hiring Fair</strong> is a community gallery at <strong><a href="https://munderdiffl.in/hires">munderdiffl.in/hires</a></strong>. static, no login, no account. just a wall of ready-made coworkers you can hire in one click. and because the floor looks like <em>The Office</em>, of course the cast showed up to apply:</p>
 <ul>
@@ -241,11 +333,19 @@
 </blockquote>
 <p>that’s it. that’s the whole onboarding. instead of “here’s an empty floor, good luck,” it’s “here’s Pam, want her to write your docs? yes? she’s at her desk now.”</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/launching-munder-difflin-v0-2-8/note-2.png" alt="Hand-drawn sketch from “Launching Munder Difflin v0.2.8: Shareable Hires”" loading="lazy" decoding="async" /></figure>
-<h2 id="why-this-is-secretly-a-growth-thing" tabindex="-1">why this is secretly a growth thing <a class="anchor" href="#why-this-is-secretly-a-growth-thing" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="why-this-is-secretly-a-growth-thing">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="why-this-is-secretly-a-growth-thing" tabindex="-1">why this is secretly a growth thing <a class="anchor" href="#why-this-is-secretly-a-growth-thing" aria-hidden="true">#</a></h2>
 <p>here’s the bit we’re genuinely excited about. the hardest moment in any tool like this is the <strong>first five minutes</strong>. an empty office asks too much of a newcomer.</p>
 <p>a hire collapses that. somebody who already runs a great floor can package up their best role and <strong>share the link</strong>. the recipient clicks it, reviews it, spawns it — and now they’ve got a working agent on their <em>first</em> try, before they’ve learned a single thing about orchestrator prompts. then <em>they</em> tweak it, build their own great role, and share <em>that</em>.</p>
 <p>that’s a <strong>community growth loop</strong>: roles people actually use, shared as one-click links, each one a doorway into the floor that doesn’t start with a blank page. The Hiring Fair is the marketplace; the hire manifest is the currency. and none of it costs you an API key — hires drive the CLIs and subscriptions you already pay for.</p>
-<h2 id="everything-from-027-is-still-in-the-box" tabindex="-1">everything from 0.2.7 is still in the box <a class="anchor" href="#everything-from-027-is-still-in-the-box" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="everything-from-027-is-still-in-the-box">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="everything-from-027-is-still-in-the-box" tabindex="-1">everything from 0.2.7 is still in the box <a class="anchor" href="#everything-from-027-is-still-in-the-box" aria-hidden="true">#</a></h2>
 <p>Shareable Hires is purely <strong>additive</strong>. nothing got taken away. v0.2.8 includes everything from v0.2.7 and earlier:</p>
 <ul>
 <li>🎙️ <strong>voice dictation</strong> — talk to your floor</li>
@@ -255,159 +355,79 @@
 <li>⏯️ <strong>session resume</strong> — pick a long-running session back up where it left off</li>
 </ul>
 <p>plus the multi-provider parity (Claude Code + Antigravity + Codex, no second-class citizens), shared memory, the inbox/outbox mailbox, schedules, token budgets, close-the-lid overnight runs, and Slack/webhook triggers. the floor you already love, now with a front door for new coworkers.</p>
-<h2 id="get-v028" tabindex="-1">get v0.2.8 <a class="anchor" href="#get-v028" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="get-v028">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="get-v028" tabindex="-1">get v0.2.8 <a class="anchor" href="#get-v028" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is <strong>free, open source, and local-first</strong> on macOS, Windows, and Linux. no account, no cloud — your machine, your subscriptions, your floor.</p>
 <p><a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest"><strong>Download v0.2.8</strong></a>, then head over to <a href="https://munderdiffl.in/hires"><strong>The Hiring Fair</strong></a>, find a coworker, and hit ⚡hire. review the modal. spawn it. watch Pam get to work.</p>
 <p>want the why-it’s-built-this-way story? read the concept companion on <a href="/blog/shareable-agent-roles/">shareable agent roles</a>. want the trust model and threat surface in detail? that’s the <a href="/blog/hire-manifest-untrusted-input/">hire manifest security deep-dive</a>. curious how we even ended up with a Dwight in the first place? the <a href="/blog/the-office-parody-behind-munder-difflin/">Office parody behind Munder Difflin</a> explains the casting. and if you missed the multi-provider launch, <a href="/blog/launching-munder-difflin-v0-2-4/">v0.2.4 is right here</a>.</p>
 <p>full release notes live in the <a href="https://github.com/chaitanyagiri/munder-difflin/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 <p>that’s it. go hire someone. (Dwight is already volunteering.)</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What&#39;s new in Munder Difflin v0.2.8?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The headline is Shareable Hires. A hire is a portable JSON manifest (format id munder-difflin/hire@1) that captures a fully role-configured agent — name, avatar, provider, model, command flags, a goal, capability tags, and a token budget. You can share it as a link or a file, and the recipient gets the Add-Agent modal pre-filled, ready to review and spawn. It ships alongside a community gallery called The Hiring Fair at munderdiffl.in/hires.</p></details>
+          <details><summary>What exactly is a &#39;hire&#39;?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Think of it as a job description for an AI coworker. It&#39;s a single JSON manifest that describes a role-configured agent: which provider runs it (Claude Code, Antigravity, or Codex), the model, the command flags, a goal/role description, capability tags, and a token budget. Hand it to anyone&#39;s office and they can spin up that exact role.</p></details>
+          <details><summary>Does importing a hire automatically run an agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No — and this is the whole point. Importing a hire (by link or by file) only pre-fills the Add-Agent modal, with an explicit &#39;imported&#39; banner. Nothing spawns until you review every field and click spawn yourself. A hire you got from the internet can&#39;t run itself. The human is always the trigger.</p></details>
+          <details><summary>What is The Hiring Fair?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s a community gallery at munderdiffl.in/hires — static, no login. It&#39;s full of ready-made roles from the cast: Pam writes docs, Dwight enforces QA, Jim reviews PRs, Creed audits security, Angela audits the office&#39;s own token spend, and Stanley does the migrations nobody wants. Each card has a Claude Code / Antigravity / Codex toggle and function filters. Browse, click the ⚡hire button, review, spawn.</p></details>
+          <details><summary>How are the two ways to hire different?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>There are two front doors, one pipeline. A deep link (munderdifflin://hire?src=&lt;https-url&gt;) makes the app fetch and validate a manifest, then open the Add-Agent modal pre-filled — that&#39;s what the gallery&#39;s ⚡hire button uses. A file import is the &#39;import hire…&#39; button in the Add-Agent modal, which reads a local .hire.json file. Both end at the same review-and-spawn step.</p></details>
+          <details><summary>Is it safe to import a hire from someone else?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A manifest is treated as untrusted input: there&#39;s no executable field, no auto-spawn, and the fetch is validated and bounded. It can only pre-fill a form you review by hand. We go deep on the trust model in a separate post — see the hire manifest security deep-dive.</p></details>
+          <details><summary>Do I still get everything from v0.2.7?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. v0.2.8 includes everything from v0.2.7 (voice dictation, the Knowledge Graph, multi-window floors, the rich composer, session resume) and earlier. Shareable Hires is purely additive.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What&#39;s new in Munder Difflin v0.2.8?</p>
-          <p class="a">The headline is Shareable Hires. A hire is a portable JSON manifest (format id munder-difflin/hire@1) that captures a fully role-configured agent — name, avatar, provider, model, command flags, a goal, capability tags, and a token budget. You can share it as a link or a file, and the recipient gets the Add-Agent modal pre-filled, ready to review and spawn. It ships alongside a community gallery called The Hiring Fair at munderdiffl.in/hires.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What exactly is a &#39;hire&#39;?</p>
-          <p class="a">Think of it as a job description for an AI coworker. It&#39;s a single JSON manifest that describes a role-configured agent: which provider runs it (Claude Code, Antigravity, or Codex), the model, the command flags, a goal/role description, capability tags, and a token budget. Hand it to anyone&#39;s office and they can spin up that exact role.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does importing a hire automatically run an agent?</p>
-          <p class="a">No — and this is the whole point. Importing a hire (by link or by file) only pre-fills the Add-Agent modal, with an explicit &#39;imported&#39; banner. Nothing spawns until you review every field and click spawn yourself. A hire you got from the internet can&#39;t run itself. The human is always the trigger.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is The Hiring Fair?</p>
-          <p class="a">It&#39;s a community gallery at munderdiffl.in/hires — static, no login. It&#39;s full of ready-made roles from the cast: Pam writes docs, Dwight enforces QA, Jim reviews PRs, Creed audits security, Angela audits the office&#39;s own token spend, and Stanley does the migrations nobody wants. Each card has a Claude Code / Antigravity / Codex toggle and function filters. Browse, click the ⚡hire button, review, spawn.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How are the two ways to hire different?</p>
-          <p class="a">There are two front doors, one pipeline. A deep link (munderdifflin://hire?src=&lt;https-url&gt;) makes the app fetch and validate a manifest, then open the Add-Agent modal pre-filled — that&#39;s what the gallery&#39;s ⚡hire button uses. A file import is the &#39;import hire…&#39; button in the Add-Agent modal, which reads a local .hire.json file. Both end at the same review-and-spawn step.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is it safe to import a hire from someone else?</p>
-          <p class="a">A manifest is treated as untrusted input: there&#39;s no executable field, no auto-spawn, and the fetch is validated and bounded. It can only pre-fill a form you review by hand. We go deep on the trust model in a separate post — see the hire manifest security deep-dive.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Do I still get everything from v0.2.7?</p>
-          <p class="a">Yes. v0.2.8 includes everything from v0.2.7 (voice dictation, the Knowledge Graph, multi-window floors, the rich composer, session resume) and earlier. Shareable Hires is purely additive.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/story/">Story</a><a class="tag" href="/blog/tags/release/">Release</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a><a class="tag" href="/blog/tags/open-source/">Open Source</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-story" href="/blog/topics/story/">Story</a><a class="chip c-plain" href="/blog/tags/release/">Release</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#whats-a-hire">what’s a “hire”?</a></li><li class="lvl-2"><a href="#two-ways-to-hire-one-pipeline">two ways to hire, one pipeline</a></li><li class="lvl-3"><a href="#-the-deep-link">🔗 the deep link</a></li><li class="lvl-3"><a href="#-the-file-import">📁 the file import</a></li><li class="lvl-2"><a href="#the-part-that-matters-import-never-spawns-anything">the part that matters: import never spawns anything</a></li><li class="lvl-2"><a href="#the-hiring-fair-">The Hiring Fair 🎪</a></li><li class="lvl-2"><a href="#why-this-is-secretly-a-growth-thing">why this is secretly a growth thing</a></li><li class="lvl-2"><a href="#everything-from-027-is-still-in-the-box">everything from 0.2.7 is still in the box</a></li><li class="lvl-2"><a href="#get-v028">get v0.2.8</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/shareable-agent-roles/"><span class="k">← Older</span><span class="t">Shareable Agent Roles: A Portable Format for Hiring AI Coworkers</span></a>
-      <a class="pn next" href="/blog/hire-manifest-untrusted-input/"><span class="k">Newer →</span><span class="t">Treating a Hire Manifest as Untrusted Input</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Story</h2>
-      <div class="post-grid">
-        <article class="card t-story">
-  <a class="thumb t-story" href="/blog/gta-6-for-ai-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-for-ai-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Story</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-for-ai-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-11-19">19 Nov 2026</time></p>
     <h3><a href="/blog/gta-6-for-ai-agents/">I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6</a></h3>
-    <p class="dek">On GTA 6 launch night, I gave my AI agent office one request: 21 posts and a sunny caper crew office. Here is the overnight playbook.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/gta-6-for-ai-agents/" aria-label="Read: I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6">Read →</a>
-    </div>
+    <p>On GTA 6 launch night, I gave my AI agent office one request: 21 posts and a sunny caper crew office. Here is the overnight playbook.</p>
   </div>
-</article>
-<article class="card t-story">
-  <a class="thumb t-story" href="/blog/munder-difflin-0-5-10/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-0-5-10/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-5-10/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-17">Nov 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-11-17">17 Nov 2026</time></p>
     <h3><a href="/blog/munder-difflin-0-5-10/">Munder Difflin 0.5.10: Sleeping Agents and a Drag to the Cloud Office</a></h3>
-    <p class="dek">In 0.5.10 only the orchestrator starts with the app and other agents wake when a message arrives. You can also drag an agent to your Cloud Office and back.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/munder-difflin-0-5-10/" aria-label="Read: Munder Difflin 0.5.10: Sleeping Agents and a Drag to the Cloud Office">Read →</a>
-    </div>
+    <p>In 0.5.10 only the orchestrator starts with the app and other agents wake when a message arrives. You can also drag an agent to your Cloud Office and back.</p>
   </div>
-</article>
-<article class="card t-story">
-  <a class="thumb t-story" href="/blog/munder-difflin-0-5-3/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-0-5-3/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-5-3/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-26">Sep 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>11 min</span>
-    </div>
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-09-26">26 Sep 2026</time></p>
     <h3><a href="/blog/munder-difflin-0-5-3/">Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally</a></h3>
-    <p class="dek">0.5.3 turns the Stapler into dictation for any app and a meeting recorder that hears both sides of a call, all on your machine. Plus the new sidebar, a Tasks tab with real ticket keys, two floors on one computer, Opus 5.5 as the default, and a long list of fixes.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/munder-difflin-0-5-3/" aria-label="Read: Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally">Read →</a>
-    </div>
+    <p>0.5.3 turns the Stapler into dictation for any app and a meeting recorder that hears both sides of a call, all on your machine. Plus the new sidebar, a Tasks tab with real ticket keys, two floors on one computer, Opus 5.5 as the default, and a long list of fixes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -436,6 +456,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

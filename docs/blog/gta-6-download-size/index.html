@@ -54,8 +54,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,64 +142,138 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-guides">
-  <header class="post-head wrap">
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/guides/">Guides</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">GTA 6 Download Size</li>
+      </ol>
     </nav>
-    <h1>GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</h1>
+    <h1 id="post-title">GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</h1>
     <p class="dek">GTA 6 download size is up to 212 GB on PS5 and Xbox Series X|S. The free space you need, download times at common speeds, and what to delete first.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-19">19 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Guides</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a>
+      <a class="chip c-plain" href="/blog/tags/automation/">Automation</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/gta-6-download-size/hero.png" alt="Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 download size in large ink type with a short yellow underline, the line How many GB, and how long it takes in muted text, and on the right an isometric plate on which blocks stack into a tower with a chip reading 212 GB." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#how-many-gb-is-gta-6-on-ps5-and-xbox">How many GB is GTA 6 on PS5 and Xbox?</a></li>
+          <li><a href="#how-much-free-space-do-you-need-on-ps5-and-xbox">How much free space do you need on PS5 and Xbox?</a></li>
+          <li><a href="#how-long-does-gta-6-take-to-download">How long does GTA 6 take to download?</a></li>
+          <li><a href="#how-do-you-make-the-gta-6-download-faster">How do you make the GTA 6 download faster?</a></li>
+          <li><a href="#what-should-you-delete-first-to-make-room">What should you delete first to make room?</a></li>
+          <li><a href="#what-can-you-do-while-it-downloads">What can you do while it downloads?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>The GTA 6 download size is up to 212 GB on PlayStation 5 and Xbox Series X|S: Rockstar says the pre load file needs “up to 212 GB depending on your device”, so clear at least 212 GB of free space before you start. Checked 19 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>7 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#how-many-gb-is-gta-6-on-ps5-and-xbox">How many GB is GTA 6 on PS5 and Xbox?</a></li>
+            <li><a href="#how-much-free-space-do-you-need-on-ps5-and-xbox">How much free space do you need on PS5 and Xbox?</a></li>
+            <li><a href="#how-long-does-gta-6-take-to-download">How long does GTA 6 take to download?</a></li>
+            <li><a href="#how-do-you-make-the-gta-6-download-faster">How do you make the GTA 6 download faster?</a></li>
+            <li><a href="#what-should-you-delete-first-to-make-room">What should you delete first to make room?</a></li>
+            <li><a href="#what-can-you-do-while-it-downloads">What can you do while it downloads?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/gta-6-download-size/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 download size in large ink type with a short yellow underline, the line How many GB, and how long it takes in muted text, and on the right an isometric plate on which blocks stack into a tower with a chip reading 212 GB.">
+          </figure>
+        </div>
+
+        <p>The GTA 6 download size is up to 212 GB on PlayStation 5 and Xbox Series X|S: Rockstar says the pre load file needs “up to 212 GB depending on your device”, so clear at least 212 GB of free space before you start. Checked 19 Nov 2026.</p>
 <p>For the rest of the launch, start at <a href="/blog/make-money-with-gta-6/">our GTA 6 hub</a>.</p>
-<h2 id="how-many-gb-is-gta-6-on-ps5-and-xbox" tabindex="-1">How many GB is GTA 6 on PS5 and Xbox? <a class="anchor" href="#how-many-gb-is-gta-6-on-ps5-and-xbox" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="how-many-gb-is-gta-6-on-ps5-and-xbox">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="how-many-gb-is-gta-6-on-ps5-and-xbox" tabindex="-1">How many GB is GTA 6 on PS5 and Xbox? <a class="anchor" href="#how-many-gb-is-gta-6-on-ps5-and-xbox" aria-hidden="true">#</a></h2>
 <p>Up to 212 GB on both. Rockstar’s <a href="https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10">pre load post</a> (3 Nov 2026) says “The pre-load file will require up to 212 GB depending on your device”, and Sony’s <a href="https://www.playstation.com/en-us/games/grand-theft-auto-vi/">GTA VI store page</a> asks you to clear “a minimum of 212GB”. No page we read gives a smaller figure for any console, Series S included.</p>
 <p>Two traps. The box still downloads: Sony’s <a href="https://www.playstation.com/en-us/support/games/gta-vi-support/">GTA VI support page</a> says it “will only contain a game download code” and “A disc will not be included in the box.” That is a lot of cardboard for one code. And <a href="https://tbreak.com/gta-6-streaming-record-before-launch/">tbreak reports</a> (18 Nov 2026) that “the mandatory launch update needs to be installed before you can play at midnight”. We found no published size for it, so leave headroom.</p>
 <p>Or skip it: Rockstar’s <a href="https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now">10 Nov post</a> puts the game on Xbox Cloud Gaming, “utilizing XBOX Series S graphics settings.”</p>
-<h2 id="how-much-free-space-do-you-need-on-ps5-and-xbox" tabindex="-1">How much free space do you need on PS5 and Xbox? <a class="anchor" href="#how-much-free-space-do-you-need-on-ps5-and-xbox" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-much-free-space-do-you-need-on-ps5-and-xbox">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-much-free-space-do-you-need-on-ps5-and-xbox" tabindex="-1">How much free space do you need on PS5 and Xbox? <a class="anchor" href="#how-much-free-space-do-you-need-on-ps5-and-xbox" aria-hidden="true">#</a></h2>
 <p>You need 212 GB free on a drive the game can run from, which rules out a plain USB drive.</p>
 <p><strong>PS5.</strong> Sony’s <a href="https://www.playstation.com/en-us/support/hardware/ps5-extended-storage/">USB extended storage page</a> says “PlayStation®5 games can’t be played directly from USB extended storage”, so the game goes on the internal drive or an added M.2 SSD. Sony’s <a href="https://www.playstation.com/en-us/support/hardware/ps5-install-m2-ssd/">M.2 rules</a>: a PCI-Express Gen4x4 M.2 NVMe SSD, 250 GB to 8 TB, 5,500MB/s or faster recommended, a cooling structure such as a heatsink, and no M.2 SATA drives.</p>
 <p><strong>Xbox Series X|S.</strong> Microsoft’s <a href="https://support.xbox.com/en-US/help/hardware-network/storage/manage-storage">storage page</a> says Optimized for Xbox Series X|S titles “must be installed on the console’s internal SSD” or the Storage Expansion Card. The <a href="https://support.xbox.com/en-US/help/hardware-network/storage/use-storage-expansion-card-xbox-series-x-s">card</a> comes in 2TB, 1TB or 512GB and “performs identically to the console’s internal SSD.” Our view: Rockstar’s Xbox release is Series X|S only, so assume the rule applies.</p>
 <p>The Series S is the tight one. <a href="https://www.xbox.com/en-US/consoles/xbox-series-s">xbox.com</a> lists a model with a “512GB Custom NVME SSD”, and 212 GB is about 41% of that whole drive (our arithmetic, 19 Nov 2026).</p>
 <figure class="mg" data-scene="footprint"><img src="/blog/assets/media/gta-6-download-size/footprint.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a flat isometric plate labelled 512GB Series S, sky and blue blocks rise in a diagonal wave until one tower labelled 212 GB covers about two fifths of the plate, and a chip lands last reading 41 percent of the drive. Tapping the plate swaps it for a 1TB plate and the same tower takes a smaller share."><figcaption>Rockstar, 3 Nov 2026: up to 212 GB. Our arithmetic, 19 Nov 2026: about 41% of a 512GB Series S.</figcaption></figure>
-<h2 id="how-long-does-gta-6-take-to-download" tabindex="-1">How long does GTA 6 take to download? <a class="anchor" href="#how-long-does-gta-6-take-to-download" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-long-does-gta-6-take-to-download">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-long-does-gta-6-take-to-download" tabindex="-1">How long does GTA 6 take to download? <a class="anchor" href="#how-long-does-gta-6-take-to-download" aria-hidden="true">#</a></h2>
 <p>At a steady 100 Mbps, 212 GB takes about 4 hours 43 minutes; at 25 Mbps, about 18 hours 51 minutes. The formula: GB × 8,000 ÷ Mbps = seconds (8 bits a byte, 1,000 megabits a gigabit):</p>
 <pre><code>212 GB × 8,000 = 1,696,000 megabits
 1,696,000 ÷ 100 Mbps = 16,960 seconds = 4 h 43 min
@@ -254,7 +329,11 @@
 </div>
 <p>Real downloads run slower. Microsoft’s <a href="https://support.xbox.com/en-US/help/games-apps/troubleshooting/troubleshoot-slow-game-or-app-downloads-on-xbox-one">slow downloads page</a> warns your speed “might not always match the top speeds that your ISP provides”. Use your console’s connection test result, not your bill.</p>
 <figure class="mg" data-scene="towers"><img src="/blog/assets/media/gta-6-download-size/towers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four isometric towers rise from back to front, labelled 25 Mbps, 100 Mbps, 500 Mbps and 1,000 Mbps; each height matches its download time, 18 h 51 min, 4 h 43 min, 57 min and 28 min, and a chip lands last reading Arithmetic, not a measurement. Tapping a tower lifts it and shows its time."><figcaption>Our arithmetic, 19 Nov 2026: GB × 8,000 ÷ Mbps = seconds, at a steady speed.</figcaption></figure>
-<h2 id="how-do-you-make-the-gta-6-download-faster" tabindex="-1">How do you make the GTA 6 download faster? <a class="anchor" href="#how-do-you-make-the-gta-6-download-faster" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-make-the-gta-6-download-faster">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-do-you-make-the-gta-6-download-faster" tabindex="-1">How do you make the GTA 6 download faster? <a class="anchor" href="#how-do-you-make-the-gta-6-download-faster" aria-hidden="true">#</a></h2>
 <p>Use a cable, quiet the network, and let the console download while it rests.</p>
 <ol>
 <li><strong>Go wired.</strong> Microsoft: “If possible, try connecting your console to your home router through a wired connection.” Sony’s <a href="https://www.playstation.com/en-us/support/error-codes/ps5/ce-109503-8/">error code page</a> says the same. On wireless, Microsoft suggests 5 GHz.</li>
@@ -265,7 +344,11 @@
 <li><strong>Stuck?</strong> Sony: Pause, then Resume in Downloads/Uploads. Still stuck: Cancel and Delete, then download again.</li>
 </ol>
 <p>Staring at the progress bar appears on neither list.</p>
-<h2 id="what-should-you-delete-first-to-make-room" tabindex="-1">What should you delete first to make room? <a class="anchor" href="#what-should-you-delete-first-to-make-room" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-should-you-delete-first-to-make-room">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="what-should-you-delete-first-to-make-room" tabindex="-1">What should you delete first to make room? <a class="anchor" href="#what-should-you-delete-first-to-make-room" aria-hidden="true">#</a></h2>
 <p>Finished or forgotten games, because both consoles let you download them again. Sony’s <a href="https://www.playstation.com/en-us/support/hardware/ps5-manage-storage-space/">storage page</a> says “you can re-download your purchases from your game library whenever you like”, and Microsoft says “make space by uninstalling items you’re not using.”</p>
 <p>Our view, in order:</p>
 <ol>
@@ -276,147 +359,75 @@
 </ol>
 <p>Saves are the smaller worry. Xbox saved data “syncs online when you sign in”; PlayStation Plus members can upload PS5 saves to cloud storage.</p>
 <figure class="mg" data-scene="clearout"><img src="/blog/assets/media/gta-6-download-size/clearout.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An isometric storage plate holds blocks labelled Finished game, Unused add ons and Old clips; one by one they lift off and float to two shelves marked Game library and USB drive, then a tall block labelled 212 GB drops into the cleared space. Tapping a block lifts it and shows which shelf it went to."><figcaption>Sony and Microsoft help pages, read 19 Nov 2026: deleted games download again.</figcaption></figure>
-<h2 id="what-can-you-do-while-it-downloads" tabindex="-1">What can you do while it downloads? <a class="anchor" href="#what-can-you-do-while-it-downloads" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-you-do-while-it-downloads">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="what-can-you-do-while-it-downloads" tabindex="-1">What can you do while it downloads? <a class="anchor" href="#what-can-you-do-while-it-downloads" aria-hidden="true">#</a></h2>
 <p>Pick an edition or set your work moving. Compare <a href="/blog/gta-6-editions-price/">GTA 6 editions and prices</a>, or read <a href="/blog/gta-6-day-off-work/">GTA 6 day off work</a> if you are taking the day.</p>
 <p>At 25 Mbps the download is most of a day. Our founder wrote up <a href="/blog/gta-6-for-ai-agents/">AI agents that work while he plays GTA 6</a>, using <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More teams: <a href="/blog/ai-agent-use-cases-our-office/">every agent on our floor</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/gta-6-download-size/motion.css"><script defer src="/blog/assets/media/gta-6-download-size/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>How many GB is GTA 6 on PS5?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Up to 212 GB. Rockstar&#39;s pre load post of 3 Nov 2026 says the file &quot;will require up to 212 GB depending on your device&quot;, and PlayStation&#39;s store page asks you to clear a minimum of 212GB. Leave extra room for the launch update, which tbreak reports must be installed before you can play.</p></details>
+          <details><summary>Is GTA 6 smaller on Xbox Series S?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No smaller size has been published. Rockstar gives one figure, up to 212 GB, and the pages we read on 19 Nov 2026 list nothing separate for the Series S. On the 512GB Series S that is about 41% of the whole drive, so clear space first.</p></details>
+          <details><summary>How long does GTA 6 take to download?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on your line. As plain arithmetic, 212 GB takes about 4 hours 43 minutes at a steady 100 Mbps and about 18 hours 51 minutes at 25 Mbps. Real downloads can run slower than your plan&#39;s top speed, so put your console&#39;s connection test result into GB × 8,000 ÷ Mbps = seconds.</p></details>
+          <details><summary>Can I play GTA 6 from an external USB drive?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not on PS5: Sony says PS5 games can&#39;t be played directly from USB extended storage, so you copy them back first. On Xbox Series X|S, Microsoft says Optimized for Xbox Series X|S titles must be installed on the internal SSD or a Storage Expansion Card.</p></details>
+          <details><summary>Does the boxed copy of GTA 6 skip the download?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. PlayStation&#39;s GTA VI support page says the boxed version holds only a download code and no disc, and Rockstar says code in box copies exist for both consoles. You download the full game either way.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">How many GB is GTA 6 on PS5?</p>
-          <p class="a">Up to 212 GB. Rockstar&#39;s pre load post of 3 Nov 2026 says the file &quot;will require up to 212 GB depending on your device&quot;, and PlayStation&#39;s store page asks you to clear a minimum of 212GB. Leave extra room for the launch update, which tbreak reports must be installed before you can play.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is GTA 6 smaller on Xbox Series S?</p>
-          <p class="a">No smaller size has been published. Rockstar gives one figure, up to 212 GB, and the pages we read on 19 Nov 2026 list nothing separate for the Series S. On the 512GB Series S that is about 41% of the whole drive, so clear space first.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How long does GTA 6 take to download?</p>
-          <p class="a">It depends on your line. As plain arithmetic, 212 GB takes about 4 hours 43 minutes at a steady 100 Mbps and about 18 hours 51 minutes at 25 Mbps. Real downloads can run slower than your plan&#39;s top speed, so put your console&#39;s connection test result into GB × 8,000 ÷ Mbps = seconds.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can I play GTA 6 from an external USB drive?</p>
-          <p class="a">Not on PS5: Sony says PS5 games can&#39;t be played directly from USB extended storage, so you copy them back first. On Xbox Series X|S, Microsoft says Optimized for Xbox Series X|S titles must be installed on the internal SSD or a Storage Expansion Card.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does the boxed copy of GTA 6 skip the download?</p>
-          <p class="a">No. PlayStation&#39;s GTA VI support page says the boxed version holds only a download code and no disc, and Rockstar says code in box copies exist for both consoles. You download the full game either way.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/guides/">Guides</a><a class="tag" href="/blog/tags/getting-started/">Getting Started</a><a class="tag" href="/blog/tags/automation/">Automation</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a><a class="chip c-plain" href="/blog/tags/automation/">Automation</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#how-many-gb-is-gta-6-on-ps5-and-xbox">How many GB is GTA 6 on PS5 and Xbox?</a></li><li class="lvl-2"><a href="#how-much-free-space-do-you-need-on-ps5-and-xbox">How much free space do you need on PS5 and Xbox?</a></li><li class="lvl-2"><a href="#how-long-does-gta-6-take-to-download">How long does GTA 6 take to download?</a></li><li class="lvl-2"><a href="#how-do-you-make-the-gta-6-download-faster">How do you make the GTA 6 download faster?</a></li><li class="lvl-2"><a href="#what-should-you-delete-first-to-make-room">What should you delete first to make room?</a></li><li class="lvl-2"><a href="#what-can-you-do-while-it-downloads">What can you do while it downloads?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/gta-6-editions-price/"><span class="k">← Older</span><span class="t">GTA 6 Editions and Price: Every Edition in Dollars, Pounds and Rupees</span></a>
-      <a class="pn next" href="/blog/gta-6-discord-server/"><span class="k">Newer →</span><span class="t">GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Guides</h2>
-      <div class="post-grid">
-        <article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-label="Read: How to Edit Video With Claude Code Using an FFmpeg Skill">Read →</a>
-    </div>
+    <p>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gemini-api-file-slicing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/gemini-api-file-slicing/">Gemini API File Slicing: Read Only the Part of a File You Need</a></h3>
-    <p class="dek">Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gemini-api-file-slicing/" aria-label="Read: Gemini API File Slicing: Read Only the Part of a File You Need">Read →</a>
-    </div>
+    <p>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/llama-cpp-amd-gpu/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/llama-cpp-amd-gpu/">How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</a></h3>
-    <p class="dek">Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/llama-cpp-amd-gpu/" aria-label="Read: How to Run llama.cpp on AMD GPUs: ROCm or Vulkan">Read →</a>
-    </div>
+    <p>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -445,6 +456,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,58 +143,116 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What is UI UX Pro Max? The design skill for coding agents</li>
+      </ol>
     </nav>
-    <h1>What is UI UX Pro Max? The design skill for coding agents</h1>
+    <h1 id="post-title">What is UI UX Pro Max? The design skill for coding agents</h1>
     <p class="dek">UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) is an open source design skill for coding agents. What is inside, how to install it, which agents it names.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-25">Nov 25, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-25">25 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/skills/">Skills</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/hero.png" alt="Title card on white. A yellow pill reading Explainer, the title What is UI UX Pro Max?, the line The design skill for coding agents, and a Checked 25 Nov 2026 line. Two tiles: a lilac tile reading MIT licence under a small yellow swatchbook, and a sky tile reading 80 searchable UI styles, per the README under a small blue paint roller." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-ui-ux-pro-max">What is UI UX Pro Max?</a></li>
+          <li><a href="#what-is-inside-ui-ux-pro-max">What is inside UI UX Pro Max?</a></li>
+          <li><a href="#how-do-you-install-and-use-ui-ux-pro-max">How do you install and use UI UX Pro Max?</a></li>
+          <li><a href="#which-agents-and-frameworks-does-ui-ux-pro-max-name">Which agents and frameworks does UI UX Pro Max name?</a></li>
+          <li><a href="#when-does-ui-ux-pro-max-help-and-what-should-you-watch-for">When does UI UX Pro Max help, and what should you watch for?</a></li>
+          <li><a href="#how-does-ui-ux-pro-max-relate-to-our-pages">How does UI UX Pro Max relate to our pages?</a></li>
+          <li><a href="#ui-ux-pro-max-at-a-glance">UI UX Pro Max at a glance</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>UI UX Pro Max is “An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks”, per its <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">README</a>. It is open source under the MIT licence, at nextlevelbuilder/ui-ux-pro-max-skill on GitHub. Checked 25 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-ui-ux-pro-max">What is UI UX Pro Max?</a></li>
+            <li><a href="#what-is-inside-ui-ux-pro-max">What is inside UI UX Pro Max?</a></li>
+            <li><a href="#how-do-you-install-and-use-ui-ux-pro-max">How do you install and use UI UX Pro Max?</a></li>
+            <li><a href="#which-agents-and-frameworks-does-ui-ux-pro-max-name">Which agents and frameworks does UI UX Pro Max name?</a></li>
+            <li><a href="#when-does-ui-ux-pro-max-help-and-what-should-you-watch-for">When does UI UX Pro Max help, and what should you watch for?</a></li>
+            <li><a href="#how-does-ui-ux-pro-max-relate-to-our-pages">How does UI UX Pro Max relate to our pages?</a></li>
+            <li><a href="#ui-ux-pro-max-at-a-glance">UI UX Pro Max at a glance</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A yellow pill reading Explainer, the title What is UI UX Pro Max?, the line The design skill for coding agents, and a Checked 25 Nov 2026 line. Two tiles: a lilac tile reading MIT licence under a small yellow swatchbook, and a sky tile reading 80 searchable UI styles, per the README under a small blue paint roller.">
+          </figure>
+        </div>
+
+        <p>UI UX Pro Max is “An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks”, per its <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">README</a>. It is open source under the MIT licence, at nextlevelbuilder/ui-ux-pro-max-skill on GitHub. Checked 25 Nov 2026.</p>
 <p>The README’s troubleshooting notes that raising Claude Code’s output token limit “can also increase latency and usage”. We think that makes usage worth planning for; see <a href="/blog/claude-code-max-plan-tips/">How to Get the Most Out of Your Claude Code Max Plan</a>.</p>
 <p>If you run AI agents, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
-<h2 id="what-is-ui-ux-pro-max" tabindex="-1">What is UI UX Pro Max? <a class="anchor" href="#what-is-ui-ux-pro-max" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-ui-ux-pro-max">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-ui-ux-pro-max" tabindex="-1">What is UI UX Pro Max? <a class="anchor" href="#what-is-ui-ux-pro-max" aria-hidden="true">#</a></h2>
 <p>UI UX Pro Max is a skill that provides “design intelligence for building professional UI/UX”, in the README’s words. It is searchable design data plus a Python script that turns a request into a design system. A skill, per Anthropic’s <a href="https://code.claude.com/docs/en/skills">skills docs</a>, is a <code>SKILL.md</code> file with instructions, and “Claude uses skills when relevant”.</p>
 <p>Per the README, “The skill activates automatically when you request UI/UX work.” Its main feature is the Design System Generator, which “analyzes your project requirements and generates a complete, tailored design system in seconds”. It runs five searches in parallel (product type, style, colour palette, landing page pattern and typography), then a reasoning engine picks a pattern, style, colours, fonts, effects, patterns to avoid and a checklist to run before delivery.</p>
-<h2 id="what-is-inside-ui-ux-pro-max" tabindex="-1">What is inside UI UX Pro Max? <a class="anchor" href="#what-is-inside-ui-ux-pro-max" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-inside-ui-ux-pro-max">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-is-inside-ui-ux-pro-max" tabindex="-1">What is inside UI UX Pro Max? <a class="anchor" href="#what-is-inside-ui-ux-pro-max" aria-hidden="true">#</a></h2>
 <p>The README lists 80 searchable UI styles, 194 colour palettes, 74 font pairings and 141 UX guidelines, among other data. These are the project’s own counts, read on 25 Nov 2026:</p>
 <div class="table-scroll">
 <table>
@@ -242,7 +301,11 @@
 <p>Styles include Glassmorphism, Minimalism, Brutalism and Bento Grid. Each reasoning rule names a landing page pattern, style priority, colour mood, typography mood, key effects and “Anti-Patterns”, such as “AI purple/pink gradients” for banking. The skill’s own <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md"><code>SKILL.md</code></a> also counts 105 curated icons and 17 GSAP presets.</p>
 <figure class="mg" data-scene="swatchbook"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/swatchbook.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow swatchbook fans open into soft white cards, one at a time. Each card has a colour chip, blue, lilac, sky and mint, and a label: 80 searchable UI styles, 194 colour palettes, 74 font pairings and 141 UX guidelines. A lilac tag on the cover reads UI UX Pro Max. Tap the swatchbook to fan it open or closed."><figcaption>The README counts 80 searchable UI styles, 194 colour palettes, 74 font pairings and 141 UX guidelines. Read 25 Nov 2026.</figcaption></figure>
 <p>The project’s website, <a href="https://www.uupm.cc/">uupm.cc</a>, showed smaller counts on 25 Nov 2026, such as 57 UI styles and 95 colour palettes. This page uses the README’s.</p>
-<h2 id="how-do-you-install-and-use-ui-ux-pro-max" tabindex="-1">How do you install and use UI UX Pro Max? <a class="anchor" href="#how-do-you-install-and-use-ui-ux-pro-max" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-install-and-use-ui-ux-pro-max">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-do-you-install-and-use-ui-ux-pro-max" tabindex="-1">How do you install and use UI UX Pro Max? <a class="anchor" href="#how-do-you-install-and-use-ui-ux-pro-max" aria-hidden="true">#</a></h2>
 <p>In Claude Code, the README gives two commands: add the repo as a plugin marketplace, then install from it:</p>
 <pre><code>/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
@@ -266,7 +329,26 @@ uipro init <span class="token parameter variable">--ai</span> gemini      <span 
 </code></pre>
 <figure class="mg" data-scene="paintroller"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/paintroller.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky note pinned above a soft white wall reads Build a landing page for my SaaS product. A yellow paint roller rolls across the wall from left to right, and behind it a tidy layout appears: a blue hero block, a row of lilac cards and a mint button. Tap the wall to roll it again."><figcaption>Per the README, the skill activates automatically when you request UI/UX work. Read 25 Nov 2026.</figcaption></figure>
 <p>Name your stack in the prompt, “or let it default to HTML + Tailwind”. In Kiro, Roo Code and KiloCode you call it as a slash command: <code>/ui-ux-pro-max Build a landing page for my SaaS product</code>.</p>
-<h2 id="which-agents-and-frameworks-does-ui-ux-pro-max-name" tabindex="-1">Which agents and frameworks does UI UX Pro Max name? <a class="anchor" href="#which-agents-and-frameworks-does-ui-ux-pro-max-name" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="which-agents-and-frameworks-does-ui-ux-pro-max-name">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="which-agents-and-frameworks-does-ui-ux-pro-max-name" tabindex="-1">Which agents and frameworks does UI UX Pro Max name? <a class="anchor" href="#which-agents-and-frameworks-does-ui-ux-pro-max-name" aria-hidden="true">#</a></h2>
 <p>The README names 20 agents for skill mode and 22 stacks. The agents: Claude Code, Cursor, Windsurf, Antigravity, Codex CLI, Continue, Gemini CLI, OpenCode, Qoder, CodeBuddy, Droid (Factory), KiloCode, Warp, Augment, CodeWhale, ZCode, Kimi Code, Amazon Q Developer, OpenClaw and GitHub Copilot. Kiro, Roo Code and KiloCode get the slash command. For Trae, “Switch to SOLO mode first.”</p>
 <p>The stacks:</p>
 <div class="table-scroll">
@@ -321,7 +403,11 @@ uipro init <span class="token parameter variable">--ai</span> gemini      <span 
 </tbody>
 </table>
 </div>
-<h2 id="when-does-ui-ux-pro-max-help-and-what-should-you-watch-for" tabindex="-1">When does UI UX Pro Max help, and what should you watch for? <a class="anchor" href="#when-does-ui-ux-pro-max-help-and-what-should-you-watch-for" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="when-does-ui-ux-pro-max-help-and-what-should-you-watch-for">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="when-does-ui-ux-pro-max-help-and-what-should-you-watch-for" tabindex="-1">When does UI UX Pro Max help, and what should you watch for? <a class="anchor" href="#when-does-ui-ux-pro-max-help-and-what-should-you-watch-for" aria-hidden="true">#</a></h2>
 <p>Per the README, it covers “any UI/UX task (build, design, create, implement, review, fix, improve)”, and it can retheme an existing app. The sample design system in the README ends with a checklist to run before delivery, with items such as “Light mode: text contrast 4.5:1 minimum”, “No emojis as icons (use SVG: Heroicons/Lucide)” and “Responsive: 375px, 768px, 1024px, 1440px”.</p>
 <figure class="mg" data-scene="ruler"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/ruler.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a long yellow ruler lies across the top with marks at 375px, 768px, 1024px and 1440px. Loose boxes, one blue, one lilac, one sky and one mint, slide up and snap into line under the marks. A soft white tag below reads text contrast 4.5:1 minimum. Tap the ruler to scatter the boxes and snap them back."><figcaption>The README's sample checklist checks layouts at 375px, 768px, 1024px and 1440px. Read 25 Nov 2026.</figcaption></figure>
 <p>The README names these limits:</p>
@@ -334,9 +420,17 @@ uipro init <span class="token parameter variable">--ai</span> gemini      <span 
 <li><strong>Premium tier.</strong> The repo is the Basic version; the README describes a Premium version with brand identity, logo design, banners and slides, with details at <a href="http://uupm.cc">uupm.cc</a>.</li>
 </ul>
 <p>Our view: the checklist is the part worth copying even without the skill, since a fixed list of checks gives any agent a clear finish line.</p>
-<h2 id="how-does-ui-ux-pro-max-relate-to-our-pages" tabindex="-1">How does UI UX Pro Max relate to our pages? <a class="anchor" href="#how-does-ui-ux-pro-max-relate-to-our-pages" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-ui-ux-pro-max-relate-to-our-pages">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-does-ui-ux-pro-max-relate-to-our-pages" tabindex="-1">How does UI UX Pro Max relate to our pages? <a class="anchor" href="#how-does-ui-ux-pro-max-relate-to-our-pages" aria-hidden="true">#</a></h2>
 <p>Our related pages: <a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a>, <a href="/blog/what-is-superpowers/">What is Superpowers? The skills library for coding agents</a> and <a href="/blog/what-is-a2ui/">What is A2UI? Google’s A2UI 1.0, explained</a>. Another design skill, diagram-design (cathrynlavery/diagram-design), is for diagrams; see <a href="/blog/what-is-diagram-design/">What is diagram-design?</a>. For mobile apps, the App Store Compliance Playbook (mjmirza/app-store-compliance) “puts the check in front of every submit” in an AI coding tool, per its <a href="https://github.com/mjmirza/app-store-compliance">README</a>; see <a href="/blog/app-store-rejection-checklist/">App Store Rejection Checklist</a>.</p>
-<h2 id="ui-ux-pro-max-at-a-glance" tabindex="-1">UI UX Pro Max at a glance <a class="anchor" href="#ui-ux-pro-max-at-a-glance" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="ui-ux-pro-max-at-a-glance">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="ui-ux-pro-max-at-a-glance" tabindex="-1">UI UX Pro Max at a glance <a class="anchor" href="#ui-ux-pro-max-at-a-glance" aria-hidden="true">#</a></h2>
 <p>Checked 25 Nov 2026.</p>
 <div class="table-scroll">
 <table>
@@ -388,142 +482,66 @@ uipro init <span class="token parameter variable">--ai</span> gemini      <span 
 </div>
 <link rel="stylesheet" href="/blog/assets/media/what-is-ui-ux-pro-max-skill/motion.css"><script defer src="/blog/assets/media/what-is-ui-ux-pro-max-skill/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is UI UX Pro Max open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The code is on GitHub at nextlevelbuilder/ui-ux-pro-max-skill under the MIT licence, per the GitHub API and the README, checked 25 Nov 2026. The README calls the repo the Basic version and describes a separate Premium version.</p></details>
+          <details><summary>How do I install UI UX Pro Max in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Per the README, run `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`. Or install the CLI with `npm install -g ui-ux-pro-max-cli` and run `uipro init --ai claude` in your project.</p></details>
+          <details><summary>Which coding agents does UI UX Pro Max work with?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The README lists 20 agents for skill mode, including Claude Code, Cursor, Codex CLI, Gemini CLI and GitHub Copilot. Kiro, Roo Code and KiloCode use it as a slash command, and Trae needs SOLO mode first.</p></details>
+          <details><summary>What is inside UI UX Pro Max?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>By the README&#39;s own count on 25 Nov 2026: 80 searchable UI styles (51 active), 194 colour palettes, 74 font pairings, 25 chart types, 22 tech stacks, 141 UX guidelines and 194 reasoning rules.</p></details>
+          <details><summary>Does UI UX Pro Max need Python?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The README says Python 3.x is required for the search script, using the standard library only, and that the scripts install nothing and make no network calls.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Is UI UX Pro Max open source?</p>
-          <p class="a">Yes. The code is on GitHub at nextlevelbuilder/ui-ux-pro-max-skill under the MIT licence, per the GitHub API and the README, checked 25 Nov 2026. The README calls the repo the Basic version and describes a separate Premium version.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do I install UI UX Pro Max in Claude Code?</p>
-          <p class="a">Per the README, run `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`. Or install the CLI with `npm install -g ui-ux-pro-max-cli` and run `uipro init --ai claude` in your project.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Which coding agents does UI UX Pro Max work with?</p>
-          <p class="a">The README lists 20 agents for skill mode, including Claude Code, Cursor, Codex CLI, Gemini CLI and GitHub Copilot. Kiro, Roo Code and KiloCode use it as a slash command, and Trae needs SOLO mode first.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is inside UI UX Pro Max?</p>
-          <p class="a">By the README&#39;s own count on 25 Nov 2026: 80 searchable UI styles (51 active), 194 colour palettes, 74 font pairings, 25 chart types, 22 tech stacks, 141 UX guidelines and 194 reasoning rules.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does UI UX Pro Max need Python?</p>
-          <p class="a">Yes. The README says Python 3.x is required for the search script, using the standard library only, and that the scripts install nothing and make no network calls.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/open-source/">Open Source</a><a class="tag" href="/blog/tags/skills/">Skills</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/skills/">Skills</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-ui-ux-pro-max">What is UI UX Pro Max?</a></li><li class="lvl-2"><a href="#what-is-inside-ui-ux-pro-max">What is inside UI UX Pro Max?</a></li><li class="lvl-2"><a href="#how-do-you-install-and-use-ui-ux-pro-max">How do you install and use UI UX Pro Max?</a></li><li class="lvl-2"><a href="#which-agents-and-frameworks-does-ui-ux-pro-max-name">Which agents and frameworks does UI UX Pro Max name?</a></li><li class="lvl-2"><a href="#when-does-ui-ux-pro-max-help-and-what-should-you-watch-for">When does UI UX Pro Max help, and what should you watch for?</a></li><li class="lvl-2"><a href="#how-does-ui-ux-pro-max-relate-to-our-pages">How does UI UX Pro Max relate to our pages?</a></li><li class="lvl-2"><a href="#ui-ux-pro-max-at-a-glance">UI UX Pro Max at a glance</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/agent-tools-today-2026-11-24/"><span class="k">← Older</span><span class="t">Agent Tools Today, 24 Nov 2026: GLM-5.4, OpenCode v2.4.0 and Shirudo</span></a>
-      <a class="pn next" href="/blog/what-is-skills-over-mcp/"><span class="k">Newer →</span><span class="t">What is Skills over MCP? Plus MCP Tasks and Elicitation</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-amazon-ergo/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/what-is-amazon-ergo/">What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</a></h3>
-    <p class="dek">Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-amazon-ergo/" aria-label="Read: What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model">Read →</a>
-    </div>
+    <p>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/why-anthropic-delayed-its-next-model/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/why-anthropic-delayed-its-next-model/">Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</a></h3>
-    <p class="dek">Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/why-anthropic-delayed-its-next-model/" aria-label="Read: Why Anthropic Delayed Its Next Model: We Must Pace the Frontier">Read →</a>
-    </div>
+    <p>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -552,6 +570,50 @@ uipro init <span class="token parameter variable">--ai</span> gemini      <span 
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

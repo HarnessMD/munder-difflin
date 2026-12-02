@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,55 +143,111 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-guides">
-  <header class="post-head wrap">
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/guides/">Guides</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)</li>
+      </ol>
     </nav>
-    <h1>Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)</h1>
+    <h1 id="post-title">Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)</h1>
     <p class="dek">There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-11-25">25 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Guides</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/codex/">Codex</a>
+      <a class="chip c-plain" href="/blog/tags/cost/">Cost</a>
+      <a class="chip c-plain" href="/blog/tags/model-routing/">Model Routing</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/codex-max-plan-tips/hero.png" alt="A yellow cartoon character turning a big dial all the way up at a workbench while paper planes fly from a laptop to a cloud" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#is-there-a-codex-max-plan">Is there a Codex max plan?</a></li>
+          <li><a href="#does-codex-have-weekly-limits">Does Codex have weekly limits?</a></li>
+          <li><a href="#do-cloud-tasks-use-more-than-local-ones">Do cloud tasks use more than local ones?</a></li>
+          <li><a href="#how-do-i-check-my-codex-usage">How do I check my Codex usage?</a></li>
+          <li><a href="#which-model-makes-codex-usage-last-longest">Which model makes Codex usage last longest?</a></li>
+          <li><a href="#how-do-i-reduce-codex-token-usage">How do I reduce Codex token usage?</a></li>
+          <li><a href="#can-i-run-several-codex-agents-at-once">Can I run several Codex agents at once?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>OpenAI has no plan called Codex Max. The plan people mean is ChatGPT Pro, which comes at $100, $200 or $500 a month (OpenAI pricing, checked 21 Oct 2026). To make the most of it, run the smallest model and effort that works, keep one chat per task, and check <code>/status</code> before big jobs.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#is-there-a-codex-max-plan">Is there a Codex max plan?</a></li>
+            <li><a href="#does-codex-have-weekly-limits">Does Codex have weekly limits?</a></li>
+            <li><a href="#do-cloud-tasks-use-more-than-local-ones">Do cloud tasks use more than local ones?</a></li>
+            <li><a href="#how-do-i-check-my-codex-usage">How do I check my Codex usage?</a></li>
+            <li><a href="#which-model-makes-codex-usage-last-longest">Which model makes Codex usage last longest?</a></li>
+            <li><a href="#how-do-i-reduce-codex-token-usage">How do I reduce Codex token usage?</a></li>
+            <li><a href="#can-i-run-several-codex-agents-at-once">Can I run several Codex agents at once?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/codex-max-plan-tips/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="A yellow cartoon character turning a big dial all the way up at a workbench while paper planes fly from a laptop to a cloud">
+          </figure>
+        </div>
+
+        <p>OpenAI has no plan called Codex Max. The plan people mean is ChatGPT Pro, which comes at $100, $200 or $500 a month (OpenAI pricing, checked 21 Oct 2026). To make the most of it, run the smallest model and effort that works, keep one chat per task, and check <code>/status</code> before big jobs.</p>
 <p>Three things muddy the name: Anthropic’s Claude Max plan, OpenAI’s older GPT-5.1-Codex-Max model, and Codex’s <strong>Max</strong> reasoning effort, one of the settings between Light and Ultra (<a href="https://learn.chatgpt.com/docs/models">OpenAI, Models</a>). None is a Codex plan. Still choosing between tools? Our <a href="/blog/codex-cli-vs-claude-code/">Codex CLI vs Claude Code comparison</a> covers that. The habits in <a href="/blog/manage-multiple-claude-code-sessions/">managing several Claude Code sessions</a>, like one scope per session, carry straight over to Codex.</p>
 <p>You can apply every tip below by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/run-a-mixed-engine-office/">mixed engine office guide</a> shows a layout, and the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
-<h2 id="is-there-a-codex-max-plan" tabindex="-1">Is there a Codex max plan? <a class="anchor" href="#is-there-a-codex-max-plan" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="is-there-a-codex-max-plan">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="is-there-a-codex-max-plan" tabindex="-1">Is there a Codex max plan? <a class="anchor" href="#is-there-a-codex-max-plan" aria-hidden="true">#</a></h2>
 <p>No, but ChatGPT Pro is the closest thing. OpenAI’s <a href="https://learn.chatgpt.com/docs/pricing">Codex pricing page</a>, checked on 21 Oct 2026, lists Pro as “Plans at $100, $200, or $500 USD per month”. OpenAI’s <a href="https://help.openai.com/en/articles/9793128">Pro article</a>, read 25 Nov 2026, says “Pro 200 includes Ultrafast for GPT-6.2 Sol in Codex only. Pro 500 also includes Ultrafast.”</p>
 <div class="table-scroll">
 <table>
@@ -231,10 +288,18 @@
 </table>
 </div>
 <p>The page links to a comparison of Pro plans but gives no Pro message estimates, so the usage dashboard is the only place to see your own pace.</p>
-<h2 id="does-codex-have-weekly-limits" tabindex="-1">Does Codex have weekly limits? <a class="anchor" href="#does-codex-have-weekly-limits" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="does-codex-have-weekly-limits">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="does-codex-have-weekly-limits" tabindex="-1">Does Codex have weekly limits? <a class="anchor" href="#does-codex-have-weekly-limits" aria-hidden="true">#</a></h2>
 <p>They may; on Pro right now the weekly limit is the one that matters. OpenAI’s <a href="https://learn.chatgpt.com/docs/pricing">pricing page</a> says local messages and cloud chats share one allowance and that weekly limits may also apply. The same pool covers the Codex CLI, the IDE extension, the ChatGPT desktop app and ChatGPT Work. OpenAI’s <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">help article</a>, read 25 Nov 2026, says “Starting in December, Plus, Pro, and Business plans’ usage allowance will be shared across ChatGPT and Codex”, with usage “measured in tokens”, and that “A small group of users may see the usage changes before December”.</p>
 <p>The same page says “Pro plans currently have no five-hour limit,” while its estimates for Plus are per five hour period. On Pro, nothing refills after five hours, so a long unattended run keeps drawing down the whole week. Budget by the week, not by the sitting.</p>
-<h2 id="do-cloud-tasks-use-more-than-local-ones" tabindex="-1">Do cloud tasks use more than local ones? <a class="anchor" href="#do-cloud-tasks-use-more-than-local-ones" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="do-cloud-tasks-use-more-than-local-ones">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="do-cloud-tasks-use-more-than-local-ones" tabindex="-1">Do cloud tasks use more than local ones? <a class="anchor" href="#do-cloud-tasks-use-more-than-local-ones" aria-hidden="true">#</a></h2>
 <p>Often, yes. OpenAI’s pricing page says “Cloud tasks may use more of your allowance than local messages.” Local work in the CLI or IDE runs whichever model you pick, including the cheaper GPT-6 Luna. Code review follows the same split: reviews Codex runs through GitHub count as Code Review usage, while a local <code>/review</code> counts toward your general limits.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/codex-max-plan-tips/note-1.png" alt="Parcels travelling between a laptop and a cloud along a dotted path, past a small meter" loading="lazy" decoding="async" /></figure>
 <p>So send work to the cloud because you want it off your laptop and running in parallel, not to save usage. From the terminal, <code>codex cloud exec</code> needs an environment id and makes one attempt unless you ask for more. Checked on 14 Sep 2026 (output trimmed):</p>
@@ -247,14 +312,41 @@ Usage: codex cloud exec [OPTIONS] --env &lt;ENV_ID&gt; [QUERY]
           [default: 1]
 </code></pre>
 <p>Leave <code>--attempts</code> at 1 unless you want to compare versions, since each attempt is its own run.</p>
-<h2 id="how-do-i-check-my-codex-usage" tabindex="-1">How do I check my Codex usage? <a class="anchor" href="#how-do-i-check-my-codex-usage" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-i-check-my-codex-usage">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-do-i-check-my-codex-usage" tabindex="-1">How do I check my Codex usage? <a class="anchor" href="#how-do-i-check-my-codex-usage" aria-hidden="true">#</a></h2>
 <p>Type <code>/status</code> in an active Codex CLI session, or open the usage dashboard at <code>chatgpt.com/codex/settings/usage</code>. OpenAI’s pricing page points to both and suggests checking the dashboard every week or two to learn your pace. In the CLI, <code>/statusline</code> can pin rate limits to the footer so you see them without asking.</p>
 <p>If you run out mid task, Codex keeps working on that turn, subject to fair use, and Plus and Pro users can buy credits rather than upgrade. Better still, follow OpenAI’s advice and switch to a smaller model while you are approaching the limit.</p>
-<h2 id="which-model-makes-codex-usage-last-longest" tabindex="-1">Which model makes Codex usage last longest? <a class="anchor" href="#which-model-makes-codex-usage-last-longest" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="which-model-makes-codex-usage-last-longest">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="which-model-makes-codex-usage-last-longest" tabindex="-1">Which model makes Codex usage last longest? <a class="anchor" href="#which-model-makes-codex-usage-last-longest" aria-hidden="true">#</a></h2>
 <p>GPT-6 Luna, by a wide margin. OpenAI’s estimates for Plus, checked 21 Oct 2026, are 5 to 45 local messages per five hours on GPT-6 Astra, 15 to 160 on GPT-6.1 Sol, 15 to 150 on GPT-6 Sol and 350 to 3,000 on GPT-6 Luna. OpenAI publishes no Pro estimates, but the ratio between models is the useful part: Luna goes roughly twenty times as far as Sol. The models page says to “Start with the default effort and increase it when the task needs deeper planning or analysis,” and that Ultra, the top effort, uses subagents.</p>
 <p>A workable split, close to OpenAI’s own advice: Luna for focused, repeatable edits, and GPT-6.1 Sol, which OpenAI calls “near-Astra performance for complex work at a lower cost than Astra”, for the bug that has beaten you twice. Switch with <code>/model</code> inside a chat, or pass <code>codex exec -m gpt-6-luna</code> for scripted runs. Fast mode is the quiet drain: it uses included usage at 2.5x the Standard rate, and Ultrafast on Pro $500 at 8x (OpenAI pricing, 21 Oct 2026). If an old <code>config.toml</code> still pins <code>gpt-5.5</code>, change it to <code>gpt-6.1-sol</code>: GPT-5.5 left Codex for ChatGPT sign ins on 14 Oct 2026.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/codex-max-plan-tips/note-2.png" alt="A yellow cartoon character reaching for a small screwdriver on a pegboard that also holds a wrench and a sledgehammer" loading="lazy" decoding="async" /></figure>
-<h2 id="how-do-i-reduce-codex-token-usage" tabindex="-1">How do I reduce Codex token usage? <a class="anchor" href="#how-do-i-reduce-codex-token-usage" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-i-reduce-codex-token-usage">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-do-i-reduce-codex-token-usage" tabindex="-1">How do I reduce Codex token usage? <a class="anchor" href="#how-do-i-reduce-codex-token-usage" aria-hidden="true">#</a></h2>
 <p>Cut what every turn has to carry. Your prompt, files, chat history and tool results all spend tokens, so these habits pay off on every message:</p>
 <ul>
 <li><strong>Keep <code>AGENTS.md</code> short.</strong> Codex reads it before any work. Move folder specific rules into nested <code>AGENTS.md</code> files, as OpenAI’s pricing page suggests.</li>
@@ -263,145 +355,73 @@ Usage: codex cloud exec [OPTIONS] --env &lt;ENV_ID&gt; [QUERY]
 <li><strong>Stop retry loops early.</strong> If a run misses, interrupt it, fix the prompt or add the missing file, then rerun. OpenAI’s Astra usage guide notes that raising effort cannot supply information or access the model never had.</li>
 <li><strong>Point reviews at a cheaper model.</strong> Set <code>review_model</code> in <code>config.toml</code> so <code>/review</code> does not inherit an expensive session model.</li>
 </ul>
-<h2 id="can-i-run-several-codex-agents-at-once" tabindex="-1">Can I run several Codex agents at once? <a class="anchor" href="#can-i-run-several-codex-agents-at-once" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="can-i-run-several-codex-agents-at-once">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="can-i-run-several-codex-agents-at-once" tabindex="-1">Can I run several Codex agents at once? <a class="anchor" href="#can-i-run-several-codex-agents-at-once" aria-hidden="true">#</a></h2>
 <p>Yes, and that is where a Pro allowance goes fastest. Worktrees, cloud chats and subagents all run in parallel from the same pool, and OpenAI’s docs say subagent runs use more tokens than a single agent. Go parallel only when tasks touch separate files and a cheaper model suffices. The <a href="/blog/the-multi-agent-cost-playbook/">multi-agent cost playbook</a> covers model tiering across a fleet.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Which ChatGPT Pro plans include Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On OpenAI&#39;s Codex pricing page on 21 Oct 2026, ChatGPT Pro comes in plans at $100, $200 or $500 a month, and all of them include Codex. Pro $500 adds Ultrafast mode. OpenAI&#39;s Pro article, read 25 Nov 2026, says &quot;Pro 200 includes Ultrafast for GPT-6.2 Sol in Codex only.&quot; The page lists usage estimates for Plus and Standard Business only, and says Pro plans currently have no five hour limit.</p></details>
+          <details><summary>Is there a five hour limit on ChatGPT Pro for Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. OpenAI&#39;s Codex pricing page on 21 Oct 2026 says Pro plans currently have no five hour limit, while its estimates for Plus are per five hour period. Weekly limits may also apply, so check the usage dashboard for your reset time.</p></details>
+          <details><summary>Does Codex code review count against my usage limit?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on where the review runs. OpenAI&#39;s pricing page says reviews Codex runs through GitHub, such as tagging @codex on a pull request, count as Code Review usage, while reviews run locally or outside GitHub count toward your general limits. For local reviews, set review_model in config.toml to a smaller model.</p></details>
+          <details><summary>What happens when I hit my Codex usage limit in the middle of a task?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Codex keeps working on the turn already in progress, subject to fair use limits, per OpenAI&#39;s pricing page checked 21 Oct 2026. After that, Plus and Pro users can buy credits without upgrading, use an API key at API rates, or wait for the reset shown on the usage page.</p></details>
+          <details><summary>Does switching to a smaller model give me my Codex limit back?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. OpenAI&#39;s help article on managing usage with GPT-6 Astra says switching models does not restore allowance in a shared usage pool. A smaller model only makes what is left go further, so switch while you are approaching the limit, not after you hit it.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Which ChatGPT Pro plans include Codex?</p>
-          <p class="a">On OpenAI&#39;s Codex pricing page on 21 Oct 2026, ChatGPT Pro comes in plans at $100, $200 or $500 a month, and all of them include Codex. Pro $500 adds Ultrafast mode. OpenAI&#39;s Pro article, read 25 Nov 2026, says &quot;Pro 200 includes Ultrafast for GPT-6.2 Sol in Codex only.&quot; The page lists usage estimates for Plus and Standard Business only, and says Pro plans currently have no five hour limit.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is there a five hour limit on ChatGPT Pro for Codex?</p>
-          <p class="a">No. OpenAI&#39;s Codex pricing page on 21 Oct 2026 says Pro plans currently have no five hour limit, while its estimates for Plus are per five hour period. Weekly limits may also apply, so check the usage dashboard for your reset time.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does Codex code review count against my usage limit?</p>
-          <p class="a">It depends on where the review runs. OpenAI&#39;s pricing page says reviews Codex runs through GitHub, such as tagging @codex on a pull request, count as Code Review usage, while reviews run locally or outside GitHub count toward your general limits. For local reviews, set review_model in config.toml to a smaller model.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What happens when I hit my Codex usage limit in the middle of a task?</p>
-          <p class="a">Codex keeps working on the turn already in progress, subject to fair use limits, per OpenAI&#39;s pricing page checked 21 Oct 2026. After that, Plus and Pro users can buy credits without upgrading, use an API key at API rates, or wait for the reset shown on the usage page.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does switching to a smaller model give me my Codex limit back?</p>
-          <p class="a">No. OpenAI&#39;s help article on managing usage with GPT-6 Astra says switching models does not restore allowance in a shared usage pool. A smaller model only makes what is left go further, so switch while you are approaching the limit, not after you hit it.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/guides/">Guides</a><a class="tag" href="/blog/tags/codex/">Codex</a><a class="tag" href="/blog/tags/cost/">Cost</a><a class="tag" href="/blog/tags/model-routing/">Model Routing</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/cost/">Cost</a><a class="chip c-plain" href="/blog/tags/model-routing/">Model Routing</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#is-there-a-codex-max-plan">Is there a Codex max plan?</a></li><li class="lvl-2"><a href="#does-codex-have-weekly-limits">Does Codex have weekly limits?</a></li><li class="lvl-2"><a href="#do-cloud-tasks-use-more-than-local-ones">Do cloud tasks use more than local ones?</a></li><li class="lvl-2"><a href="#how-do-i-check-my-codex-usage">How do I check my Codex usage?</a></li><li class="lvl-2"><a href="#which-model-makes-codex-usage-last-longest">Which model makes Codex usage last longest?</a></li><li class="lvl-2"><a href="#how-do-i-reduce-codex-token-usage">How do I reduce Codex token usage?</a></li><li class="lvl-2"><a href="#can-i-run-several-codex-agents-at-once">Can I run several Codex agents at once?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/connect-slack-to-munder-difflin/"><span class="k">← Older</span><span class="t">How to Connect Slack to Munder Difflin 0.5.2</span></a>
-      <a class="pn next" href="/blog/claude-code-vs-cursor/"><span class="k">Newer →</span><span class="t">Claude Code vs Cursor: Which Is Better in 2026?</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Guides</h2>
-      <div class="post-grid">
-        <article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-label="Read: How to Edit Video With Claude Code Using an FFmpeg Skill">Read →</a>
-    </div>
+    <p>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gemini-api-file-slicing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/gemini-api-file-slicing/">Gemini API File Slicing: Read Only the Part of a File You Need</a></h3>
-    <p class="dek">Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gemini-api-file-slicing/" aria-label="Read: Gemini API File Slicing: Read Only the Part of a File You Need">Read →</a>
-    </div>
+    <p>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/llama-cpp-amd-gpu/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/llama-cpp-amd-gpu/">How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</a></h3>
-    <p class="dek">Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/llama-cpp-amd-gpu/" aria-label="Read: How to Run llama.cpp on AMD GPUs: ROCm or Vulkan">Read →</a>
-    </div>
+    <p>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -430,6 +450,50 @@ Usage: codex cloud exec [OPTIONS] --env &lt;ENV_ID&gt; [QUERY]
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

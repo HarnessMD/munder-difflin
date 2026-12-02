@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,63 +143,145 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What Is an MCP Server?</li>
+      </ol>
     </nav>
-    <h1>What Is an MCP Server?</h1>
+    <h1 id="post-title">What Is an MCP Server?</h1>
     <p class="dek">An MCP server gives an AI agent tools, data and prompts over one open protocol. What it is, the host, client and server roles, and where Claude Code plugs in.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-09-11">Sep 11, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-09-11">11 Sep 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/mcp/">MCP</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a>
     </div>
   </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p>An <strong>MCP server</strong> is a small program that hands an AI agent tools, data or prompt templates over the <strong>Model Context Protocol</strong>, an open standard. The agent's app (the <strong>host</strong>) opens a <strong>client</strong> connection to each server it uses, the two talk in JSON-RPC over stdio or Streamable HTTP, and the server answers with whatever it was built to expose. One server, many hosts, no custom glue code.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-09-11">11 Sep 2026</time></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/what-is-an-mcp-server/hero.png" alt="Illustration: What Is an MCP Server?" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-an-mcp-server">What is an MCP server?</a></li>
+          <li><a href="#how-does-an-mcp-server-work">How does an MCP server work?</a></li>
+          <li><a href="#what-does-an-mcp-server-actually-give-an-agent">What does an MCP server actually give an agent?</a></li>
+          <li><a href="#what-is-the-difference-between-an-mcp-server-and-an-api">What is the difference between an MCP server and an API?</a></li>
+          <li><a href="#does-an-mcp-server-run-locally-or-does-it-need-the-internet">Does an MCP server run locally, or does it need the internet?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>An <strong>MCP server</strong> is a small program that hands an AI agent tools, data or prompt templates over the <strong>Model Context Protocol</strong>, an open standard. The agent's app (the <strong>host</strong>) opens a <strong>client</strong> connection to each server it uses, the two talk in JSON-RPC over stdio or Streamable HTTP, and the server answers with whatever it was built to expose. One server, many hosts, no custom glue code.</p></div>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>6 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-an-mcp-server">What is an MCP server?</a></li>
+            <li><a href="#how-does-an-mcp-server-work">How does an MCP server work?</a></li>
+            <li><a href="#what-does-an-mcp-server-actually-give-an-agent">What does an MCP server actually give an agent?</a></li>
+            <li><a href="#what-is-the-difference-between-an-mcp-server-and-an-api">What is the difference between an MCP server and an API?</a></li>
+            <li><a href="#does-an-mcp-server-run-locally-or-does-it-need-the-internet">Does an MCP server run locally, or does it need the internet?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-an-mcp-server/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: What Is an MCP Server?">
+          </figure>
+        </div>
+
+        
 <p>An MCP server is a small program that gives an AI agent access to something it doesn’t have built in: a database, an issue tracker, a browser, your files. It speaks the Model Context Protocol, an open standard, so any compliant AI application can connect the same way, without custom code to wire each one up.</p>
 <p>Google’s A2UI 1.0, released 11 Nov 2026, has web and Flutter renderers that work inside MCP Apps, as our <a href="/blog/what-is-a2ui/">A2UI explainer</a> covers; to run several agents side by side, see our <a href="/blog/herdr-alternatives/">Herdr alternatives</a> guide.</p>
 <p>If you already use one AI coding CLI, this layer matters more once you run several agents at once in a <a href="/blog/what-is-a-multi-agent-harness/">multi-agent harness</a>, because each agent reaches its databases and issue trackers through the servers it has been given, and which agent gets which server becomes your call.</p>
-<h2 id="what-is-an-mcp-server" tabindex="-1">What is an MCP server? <a class="anchor" href="#what-is-an-mcp-server" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-an-mcp-server">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-an-mcp-server" tabindex="-1">What is an MCP server? <a class="anchor" href="#what-is-an-mcp-server" aria-hidden="true">#</a></h2>
 <p>It’s a program that exposes tools, data or prompt templates to an AI application over the Model Context Protocol. The protocol’s own site describes it as an open standard for connecting AI applications to external systems (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">modelcontextprotocol.io</a>). Anthropic open sourced MCP on 25 November 2024 (checked 11 Sep 2026, <a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a>), and it’s grown well past Anthropic’s own tools since: the protocol’s own site names ChatGPT, Visual Studio Code and Cursor among the applications that support it.</p>
 <p>The official framing is a USB-C port for AI applications: one connector shape instead of a different adapter for every device. It’s a fair comparison, and a relief if you remember the drawer full of proprietary chargers that preceded USB-C.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-an-mcp-server/note-1.png" alt="Hand-drawn sketch from “What Is an MCP Server?”" loading="lazy" decoding="async" /></figure>
-<h2 id="how-does-an-mcp-server-work" tabindex="-1">How does an MCP server work? <a class="anchor" href="#how-does-an-mcp-server-work" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-an-mcp-server-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-does-an-mcp-server-work" tabindex="-1">How does an MCP server work? <a class="anchor" href="#how-does-an-mcp-server-work" aria-hidden="true">#</a></h2>
 <p>Three roles do the work: a host, a client and a server. The <strong>host</strong> is the AI application, Claude Code or Claude Desktop, say. It opens one <strong>client</strong> for every server it connects to, and each client keeps a dedicated connection to its server (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP architecture</a>). Client and server exchange JSON-RPC 2.0 messages, and the spec says MCP takes some inspiration from the Language Server Protocol that editors use for programming languages (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification</a>). Those messages travel over one of two transports: stdio for a server running as a local process, or Streamable HTTP for one running remotely, which typically serves many clients at once.</p>
 <p>A client can ask a server which protocol versions and features it supports with one <code>server/discover</code> request, then fetch the actual tools, resources and prompts with <code>tools/list</code>, <code>resources/list</code> and <code>prompts/list</code>, and those lists can change while you work (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP architecture</a>).</p>
-<h2 id="what-does-an-mcp-server-actually-give-an-agent" tabindex="-1">What does an MCP server actually give an agent? <a class="anchor" href="#what-does-an-mcp-server-actually-give-an-agent" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-an-mcp-server-actually-give-an-agent">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="what-does-an-mcp-server-actually-give-an-agent" tabindex="-1">What does an MCP server actually give an agent? <a class="anchor" href="#what-does-an-mcp-server-actually-give-an-agent" aria-hidden="true">#</a></h2>
 <p>Three things, formally called primitives: tools, resources and prompts. <strong>Tools</strong> are functions the agent can call to do something, like running a query or filing a ticket. <strong>Resources</strong> are data the agent can read for context, like a file’s contents or a database record. <strong>Prompts</strong> are ready made templates the user picks, often shown as slash commands (<a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts">MCP server concepts</a>), so a server can ship its own few-shot examples alongside its tools (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP architecture</a>). On 24 Nov 2026 <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a> put Skills over MCP in public beta and made Tasks generally available in Claude; see our <a href="/blog/what-is-skills-over-mcp/">explainer</a>.</p>
 <p>Claude Code is one MCP host among several, and not every host handles all three: client and server each declare what they support, so check your client’s docs (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP architecture</a>). Here’s the Claude Code command that manages those servers from the client side, checked on 11 Sep 2026:</p>
 <pre class="language-bash"><code class="language-bash">$ claude <span class="token parameter variable">--version</span>
@@ -226,149 +309,81 @@ Commands:
   serve <span class="token punctuation">[</span>options<span class="token punctuation">]</span>                       Start the Claude Code MCP server</code></pre>
 <p>The full help screen lists eleven subcommands and <code>add</code>’s own usage examples; this excerpt cuts to what matters here (the <code>...</code> lines mark where). <code>add</code> is the client side, wiring a server in; <code>list</code> shows what’s configured and health-checks the approved servers; <code>serve</code> runs Claude Code itself as a server, the same binary on both ends of the protocol. For the actual walkthrough, <a href="/blog/how-to-add-an-mcp-server-to-claude-code/">adding an MCP server to Claude Code</a> covers the scope flag, the <code>.mcp.json</code> file it writes and how to pass an API key.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-an-mcp-server/note-2.png" alt="Hand-drawn sketch from “What Is an MCP Server?”" loading="lazy" decoding="async" /></figure>
-<h2 id="what-is-the-difference-between-an-mcp-server-and-an-api" tabindex="-1">What is the difference between an MCP server and an API? <a class="anchor" href="#what-is-the-difference-between-an-mcp-server-and-an-api" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-the-difference-between-an-mcp-server-and-an-api">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-is-the-difference-between-an-mcp-server-and-an-api" tabindex="-1">What is the difference between an MCP server and an API? <a class="anchor" href="#what-is-the-difference-between-an-mcp-server-and-an-api" aria-hidden="true">#</a></h2>
 <p>An API is a fixed contract you integrate against by reading its docs and writing client code once, for that one API. An MCP server lists its own tools for any client that asks, in a shape every MCP host already understands, so the same server plugs into Claude Code, an IDE or a chat app with no per app glue. Underneath, many MCP servers wrap an existing API; MCP is the layer that makes the tool discoverable and callable by a model without you writing that translation each time.</p>
-<h2 id="does-an-mcp-server-run-locally-or-does-it-need-the-internet" tabindex="-1">Does an MCP server run locally, or does it need the internet? <a class="anchor" href="#does-an-mcp-server-run-locally-or-does-it-need-the-internet" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="does-an-mcp-server-run-locally-or-does-it-need-the-internet">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="does-an-mcp-server-run-locally-or-does-it-need-the-internet" tabindex="-1">Does an MCP server run locally, or does it need the internet? <a class="anchor" href="#does-an-mcp-server-run-locally-or-does-it-need-the-internet" aria-hidden="true">#</a></h2>
 <p>Either, and the choice belongs to the server, not the protocol. A local server using the stdio transport runs on your own machine, commonly one client at a time, with no network hop at all, which is how the filesystem or a local database server usually ships. A remote server using Streamable HTTP runs on someone else’s infrastructure and can serve many clients at once, the way a hosted issue tracker or CRM server would (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">MCP architecture</a>). Google’s <a href="/blog/google-workspace-mcp-servers/">Workspace MCP servers</a>, generally available since 24 Nov 2026, are remote servers of this kind, reached over Streamable HTTP.</p>
 <p>Whichever way a server runs, the spec says descriptions of tool behavior “should be considered untrusted, unless obtained from a trusted server” (checked 11 Sep 2026, <a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification</a>). That’s exactly the opening <a href="/blog/mcp-security-tool-poisoning/">MCP’s known attacks</a> work through, so approve a server because you’ve read what it does, not on reflex.</p>
 <p>In Munder Difflin 0.5.2, Pro’s Capabilities screen gives each server an on or off switch per Claude Code agent, and a server rated write or secret stays off until you turn it on yourself. The grant reaches Claude Code agents only, so Codex and the other CLIs on the floor don’t get servers from it. MCP itself doesn’t need Munder Difflin: <code>claude mcp add</code> is Claude Code’s own command, and MCP is an open standard either way. <a href="https://munderdiffl.in/download">Download Munder Difflin</a> for the free classic office, or see <a href="https://munderdiffl.in/#pricing">what Pro adds</a> for per-agent control over servers like these.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What does MCP stand for?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Model Context Protocol, the open standard an AI application uses to reach tools, data and prompt templates it does not have built in. Anthropic open sourced it on 25 November 2024, and the specification you would read today is dated 2026-07-28.</p></details>
+          <details><summary>Why use an MCP server instead of a plain API?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A plain API needs its own client code written by hand for every application that wants to call it. An MCP server lists its own tools when a client asks, in a shape any MCP host already understands, so the same server works in Claude Code, an IDE or a chat app without custom glue for each one.</p></details>
+          <details><summary>Can an MCP server access the internet?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, if its own code does. An MCP server is an ordinary program, local or remote, and either kind can read files, run commands or call whatever APIs it is written to call. The protocol does not limit what a server can do, only how it talks to the client.</p></details>
+          <details><summary>What is an MCP server in Claude?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The same thing as anywhere else: a program that gives Claude tools, data or prompts over MCP. Claude Code and Claude Desktop can run a local server on your machine, while a custom connector on claude.ai has to be a remote server reached over HTTP. Anthropic&#39;s connector docs also list MCP features Claude does not support yet, such as resource subscriptions, and set a different tool result limit for claude.ai than for Claude Code, so a server can behave differently from one Claude surface to the next (checked 11 Sep 2026, claude.com/docs/connectors/building).</p></details>
+          <details><summary>Does every AI coding agent support MCP servers?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Many do. The protocol&#39;s own site names Claude, ChatGPT, Visual Studio Code and Cursor among the applications that support it, and its architecture page names Claude Code as an example host (checked 11 Sep 2026, modelcontextprotocol.io). Support for each feature and the setup screen still vary, so check a given agent&#39;s docs before assuming a server will show up the same way.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What does MCP stand for?</p>
-          <p class="a">Model Context Protocol, the open standard an AI application uses to reach tools, data and prompt templates it does not have built in. Anthropic open sourced it on 25 November 2024, and the specification you would read today is dated 2026-07-28.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Why use an MCP server instead of a plain API?</p>
-          <p class="a">A plain API needs its own client code written by hand for every application that wants to call it. An MCP server lists its own tools when a client asks, in a shape any MCP host already understands, so the same server works in Claude Code, an IDE or a chat app without custom glue for each one.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can an MCP server access the internet?</p>
-          <p class="a">Yes, if its own code does. An MCP server is an ordinary program, local or remote, and either kind can read files, run commands or call whatever APIs it is written to call. The protocol does not limit what a server can do, only how it talks to the client.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is an MCP server in Claude?</p>
-          <p class="a">The same thing as anywhere else: a program that gives Claude tools, data or prompts over MCP. Claude Code and Claude Desktop can run a local server on your machine, while a custom connector on claude.ai has to be a remote server reached over HTTP. Anthropic&#39;s connector docs also list MCP features Claude does not support yet, such as resource subscriptions, and set a different tool result limit for claude.ai than for Claude Code, so a server can behave differently from one Claude surface to the next (checked 11 Sep 2026, claude.com/docs/connectors/building).</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does every AI coding agent support MCP servers?</p>
-          <p class="a">Many do. The protocol&#39;s own site names Claude, ChatGPT, Visual Studio Code and Cursor among the applications that support it, and its architecture page names Claude Code as an example host (checked 11 Sep 2026, modelcontextprotocol.io). Support for each feature and the setup screen still vary, so check a given agent&#39;s docs before assuming a server will show up the same way.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/mcp/">MCP</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a><a class="tag" href="/blog/tags/getting-started/">Getting Started</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/mcp/">MCP</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-an-mcp-server">What is an MCP server?</a></li><li class="lvl-2"><a href="#how-does-an-mcp-server-work">How does an MCP server work?</a></li><li class="lvl-2"><a href="#what-does-an-mcp-server-actually-give-an-agent">What does an MCP server actually give an agent?</a></li><li class="lvl-2"><a href="#what-is-the-difference-between-an-mcp-server-and-an-api">What is the difference between an MCP server and an API?</a></li><li class="lvl-2"><a href="#does-an-mcp-server-run-locally-or-does-it-need-the-internet">Does an MCP server run locally, or does it need the internet?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/codex-cli-vs-claude-code/"><span class="k">← Older</span><span class="t">Codex vs Claude Code: Plans, Limits and Computer Use (Oct 2026)</span></a>
-      <a class="pn next" href="/blog/how-to-use-claude-code-plan-mode/"><span class="k">Newer →</span><span class="t">Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-amazon-ergo/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/what-is-amazon-ergo/">What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</a></h3>
-    <p class="dek">Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-amazon-ergo/" aria-label="Read: What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model">Read →</a>
-    </div>
+    <p>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/why-anthropic-delayed-its-next-model/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/why-anthropic-delayed-its-next-model/">Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</a></h3>
-    <p class="dek">Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/why-anthropic-delayed-its-next-model/" aria-label="Read: Why Anthropic Delayed Its Next Model: We Must Pace the Frontier">Read →</a>
-    </div>
+    <p>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -397,6 +412,50 @@ Commands:
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

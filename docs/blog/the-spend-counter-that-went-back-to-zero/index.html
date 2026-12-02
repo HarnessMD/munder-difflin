@@ -56,8 +56,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,57 +143,128 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-internals">
-  <header class="post-head wrap">
+
+<article class="post t-internals" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/internals/">Internals</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/internals/">Internals</a></li>
+        <li aria-current="page">The Spend Counter That Went Back to Zero</li>
+      </ol>
     </nav>
-    <h1>The Spend Counter That Went Back to Zero</h1>
+    <h1 id="post-title">The Spend Counter That Went Back to Zero</h1>
     <p class="dek">Our own floor was under reporting what it cost by 59 percent. The counter was cumulative since process start, the app restarts, and the session id stayed the same. Here is how a monotonic invariant let us recover the real number from an append-only log.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-08-22">Aug 22, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-08-22">22 Aug 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>10 min read</span>
-      <span class="tag kind">Internals</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-internals" href="/blog/topics/internals/">Internals</a>
+      <a class="chip c-plain" href="/blog/tags/cost/">Cost</a>
+      <a class="chip c-plain" href="/blog/tags/telemetry/">Telemetry</a>
+      <a class="chip c-plain" href="/blog/tags/debugging/">Debugging</a>
+      <a class="chip c-plain" href="/blog/tags/postmortem/">Postmortem</a>
     </div>
   </header>
-
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/the-spend-counter-that-went-back-to-zero/hero.png" alt="A yellow bean stands beside a desk where a spend meter's needle has swung back to zero, holding up a long paper log, while a whiteboard shows a sawtooth counter under a steadily climbing total." loading="lazy" decoding="async" /></figure></div>
-
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>Munder Difflin tells you what your
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p>Munder Difflin tells you what your
 floor of agents costs. That number was wrong by <strong>59 percent</strong>, and it had been
 wrong quietly, because it was a counter that measured from process start while its label said
 lifetime. Restart the app and it began again at zero under the same session id. The fix is not a
 new counter. It is reading the reset back out of the log we already had, using the one property a
 cumulative counter cannot break: it only goes up.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-08-22">22 Aug 2026</time></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-the-number-was-supposed-to-mean">What the number was supposed to mean</a></li>
+          <li><a href="#what-it-actually-meant">What it actually meant</a></li>
+          <li><a href="#why-this-survived-in-plain-sight">Why this survived in plain sight</a></li>
+          <li><a href="#the-data-was-never-lost">The data was never lost</a></li>
+          <li><a href="#reading-a-reset-out-of-a-monotonic-counter">Reading a reset out of a monotonic counter</a></li>
+          <li><a href="#the-threshold-we-deliberately-did-not-add">The threshold we deliberately did not add</a></li>
+          <li><a href="#doing-it-without-freezing-the-app">Doing it without freezing the app</a></li>
+          <li><a href="#a-cold-zero-is-worse-than-an-admitted-unknown">A cold zero is worse than an admitted unknown</a></li>
+          <li><a href="#checking-a-number-you-recovered-by-inference">Checking a number you recovered by inference</a></li>
+          <li><a href="#what-we-did-not-fix-and-why-we-said-so">What we did not fix, and why we said so</a></li>
+          <li><a href="#what-we-wrote-down">What we wrote down</a></li>
+          <li><a href="#the-rest-of-v045">The rest of v0.4.5</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>13 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-the-number-was-supposed-to-mean">What the number was supposed to mean</a></li>
+            <li><a href="#what-it-actually-meant">What it actually meant</a></li>
+            <li><a href="#why-this-survived-in-plain-sight">Why this survived in plain sight</a></li>
+            <li><a href="#the-data-was-never-lost">The data was never lost</a></li>
+            <li><a href="#reading-a-reset-out-of-a-monotonic-counter">Reading a reset out of a monotonic counter</a></li>
+            <li><a href="#the-threshold-we-deliberately-did-not-add">The threshold we deliberately did not add</a></li>
+            <li><a href="#doing-it-without-freezing-the-app">Doing it without freezing the app</a></li>
+            <li><a href="#a-cold-zero-is-worse-than-an-admitted-unknown">A cold zero is worse than an admitted unknown</a></li>
+            <li><a href="#checking-a-number-you-recovered-by-inference">Checking a number you recovered by inference</a></li>
+            <li><a href="#what-we-did-not-fix-and-why-we-said-so">What we did not fix, and why we said so</a></li>
+            <li><a href="#what-we-wrote-down">What we wrote down</a></li>
+            <li><a href="#the-rest-of-v045">The rest of v0.4.5</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/the-spend-counter-that-went-back-to-zero/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="A yellow bean stands beside a desk where a spend meter&#39;s needle has swung back to zero, holding up a long paper log, while a whiteboard shows a sawtooth counter under a steadily climbing total.">
+          </figure>
+        </div>
+
+        
 <p>You can build an agent harness that does everything right and still hand people a number that
 lies. Ours did. Every agent card on the floor carried a dollar figure, <code>fleet.json</code> carried it
 for Michael, and the LIVE ROSTER line every agent reads carried it too. It was the number you
@@ -200,13 +272,20 @@ would look at to decide whether to hire another worker or send everyone home.</p
 <p>It was under reporting by more than half.</p>
 <p>This is the postmortem, because the bug is not really about money. It is about what happens when
 a value’s name describes something more permanent than the thing that computes it.</p>
-<h2 id="what-the-number-was-supposed-to-mean" tabindex="-1">What the number was supposed to mean <a class="anchor" href="#what-the-number-was-supposed-to-mean" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-the-number-was-supposed-to-mean">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-the-number-was-supposed-to-mean" tabindex="-1">What the number was supposed to mean <a class="anchor" href="#what-the-number-was-supposed-to-mean" aria-hidden="true">#</a></h2>
 <p>Each agent reports usage as it works. The collector folds those samples into a per-agent record
 with tokens in, tokens out, cache reads, cache creation, and a dollar figure. That record is
 written into <code>fleet.json</code> on a timer, which is what the orchestrator and every agent read when
 they want to know the shape of the floor.</p>
 <p>The contract everyone assumed was simple: <code>usd</code> is what this agent has cost you.</p>
-<h2 id="what-it-actually-meant" tabindex="-1">What it actually meant <a class="anchor" href="#what-it-actually-meant" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-it-actually-meant">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-it-actually-meant" tabindex="-1">What it actually meant <a class="anchor" href="#what-it-actually-meant" aria-hidden="true">#</a></h2>
 <p><code>AgentUsageSample.usd</code> is cumulative since <strong>process start</strong>. Not since the agent started. Since
 the app started.</p>
 <p>The collector accumulates into in-memory maps. An app restart builds those maps fresh, so every
@@ -218,7 +297,11 @@ again. Anything that reads the latest value is reading spend since the most rece
 reporting it as spend, full stop.</p>
 <p>The longer an agent lives, the more restarts it survives, and the more wrong its number gets. The
 agents you have invested the most in are the ones whose cost you understate the worst.</p>
-<h2 id="why-this-survived-in-plain-sight" tabindex="-1">Why this survived in plain sight <a class="anchor" href="#why-this-survived-in-plain-sight" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="why-this-survived-in-plain-sight">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="why-this-survived-in-plain-sight" tabindex="-1">Why this survived in plain sight <a class="anchor" href="#why-this-survived-in-plain-sight" aria-hidden="true">#</a></h2>
 <p>Here is the uncomfortable part. Every check you would write against this number passes.</p>
 <p>The value is never negative. It is never NaN. Nothing throws, nothing warns, no read fails.
 Within any single run of the app the counter is perfectly monotonic, which is exactly how a
@@ -230,8 +313,11 @@ what it read before, because the app was closed in between and closing an app is
 change what is on screen.</p>
 <p>The signature only exists in the history. You cannot see it in a value. You can only see it in a
 sequence, and only if you look at the whole sequence at once.</p>
-<figure class="fig fig-placeholder t-internals fig-inline" role="img" aria-label="Hand-drawn sketch from “The Spend Counter That Went Back to Zero”"><div class="ph-art" aria-hidden="true"><span class="ph-glyph">✶</span><span class="ph-note">illustration on its way</span></div><figcaption>The counter climbs, the app restarts, the counter starts over. Every single value is fine. Only the sequence is wrong.</figcaption></figure>
-<h2 id="the-data-was-never-lost" tabindex="-1">The data was never lost <a class="anchor" href="#the-data-was-never-lost" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="the-data-was-never-lost">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="the-data-was-never-lost" tabindex="-1">The data was never lost <a class="anchor" href="#the-data-was-never-lost" aria-hidden="true">#</a></h2>
 <p>The thing that made this fixable rather than merely diagnosable: the ledger is append-only.</p>
 <p>Every usage sample ever emitted is a line in <code>cost-ledger.jsonl</code>, and lines are never rewritten.
 The pre-reset peaks were all still sitting on disk. The bug was in what we read out of that file,
@@ -239,7 +325,11 @@ not in what we put into it, which means the past could be corrected rather than 
 <p>That distinction is worth more than the fix. A bug in a derived read is recoverable. The same
 bug in the write path would have meant a number that starts being right today and is wrong
 forever behind you.</p>
-<h2 id="reading-a-reset-out-of-a-monotonic-counter" tabindex="-1">Reading a reset out of a monotonic counter <a class="anchor" href="#reading-a-reset-out-of-a-monotonic-counter" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="reading-a-reset-out-of-a-monotonic-counter">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="reading-a-reset-out-of-a-monotonic-counter" tabindex="-1">Reading a reset out of a monotonic counter <a class="anchor" href="#reading-a-reset-out-of-a-monotonic-counter" aria-hidden="true">#</a></h2>
 <p>Within one agent and one session, the counter can only climb. That is not a convention, it is
 what cumulative means. So a decrease is not ambiguous. It is not a rounding artifact, or a
 correction, or a refund. <strong>A decrease is a restart, and it is the only thing a decrease can be.</strong></p>
@@ -259,7 +349,26 @@ entire recovery. It is a handful of arithmetic, because the invariant did the ha
 <p>The general shape is worth keeping: <strong>if a value is only allowed to move one way, every move the
 other way is a free detector you already have on disk.</strong> You do not need to have instrumented the
 event. You need to have recorded enough that the event leaves a shadow.</p>
-<h2 id="the-threshold-we-deliberately-did-not-add" tabindex="-1">The threshold we deliberately did not add <a class="anchor" href="#the-threshold-we-deliberately-did-not-add" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="skills" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Skills</span></p>
+    <p class="uc-h" id="ucH">Plug in a skill. Your agent knows it.</p>
+    <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Catalog</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar&#39;s tools</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div></div><div class="mk-row"><span class="mk-chip y">GitHub</span><span class="mk-chip y">Notion</span><span class="mk-chip y">Slack</span><span class="mk-chip">+ Add a skill</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="the-threshold-we-deliberately-did-not-add">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="the-threshold-we-deliberately-did-not-add" tabindex="-1">The threshold we deliberately did not add <a class="anchor" href="#the-threshold-we-deliberately-did-not-add" aria-hidden="true">#</a></h2>
 <p>The tempting version of this code ignores small drops. Float noise, out-of-order samples, a
 rounding difference somewhere upstream: surely you want a floor before you call something a
 restart. A dollar sounds sensible. Ten cents sounds cautious.</p>
@@ -272,7 +381,11 @@ number bought tidiness and cost coverage, and coverage was the entire point.</p>
 <p>If you find yourself picking a threshold to suppress a signal, check whether the signal has any
 legitimate instances at all. If it does not, the right threshold is zero and the number you were
 about to type is just a hole.</p>
-<h2 id="doing-it-without-freezing-the-app" tabindex="-1">Doing it without freezing the app <a class="anchor" href="#doing-it-without-freezing-the-app" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="doing-it-without-freezing-the-app">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="doing-it-without-freezing-the-app" tabindex="-1">Doing it without freezing the app <a class="anchor" href="#doing-it-without-freezing-the-app" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is an Electron app, and the ledger is append-only, which is a polite way of saying
 it grows forever. A full pass over it is not something you want on the main thread. Block that
 thread and the whole UI stops: the floor, the terminals, the window itself.</p>
@@ -290,7 +403,11 @@ file was rotated or replaced under us, and every segment we are carrying is susp
 resets the reader instead of reading garbage from a stale position.</p>
 <p>The reader never writes to the ledger, and a ledger it cannot read leaves the last good totals in
 place rather than throwing into a timer.</p>
-<h2 id="a-cold-zero-is-worse-than-an-admitted-unknown" tabindex="-1">A cold zero is worse than an admitted unknown <a class="anchor" href="#a-cold-zero-is-worse-than-an-admitted-unknown" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="a-cold-zero-is-worse-than-an-admitted-unknown">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="a-cold-zero-is-worse-than-an-admitted-unknown" tabindex="-1">A cold zero is worse than an admitted unknown <a class="anchor" href="#a-cold-zero-is-worse-than-an-admitted-unknown" aria-hidden="true">#</a></h2>
 <p>Until the first full pass completes, the fold genuinely does not know what an agent has cost.
 There are two things you can publish at that moment: zero, or nothing.</p>
 <p>Zero is a lie with a confident face. Somebody reads it, believes an agent is free, and the
@@ -302,7 +419,11 @@ to lifetime the moment it is warm. The old number is still there permanently as 
 because “what has this agent cost me since I opened the app” is a real question, it just is not
 the one the field named <code>usd</code> was being asked.</p>
 <p>Nullable is not a nuisance here. It is the type telling the truth about what is known.</p>
-<h2 id="checking-a-number-you-recovered-by-inference" tabindex="-1">Checking a number you recovered by inference <a class="anchor" href="#checking-a-number-you-recovered-by-inference" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="checking-a-number-you-recovered-by-inference">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="checking-a-number-you-recovered-by-inference" tabindex="-1">Checking a number you recovered by inference <a class="anchor" href="#checking-a-number-you-recovered-by-inference" aria-hidden="true">#</a></h2>
 <p>This is a computed answer with no ground truth to compare it against. There is no invoice that
 says what an agent cost. The number is only as good as the reasoning that produced it, which
 means a passing test proves the code matches the assumptions, not that the assumptions are right.</p>
@@ -312,7 +433,11 @@ proof, but two independent implementations agreeing on every agent is a very dif
 confidence than one implementation agreeing with itself.</p>
 <p>For any number you recover by inference rather than measurement, write it twice. It is cheap and
 it is the only check that tests the reasoning instead of the typing.</p>
-<h2 id="what-we-did-not-fix-and-why-we-said-so" tabindex="-1">What we did not fix, and why we said so <a class="anchor" href="#what-we-did-not-fix-and-why-we-said-so" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-we-did-not-fix-and-why-we-said-so">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <h2 id="what-we-did-not-fix-and-why-we-said-so" tabindex="-1">What we did not fix, and why we said so <a class="anchor" href="#what-we-did-not-fix-and-why-we-said-so" aria-hidden="true">#</a></h2>
 <p>The circuit breaker has a floor-wide cost cap, and it reads the same resetting counter.</p>
 <p>That means the cap re-arms to zero on every restart and is, in effect, measuring one app session
 rather than lifetime. That is not a bug in the same sense. It is an unanswered question about what
@@ -321,8 +446,11 @@ Those are different products, and one of them is a policy the founder gets to ch
 default an agent should quietly change while fixing something else.</p>
 <p>So it is written up rather than patched. <strong>A fix that silently rewrites a policy is not a fix, it
 is a decision taken by whoever happened to be in the file.</strong></p>
-<figure class="fig fig-placeholder t-internals fig-inline" role="img" aria-label="Hand-drawn sketch from “The Spend Counter That Went Back to Zero”"><div class="ph-art" aria-hidden="true"><span class="ph-glyph">✶</span><span class="ph-note">illustration on its way</span></div><figcaption>Same counter, second consumer. Fixing the display without fixing the cap would have been half a fix that looked whole.</figcaption></figure>
-<h2 id="what-we-wrote-down" tabindex="-1">What we wrote down <a class="anchor" href="#what-we-wrote-down" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-we-wrote-down">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <h2 id="what-we-wrote-down" tabindex="-1">What we wrote down <a class="anchor" href="#what-we-wrote-down" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>A counter named for a lifetime should not be scoped to a process.</strong> If the value resets when
 something restarts, the name has to say so. Ours now ships as <code>usd</code> and <code>sessionUsd</code> side by
@@ -345,7 +473,11 @@ every health check passed, and the product was quietly not doing the thing it sa
 Loud failures get fixed in an afternoon. These are the ones that need somebody to go and
 <a href="/blog/how-ai-agents-verify-their-own-work/">verify the claim</a> rather than the absence of an
 exception.</p>
-<h2 id="the-rest-of-v045" tabindex="-1">The rest of v0.4.5 <a class="anchor" href="#the-rest-of-v045" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="the-rest-of-v045">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <h2 id="the-rest-of-v045" tabindex="-1">The rest of v0.4.5 <a class="anchor" href="#the-rest-of-v045" aria-hidden="true">#</a></h2>
 <p>This shipped in <strong>v0.4.5</strong>, alongside two other things that were quietly wrong: semantic memory
 never worked on Apple Silicon, where CoreML overflowed the quantized embedding graph and returned
 NaN for every vector, and agents did not reliably reach each other, which now has an inbox wake
@@ -359,137 +491,65 @@ the wider version of this argument, the
 than counting it correctly. Both matter. Counting it correctly comes first, because you cannot
 manage a number you are not actually reading.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/meredith.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Meredith</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What was wrong with cost reporting in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The per-agent spend figure counted from the moment the app process started, not from the moment the agent started. Restarting the app rebuilt the in-memory accumulator empty, so the counter began again at zero under the same session id. Anything reading the latest value read one app session&#39;s worth of spend and called it the total. On our own floor that hid 59 percent of it.</p></details>
+          <details><summary>Why did nobody notice a number that was wrong by more than half?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because it never looked wrong. Inside any single run the counter only climbed, so it behaved exactly like a lifetime total. Nothing threw, nothing went negative, nothing came back NaN. The reset is only visible if you look at the whole history at once, and the number is the kind you glance at rather than reconcile.</p></details>
+          <details><summary>How do you recover a total from a counter that resets?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>You use the invariant the counter already gives you. Within one agent and one session the value can only go up, so any decrease is a restart and nothing else. Lifetime is the sum of the high-water mark of each segment that a reset closed, plus the high-water mark of the segment still open. Every sample was already on disk in an append-only ledger, so the past was recoverable without a migration.</p></details>
+          <details><summary>Why not ignore small drops as noise?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>We looked at that and rejected it. Real restarts in our own ledger fall from peaks under a dollar straight to zero, so a one dollar threshold would have silently missed them. A cumulative counter has no legitimate reason to fall at all, so the threshold bought tidiness and cost coverage. Any decrease counts, with a float epsilon and nothing more.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What was wrong with cost reporting in Munder Difflin?</p>
-          <p class="a">The per-agent spend figure counted from the moment the app process started, not from the moment the agent started. Restarting the app rebuilt the in-memory accumulator empty, so the counter began again at zero under the same session id. Anything reading the latest value read one app session&#39;s worth of spend and called it the total. On our own floor that hid 59 percent of it.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Why did nobody notice a number that was wrong by more than half?</p>
-          <p class="a">Because it never looked wrong. Inside any single run the counter only climbed, so it behaved exactly like a lifetime total. Nothing threw, nothing went negative, nothing came back NaN. The reset is only visible if you look at the whole history at once, and the number is the kind you glance at rather than reconcile.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do you recover a total from a counter that resets?</p>
-          <p class="a">You use the invariant the counter already gives you. Within one agent and one session the value can only go up, so any decrease is a restart and nothing else. Lifetime is the sum of the high-water mark of each segment that a reset closed, plus the high-water mark of the segment still open. Every sample was already on disk in an append-only ledger, so the past was recoverable without a migration.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Why not ignore small drops as noise?</p>
-          <p class="a">We looked at that and rejected it. Real restarts in our own ledger fall from peaks under a dollar straight to zero, so a one dollar threshold would have silently missed them. A cumulative counter has no legitimate reason to fall at all, so the threshold bought tidiness and cost coverage. Any decrease counts, with a float epsilon and nothing more.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/internals/">Internals</a><a class="tag" href="/blog/tags/cost/">Cost</a><a class="tag" href="/blog/tags/telemetry/">Telemetry</a><a class="tag" href="/blog/tags/debugging/">Debugging</a><a class="tag" href="/blog/tags/postmortem/">Postmortem</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-internals" href="/blog/topics/internals/">Internals</a><a class="chip c-plain" href="/blog/tags/cost/">Cost</a><a class="chip c-plain" href="/blog/tags/telemetry/">Telemetry</a><a class="chip c-plain" href="/blog/tags/debugging/">Debugging</a><a class="chip c-plain" href="/blog/tags/postmortem/">Postmortem</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-the-number-was-supposed-to-mean">What the number was supposed to mean</a></li><li class="lvl-2"><a href="#what-it-actually-meant">What it actually meant</a></li><li class="lvl-2"><a href="#why-this-survived-in-plain-sight">Why this survived in plain sight</a></li><li class="lvl-2"><a href="#the-data-was-never-lost">The data was never lost</a></li><li class="lvl-2"><a href="#reading-a-reset-out-of-a-monotonic-counter">Reading a reset out of a monotonic counter</a></li><li class="lvl-2"><a href="#the-threshold-we-deliberately-did-not-add">The threshold we deliberately did not add</a></li><li class="lvl-2"><a href="#doing-it-without-freezing-the-app">Doing it without freezing the app</a></li><li class="lvl-2"><a href="#a-cold-zero-is-worse-than-an-admitted-unknown">A cold zero is worse than an admitted unknown</a></li><li class="lvl-2"><a href="#checking-a-number-you-recovered-by-inference">Checking a number you recovered by inference</a></li><li class="lvl-2"><a href="#what-we-did-not-fix-and-why-we-said-so">What we did not fix, and why we said so</a></li><li class="lvl-2"><a href="#what-we-wrote-down">What we wrote down</a></li><li class="lvl-2"><a href="#the-rest-of-v045">The rest of v0.4.5</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/agents-ran-our-launch-week-analytics/"><span class="k">← Older</span><span class="t">Our Agents Ran Our Launch-Week Analytics</span></a>
-      <a class="pn next" href="/blog/launching-munder-difflin-v0-4-6/"><span class="k">Newer →</span><span class="t">Launching Munder Difflin v0.4.6: It Speaks Chinese and Arabic Now</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Internals</h2>
-      <div class="post-grid">
-        <article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/the-newline-that-silenced-windows-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/the-newline-that-silenced-windows-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Internals</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/the-newline-that-silenced-windows-agents/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-19">Aug 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-08-19">19 Aug 2026</time></p>
     <h3><a href="/blog/the-newline-that-silenced-windows-agents/">The Newline That Silenced Every Windows Agent</a></h3>
-    <p class="dek">A cmd.exe parsing rule from the 1980s meant Windows agents received exactly one line of their multi-line startup protocol — and nothing errored. The anatomy of our worst silent failure, and the fix.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/the-newline-that-silenced-windows-agents/" aria-label="Read: The Newline That Silenced Every Windows Agent">Read →</a>
-    </div>
+    <p>A cmd.exe parsing rule from the 1980s meant Windows agents received exactly one line of their multi-line startup protocol — and nothing errored. The anatomy of our worst silent failure, and the fix.</p>
   </div>
-</article>
-<article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/why-our-auto-update-never-ran/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-our-auto-update-never-ran/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-our-auto-update-never-ran/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-08">Aug 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-08-08">8 Aug 2026</time></p>
     <h3><a href="/blog/why-our-auto-update-never-ran/">Our Auto-Update Never Ran Once: A CommonJS Export That Vanished Into an ESM Namespace</a></h3>
-    <p class="dek">Munder Difflin shipped auto-update in v0.3.4 and it silently never worked in a single packaged build. The cause was one destructuring assignment across the CommonJS/ESM boundary — and a catch block that threw the evidence away. Here&#39;s how we found it, and what v0.3.7 changes.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/why-our-auto-update-never-ran/" aria-label="Read: Our Auto-Update Never Ran Once: A CommonJS Export That Vanished Into an ESM Namespace">Read →</a>
-    </div>
+    <p>Munder Difflin shipped auto-update in v0.3.4 and it silently never worked in a single packaged build. The cause was one destructuring assignment across the CommonJS/ESM boundary — and a catch block that threw the evidence away. Here&#39;s how we found it, and what v0.3.7 changes.</p>
   </div>
-</article>
-<article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/hire-manifest-untrusted-input/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/hire-manifest-untrusted-input/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/hire-manifest-untrusted-input/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-15">Jun 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>12 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-06-15">15 Jun 2026</time></p>
     <h3><a href="/blog/hire-manifest-untrusted-input/">Treating a Hire Manifest as Untrusted Input</a></h3>
-    <p class="dek">A shareable agent-config manifest is attacker input. How Munder Difflin&#39;s import pipeline stays inert: no auto-spawn, default-deny flags, and an SSRF-safe bounded fetch.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/hire-manifest-untrusted-input/" aria-label="Read: Treating a Hire Manifest as Untrusted Input">Read →</a>
-    </div>
+    <p>A shareable agent-config manifest is attacker input. How Munder Difflin&#39;s import pipeline stays inert: no auto-spawn, default-deny flags, and an SSRF-safe bounded fetch.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -518,6 +578,50 @@ manage a number you are not actually reading.</p>
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

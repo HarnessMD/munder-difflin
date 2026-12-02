@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -143,54 +144,133 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-guides">
-  <header class="post-head wrap">
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/guides/">Guides</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">How to Install Munder Difflin 0.5.10</li>
+      </ol>
     </nav>
-    <h1>How to Install Munder Difflin 0.5.10: A Beginner&#39;s Guide From Zero to a Working Office</h1>
+    <h1 id="post-title" class="long">How to Install Munder Difflin 0.5.10: A Beginner&#39;s Guide From Zero to a Working Office</h1>
     <p class="dek">Install Munder Difflin 0.5.10 on macOS, Windows or Linux: which AI engine to pick, the sign in, first open, the Cloud Office and a fix for each failure.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-06-05">Jun 5, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-06-05">5 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>17 min read</span>
-      <span class="tag kind">Guides</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a>
+      <a class="chip c-plain" href="/blog/tags/tutorial/">Tutorial</a>
+      <a class="chip c-plain" href="/blog/tags/non-technical/">Non-Technical</a>
     </div>
   </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a"><p>Download the app, install one AI engine and sign in to it. Open the app, sign in, and name your workspace and your orchestrator. It opens on <strong>Home</strong>: give him a first job. About twenty minutes. A Cloud Office keeps agents working while your computer sleeps.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-11-23">23 Nov 2026</time></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/hero.png" alt="Title card on white. Large ink type reads Install Munder Difflin 0.5.10 under the line From zero to a working office, with a Beginner's guide pill, beside a shelf going up on two brackets with a spirit level on it, a screwdriver, a hex key and two spare screws." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-the-short-version">What is the short version?</a></li>
+          <li><a href="#what-is-munder-difflin">What is Munder Difflin?</a></li>
+          <li><a href="#what-is-a-coding-agent-and-what-can-it-touch-on-your-computer">What is a coding agent, and what can it touch on your computer?</a></li>
+          <li><a href="#what-do-you-need-before-you-install">What do you need before you install?</a></li>
+          <li><a href="#how-do-you-download-and-install-munder-difflin">How do you download and install Munder Difflin?</a></li>
+          <li><a href="#which-ai-engine-should-you-pick">Which AI engine should you pick?</a></li>
+          <li><a href="#how-do-you-install-an-engine-and-sign-in">How do you install an engine and sign in?</a></li>
+          <li><a href="#what-happens-the-first-time-you-open-it">What happens the first time you open it?</a></li>
+          <li><a href="#what-do-you-do-in-your-first-ten-minutes">What do you do in your first ten minutes?</a></li>
+          <li><a href="#what-does-the-cloud-office-add">What does the Cloud Office add?</a></li>
+          <li><a href="#how-do-you-move-an-agent-to-the-cloud-office-and-back">How do you move an agent to the Cloud Office and back?</a></li>
+          <li><a href="#what-is-the-ide-button-for">What is the IDE button for?</a></li>
+          <li><a href="#what-can-you-add-after-setup">What can you add after setup?</a></li>
+          <li><a href="#what-do-you-do-when-an-install-fails">What do you do when an install fails?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>Download the app, install one AI engine and sign in to it. Open the app, sign in, and name your workspace and your orchestrator. It opens on <strong>Home</strong>: give him a first job. About twenty minutes. A Cloud Office keeps agents working while your computer sleeps.</p></div>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>15 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-the-short-version">What is the short version?</a></li>
+            <li><a href="#what-is-munder-difflin">What is Munder Difflin?</a></li>
+            <li><a href="#what-is-a-coding-agent-and-what-can-it-touch-on-your-computer">What is a coding agent, and what can it touch on your computer?</a></li>
+            <li><a href="#what-do-you-need-before-you-install">What do you need before you install?</a></li>
+            <li><a href="#how-do-you-download-and-install-munder-difflin">How do you download and install Munder Difflin?</a></li>
+            <li><a href="#which-ai-engine-should-you-pick">Which AI engine should you pick?</a></li>
+            <li><a href="#how-do-you-install-an-engine-and-sign-in">How do you install an engine and sign in?</a></li>
+            <li><a href="#what-happens-the-first-time-you-open-it">What happens the first time you open it?</a></li>
+            <li><a href="#what-do-you-do-in-your-first-ten-minutes">What do you do in your first ten minutes?</a></li>
+            <li><a href="#what-does-the-cloud-office-add">What does the Cloud Office add?</a></li>
+            <li><a href="#how-do-you-move-an-agent-to-the-cloud-office-and-back">How do you move an agent to the Cloud Office and back?</a></li>
+            <li><a href="#what-is-the-ide-button-for">What is the IDE button for?</a></li>
+            <li><a href="#what-can-you-add-after-setup">What can you add after setup?</a></li>
+            <li><a href="#what-do-you-do-when-an-install-fails">What do you do when an install fails?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/how-to-install-and-use-munder-difflin/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. Large ink type reads Install Munder Difflin 0.5.10 under the line From zero to a working office, with a Beginner&#39;s guide pill, beside a shelf going up on two brackets with a spirit level on it, a screwdriver, a hex key and two spare screws.">
+          </figure>
+        </div>
+
+        
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. This guide installs Munder Difflin 0.5.10 for someone who has never used an AI agent, and has a fix for every way setup can fail.</p>
-<h2 id="what-is-the-short-version" tabindex="-1">What is the short version? <a class="anchor" href="#what-is-the-short-version" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-the-short-version">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-the-short-version" tabindex="-1">What is the short version? <a class="anchor" href="#what-is-the-short-version" aria-hidden="true">#</a></h2>
 <p>Five steps, about twenty minutes. Each one links to its details below.</p>
 <ol>
 <li><a href="#how-do-you-download-and-install-munder-difflin">Download the app</a> and install it.</li>
@@ -199,11 +279,19 @@
 <li><a href="#what-happens-the-first-time-you-open-it">Open the app</a>, sign in, and name your workspace and orchestrator.</li>
 <li><a href="#what-do-you-do-in-your-first-ten-minutes">Give your orchestrator a first job</a> on <strong>Home</strong>, and watch.</li>
 </ol>
-<h2 id="what-is-munder-difflin" tabindex="-1">What is Munder Difflin? <a class="anchor" href="#what-is-munder-difflin" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-munder-difflin">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-is-munder-difflin" tabindex="-1">What is Munder Difflin? <a class="anchor" href="#what-is-munder-difflin" aria-hidden="true">#</a></h2>
 <p>In plain words, it is a small office of AI workers on your computer, for research, writing, email, analysis, code and the rest of your knowledge work. One of them is your orchestrator, the one you talk to. He is called Michael until you rename him. You give Michael a job, he splits it into pieces, hands the pieces to other agents and comes back to you only when something needs your decision.</p>
 <p>It is not a chatbot. You brief Michael, do something else, and come back to finished work.</p>
 <figure class="mg" data-scene="office"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/office.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An office seen from the front on white. One wide desk with a screen stands at the front, marked your orchestrator. Behind it, on a step marked other agents, are four smaller desks, each with its own screen. A slip marked your job lands on the front screen, is torn into three smaller slips, and each flies to a different desk at the back, where a progress bar starts to fill. Two of those desks finish with a tick. The third stops part way and sends back a slip marked needs your decision, which lands on the front screen. The fourth desk gets no slip, and its screen runs a bouncing screensaver. A filing cabinet and a water cooler stand at the sides."><figcaption>What Munder Difflin does: you brief one orchestrator, he hands the pieces to other agents, and only the decisions come back to you. Tap the front desk to send another job.</figcaption></figure>
-<h2 id="what-is-a-coding-agent-and-what-can-it-touch-on-your-computer" tabindex="-1">What is a coding agent, and what can it touch on your computer? <a class="anchor" href="#what-is-a-coding-agent-and-what-can-it-touch-on-your-computer" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-a-coding-agent-and-what-can-it-touch-on-your-computer">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="what-is-a-coding-agent-and-what-can-it-touch-on-your-computer" tabindex="-1">What is a coding agent, and what can it touch on your computer? <a class="anchor" href="#what-is-a-coding-agent-and-what-can-it-touch-on-your-computer" aria-hidden="true">#</a></h2>
 <p>A coding agent is an AI that acts instead of only answering. Ask a chatbot a question and you get text. Give a coding agent a job and it reads your files, writes new ones, runs commands and checks its own work, in a loop, until the job is done or it gets stuck. The job does not have to be code: a report or a sorted folder works the same way.</p>
 <p>Each agent runs through a program called an engine: Claude Code, Codex, Antigravity and the others in this guide. The engine does the thinking. Munder Difflin is the office around a team of them: tasks, memory, schedules, messages, and when to come and ask you.</p>
 <p>An engine runs with your own permissions. Anything you can do from your account, it can do: open files, change them, delete them, run software. That is why it is useful, and why you should be deliberate. Three things keep it sane:</p>
@@ -214,7 +302,11 @@
 </ol>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/autonomy-0510.webp" alt="Settings, Autonomy & Budgets in Munder Difflin 0.5.10, with sample data: Autonomy set to autonomous, Who can add agents set to me and Michael, Michael may add lasting agents set to me and Michael, and the circuit breaker on, with its three limit fields and Hard stop set to steer first." loading="lazy" decoding="async" /><figcaption>Settings, then Autonomy & Budgets in Munder Difflin 0.5.10, with sample data: how much agents do alone, who may add agents, and the circuit breaker.</figcaption></figure>
 <figure class="mg" data-scene="rooms"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/rooms.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. The floor plan of a house on white. Four pale rooms are each labelled as a folder: Documents, Photos, Projects and Downloads. Beside them is a hatched plot with a plus sign, labelled new empty folder. Its walls are drawn in and it becomes a fifth room, the only one drawn in colour. A small desk with a terminal on it drops into that room, a tag reading agent works here appears under it, and three new files appear beside it. The other rooms stay pale, and loose pages keep piling up in Downloads. Tapping a pale room colours it and moves a second desk in."><figcaption>For your first job, make a new empty folder and use that. The agent is not locked in there: it can reach anything your account can. Tap a room to give it another folder.</figcaption></figure>
-<h2 id="what-do-you-need-before-you-install" tabindex="-1">What do you need before you install? <a class="anchor" href="#what-do-you-need-before-you-install" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-need-before-you-install">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-do-you-need-before-you-install" tabindex="-1">What do you need before you install? <a class="anchor" href="#what-do-you-need-before-you-install" aria-hidden="true">#</a></h2>
 <p>Less than you would think. The app itself needs nothing else installed.</p>
 <ul>
 <li><strong>A computer.</strong> macOS on Apple silicon or Intel, 64 bit Windows, or a modern 64 bit Linux.</li>
@@ -223,7 +315,11 @@
 </ul>
 <p>Good to have, and you can add them after setup: git, and two small tools called <code>uv</code> and MemPalace that let agents search their memory by meaning. The app checks for these, and for Node, under <strong>Settings</strong>, then <strong>Prerequisites</strong>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/prerequisites-0510.webp" alt="Settings, Prerequisites in Munder Difflin 0.5.10, with sample data: under Agent engines, Claude Code and Codex are marked Found with their paths, Grok is marked Not found with its install command and a copy button, and Kimi Code is marked Found." loading="lazy" decoding="async" /><figcaption>Settings, then Prerequisites in Munder Difflin 0.5.10, with sample data: each engine shows Found or Not found, and a missing one shows the command that installs it.</figcaption></figure>
-<h2 id="how-do-you-download-and-install-munder-difflin" tabindex="-1">How do you download and install Munder Difflin? <a class="anchor" href="#how-do-you-download-and-install-munder-difflin" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-download-and-install-munder-difflin">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="how-do-you-download-and-install-munder-difflin" tabindex="-1">How do you download and install Munder Difflin? <a class="anchor" href="#how-do-you-download-and-install-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Get the file for your system from the <a href="https://harnessmd.com/download">download page</a>. It lists version 0.5.10, published 17 Nov 2026, as three files:</p>
 <ul>
 <li><strong>macOS, Apple silicon and Intel:</strong> <code>Munder-Difflin-0.5.10-mac-universal.dmg</code>, 355 MB, 17 Nov 2026. It is one universal file. Open it and drag Munder Difflin into Applications. If it will not open, see <a href="#what-do-you-do-when-an-install-fails">the fixes</a>.</li>
@@ -231,7 +327,11 @@
 <li><strong>Linux x86_64:</strong> <code>Munder-Difflin-0.5.10-linux-x86_64.AppImage</code>, 289 MB, 17 Nov 2026. Mark it as executable (<code>chmod +x</code> on the file), then run it.</li>
 </ul>
 <figure class="mg" data-scene="download"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/download.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A download page on white shows the address harnessmd.com/download and three buttons labelled macOS, Windows and Linux. A file hangs from a clip under each button: universal .dmg, setup .exe and .AppImage. Each button is pressed in turn and lets go of its file, which opens a parachute and floats down to a landing pad on the ground."><figcaption>One file per system for 0.5.10: a universal .dmg for macOS, a setup .exe for Windows and an .AppImage for Linux. Tap a button to drop its file again.</figcaption></figure>
-<h2 id="which-ai-engine-should-you-pick" tabindex="-1">Which AI engine should you pick? <a class="anchor" href="#which-ai-engine-should-you-pick" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="which-ai-engine-should-you-pick">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="which-ai-engine-should-you-pick" tabindex="-1">Which AI engine should you pick? <a class="anchor" href="#which-ai-engine-should-you-pick" aria-hidden="true">#</a></h2>
 <p>Munder Difflin does not include an AI. It drives one you install. <a href="https://harnessmd.com/">harnessmd.com</a> lists “Twelve engines” and “a custom command of your own” (22 Nov 2026), and you need exactly one to start. What you already pay for usually decides it.</p>
 <ul>
 <li><strong>You pay for Claude:</strong> use <strong>Claude Code</strong>. It is the app’s default engine.</li>
@@ -295,7 +395,26 @@
 </table>
 </div>
 <p>You can add more engines later and run several at once, with different agents on different engines. The <a href="/blog/how-to-install-gemini-cli/">Gemini CLI install guide</a> has that engine’s steps.</p>
-<h2 id="how-do-you-install-an-engine-and-sign-in" tabindex="-1">How do you install an engine and sign in? <a class="anchor" href="#how-do-you-install-an-engine-and-sign-in" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-install-an-engine-and-sign-in">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="how-do-you-install-an-engine-and-sign-in" tabindex="-1">How do you install an engine and sign in? <a class="anchor" href="#how-do-you-install-an-engine-and-sign-in" aria-hidden="true">#</a></h2>
 <p>Open a terminal and paste the lines for your engine one at a time, pressing Enter after each. A terminal is a plain text window for typing commands. On macOS press <code>Cmd+Space</code>, type <code>Terminal</code> and press Enter. On Windows press Start, type <code>PowerShell</code> and press Enter.</p>
 <p><strong>Claude Code</strong> (a Claude subscription). macOS and Linux:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://claude.ai/install.sh <span class="token operator">|</span> <span class="token function">bash</span></code></pre>
@@ -322,7 +441,11 @@ opencode auth login</code></pre>
 <h3 id="or-let-the-app-install-it" tabindex="-1">Or let the app install it <a class="anchor" href="#or-let-the-app-install-it" aria-hidden="true">#</a></h3>
 <p>You can skip the terminal. Setup marks every engine <strong>Installed</strong>, <strong>Installs on first start</strong> or <strong>Not installed</strong>. When you start an agent whose engine is missing, the app says so and offers an <strong>Install</strong> button. Nothing installs until you press it.</p>
 <p>The app picks the first install route that works on your computer, down to a manual one with a link to the docs. The sign in is still yours to finish, in that agent’s terminal.</p>
-<h2 id="what-happens-the-first-time-you-open-it" tabindex="-1">What happens the first time you open it? <a class="anchor" href="#what-happens-the-first-time-you-open-it" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-happens-the-first-time-you-open-it">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="what-happens-the-first-time-you-open-it" tabindex="-1">What happens the first time you open it? <a class="anchor" href="#what-happens-the-first-time-you-open-it" aria-hidden="true">#</a></h2>
 <p>Setup has four steps. The words in bold are the words on the screen.</p>
 <ol>
 <li><strong>How are you using Munder Difflin?</strong> Pick <strong>On my own</strong>, or <strong>With my team</strong> if someone sent you an invite code, and press <strong>Continue</strong>. Then comes <strong>Sign in to continue</strong>: press <strong>Open browser to sign in</strong>. The browser never opens by itself. Sign in there. The screen usually moves on by itself. If it does not, copy the code the browser shows, switch back to the app, paste it into <strong>Code from the browser</strong> and press <strong>Use this code</strong>. You see <strong>You are signed in</strong>; press <strong>Continue</strong>.</li>
@@ -342,19 +465,31 @@ opencode auth login</code></pre>
 <p>The app then opens on <strong>Home</strong>: your office’s floor, with one box under it for messages. Only your orchestrator starts with the app. Every other agent shows <strong>Sleeping</strong> until a message wakes it, and sleeps again after 60 minutes with nothing to do; you can change that time. To wake one yourself, press <strong>Wake</strong> on its screen or in its right click menu, or click its <strong>Sleeping</strong> label.</p>
 <p>A new install needs no project first. In the download page’s words: “The orchestrator makes a project folder inside your hive for each agent it starts, so there is no project to add first.”</p>
 <p>In the top bar, <strong>Usage limits</strong> shows the percent used for each engine you pick, amber from 80 percent; a click opens each vendor’s own windows and reset times. Next to it, the <strong>Theme</strong> button sets your floor’s look. It opens <strong>Simulation</strong>, which says “Simulations do not consume tokens.” The title bar switches between <strong>Classic</strong>, the plain office floor, and <strong>PRO</strong>, with Home and the other screens.</p>
-<h2 id="what-do-you-do-in-your-first-ten-minutes" tabindex="-1">What do you do in your first ten minutes? <a class="anchor" href="#what-do-you-do-in-your-first-ten-minutes" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-do-in-your-first-ten-minutes">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="what-do-you-do-in-your-first-ten-minutes" tabindex="-1">What do you do in your first ten minutes? <a class="anchor" href="#what-do-you-do-in-your-first-ten-minutes" aria-hidden="true">#</a></h2>
 <p>You are on Home, and only your orchestrator is awake. Type in the box under the floor, pick him as who it goes to, and send. Brief him the way you would brief a capable new hire: the outcome, the folder, and what done looks like.</p>
 <p>Weak: <em>“organise my files”</em></p>
 <p>Better: <em>“Look in my Documents/receipts folder. Sort every PDF into folders by year, using the date inside the document, not the file name. Tell me about any file you cannot read.”</em></p>
 <p>Your orchestrator decides whether he needs help, and starts it. A new agent appears at a desk, with a project folder of its own. Click any agent to open its terminal and watch it work.</p>
 <p>When that works, <a href="/blog/your-first-hour-with-munder-difflin/">your first hour</a> covers teams, schedules, Slack and the Pro screens. For ideas, <a href="/blog/ai-agent-use-cases-our-office/">every agent on our own floor</a> shows the jobs we give ours.</p>
-<h2 id="what-does-the-cloud-office-add" tabindex="-1">What does the Cloud Office add? <a class="anchor" href="#what-does-the-cloud-office-add" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-the-cloud-office-add">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <h2 id="what-does-the-cloud-office-add" tabindex="-1">What does the Cloud Office add? <a class="anchor" href="#what-does-the-cloud-office-add" aria-hidden="true">#</a></h2>
 <p>A Cloud Office is an office on its own machine in the cloud, with its own orchestrator. The office on your computer stops when the app closes or the laptop sleeps. A Cloud Office does not: its agents keep working day and night, while your computer sleeps or is closed.</p>
 <p>Little else changes for you. Its agents have the same screens: Inbox, Tasks, Terminal, History and the details panel. Mail both ways: you and your agents on this computer write to its agents, and they answer.</p>
 <figure class="mg" data-scene="cloud"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/cloud.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white laptop on the left closes its lid and a small lilac moon rises over it. On the right a sky blue cloud holds a mint card reading Cloud Office, where three yellow dots keep blinking as its agents work. A yellow arrow reading Mail both ways runs between them. Tapping the cloud shows soft white tags: Its own orchestrator, 2 vCPU, 4 GB memory, 100 GB disk and From $138 a month."><figcaption>A Cloud Office keeps working while your computer sleeps, with mail both ways. From $138 a month on Max at the launch price (pricing page, 22 Nov 2026). Tap the cloud to see what comes with it.</figcaption></figure>
 <p>Max is the plan with a Cloud Office. On the <a href="https://munderdiffl.in/pricing.html">pricing page</a> on 22 Nov 2026, Max costs “from $138 a month” at the launch price (“List price $148 a month”) and includes “Everything in Pro, with no token cap”, “A Cloud Office of your own: 2 vCPU, 4 GB memory, 100 GB disk” and “Its own orchestrator, in the cloud”. On Teams, the same page lists a “Cloud Office add on: $99 a seat a month”, for some or all seats (22 Nov 2026).</p>
 <p>To get one, compare the plans in <strong>Settings</strong>, then <strong>Billing</strong>. You buy Max on our website, then turn the office on from the app and switch to it at the top of the sidebar.</p>
-<h2 id="how-do-you-move-an-agent-to-the-cloud-office-and-back" tabindex="-1">How do you move an agent to the Cloud Office and back? <a class="anchor" href="#how-do-you-move-an-agent-to-the-cloud-office-and-back" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-move-an-agent-to-the-cloud-office-and-back">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <h2 id="how-do-you-move-an-agent-to-the-cloud-office-and-back" tabindex="-1">How do you move an agent to the Cloud Office and back? <a class="anchor" href="#how-do-you-move-an-agent-to-the-cloud-office-and-back" aria-hidden="true">#</a></h2>
 <p>With a Cloud Office, you drag the agent onto it in the sidebar and confirm in the sheet that opens. With an agent called Writer:</p>
 <ol>
 <li>Drag Writer’s row out of the <strong>Main Office</strong> by its middle. The dots handle under its avatar works too; it shows when <strong>Keep my agent order</strong> is on in <strong>Settings</strong>, <strong>General</strong>.</li>
@@ -368,7 +503,11 @@ opencode auth login</code></pre>
 <figure class="mg" data-scene="move"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/move.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A soft white sidebar shows two sections headed MAIN OFFICE and CLOUD OFFICE, with agent rows marked by lilac and sky dots. Under an ink pointer, the row reading Writer lifts out of the Main Office and its place fades. As it reaches the Cloud Office, the whole section turns soft yellow with a yellow outline and the line Drop to run Writer in Cloud Office. On the drop a white sheet slides in titled Run Writer in the Cloud Office, with a yellow tick reading Stop Writer in your Main Office, a group Comes with Writer listing Memory, skills and settings, a group Does not come listing The open conversation, Keys and Mail and tasks, and two buttons, Cancel and a yellow Move. Tapping the scene plays the way back: the Main Office lights up with Drop to bring Writer back to the Main Office, and the sheet title reads Run Writer in the Main Office."><figcaption>The drop opens the Run in sheet, and nothing moves until you press Move. Munder Difflin 0.5.10. Tap the scene to play the way back.</figcaption></figure>
 <p>The way back is the same drag in reverse: drag Writer’s Cloud Office row onto the <strong>Main Office</strong>, which reads <strong>Drop to bring Writer back to the Main Office</strong>. The sheet opens as <strong>Run Writer in the Main Office</strong>, and “Writer knows here what it learned there.”</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/shot-move.webp" alt="Two screenshots of Munder Difflin 0.5.10 side by side. Left: the Pro sidebar with the Main Office agents and a faded Pam row, and the Cloud Office section lit up yellow under the line Drop to run Pam in Cloud Office. Right: the sheet Run Pam in the Cloud Office, with Stop Pam in your Main Office ticked, the groups Comes with Pam, Does not come and Good to know, and the buttons Cancel and Move." loading="lazy" decoding="async" /><figcaption>The real screens in Munder Difflin 0.5.10, from a sample office: the Cloud Office lit up under a dragged row, and the Run in sheet the drop opens. The sample agent there is Pam; the folder and the repository are made up.</figcaption></figure>
-<h2 id="what-is-the-ide-button-for" tabindex="-1">What is the IDE button for? <a class="anchor" href="#what-is-the-ide-button-for" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-the-ide-button-for">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <h2 id="what-is-the-ide-button-for" tabindex="-1">What is the IDE button for? <a class="anchor" href="#what-is-the-ide-button-for" aria-hidden="true">#</a></h2>
 <p>Click an agent and press <strong>IDE</strong> in its panel. The button opens a code editor on that agent’s working folder, inside the app. Use it to see what an agent just did without leaving the office.</p>
 <ul>
 <li>Open, edit and save any file, or make a <strong>New file</strong>.</li>
@@ -378,7 +517,11 @@ opencode auth login</code></pre>
 </ul>
 <p>It is the quickest way to check an agent’s work. Ask for a report, open the IDE and read the report in preview next to the files it describes.</p>
 <figure class="mg" data-scene="ide"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/ide.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A light code editor window on white. Its title bar holds a button reading IDE and the words an agent's working folder. Under it are three tabs, Changes, History and Compare, and a switch reading code, split and preview. A file list runs down the left side with a New file button at the bottom, and one file is selected. The code pane shows the file as grey bars, one bar per line. Two new lines type themselves in at the bottom, and a yellow dot marks the selected file as changed. The Changes tab lights up and the two new lines are marked in green. The switch then slides to split, and a formatted preview with a heading and a bullet list opens beside the code. It slides to preview, where the preview fills the pane, and back to split. The scroll bar handle is tiny, because the file is long."><figcaption>The IDE button opens an editor on an agent's working folder: edit and save files, see Changes, History and Compare, and preview Markdown as code, split or preview. Tap the switch to change the view.</figcaption></figure>
-<h2 id="what-can-you-add-after-setup" tabindex="-1">What can you add after setup? <a class="anchor" href="#what-can-you-add-after-setup" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-you-add-after-setup">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/meredith.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Meredith</span></p>
+          <h2 id="what-can-you-add-after-setup" tabindex="-1">What can you add after setup? <a class="anchor" href="#what-can-you-add-after-setup" aria-hidden="true">#</a></h2>
 <p>Almost everything. Setup asks for the minimum, and the rest lives in <strong>Settings</strong> and <strong>Integrations</strong>.</p>
 <ul>
 <li><strong>Prerequisites</strong> shows whether each engine and helper tool is installed.</li>
@@ -387,7 +530,11 @@ opencode auth login</code></pre>
 <li><strong>Memory &amp; Knowledge</strong> covers what agents remember. Search by meaning needs <code>uv</code> and MemPalace.</li>
 </ul>
 <p>In Pro, the <strong>Integrations</strong> row in the sidebar puts Slack, webhooks, the apps your agents use and your keys in one place, each with a plain status and the last 50 things that happened. Nothing saves until you press <strong>Save</strong>. OpenCode, Crush, Pi and Qwen take a key, which goes in Integrations, under Keys and secrets; Claude Code and Codex use their own sign in. The <a href="/blog/connect-slack-to-munder-difflin/">Slack guide</a> walks through Slack.</p>
-<h2 id="what-do-you-do-when-an-install-fails" tabindex="-1">What do you do when an install fails? <a class="anchor" href="#what-do-you-do-when-an-install-fails" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-do-when-an-install-fails">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>14</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/creed.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Creed</span></p>
+          <h2 id="what-do-you-do-when-an-install-fails" tabindex="-1">What do you do when an install fails? <a class="anchor" href="#what-do-you-do-when-an-install-fails" aria-hidden="true">#</a></h2>
 <p>Read the message first. The app says what is wrong in a sentence, and most screens carry the button that fixes it.</p>
 <div class="table-scroll">
 <table>
@@ -451,147 +598,67 @@ opencode auth login</code></pre>
 </ul>
 <link rel="stylesheet" href="/blog/assets/media/how-to-install-and-use-munder-difflin/motion.css"><script defer src="/blog/assets/media/how-to-install-and-use-munder-difflin/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>15</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/kelly.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kelly</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Do I need to know how to code to install Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. You type two or three commands, to install an AI engine and sign in to it, and you can copy and paste them. If you skip that, the app offers to install a missing engine the first time an agent starts. You still sign in to the engine yourself.</p></details>
+          <details><summary>Do I need an account?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The first launch asks you to sign in through your browser, on the free version as well. The browser does not open by itself: press Open browser to sign in and sign in there. The screen usually moves on by itself; if it does not, paste the code the browser shows you into the app.</p></details>
+          <details><summary>Which operating systems does Munder Difflin 0.5.10 run on?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>macOS, Windows and Linux. The download page lists three files for 0.5.10, published 17 Nov 2026: one universal .dmg for Apple silicon and Intel Macs, a setup .exe for 64 bit Windows and an .AppImage for 64 bit Linux.</p></details>
+          <details><summary>Can these agents really change files on my computer?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, and that is the point, so understand it before you start. An agent starts in the folder you give it and can read files, write files and run commands. It is not locked in there: it can reach anything your account can. Start with a new empty folder and watch what the agents do before you point one at anything you care about.</p></details>
+          <details><summary>Is the free version a separate download from Pro?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. There is one installer for every plan. Free gives you Pro features up to a monthly allowance of tokens, and Pro has no token cap. Compare Free, Pro, Max and Teams in Settings, Billing.</p></details>
+          <details><summary>Do my agents keep working when my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a Cloud Office, yes. The office on your computer stops when the app closes or the laptop sleeps. A Cloud Office runs on its own machine in the cloud, with its own orchestrator, so its agents keep working day and night. It comes with Max, or as an add on for Teams seats.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Do I need to know how to code to install Munder Difflin?</p>
-          <p class="a">No. You type two or three commands, to install an AI engine and sign in to it, and you can copy and paste them. If you skip that, the app offers to install a missing engine the first time an agent starts. You still sign in to the engine yourself.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Do I need an account?</p>
-          <p class="a">Yes. The first launch asks you to sign in through your browser, on the free version as well. The browser does not open by itself: press Open browser to sign in and sign in there. The screen usually moves on by itself; if it does not, paste the code the browser shows you into the app.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Which operating systems does Munder Difflin 0.5.10 run on?</p>
-          <p class="a">macOS, Windows and Linux. The download page lists three files for 0.5.10, published 17 Nov 2026: one universal .dmg for Apple silicon and Intel Macs, a setup .exe for 64 bit Windows and an .AppImage for 64 bit Linux.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can these agents really change files on my computer?</p>
-          <p class="a">Yes, and that is the point, so understand it before you start. An agent starts in the folder you give it and can read files, write files and run commands. It is not locked in there: it can reach anything your account can. Start with a new empty folder and watch what the agents do before you point one at anything you care about.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is the free version a separate download from Pro?</p>
-          <p class="a">No. There is one installer for every plan. Free gives you Pro features up to a monthly allowance of tokens, and Pro has no token cap. Compare Free, Pro, Max and Teams in Settings, Billing.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Do my agents keep working when my computer is off?</p>
-          <p class="a">In a Cloud Office, yes. The office on your computer stops when the app closes or the laptop sleeps. A Cloud Office runs on its own machine in the cloud, with its own orchestrator, so its agents keep working day and night. It comes with Max, or as an add on for Teams seats.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/guides/">Guides</a><a class="tag" href="/blog/tags/getting-started/">Getting Started</a><a class="tag" href="/blog/tags/tutorial/">Tutorial</a><a class="tag" href="/blog/tags/non-technical/">Non-Technical</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a><a class="chip c-plain" href="/blog/tags/tutorial/">Tutorial</a><a class="chip c-plain" href="/blog/tags/non-technical/">Non-Technical</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-the-short-version">What is the short version?</a></li><li class="lvl-2"><a href="#what-is-munder-difflin">What is Munder Difflin?</a></li><li class="lvl-2"><a href="#what-is-a-coding-agent-and-what-can-it-touch-on-your-computer">What is a coding agent, and what can it touch on your computer?</a></li><li class="lvl-2"><a href="#what-do-you-need-before-you-install">What do you need before you install?</a></li><li class="lvl-2"><a href="#how-do-you-download-and-install-munder-difflin">How do you download and install Munder Difflin?</a></li><li class="lvl-2"><a href="#which-ai-engine-should-you-pick">Which AI engine should you pick?</a></li><li class="lvl-2"><a href="#how-do-you-install-an-engine-and-sign-in">How do you install an engine and sign in?</a></li><li class="lvl-3"><a href="#or-let-the-app-install-it">Or let the app install it</a></li><li class="lvl-2"><a href="#what-happens-the-first-time-you-open-it">What happens the first time you open it?</a></li><li class="lvl-2"><a href="#what-do-you-do-in-your-first-ten-minutes">What do you do in your first ten minutes?</a></li><li class="lvl-2"><a href="#what-does-the-cloud-office-add">What does the Cloud Office add?</a></li><li class="lvl-2"><a href="#how-do-you-move-an-agent-to-the-cloud-office-and-back">How do you move an agent to the Cloud Office and back?</a></li><li class="lvl-2"><a href="#what-is-the-ide-button-for">What is the IDE button for?</a></li><li class="lvl-2"><a href="#what-can-you-add-after-setup">What can you add after setup?</a></li><li class="lvl-2"><a href="#what-do-you-do-when-an-install-fails">What do you do when an install fails?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/mcp-security-tool-poisoning/"><span class="k">← Older</span><span class="t">MCP Tool Poisoning: How to Secure the Model Context Protocol</span></a>
-      <a class="pn next" href="/blog/generative-engine-optimization-techniques/"><span class="k">Newer →</span><span class="t">Generative Engine Optimization: The Techniques the Research Backs</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Guides</h2>
-      <div class="post-grid">
-        <article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-label="Read: How to Edit Video With Claude Code Using an FFmpeg Skill">Read →</a>
-    </div>
+    <p>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gemini-api-file-slicing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/gemini-api-file-slicing/">Gemini API File Slicing: Read Only the Part of a File You Need</a></h3>
-    <p class="dek">Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gemini-api-file-slicing/" aria-label="Read: Gemini API File Slicing: Read Only the Part of a File You Need">Read →</a>
-    </div>
+    <p>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/llama-cpp-amd-gpu/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
     <h3><a href="/blog/llama-cpp-amd-gpu/">How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</a></h3>
-    <p class="dek">Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/llama-cpp-amd-gpu/" aria-label="Read: How to Run llama.cpp on AMD GPUs: ROCm or Vulkan">Read →</a>
-    </div>
+    <p>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -620,6 +687,50 @@ opencode auth login</code></pre>
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

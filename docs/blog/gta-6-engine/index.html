@@ -54,8 +54,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,54 +142,107 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">GTA 6 Engine</li>
+      </ol>
     </nav>
-    <h1>GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE</h1>
+    <h1 id="post-title">GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE</h1>
     <p class="dek">GTA 6 runs on RAGE, Rockstar&#39;s in house engine, per GamesRadar and TechRadar. No version is published. Plus frame budgets, streaming and engine trade offs.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-19">19 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/internals/">Internals</a>
+      <a class="chip c-plain" href="/blog/tags/guides/">Guides</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/gta-6-engine/hero.png" alt="Title card on white: a yellow pill reading Concepts at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 engine in large ink type with a short yellow underline, the line What powers it, and what developers can learn in muted text, and on the right a blueprint of a simple abstract engine block drafting itself line by line with a title block reading RAGE (reported)." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-engine-does-gta-6-use">What engine does GTA 6 use?</a></li>
+          <li><a href="#what-is-an-in-house-engine-and-why-keep-one">What is an in house engine, and why keep one?</a></li>
+          <li><a href="#what-has-rage-shipped-before">What has RAGE shipped before?</a></li>
+          <li><a href="#what-does-30-fps-mean-in-milliseconds">What does 30 fps mean in milliseconds?</a></li>
+          <li><a href="#how-does-open-world-streaming-work">How does open world streaming work?</a></li>
+          <li><a href="#how-big-is-the-gta-6-developer-team">How big is the GTA 6 developer team?</a></li>
+          <li><a href="#build-something-while-it-installs">Build something while it installs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>GTA 6 runs on RAGE, Rockstar’s own in house engine, as GamesRadar and TechRadar report. Rockstar has not named the engine or a version on any page we read. “RAGE 9” is a rumour, and no primary source says Unreal. Checked 19 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-engine-does-gta-6-use">What engine does GTA 6 use?</a></li>
+            <li><a href="#what-is-an-in-house-engine-and-why-keep-one">What is an in house engine, and why keep one?</a></li>
+            <li><a href="#what-has-rage-shipped-before">What has RAGE shipped before?</a></li>
+            <li><a href="#what-does-30-fps-mean-in-milliseconds">What does 30 fps mean in milliseconds?</a></li>
+            <li><a href="#how-does-open-world-streaming-work">How does open world streaming work?</a></li>
+            <li><a href="#how-big-is-the-gta-6-developer-team">How big is the GTA 6 developer team?</a></li>
+            <li><a href="#build-something-while-it-installs">Build something while it installs</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/gta-6-engine/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white: a yellow pill reading Concepts at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 engine in large ink type with a short yellow underline, the line What powers it, and what developers can learn in muted text, and on the right a blueprint of a simple abstract engine block drafting itself line by line with a title block reading RAGE (reported).">
+          </figure>
+        </div>
+
+        <p>GTA 6 runs on RAGE, Rockstar’s own in house engine, as GamesRadar and TechRadar report. Rockstar has not named the engine or a version on any page we read. “RAGE 9” is a rumour, and no primary source says Unreal. Checked 19 Nov 2026.</p>
 <p>Grand Theft Auto VI arrives today on PS5 and Xbox Series X|S, per <a href="https://www.rockstargames.com/newswire/article/517572321a549a/watch-the-grand-theft-auto-vi-launch-trailer">Rockstar’s launch trailer post</a>. Rockstar’s <a href="https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now">10 Nov 2026 Newswire post</a> says the game “has been fully developed from the ground up” for current consoles. That line names no engine and no version. For the money side of launch week, see <a href="/blog/make-money-with-gta-6/">our GTA 6 hub</a>.</p>
-<h2 id="what-engine-does-gta-6-use" tabindex="-1">What engine does GTA 6 use? <a class="anchor" href="#what-engine-does-gta-6-use" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-engine-does-gta-6-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-engine-does-gta-6-use" tabindex="-1">What engine does GTA 6 use? <a class="anchor" href="#what-engine-does-gta-6-use" aria-hidden="true">#</a></h2>
 <p>GTA 6 uses RAGE, the Rockstar Advanced Game Engine, per GamesRadar and TechRadar. <a href="https://www.gamesradar.com/games/grand-theft-auto/after-18-years-gta-6-might-finally-fix-a-graphical-bug-thats-plagued-rockstars-games-since-grand-theft-auto-4/">GamesRadar wrote on 16 Oct 2026</a> about “the underlying RAGE engine that’s been powering Rockstar’s games since the GTA 4 days”. How much changed is where reports split.</p>
 <div class="table-scroll">
 <table>
@@ -230,164 +284,127 @@
 </div>
 <p><a href="https://www.rockstargames.com/careers/openings">Rockstar’s openings page</a> listed 16 roles when we read it today, and none names RAGE. The version is not published, so the revision is unknown, whatever a thumbnail says.</p>
 <figure class="mg" data-scene="titleblock"><img src="/blog/assets/media/gta-6-engine/titleblock.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Blue lines draft a drawing title block on white, one row at a time: Engine: RAGE (reported); Named by Rockstar: no; Version: not published; RAGE 9: rumour; Unreal: no source. A stamp lands last reading Revision: unknown. Tapping the block erases it and drafts it again."><figcaption>GamesRadar and TechRadar report RAGE in 2026; Rockstar has not named a version. Checked 19 Nov 2026.</figcaption></figure>
-<h2 id="what-is-an-in-house-engine-and-why-keep-one" tabindex="-1">What is an in house engine, and why keep one? <a class="anchor" href="#what-is-an-in-house-engine-and-why-keep-one" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-an-in-house-engine-and-why-keep-one">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-is-an-in-house-engine-and-why-keep-one" tabindex="-1">What is an in house engine, and why keep one? <a class="anchor" href="#what-is-an-in-house-engine-and-why-keep-one" aria-hidden="true">#</a></h2>
 <p>An in house engine is one a studio writes and owns instead of licensing, so every system can be shaped around one kind of game. Rockstar’s <a href="https://web.archive.org/web/20260430180337/https://job-boards.greenhouse.io/rockstargames/jobs/7639773003">archived Engine Programmer listing</a> (Carlsbad, California, archived 30 Apr 2026) describes its engine team as “a global group of generalist programmers with a keen focus on lower-level systems and squeezing the most out of the underlying hardware”. It says the team is responsible for core technology “such as memory management, streaming game data efficiently, population systems, LOD, scene management, scripting engine, and more.”</p>
 <p>The bill recurs. When CD Projekt RED <a href="https://www.gamedeveloper.com/press-release/new-witcher-saga-announced">moved to Unreal Engine 5 in March 2022</a>, its CTO said: “in the past, we spent a lot of resources and energy to evolve and adapt REDengine with every subsequent game release.”</p>
 <p>Our view: own the engine when you ship the same shape of product again and again and can fund a team that does nothing else. License one when you need to ship this year. A homemade web framework is the same trade: total control, and every bug is yours forever.</p>
-<h2 id="what-has-rage-shipped-before" tabindex="-1">What has RAGE shipped before? <a class="anchor" href="#what-has-rage-shipped-before" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-has-rage-shipped-before">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="what-has-rage-shipped-before" tabindex="-1">What has RAGE shipped before? <a class="anchor" href="#what-has-rage-shipped-before" aria-hidden="true">#</a></h2>
 <p>RAGE has shipped GTA IV, GTA V and the Red Dead Redemption games, per GamesRadar. Its <a href="https://www.gamesradar.com/games/grand-theft-auto/gta-6-is-taking-so-long-that-rockstar-has-probably-rebuilt-the-entirety-of-the-rage-engine-former-gta-5-and-la-noire-dev-says-ill-be-amazed-if-they-didnt/">3 Apr 2026 piece</a> says the engine “made its debut in Rockstar Games Presents Table Tennis back in 2006, before being used for every console Rockstar title released since (barring LA Noire)”. Yes, the tech under a Vice City crime epic started out serving ping pong balls.</p>
 <p>The lineage shows in its bugs. GamesRadar’s 16 Oct piece names GTA 4, GTA 5 and the Red Dead Redemption games as sharing an animation stutter: “Both character animations and camera movements are sometimes unevenly paced”. Per GamesRadar, Digital Foundry saw it in every GTA 6 trailer until the launch trailer, which was “completely clear of any apparent animation stutter”. For “engine vs GTA 5”, we think that is the clearest public difference so far: timing, not pixels.</p>
-<h2 id="what-does-30-fps-mean-in-milliseconds" tabindex="-1">What does 30 fps mean in milliseconds? <a class="anchor" href="#what-does-30-fps-mean-in-milliseconds" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-30-fps-mean-in-milliseconds">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-does-30-fps-mean-in-milliseconds" tabindex="-1">What does 30 fps mean in milliseconds? <a class="anchor" href="#what-does-30-fps-mean-in-milliseconds" aria-hidden="true">#</a></h2>
 <p>At 30 fps every frame gets 33.3 ms; at 60 fps it gets 16.7 ms. That is arithmetic: 1,000 ms divided by 30, or by 60. Rockstar’s 10 Nov post says GTA 6 is “targeting 30 frames per second while pushing both platforms to their absolute limits”. The PS5 Pro adds “improved clarity through PlayStation Spectral Super Resolution (PSSR) and ray-traced shadows only available on PlayStation 5 Pro.”</p>
 <p>Streaming, simulation, animation and rendering all share those 33.3 ms. At 60 fps the same work gets half the time. The stutter story is the lesson: an average is not a budget. Frames of 25, 25 and 50 ms average 33.3 ms, and you notice the 50. Our view: budget for the worst frame, and measure frame time, not frames per second.</p>
 <figure class="mg" data-scene="budget"><img src="/blog/assets/media/gta-6-engine/budget.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A blue dimension line drafts across the sheet and is labelled 33.3 ms at 30 fps; tick marks split it into Streaming, Simulation, Animation and Rendering. A second line half as long drafts below, labelled 16.7 ms at 60 fps, and a note lands last: same work, half the time. Tapping the sheet swaps which line drafts first."><figcaption>Rockstar, 10 Nov 2026: targeting 30 frames per second. 1,000 ms divided by 30 is 33.3 ms; divided by 60 it is 16.7 ms.</figcaption></figure>
-<h2 id="how-does-open-world-streaming-work" tabindex="-1">How does open world streaming work? <a class="anchor" href="#how-does-open-world-streaming-work" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-open-world-streaming-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="how-does-open-world-streaming-work" tabindex="-1">How does open world streaming work? <a class="anchor" href="#how-does-open-world-streaming-work" aria-hidden="true">#</a></h2>
 <p>Open world streaming loads the world in pieces around the player and drops what is far away, so a map bigger than memory still fits. Nearby cells are loaded at full detail, distant ones at low detail as simpler models (LOD, level of detail), and cells behind you are unloaded. In this simple model, behind you there is nothing. Rockstar’s listing asks for “Experience working on open-world, population, and/or streaming systems”.</p>
 <p>For a talk you can open, Sucker Punch’s <a href="https://gdcvault.com/play/1027205/Zen-of-Streaming-Building-and">GDC 2021 session “Zen of Streaming”</a> says Ghost of Tsushima “is ~15x larger than previous Sucker Punch games and won praise from users for its fast load times and compact patch sizes”. It covers “the tradeoffs encountered in switching to a fine-grained streaming model”.</p>
 <p>Web developers do a small version already: lazy loading, code splitting, virtual lists. Same rule: load what is on screen, prefetch what is next, drop what is gone.</p>
 <figure class="mg" data-scene="streaming"><img src="/blog/assets/media/gta-6-engine/streaming.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A wireframe grid of plain square blocks drafts in blue; a small dot moves across it, blocks near the dot fill with detail lines labelled Loaded, blocks further out stay as outlines labelled Low detail, and blocks behind the dot erase, labelled Unloaded. A note lands last: behind you, nothing. Tapping the grid moves the dot to a new spot."><figcaption>Rockstar's archived Engine Programmer listing (30 Apr 2026) names streaming game data, LOD and scene management as core engine work.</figcaption></figure>
-<h2 id="how-big-is-the-gta-6-developer-team" tabindex="-1">How big is the GTA 6 developer team? <a class="anchor" href="#how-big-is-the-gta-6-developer-team" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-big-is-the-gta-6-developer-team">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-big-is-the-gta-6-developer-team" tabindex="-1">How big is the GTA 6 developer team? <a class="anchor" href="#how-big-is-the-gta-6-developer-team" aria-hidden="true">#</a></h2>
 <p>Rockstar has not published a GTA 6 headcount on any page we read. Its <a href="https://www.rockstargames.com/careers">careers site</a> lists 13 offices, from Rockstar North to Rockstar India, without saying which worked on the game. We leave the number out rather than guess.</p>
-<h2 id="build-something-while-it-installs" tabindex="-1">Build something while it installs <a class="anchor" href="#build-something-while-it-installs" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="build-something-while-it-installs">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="build-something-while-it-installs" tabindex="-1">Build something while it installs <a class="anchor" href="#build-something-while-it-installs" aria-hidden="true">#</a></h2>
 <p>If launch week makes you want to build, try a <a href="/blog/gta-6-tracker/">GTA 6 tracker run by agents</a>, or see <a href="/blog/gta-6-for-ai-agents/">the GTA 6 style city we drew for our own agents</a>. We make <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Start with <a href="/blog/your-first-hour-with-munder-difflin/">your first hour</a>. Next in this set: <a href="/blog/gta-6-map/">the GTA 6 map and how big Leonida is</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/gta-6-engine/motion.css"><script defer src="/blog/assets/media/gta-6-engine/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Does GTA 6 use Unreal Engine?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No primary source says so. GamesRadar and TechRadar report that GTA 6 runs on RAGE, Rockstar&#39;s in house engine, and we found no Rockstar page that names Unreal. Rockstar has not named the engine itself on the pages we read on 19 Nov 2026.</p></details>
+          <details><summary>Is GTA 6 on RAGE 9?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Treat &quot;RAGE 9&quot; as a rumour. No Rockstar page or job listing we read uses that name or any version number. GamesRadar&#39;s 7 Apr 2026 report, citing a Kotaku source, describes the engine as an expansion of what Rockstar built for Red Dead Redemption 2 and GTA 5.</p></details>
+          <details><summary>Why does GTA 6 run at 30 fps?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Rockstar&#39;s 10 Nov 2026 post says the game is &quot;targeting 30 frames per second while pushing both platforms to their absolute limits&quot;. At 30 fps each frame gets 33.3 ms. At 60 fps it would get 16.7 ms, half the time for the same world.</p></details>
+          <details><summary>How is the GTA 6 engine different from GTA 5&#39;s?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Rockstar has not published a list. The clearest public sign is frame pacing: GamesRadar reported on 16 Oct 2026 that Digital Foundry found the launch trailer clear of the animation stutter seen in GTA 4, GTA 5 and the Red Dead Redemption games. On PS5 Pro, Rockstar names PSSR and ray traced shadows.</p></details>
+          <details><summary>How many people made GTA 6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Rockstar has not published a headcount on any page we read. Its careers site lists 13 offices but does not say which of them worked on GTA 6, so we leave the number out.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Does GTA 6 use Unreal Engine?</p>
-          <p class="a">No primary source says so. GamesRadar and TechRadar report that GTA 6 runs on RAGE, Rockstar&#39;s in house engine, and we found no Rockstar page that names Unreal. Rockstar has not named the engine itself on the pages we read on 19 Nov 2026.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is GTA 6 on RAGE 9?</p>
-          <p class="a">Treat &quot;RAGE 9&quot; as a rumour. No Rockstar page or job listing we read uses that name or any version number. GamesRadar&#39;s 7 Apr 2026 report, citing a Kotaku source, describes the engine as an expansion of what Rockstar built for Red Dead Redemption 2 and GTA 5.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Why does GTA 6 run at 30 fps?</p>
-          <p class="a">Rockstar&#39;s 10 Nov 2026 post says the game is &quot;targeting 30 frames per second while pushing both platforms to their absolute limits&quot;. At 30 fps each frame gets 33.3 ms. At 60 fps it would get 16.7 ms, half the time for the same world.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How is the GTA 6 engine different from GTA 5&#39;s?</p>
-          <p class="a">Rockstar has not published a list. The clearest public sign is frame pacing: GamesRadar reported on 16 Oct 2026 that Digital Foundry found the launch trailer clear of the animation stutter seen in GTA 4, GTA 5 and the Red Dead Redemption games. On PS5 Pro, Rockstar names PSSR and ray traced shadows.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How many people made GTA 6?</p>
-          <p class="a">Rockstar has not published a headcount on any page we read. Its careers site lists 13 offices but does not say which of them worked on GTA 6, so we leave the number out.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/internals/">Internals</a><a class="tag" href="/blog/tags/guides/">Guides</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/internals/">Internals</a><a class="chip c-plain" href="/blog/tags/guides/">Guides</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-engine-does-gta-6-use">What engine does GTA 6 use?</a></li><li class="lvl-2"><a href="#what-is-an-in-house-engine-and-why-keep-one">What is an in house engine, and why keep one?</a></li><li class="lvl-2"><a href="#what-has-rage-shipped-before">What has RAGE shipped before?</a></li><li class="lvl-2"><a href="#what-does-30-fps-mean-in-milliseconds">What does 30 fps mean in milliseconds?</a></li><li class="lvl-2"><a href="#how-does-open-world-streaming-work">How does open world streaming work?</a></li><li class="lvl-2"><a href="#how-big-is-the-gta-6-developer-team">How big is the GTA 6 developer team?</a></li><li class="lvl-2"><a href="#build-something-while-it-installs">Build something while it installs</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/gta-6-for-ai-agents/"><span class="k">← Older</span><span class="t">I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6</span></a>
-      <a class="pn next" href="/blog/gta-6-editions-price/"><span class="k">Newer →</span><span class="t">GTA 6 Editions and Price: Every Edition in Dollars, Pounds and Rupees</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-amazon-ergo/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/what-is-amazon-ergo/">What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</a></h3>
-    <p class="dek">Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-amazon-ergo/" aria-label="Read: What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model">Read →</a>
-    </div>
+    <p>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/why-anthropic-delayed-its-next-model/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/why-anthropic-delayed-its-next-model/">Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</a></h3>
-    <p class="dek">Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/why-anthropic-delayed-its-next-model/" aria-label="Read: Why Anthropic Delayed Its Next Model: We Must Pace the Frontier">Read →</a>
-    </div>
+    <p>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -416,6 +433,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>
