@@ -12,14 +12,7 @@ eleventyComputed:
   canonicalUrl: "{{ site.origin }}/blog/topics/{{ cat.slug }}/"
 ---
 {% block content %}
-<header class="page-head wrap">
-  <nav class="crumbs" aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);display:flex;gap:8px;">
-    <a href="{{ '/' | u }}" style="color:var(--ink-dim)">Blog</a><span>/</span>
-    <a href="{{ '/topics/' | u }}" style="color:var(--ink-dim)">Topics</a>
-  </nav>
-  <p class="eyebrow">Topic</p>
-  <h1>{{ "AI tools" if cat.slug == "ai-tools" else cat.name }}</h1>
-  {%- set blurbs = {
+{%- set blurbs = {
     "guides": "Step-by-step walkthroughs you can follow today — install the app, meet your clone, hire agents on any of ten engines, and leave real work running overnight.",
     "use-cases": "Real workflows the hive actually runs — writing this blog, reviewing PRs, mining launch feedback, shipping releases — each one a recipe you can point at your own work.",
     "internals": "How the machine actually works: postmortems, architecture decisions, and the bugs we document instead of burying.",
@@ -31,6 +24,17 @@ eleventyComputed:
     "ai-tools": "Step by step guides to everyday AI tools, written for people who are not developers: what each tool does, what you need, every step, and what it gets wrong. Every fact is checked against the maker's own pages. Newest first.",
     "story": "Launches, releases, and the occasional confession — the running diary of building this thing in the open."
   } -%}
+
+{% if theme.corkboard %}
+{% include "corkboard/topic.njk" %}
+{% else %}
+<header class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);display:flex;gap:8px;">
+    <a href="{{ '/' | u }}" style="color:var(--ink-dim)">Blog</a><span>/</span>
+    <a href="{{ '/topics/' | u }}" style="color:var(--ink-dim)">Topics</a>
+  </nav>
+  <p class="eyebrow">Topic</p>
+  <h1>{{ "AI tools" if cat.slug == "ai-tools" else cat.name }}</h1>
   <p class="lead">{{ blurbs[cat.slug] or (cat.posts.length ~ " post" ~ ("s" if cat.posts.length != 1) ~ " in this cluster.") }}</p>
 
   <div class="filters" role="navigation" aria-label="Topics">
@@ -46,4 +50,5 @@ eleventyComputed:
     {% for p in cat.posts %}{% include "card.njk" %}{% endfor %}
   </div>
 </section>
+{% endif %}
 {% endblock %}
