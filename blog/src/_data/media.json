@@ -7460,5 +7460,60 @@
       "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-teams, 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-munder-difflin-to-ai-with-mcp": {
+    "inline": {},
+    "title": "Connect Your AI to Your Munder Difflin Office With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-ai-with-mcp/hero.png",
+      "alt": "Pixel drawing. Four app cards, Claude, ChatGPT, Grok and Gemini, joined by dotted lines into one MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-ai-with-mcp, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-claude": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Claude With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-claude/hero.png",
+      "alt": "Pixel drawing. A Claude chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-claude, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-chatgpt": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to ChatGPT With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-chatgpt/hero.png",
+      "alt": "Pixel drawing. A ChatGPT chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-chatgpt, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-grok": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Grok With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-grok/hero.png",
+      "alt": "Pixel drawing. A Grok chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-grok, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-gemini": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Gemini With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-gemini/hero.png",
+      "alt": "Pixel drawing. A Gemini chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-gemini, 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
