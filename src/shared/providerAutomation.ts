@@ -225,17 +225,31 @@ export function formatLaunchTimestamp(now: Date = new Date()): string {
 }
 
 /**
- * Build a distinguishable Remote Control session name by appending the local launch
- * timestamp (e.g. Picard-10-31-1120). Single token with no spaces.
+ * Build a distinguishable Remote Control session name by combining floor name,
+ * orchestrator/agent name, and the local launch timestamp (e.g. Floor-1_Picard_10-31-1120).
+ * Single token with no spaces so it passes safely as a CLI flag and /remote-control argument.
  */
-export function buildRemoteControlSessionName(baseName?: string, now: Date = new Date()): string {
-  const label = (baseName || '')
-    .trim()
-    .replace(/[^A-Za-z0-9._-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+export function buildRemoteControlSessionName(
+  baseName?: string,
+  now: Date = new Date(),
+  floorName?: string
+): string {
+  const sanitize = (val: string) =>
+    val
+      .trim()
+      .replace(/[^A-Za-z0-9._-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const agentLabel = sanitize(baseName || '');
+  const floorLabel = floorName ? sanitize(floorName) : '';
   const ts = formatLaunchTimestamp(now);
-  if (!label) return ts;
-  return `${label}-${ts}`;
+
+  const prefix = floorLabel && agentLabel
+    ? `${floorLabel}_${agentLabel}`
+    : (floorLabel || agentLabel);
+
+  if (!prefix) return ts;
+  return `${prefix}_${ts}`;
 }
 
 /** Claude exposes remote control as a slash command; Codex uses its daemon and

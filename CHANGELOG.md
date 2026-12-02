@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### v0.8.0
+
+- **Reopening resumes every floor.** When saved floors are reopened at launch, the main floor
+  resumes its workspace too instead of stopping on the harness config picker.
+- **Remote Control names use the floor's name.** The orchestrator's session is named after the floor
+  (e.g. `HOA_Kirk_…`, `Beloved_Kirk_…`), falling back to `Floor-N` when the floor has no name.
+- **Second launch explains itself.** Starting the app while it is already running shows an
+  "already running" notice instead of closing silently. Hire links still hand off quietly.
+
 ### v0.7.0: floors rework
 
 - **Every floor in one viewer.** The Building Tower (`Ctrl+B`) lists all floors stacked, each with

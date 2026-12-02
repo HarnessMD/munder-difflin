@@ -83,6 +83,11 @@ export function App() {
     try {
       if (new URLSearchParams(window.location.search).has('floor') && window.cth?.harnessHomeSync?.()) return true;
     } catch { /* fall through to the picker */ }
+    // When the app is resuming a multi-floor session (saved floors were reopened), the
+    // primary floor resumes its workspace too instead of stopping on the picker.
+    try {
+      if (window.cth?.floorsResumedSync?.() && window.cth?.harnessHomeSync?.()) return true;
+    } catch { /* fall through to the picker */ }
     return false;
   });
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -183,8 +188,23 @@ export function App() {
     return () => clearTimeout(t);
   }, [floorNote]);
 
-  // Global hotkeys for Building Tower (Ctrl+B / Cmd+B) and New Floor (Ctrl+Shift+N / Cmd+Shift+N)
+  // Global hotkeys for Building Tower (Ctrl+B / Cmd+B), New Floor (Ctrl+Shift+N / Cmd+Shift+N),
+  // and agent switching (Ctrl+[ / Ctrl+] or Alt+Left / Alt+Right)
   useEffect(() => {
+    const cycleAgent = (dir: number) => {
+      const curAgents = useStore.getState().agents;
+      if (curAgents.length <= 1) return;
+      const curSelected = useStore.getState().selectedId;
+      const curIdx = curAgents.findIndex((a) => a.id === curSelected);
+      const nextIdx = (curIdx + dir + curAgents.length) % curAgents.length;
+      useStore.getState().select(curAgents[nextIdx].id);
+    };
+
+    const onCycleEvent = (e: Event) => {
+      const dir = (e as CustomEvent<{ dir?: number }>).detail?.dir ?? 1;
+      cycleAgent(dir);
+    };
+
     const onKey = (e: KeyboardEvent) => {
       const isMeta = e.ctrlKey || e.metaKey;
       if (isMeta && !e.shiftKey && e.key.toLowerCase() === 'b') {
@@ -193,10 +213,21 @@ export function App() {
       } else if (isMeta && e.shiftKey && e.key.toLowerCase() === 'n') {
         e.preventDefault();
         setNewFloorOpen(true);
+      } else if (
+        (e.ctrlKey && !e.metaKey && (e.key === '[' || e.key === ']')) ||
+        (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))
+      ) {
+        e.preventDefault();
+        const dir = (e.key === ']' || e.key === 'ArrowRight') ? 1 : -1;
+        cycleAgent(dir);
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('cth:cycle-agent', onCycleEvent);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('cth:cycle-agent', onCycleEvent);
+    };
   }, []);
 
   // Deep link into Settings from anywhere in the tree. Settings' open state is

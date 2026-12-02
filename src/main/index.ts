@@ -498,6 +498,9 @@ interface FloorRuntime {
 
 const floorsByWcId = new Map<number, FloorRuntime>();
 let restoringFloors = false;
+/** True once startup reopened at least one saved secondary floor. The primary floor
+ *  then resumes its own workspace too instead of showing the launch-time hive picker. */
+let floorsResumedAtStartup = false;
 let activeFloorWcId = 0;
 
 function resizeFloorViews(win: BrowserWindow): void {
@@ -2943,9 +2946,13 @@ function appWindowIconPath(): string {
 }
 
 const gotInstanceLock = app.requestSingleInstanceLock();
+/** A second launch that only carries a hire link hands it to the running copy silently;
+ *  any other second launch explains why nothing opened (see the whenReady guard). */
+const secondInstanceIsDeepLink = process.argv.some((a) => a.startsWith('munderdifflin://'));
 if (!gotInstanceLock) {
   allowQuit = true;
-  app.quit();
+  // Quit at once for a hand-off; otherwise wait for readiness to show the notice first.
+  if (secondInstanceIsDeepLink) app.quit();
 } else {
   app.on('second-instance', (_evt, argv) => {
     if (mainWindow) {
@@ -3378,6 +3385,7 @@ function restoreOpenFloors(): void {
           name: floorAliasFor(resolved), squad: 'empty', theme,
           layoutId: theme ? savedFloorLayout(resolved, theme) : null,
         });
+        floorsResumedAtStartup = true;
       } catch (error) {
         console.warn(`[floors] Could not restore ${home}:`, error);
       }
@@ -3800,7 +3808,8 @@ async function spawnAgentCore(opts: AgentSpawnOptions, owner: Electron.WebConten
     if (!args.includes('--remote-control-session-name-prefix')) {
       const explicitLabel = typeof opts.remoteControlSessionName === 'string' ? opts.remoteControlSessionName.trim() : '';
       const baseLabel = opts.hive.name || opts.hive.id || '';
-      const label = explicitLabel || buildRemoteControlSessionName(baseLabel);
+      const floorTag = fl ? (floorAliasFor(activeHome) || `Floor-${fl.floorNumber}`) : undefined;
+      const label = explicitLabel || buildRemoteControlSessionName(baseLabel, new Date(), floorTag);
       if (label) {
         args.push('--remote-control-session-name-prefix', label);
         resolvedRcSessionName = label;
@@ -4584,6 +4593,9 @@ ipcMain.on('config:homeSync', (evt) => {
   }
   evt.returnValue = readConfig().harnessHome ?? null;
 });
+ipcMain.on('floors:resumedSync', (evt) => {
+  evt.returnValue = floorsResumedAtStartup;
+});
 ipcMain.handle('roster:read', (evt) => {
   const fl = floorForWebContents(evt.sender);
   return (fl?.roster ?? roster).read();
@@ -5245,10 +5257,14 @@ ipcMain.handle('floors:stopAll', (evt) => {
 // only then does the harness tear down. See closingTime.ts for the protocol.
 const closingTime = new ClosingTimeController(
   hive,
-  // Roster source: agents with a live PTY right now (ptyToAgent is pruned on
-  // every teardown). The registry alone would include ghost workers from
-  // sessions that ended with a hard quit — never archived, never able to ACK.
-  () => [...new Set(ptyToAgent.values())],
+  // Roster source: agents with a live PTY right now across all open floors
+  () => {
+    const liveIds = new Set(ptyToAgent.values());
+    for (const rt of floorsByWcId.values()) {
+      for (const id of rt.ptyToAgent.values()) liveIds.add(id);
+    }
+    return [...liveIds];
+  },
   () => liveWebContents(),
   () => teardownAndQuit(),
   // #7C.2 steering — the graceful interrupt that reaches deeply busy agents
@@ -5256,8 +5272,31 @@ const closingTime = new ClosingTimeController(
   control
 );
 hive.setRoutedObserver((msg, targets) => closingTime.onRouted(msg, targets));
-ipcMain.handle('app:startClosingTime', () => closingTime.start());
-ipcMain.handle('app:cancelClosingTime', () => closingTime.cancel());
+// Hook routed observers for all secondary floors so their ACKs/COMPLETE are also observed
+function hookFloorClosingTime(rt: FloorRuntime): void {
+  rt.hive.setRoutedObserver((msg, targets) => closingTime.onRouted(msg, targets));
+}
+ipcMain.handle('app:startClosingTime', () => {
+  for (const rt of floorsByWcId.values()) {
+    if (!rt.isPrimary) hookFloorClosingTime(rt);
+  }
+  return closingTime.start();
+});
+ipcMain.handle('app:cancelClosingTime', () => {
+  closingTime.cancel();
+  for (const rt of floorsByWcId.values()) {
+    if (!rt.isPrimary) {
+      try {
+        rt.hive.send({
+          to: 'orchestrator',
+          act: 'inform',
+          subject: 'CLOSING TIME CANCELLED',
+          body: 'The human cancelled the shutdown — disregard the closing-time protocol and resume normal operation.'
+        }, 'human');
+      } catch { /* best-effort */ }
+    }
+  }
+});
 
 // ─── IPC: full reset (wipe data + config, relaunch into onboarding) ──────────
 ipcMain.handle('app:resetAll', () => {
@@ -6932,7 +6971,21 @@ app.whenReady().then(() => {
   if (!gotInstanceLock) {
     // The earlier app.quit() can run before Electron is ready and be ignored.
     // Quit again here, after readiness, without creating a window or restoring floors.
-    app.quit();
+    // A plain second launch used to vanish without a word (the running copy only came
+    // to the front), which reads as "the app won't start", e.g. after rebuilding.
+    if (secondInstanceIsDeepLink) {
+      app.quit();
+      return;
+    }
+    void dialog.showMessageBox({
+      type: 'warning',
+      title: 'Agent Stage is already running',
+      message: 'Agent Stage is already running',
+      detail: 'Only one copy can run at a time, so this one will close. The open copy has been brought to the front.\n\n'
+        + 'If you just rebuilt or reinstalled, close the running copy first (File → ' + (process.platform === 'darwin' ? 'Quit' : 'Exit') + '), then start again.',
+      buttons: ['OK'],
+      noLink: true
+    }).finally(() => app.quit());
     return;
   }
   if (process.platform === 'darwin' && !app.isPackaged) {

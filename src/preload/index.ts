@@ -1480,6 +1480,10 @@ const api = {
   harnessHomeSync: (): string | null => {
     try { return ipcRenderer.sendSync('config:homeSync') ?? null; } catch { return null; }
   },
+  /** Whether this launch reopened saved secondary floors (a multi-floor resume). */
+  floorsResumedSync: (): boolean => {
+    try { return ipcRenderer.sendSync('floors:resumedSync') === true; } catch { return false; }
+  },
   /** Mirror the roster to disk. Debounced by the caller; main keeps the previous
    *  contents as a backup and refuses a first write that would empty a full file. */
   rosterWrite: (snap: RosterSnapshot): Promise<{ ok: boolean; skipped?: string; error?: string }> =>

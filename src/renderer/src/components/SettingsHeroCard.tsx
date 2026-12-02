@@ -31,7 +31,6 @@ import { manualDownloadUrl, pendingVersion, reduceStatus, type UpdateStatus } fr
 
 const GITHUB_REPO_URL = 'https://github.com/jdell64/agent-stage';
 const FOUNDERS_WALL_URL = 'https://github.com/jdell64/agent-stage';
-const DISCORD_URL = 'https://github.com/jdell64/agent-stage';
 
 export function SettingsHeroCard() {
   const { t } = useTranslation();
@@ -165,11 +164,6 @@ export function SettingsHeroCard() {
           <PixelButton variant="secondary" size="sm" onClick={() => void window.cth.openExternal(GITHUB_REPO_URL)}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               ⭐ {t('settingsHero.starOnGitHub')}
-            </span>
-          </PixelButton>
-          <PixelButton variant="secondary" size="sm" onClick={() => void window.cth.openExternal(DISCORD_URL)}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              💬 {t('settingsHero.joinDiscord')}
             </span>
           </PixelButton>
           <PixelButton

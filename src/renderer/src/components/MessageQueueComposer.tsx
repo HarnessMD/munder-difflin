@@ -39,6 +39,18 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
   const releaseQueuedMessage = useStore((s) => s.releaseQueuedMessage);
   const clearQueue = useStore((s) => s.clearQueue);
 
+  const [minimized, setMinimized] = useState<boolean>(() => {
+    return localStorage.getItem('cth-queue-minimized') === 'true';
+  });
+
+  const toggleMinimized = () => {
+    setMinimized((prev) => {
+      const next = !prev;
+      localStorage.setItem('cth-queue-minimized', String(next));
+      return next;
+    });
+  };
+
   // Draft lives in the store, keyed by agent — switching agents remounts this
   // component, and component-local state would silently eat the typed text.
   const text = useStore((s) => s.drafts[agent.id] ?? '');
@@ -257,7 +269,7 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
             }}
           >{block === 'picker' ? t('queueComposer.closePicker') : t('queueComposer.recoverPrompt')}</button>
         )}
-        {queue.length > 1 && (
+        {queue.length > 1 && !minimized && (
           <button
             onClick={() => clearQueue(agent.id)}
             title={t('queueComposer.clearAllTitle')}
@@ -269,125 +281,139 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
             }}
           >{t('queueComposer.clearAll')}</button>
         )}
+        <span style={{ marginLeft: (queue.length > 1 && !minimized) ? 4 : 'auto', flexShrink: 0 }}>
+          <PixelButton
+            variant="ghost"
+            size="sm"
+            onClick={toggleMinimized}
+            title={minimized ? t('queueComposer.expandQueue', { defaultValue: 'Expand Queue' }) : t('queueComposer.minimizeQueue', { defaultValue: 'Minimize Queue (Maximize Terminal)' })}
+          >
+            <Icon name={minimized ? 'expand' : 'minimize'} />
+          </PixelButton>
+        </span>
       </div>
 
-      {/* Pending list */}
-      {queue.length > 0 && (
-        <div style={{
-          display: 'flex', flexDirection: 'column', gap: 4,
-          maxHeight: 280, overflowY: 'auto'
-        }}>
-          {queue.map((m, i) => (
-            <QueuedMessageRow
-              key={m.id}
-              index={i}
-              message={m}
-              paused={deliveryPaused}
-              onSendNow={() => releaseQueuedMessage(agent.id, m.id)}
-              onRemove={() => removeQueuedMessage(agent.id, m.id)}
-            />
-          ))}
-        </div>
-      )}
+      {!minimized && (
+        <>
+          {/* Pending list */}
+          {queue.length > 0 && (
+            <div style={{
+              display: 'flex', flexDirection: 'column', gap: 4,
+              maxHeight: 280, overflowY: 'auto'
+            }}>
+              {queue.map((m, i) => (
+                <QueuedMessageRow
+                  key={m.id}
+                  index={i}
+                  message={m}
+                  paused={deliveryPaused}
+                  onSendNow={() => releaseQueuedMessage(agent.id, m.id)}
+                  onRemove={() => removeQueuedMessage(agent.id, m.id)}
+                />
+              ))}
+            </div>
+          )}
 
-      {/* Free Flow recording / transcription status (entry point A) */}
-      {ffHint && (
-        <span style={{
-          fontSize: 12, lineHeight: '16px',
-          color: ff.error && !(ffMine && ff.status !== 'idle') ? 'var(--cth-coral)' : 'var(--cth-ink-500)',
-          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
-        }}>{ffHint}</span>
-      )}
+          {/* Free Flow recording / transcription status (entry point A) */}
+          {ffHint && (
+            <span style={{
+              fontSize: 12, lineHeight: '16px',
+              color: ff.error && !(ffMine && ff.status !== 'idle') ? 'var(--cth-coral)' : 'var(--cth-ink-500)',
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+            }}>{ffHint}</span>
+          )}
 
-      {/* Attached files/images — chips with a remove 'x', above the textarea. */}
-      {attachments.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-          {attachments.map((a) => (
-            <span
-              key={a.path}
-              title={a.path}
+          {/* Attached files/images — chips with a remove 'x', above the textarea. */}
+          {attachments.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+              {attachments.map((a) => (
+                <span
+                  key={a.path}
+                  title={a.path}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                    maxWidth: '100%',
+                    padding: '2px 4px 2px 6px',
+                    background: 'var(--cth-cream-200)',
+                    boxShadow: 'inset 0 0 0 1px var(--cth-ink-100)',
+                    fontFamily: 'var(--cth-font-mono)', fontSize: 12, lineHeight: '16px',
+                    color: 'var(--cth-ink-900)'
+                  }}
+                >
+                  <Icon name="folder" />
+                  <span style={{
+                    overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 180
+                  }}>{a.name}</span>
+                  <button
+                    onClick={() => removeAttachment(a.path)}
+                    title={t('queueComposer.removeAttachment')}
+                    style={{
+                      flexShrink: 0, border: 'none', background: 'transparent', cursor: 'pointer',
+                      color: 'var(--cth-ink-500)', padding: 0,
+                      display: 'inline-flex', alignItems: 'center'
+                    }}
+                  >
+                    <Icon name="x" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Composer — full-width input above a single tidy control bar (cc-ui-polish),
+              with file/image attachment chips + paste-to-attach (rich-composer). */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <textarea
+              dir={rtl ? 'auto' : undefined}
+              className="cth-input"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={onKey}
+              onPaste={onPaste}
+              rows={5}
+              placeholder={idle ? t('queueComposer.messagePlaceholder', { name: agent.name }) : t('queueComposer.busyPlaceholder', { name: agent.name })}
               style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4,
-                maxWidth: '100%',
-                padding: '2px 4px 2px 6px',
-                background: 'var(--cth-cream-200)',
-                boxShadow: 'inset 0 0 0 1px var(--cth-ink-100)',
-                fontFamily: 'var(--cth-font-mono)', fontSize: 12, lineHeight: '16px',
-                color: 'var(--cth-ink-900)'
+                width: '100%',
+                resize: 'vertical',
+                // Track the terminal's zoom (Cmd +/- or the terminal's own zoom
+                // buttons) instead of a hardcoded 13px. On a large display the
+                // terminal text scaled up while this box stayed tiny; box height is
+                // derived from the same size so the visible line count is stable.
+                minHeight: composerLineHeight * 5 + 14,
+                maxHeight: composerLineHeight * 18,
+                padding: '6px 8px',
+                background: 'var(--cth-paper-100)',
+                border: 'none',
+                // Border lives in .cth-input so :focus can change it — an inline
+                // boxShadow here would outrank the stylesheet and the focus state
+                // would silently never apply.
+                fontFamily: 'var(--cth-font-mono)',
+                fontSize: composerFontSize, lineHeight: `${composerLineHeight}px`,
+                color: 'var(--cth-ink-900)',
+                outline: 'none',
+                boxSizing: 'border-box'
               }}
-            >
-              <Icon name="folder" />
-              <span style={{
-                overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 180
-              }}>{a.name}</span>
-              <button
-                onClick={() => removeAttachment(a.path)}
-                title={t('queueComposer.removeAttachment')}
-                style={{
-                  flexShrink: 0, border: 'none', background: 'transparent', cursor: 'pointer',
-                  color: 'var(--cth-ink-500)', padding: 0,
-                  display: 'inline-flex', alignItems: 'center'
-                }}
-              >
-                <Icon name="x" />
-              </button>
-            </span>
-          ))}
-        </div>
+            />
+            {/* Control bar: Attach + voice + Send aligned right. flexWrap so a
+                narrow sidebar wraps the buttons onto a second row instead of
+                pushing Send off-screen. */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, rowGap: 6, flexWrap: 'wrap', minWidth: 0 }}>
+              <span style={{ flex: 1 }} />
+              <PixelButton variant="secondary" size="sm" onClick={pickFiles}>
+                <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+                  <Icon name="plus" /> {t('queueComposer.files')}
+                </span>
+              </PixelButton>
+              {freeflowEnabled && <FreeFlowButton agentId={agent.id} hasGroqKey={hasGroqKey} />}
+              <PixelButton variant="primary" size="sm" onClick={queueIt} disabled={!canSend}>
+                <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+                  {t('commandBar.send')} <Icon name="arrow-right" />
+                </span>
+              </PixelButton>
+            </div>
+          </div>
+        </>
       )}
-
-      {/* Composer — full-width input above a single tidy control bar (cc-ui-polish),
-          with file/image attachment chips + paste-to-attach (rich-composer). */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <textarea
-          dir={rtl ? 'auto' : undefined}
-          className="cth-input"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={onKey}
-          onPaste={onPaste}
-          rows={5}
-          placeholder={idle ? t('queueComposer.messagePlaceholder', { name: agent.name }) : t('queueComposer.busyPlaceholder', { name: agent.name })}
-          style={{
-            width: '100%',
-            resize: 'vertical',
-            // Track the terminal's zoom (Cmd +/- or the terminal's own zoom
-            // buttons) instead of a hardcoded 13px. On a large display the
-            // terminal text scaled up while this box stayed tiny; box height is
-            // derived from the same size so the visible line count is stable.
-            minHeight: composerLineHeight * 5 + 14,
-            maxHeight: composerLineHeight * 18,
-            padding: '6px 8px',
-            background: 'var(--cth-paper-100)',
-            border: 'none',
-            // Border lives in .cth-input so :focus can change it — an inline
-            // boxShadow here would outrank the stylesheet and the focus state
-            // would silently never apply.
-            fontFamily: 'var(--cth-font-mono)',
-            fontSize: composerFontSize, lineHeight: `${composerLineHeight}px`,
-            color: 'var(--cth-ink-900)',
-            outline: 'none',
-            boxSizing: 'border-box'
-          }}
-        />
-        {/* Control bar: Attach + voice + Send aligned right. flexWrap so a
-            narrow sidebar wraps the buttons onto a second row instead of
-            pushing Send off-screen. */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, rowGap: 6, flexWrap: 'wrap', minWidth: 0 }}>
-          <span style={{ flex: 1 }} />
-          <PixelButton variant="secondary" size="sm" onClick={pickFiles}>
-            <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-              <Icon name="plus" /> {t('queueComposer.files')}
-            </span>
-          </PixelButton>
-          {freeflowEnabled && <FreeFlowButton agentId={agent.id} hasGroqKey={hasGroqKey} />}
-          <PixelButton variant="primary" size="sm" onClick={queueIt} disabled={!canSend}>
-            <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-              {t('commandBar.send')} <Icon name="arrow-right" />
-            </span>
-          </PixelButton>
-        </div>
-      </div>
     </div>
   );
 }

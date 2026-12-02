@@ -11,13 +11,19 @@
  */
 import type { CmdGroup } from './claudeCommands';
 
+/** Strip any existing -s or --sandbox flag from a Codex command line so arguments don't duplicate. */
+export function stripCodexSandboxFlags(command: string): string {
+  return command
+    .replace(/(?:^|\s)(?:-s|--sandbox)(?:=|\s+)\S+/g, ' ')
+    .replace(/(?:^|\s)(?:--dangerously-bypass-approvals-and-sandbox)(?=\s|$)/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 /** Add/remove the explicit full-access sandbox flag without touching other
  * launch arguments. This is intentionally opt-in; callers must pass `true`. */
 export function setCodexFullAccess(command: string, enabled: boolean): string {
-  const stripped = command
-    .replace(/(?:^|\s)-s\s+danger-full-access(?=\s|$)/g, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
+  const stripped = stripCodexSandboxFlags(command);
   return enabled ? `${stripped} -s danger-full-access`.trim() : stripped;
 }
 

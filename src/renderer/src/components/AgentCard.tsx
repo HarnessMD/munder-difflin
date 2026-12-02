@@ -242,7 +242,8 @@ export function AgentCard({
               style={{
                 fontSize: 11, lineHeight: '14px',
                 color: 'var(--cth-ink-500)',
-                whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+                whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                cursor: 'pointer'
               }}
             >{infoLine}</div>
 
@@ -259,14 +260,12 @@ export function AgentCard({
                   display: 'flex', alignItems: 'center', gap: 6,
                   minWidth: 0, overflow: 'hidden'
                 }}
-                onClick={(e) => e.stopPropagation()}
               >
                 <RealtimeVoiceToggle />
                 <CostHud compact />
               </div>
             ) : (
               <div
-                onClick={(e) => e.stopPropagation()}
                 style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, minHeight: 14 }}
               >
                 {noteFirstLine ? (
@@ -275,10 +274,11 @@ export function AgentCard({
                     style={{
                       flex: 1, minWidth: 0, fontSize: 10.5, lineHeight: '14px',
                       color: 'var(--cth-ink-500)', fontStyle: 'italic',
-                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                      cursor: 'pointer'
                     }}
                   >{noteFirstLine}</span>
-                ) : <span style={{ flex: 1 }} />}
+                ) : <span style={{ flex: 1, cursor: 'pointer' }} />}
                 {onEditNote && (
                   <span
                     role="button"

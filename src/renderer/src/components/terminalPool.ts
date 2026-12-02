@@ -304,6 +304,17 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   };
   term.attachCustomKeyEventHandler((ev) => {
     if (ev.type !== 'keydown') return true;
+    // Agent cycle shortcuts: Ctrl+[ (prev) / Ctrl+] (next) or Alt+ArrowLeft (prev) / Alt+ArrowRight (next)
+    if (
+      (ev.ctrlKey && !ev.metaKey && (ev.key === '[' || ev.key === ']')) ||
+      (ev.altKey && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight'))
+    ) {
+      const dir = (ev.key === ']' || ev.key === 'ArrowRight') ? 1 : -1;
+      window.dispatchEvent(new CustomEvent('cth:cycle-agent', { detail: { dir } }));
+      ev.preventDefault();
+      return false;
+    }
+
     // Keys xterm would encode in a way the TUI cannot read. Checked BEFORE the
     // Ctrl/Cmd gate below, because Shift+Enter holds neither: without this it
     // fell straight through to xterm's default, which sends the same bare CR as

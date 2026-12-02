@@ -493,7 +493,18 @@ export function useHive(config: HarnessConfig | null): void {
       // the CLI flag (--remote-control-session-name-prefix) and slash command (/remote-control)
       // share the exact same name across minute boundaries, re-renders, and retries.
       if (!orchestratorRcSessionName.current) {
-        orchestratorRcSessionName.current = buildRemoteControlSessionName(orchestratorName);
+        // Prefer the floor's alias (e.g. "HOA", "Beloved"), as main does for workers;
+        // fall back to "Floor-N" when the floor has no name.
+        const floorParam = new URLSearchParams(window.location.search).get('floor');
+        let floorTag = floorParam ? `Floor-${floorParam}` : 'Floor-1';
+        try {
+          const snap = await window.cth.floors.list();
+          const self = snap.floors.find((f) => f.floorNumber === snap.currentFloorNumber);
+          const alias = self?.name?.trim();
+          if (alias) floorTag = alias;
+          else if (self) floorTag = `Floor-${self.floorNumber}`;
+        } catch { /* keep the Floor-N fallback */ }
+        orchestratorRcSessionName.current = buildRemoteControlSessionName(orchestratorName, new Date(), floorTag);
       }
       const launchSessionName = orchestratorRcSessionName.current;
 
