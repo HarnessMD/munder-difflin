@@ -8,6 +8,54 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Ask AI about a web page with Brave Leo, no account needed</title>
+    <link href="https://munderdiffl.in/blog/brave-leo-ai/" />
+    <id>https://munderdiffl.in/blog/brave-leo-ai/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</summary>
+  </entry>
+  <entry>
+    <title>Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</title>
+    <link href="https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/" />
+    <id>https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</summary>
+  </entry>
+  <entry>
+    <title>Codex Hooks: How to Block a Tool Call Before It Runs</title>
+    <link href="https://munderdiffl.in/blog/codex-hooks/" />
+    <id>https://munderdiffl.in/blog/codex-hooks/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</summary>
+  </entry>
+  <entry>
+    <title>Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</title>
+    <link href="https://munderdiffl.in/blog/fortnite-on-linux/" />
+    <id>https://munderdiffl.in/blog/fortnite-on-linux/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</summary>
+  </entry>
+  <entry>
+    <title>Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gemini-4-live/" />
+    <id>https://munderdiffl.in/blog/gemini-4-live/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</summary>
+  </entry>
+  <entry>
+    <title>Translate a menu offline with the Google Translate camera</title>
+    <link href="https://munderdiffl.in/blog/google-translate-camera-offline/" />
+    <id>https://munderdiffl.in/blog/google-translate-camera-offline/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</summary>
+  </entry>
+  <entry>
     <title>Munder Difflin 0.6.0: Your Office, Wherever You Are</title>
     <link href="https://munderdiffl.in/blog/munder-difflin-0-6-0/" />
     <id>https://munderdiffl.in/blog/munder-difflin-0-6-0/</id>
@@ -438,53 +486,5 @@
     <published>2026-11-27T00:00:00.000Z</published>
     <updated>2026-11-27T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Firefox, a free browser, translates foreign web pages on your device. The steps, the offline setting, the limits and the fixes when a page will not translate.</summary>
-  </entry>
-  <entry>
-    <title>Holiday Shipping Deadlines 2026: Plan Gifts With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/holiday-shipping-deadlines-gift-planner/" />
-    <id>https://munderdiffl.in/blog/holiday-shipping-deadlines-gift-planner/</id>
-    <published>2026-11-27T00:00:00.000Z</published>
-    <updated>2026-11-27T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Ship by Thursday, 17 Dec for USPS Ground Advantage. The 2026 USPS, FedEx and UPS Christmas ship by dates, a gift list template and a checklist.</summary>
-  </entry>
-  <entry>
-    <title>What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting</title>
-    <link href="https://munderdiffl.in/blog/what-is-claude-bughunter/" />
-    <id>https://munderdiffl.in/blog/what-is-claude-bughunter/</id>
-    <published>2026-11-27T00:00:00.000Z</published>
-    <updated>2026-11-27T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 26 Nov 2026: Cogentic Papers, GRH in Lean and OpenAI&#39;s Polytope Preprint</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-26/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-26/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 25 to 26 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Black Friday 2026: Spot Fake Deals With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/black-friday-deal-checker/" />
-    <id>https://munderdiffl.in/blog/black-friday-deal-checker/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Check the price history, not the was price. Black Friday 2026 dates, FTC pricing rules, holiday return dates, Target price match and a checklist.</summary>
-  </entry>
-  <entry>
-    <title>Goblin Tools Magic ToDo: break a scary chore into small steps</title>
-    <link href="https://munderdiffl.in/blog/goblin-tools-magic-todo/" />
-    <id>https://munderdiffl.in/blog/goblin-tools-magic-todo/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Magic ToDo on the free Goblin Tools website turns one dreaded chore into small steps. The steps, the limits, the privacy facts and the fixes.</summary>
-  </entry>
-  <entry>
-    <title>Google Workspace MCP Servers: What They Can Do and How to Connect</title>
-    <link href="https://munderdiffl.in/blog/google-workspace-mcp-servers/" />
-    <id>https://munderdiffl.in/blog/google-workspace-mcp-servers/</id>
-    <published>2026-11-26T00:00:00.000Z</published>
-    <updated>2026-11-26T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Google Workspace MCP servers went GA on 24 Nov 2026: the eight servers and their tools, setup for Claude and Antigravity, the agent OAuth rule and tiers.</summary>
   </entry>
 </feed>
