@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,67 +142,142 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-comparisons">
-  <header class="post-head wrap">
+
+<article class="post t-comparisons" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/comparisons/">Comparisons</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/comparisons/">Comparisons</a></li>
+        <li aria-current="page">Claude Duet vs Munder Difflin</li>
+      </ol>
     </nav>
-    <h1>Claude Duet vs Munder Difflin: One Agent in the Cloud or a Team on Your Computer</h1>
+    <h1 id="post-title" class="long">Claude Duet vs Munder Difflin: One Agent in the Cloud or a Team on Your Computer</h1>
     <p class="dek">Claude Duet is one proactive agent in Anthropic&#39;s cloud. Munder Difflin gives you a free team of AI agents for all kinds of work. How they differ, side by side.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-10-22">Oct 22, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-10-22">22 Oct 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>4 min read</span>
-      <span class="tag kind">Comparisons</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/claude-duet-vs-munder-difflin/hero.png" alt="Title card on white. A pill reading Versus, the title Claude Duet vs Munder Difflin, the line One agent in the cloud, or a team on your computer and a Checked 22 Oct 2026 line. On the left a cloud holds one card; on the right four small terminal windows type, with a yellow vs chip between them." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-the-main-difference">What is the main difference?</a></li>
+          <li><a href="#how-do-they-keep-you-in-control">How do they keep you in control?</a></li>
+          <li><a href="#which-usage-limits-does-each-one-use">Which usage limits does each one use?</a></li>
+          <li><a href="#should-you-choose-claude-duet-or-munder-difflin">Should you choose Claude Duet or Munder Difflin?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>Claude Duet is one proactive agent that works in Anthropic’s cloud on your business apps. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pick Duet for one assistant, Munder Difflin for a team.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>5 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-the-main-difference">What is the main difference?</a></li>
+            <li><a href="#how-do-they-keep-you-in-control">How do they keep you in control?</a></li>
+            <li><a href="#which-usage-limits-does-each-one-use">Which usage limits does each one use?</a></li>
+            <li><a href="#should-you-choose-claude-duet-or-munder-difflin">Should you choose Claude Duet or Munder Difflin?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/claude-duet-vs-munder-difflin/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Versus, the title Claude Duet vs Munder Difflin, the line One agent in the cloud, or a team on your computer and a Checked 22 Oct 2026 line. On the left a cloud holds one card; on the right four small terminal windows type, with a yellow vs chip between them.">
+          </figure>
+        </div>
+
+        <p>Claude Duet is one proactive agent that works in Anthropic’s cloud on your business apps. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pick Duet for one assistant, Munder Difflin for a team.</p>
 <p>Both were checked on 22 Oct 2026. Duet facts come from Anthropic’s <a href="https://claude.com/resources/articles/claude-duet">announcement</a> and <a href="https://claude.com/product/claude-duet">product page</a>. Munder Difflin facts come from its public <a href="https://github.com/HarnessMD/munder-difflin">README</a>. Munder Difflin is what we make, and we say where Duet is the better pick.</p>
-<h2 id="what-is-the-main-difference" tabindex="-1">What is the main difference? <a class="anchor" href="#what-is-the-main-difference" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-the-main-difference">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-the-main-difference" tabindex="-1">What is the main difference? <a class="anchor" href="#what-is-the-main-difference" aria-hidden="true">#</a></h2>
 <p>One agent versus a team. Duet is a single agent: you talk to it “in one ongoing thread”, by typing or voice, and it carries over your memory, skills and connected apps from your Claude account. Munder Difflin runs several named agents with their own roles, such as research, writing, ops or code. Each runs on an engine you pick, such as Claude Code, Codex, Gemini CLI, OpenCode or Qwen Code. They pass messages through a shared hive, which the README describes as “a local git repo of plain files”, and an orchestrator called Michael routes the work.</p>
 <figure class="mg" data-scene="team"><img src="/blog/assets/media/claude-duet-vs-munder-difflin/team.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On the left, under Claude Duet, message bubbles stack in one ongoing thread. On the right, under Munder Difflin, terminal tiles for Claude Code, Codex, Gemini CLI and OpenCode pass envelopes through a central Shared hive box. Tap Add an agent to add a Qwen Code tile."><figcaption>One thread versus a team that shares a hive. Based on Anthropic's Duet pages and the Munder Difflin README, 22 Oct 2026.</figcaption></figure>
 <p>Where they run differs too. Duet “has a virtual machine with its own browser”, so it keeps working with your laptop and phone off. Munder Difflin runs on macOS, Windows or Linux, and its agents work there while that computer is awake. Its Cloud Office runs them in the cloud, always on, so work goes on with the computer off.</p>
-<h2 id="how-do-they-keep-you-in-control" tabindex="-1">How do they keep you in control? <a class="anchor" href="#how-do-they-keep-you-in-control" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-they-keep-you-in-control">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-do-they-keep-you-in-control" tabindex="-1">How do they keep you in control? <a class="anchor" href="#how-do-they-keep-you-in-control" aria-hidden="true">#</a></h2>
 <p>Both stop before risky steps, and they draw the line in different places. Duet reads, drafts and prepares on its own, but before it sends a message, makes a payment, signs a document or deletes anything, “it shows you exactly what it’s about to do and waits for your approval.” Trading securities and moving money between accounts are off limits even with approval.</p>
 <p>In Munder Difflin, the orchestrator settles routine requests itself and sends spend, destructive operations and scope changes “into an approvals queue you act on.” You set how far each agent may go on its own, and a circuit breaker “steers, constrains, then stops anything that loops or runs away.”</p>
 <figure class="mg" data-scene="leash"><img src="/blog/assets/media/claude-duet-vs-munder-difflin/leash.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two belts. On the Claude Duet belt, Read, Draft and Prepare pass through while Send, Pay, Sign and Delete wait at a gate marked Your approval. On the Munder Difflin belt, routine requests pass an Orchestrator box while Spend, Scope change and Destructive step go to an Approvals queue. A looping agent token trips a Circuit breaker that lights Steer, then Constrain, then Stop."><figcaption>What each tool does alone and what waits for you, from the vendors' own pages.</figcaption></figure>
 <p>Duet’s safety work is deeper on sensitive data: Anthropic built a classifier and safety prompt designed to reject requests to share “the strictest tier of information, including credit card numbers and government identification.” Munder Difflin’s guard rails are about runaway agents and spend, which is where teams of agents tend to go wrong.</p>
-<h2 id="which-usage-limits-does-each-one-use" tabindex="-1">Which usage limits does each one use? <a class="anchor" href="#which-usage-limits-does-each-one-use" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Subscriptions</span></p>
+    <p class="uc-h" id="ucH">Bring the subscriptions you already pay for.</p>
+    <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Engines</span></div><div class="mk-body"><p class="mk-ex">Example: three plans, one office</p><div class="mk-agent"><div><b>Claude Code</b><small>Pam, Product designer</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Codex</b><small>Angela, Bookkeeper</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Grok</b><small>Oscar, Research analyst</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="which-usage-limits-does-each-one-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="which-usage-limits-does-each-one-use" tabindex="-1">Which usage limits does each one use? <a class="anchor" href="#which-usage-limits-does-each-one-use" aria-hidden="true">#</a></h2>
 <p>Both run on subscriptions you already pay for. During the preview, Duet is included in Pro and Max and “shares your plan’s usage limits with the rest of Claude”; its background checks count toward those limits, and larger tasks need more model turns. Munder Difflin works “with the subscriptions you already pay for, on their hourly limits”, across whichever CLIs you install, and adds per agent token budgets, bring your own keys, and local models through Ollama, LM Studio or vLLM.</p>
 <figure class="mg" data-scene="limits"><img src="/blog/assets/media/claude-duet-vs-munder-difflin/limits.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On the left, one bar for Your Claude plan fills with Chats, Background checks and Large tasks. On the right, slim bars for up to four Munder Difflin agents fill toward dashed Budget lines, and one stops with the tag Stopped at budget. A slider sets how many agents run. The bars show the idea, not real numbers."><figcaption>One shared plan versus per agent budgets. The bars show the idea, not real numbers.</figcaption></figure>
 <p>If you run both on one Claude plan, they draw from the same allowance. Anthropic does not say how Duet’s checks weigh against heavy Claude Code use, so watch your usage page in the first week.</p>
-<h2 id="should-you-choose-claude-duet-or-munder-difflin" tabindex="-1">Should you choose Claude Duet or Munder Difflin? <a class="anchor" href="#should-you-choose-claude-duet-or-munder-difflin" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="should-you-choose-claude-duet-or-munder-difflin">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="should-you-choose-claude-duet-or-munder-difflin" tabindex="-1">Should you choose Claude Duet or Munder Difflin? <a class="anchor" href="#should-you-choose-claude-duet-or-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Choose by the work you want off your plate. Our read of both, on 22 Oct 2026:</p>
 <div class="table-scroll">
 <table>
@@ -255,137 +331,65 @@
 <p>Duet is the better pick if your day is email, invoices, payroll and contracts, and you are in the US on Pro or Max. Munder Difflin is the better pick if you want a team that splits research, writing, analysis, ops and code, if you are outside the US, or if you want several engines at once. <a href="/blog/build-your-own-claude-duet/">Build your own Claude Duet</a> shows a morning brief agent, step by step, and <a href="/blog/claude-duet-alternatives/">Claude Duet alternatives</a> lists more options. New to Munder Difflin? Start with <a href="/blog/your-first-hour-with-munder-difflin/">your first hour</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-duet-vs-munder-difflin/motion.css"><script defer src="/blog/assets/media/claude-duet-vs-munder-difflin/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is Munder Difflin made by Anthropic?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic&#39;s Claude Code as one of its engines, next to Codex, Gemini CLI, OpenCode and others. Claude Duet is Anthropic&#39;s own app.</p></details>
+          <details><summary>Can Munder Difflin work with my business apps like Claude Duet?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, through what you connect. Its agents do research, writing, email drafts, analysis, ops and code, and reach other apps through MCP servers, skills and plugins you add, plus Slack and webhooks. Duet comes with more than 6,000 connectors in the Claude Marketplace, ready from your Claude account.</p></details>
+          <details><summary>Does Munder Difflin work while my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in the Munder Difflin Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic&#39;s virtual machine.</p></details>
+          <details><summary>Can I use both?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. They do not overlap much. Duet can brief you on your inbox and invoices in the morning, while a Munder Difflin team runs your research, reports, ops and code on a schedule. Both can use the same Claude subscription, so watch your usage page.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Is Munder Difflin made by Anthropic?</p>
-          <p class="a">No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic&#39;s Claude Code as one of its engines, next to Codex, Gemini CLI, OpenCode and others. Claude Duet is Anthropic&#39;s own app.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can Munder Difflin work with my business apps like Claude Duet?</p>
-          <p class="a">Yes, through what you connect. Its agents do research, writing, email drafts, analysis, ops and code, and reach other apps through MCP servers, skills and plugins you add, plus Slack and webhooks. Duet comes with more than 6,000 connectors in the Claude Marketplace, ready from your Claude account.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does Munder Difflin work while my computer is off?</p>
-          <p class="a">Yes, in the Munder Difflin Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic&#39;s virtual machine.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can I use both?</p>
-          <p class="a">Yes. They do not overlap much. Duet can brief you on your inbox and invoices in the morning, while a Munder Difflin team runs your research, reports, ops and code on a schedule. Both can use the same Claude subscription, so watch your usage page.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/comparisons/">Comparisons</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a><a class="tag" href="/blog/tags/open-source/">Open Source</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-the-main-difference">What is the main difference?</a></li><li class="lvl-2"><a href="#how-do-they-keep-you-in-control">How do they keep you in control?</a></li><li class="lvl-2"><a href="#which-usage-limits-does-each-one-use">Which usage limits does each one use?</a></li><li class="lvl-2"><a href="#should-you-choose-claude-duet-or-munder-difflin">Should you choose Claude Duet or Munder Difflin?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/claude-duet-waitlist/"><span class="k">← Older</span><span class="t">Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile</span></a>
-      <a class="pn next" href="/blog/claude-duet-for-developers/"><span class="k">Newer →</span><span class="t">Is Claude Duet Good for Developers? What It Does With Code and What It Doesn&#39;t</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Comparisons</h2>
-      <div class="post-grid">
-        <article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/aws-quick-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Comparisons</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-30">Nov 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
     <h3><a href="/blog/aws-quick-alternatives/">AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</a></h3>
-    <p class="dek">The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/aws-quick-alternatives/" aria-label="Read: AWS Quick Alternatives: 5 AI Workspaces for Work (2026)">Read →</a>
-    </div>
+    <p>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/opusclip-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/opusclip-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opusclip-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-28">Nov 28, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
-    <p class="dek">OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/opusclip-alternatives/" aria-label="Read: OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source">Read →</a>
-    </div>
+    <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/firecrawl-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-25">Nov 25, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
     <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p class="dek">Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/firecrawl-alternatives/" aria-label="Read: Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)">Read →</a>
-    </div>
+    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -414,6 +418,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

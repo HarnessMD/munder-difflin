@@ -7427,5 +7427,159 @@
       "prompt": "Title card: the hero scene in assets/media/gemini-4-live/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "munder-difflin-0-6-0": {
+    "inline": {},
+    "title": "Munder Difflin 0.6.0: Your Office, Wherever You Are",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-0/hero.png",
+      "alt": "Four pixel drawings from the 0.6.0 landing page: your house with your cloud memory and the MCP chip; your office answering a webhook while you rest on the sofa; your local office beside a Cloud Office labelled 2 vCPU, 4 GB, 100 GB; and Munder Difflin Messages, where Pam drafts the monthly report.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-0-6-0, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-orchestrator": {
+    "inline": {},
+    "title": "Munder Difflin Orchestrator: Route Work to the Right Agent",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-orchestrator/hero.png",
+      "alt": "Pixel drawing of an office: a note from you, Ship the 0.6.0 launch post, goes to the Orchestrator in the glass office, and a dotted line hands one page each to four agents labelled Research, Draft, Art and Review.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-orchestrator, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-automations": {
+    "inline": {},
+    "title": "Munder Difflin Automations: Run Your Agents on a Schedule",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-automations/hero.png",
+      "alt": "Pixel drawing of an office at 09:00: an Automations card lists weekdays at 09:00 Morning brief for Pam, Mon at 08:30 Pipeline review for Dwight and Fri at 16:00 Send the invoices for Angela, each switched on, and Pam starts work.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-automations, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-webhooks": {
+    "inline": {},
+    "title": "Munder Difflin Webhooks: Start Work in Your Office From Any App",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-webhooks/hero.png",
+      "alt": "Pixel drawing at dusk: you nap on the sofa while, in your office, an agent at the Webhook desk takes in events from apps such as GitHub, Linear, Telegram and your own code, and three agents work at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-webhooks, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-office-memory": {
+    "inline": {},
+    "title": "Munder Difflin Office Memory: Shared Memory, Searched by Meaning",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-office-memory/hero.png",
+      "alt": "Pixel drawing: an office under a cloud of linked notes labelled Office Memory. Pages rise from the office into the cloud, and the question What did we decide on pricing? sends a magnifier to three lit notes.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-office-memory, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-stapler": {
+    "inline": {},
+    "title": "Munder Difflin Stapler: Capture, Record or Dictate From Any App",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-stapler/hero.png",
+      "alt": "Pixel drawing: the Stapler, a small blue creature, floats beside a document called Q4 plan with its ring open: Screenshot, Record meeting, Make invisible and Record message. The chart is framed as a screenshot and goes to Pam, marked Sent to Pam.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-stapler, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-integrations": {
+    "inline": {},
+    "title": "Munder Difflin Integrations: Agents Use Your Apps, Not Your Passwords",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-integrations/hero.png",
+      "alt": "Pixel drawing: sixteen app logos, among them GitHub, Slack, Gmail, Notion, Linear, Figma and Stripe, under a 10K+ tools label, connect through a padlock to your office, where four agents work.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-integrations, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-cloud-office": {
+    "inline": {},
+    "title": "Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-cloud-office/hero.png",
+      "alt": "Pixel drawing: your house, labelled Local Munder Difflin, with you at the desk, beside a tower on a cloud labelled Cloud Munder Difflin, with server racks and desks where an agent works, labelled 2 vCPU, 4 GB, 100 GB.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-cloud-office, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-teams": {
+    "inline": {},
+    "title": "Munder Difflin Teams: Pro on Every Seat, Agents Across Offices",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-teams/hero.png",
+      "alt": "Pixel drawing of a beach: you under an umbrella, Sam in the sea and Alex building a sandcastle, while three laptops below show Your Munder Difflin, Sam's Munder Difflin and Alex's Munder Difflin, each office with its agents at work.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/munder-difflin-teams, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-ai-with-mcp": {
+    "inline": {},
+    "title": "Connect Your AI to Your Munder Difflin Office With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-ai-with-mcp/hero.png",
+      "alt": "Pixel drawing. Four app cards, Claude, ChatGPT, Grok and Gemini, joined by dotted lines into one MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-ai-with-mcp, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-claude": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Claude With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-claude/hero.png",
+      "alt": "Pixel drawing. A Claude chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-claude, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-chatgpt": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to ChatGPT With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-chatgpt/hero.png",
+      "alt": "Pixel drawing. A ChatGPT chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-chatgpt, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-grok": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Grok With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-grok/hero.png",
+      "alt": "Pixel drawing. A Grok chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-grok, 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-munder-difflin-to-gemini": {
+    "inline": {},
+    "title": "How to Connect Munder Difflin to Gemini With MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-gemini/hero.png",
+      "alt": "Pixel drawing. A Gemini chat window asks What did my office finish this week? and shows a yellow Searched your office step above the answer. A dotted line runs through an MCP chip under the address mcp.harnessmd.com/mcp, which leads to your Munder Difflin office, four agents busy at their desks.",
+      "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-gemini, 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

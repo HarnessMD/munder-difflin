@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,57 +143,119 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">llama.cpp 1.0</li>
+      </ol>
     </nav>
-    <h1>llama.cpp 1.0: What Changed and What to Check Before Upgrading</h1>
+    <h1 id="post-title">llama.cpp 1.0: What Changed and What to Check Before Upgrading</h1>
     <p class="dek">llama.cpp 1.0 drops the deprecated API, adds FP8 KV caches and an MoE expert cache, and hardens llama-server. What changed. Checked 13 Nov 2026.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-13">Nov 13, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-13">13 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a>
+      <a class="chip c-plain" href="/blog/tags/release/">Release</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/llama-cpp-1-0/hero.png" alt="Title card on white. A pill reading New release, the title llama.cpp 1.0, the line What changed and what to check before upgrading and a Checked 13 Nov 2026 line. Three tiles slide in: 35 removed, NextN API and MoE expert cache." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-llamacpp">What is llama.cpp?</a></li>
+          <li><a href="#what-changed-in-llamacpp-10">What changed in llama.cpp 1.0?</a></li>
+          <li><a href="#what-happened-to-the-deprecated-api">What happened to the deprecated API?</a></li>
+          <li><a href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache">What are the FP8 KV caches and the MoE expert cache?</a></li>
+          <li><a href="#which-new-models-does-llamacpp-10-support">Which new models does llama.cpp 1.0 support?</a></li>
+          <li><a href="#what-changed-in-llama-server">What changed in llama-server?</a></li>
+          <li><a href="#what-should-you-check-before-upgrading">What should you check before upgrading?</a></li>
+          <li><a href="#what-does-the-10-number-mean">What does the 1.0 number mean?</a></li>
+          <li><a href="#should-you-upgrade-now">Should you upgrade now?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0">llama.cpp 1.0</a> is a cleanup release with a promise attached: it removes the deprecated public API, and from now on a breaking change to that API gets a new major version. It also adds FP8 KV caches, an MoE expert cache, new models and a hardened <code>llama-server</code>. Checked 13 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-llamacpp">What is llama.cpp?</a></li>
+            <li><a href="#what-changed-in-llamacpp-10">What changed in llama.cpp 1.0?</a></li>
+            <li><a href="#what-happened-to-the-deprecated-api">What happened to the deprecated API?</a></li>
+            <li><a href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache">What are the FP8 KV caches and the MoE expert cache?</a></li>
+            <li><a href="#which-new-models-does-llamacpp-10-support">Which new models does llama.cpp 1.0 support?</a></li>
+            <li><a href="#what-changed-in-llama-server">What changed in llama-server?</a></li>
+            <li><a href="#what-should-you-check-before-upgrading">What should you check before upgrading?</a></li>
+            <li><a href="#what-does-the-10-number-mean">What does the 1.0 number mean?</a></li>
+            <li><a href="#should-you-upgrade-now">Should you upgrade now?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/llama-cpp-1-0/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading New release, the title llama.cpp 1.0, the line What changed and what to check before upgrading and a Checked 13 Nov 2026 line. Three tiles slide in: 35 removed, NextN API and MoE expert cache.">
+          </figure>
+        </div>
+
+        <p><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0">llama.cpp 1.0</a> is a cleanup release with a promise attached: it removes the deprecated public API, and from now on a breaking change to that API gets a new major version. It also adds FP8 KV caches, an MoE expert cache, new models and a hardened <code>llama-server</code>. Checked 13 Nov 2026.</p>
 <p>The release went out on GitHub at 10:20 UTC on 13 Nov 2026, with a <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">ggml-org blog post</a> the same day. The <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms. If you mostly run hosted Claude, our <a href="/blog/claude-code-max-plan-tips/">Claude Code Max plan tips</a> cover that side.</p>
-<h2 id="what-is-llamacpp" tabindex="-1">What is llama.cpp? <a class="anchor" href="#what-is-llamacpp" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-llamacpp">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-llamacpp" tabindex="-1">What is llama.cpp? <a class="anchor" href="#what-is-llamacpp" aria-hidden="true">#</a></h2>
 <p>llama.cpp is an open source C/C++ engine for running large language models, locally or in the cloud. Its <a href="https://github.com/ggml-org/llama.cpp">README</a> describes it as “LLM inference in C/C++”, built on the <a href="https://github.com/ggml-org/ggml">ggml</a> library, with the goal “to enable LLM (and VLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware”. For AMD Radeon cards, our guide to <a href="/blog/llama-cpp-amd-gpu/">running llama.cpp on AMD GPUs</a> covers the Vulkan and ROCm routes.</p>
 <p>The repo is MIT licensed and showed 134,841 GitHub stars on 13 Nov 2026. The <a href="https://news.ycombinator.com/item?id=50483765">Hacker News</a> launch thread had 12 points at 16:12 UTC on 13 Nov 2026, two hours after it was posted.</p>
-<h2 id="what-changed-in-llamacpp-10" tabindex="-1">What changed in llama.cpp 1.0? <a class="anchor" href="#what-changed-in-llamacpp-10" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-changed-in-llamacpp-10">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-changed-in-llamacpp-10" tabindex="-1">What changed in llama.cpp 1.0? <a class="anchor" href="#what-changed-in-llamacpp-10" aria-hidden="true">#</a></h2>
 <p>Nine things stand out. Our selection from the v1.0.0 release notes, as of 13 Nov 2026:</p>
 <div class="table-scroll">
 <table>
@@ -252,16 +315,43 @@
 </tbody>
 </table>
 </div>
-<h2 id="what-happened-to-the-deprecated-api" tabindex="-1">What happened to the deprecated API? <a class="anchor" href="#what-happened-to-the-deprecated-api" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-happened-to-the-deprecated-api">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="what-happened-to-the-deprecated-api" tabindex="-1">What happened to the deprecated API? <a class="anchor" href="#what-happened-to-the-deprecated-api" aria-hidden="true">#</a></h2>
 <p>It is gone. The release notes list these removals under <code>llama.h</code>: <code>llama_set_warmup</code>, 35 deprecated functions, <code>defrag_thold</code> and the <code>--defrag-thold</code> flag, all in pull request <a href="https://github.com/ggml-org/llama.cpp/pull/30565">#30565</a>. Deprecation warnings tend to be ignored until the day the function disappears. For 35 functions, that day was 13 Nov 2026.</p>
 <p>The same pull request promotes the NextN API out of <code>llama-ext.h</code> and into <code>llama.h</code>, and renames <code>llama_set_embd_state_src</code> to <code>llama_set_ctx_state_src</code>. The overview calls it the “NextN/speculative API”, so it now sits in the public header the new version rules cover.</p>
 <figure class="mg" data-scene="legos"><img src="/blog/assets/media/llama-cpp-1-0/legos.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A tower of plastic building bricks stands on a white table, with a sign reading llama.h. Grey bricks labelled deprecated slide out one by one and drop into a box marked 35 removed, then a blue brick labelled NextN snaps onto the top of the tower. Tapping the tower replays the build."><figcaption>1.0 removes 35 deprecated functions and promotes the NextN API to llama.h, per the release notes of 13 Nov 2026.</figcaption></figure>
-<h2 id="what-are-the-fp8-kv-caches-and-the-moe-expert-cache" tabindex="-1">What are the FP8 KV caches and the MoE expert cache? <a class="anchor" href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-are-the-fp8-kv-caches-and-the-moe-expert-cache">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-are-the-fp8-kv-caches-and-the-moe-expert-cache" tabindex="-1">What are the FP8 KV caches and the MoE expert cache? <a class="anchor" href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache" aria-hidden="true">#</a></h2>
 <p>They are two memory features. The release notes add “OCP FP8 KV caches”, set with <code>-ctk/-ctv f8_e4m3</code>, with “optional static per-tensor scales”.</p>
 <p>The MoE expert cache is for mixture of experts models. The overview calls it “a host-memory MoE expert cache with a configurable CPU share”, and the core notes add “LRFU/ClassLRU replacement” and “no CPU wait on cached experts”. Two new fields in <code>llama_context_params</code>, <code>moe_cache_size</code> and <code>moe_cache_cpu_share</code>, control it. 1.0 also loads external PLE shards from separate GGUF files with <code>--shard</code> or <code>--ple</code>.</p>
 <p>Neither source gives speed figures, so we won’t guess.</p>
 <figure class="mg" data-scene="backpack"><img src="/blog/assets/media/llama-cpp-1-0/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An open backpack labelled host memory sits beside a shelf of cards labelled expert. The cards called most often hop into the backpack. When a card that is not packed is called, a small desk labelled CPU share lights up and handles it while the packed cards keep working. Tapping the backpack shuffles which cards are packed."><figcaption>The MoE expert cache keeps experts in host memory, with a CPU share for misses, per the release notes of 13 Nov 2026.</figcaption></figure>
-<h2 id="which-new-models-does-llamacpp-10-support" tabindex="-1">Which new models does llama.cpp 1.0 support? <a class="anchor" href="#which-new-models-does-llamacpp-10-support" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="which-new-models-does-llamacpp-10-support">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="which-new-models-does-llamacpp-10-support" tabindex="-1">Which new models does llama.cpp 1.0 support? <a class="anchor" href="#which-new-models-does-llamacpp-10-support" aria-hidden="true">#</a></h2>
 <p>Three new text architectures, a speech model and two vision models, per the release notes:</p>
 <ul>
 <li>Kimi-K3.1-Pro, “K3 with the full-attention MLA layers replaced by DSA”</li>
@@ -271,11 +361,19 @@
 <li>MageVL-Cowork and Kimi-K3.1 vision</li>
 </ul>
 <p>The blog post says llama.cpp now supports “more than 150 architecture variants as well as all mainstream speculative decoding methods”.</p>
-<h2 id="what-changed-in-llama-server" tabindex="-1">What changed in llama-server? <a class="anchor" href="#what-changed-in-llama-server" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-changed-in-llama-server">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="what-changed-in-llama-server" tabindex="-1">What changed in llama-server? <a class="anchor" href="#what-changed-in-llama-server" aria-hidden="true">#</a></h2>
 <p>It is harder to misuse, and it can now speak. The release notes list fixes for <code>--cors-origins</code>, DNS rebinding, SSRF through the CORS proxy and child instance access, plus two new opt in flags: <code>--allow-unauthenticated-tools</code> and <code>--media-allow-private-urls</code>. A changelog entry describes the change behind the first flag as “explicit opt-in tools via non-loopback addr”.</p>
 <p>The server also limits <code>HF_TOKEN</code> to <code>huggingface.co</code> hosts, and cancels MCP tool calls on client disconnect or timeout, notifying the MCP server. For audio, there is the OpenAI compatible <code>/v1/audio/speech</code> endpoint and a <code>temperature</code> option for <code>/tts</code>.</p>
 <p>The redesigned web UI adds named chat groups, a live preview markdown editor, a native phone layout, and Models, MCP and Settings in a sidebar footer.</p>
-<h2 id="what-should-you-check-before-upgrading" tabindex="-1">What should you check before upgrading? <a class="anchor" href="#what-should-you-check-before-upgrading" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-should-you-check-before-upgrading">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="what-should-you-check-before-upgrading" tabindex="-1">What should you check before upgrading? <a class="anchor" href="#what-should-you-check-before-upgrading" aria-hidden="true">#</a></h2>
 <p>Six removed or changed items, all named in the release notes:</p>
 <ol>
 <li>Calls to <code>llama_set_warmup</code> or the 35 removed deprecated functions.</li>
@@ -285,151 +383,83 @@
 <li>Tools on a network address without an API key, or private media URLs, which now need the opt in flags above.</li>
 <li>Code on <code>ggml</code> itself: ggml 1.0.0 “prunes the deprecated public API and the legacy <code>DIAG_MASK</code> ops”.</li>
 </ol>
-<h2 id="what-does-the-10-number-mean" tabindex="-1">What does the 1.0 number mean? <a class="anchor" href="#what-does-the-10-number-mean" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-the-10-number-mean">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="what-does-the-10-number-mean" tabindex="-1">What does the 1.0 number mean? <a class="anchor" href="#what-does-the-10-number-mean" aria-hidden="true">#</a></h2>
 <p>It is a versioning promise. The ggml-org blog post says: “Moving forward, both llama.cpp and ggml will reflect API and ABI incompatibilities with major-version bumps.”</p>
 <p>The post sets rules for all ggml-org projects using semantic versioning. MAJOR is a “Breaking change to the public C API in ./include”, MINOR a “Backward-compatible feature, backend updates, model support, or API addition”, and PATCH a “Bug fix with no API change”. It also gives the reason: “many downstream applications already depend on our work.”</p>
 <figure class="mg" data-scene="anchor"><img src="/blog/assets/media/llama-cpp-1-0/anchor.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a plain white background, an anchor labelled v1.0.0 rests at the bottom, holding a buoy labelled public C API on a line. Small waves labelled minor and patch roll past and the buoy only bobs in place. Then a tall wave labelled major arrives and the anchor lifts and settles in a new spot. Tapping the buoy sends the waves again."><figcaption>From 1.0, a breaking change to the public C API means a major version bump, per the ggml-org blog post of 13 Nov 2026.</figcaption></figure>
-<h2 id="should-you-upgrade-now" tabindex="-1">Should you upgrade now? <a class="anchor" href="#should-you-upgrade-now" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="should-you-upgrade-now">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="should-you-upgrade-now" tabindex="-1">Should you upgrade now? <a class="anchor" href="#should-you-upgrade-now" aria-hidden="true">#</a></h2>
 <p>Neither the release notes nor the blog post gives upgrade advice; the list above names what the notes remove or change. We think the version rules matter more than any single feature: apps that embed llama.cpp now get a clear signal for breaking changes. Before you load a GGUF file from an account you do not know, read <a href="/blog/check-gguf-model-before-you-run-it/">how to check a GGUF model before you run it</a>.</p>
 <p>Prefer Ollama? Read <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding</a> and <a href="/blog/how-to-connect-ollama-to-claude-code/">how to connect Ollama to Claude Code</a>. If you want a team of agents on local models, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 13 Nov 2026, says: “Plus bring your own keys and local models through Ollama, LM Studio or vLLM.” The <a href="/blog/run-munder-difflin-on-open-models/">open models guide</a> shows the wiring for each engine.</p>
 <link rel="stylesheet" href="/blog/assets/media/llama-cpp-1-0/motion.css"><script defer src="/blog/assets/media/llama-cpp-1-0/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What is llama.cpp 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is the first major version of llama.cpp, the C/C++ library and tools for running LLMs, published on GitHub on 13 Nov 2026 at 10:20 UTC. The release notes say it removes the deprecated public API, promotes the NextN and speculative API to llama.h, adds FP8 KV caches and an MoE expert cache, and hardens llama-server. It also updates ggml to v1.0.0.</p></details>
+          <details><summary>Will my code that calls llama.h break on llama.cpp 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can. The release notes say 1.0 removes llama_set_warmup, 35 deprecated functions and defrag_thold, and renames llama_set_embd_state_src to llama_set_ctx_state_src. Code that still uses any of those needs updating.</p></details>
+          <details><summary>What does the 1.0 version number mean for llama.cpp?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is a versioning promise. The ggml-org blog post says: &quot;Moving forward, both llama.cpp and ggml will reflect API and ABI incompatibilities with major-version bumps.&quot; Its rules table defines a MAJOR bump as a &quot;Breaking change to the public C API in ./include&quot;.</p></details>
+          <details><summary>Is --defrag-thold still supported in llama.cpp 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The v1.0.0 release notes list defrag_thold and --defrag-thold among the removed items, next to llama_set_warmup and 35 deprecated functions.</p></details>
+          <details><summary>Does llama-server in 1.0 handle MCP tools?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The release notes say llama-server now cancels MCP tool calls on client disconnect or timeout and notifies the MCP server. They also add --allow-unauthenticated-tools as an opt in, and the web UI moves Models, MCP and Settings into a sidebar footer.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What is llama.cpp 1.0?</p>
-          <p class="a">It is the first major version of llama.cpp, the C/C++ library and tools for running LLMs, published on GitHub on 13 Nov 2026 at 10:20 UTC. The release notes say it removes the deprecated public API, promotes the NextN and speculative API to llama.h, adds FP8 KV caches and an MoE expert cache, and hardens llama-server. It also updates ggml to v1.0.0.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Will my code that calls llama.h break on llama.cpp 1.0?</p>
-          <p class="a">It can. The release notes say 1.0 removes llama_set_warmup, 35 deprecated functions and defrag_thold, and renames llama_set_embd_state_src to llama_set_ctx_state_src. Code that still uses any of those needs updating.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What does the 1.0 version number mean for llama.cpp?</p>
-          <p class="a">It is a versioning promise. The ggml-org blog post says: &quot;Moving forward, both llama.cpp and ggml will reflect API and ABI incompatibilities with major-version bumps.&quot; Its rules table defines a MAJOR bump as a &quot;Breaking change to the public C API in ./include&quot;.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is --defrag-thold still supported in llama.cpp 1.0?</p>
-          <p class="a">No. The v1.0.0 release notes list defrag_thold and --defrag-thold among the removed items, next to llama_set_warmup and 35 deprecated functions.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does llama-server in 1.0 handle MCP tools?</p>
-          <p class="a">Yes. The release notes say llama-server now cancels MCP tool calls on client disconnect or timeout and notifies the MCP server. They also add --allow-unauthenticated-tools as an opt in, and the web UI moves Models, MCP and Settings into a sidebar footer.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/open-source/">Open Source</a><a class="tag" href="/blog/tags/local-first/">Local-First</a><a class="tag" href="/blog/tags/release/">Release</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a><a class="chip c-plain" href="/blog/tags/release/">Release</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-llamacpp">What is llama.cpp?</a></li><li class="lvl-2"><a href="#what-changed-in-llamacpp-10">What changed in llama.cpp 1.0?</a></li><li class="lvl-2"><a href="#what-happened-to-the-deprecated-api">What happened to the deprecated API?</a></li><li class="lvl-2"><a href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache">What are the FP8 KV caches and the MoE expert cache?</a></li><li class="lvl-2"><a href="#which-new-models-does-llamacpp-10-support">Which new models does llama.cpp 1.0 support?</a></li><li class="lvl-2"><a href="#what-changed-in-llama-server">What changed in llama-server?</a></li><li class="lvl-2"><a href="#what-should-you-check-before-upgrading">What should you check before upgrading?</a></li><li class="lvl-2"><a href="#what-does-the-10-number-mean">What does the 1.0 number mean?</a></li><li class="lvl-2"><a href="#should-you-upgrade-now">Should you upgrade now?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/opencode-2-3/"><span class="k">← Older</span><span class="t">OpenCode 2.3: background subagents, quieter transcripts and upgrade notes</span></a>
-      <a class="pn next" href="/blog/gemini-4-hydrogen/"><span class="k">Newer →</span><span class="t">Gemini 4 Hydrogen: Price vs Argon, Where to Use It and When to Pick It (Nov 2026)</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-managed-agents-amazon-bedrock/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</a></h3>
-    <p class="dek">Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-managed-agents-amazon-bedrock/" aria-label="Read: Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs">Read →</a>
-    </div>
+    <p>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gemini-4-live/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-4-live/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-live/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/gemini-4-live/">Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</a></h3>
-    <p class="dek">Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gemini-4-live/" aria-label="Read: Gemini 4 Live: Price, API and Where to Use It (Dec 2026)">Read →</a>
-    </div>
+    <p>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -458,6 +488,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

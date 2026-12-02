@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,58 +143,114 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What is A2UI? Google&#39;s A2UI 1.0, explained</li>
+      </ol>
     </nav>
-    <h1>What is A2UI? Google&#39;s A2UI 1.0, explained</h1>
+    <h1 id="post-title">What is A2UI? Google&#39;s A2UI 1.0, explained</h1>
     <p class="dek">A2UI 1.0 is Google&#39;s stable open protocol for agents that answer with native screens. What it is, what 1.0 adds, and how it fits MCP Apps and AG-UI.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-12">Nov 12, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-12">12 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/mcp/">MCP</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/what-is-a2ui/hero.png" alt="Title card on white. A pill reading Explainer, the title What is A2UI?, the line Google's A2UI 1.0, explained and a Checked 12 Nov 2026 line. Three tiles named Agent, A2UI and Your app slide in from the right, joined by arrows." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-a2ui">What is A2UI?</a></li>
+          <li><a href="#what-is-new-in-a2ui-10">What is new in A2UI 1.0?</a></li>
+          <li><a href="#how-does-a2ui-work">How does A2UI work?</a></li>
+          <li><a href="#a2ui-vs-mcp-apps-and-ag-ui">A2UI vs MCP Apps and AG-UI</a></li>
+          <li><a href="#who-is-building-with-a2ui">Who is building with A2UI?</a></li>
+          <li><a href="#where-does-a-team-of-agents-fit-in">Where does a team of agents fit in?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>A2UI is Google’s open protocol that lets an AI agent answer with an interactive screen, such as a form or a chart, which your app draws with its own components. Google <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">released A2UI 1.0</a>, which it calls “the first stable version”, on 11 Nov 2026. Checked 12 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>7 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-a2ui">What is A2UI?</a></li>
+            <li><a href="#what-is-new-in-a2ui-10">What is new in A2UI 1.0?</a></li>
+            <li><a href="#how-does-a2ui-work">How does A2UI work?</a></li>
+            <li><a href="#a2ui-vs-mcp-apps-and-ag-ui">A2UI vs MCP Apps and AG-UI</a></li>
+            <li><a href="#who-is-building-with-a2ui">Who is building with A2UI?</a></li>
+            <li><a href="#where-does-a-team-of-agents-fit-in">Where does a team of agents fit in?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-a2ui/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Explainer, the title What is A2UI?, the line Google&#39;s A2UI 1.0, explained and a Checked 12 Nov 2026 line. Three tiles named Agent, A2UI and Your app slide in from the right, joined by arrows.">
+          </figure>
+        </div>
+
+        <p>A2UI is Google’s open protocol that lets an AI agent answer with an interactive screen, such as a form or a chart, which your app draws with its own components. Google <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">released A2UI 1.0</a>, which it calls “the first stable version”, on 11 Nov 2026. Checked 12 Nov 2026.</p>
 <p>A2UI screens can also run inside MCP Apps, so if MCP is new to you, start with <a href="/blog/what-is-an-mcp-server/">what is an MCP server</a>. If you run several agents at once, our <a href="/blog/herdr-alternatives/">Herdr alternatives</a> guide compares tools that run them side by side. More explainers live under <a href="/blog/topics/concepts/">Concepts</a>.</p>
-<h2 id="what-is-a2ui" tabindex="-1">What is A2UI? <a class="anchor" href="#what-is-a2ui" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-a2ui">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-a2ui" tabindex="-1">What is A2UI? <a class="anchor" href="#what-is-a2ui" aria-hidden="true">#</a></h2>
 <p>A2UI is a protocol plus a set of libraries that let an agent send a user interface as data instead of a reply in text. Google’s <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">announcement</a> sums it up: “the agent describes what to show, and every app draws the UI with its own native components.” The problem it targets, in the same post, is the agent reply that arrives as “a wall of text, a poor way to compare three products or edit and approve a detailed plan.”</p>
 <p>The <a href="https://github.com/a2ui-project/a2ui">A2UI README</a> expands the name as “Agent-to-User Interface” and calls it “an open-source generative UI framework”, with a streaming protocol, “native renderers for web and mobile frameworks, and agent SDKs in several popular languages.”</p>
 <p>The old address, <a href="http://github.com/google/A2UI">github.com/google/A2UI</a>, now leads to a2ui-project/a2ui. The GitHub API listed the Apache License 2.0, a creation date of 24 Sep 2025 and 17,124 stars at 07:35 UTC on 12 Nov 2026. Its <a href="https://github.com/a2ui-project/a2ui/releases">releases</a> had no release or tag named 1.0 when we read them; the newest was A2UI CLI v0.3.0, published 11 Nov 2026.</p>
-<h2 id="what-is-new-in-a2ui-10" tabindex="-1">What is new in A2UI 1.0? <a class="anchor" href="#what-is-new-in-a2ui-10" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-new-in-a2ui-10">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-is-new-in-a2ui-10" tabindex="-1">What is new in A2UI 1.0? <a class="anchor" href="#what-is-new-in-a2ui-10" aria-hidden="true">#</a></h2>
 <p>A stable protocol with function calls in both directions, renderer libraries for major platforms, and new agent SDKs. From Google’s post:</p>
 <ul>
 <li>Bidirectional function calls, “so a flight or reservation picker can check availability on the spot”.</li>
@@ -204,12 +261,35 @@
 </ul>
 <p>The <a href="https://a2ui.org/specification/v1.0-a2ui/">1.0 specification</a> gives its status as “Current”. It names the new messages <code>callRendererFunction</code>, <code>callAgentFunction</code>, <code>rendererFunctionResponse</code> and <code>agentFunctionResponse</code>, and it removes theme colours from the protocol so styling comes from the target framework’s native theme.</p>
 <figure class="mg" data-scene="zipper"><img src="/blog/assets/media/what-is-a2ui/zipper.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue zipper lies open with one row of teeth labelled Agent and the other labelled App. A small card on the App side reads Flight picker. Tap the pull tab and it slides up, the teeth lock together, a tag reading Check availability crosses from App to Agent and a tag reading Available crosses back."><figcaption>A2UI 1.0 adds function calls in both directions. Google Developers Blog, 11 Nov 2026.</figcaption></figure>
-<h2 id="how-does-a2ui-work" tabindex="-1">How does A2UI work? <a class="anchor" href="#how-does-a2ui-work" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-a2ui-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-does-a2ui-work" tabindex="-1">How does A2UI work? <a class="anchor" href="#how-does-a2ui-work" aria-hidden="true">#</a></h2>
 <p>The agent streams JSON messages that describe a screen, and a renderer in your app turns them into native widgets. The spec says “Communication occurs via a stream of JSON objects” and defines four agent to renderer message types: <code>createSurface</code>, <code>updateComponents</code>, <code>updateDataModel</code> and <code>deleteSurface</code>. Components arrive as a flat list linked by ID, and data arrives on its own, so the agent can change content “without resending the entire component structure.”</p>
 <p>The README splits the stack into three layers. In inference, a model guided by an A2UI skill describes the UI. In transport, an agent SDK validates that output and turns it into protocol messages. In rendering, a core library, a framework adapter and a widget catalog draw it.</p>
 <p>The agent can only use what you allow. Google’s post says agents “place and configure only the components you register”, and the README says A2UI “expresses UI using data, not code”, checked against a schema. Google also claims A2UI binds data on the server, “so sensitive values never reach the model.”</p>
 <figure class="mg" data-scene="pegboard"><img src="/blog/assets/media/what-is-a2ui/pegboard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a pegboard holds tools on labelled hooks: Button, Card, Chart and Date picker. A note labelled Agent slides in and points at each tool in turn. Another outline labelled Map has no hook, shows the words Not registered and fades. Tap a hook and its tool lifts onto a small screen beside the board."><figcaption>Agents place only the components you register. Google Developers Blog, 11 Nov 2026.</figcaption></figure>
-<h2 id="a2ui-vs-mcp-apps-and-ag-ui" tabindex="-1">A2UI vs MCP Apps and AG-UI <a class="anchor" href="#a2ui-vs-mcp-apps-and-ag-ui" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="a2ui-vs-mcp-apps-and-ag-ui">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="a2ui-vs-mcp-apps-and-ag-ui" tabindex="-1">A2UI vs MCP Apps and AG-UI <a class="anchor" href="#a2ui-vs-mcp-apps-and-ag-ui" aria-hidden="true">#</a></h2>
 <p>Google’s post says A2UI and MCP Apps “work together”, and AG-UI’s introduction says A2UI and AG-UI “work well together”. Facts checked on 12 Nov 2026:</p>
 <div class="table-scroll">
 <table>
@@ -246,7 +326,11 @@
 <p>The <a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps overview</a> says servers return “interactive HTML interfaces” that run “in a sandboxed iframe controlled by the host.” Google’s post says A2UI’s web and Flutter renderers “also work inside MCP Apps, so A2UI screens can appear in AI assistants that support MCP Apps, such as Claude and Gemini.” It adds that Alation already uses both to show its A2UI feeds in Claude. Our <a href="/blog/claude-sheets-whiteboards-data/">post on Claude’s 10 Nov tools</a> covers interactive tools in Claude that run on MCP Apps.</p>
 <figure class="mg" data-scene="projector"><img src="/blog/assets/media/what-is-a2ui/projector.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a small slide projector loads a card labelled A2UI screen. Its beam lands inside a frame on the wall labelled MCP Apps host, and the card appears there as a short form with a Confirm button. Tap Confirm and a green tick appears on the form."><figcaption>A2UI's web and Flutter renderers work inside MCP Apps. Google Developers Blog, 11 Nov 2026.</figcaption></figure>
 <p><a href="https://docs.ag-ui.com/introduction">AG-UI’s introduction</a> calls A2UI “a generative UI specification” for delivering UI widgets, and AG-UI the protocol “which connects an agentic frontend to any agentic backend”. It says the two “are quite different and work well together”.</p>
-<h2 id="who-is-building-with-a2ui" tabindex="-1">Who is building with A2UI? <a class="anchor" href="#who-is-building-with-a2ui" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="who-is-building-with-a2ui">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="who-is-building-with-a2ui" tabindex="-1">Who is building with A2UI? <a class="anchor" href="#who-is-building-with-a2ui" aria-hidden="true">#</a></h2>
 <p>Google names Atlassian, Alation, Bloomberg and ByteDance as “already building with it”. That is Google’s claim, and the post gives these details:</p>
 <ul>
 <li>Atlassian is “bringing A2UI to Jira”, where an agent asks the team for a missing detail with “an interactive card in the work item”.</li>
@@ -255,147 +339,75 @@
 <li>Inside Google, Gemini Notebook answers with A2UI cards, and Gemini “supports A2UI 0.9.1 today”.</li>
 </ul>
 <p>Bloomberg is named with no further detail.</p>
-<h2 id="where-does-a-team-of-agents-fit-in" tabindex="-1">Where does a team of agents fit in? <a class="anchor" href="#where-does-a-team-of-agents-fit-in" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-a-team-of-agents-fit-in">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="where-does-a-team-of-agents-fit-in" tabindex="-1">Where does a team of agents fit in? <a class="anchor" href="#where-does-a-team-of-agents-fit-in" aria-hidden="true">#</a></h2>
 <p>A2UI covers what an agent shows a person; running the agents behind those screens is a separate job. We think the next question after “can my agent answer with a form?” is how several agents split the work without stepping on each other.</p>
 <p>If you run several agents at once, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI and can use MCP servers and skills. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 <link rel="stylesheet" href="/blog/assets/media/what-is-a2ui/motion.css"><script defer src="/blog/assets/media/what-is-a2ui/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is A2UI open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The GitHub API lists the a2ui-project/a2ui repo under the Apache License 2.0, checked 12 Nov 2026. Google&#39;s 11 Nov 2026 post calls its renderer SDKs &quot;open-source&quot;.</p></details>
+          <details><summary>Is A2UI the same as AG-UI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. AG-UI&#39;s introduction describes A2UI as &quot;a generative UI specification&quot; and AG-UI as the protocol &quot;which connects an agentic frontend to any agentic backend&quot;. The same page says the two &quot;are quite different and work well together&quot;.</p></details>
+          <details><summary>Does A2UI work in Claude?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Google&#39;s post says the web and Flutter renderers work inside MCP Apps, &quot;so A2UI screens can appear in AI assistants that support MCP Apps, such as Claude and Gemini.&quot; It also says Alation already shows its A2UI feeds in Claude.</p></details>
+          <details><summary>Which platforms does A2UI render on?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Per Google&#39;s 11 Nov 2026 post: React, Angular and Lit on the web, Flutter on mobile, web and desktop, and SwiftUI on iOS and Jetpack Compose on Android, which the post marks &quot;currently v0.9.1, and v1.0 coming soon&quot;.</p></details>
+          <details><summary>How do I move from A2UI 0.9 to 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Google points 0.9 users to an evolution guide that &quot;covers every change&quot;. The 1.0 specification lists renamed wire envelopes, bindings prefixed with @ and new function call messages among the differences.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Is A2UI open source?</p>
-          <p class="a">Yes. The GitHub API lists the a2ui-project/a2ui repo under the Apache License 2.0, checked 12 Nov 2026. Google&#39;s 11 Nov 2026 post calls its renderer SDKs &quot;open-source&quot;.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is A2UI the same as AG-UI?</p>
-          <p class="a">No. AG-UI&#39;s introduction describes A2UI as &quot;a generative UI specification&quot; and AG-UI as the protocol &quot;which connects an agentic frontend to any agentic backend&quot;. The same page says the two &quot;are quite different and work well together&quot;.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does A2UI work in Claude?</p>
-          <p class="a">Google&#39;s post says the web and Flutter renderers work inside MCP Apps, &quot;so A2UI screens can appear in AI assistants that support MCP Apps, such as Claude and Gemini.&quot; It also says Alation already shows its A2UI feeds in Claude.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Which platforms does A2UI render on?</p>
-          <p class="a">Per Google&#39;s 11 Nov 2026 post: React, Angular and Lit on the web, Flutter on mobile, web and desktop, and SwiftUI on iOS and Jetpack Compose on Android, which the post marks &quot;currently v0.9.1, and v1.0 coming soon&quot;.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do I move from A2UI 0.9 to 1.0?</p>
-          <p class="a">Google points 0.9 users to an evolution guide that &quot;covers every change&quot;. The 1.0 specification lists renamed wire envelopes, bindings prefixed with @ and new function call messages among the differences.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/open-source/">Open Source</a><a class="tag" href="/blog/tags/mcp/">MCP</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/mcp/">MCP</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-a2ui">What is A2UI?</a></li><li class="lvl-2"><a href="#what-is-new-in-a2ui-10">What is new in A2UI 1.0?</a></li><li class="lvl-2"><a href="#how-does-a2ui-work">How does A2UI work?</a></li><li class="lvl-2"><a href="#a2ui-vs-mcp-apps-and-ag-ui">A2UI vs MCP Apps and AG-UI</a></li><li class="lvl-2"><a href="#who-is-building-with-a2ui">Who is building with A2UI?</a></li><li class="lvl-2"><a href="#where-does-a-team-of-agents-fit-in">Where does a team of agents fit in?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/agent-tools-today-2026-11-11/"><span class="k">← Older</span><span class="t">Agent Tools Today, 11 Nov 2026: Claude Sheets and Whiteboards, AlphaProof Code, Strands Decider</span></a>
-      <a class="pn next" href="/blog/marblism-alternatives/"><span class="k">Newer →</span><span class="t">Marblism Alternatives: 5 Tools Like Marblism for AI Employees (Nov 2026)</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-managed-agents-amazon-bedrock/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</a></h3>
-    <p class="dek">Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-managed-agents-amazon-bedrock/" aria-label="Read: Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs">Read →</a>
-    </div>
+    <p>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gemini-4-live/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-4-live/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-live/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/gemini-4-live/">Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</a></h3>
-    <p class="dek">Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gemini-4-live/" aria-label="Read: Gemini 4 Live: Price, API and Where to Use It (Dec 2026)">Read →</a>
-    </div>
+    <p>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/cursor-is-now-grok-build/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
     <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
-    <p class="dek">Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/cursor-is-now-grok-build/" aria-label="Read: Cursor Is Now Grok Build: What Changes and What Stays the Same">Read →</a>
-    </div>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -424,6 +436,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

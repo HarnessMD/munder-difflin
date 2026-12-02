@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -140,62 +141,127 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-orchestration">
-  <header class="post-head wrap">
+
+<article class="post t-orchestration" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/orchestration/">Orchestration</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/orchestration/">Orchestration</a></li>
+        <li aria-current="page">Human-in-the-Loop AI Agents</li>
+      </ol>
     </nav>
-    <h1>Human-in-the-Loop AI Agents: Approvals That Don&#39;t Slow You Down</h1>
+    <h1 id="post-title">Human-in-the-Loop AI Agents: Approvals That Don&#39;t Slow You Down</h1>
     <p class="dek">Design human-in-the-loop AI agents that stay autonomous: an approvals queue that escalates only spend, destructive ops, and scope changes.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-06-02">Jun 2, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-06-02">2 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Orchestration</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-orchestration" href="/blog/topics/orchestration/">Orchestration</a>
+      <a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a>
+      <a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
     </div>
   </header>
-
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/human-in-the-loop-ai-agents/hero.png" alt="Illustration: Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down" loading="lazy" decoding="async" /></figure></div>
-
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>Good
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p>Good
 <strong>human-in-the-loop AI agents</strong> don't ask permission for everything — they escalate only
 the <strong>critical few</strong> (spending money, destructive operations, scope changes,
 unresolvable conflicts) to an <strong>approvals queue</strong>, and resolve the rest themselves. Your
 answer, with an optional note, is <strong>relayed back</strong> to the agent that asked. The result:
 autonomy by default, human judgment exactly where it matters.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-02">2 Jun 2026</time></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#the-trap-approval-fatigue">The trap: approval fatigue</a></li>
+          <li><a href="#draw-the-line-explicitly">Draw the line explicitly</a></li>
+          <li><a href="#how-escalation-actually-works">How escalation actually works</a></li>
+          <li><a href="#the-answer-round-trips">The answer round-trips</a></li>
+          <li><a href="#guardrails-that-keep-the-queue-honest">Guardrails that keep the queue honest</a></li>
+          <li><a href="#why-this-beats-approve-everything-and-approve-nothing">Why this beats “approve everything” and “approve nothing”</a></li>
+          <li><a href="#designing-your-own-escalation-policy">Designing your own escalation policy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#more-questions">More questions</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#the-trap-approval-fatigue">The trap: approval fatigue</a></li>
+            <li><a href="#draw-the-line-explicitly">Draw the line explicitly</a></li>
+            <li><a href="#how-escalation-actually-works">How escalation actually works</a></li>
+            <li><a href="#the-answer-round-trips">The answer round-trips</a></li>
+            <li><a href="#guardrails-that-keep-the-queue-honest">Guardrails that keep the queue honest</a></li>
+            <li><a href="#why-this-beats-approve-everything-and-approve-nothing">Why this beats “approve everything” and “approve nothing”</a></li>
+            <li><a href="#designing-your-own-escalation-policy">Designing your own escalation policy</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#more-questions">More questions</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/human-in-the-loop-ai-agents/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: Human-in-the-Loop AI Agents: Approvals That Don&#39;t Slow You Down">
+          </figure>
+        </div>
+
+        
 <p>“Human-in-the-loop” gets misread as “human approves every step.” That version is miserable — it turns
 a team of agents into a clicking exercise and throws away the whole point of autonomy. The version
 that works is the opposite: agents run on their own, and a human is pulled in <em>only</em> for the decisions
 that genuinely require a person. This post is about designing that line well.</p>
-<h2 id="the-trap-approval-fatigue" tabindex="-1">The trap: approval fatigue <a class="anchor" href="#the-trap-approval-fatigue" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="the-trap-approval-fatigue">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="the-trap-approval-fatigue" tabindex="-1">The trap: approval fatigue <a class="anchor" href="#the-trap-approval-fatigue" aria-hidden="true">#</a></h2>
 <p>If every file write, every command, every message needs your sign-off, two things happen. First, you
 become the bottleneck — the agents are only as fast as your reaction time. Second, you stop reading
 the approvals; after the hundredth “can I edit this file?”, you click yes on autopilot, which means the
@@ -203,7 +269,11 @@ the approvals; after the hundredth “can I edit this file?”, you click yes on
 for nothing.</p>
 <p>So the goal isn’t “more approvals.” It’s <strong>fewer, better</strong> approvals — a queue that stays empty except
 when something real needs you.</p>
-<h2 id="draw-the-line-explicitly" tabindex="-1">Draw the line explicitly <a class="anchor" href="#draw-the-line-explicitly" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="draw-the-line-explicitly">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="draw-the-line-explicitly" tabindex="-1">Draw the line explicitly <a class="anchor" href="#draw-the-line-explicitly" aria-hidden="true">#</a></h2>
 <p>The core design decision is a written list of what counts as <strong>critical</strong>. Everything on the list
 escalates to a human; everything else the agents handle. A solid default:</p>
 <ul>
@@ -217,7 +287,11 @@ interruptions? Tighten the list. Agents doing things that scare you? Loosen what
 decide alone. In a hive, this policy lives in the <a href="/blog/how-the-god-orchestrator-works/">orchestrator’s</a>
 instructions — so you adjust behavior by editing a prompt, not by shipping code.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-ai-agents/note-1.png" alt="Hand-drawn sketch from “Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down”" loading="lazy" decoding="async" /></figure>
-<h2 id="how-escalation-actually-works" tabindex="-1">How escalation actually works <a class="anchor" href="#how-escalation-actually-works" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-escalation-actually-works">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-escalation-actually-works" tabindex="-1">How escalation actually works <a class="anchor" href="#how-escalation-actually-works" aria-hidden="true">#</a></h2>
 <p>When an agent (or the orchestrator on its behalf) hits something critical, it doesn’t act. It addresses
 a message to the human — or flags the item as needing human attention — and the coordinating process
 diverts it into an <strong>approvals queue</strong> instead of delivering it normally. Mechanically it’s the same
@@ -225,7 +299,26 @@ messaging fabric agents use for each other (<a href="/blog/atomic-file-mailboxes
 with one rule: anything marked for the human lands in the queue, not in another agent’s inbox.</p>
 <p>The queue surfaces in the UI as a short list of “I need your call on these.” Each item carries enough
 context to decide: who’s asking, what they want to do, and why it’s critical.</p>
-<h2 id="the-answer-round-trips" tabindex="-1">The answer round-trips <a class="anchor" href="#the-answer-round-trips" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="the-answer-round-trips">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="the-answer-round-trips" tabindex="-1">The answer round-trips <a class="anchor" href="#the-answer-round-trips" aria-hidden="true">#</a></h2>
 <p>Approval isn’t a dead end — it’s a conversation. When you resolve an item, two things can travel back:</p>
 <ol>
 <li><strong>The decision.</strong> Approve, and the held action proceeds. Reject, and it doesn’t.</li>
@@ -235,7 +328,11 @@ and that note is relayed back to the agent that asked, as a message from the hum
 <p>That round-trip is what makes human-in-the-loop feel like <em>delegation</em> rather than <em>gatekeeping</em>. The
 agent asked a real question; you answered it; it continues with your answer in hand. You’re not
 blocking the work, you’re steering it at the one fork that needed a person.</p>
-<h2 id="guardrails-that-keep-the-queue-honest" tabindex="-1">Guardrails that keep the queue honest <a class="anchor" href="#guardrails-that-keep-the-queue-honest" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="guardrails-that-keep-the-queue-honest">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="guardrails-that-keep-the-queue-honest" tabindex="-1">Guardrails that keep the queue honest <a class="anchor" href="#guardrails-that-keep-the-queue-honest" aria-hidden="true">#</a></h2>
 <p>A couple of structural safeguards keep escalation from being gamed or from livelocking:</p>
 <ul>
 <li><strong>A hop cap.</strong> If two agents bounce a question back and forth past a limit, the system stops the
@@ -248,7 +345,11 @@ better failure mode than “guess.”</li>
 <p>These mean the queue catches the things that <em>should</em> reach you even when the agents don’t explicitly
 flag them.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-ai-agents/note-2.png" alt="Hand-drawn sketch from “Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down”" loading="lazy" decoding="async" /></figure>
-<h2 id="why-this-beats-approve-everything-and-approve-nothing" tabindex="-1">Why this beats “approve everything” and “approve nothing” <a class="anchor" href="#why-this-beats-approve-everything-and-approve-nothing" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="why-this-beats-approve-everything-and-approve-nothing">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="why-this-beats-approve-everything-and-approve-nothing" tabindex="-1">Why this beats “approve everything” and “approve nothing” <a class="anchor" href="#why-this-beats-approve-everything-and-approve-nothing" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>vs. approve everything:</strong> you keep autonomy and your attention. The agents do the 95% that’s
 routine without you, and the queue stays short enough that you actually read it.</li>
@@ -260,7 +361,11 @@ safe, which is the foundation of <a href="/blog/claude-code-automation-while-you
 you wake up to progress plus a short approvals list, not a pile of irreversible actions. It’s also the
 core of <a href="/blog/coordinating-ai-coding-agents/">coordinating AI coding agents</a> — the orchestrator
 adjudicates the routine traffic and escalates only what it should.</p>
-<h2 id="designing-your-own-escalation-policy" tabindex="-1">Designing your own escalation policy <a class="anchor" href="#designing-your-own-escalation-policy" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="designing-your-own-escalation-policy">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="designing-your-own-escalation-policy" tabindex="-1">Designing your own escalation policy <a class="anchor" href="#designing-your-own-escalation-policy" aria-hidden="true">#</a></h2>
 <p>If you’re building this, a few principles:</p>
 <ul>
 <li><strong>Start stricter, then loosen.</strong> Begin with a broader critical list and relax it as you learn what
@@ -272,7 +377,11 @@ so “who approved this?” always has an answer.</li>
 <li><strong>Keep the human’s note actionable.</strong> The point of the round-trip is steering; make it easy to send
 guidance, not just a yes/no.</li>
 </ul>
-<h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>What if I’m away when something escalates?</strong> It waits. The held item sits in the queue until you
 resolve it — the agent that asked is blocked on that one decision but the rest of the team keeps
 working. Nothing critical happens without you.</p>
@@ -284,132 +393,64 @@ itself and an approvals queue that escalates only the critical few — with your
 back. <a href="https://munderdiffl.in/#install">Download Munder Difflin</a> to run agents that stay autonomous
 and ask only when they should; it’s free and open source.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="more-questions">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="more-questions">More questions</h2>
+          <details open><summary>What does human-in-the-loop mean for AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It means a human stays in control of the decisions that matter, while the agents handle everything routine on their own. The skill is in drawing the line: escalate the few critical calls (spend, destructive ops, scope changes) and let the rest run autonomously.</p></details>
+          <details><summary>Doesn&#39;t requiring approvals make agents slow?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you approve everything. A good design escalates a small, explicit set of critical actions and resolves the rest automatically, so you&#39;re tapped on the shoulder a few times a day, not a few times a minute.</p></details>
+          <details><summary>How does the human&#39;s answer get back to the agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The escalated item waits in an approvals queue. When you approve or reject — optionally with a note like &#39;yes, but cap it at $5&#39; — that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What does human-in-the-loop mean for AI agents?</p>
-          <p class="a">It means a human stays in control of the decisions that matter, while the agents handle everything routine on their own. The skill is in drawing the line: escalate the few critical calls (spend, destructive ops, scope changes) and let the rest run autonomously.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Doesn&#39;t requiring approvals make agents slow?</p>
-          <p class="a">Only if you approve everything. A good design escalates a small, explicit set of critical actions and resolves the rest automatically, so you&#39;re tapped on the shoulder a few times a day, not a few times a minute.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How does the human&#39;s answer get back to the agent?</p>
-          <p class="a">The escalated item waits in an approvals queue. When you approve or reject — optionally with a note like &#39;yes, but cap it at $5&#39; — that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/orchestration/">Orchestration</a><a class="tag" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="tag" href="/blog/tags/guardrails/">Guardrails</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-orchestration" href="/blog/topics/orchestration/">Orchestration</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#the-trap-approval-fatigue">The trap: approval fatigue</a></li><li class="lvl-2"><a href="#draw-the-line-explicitly">Draw the line explicitly</a></li><li class="lvl-2"><a href="#how-escalation-actually-works">How escalation actually works</a></li><li class="lvl-2"><a href="#the-answer-round-trips">The answer round-trips</a></li><li class="lvl-2"><a href="#guardrails-that-keep-the-queue-honest">Guardrails that keep the queue honest</a></li><li class="lvl-2"><a href="#why-this-beats-approve-everything-and-approve-nothing">Why this beats “approve everything” and “approve nothing”</a></li><li class="lvl-2"><a href="#designing-your-own-escalation-policy">Designing your own escalation policy</a></li><li class="lvl-2"><a href="#faq">FAQ</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/munder-difflin-faq/"><span class="k">← Older</span><span class="t">Munder Difflin FAQ: Everything People Ask</span></a>
-      <a class="pn next" href="/blog/how-to-choose-a-multi-agent-tool/"><span class="k">Newer →</span><span class="t">How to Choose a Multi-Agent Coding Tool: A Buyer&#39;s Checklist</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Orchestration</h2>
-      <div class="post-grid">
-        <article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/deploy-automated-pr-reviewer-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/deploy-automated-pr-reviewer-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Orchestration</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/deploy-automated-pr-reviewer-agent/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-10">10 Jun 2026</time></p>
     <h3><a href="/blog/deploy-automated-pr-reviewer-agent/">Deploy a PR Reviewer That Never Sleeps — In About One Prompt</a></h3>
-    <p class="dek">A how-to for standing up a fully automated PR-reviewing agent in Munder Difflin — one that reads your real source (not just the PR description), de-dupes noise, and only escalates what matters. With a real triage run that turned 22 duplicate firings into a clean v0.2.5 patch queue.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/deploy-automated-pr-reviewer-agent/" aria-label="Read: Deploy a PR Reviewer That Never Sleeps — In About One Prompt">Read →</a>
-    </div>
+    <p>A how-to for standing up a fully automated PR-reviewing agent in Munder Difflin — one that reads your real source (not just the PR description), de-dupes noise, and only escalates what matters. With a real triage run that turned 22 duplicate firings into a clean v0.2.5 patch queue.</p>
   </div>
-</article>
-<article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/multi-agent-orchestration-patterns/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/multi-agent-orchestration-patterns/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/multi-agent-orchestration-patterns/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-05">Jun 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-05">5 Jun 2026</time></p>
     <h3><a href="/blog/multi-agent-orchestration-patterns/">Multi-Agent Orchestration Patterns: Which Topology, and When</a></h3>
-    <p class="dek">The multi-agent orchestration patterns — orchestrator-worker, pipeline, fan-out, debate, swarm, blackboard — when to use each, and when one agent wins.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/multi-agent-orchestration-patterns/" aria-label="Read: Multi-Agent Orchestration Patterns: Which Topology, and When">Read →</a>
-    </div>
+    <p>The multi-agent orchestration patterns — orchestrator-worker, pipeline, fan-out, debate, swarm, blackboard — when to use each, and when one agent wins.</p>
   </div>
-</article>
-<article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/claude-code-git-worktrees-vs-hive/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-git-worktrees-vs-hive/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-git-worktrees-vs-hive/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-04">4 Jun 2026</time></p>
     <h3><a href="/blog/claude-code-git-worktrees-vs-hive/">Git Worktrees vs a Hive: Two Ways to Parallelize Claude Code</a></h3>
-    <p class="dek">Claude Code git worktrees vs a hive: when isolated worktrees suffice for parallel agents, and when you need memory, messaging, and an orchestrator on top.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/claude-code-git-worktrees-vs-hive/" aria-label="Read: Git Worktrees vs a Hive: Two Ways to Parallelize Claude Code">Read →</a>
-    </div>
+    <p>Claude Code git worktrees vs a hive: when isolated worktrees suffice for parallel agents, and when you need memory, messaging, and an orchestrator on top.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -438,6 +479,50 @@ and ask only when they should; it’s free and open source.</p>
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

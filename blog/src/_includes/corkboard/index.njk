@@ -1,0 +1,34 @@
+{#- The blog index as the board: header, the featured card, then every post. -#}
+{%- set lead = collections.featured[0] if collections.featured.length else false -%}
+<header class="wrap ix-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Notes from the office floor</p>
+  <h1 class="ix-title">The Munder Difflin <mark>Blog.</mark></h1>
+  <p class="ix-lead">{{ site.description }}</p>
+  {%- set current = "all" %}
+  {% include "corkboard/board-chips.njk" %}
+</header>
+<div class="wrap">
+  {%- if lead %}
+  {%- set ld = lead.data %}
+  {%- set lcs = (ld.category | slug) if ld.category else "notes" %}
+  {%- set lh = lead.fileSlug | heroInfo %}
+  <div class="feat">
+    <span class="tape c t-pink"></span>
+    {%- if lh or ld.thumb %}
+    <a class="thumb" href="{{ lead.url | u }}" tabindex="-1" aria-hidden="true">{% if lh %}<img src="{{ lh.src }}" width="{{ lh.width }}" height="{{ lh.height }}" fetchpriority="high" decoding="async" alt="">{% else %}<img src="{{ ld.thumb }}" decoding="async" alt="">{% endif %}</a>
+    {%- endif %}
+    <div class="body">
+      <span class="pill">Featured</span>
+      <p class="meta"><span class="chip {{ corkboard.chipClass[lcs] or 'c-plain' }}" style="height:24px;font-size:10.5px;vertical-align:1px">{{ ld.categoryLabel or ld.category or "Notes" }}</span>&nbsp; <time datetime="{{ lead.date | htmlDate }}">{{ lead.date | cbDate }}</time> &middot; {{ lead.content | readingTime }} min read</p>
+      <h2 id="feat-h"><a href="{{ lead.url | u }}">{{ ld.title }}</a></h2>
+      {% if ld.description %}<p>{{ ld.description }}</p>{% endif %}
+      <a class="btn btn-acc" href="{{ lead.url | u }}">Read the post</a>
+    </div>
+  </div>
+  {%- endif %}
+  <h2 class="sr">All posts</h2>
+  {%- set board = "index" %}
+  {%- set boardList = collections.startHere | boardPosts(collections.notStartHere, lead.url if lead else "") %}
+  {% include "corkboard/board.njk" %}
+</div>

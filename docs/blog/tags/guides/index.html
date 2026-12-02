@@ -45,8 +45,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
@@ -82,1516 +83,994 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
-<header class="page-head wrap">
-  <p class="eyebrow">Tag</p>
-  <h1>#Guides</h1>
-  <p class="lead">91 posts tagged <strong>Guides</strong>.</p>
-</header>
-<section class="wrap">
-  <div class="post-grid">
-    <article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/brave-leo-ai/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/brave-leo-ai/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/brave-leo-ai/">Ask AI about a web page with Brave Leo, no account needed</a></h3>
-    <p class="dek">Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/brave-leo-ai/" aria-label="Read: Ask AI about a web page with Brave Leo, no account needed">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/codex-hooks/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-hooks/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/codex-hooks/">Codex Hooks: How to Block a Tool Call Before It Runs</a></h3>
-    <p class="dek">Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/codex-hooks/" aria-label="Read: Codex Hooks: How to Block a Tool Call Before It Runs">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/fortnite-on-linux/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/fortnite-on-linux/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/fortnite-on-linux/">Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</a></h3>
-    <p class="dek">Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/fortnite-on-linux/" aria-label="Read: Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/google-translate-camera-offline/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/google-translate-camera-offline/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/google-translate-camera-offline/">Translate a menu offline with the Google Translate camera</a></h3>
-    <p class="dek">The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/google-translate-camera-offline/" aria-label="Read: Translate a menu offline with the Google Translate camera">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/google-ai-edge-gallery-offline/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/google-ai-edge-gallery-offline/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/google-ai-edge-gallery-offline/">Ask AI about a photo with no signal: Google AI Edge Gallery</a></h3>
-    <p class="dek">Google AI Edge Gallery, listed as &quot;Free&quot; on the App Store, answers questions about your photos offline. What you need, the steps, the models and the limits.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/google-ai-edge-gallery-offline/" aria-label="Read: Ask AI about a photo with no signal: Google AI Edge Gallery">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/signal-blur-faces/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/signal-blur-faces/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-02">Dec 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/signal-blur-faces/">How to blur faces in a photo before you send it, with Signal</a></h3>
-    <p class="dek">Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/signal-blur-faces/" aria-label="Read: How to blur faces in a photo before you send it, with Signal">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-label="Read: How to Edit Video With Claude Code Using an FFmpeg Skill">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gemini-api-file-slicing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/gemini-api-file-slicing/">Gemini API File Slicing: Read Only the Part of a File You Need</a></h3>
-    <p class="dek">Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gemini-api-file-slicing/" aria-label="Read: Gemini API File Slicing: Read Only the Part of a File You Need">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/llama-cpp-amd-gpu/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/llama-cpp-amd-gpu/">How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</a></h3>
-    <p class="dek">Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/llama-cpp-amd-gpu/" aria-label="Read: How to Run llama.cpp on AMD GPUs: ROCm or Vulkan">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/seeing-ai-read-letter-aloud/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/seeing-ai-read-letter-aloud/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/seeing-ai-read-letter-aloud/">How to have a printed letter read aloud with Seeing AI, free</a></h3>
-    <p class="dek">Seeing AI from Microsoft reads a printed page aloud and answers questions about it. The steps, questions to ask, the limits and what Microsoft does not say.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/seeing-ai-read-letter-aloud/" aria-label="Read: How to have a printed letter read aloud with Seeing AI, free">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/seek-inaturalist-identify-plant/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/seek-inaturalist-identify-plant/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/seek-inaturalist-identify-plant/">How to identify a plant with Seek by iNaturalist, free</a></h3>
-    <p class="dek">Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/seek-inaturalist-identify-plant/" aria-label="Read: How to identify a plant with Seek by iNaturalist, free">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/adobe-enhance-speech-free/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/adobe-enhance-speech-free/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-30">Nov 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/adobe-enhance-speech-free/">How to clean up a noisy recording free with Adobe Enhance Speech</a></h3>
-    <p class="dek">Enhance Speech in Adobe Podcast cleans up a noisy voice recording for free. The steps, the free limits, the file types and what each message means.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/adobe-enhance-speech-free/" aria-label="Read: How to clean up a noisy recording free with Adobe Enhance Speech">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/magic-eraser-google-photos/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/magic-eraser-google-photos/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-30">Nov 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/magic-eraser-google-photos/">How to remove a person from a photo with Magic Eraser, free</a></h3>
-    <p class="dek">Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/magic-eraser-google-photos/" aria-label="Read: How to remove a person from a photo with Magic Eraser, free">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/bgsub-remove-background/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/bgsub-remove-background/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-29">Nov 29, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/bgsub-remove-background/">How to remove a photo background free with BgSub, in your browser</a></h3>
-    <p class="dek">BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/bgsub-remove-background/" aria-label="Read: How to remove a photo background free with BgSub, in your browser">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/jan-ai-offline-chat/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/jan-ai-offline-chat/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-29">Nov 29, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/jan-ai-offline-chat/">How to run a free AI chat offline on your laptop with Jan</a></h3>
-    <p class="dek">Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/jan-ai-offline-chat/" aria-label="Read: How to run a free AI chat offline on your laptop with Jan">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/check-agent-skill-before-install/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/check-agent-skill-before-install/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-28">Nov 28, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/check-agent-skill-before-install/">Agent Skill Security: How to Check a Skill Before You Install It</a></h3>
-    <p class="dek">Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/check-agent-skill-before-install/" aria-label="Read: Agent Skill Security: How to Check a Skill Before You Install It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/check-gguf-model-before-you-run-it/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/check-gguf-model-before-you-run-it/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-28">Nov 28, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/check-gguf-model-before-you-run-it/">GGUF Malware: How to Check a Model Before You Run It</a></h3>
-    <p class="dek">Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/check-gguf-model-before-you-run-it/" aria-label="Read: GGUF Malware: How to Check a Model Before You Run It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/app-store-rejection-checklist/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/app-store-rejection-checklist/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/app-store-rejection-checklist/">App Store Rejection Checklist: Catch It Before Review With AI</a></h3>
-    <p class="dek">An app store rejection checklist from the App Store Compliance Playbook: eight common causes, the Apple guideline or Play policy, the fix, and the scan to run.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/app-store-rejection-checklist/" aria-label="Read: App Store Rejection Checklist: Catch It Before Review With AI">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/audacity-remove-vocals/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/audacity-remove-vocals/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/audacity-remove-vocals/">How to remove vocals from a song with Audacity&#39;s free AI effects</a></h3>
-    <p class="dek">Intel&#39;s free OpenVINO AI effects split a song into vocals and instruments inside Audacity. Which version to install, the steps, limits and fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/audacity-remove-vocals/" aria-label="Read: How to remove vocals from a song with Audacity&#39;s free AI effects">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/buzz-whisper-transcription/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/buzz-whisper-transcription/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/buzz-whisper-transcription/">Buzz: free, offline Whisper transcription for a long recording</a></h3>
-    <p class="dek">Buzz is a free, open source app that turns audio and video into text on your own computer. Setup, model choice, speaker labels, limits and fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/buzz-whisper-transcription/" aria-label="Read: Buzz: free, offline Whisper transcription for a long recording">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/duck-ai-private-chat/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/duck-ai-private-chat/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/duck-ai-private-chat/">How to ask AI a private question with Duck.ai, free, no account</a></h3>
-    <p class="dek">Duck.ai is DuckDuckGo&#39;s free AI chat with no account. What it hides, where chats are saved, how to delete them, the limits and the fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/duck-ai-private-chat/" aria-label="Read: How to ask AI a private question with Duck.ai, free, no account">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/firefox-translate-page/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/firefox-translate-page/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-27">Nov 27, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/firefox-translate-page/">How to translate a web page on your own computer with Firefox</a></h3>
-    <p class="dek">Firefox, a free browser, translates foreign web pages on your device. The steps, the offline setting, the limits and the fixes when a page will not translate.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/firefox-translate-page/" aria-label="Read: How to translate a web page on your own computer with Firefox">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/goblin-tools-magic-todo/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/goblin-tools-magic-todo/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-26">Nov 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/goblin-tools-magic-todo/">Goblin Tools Magic ToDo: break a scary chore into small steps</a></h3>
-    <p class="dek">Magic ToDo on the free Goblin Tools website turns one dreaded chore into small steps. The steps, the limits, the privacy facts and the fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/goblin-tools-magic-todo/" aria-label="Read: Goblin Tools Magic ToDo: break a scary chore into small steps">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/google-workspace-mcp-servers/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/google-workspace-mcp-servers/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-26">Nov 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/google-workspace-mcp-servers/">Google Workspace MCP Servers: What They Can Do and How to Connect</a></h3>
-    <p class="dek">Google Workspace MCP servers went GA on 24 Nov 2026: the eight servers and their tools, setup for Claude and Antigravity, the agent OAuth rule and tiers.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/google-workspace-mcp-servers/" aria-label="Read: Google Workspace MCP Servers: What They Can Do and How to Connect">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/handy-speech-to-text/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/handy-speech-to-text/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-26">Nov 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/handy-speech-to-text/">How to talk instead of typing with Handy, free speech to text</a></h3>
-    <p class="dek">Handy is a free, open source app that types what you say into any text box, on your own computer. Setup, which model to pick, limits and fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/handy-speech-to-text/" aria-label="Read: How to talk instead of typing with Handy, free speech to text">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/gemini-notebook-contract-audio-summary/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-25">Nov 25, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gemini-notebook-contract-audio-summary/">Gemini Notebook: turn a long contract into an audio summary</a></h3>
-    <p class="dek">Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/gemini-notebook-contract-audio-summary/" aria-label="Read: Gemini Notebook: turn a long contract into an audio summary">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-ai-tools">
-  <a class="thumb t-ai-tools" href="/blog/upscayl-make-a-small-photo-sharp/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/upscayl-make-a-small-photo-sharp/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-25">Nov 25, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/upscayl-make-a-small-photo-sharp/">How to use Upscayl to make a small photo sharp again</a></h3>
-    <p class="dek">Upscayl is a free, open source app that enlarges small or pixelated photos on your own computer. Steps for Windows, Mac and Linux, limits and fixes.</p>
-    <div class="foot">
-      <span class="tag kind">AI tools</span>
-      <a class="more" href="/blog/upscayl-make-a-small-photo-sharp/" aria-label="Read: How to use Upscayl to make a small photo sharp again">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/agents-md-best-practices/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/agents-md-best-practices/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-24">Nov 24, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/agents-md-best-practices/">AGENTS.md Best Practices: What to Write, Who Reads It (Nov 2026)</a></h3>
-    <p class="dek">AGENTS.md best practices from the format&#39;s site and vendor docs, checked 24 Nov 2026: what to write, where files go, which tools read it.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/agents-md-best-practices/" aria-label="Read: AGENTS.md Best Practices: What to Write, Who Reads It (Nov 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-characters/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-characters/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-characters/">GTA 6 Characters: Jason, Lucia and the Cast, Explained Without Spoilers</a></h3>
-    <p class="dek">GTA 6 characters without spoilers: Jason Duval, Lucia Caminos and all 8 entries on Rockstar&#39;s cast page, each in Rockstar&#39;s own words.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-characters/" aria-label="Read: GTA 6 Characters: Jason, Lucia and the Cast, Explained Without Spoilers">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-day-off-work/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-day-off-work/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-day-off-work/">GTA 6 Day Off Work? Skip the Excuse, Let AI Agents Prep Your Queue</a></h3>
-    <p class="dek">Want a GTA 6 day off work? Skip the excuse: what a good leave request says, a short template, and AI agents that keep work moving while you play.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-day-off-work/" aria-label="Read: GTA 6 Day Off Work? Skip the Excuse, Let AI Agents Prep Your Queue">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-discord-server/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-discord-server/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-discord-server/">GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents</a></h3>
-    <p class="dek">Set up a GTA 6 Discord server from Discord&#39;s own help pages: a spoiler channel, AutoMod, onboarding, a mod rota, and AI agents that draft for you to approve.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-discord-server/" aria-label="Read: GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-download-size/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-download-size/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-download-size/">GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</a></h3>
-    <p class="dek">GTA 6 download size is up to 212 GB on PS5 and Xbox Series X|S. The free space you need, download times at common speeds, and what to delete first.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-download-size/" aria-label="Read: GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-editions-price/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-editions-price/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-editions-price/">GTA 6 Editions and Price: Every Edition in Dollars, Pounds and Rupees</a></h3>
-    <p class="dek">GTA 6 Standard and Ultimate prices on PS5 and Xbox in USD, GBP, EUR and INR, what each edition includes, and which to buy. Checked 19 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-editions-price/" aria-label="Read: GTA 6 Editions and Price: Every Edition in Dollars, Pounds and Rupees">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gta-6-engine/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-engine/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-engine/">GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE</a></h3>
-    <p class="dek">GTA 6 runs on RAGE, Rockstar&#39;s in house engine, per GamesRadar and TechRadar. No version is published. Plus frame budgets, streaming and engine trade offs.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gta-6-engine/" aria-label="Read: GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-how-long-to-beat/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-how-long-to-beat/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-how-long-to-beat/">GTA 6 How Long to Beat: Story Length in Hours, Every Source</a></h3>
-    <p class="dek">GTA 6 takes about 80 hours by Rockstar&#39;s own figure. Every sourced playtime, HowLongToBeat next to GTA 5 and RDR2, and weeks at 1 to 3 hours a night.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-how-long-to-beat/" aria-label="Read: GTA 6 How Long to Beat: Story Length in Hours, Every Source">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-map/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-map/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-map/">GTA 6 Map: Leonida, Vice City and How Big It Is Next to GTA 5</a></h3>
-    <p class="dek">The GTA 6 map is Leonida, Rockstar&#39;s take on Florida. Its six regions in Rockstar&#39;s words, its size next to GTA 5, and how to explore it spoiler free.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-map/" aria-label="Read: GTA 6 Map: Leonida, Vice City and How Big It Is Next to GTA 5">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-productivity/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-productivity/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-productivity/">GTA 6 Productivity: How Teams Keep Shipping in Launch Week (an AI Agent Playbook)</a></h3>
-    <p class="dek">A launch week playbook for PMs and team leads: what to freeze, async standups, a dependency board, batched approvals and AI agents that draft routine updates.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-productivity/" aria-label="Read: GTA 6 Productivity: How Teams Keep Shipping in Launch Week (an AI Agent Playbook)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-refund/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-refund/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-refund/">GTA 6 Refund: How to Get Your Money Back on PlayStation and Xbox</a></h3>
-    <p class="dek">GTA 6 refund rules on PlayStation and Xbox, quoted from each store&#39;s own pages: preorder windows, the 14 day limit, and where to ask.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-refund/" aria-label="Read: GTA 6 Refund: How to Get Your Money Back on PlayStation and Xbox">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gta-6-tracker/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gta-6-tracker/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/gta-6-tracker/">GTA 6 Tracker: Build a Morning Brief of News, Servers and Sales With AI Agents</a></h3>
-    <p class="dek">Build a GTA 6 tracker that AI agents run each morning: the public pages to watch, how to fetch politely, a sample brief and a Python diff.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gta-6-tracker/" aria-label="Read: GTA 6 Tracker: Build a Morning Brief of News, Servers and Sales With AI Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/is-gta-6-on-pc/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/is-gta-6-on-pc/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-19">Nov 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/is-gta-6-on-pc/">Is GTA 6 on PC? What Rockstar Has Said, and Your Options</a></h3>
-    <p class="dek">Is GTA 6 on PC? No PC version is announced. Rockstar&#39;s own words, its PC release history with dates, the real ways to play today and the scams to avoid.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/is-gta-6-on-pc/" aria-label="Read: Is GTA 6 on PC? What Rockstar Has Said, and Your Options">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-privacy-and-secrets/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-privacy-and-secrets/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-09">Nov 9, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-privacy-and-secrets/">Claude Code Privacy: Your Email Address, Saved Rules and Secrets</a></h3>
-    <p class="dek">Two Claude Code privacy stories hit Hacker News in Nov 2026. What 2.1.317 changed, where Don&#39;t Ask Again saves rules, and how to deny .env reads.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-privacy-and-secrets/" aria-label="Read: Claude Code Privacy: Your Email Address, Saved Rules and Secrets">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-run-mistral-large-4/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-run-mistral-large-4/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-29">Oct 29, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/how-to-run-mistral-large-4/">How to Run Mistral Large 4 Locally: Hardware, GGUF Sizes and vLLM (Oct 2026)</a></h3>
-    <p class="dek">Mistral Large 4 weights are out. Which file fits your memory, the llama.cpp and vLLM commands, the GPUs Mistral validated and the licence, checked 29 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-run-mistral-large-4/" aria-label="Read: How to Run Mistral Large 4 Locally: Hardware, GGUF Sizes and vLLM (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-md-best-practices/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-md-best-practices/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-26">Oct 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/claude-md-best-practices/">CLAUDE.md Best Practices: What to Write, Where It Lives, How Long (Oct 2026)</a></h3>
-    <p class="dek">CLAUDE.md best practices from Anthropic&#39;s docs, checked 26 Oct 2026: what to put in it, where each file lives, the 200 line target and how AGENTS.md loads.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-md-best-practices/" aria-label="Read: CLAUDE.md Best Practices: What to Write, Where It Lives, How Long (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/codex-computer-use/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-computer-use/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-26">Oct 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/codex-computer-use/">Codex Computer Use: How to Turn It On, Plans and Limits (Oct 2026)</a></h3>
-    <p class="dek">Codex computer use lets the ChatGPT desktop app see and click apps on macOS and Windows. Setup, which plans get it, locked use and how Claude&#39;s compares.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/codex-computer-use/" aria-label="Read: Codex Computer Use: How to Turn It On, Plans and Limits (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/cursor-pricing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/cursor-pricing/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-26">Oct 26, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/cursor-pricing/">Cursor Pricing (Dec 2026): Every Plan After the Grok Build Rename</a></h3>
-    <p class="dek">Cursor pricing, checked 2 Dec 2026: Cursor is now Grok Build, and grok.com lists Free, Plus $8, Premium $30, Super $100, Ultra $200. Old plans keep working.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/cursor-pricing/" aria-label="Read: Cursor Pricing (Dec 2026): Every Plan After the Grok Build Rename">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-duet-app/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-duet-app/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-23">Oct 23, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-duet-app/">Claude Duet App: iPhone, Android and Web, and How to Get It</a></h3>
-    <p class="dek">Is there a Claude Duet app? Yes, on iPhone and Android, and on a computer it runs at claude.ai. Who can get it, how the download works, and the cost.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-duet-app/" aria-label="Read: Claude Duet App: iPhone, Android and Web, and How to Get It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/build-your-own-claude-duet/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/build-your-own-claude-duet/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-22">Oct 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/build-your-own-claude-duet/">Build Your Own Claude Duet: A Free Morning Brief Agent</a></h3>
-    <p class="dek">No Claude Duet invite? Build a proactive morning brief in Munder Difflin: one agent, one schedule and Slack replies, with a codebase as the example.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/build-your-own-claude-duet/" aria-label="Read: Build Your Own Claude Duet: A Free Morning Brief Agent">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-api-version-2026-10-21/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-api-version-2026-10-21/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-22">Oct 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-api-version-2026-10-21/">Claude API Version 2026-10-21: What Breaks and How to Upgrade</a></h3>
-    <p class="dek">Claude API version 2026-10-21 removes temperature, top_p and top_k and ships new SDK majors. What returns a 400 now, what breaks proxies, and how to upgrade.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-api-version-2026-10-21/" aria-label="Read: Claude API Version 2026-10-21: What Breaks and How to Upgrade">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-duet-waitlist/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-duet-waitlist/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-22">Oct 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/claude-duet-waitlist/">Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile</a></h3>
-    <p class="dek">How to join the Claude Duet waitlist, who qualifies first (US Pro and Max), what Anthropic says about timing, and three things you can use while you wait.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-duet-waitlist/" aria-label="Read: Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/litellm-1-107-0-compromise/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/litellm-1-107-0-compromise/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-21">Oct 21, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/litellm-1-107-0-compromise/">LiteLLM 1.107.0 Compromise: What It Steals and How to Check Your Machine</a></h3>
-    <p class="dek">LiteLLM 1.107.0 on PyPI carried a credential stealer and a backdoor on 21 Oct 2026: who was exposed, how to check without Python, and what to rotate.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/litellm-1-107-0-compromise/" aria-label="Read: LiteLLM 1.107.0 Compromise: What It Steals and How to Check Your Machine">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-best-practices/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-best-practices/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-15">Oct 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-best-practices/">Claude Code Best Practices: 9 Habits From Anthropic&#39;s Docs</a></h3>
-    <p class="dek">Nine Claude Code best practices from Anthropic&#39;s docs, checked 15 Oct 2026: give Claude a check, plan first, keep memory short, clear context, run in parallel.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-best-practices/" aria-label="Read: Claude Code Best Practices: 9 Habits From Anthropic&#39;s Docs">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/ai-agent-use-cases-our-office/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/ai-agent-use-cases-our-office/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-14">Oct 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>8 min</span><span class="pin">Pinned</span>
-    </div>
-    <h3><a href="/blog/ai-agent-use-cases-our-office/">AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does</a></h3>
-    <p class="dek">We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/ai-agent-use-cases-our-office/" aria-label="Read: AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-skills/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-skills/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-14">Oct 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a></h3>
-    <p class="dek">Claude Code skills, checked 14 Oct 2026: what a skill is, where skill folders live, a first skill file, how Claude picks one and how to share them.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-skills/" aria-label="Read: Claude Code Skills: What They Are, Where They Live and How to Write One">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/gemini-4-argon-pricing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-4-argon-pricing/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-13">Oct 13, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/gemini-4-argon-pricing/">Gemini 4 Argon Pricing: Half Price Until 30 November, Then the Real Bill Arrives</a></h3>
-    <p class="dek">Gemini 4 Argon pricing, checked 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, then $4 and $20. No free tier. Worked examples inside.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/gemini-4-argon-pricing/" aria-label="Read: Gemini 4 Argon Pricing: Half Price Until 30 November, Then the Real Bill Arrives">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-use-gemini-4-argon/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-use-gemini-4-argon/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-13">Oct 13, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/how-to-use-gemini-4-argon/">How to Use Gemini 4 Argon: Five Ways In, and Free Is Not One of Them</a></h3>
-    <p class="dek">How to use Gemini 4 Argon on 13 Oct 2026: the Gemini app, AI Mode, AI Studio, the API with model ID gemini-4-argon, and Antigravity. What each route needs.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-use-gemini-4-argon/" aria-label="Read: How to Use Gemini 4 Argon: Five Ways In, and Free Is Not One of Them">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/asd-ste100-prompting/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/asd-ste100-prompting/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-05">Oct 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/asd-ste100-prompting/">ASD-STE100 Prompting: Karpathy&#39;s 4 Tricks for Clearer AI Answers</a></h3>
-    <p class="dek">Ask your AI to answer in ASD-STE100, the aerospace manual standard, about 80% of the way. Plus Karpathy&#39;s three other tricks: diagrams, HTML and video.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/asd-ste100-prompting/" aria-label="Read: ASD-STE100 Prompting: Karpathy&#39;s 4 Tricks for Clearer AI Answers">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/codex-pricing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-pricing/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-05">Oct 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/codex-pricing/">Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)</a></h3>
-    <p class="dek">Codex pricing checked 5 Oct 2026: which ChatGPT plans include Codex, US prices from $0 to $500, how usage limits are counted, credits and API key rates.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/codex-pricing/" aria-label="Read: Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-use-claude-code/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-use-claude-code/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-05">Oct 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-to-use-claude-code/">How to Use Claude Code: Setup, First Task and the Commands That Matter</a></h3>
-    <p class="dek">How to use Claude Code, checked 5 Oct 2026: install it, sign in, run a first task, then the commands, shortcuts and habits a beginner needs.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-use-claude-code/" aria-label="Read: How to Use Claude Code: Setup, First Task and the Commands That Matter">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/build-your-personal-agi-on-your-computer/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-15">Sep 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>9 min</span>
-    </div>
-    <h3><a href="/blog/build-your-personal-agi-on-your-computer/">Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin</a></h3>
-    <p class="dek">Turn Claude Code into a personal AGI on your own computer: agents with memory, schedules, Gmail, Calendar, voice and Slack, set up in Munder Difflin 0.5.2.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/build-your-personal-agi-on-your-computer/" aria-label="Read: Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-install-gemini-cli/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-install-gemini-cli/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-15">Sep 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-to-install-gemini-cli/">How to Install Gemini CLI, and Can It Use Gemini 4 Yet?</a></h3>
-    <p class="dek">Install Gemini CLI 0.62.0 with one npm command, see which sign ins still work after 18 Jun 2026, and why Gemini 4 Argon isn&#39;t in it yet.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-install-gemini-cli/" aria-label="Read: How to Install Gemini CLI, and Can It Use Gemini 4 Yet?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-max-plan-tips/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-max-plan-tips/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span><span class="pin">Pinned</span>
-    </div>
-    <h3><a href="/blog/claude-code-max-plan-tips/">How to Get the Most Out of Your Claude Code Max Plan</a></h3>
-    <p class="dek">Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic&#39;s own pages.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-max-plan-tips/" aria-label="Read: How to Get the Most Out of Your Claude Code Max Plan">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/codex-max-plan-tips/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-max-plan-tips/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span><span class="pin">Pinned</span>
-    </div>
-    <h3><a href="/blog/codex-max-plan-tips/">Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)</a></h3>
-    <p class="dek">There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/codex-max-plan-tips/" aria-label="Read: Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/connect-slack-to-munder-difflin/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/connect-slack-to-munder-difflin/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/connect-slack-to-munder-difflin/">How to Connect Slack to Munder Difflin 0.5.2</a></h3>
-    <p class="dek">Connect Slack to Munder Difflin 0.5.2: create the Slack app, add the bot scopes, pick one of three connection modes, and get answers in the thread.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/connect-slack-to-munder-difflin/" aria-label="Read: How to Connect Slack to Munder Difflin 0.5.2">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-connect-ollama-to-claude-code/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-connect-ollama-to-claude-code/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-to-connect-ollama-to-claude-code/">How to Connect Ollama to Claude Code</a></h3>
-    <p class="dek">Yes, Claude Code can run on Ollama. Run ollama launch claude or set three environment variables, give the model 64K of context, and see what stops working.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-connect-ollama-to-claude-code/" aria-label="Read: How to Connect Ollama to Claude Code">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-install-codex-cli/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-install-codex-cli/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/how-to-install-codex-cli/">Codex CLI: What It Is and How to Install It on Mac, Windows and Linux</a></h3>
-    <p class="dek">Codex CLI is OpenAI&#39;s open source coding agent for the terminal. Install it on Mac, Windows or Linux, sign in, update it, check the version or remove it.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-install-codex-cli/" aria-label="Read: Codex CLI: What It Is and How to Install It on Mac, Windows and Linux">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/why-does-claude-code-keep-asking-for-permission/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-does-claude-code-keep-asking-for-permission/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/why-does-claude-code-keep-asking-for-permission/">Why Does Claude Code Keep Asking for Permission?</a></h3>
-    <p class="dek">Claude Code keeps asking because Manual mode gates edits, shell commands and web requests. The fixes, safest first: modes, allow rules, sandboxing, then bypass.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/why-does-claude-code-keep-asking-for-permission/" aria-label="Read: Why Does Claude Code Keep Asking for Permission?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-use-claude-code-plan-mode/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-11">Sep 11, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-to-use-claude-code-plan-mode/">Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)</a></h3>
-    <p class="dek">Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-use-claude-code-plan-mode/" aria-label="Read: Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-add-an-mcp-server-to-claude-code/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-add-an-mcp-server-to-claude-code/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-10">Sep 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>8 min</span>
-    </div>
-    <h3><a href="/blog/how-to-add-an-mcp-server-to-claude-code/">Claude Code MCP Servers: How to Add One, Scopes and .mcp.json</a></h3>
-    <p class="dek">Add Claude Code MCP servers with claude mcp add: transports, scopes, --env and --header, .mcp.json, OAuth sign in and output limits. Checked 29 Sep 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-add-an-mcp-server-to-claude-code/" aria-label="Read: Claude Code MCP Servers: How to Add One, Scopes and .mcp.json">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/command-center-guide/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/command-center-guide/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/command-center-guide/">The Command Center: Kanban, Fleet and Budgets in One Place</a></h3>
-    <p class="dek">A guide to Munder Difflin&#39;s Command Center in 0.5.2: the kanban with task dependencies, the ask me tab, triggers, memory, live token use against each agent&#39;s budget, and when to watch the board instead of the floor.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/command-center-guide/" aria-label="Read: The Command Center: Kanban, Fleet and Budgets in One Place">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-add-a-github-copilot-cli-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-add-a-github-copilot-cli-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/how-to-add-a-github-copilot-cli-agent/">How to Add a GitHub Copilot CLI Agent to Your Floor</a></h3>
-    <p class="dek">A step-by-step v0.3.3 walkthrough: install GitHub Copilot CLI (or let the harness install it for you), hire a Copilot worker, pick a model, and know exactly what print mode can and can&#39;t do.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-add-a-github-copilot-cli-agent/" aria-label="Read: How to Add a GitHub Copilot CLI Agent to Your Floor">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-hire-from-the-agent-gallery/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-hire-from-the-agent-gallery/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/how-to-hire-from-the-agent-gallery/">How to Hire From the Agent Gallery</a></h3>
-    <p class="dek">A practical guide to Munder Difflin&#39;s Agent Gallery: pick one of 80 ready made roles, download its manifest, import it with Add agent, review every field, customise identity, workspace, engine and briefing, then spawn it yourself.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-hire-from-the-agent-gallery/" aria-label="Read: How to Hire From the Agent Gallery">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-talk-to-your-orchestrator/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-talk-to-your-orchestrator/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-to-talk-to-your-orchestrator/">How to Brief Your Orchestrator (So the Floor Actually Ships)</a></h3>
-    <p class="dek">A practical guide to briefing Munder Difflin&#39;s GOD orchestrator: state the goal not the steps, set constraints and budgets, name the deliverable, and let Michael staff the floor. With bad-vs-good brief examples, mid-run steering, and Talk mode.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-talk-to-your-orchestrator/" aria-label="Read: How to Brief Your Orchestrator (So the Floor Actually Ships)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-use-the-built-in-monaco-ide/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-use-the-built-in-monaco-ide/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/how-to-use-the-built-in-monaco-ide/">How to Use the Built-in Monaco IDE</a></h3>
-    <p class="dek">A practical walkthrough of Munder Difflin v0.3.3&#39;s built-in Monaco IDE: the title-bar IDE button, the git CHANGES rail with side-by-side diffs vs HEAD, the file tree, tabs, Cmd/Ctrl+S save — and the agent review workflow it enables.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-use-the-built-in-monaco-ide/" aria-label="Read: How to Use the Built-in Monaco IDE">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/run-a-mixed-engine-office/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-a-mixed-engine-office/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/run-a-mixed-engine-office/">Run a Mixed-Engine Office: the Right CLI for Every Desk</a></h3>
-    <p class="dek">A practical guide to mixing agent engines on one Munder Difflin floor: Claude Code as orchestrator, Codex for coding bursts, Copilot for dispatched tasks, and OpenCode/Crush/pi.dev for BYOK keys and local models.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/run-a-mixed-engine-office/" aria-label="Read: Run a Mixed-Engine Office: the Right CLI for Every Desk">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/your-first-hour-with-munder-difflin/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>13 min</span><span class="pin">Pinned</span>
-    </div>
-    <h3><a href="/blog/your-first-hour-with-munder-difflin/">Your First Hour With Munder Difflin 0.5.10: Onboarding From First Sign In to a Working Office</a></h3>
-    <p class="dek">Your first hour with Munder Difflin 0.5.10: sign in, brief your orchestrator on Home, hire a team, schedule work, tour Pro, then meet the Cloud Office.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/your-first-hour-with-munder-difflin/" aria-label="Read: Your First Hour With Munder Difflin 0.5.10: Onboarding From First Sign In to a Working Office">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/run-munder-difflin-on-a-mac-mini/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-munder-difflin-on-a-mac-mini/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-22">Jun 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/run-munder-difflin-on-a-mac-mini/">Run Munder Difflin Locally on a Mac Mini</a></h3>
-    <p class="dek">Run a whole Munder Difflin office offline on an Apple silicon Mac mini: size the model to your unified memory, install Ollama or LM Studio, and wire OpenCode, Crush, Qwen and Pi to it. Current as of Munder Difflin 0.5.2 and the M6 and M5 Pro Mac mini.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/run-munder-difflin-on-a-mac-mini/" aria-label="Read: Run Munder Difflin Locally on a Mac Mini">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/run-munder-difflin-on-open-models/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-munder-difflin-on-open-models/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-22">Jun 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/run-munder-difflin-on-open-models/">Run Munder Difflin on Open Source Models: Fully Local or Through a Provider</a></h3>
-    <p class="dek">Munder Difflin can run your whole agent floor on open weight models like gpt-oss, Qwen3, DeepSeek, Llama, GLM and Kimi: fully local with Ollama, LM Studio or vLLM, or through a provider with your own key. The wiring for each engine, current as of 0.5.2.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/run-munder-difflin-on-open-models/" aria-label="Read: Run Munder Difflin on Open Source Models: Fully Local or Through a Provider">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/run-ai-agent-hive-from-slack-setup/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-ai-agent-hive-from-slack-setup/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/run-ai-agent-hive-from-slack-setup/">Run Your AI Agent Hive from Slack: The Complete Setup</a></h3>
-    <p class="dek">Step-by-step setup for driving Munder Difflin&#39;s AI agent hive from Slack: create the app, set scopes, paste the tunnel Request URL, and @mention your bot to start work — done-summaries post back in-thread.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/run-ai-agent-hive-from-slack-setup/" aria-label="Read: Run Your AI Agent Hive from Slack: The Complete Setup">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/trigger-ai-agents-from-github-webhook/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/trigger-ai-agents-from-github-webhook/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/trigger-ai-agents-from-github-webhook/">How to Trigger Your AI Agent Hive from a GitHub Webhook</a></h3>
-    <p class="dek">Wire a GitHub webhook to Munder Difflin: a secret-gated local endpoint turns each repo event into a task for your GOD orchestrator — POST a message, get a token, poll the result. No server to host.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/trigger-ai-agents-from-github-webhook/" aria-label="Read: How to Trigger Your AI Agent Hive from a GitHub Webhook">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/munder-difflin-v0-2-4-feature-walkthrough/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-v0-2-4-feature-walkthrough/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-09">Jun 9, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/munder-difflin-v0-2-4-feature-walkthrough/">Munder Difflin v0.2.4 Feature Walkthrough</a></h3>
-    <p class="dek">A comprehensive guide to every change in Munder Difflin v0.2.4 — how the Codex lifecycle-hook bridge achieves full hive parity, what the Schedules tab adds, why tunnelmole replaced localtunnel, and what else shipped.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/munder-difflin-v0-2-4-feature-walkthrough/" aria-label="Read: Munder Difflin v0.2.4 Feature Walkthrough">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-install-and-use-munder-difflin/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-05">Jun 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>17 min</span><span class="pin">Pinned</span>
-    </div>
-    <h3><a href="/blog/how-to-install-and-use-munder-difflin/">How to Install Munder Difflin 0.5.10: A Beginner&#39;s Guide From Zero to a Working Office</a></h3>
-    <p class="dek">Install Munder Difflin 0.5.10 on macOS, Windows or Linux: which AI engine to pick, the sign in, first open, the Cloud Office and a fix for each failure.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-install-and-use-munder-difflin/" aria-label="Read: How to Install Munder Difflin 0.5.10: A Beginner&#39;s Guide From Zero to a Working Office">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-automation-while-you-sleep/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-automation-while-you-sleep/">Claude Code Automation: Let Agents Build While You Sleep</a></h3>
-    <p class="dek">Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-automation-while-you-sleep/" aria-label="Read: Claude Code Automation: Let Agents Build While You Sleep">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/debugging-multi-agent-systems/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/debugging-multi-agent-systems/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/debugging-multi-agent-systems/">How to Debug a Multi-Agent System</a></h3>
-    <p class="dek">How to debug a multi-agent system: use the event log, per-agent terminals, message trails, and git history to find why a hive of AI agents went sideways.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/debugging-multi-agent-systems/" aria-label="Read: How to Debug a Multi-Agent System">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/security-for-ai-coding-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/security-for-ai-coding-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/security-for-ai-coding-agents/">Security for AI Coding Agents: A Practical Guide</a></h3>
-    <p class="dek">AI coding agent security means limiting what a wrong move can cost. Four habits, plus how to check for the tampered Claude Code extension in Cursor.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/security-for-ai-coding-agents/" aria-label="Read: Security for AI Coding Agents: A Practical Guide">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/small-team-ai-agents-playbook/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/small-team-ai-agents-playbook/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/small-team-ai-agents-playbook/">A Small-Team Playbook for AI Coding Agents</a></h3>
-    <p class="dek">How a small team adopts a hive of AI coding agents without chaos — the roles to assign, the cadence to run, and the guardrails that keep it safe.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/small-team-ai-agents-playbook/" aria-label="Read: A Small-Team Playbook for AI Coding Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/trigger-ai-agents-from-slack/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/trigger-ai-agents-from-slack/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/trigger-ai-agents-from-slack/">Trigger Your AI Agent Hive from Slack</a></h3>
-    <p class="dek">Trigger an AI agent hive from Slack: a local webhook verifies each message and drops it into your orchestrator&#39;s queue as a task — no server to host.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/trigger-ai-agents-from-slack/" aria-label="Read: Trigger Your AI Agent Hive from Slack">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/mcp-and-skills-in-a-hive/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/mcp-and-skills-in-a-hive/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-03">Jun 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/mcp-and-skills-in-a-hive/">Bringing Your MCP Servers and Skills Into a Hive of Agents</a></h3>
-    <p class="dek">How agents in a hive inherit your existing Claude Code MCP servers, skills, and tools — and how to scope which agent gets which capability.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/mcp-and-skills-in-a-hive/" aria-label="Read: Bringing Your MCP Servers and Skills Into a Hive of Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/how-to-run-multiple-claude-code-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-to-run-multiple-claude-code-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-01">Jun 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>3 min</span>
-    </div>
-    <h3><a href="/blog/how-to-run-multiple-claude-code-agents/">How to Run Multiple Claude Code Agents (Without Losing Track)</a></h3>
-    <p class="dek">Run several Claude Code agents in parallel without the chaos: give each a role, let them coordinate, and stop alt-tabbing between terminal windows.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/how-to-run-multiple-claude-code-agents/" aria-label="Read: How to Run Multiple Claude Code Agents (Without Losing Track)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/manage-multiple-claude-code-sessions/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/manage-multiple-claude-code-sessions/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-05-25">May 25, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/manage-multiple-claude-code-sessions/">How to Manage Multiple Claude Code Sessions Like a Pro</a></h3>
-    <p class="dek">Tactics to manage multiple Claude Code sessions without losing track: naming, roles, context isolation, and when a harness beats juggling terminal tabs.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/manage-multiple-claude-code-sessions/" aria-label="Read: How to Manage Multiple Claude Code Sessions Like a Pro">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-multi-agent-setup-tutorial/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-multi-agent-setup-tutorial/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-05-24">May 24, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-multi-agent-setup-tutorial/">Set Up a Claude Code Multi-Agent Workflow in 10 Minutes</a></h3>
-    <p class="dek">A from-zero Claude Code multi-agent setup: install Munder Difflin, onboard, spawn a few agents, and watch the GOD orchestrator route your first task.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-multi-agent-setup-tutorial/" aria-label="Read: Set Up a Claude Code Multi-Agent Workflow in 10 Minutes">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-subagents-vs-multi-agent-harness/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-subagents-vs-multi-agent-harness/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-05-23">May 23, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-subagents-vs-multi-agent-harness/">Claude Code Subagents: How to Create and Use Them (vs Agent Teams)</a></h3>
-    <p class="dek">Claude Code subagents in 2026: the .claude/agents file, built-in Explore and Plan, models, nesting, and when agent teams or a harness fit better.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-subagents-vs-multi-agent-harness/" aria-label="Read: Claude Code Subagents: How to Create and Use Them (vs Agent Teams)">Read →</a>
-    </div>
-  </div>
-</article>
 
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://munderdiffl.in/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topics/">Topics</a></li><li aria-current="page">#Guides</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tag</p>
+  <h1 class="ix-title sm">#Guides</h1>
+  <p class="ix-lead">104 posts tagged <strong>Guides</strong>.</p>
+</header>
+<div class="wrap">
+  <h2 class="sr">Posts tagged Guides</h2>
+  <div class="masonry">
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/brave-leo-ai/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/brave-leo-ai/">Ask AI about a web page with Brave Leo, no account needed</a></h3>
+    <p>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</p>
   </div>
-</section>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-hooks/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/codex-hooks/">Codex Hooks: How to Block a Tool Call Before It Runs</a></h3>
+    <p>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/fortnite-on-linux/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/fortnite-on-linux/">Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</a></h3>
+    <p>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-translate-camera-offline/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/google-translate-camera-offline/">Translate a menu offline with the Google Translate camera</a></h3>
+    <p>The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-automations/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a></h3>
+    <p>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-cloud-office/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-cloud-office/">Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut</a></h3>
+    <p>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-integrations/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-integrations/">Munder Difflin Integrations: Agents Use Your Apps, Not Your Passwords</a></h3>
+    <p>Munder Difflin integrations let agents use Gmail, Google Calendar, Drive and any REST API, while the app keeps your keys and sign ins away from them.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-office-memory/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-office-memory/">Munder Difflin Office Memory: Shared Memory, Searched by Meaning</a></h3>
+    <p>Munder Difflin Office Memory lets your agents share notes searched by meaning, with a private cloud copy your AI can search while your computer is off.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-orchestrator/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-orchestrator/">Munder Difflin Orchestrator: Route Work to the Right Agent</a></h3>
+    <p>The Munder Difflin orchestrator hands each request to the agent that fits. Set it up on Pro, hire agents for it, and point webhooks and schedules at it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-stapler/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-stapler/">Munder Difflin Stapler: Capture, Record or Dictate From Any App</a></h3>
+    <p>The Munder Difflin Stapler floats above every app. Take a screenshot, record a meeting or dictate, and send it to an agent. How to set it up on Pro.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-teams/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-teams/">Munder Difflin Teams: Pro on Every Seat, Agents Across Offices</a></h3>
+    <p>Munder Difflin Teams gives every seat Pro and lets teammates&#39; agents talk, share files and pass work. How to set up seats, invite codes and permissions.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-webhooks/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-webhooks/">Munder Difflin Webhooks: Start Work in Your Office From Any App</a></h3>
+    <p>Munder Difflin webhooks give any app one fixed address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-munder-difflin-to-ai-with-mcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/connect-munder-difflin-to-ai-with-mcp/">Connect Your AI to Your Munder Difflin Office With MCP</a></h3>
+    <p>Connect Claude, ChatGPT, Grok or Gemini to your Munder Difflin office with one MCP address: where to add it, which plan you need, and who answers.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-munder-difflin-to-chatgpt/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/connect-munder-difflin-to-chatgpt/">How to Connect Munder Difflin to ChatGPT With MCP</a></h3>
+    <p>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-munder-difflin-to-claude/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/connect-munder-difflin-to-claude/">How to Connect Munder Difflin to Claude With MCP</a></h3>
+    <p>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-munder-difflin-to-gemini/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/connect-munder-difflin-to-gemini/">How to Connect Munder Difflin to Gemini With MCP</a></h3>
+    <p>Connect Munder Difflin to Gemini as a custom app with the MCP address, or use Gemini CLI if Google&#39;s US, age or account rules leave you out.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-munder-difflin-to-grok/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/connect-munder-difflin-to-grok/">How to Connect Munder Difflin to Grok With MCP</a></h3>
+    <p>Connect Munder Difflin to Grok: add a custom connector at grok.com/connectors with the MCP address, then sign in with your Munder Difflin account.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-ai-edge-gallery-offline/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/google-ai-edge-gallery-offline/">Ask AI about a photo with no signal: Google AI Edge Gallery</a></h3>
+    <p>Google AI Edge Gallery, listed as &quot;Free&quot; on the App Store, answers questions about your photos offline. What you need, the steps, the models and the limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/signal-blur-faces/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/signal-blur-faces/">How to blur faces in a photo before you send it, with Signal</a></h3>
+    <p>Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
+    <p>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-api-file-slicing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/gemini-api-file-slicing/">Gemini API File Slicing: Read Only the Part of a File You Need</a></h3>
+    <p>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/llama-cpp-amd-gpu/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/llama-cpp-amd-gpu/">How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</a></h3>
+    <p>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/seeing-ai-read-letter-aloud/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/seeing-ai-read-letter-aloud/">How to have a printed letter read aloud with Seeing AI, free</a></h3>
+    <p>Seeing AI from Microsoft reads a printed page aloud and answers questions about it. The steps, questions to ask, the limits and what Microsoft does not say.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/seek-inaturalist-identify-plant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/seek-inaturalist-identify-plant/">How to identify a plant with Seek by iNaturalist, free</a></h3>
+    <p>Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/adobe-enhance-speech-free/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/adobe-enhance-speech-free/">How to clean up a noisy recording free with Adobe Enhance Speech</a></h3>
+    <p>Enhance Speech in Adobe Podcast cleans up a noisy voice recording for free. The steps, the free limits, the file types and what each message means.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/magic-eraser-google-photos/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/magic-eraser-google-photos/">How to remove a person from a photo with Magic Eraser, free</a></h3>
+    <p>Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/bgsub-remove-background/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+    <h3><a href="/blog/bgsub-remove-background/">How to remove a photo background free with BgSub, in your browser</a></h3>
+    <p>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/jan-ai-offline-chat/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+    <h3><a href="/blog/jan-ai-offline-chat/">How to run a free AI chat offline on your laptop with Jan</a></h3>
+    <p>Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/check-agent-skill-before-install/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/check-agent-skill-before-install/">Agent Skill Security: How to Check a Skill Before You Install It</a></h3>
+    <p>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/check-gguf-model-before-you-run-it/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/check-gguf-model-before-you-run-it/">GGUF Malware: How to Check a Model Before You Run It</a></h3>
+    <p>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/app-store-rejection-checklist/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/app-store-rejection-checklist/">App Store Rejection Checklist: Catch It Before Review With AI</a></h3>
+    <p>An app store rejection checklist from the App Store Compliance Playbook: eight common causes, the Apple guideline or Play policy, the fix, and the scan to run.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/audacity-remove-vocals/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/audacity-remove-vocals/">How to remove vocals from a song with Audacity&#39;s free AI effects</a></h3>
+    <p>Intel&#39;s free OpenVINO AI effects split a song into vocals and instruments inside Audacity. Which version to install, the steps, limits and fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/buzz-whisper-transcription/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/buzz-whisper-transcription/">Buzz: free, offline Whisper transcription for a long recording</a></h3>
+    <p>Buzz is a free, open source app that turns audio and video into text on your own computer. Setup, model choice, speaker labels, limits and fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/duck-ai-private-chat/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/duck-ai-private-chat/">How to ask AI a private question with Duck.ai, free, no account</a></h3>
+    <p>Duck.ai is DuckDuckGo&#39;s free AI chat with no account. What it hides, where chats are saved, how to delete them, the limits and the fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firefox-translate-page/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/firefox-translate-page/">How to translate a web page on your own computer with Firefox</a></h3>
+    <p>Firefox, a free browser, translates foreign web pages on your device. The steps, the offline setting, the limits and the fixes when a page will not translate.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/goblin-tools-magic-todo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/goblin-tools-magic-todo/">Goblin Tools Magic ToDo: break a scary chore into small steps</a></h3>
+    <p>Magic ToDo on the free Goblin Tools website turns one dreaded chore into small steps. The steps, the limits, the privacy facts and the fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-workspace-mcp-servers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/google-workspace-mcp-servers/">Google Workspace MCP Servers: What They Can Do and How to Connect</a></h3>
+    <p>Google Workspace MCP servers went GA on 24 Nov 2026: the eight servers and their tools, setup for Claude and Antigravity, the agent OAuth rule and tiers.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/handy-speech-to-text/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/handy-speech-to-text/">How to talk instead of typing with Handy, free speech to text</a></h3>
+    <p>Handy is a free, open source app that types what you say into any text box, on your own computer. Setup, which model to pick, limits and fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/gemini-notebook-contract-audio-summary/">Gemini Notebook: turn a long contract into an audio summary</a></h3>
+    <p>Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/upscayl-make-a-small-photo-sharp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/upscayl-make-a-small-photo-sharp/">How to use Upscayl to make a small photo sharp again</a></h3>
+    <p>Upscayl is a free, open source app that enlarges small or pixelated photos on your own computer. Steps for Windows, Mac and Linux, limits and fixes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agents-md-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/agents-md-best-practices/">AGENTS.md Best Practices: What to Write, Who Reads It (Nov 2026)</a></h3>
+    <p>AGENTS.md best practices from the format&#39;s site and vendor docs, checked 24 Nov 2026: what to write, where files go, which tools read it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-characters/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-characters/">GTA 6 Characters: Jason, Lucia and the Cast, Explained Without Spoilers</a></h3>
+    <p>GTA 6 characters without spoilers: Jason Duval, Lucia Caminos and all 8 entries on Rockstar&#39;s cast page, each in Rockstar&#39;s own words.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-day-off-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-day-off-work/">GTA 6 Day Off Work? Skip the Excuse, Let AI Agents Prep Your Queue</a></h3>
+    <p>Want a GTA 6 day off work? Skip the excuse: what a good leave request says, a short template, and AI agents that keep work moving while you play.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-discord-server/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-discord-server/">GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents</a></h3>
+    <p>Set up a GTA 6 Discord server from Discord&#39;s own help pages: a spoiler channel, AutoMod, onboarding, a mod rota, and AI agents that draft for you to approve.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-download-size/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-download-size/">GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</a></h3>
+    <p>GTA 6 download size is up to 212 GB on PS5 and Xbox Series X|S. The free space you need, download times at common speeds, and what to delete first.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-editions-price/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-editions-price/">GTA 6 Editions and Price: Every Edition in Dollars, Pounds and Rupees</a></h3>
+    <p>GTA 6 Standard and Ultimate prices on PS5 and Xbox in USD, GBP, EUR and INR, what each edition includes, and which to buy. Checked 19 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-engine/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-engine/">GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE</a></h3>
+    <p>GTA 6 runs on RAGE, Rockstar&#39;s in house engine, per GamesRadar and TechRadar. No version is published. Plus frame budgets, streaming and engine trade offs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-how-long-to-beat/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-how-long-to-beat/">GTA 6 How Long to Beat: Story Length in Hours, Every Source</a></h3>
+    <p>GTA 6 takes about 80 hours by Rockstar&#39;s own figure. Every sourced playtime, HowLongToBeat next to GTA 5 and RDR2, and weeks at 1 to 3 hours a night.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-map/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-map/">GTA 6 Map: Leonida, Vice City and How Big It Is Next to GTA 5</a></h3>
+    <p>The GTA 6 map is Leonida, Rockstar&#39;s take on Florida. Its six regions in Rockstar&#39;s words, its size next to GTA 5, and how to explore it spoiler free.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-productivity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-productivity/">GTA 6 Productivity: How Teams Keep Shipping in Launch Week (an AI Agent Playbook)</a></h3>
+    <p>A launch week playbook for PMs and team leads: what to freeze, async standups, a dependency board, batched approvals and AI agents that draft routine updates.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-refund/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-refund/">GTA 6 Refund: How to Get Your Money Back on PlayStation and Xbox</a></h3>
+    <p>GTA 6 refund rules on PlayStation and Xbox, quoted from each store&#39;s own pages: preorder windows, the 14 day limit, and where to ask.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-tracker/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-tracker/">GTA 6 Tracker: Build a Morning Brief of News, Servers and Sales With AI Agents</a></h3>
+    <p>Build a GTA 6 tracker that AI agents run each morning: the public pages to watch, how to fetch politely, a sample brief and a Python diff.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-gta-6-on-pc/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/is-gta-6-on-pc/">Is GTA 6 on PC? What Rockstar Has Said, and Your Options</a></h3>
+    <p>Is GTA 6 on PC? No PC version is announced. Rockstar&#39;s own words, its PC release history with dates, the real ways to play today and the scams to avoid.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-privacy-and-secrets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-09">9 Nov 2026</time></p>
+    <h3><a href="/blog/claude-code-privacy-and-secrets/">Claude Code Privacy: Your Email Address, Saved Rules and Secrets</a></h3>
+    <p>Two Claude Code privacy stories hit Hacker News in Nov 2026. What 2.1.317 changed, where Don&#39;t Ask Again saves rules, and how to deny .env reads.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-run-mistral-large-4/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-29">29 Oct 2026</time></p>
+    <h3><a href="/blog/how-to-run-mistral-large-4/">How to Run Mistral Large 4 Locally: Hardware, GGUF Sizes and vLLM (Oct 2026)</a></h3>
+    <p>Mistral Large 4 weights are out. Which file fits your memory, the llama.cpp and vLLM commands, the GPUs Mistral validated and the licence, checked 29 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-md-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-26">26 Oct 2026</time></p>
+    <h3><a href="/blog/claude-md-best-practices/">CLAUDE.md Best Practices: What to Write, Where It Lives, How Long (Oct 2026)</a></h3>
+    <p>CLAUDE.md best practices from Anthropic&#39;s docs, checked 26 Oct 2026: what to put in it, where each file lives, the 200 line target and how AGENTS.md loads.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-computer-use/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-26">26 Oct 2026</time></p>
+    <h3><a href="/blog/codex-computer-use/">Codex Computer Use: How to Turn It On, Plans and Limits (Oct 2026)</a></h3>
+    <p>Codex computer use lets the ChatGPT desktop app see and click apps on macOS and Windows. Setup, which plans get it, locked use and how Claude&#39;s compares.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-pricing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-26">26 Oct 2026</time></p>
+    <h3><a href="/blog/cursor-pricing/">Cursor Pricing (Dec 2026): Every Plan After the Grok Build Rename</a></h3>
+    <p>Cursor pricing, checked 2 Dec 2026: Cursor is now Grok Build, and grok.com lists Free, Plus $8, Premium $30, Super $100, Ultra $200. Old plans keep working.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-duet-app/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-23">23 Oct 2026</time></p>
+    <h3><a href="/blog/claude-duet-app/">Claude Duet App: iPhone, Android and Web, and How to Get It</a></h3>
+    <p>Is there a Claude Duet app? Yes, on iPhone and Android, and on a computer it runs at claude.ai. Who can get it, how the download works, and the cost.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/build-your-own-claude-duet/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/build-your-own-claude-duet/">Build Your Own Claude Duet: A Free Morning Brief Agent</a></h3>
+    <p>No Claude Duet invite? Build a proactive morning brief in Munder Difflin: one agent, one schedule and Slack replies, with a codebase as the example.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-api-version-2026-10-21/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/claude-api-version-2026-10-21/">Claude API Version 2026-10-21: What Breaks and How to Upgrade</a></h3>
+    <p>Claude API version 2026-10-21 removes temperature, top_p and top_k and ships new SDK majors. What returns a 400 now, what breaks proxies, and how to upgrade.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-duet-waitlist/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/claude-duet-waitlist/">Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile</a></h3>
+    <p>How to join the Claude Duet waitlist, who qualifies first (US Pro and Max), what Anthropic says about timing, and three things you can use while you wait.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/litellm-1-107-0-compromise/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-21">21 Oct 2026</time></p>
+    <h3><a href="/blog/litellm-1-107-0-compromise/">LiteLLM 1.107.0 Compromise: What It Steals and How to Check Your Machine</a></h3>
+    <p>LiteLLM 1.107.0 on PyPI carried a credential stealer and a backdoor on 21 Oct 2026: who was exposed, how to check without Python, and what to rotate.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-15">15 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-best-practices/">Claude Code Best Practices: 9 Habits From Anthropic&#39;s Docs</a></h3>
+    <p>Nine Claude Code best practices from Anthropic&#39;s docs, checked 15 Oct 2026: give Claude a check, plan first, keep memory short, clear context, run in parallel.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-use-cases-our-office/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-14">14 Oct 2026</time></p>
+    <h3><a href="/blog/ai-agent-use-cases-our-office/">AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does</a></h3>
+    <p>We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-14">14 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a></h3>
+    <p>Claude Code skills, checked 14 Oct 2026: what a skill is, where skill folders live, a first skill file, how Claude picks one and how to share them.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-argon-pricing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/gemini-4-argon-pricing/">Gemini 4 Argon Pricing: Half Price Until 30 November, Then the Real Bill Arrives</a></h3>
+    <p>Gemini 4 Argon pricing, checked 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, then $4 and $20. No free tier. Worked examples inside.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-use-gemini-4-argon/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/how-to-use-gemini-4-argon/">How to Use Gemini 4 Argon: Five Ways In, and Free Is Not One of Them</a></h3>
+    <p>How to use Gemini 4 Argon on 13 Oct 2026: the Gemini app, AI Mode, AI Studio, the API with model ID gemini-4-argon, and Antigravity. What each route needs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/asd-ste100-prompting/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-05">5 Oct 2026</time></p>
+    <h3><a href="/blog/asd-ste100-prompting/">ASD-STE100 Prompting: Karpathy&#39;s 4 Tricks for Clearer AI Answers</a></h3>
+    <p>Ask your AI to answer in ASD-STE100, the aerospace manual standard, about 80% of the way. Plus Karpathy&#39;s three other tricks: diagrams, HTML and video.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-pricing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-05">5 Oct 2026</time></p>
+    <h3><a href="/blog/codex-pricing/">Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)</a></h3>
+    <p>Codex pricing checked 5 Oct 2026: which ChatGPT plans include Codex, US prices from $0 to $500, how usage limits are counted, credits and API key rates.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-use-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-05">5 Oct 2026</time></p>
+    <h3><a href="/blog/how-to-use-claude-code/">How to Use Claude Code: Setup, First Task and the Commands That Matter</a></h3>
+    <p>How to use Claude Code, checked 5 Oct 2026: install it, sign in, run a first task, then the commands, shortcuts and habits a beginner needs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-15">15 Sep 2026</time></p>
+    <h3><a href="/blog/build-your-personal-agi-on-your-computer/">Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin</a></h3>
+    <p>Turn Claude Code into a personal AGI on your own computer: agents with memory, schedules, Gmail, Calendar, voice and Slack, set up in Munder Difflin 0.5.2.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-install-gemini-cli/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-15">15 Sep 2026</time></p>
+    <h3><a href="/blog/how-to-install-gemini-cli/">How to Install Gemini CLI, and Can It Use Gemini 4 Yet?</a></h3>
+    <p>Install Gemini CLI 0.62.0 with one npm command, see which sign ins still work after 18 Jun 2026, and why Gemini 4 Argon isn&#39;t in it yet.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-max-plan-tips/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/claude-code-max-plan-tips/">How to Get the Most Out of Your Claude Code Max Plan</a></h3>
+    <p>Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic&#39;s own pages.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-max-plan-tips/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/codex-max-plan-tips/">Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)</a></h3>
+    <p>There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-slack-to-munder-difflin/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/connect-slack-to-munder-difflin/">How to Connect Slack to Munder Difflin 0.5.2</a></h3>
+    <p>Connect Slack to Munder Difflin 0.5.2: create the Slack app, add the bot scopes, pick one of three connection modes, and get answers in the thread.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-connect-ollama-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/how-to-connect-ollama-to-claude-code/">How to Connect Ollama to Claude Code</a></h3>
+    <p>Yes, Claude Code can run on Ollama. Run ollama launch claude or set three environment variables, give the model 64K of context, and see what stops working.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-install-codex-cli/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/how-to-install-codex-cli/">Codex CLI: What It Is and How to Install It on Mac, Windows and Linux</a></h3>
+    <p>Codex CLI is OpenAI&#39;s open source coding agent for the terminal. Install it on Mac, Windows or Linux, sign in, update it, check the version or remove it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-does-claude-code-keep-asking-for-permission/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/why-does-claude-code-keep-asking-for-permission/">Why Does Claude Code Keep Asking for Permission?</a></h3>
+    <p>Claude Code keeps asking because Manual mode gates edits, shell commands and web requests. The fixes, safest first: modes, allow rules, sandboxing, then bypass.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-11">11 Sep 2026</time></p>
+    <h3><a href="/blog/how-to-use-claude-code-plan-mode/">Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)</a></h3>
+    <p>Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-add-an-mcp-server-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-10">10 Sep 2026</time></p>
+    <h3><a href="/blog/how-to-add-an-mcp-server-to-claude-code/">Claude Code MCP Servers: How to Add One, Scopes and .mcp.json</a></h3>
+    <p>Add Claude Code MCP servers with claude mcp add: transports, scopes, --env and --header, .mcp.json, OAuth sign in and output limits. Checked 29 Sep 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/command-center-guide/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/command-center-guide/">The Command Center: Kanban, Fleet and Budgets in One Place</a></h3>
+    <p>A guide to Munder Difflin&#39;s Command Center in 0.5.2: the kanban with task dependencies, the ask me tab, triggers, memory, live token use against each agent&#39;s budget, and when to watch the board instead of the floor.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-add-a-github-copilot-cli-agent/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/how-to-add-a-github-copilot-cli-agent/">How to Add a GitHub Copilot CLI Agent to Your Floor</a></h3>
+    <p>A step-by-step v0.3.3 walkthrough: install GitHub Copilot CLI (or let the harness install it for you), hire a Copilot worker, pick a model, and know exactly what print mode can and can&#39;t do.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-hire-from-the-agent-gallery/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/how-to-hire-from-the-agent-gallery/">How to Hire From the Agent Gallery</a></h3>
+    <p>A practical guide to Munder Difflin&#39;s Agent Gallery: pick one of 80 ready made roles, download its manifest, import it with Add agent, review every field, customise identity, workspace, engine and briefing, then spawn it yourself.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-talk-to-your-orchestrator/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/how-to-talk-to-your-orchestrator/">How to Brief Your Orchestrator (So the Floor Actually Ships)</a></h3>
+    <p>A practical guide to briefing Munder Difflin&#39;s GOD orchestrator: state the goal not the steps, set constraints and budgets, name the deliverable, and let Michael staff the floor. With bad-vs-good brief examples, mid-run steering, and Talk mode.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-use-the-built-in-monaco-ide/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/how-to-use-the-built-in-monaco-ide/">How to Use the Built-in Monaco IDE</a></h3>
+    <p>A practical walkthrough of Munder Difflin v0.3.3&#39;s built-in Monaco IDE: the title-bar IDE button, the git CHANGES rail with side-by-side diffs vs HEAD, the file tree, tabs, Cmd/Ctrl+S save — and the agent review workflow it enables.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-a-mixed-engine-office/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/run-a-mixed-engine-office/">Run a Mixed-Engine Office: the Right CLI for Every Desk</a></h3>
+    <p>A practical guide to mixing agent engines on one Munder Difflin floor: Claude Code as orchestrator, Codex for coding bursts, Copilot for dispatched tasks, and OpenCode/Crush/pi.dev for BYOK keys and local models.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/your-first-hour-with-munder-difflin/">Your First Hour With Munder Difflin 0.5.10: Onboarding From First Sign In to a Working Office</a></h3>
+    <p>Your first hour with Munder Difflin 0.5.10: sign in, brief your orchestrator on Home, hire a team, schedule work, tour Pro, then meet the Cloud Office.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-munder-difflin-on-a-mac-mini/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-22">22 Jun 2026</time></p>
+    <h3><a href="/blog/run-munder-difflin-on-a-mac-mini/">Run Munder Difflin Locally on a Mac Mini</a></h3>
+    <p>Run a whole Munder Difflin office offline on an Apple silicon Mac mini: size the model to your unified memory, install Ollama or LM Studio, and wire OpenCode, Crush, Qwen and Pi to it. Current as of Munder Difflin 0.5.2 and the M6 and M5 Pro Mac mini.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-munder-difflin-on-open-models/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-22">22 Jun 2026</time></p>
+    <h3><a href="/blog/run-munder-difflin-on-open-models/">Run Munder Difflin on Open Source Models: Fully Local or Through a Provider</a></h3>
+    <p>Munder Difflin can run your whole agent floor on open weight models like gpt-oss, Qwen3, DeepSeek, Llama, GLM and Kimi: fully local with Ollama, LM Studio or vLLM, or through a provider with your own key. The wiring for each engine, current as of 0.5.2.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-ai-agent-hive-from-slack-setup/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/run-ai-agent-hive-from-slack-setup/">Run Your AI Agent Hive from Slack: The Complete Setup</a></h3>
+    <p>Step-by-step setup for driving Munder Difflin&#39;s AI agent hive from Slack: create the app, set scopes, paste the tunnel Request URL, and @mention your bot to start work — done-summaries post back in-thread.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/trigger-ai-agents-from-github-webhook/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/trigger-ai-agents-from-github-webhook/">How to Trigger Your AI Agent Hive from a GitHub Webhook</a></h3>
+    <p>Wire a GitHub webhook to Munder Difflin: a secret-gated local endpoint turns each repo event into a task for your GOD orchestrator — POST a message, get a token, poll the result. No server to host.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-v0-2-4-feature-walkthrough/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-09">9 Jun 2026</time></p>
+    <h3><a href="/blog/munder-difflin-v0-2-4-feature-walkthrough/">Munder Difflin v0.2.4 Feature Walkthrough</a></h3>
+    <p>A comprehensive guide to every change in Munder Difflin v0.2.4 — how the Codex lifecycle-hook bridge achieves full hive parity, what the Schedules tab adds, why tunnelmole replaced localtunnel, and what else shipped.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-05">5 Jun 2026</time></p>
+    <h3><a href="/blog/how-to-install-and-use-munder-difflin/">How to Install Munder Difflin 0.5.10: A Beginner&#39;s Guide From Zero to a Working Office</a></h3>
+    <p>Install Munder Difflin 0.5.10 on macOS, Windows or Linux: which AI engine to pick, the sign in, first open, the Cloud Office and a fix for each failure.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/claude-code-automation-while-you-sleep/">Claude Code Automation: Let Agents Build While You Sleep</a></h3>
+    <p>Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/debugging-multi-agent-systems/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/debugging-multi-agent-systems/">How to Debug a Multi-Agent System</a></h3>
+    <p>How to debug a multi-agent system: use the event log, per-agent terminals, message trails, and git history to find why a hive of AI agents went sideways.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/security-for-ai-coding-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/security-for-ai-coding-agents/">Security for AI Coding Agents: A Practical Guide</a></h3>
+    <p>AI coding agent security means limiting what a wrong move can cost. Four habits, plus how to check for the tampered Claude Code extension in Cursor.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/small-team-ai-agents-playbook/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/small-team-ai-agents-playbook/">A Small-Team Playbook for AI Coding Agents</a></h3>
+    <p>How a small team adopts a hive of AI coding agents without chaos — the roles to assign, the cadence to run, and the guardrails that keep it safe.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/trigger-ai-agents-from-slack/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/trigger-ai-agents-from-slack/">Trigger Your AI Agent Hive from Slack</a></h3>
+    <p>Trigger an AI agent hive from Slack: a local webhook verifies each message and drops it into your orchestrator&#39;s queue as a task — no server to host.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/mcp-and-skills-in-a-hive/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-03">3 Jun 2026</time></p>
+    <h3><a href="/blog/mcp-and-skills-in-a-hive/">Bringing Your MCP Servers and Skills Into a Hive of Agents</a></h3>
+    <p>How agents in a hive inherit your existing Claude Code MCP servers, skills, and tools — and how to scope which agent gets which capability.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-run-multiple-claude-code-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-01">1 Jun 2026</time></p>
+    <h3><a href="/blog/how-to-run-multiple-claude-code-agents/">How to Run Multiple Claude Code Agents (Without Losing Track)</a></h3>
+    <p>Run several Claude Code agents in parallel without the chaos: give each a role, let them coordinate, and stop alt-tabbing between terminal windows.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/manage-multiple-claude-code-sessions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-05-25">25 May 2026</time></p>
+    <h3><a href="/blog/manage-multiple-claude-code-sessions/">How to Manage Multiple Claude Code Sessions Like a Pro</a></h3>
+    <p>Tactics to manage multiple Claude Code sessions without losing track: naming, roles, context isolation, and when a harness beats juggling terminal tabs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-multi-agent-setup-tutorial/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-05-24">24 May 2026</time></p>
+    <h3><a href="/blog/claude-code-multi-agent-setup-tutorial/">Set Up a Claude Code Multi-Agent Workflow in 10 Minutes</a></h3>
+    <p>A from-zero Claude Code multi-agent setup: install Munder Difflin, onboard, spawn a few agents, and watch the GOD orchestrator route your first task.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-subagents-vs-multi-agent-harness/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-05-23">23 May 2026</time></p>
+    <h3><a href="/blog/claude-code-subagents-vs-multi-agent-harness/">Claude Code Subagents: How to Create and Use Them (vs Agent Teams)</a></h3>
+    <p>Claude Code subagents in 2026: the .claude/agents file, built-in Explore and Plan, models, nesting, and when agent teams or a harness fit better.</p>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+
 
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -1620,6 +1099,9 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
 
 </body>
 </html>

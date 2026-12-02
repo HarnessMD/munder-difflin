@@ -57,6 +57,9 @@
 {% endblock %}
 
 {% block content %}
+{% if theme.corkboard %}
+{% include "corkboard/post.njk" %}
+{% else %}
 <article class="t-{{ (category | slug) if category else 'default' }}">
   <header class="post-head wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -136,4 +139,5 @@
     {% endif %}
   </footer>
 </article>
+{% endif %}
 {% endblock %}

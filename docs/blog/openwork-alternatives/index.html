@@ -54,8 +54,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,64 +142,156 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-comparisons">
-  <header class="post-head wrap">
+
+<article class="post t-comparisons" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/comparisons/">Comparisons</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/comparisons/">Comparisons</a></li>
+        <li aria-current="page">OpenWork Alternatives</li>
+      </ol>
     </nav>
-    <h1>OpenWork Alternatives: 5 Desktop AI Agent Apps for Office Work (Nov 2026)</h1>
+    <h1 id="post-title" class="long">OpenWork Alternatives: 5 Desktop AI Agent Apps for Office Work (Nov 2026)</h1>
     <p class="dek">OpenWork is a free, open source Claude Cowork alternative built on OpenCode. We compare 5 alternatives by how they run, licence and price, as of 14 Nov 2026.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-14">Nov 14, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-14">14 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Comparisons</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/openwork-alternatives/hero.png" alt="Title card on white. A pill reading Alternatives, the title OpenWork alternatives, the line 5 desktop AI agent apps like OpenWork for office work and a Checked 14 Nov 2026 line. Five small tiles named Eigent, Munder Difflin, AionUi, Claude Cowork and goose slide in under a grey tile labelled OpenWork." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-openwork">What is OpenWork?</a></li>
+          <li><a href="#how-does-openwork-run">How does OpenWork run?</a></li>
+          <li><a href="#how-much-does-openwork-cost-and-what-is-its-licence">How much does OpenWork cost, and what is its licence?</a></li>
+          <li><a href="#why-look-for-an-openwork-alternative">Why look for an OpenWork alternative?</a></li>
+          <li><a href="#what-are-the-best-openwork-alternatives">What are the best OpenWork alternatives?</a></li>
+          <li><a href="#1-eigent-the-closest-match">1. Eigent: the closest match</a></li>
+          <li><a href="#2-munder-difflin-a-team-of-agents-for-all-kinds-of-work">2. Munder Difflin: a team of agents for all kinds of work</a></li>
+          <li><a href="#3-aionui-one-app-over-many-agent-clis">3. AionUi: one app over many agent CLIs</a></li>
+          <li><a href="#4-claude-cowork-the-rival-openwork-names">4. Claude Cowork: the rival OpenWork names</a></li>
+          <li><a href="#5-goose-one-agent-on-your-own-machine">5. goose: one agent on your own machine</a></li>
+          <li><a href="#how-to-choose">How to choose</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>Our view: Eigent is the closest OpenWork alternative, because it is also a free, open source Cowork style desktop app where agents work on your own files with the model you choose. OpenWork itself stays a strong pick for teams that want to share skills and MCP servers. Checked 14 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>12 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-openwork">What is OpenWork?</a></li>
+            <li><a href="#how-does-openwork-run">How does OpenWork run?</a></li>
+            <li><a href="#how-much-does-openwork-cost-and-what-is-its-licence">How much does OpenWork cost, and what is its licence?</a></li>
+            <li><a href="#why-look-for-an-openwork-alternative">Why look for an OpenWork alternative?</a></li>
+            <li><a href="#what-are-the-best-openwork-alternatives">What are the best OpenWork alternatives?</a></li>
+            <li><a href="#1-eigent-the-closest-match">1. Eigent: the closest match</a></li>
+            <li><a href="#2-munder-difflin-a-team-of-agents-for-all-kinds-of-work">2. Munder Difflin: a team of agents for all kinds of work</a></li>
+            <li><a href="#3-aionui-one-app-over-many-agent-clis">3. AionUi: one app over many agent CLIs</a></li>
+            <li><a href="#4-claude-cowork-the-rival-openwork-names">4. Claude Cowork: the rival OpenWork names</a></li>
+            <li><a href="#5-goose-one-agent-on-your-own-machine">5. goose: one agent on your own machine</a></li>
+            <li><a href="#how-to-choose">How to choose</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/openwork-alternatives/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Alternatives, the title OpenWork alternatives, the line 5 desktop AI agent apps like OpenWork for office work and a Checked 14 Nov 2026 line. Five small tiles named Eigent, Munder Difflin, AionUi, Claude Cowork and goose slide in under a grey tile labelled OpenWork.">
+          </figure>
+        </div>
+
+        <p>Our view: Eigent is the closest OpenWork alternative, because it is also a free, open source Cowork style desktop app where agents work on your own files with the model you choose. OpenWork itself stays a strong pick for teams that want to share skills and MCP servers. Checked 14 Nov 2026.</p>
 <p>We make <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More lists sit in the <a href="/blog/topics/comparisons/">Comparisons hub</a> and our pillar, <a href="/blog/omniagent-alternatives/">OmniAgent alternatives</a>.</p>
-<h2 id="what-is-openwork" tabindex="-1">What is OpenWork? <a class="anchor" href="#what-is-openwork" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-openwork">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-openwork" tabindex="-1">What is OpenWork? <a class="anchor" href="#what-is-openwork" aria-hidden="true">#</a></h2>
 <p>OpenWork is a desktop app where AI agents do work on your own files, built on OpenCode. Its <a href="https://github.com/different-ai/openwork">README</a>, read 14 Nov 2026, calls it “the free, open-source alternative to Claude Cowork and Codex”. The <a href="https://openworklabs.com">home page</a> says “Sovereign AI for knowledge workers” and “Backed by Y Combinator”.</p>
-<h2 id="how-does-openwork-run" tabindex="-1">How does OpenWork run? <a class="anchor" href="#how-does-openwork-run" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-openwork-run">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-does-openwork-run" tabindex="-1">How does OpenWork run? <a class="anchor" href="#how-does-openwork-run" aria-hidden="true">#</a></h2>
 <p>It runs as a desktop app on your computer, with optional cloud workers. The FAQ on its <a href="https://openworklabs.com">home page</a>, read 14 Nov 2026, says “In desktop mode your files stay on your machine” and “Hosted cloud workers are optional”. It supports “OpenAI, Anthropic, Google, and local models across 50+ providers” on your own keys. Teams share skills, MCP servers and plugins through one link.</p>
 <figure class="mg" data-scene="lockbox"><img src="/blog/assets/media/openwork-alternatives/lockbox.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue lockbox labelled Your files sits on a pale desk under a sign that reads Desktop mode. A yellow folder slides into the box and the lid closes with a small green lock. A dotted line rises from the box to a light grey cloud tag that reads Cloud workers optional, and the tag fades in. Tapping the box opens the lid and lets the folder slide in again."><figcaption>Files stay on your machine; cloud workers are optional. OpenWork home page, 14 Nov 2026.</figcaption></figure>
-<h2 id="how-much-does-openwork-cost-and-what-is-its-licence" tabindex="-1">How much does OpenWork cost, and what is its licence? <a class="anchor" href="#how-much-does-openwork-cost-and-what-is-its-licence" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-much-does-openwork-cost-and-what-is-its-licence">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-much-does-openwork-cost-and-what-is-its-licence" tabindex="-1">How much does OpenWork cost, and what is its licence? <a class="anchor" href="#how-much-does-openwork-cost-and-what-is-its-licence" aria-hidden="true">#</a></h2>
 <p>The desktop app is free, and so is the Free plan for up to 5 users. The <a href="https://openworklabs.com/pricing">pricing page</a>, read 14 Nov 2026, lists Free at $0 for “up to 5 users”, Team at $10 “per user / month” with SSO. A cloud computer for each member is $50 a month extra (14 Nov 2026). The <a href="https://github.com/different-ai/openwork">README</a> says “Everything outside <code>ee/</code> is MIT”; the <code>ee/</code> team control plane is under the source available OpenWork EE License. The repo had 24,513 stars on 14 Nov 2026, and <a href="https://github.com/different-ai/openwork/releases/tag/v0.18.67">v0.18.67</a> came out on 13 Nov 2026.</p>
 <figure class="mg" data-scene="tapemeasure"><img src="/blog/assets/media/openwork-alternatives/tapemeasure.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow tape measure pulls its blue tape out to the right. The tape passes a first mark that reads Free $0 up to 5 users, then a second mark that reads Team $10 per user a month, and a small green tick pops above each mark as the tape reaches it. Tapping the tape measure winds the tape back in and pulls it out again."><figcaption>OpenWork pricing on 14 Nov 2026: Free $0 for up to 5 users, Team $10 per user a month.</figcaption></figure>
-<h2 id="why-look-for-an-openwork-alternative" tabindex="-1">Why look for an OpenWork alternative? <a class="anchor" href="#why-look-for-an-openwork-alternative" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="why-look-for-an-openwork-alternative">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="why-look-for-an-openwork-alternative" tabindex="-1">Why look for an OpenWork alternative? <a class="anchor" href="#why-look-for-an-openwork-alternative" aria-hidden="true">#</a></h2>
 <p>Our view: when you need a feature its own table lists as unfinished, or want to compare first. Its <a href="https://openworklabs.com">home page</a>, read 14 Nov 2026, marks “Scheduled tasks” as “Alpha” and “Dispatch: assign tasks from your phone” as “Coming soon”. Past 5 users, the README says production use of the <code>ee/</code> control plane needs a subscription; evaluation is free for 30 days.</p>
-<h2 id="what-are-the-best-openwork-alternatives" tabindex="-1">What are the best OpenWork alternatives? <a class="anchor" href="#what-are-the-best-openwork-alternatives" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Subscriptions</span></p>
+    <p class="uc-h" id="ucH">Bring the subscriptions you already pay for.</p>
+    <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Engines</span></div><div class="mk-body"><p class="mk-ex">Example: three plans, one office</p><div class="mk-agent"><div><b>Claude Code</b><small>Pam, Product designer</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Codex</b><small>Angela, Bookkeeper</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Grok</b><small>Oscar, Research analyst</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-are-the-best-openwork-alternatives">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="what-are-the-best-openwork-alternatives" tabindex="-1">What are the best OpenWork alternatives? <a class="anchor" href="#what-are-the-best-openwork-alternatives" aria-hidden="true">#</a></h2>
 <p>Five tools, as of 14 Nov 2026, each updated in the last 30 days. Three call themselves Cowork apps, so that word is working overtime.</p>
 <div class="table-scroll">
 <table>
@@ -250,18 +343,42 @@
 </tbody>
 </table>
 </div>
-<h2 id="1-eigent-the-closest-match" tabindex="-1">1. Eigent: the closest match <a class="anchor" href="#1-eigent-the-closest-match" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="1-eigent-the-closest-match">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="1-eigent-the-closest-match" tabindex="-1">1. Eigent: the closest match <a class="anchor" href="#1-eigent-the-closest-match" aria-hidden="true">#</a></h2>
 <p>Eigent is a free, open source Cowork desktop app with a team of agents. Its <a href="https://github.com/eigent-ai/eigent">README</a>, read 14 Nov 2026, calls it “The Open Source Cowork Desktop” with a “Multi-Agent Workforce”, and marks local deployment “Recommended”, with “no cloud account required”. It is Apache 2.0, and <a href="https://github.com/eigent-ai/eigent/releases/tag/v1.0.7">v1.0.7</a> came out on 30 Oct 2026. Its <a href="https://www.eigent.ai/pricing">pricing page</a>, read 14 Nov 2026, lists “BYOK and local models to use Eigent for free”, and Plus at $19.99 a month. We think it suits people who want several agents on each task.</p>
-<h2 id="2-munder-difflin-a-team-of-agents-for-all-kinds-of-work" tabindex="-1">2. Munder Difflin: a team of agents for all kinds of work <a class="anchor" href="#2-munder-difflin-a-team-of-agents-for-all-kinds-of-work" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="2-munder-difflin-a-team-of-agents-for-all-kinds-of-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="2-munder-difflin-a-team-of-agents-for-all-kinds-of-work" tabindex="-1">2. Munder Difflin: a team of agents for all kinds of work <a class="anchor" href="#2-munder-difflin-a-team-of-agents-for-all-kinds-of-work" aria-hidden="true">#</a></h2>
 <p>Munder Difflin runs a team of AI agents on your computer, or in the Cloud Office. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 14 Nov 2026, says “Agents that message, route, and remember, coordinated by your clone (Michael)”. Agents take work from Slack or webhooks and use MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. A mobile app is coming soon. We think it suits research, writing, ops and code in one team. Setup: <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a>.</p>
-<h2 id="3-aionui-one-app-over-many-agent-clis" tabindex="-1">3. AionUi: one app over many agent CLIs <a class="anchor" href="#3-aionui-one-app-over-many-agent-clis" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="3-aionui-one-app-over-many-agent-clis">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="3-aionui-one-app-over-many-agent-clis" tabindex="-1">3. AionUi: one app over many agent CLIs <a class="anchor" href="#3-aionui-one-app-over-many-agent-clis" aria-hidden="true">#</a></h2>
 <p>AionUi is a free, open source Cowork app over your agent CLIs. Its <a href="https://github.com/iOfficeAI/AionUi">README</a>, read 14 Nov 2026, calls it “a Cowork platform where AI agents work alongside you on your computer”, and the repo names “Claude Code, Codex, OpenCode and 20+ more CLI Agent”. It is Apache 2.0, and “You only pay for the API usage of whichever provider you choose”. <a href="https://github.com/iOfficeAI/AionUi/releases/tag/v2.2.2">v2.2.2</a> is from 9 Sep 2026, and the <a href="https://github.com/iOfficeAI/AionUi/commits/main">last commit</a> landed on 5 Nov 2026. We think it suits people who already run several CLIs. See <a href="/blog/aionui-alternatives/">AionUi alternatives</a>.</p>
-<h2 id="4-claude-cowork-the-rival-openwork-names" tabindex="-1">4. Claude Cowork: the rival OpenWork names <a class="anchor" href="#4-claude-cowork-the-rival-openwork-names" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="4-claude-cowork-the-rival-openwork-names">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="4-claude-cowork-the-rival-openwork-names" tabindex="-1">4. Claude Cowork: the rival OpenWork names <a class="anchor" href="#4-claude-cowork-the-rival-openwork-names" aria-hidden="true">#</a></h2>
 <p>Claude Cowork is Anthropic’s agent for office work. Its <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">help page</a>, read 14 Nov 2026, says “Claude’s work runs on Anthropic’s servers, in an isolated environment”, and Cowork is on paid plans only. <a href="https://claude.com/pricing">Claude’s pricing page</a> listed Pro at $20 if billed monthly, or $17 a month billed yearly, on 14 Nov 2026. We think it suits people who want one vendor and no setup. See <a href="/blog/claude-cowork-alternatives/">Claude Cowork alternatives</a>.</p>
-<h2 id="5-goose-one-agent-on-your-own-machine" tabindex="-1">5. goose: one agent on your own machine <a class="anchor" href="#5-goose-one-agent-on-your-own-machine" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="5-goose-one-agent-on-your-own-machine">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <h2 id="5-goose-one-agent-on-your-own-machine" tabindex="-1">5. goose: one agent on your own machine <a class="anchor" href="#5-goose-one-agent-on-your-own-machine" aria-hidden="true">#</a></h2>
 <p>goose is a free, open source agent with a desktop app, CLI and API. Its <a href="https://github.com/aaif-goose/goose">README</a>, read 14 Nov 2026, calls it “a general-purpose AI agent that runs on your machine” for “research, writing, automation, data analysis”. It also takes “your existing Claude, ChatGPT, or Gemini subscriptions via ACP”. It is Apache 2.0, and <a href="https://github.com/aaif-goose/goose/releases/tag/v1.59.1">v1.59.1</a> came out on 14 Nov 2026. We think it suits one person who wants one agent and any model.</p>
 <p><a href="https://github.com/rowboatlabs/rowboat">Rowboat</a>, which puts “Your agent team, in one group chat”, has <a href="/blog/rowboat-alternatives/">its own list</a>.</p>
-<h2 id="how-to-choose" tabindex="-1">How to choose <a class="anchor" href="#how-to-choose" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-to-choose">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <h2 id="how-to-choose" tabindex="-1">How to choose <a class="anchor" href="#how-to-choose" aria-hidden="true">#</a></h2>
 <p>Pick by how many agents you want and where they run. Our view:</p>
 <ul>
 <li>Eigent for OpenWork’s model with a team of agents, run locally.</li>
@@ -274,142 +391,66 @@
 <figure class="mg" data-scene="penholder"><img src="/blog/assets/media/openwork-alternatives/penholder.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue pen holder under a sign that reads Pick your tool holds six pencils with tags that read Files and any model: Eigent, Team of agents: Munder Difflin, Many CLIs: AionUi, One vendor: Claude Cowork, One local agent: goose, Shared skills: OpenWork. The pencils rise one at a time and settle back. Tapping a pencil lifts it and shows its tag larger."><figcaption>Five OpenWork alternatives and OpenWork itself, from pages read 14 Nov 2026.</figcaption></figure>
 <link rel="stylesheet" href="/blog/assets/media/openwork-alternatives/motion.css"><script defer src="/blog/assets/media/openwork-alternatives/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What is OpenWork?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenWork is a desktop app for macOS, Windows and Linux where AI agents work on your own files, built on OpenCode. Its README, read 14 Nov 2026, calls it &quot;the free, open-source alternative to Claude Cowork and Codex&quot;. Its home page says it is backed by Y Combinator.</p></details>
+          <details><summary>How much does OpenWork cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The desktop app is free. On 14 Nov 2026 its pricing page listed Free at $0 for up to 5 users, Team at $10 per user a month, and Enterprise at custom pricing. A cloud computer for each member costs $50 a month on top.</p></details>
+          <details><summary>Is OpenWork open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes for the desktop app. Its README, read 14 Nov 2026, says everything outside the ee folder is MIT. The ee folder, the team control plane, is under the source available OpenWork EE License, which is free for organizations with up to 5 users.</p></details>
+          <details><summary>Which models does OpenWork support?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its home page, read 14 Nov 2026, says &quot;Any model OpenCode supports&quot; from OpenAI, Anthropic, Google and local models, across 50+ providers, on your own API keys. The cloud plans also offer a managed provider.</p></details>
+          <details><summary>What is the closest OpenWork alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our view: Eigent, a free, Apache 2.0 Cowork desktop app where a team of agents works on your tasks, locally if you like, with the model you choose. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What is OpenWork?</p>
-          <p class="a">OpenWork is a desktop app for macOS, Windows and Linux where AI agents work on your own files, built on OpenCode. Its README, read 14 Nov 2026, calls it &quot;the free, open-source alternative to Claude Cowork and Codex&quot;. Its home page says it is backed by Y Combinator.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How much does OpenWork cost?</p>
-          <p class="a">The desktop app is free. On 14 Nov 2026 its pricing page listed Free at $0 for up to 5 users, Team at $10 per user a month, and Enterprise at custom pricing. A cloud computer for each member costs $50 a month on top.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is OpenWork open source?</p>
-          <p class="a">Yes for the desktop app. Its README, read 14 Nov 2026, says everything outside the ee folder is MIT. The ee folder, the team control plane, is under the source available OpenWork EE License, which is free for organizations with up to 5 users.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Which models does OpenWork support?</p>
-          <p class="a">Its home page, read 14 Nov 2026, says &quot;Any model OpenCode supports&quot; from OpenAI, Anthropic, Google and local models, across 50+ providers, on your own API keys. The cloud plans also offer a managed provider.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is the closest OpenWork alternative?</p>
-          <p class="a">Our view: Eigent, a free, Apache 2.0 Cowork desktop app where a team of agents works on your tasks, locally if you like, with the model you choose. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/comparisons/">Comparisons</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a><a class="tag" href="/blog/tags/open-source/">Open Source</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-openwork">What is OpenWork?</a></li><li class="lvl-2"><a href="#how-does-openwork-run">How does OpenWork run?</a></li><li class="lvl-2"><a href="#how-much-does-openwork-cost-and-what-is-its-licence">How much does OpenWork cost, and what is its licence?</a></li><li class="lvl-2"><a href="#why-look-for-an-openwork-alternative">Why look for an OpenWork alternative?</a></li><li class="lvl-2"><a href="#what-are-the-best-openwork-alternatives">What are the best OpenWork alternatives?</a></li><li class="lvl-2"><a href="#1-eigent-the-closest-match">1. Eigent: the closest match</a></li><li class="lvl-2"><a href="#2-munder-difflin-a-team-of-agents-for-all-kinds-of-work">2. Munder Difflin: a team of agents for all kinds of work</a></li><li class="lvl-2"><a href="#3-aionui-one-app-over-many-agent-clis">3. AionUi: one app over many agent CLIs</a></li><li class="lvl-2"><a href="#4-claude-cowork-the-rival-openwork-names">4. Claude Cowork: the rival OpenWork names</a></li><li class="lvl-2"><a href="#5-goose-one-agent-on-your-own-machine">5. goose: one agent on your own machine</a></li><li class="lvl-2"><a href="#how-to-choose">How to choose</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/sintra-alternatives/"><span class="k">← Older</span><span class="t">Sintra Alternatives: 5 Tools Like Sintra AI for Small Business (Nov 2026)</span></a>
-      <a class="pn next" href="/blog/nimbalyst-alternatives/"><span class="k">Newer →</span><span class="t">Nimbalyst Alternatives: 5 Tools Like Nimbalyst for Parallel Agents (Nov 2026)</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Comparisons</h2>
-      <div class="post-grid">
-        <article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/aws-quick-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Comparisons</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-30">Nov 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
     <h3><a href="/blog/aws-quick-alternatives/">AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</a></h3>
-    <p class="dek">The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/aws-quick-alternatives/" aria-label="Read: AWS Quick Alternatives: 5 AI Workspaces for Work (2026)">Read →</a>
-    </div>
+    <p>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/opusclip-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/opusclip-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opusclip-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-28">Nov 28, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
-    <p class="dek">OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/opusclip-alternatives/" aria-label="Read: OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source">Read →</a>
-    </div>
+    <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/firecrawl-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-11-25">Nov 25, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
     <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p class="dek">Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/firecrawl-alternatives/" aria-label="Read: Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)">Read →</a>
-    </div>
+    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -438,6 +479,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

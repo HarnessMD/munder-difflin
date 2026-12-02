@@ -56,8 +56,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -143,71 +144,159 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-guides">
-  <header class="post-head wrap">
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/guides/">Guides</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Claude Code Privacy</li>
+      </ol>
     </nav>
-    <h1>Claude Code Privacy: Your Email Address, Saved Rules and Secrets</h1>
+    <h1 id="post-title">Claude Code Privacy: Your Email Address, Saved Rules and Secrets</h1>
     <p class="dek">Two Claude Code privacy stories hit Hacker News in Nov 2026. What 2.1.317 changed, where Don&#39;t Ask Again saves rules, and how to deny .env reads.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-11-09">Nov 9, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-09">9 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Guides</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security</a>
+      <a class="chip c-plain" href="/blog/tags/privacy/">Privacy</a>
+      <a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/claude-code-privacy-and-secrets/hero.png" alt="Title card on white. A pill reading Guide, the title Claude Code privacy, the line Your email address, saved rules and secrets and a Checked 9 Nov 2026 line. Three small cards reading 2.1.317, settings.local.json and Read(./.env) slide in on the right." loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-happened-with-claude-code-and-email-addresses">What happened with Claude Code and email addresses?</a></li>
+          <li><a href="#which-claude-code-version-has-the-email-check">Which Claude Code version has the email check?</a></li>
+          <li><a href="#what-is-the-dont-ask-again-story">What is the “Don’t Ask Again” story?</a></li>
+          <li><a href="#where-does-dont-ask-again-save-your-approvals">Where does “Don’t ask again” save your approvals?</a></li>
+          <li><a href="#how-do-you-review-and-remove-saved-rules">How do you review and remove saved rules?</a></li>
+          <li><a href="#how-do-you-keep-env-files-out-of-reach">How do you keep .env files out of reach?</a></li>
+          <li><a href="#which-permission-mode-should-you-use">Which permission mode should you use?</a></li>
+          <li><a href="#where-to-read-next">Where to read next</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>Two Claude Code stories ran on Hacker News: one says Claude Code sent a user’s email address to websites, the other says “Don’t Ask Again” exposes passwords in public GitHub files. The one thing to do: update to Claude Code 2.1.317 or later, then open <code>/permissions</code> and remove any saved rule with a secret in it. Checked 9 Nov 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-happened-with-claude-code-and-email-addresses">What happened with Claude Code and email addresses?</a></li>
+            <li><a href="#which-claude-code-version-has-the-email-check">Which Claude Code version has the email check?</a></li>
+            <li><a href="#what-is-the-dont-ask-again-story">What is the “Don’t Ask Again” story?</a></li>
+            <li><a href="#where-does-dont-ask-again-save-your-approvals">Where does “Don’t ask again” save your approvals?</a></li>
+            <li><a href="#how-do-you-review-and-remove-saved-rules">How do you review and remove saved rules?</a></li>
+            <li><a href="#how-do-you-keep-env-files-out-of-reach">How do you keep .env files out of reach?</a></li>
+            <li><a href="#which-permission-mode-should-you-use">Which permission mode should you use?</a></li>
+            <li><a href="#where-to-read-next">Where to read next</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/claude-code-privacy-and-secrets/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Guide, the title Claude Code privacy, the line Your email address, saved rules and secrets and a Checked 9 Nov 2026 line. Three small cards reading 2.1.317, settings.local.json and Read(./.env) slide in on the right.">
+          </figure>
+        </div>
+
+        <p>Two Claude Code stories ran on Hacker News: one says Claude Code sent a user’s email address to websites, the other says “Don’t Ask Again” exposes passwords in public GitHub files. The one thing to do: update to Claude Code 2.1.317 or later, then open <code>/permissions</code> and remove any saved rule with a secret in it. Checked 9 Nov 2026.</p>
 <p>Below is what each says and what Anthropic’s own release notes and docs say to change. If constant prompts are your real problem, start with <a href="/blog/why-does-claude-code-keep-asking-for-permission/">why Claude Code keeps asking for permission</a>.</p>
 <p>We make <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p>
-<h2 id="what-happened-with-claude-code-and-email-addresses" tabindex="-1">What happened with Claude Code and email addresses? <a class="anchor" href="#what-happened-with-claude-code-and-email-addresses" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-happened-with-claude-code-and-email-addresses">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-happened-with-claude-code-and-email-addresses" tabindex="-1">What happened with Claude Code and email addresses? <a class="anchor" href="#what-happened-with-claude-code-and-email-addresses" aria-hidden="true">#</a></h2>
 <p>A user reported that Claude Code put their email address in a request header sent to websites during web searches. The Hacker News post <a href="https://news.ycombinator.com/item?id=50385272">Claude Code sends your email address to websites</a>, from 5 Nov 2026, had 1,603 points and 533 comments on 9 Nov. It links <a href="https://github.com/anthropics/claude-code/issues/107757">issue 107757</a> on Anthropic’s Claude Code repository.</p>
 <p>The reporter’s claim, in their words: Claude Code “divulged my email to arbitrary 3rd parties in the <code>User-Agent</code> request header while conducting web searches without my permission.” The report lists version 2.1.318 on macOS. On 9 Nov the issue was still open, with more than 100 comments.</p>
-<h2 id="which-claude-code-version-has-the-email-check" tabindex="-1">Which Claude Code version has the email check? <a class="anchor" href="#which-claude-code-version-has-the-email-check" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="which-claude-code-version-has-the-email-check">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="which-claude-code-version-has-the-email-check" tabindex="-1">Which Claude Code version has the email check? <a class="anchor" href="#which-claude-code-version-has-the-email-check" aria-hidden="true">#</a></h2>
 <p>Version 2.1.317 or later. Anthropic’s <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.317">v2.1.317 release notes</a>, published 3 Nov 2026, list this line word for word: “Added a check that asks before a web or shell tool call sends your account email address to the network”. The newest release on 9 Nov was <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.319">v2.1.319</a>, from 6 Nov.</p>
 <figure class="mg" data-scene="postcard"><img src="/blog/assets/media/claude-code-privacy-and-secrets/postcard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A postcard slides across a desk toward a slot and stops when a card pops up reading Send your email address? with two buttons, Allow and Deny. Tap Deny and the postcard slides back to the desk."><figcaption>Claude Code 2.1.317 added a check that asks before a web or shell tool call sends your account email address. Release notes, 3 Nov 2026.</figcaption></figure>
 <p>One reply on the issue, posted on 5 Nov, speaks as “we”: “We introduced a built-in mod called <code>cc-plugin-privacy</code> to deterministically block this behavior in v2.1.317 and later”. It adds that the mod “is enabled by default, you can turn it off via <code>/plugins</code>”. GitHub marks the author as a contributor to the repository, and the page doesn’t say they work at Anthropic. Note that the report lists 2.1.318, a later release than 2.1.317.</p>
 <p>Our view: update and leave that mod on.</p>
-<h2 id="what-is-the-dont-ask-again-story" tabindex="-1">What is the “Don’t Ask Again” story? <a class="anchor" href="#what-is-the-dont-ask-again-story" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-the-dont-ask-again-story">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="what-is-the-dont-ask-again-story" tabindex="-1">What is the “Don’t Ask Again” story? <a class="anchor" href="#what-is-the-dont-ask-again-story" aria-hidden="true">#</a></h2>
 <p>It is a Hacker News post titled <a href="https://news.ycombinator.com/item?id=50407882">Claude Code’s “Don’t Ask Again” exposes passwords in 1,122 public GitHub files</a>, posted 7 Nov 2026 and on 596 points on 9 Nov. It links a write up by Apiiro, on <a href="http://apiiro.com">apiiro.com</a>. We cover only its title here.</p>
 <p>By the fortieth prompt of the day, “don’t ask again” is the most tempting button on the screen, so it helps to know what it writes down.</p>
-<h2 id="where-does-dont-ask-again-save-your-approvals" tabindex="-1">Where does “Don’t ask again” save your approvals? <a class="anchor" href="#where-does-dont-ask-again-save-your-approvals" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-dont-ask-again-save-your-approvals">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="where-does-dont-ask-again-save-your-approvals" tabindex="-1">Where does “Don’t ask again” save your approvals? <a class="anchor" href="#where-does-dont-ask-again-save-your-approvals" aria-hidden="true">#</a></h2>
 <p>In <code>.claude/settings.local.json</code> at the root of the git repository. The <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say: “When you choose “Yes, and don’t ask again” and the approval saves permanently, such as for a Bash command or a WebFetch domain, Claude Code saves the rule to <code>.claude/settings.local.json</code> at the root of the git repository”. The rule then applies to future sessions anywhere in that repository, worktrees included. A file edit approval is not saved; it lasts until the session ends.</p>
 <p>Approving a compound command saves “a separate rule for each subcommand that requires approval”, up to 5 rules. Our view: a saved Bash rule is built from the command text, so a command with a password typed into it can leave that password in the file.</p>
 <figure class="mg" data-scene="typewriter"><img src="/blog/assets/media/claude-code-privacy-and-secrets/typewriter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A typewriter types the line Bash(npm test *) onto a sheet headed settings.local.json, and the sheet rolls up to show the typed line. Tap the sheet and it rolls back down and the line types again."><figcaption>Yes, and don't ask again saves a Bash rule to .claude/settings.local.json at the repository root. Claude Code docs, checked 9 Nov 2026.</figcaption></figure>
 <p>The file is meant to stay out of git. The <a href="https://code.claude.com/docs/en/settings">settings docs</a> say that the first time Claude Code writes it, “it adds <code>**/.claude/settings.local.json</code> to your global git excludes file”. But: “If you created the file by hand and Claude Code hasn’t written to it yet, add it to <code>.gitignore</code> yourself.” And the <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say that when the file is tracked in git, Claude Code “treats it as repository-supplied instead and holds its rules until you trust the folder.”</p>
-<h2 id="how-do-you-review-and-remove-saved-rules" tabindex="-1">How do you review and remove saved rules? <a class="anchor" href="#how-do-you-review-and-remove-saved-rules" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-review-and-remove-saved-rules">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="how-do-you-review-and-remove-saved-rules" tabindex="-1">How do you review and remove saved rules? <a class="anchor" href="#how-do-you-review-and-remove-saved-rules" aria-hidden="true">#</a></h2>
 <p>Run <code>/permissions</code>. The docs say: “The dialog lists all permission rules and the <code>settings.json</code> file each rule comes from.” You can add or remove a rule there, even while Claude is working. Rules are checked deny first, then ask, then allow, so a matching deny always wins.</p>
 <p>A short routine we think is worth five minutes:</p>
 <ul>
@@ -216,7 +305,11 @@
 <li>Change that secret, since it sat in a file on your disk.</li>
 <li>Make sure <code>.claude/settings.local.json</code> is not tracked in your repository.</li>
 </ul>
-<h2 id="how-do-you-keep-env-files-out-of-reach" tabindex="-1">How do you keep .env files out of reach? <a class="anchor" href="#how-do-you-keep-env-files-out-of-reach" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-keep-env-files-out-of-reach">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-do-you-keep-env-files-out-of-reach" tabindex="-1">How do you keep .env files out of reach? <a class="anchor" href="#how-do-you-keep-env-files-out-of-reach" aria-hidden="true">#</a></h2>
 <p>Add <code>Read</code> deny rules. This is the docs’ own example for <code>~/.claude/settings.json</code>, which lets your lint and test commands run without asking “and stop it reading <code>.env</code> files” (<a href="https://code.claude.com/docs/en/settings">Settings</a>):</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"$schema"</span><span class="token operator">:</span> <span class="token string">"https://json.schemastore.org/claude-code-settings.json"</span><span class="token punctuation">,</span>
@@ -233,7 +326,11 @@
 <span class="token punctuation">}</span></code></pre>
 <p>A <code>Read</code> deny rule also blocks the Edit and Write tools on that path, and it covers file commands Claude Code recognizes in Bash, “such as <code>cat</code>, <code>head</code>, <code>tail</code>, <code>sed</code>, and <code>tee</code>” (<a href="https://code.claude.com/docs/en/permissions#read-and-edit">Read and Edit rules</a>). It has limits, in the docs’ words: the rules “don’t apply to a command that reads files without naming them, such as <code>grep -r pattern .</code> run from the directory that holds the file”, or to “a Python or Node script that opens files itself”. For a block every process obeys, the docs point you to the sandbox. And a <code>.claudeignore</code> file “has no effect, so move its entries into <code>Read</code> deny rules.”</p>
 <figure class="mg" data-scene="strainer"><img src="/blog/assets/media/claude-code-privacy-and-secrets/strainer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Small file cards pour into a kitchen strainer; cards named notes and README pass through, while the card named .env stays in the mesh under the words Read(./.env) denied. Tap the strainer and it shakes, and the .env card still stays."><figcaption>A Read deny rule such as Read(./.env) blocks Claude's file tools and recognized commands like cat. Claude Code docs, checked 9 Nov 2026.</figcaption></figure>
-<h2 id="which-permission-mode-should-you-use" tabindex="-1">Which permission mode should you use? <a class="anchor" href="#which-permission-mode-should-you-use" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="which-permission-mode-should-you-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="which-permission-mode-should-you-use" tabindex="-1">Which permission mode should you use? <a class="anchor" href="#which-permission-mode-should-you-use" aria-hidden="true">#</a></h2>
 <p>For a repository with secrets nearby, Manual mode, which the docs call <code>default</code>: it “Prompts for permission on first use of each tool”. The <a href="https://code.claude.com/docs/en/permissions#permission-modes">modes table</a> lists six modes:</p>
 <ul>
 <li><code>default</code>: prompts on first use of each tool.</li>
@@ -244,146 +341,74 @@
 <li><code>bypassPermissions</code>: skips prompts, except for the actions no mode auto approves.</li>
 </ul>
 <p>To change the mode new sessions start in, set <code>defaultMode</code> in a settings file. Our view: pick the mode for the task, but write the deny rules before you need them.</p>
-<h2 id="where-to-read-next" tabindex="-1">Where to read next <a class="anchor" href="#where-to-read-next" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="where-to-read-next">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="where-to-read-next" tabindex="-1">Where to read next <a class="anchor" href="#where-to-read-next" aria-hidden="true">#</a></h2>
 <p>For the wider picture, read <a href="/blog/security-for-ai-coding-agents/">security for AI coding agents</a>, <a href="/blog/agent-security-and-sandboxing/">agent security and sandboxing</a> and the <a href="/blog/claude-code-max-plan-tips/">Claude Code Max plan tips</a>. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers the desktop app.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-privacy-and-secrets/motion.css"><script defer src="/blog/assets/media/claude-code-privacy-and-secrets/motion.js"></script>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Does Claude Code send my email address to websites?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A user reported in issue 107757, on 5 Nov 2026, that Claude Code sent their email address in the User-Agent header during web searches. Claude Code 2.1.317, released 3 Nov 2026, added a check that asks before a web or shell tool call sends your account email address to the network. Update to 2.1.317 or later; the report itself lists 2.1.318.</p></details>
+          <details><summary>Where does Claude Code save Don&#39;t Ask Again approvals?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In .claude/settings.local.json at the root of the git repository, as an allow rule. Approvals for Bash commands and WebFetch domains are saved for future sessions. A file edit approval is not saved and lasts until the session ends.</p></details>
+          <details><summary>How do I remove a saved Claude Code permission rule?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run /permissions. The dialog lists every permission rule and the settings file it came from, and you can remove a rule there, even while Claude is working.</p></details>
+          <details><summary>How do I stop Claude Code reading my .env file?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Add Read deny rules such as Read(./.env) and Read(./.env.*) under permissions.deny in a settings file. They cover Claude&#39;s file tools and commands like cat, but not a script that opens files itself, so turn on the sandbox for a block that every process obeys.</p></details>
+          <details><summary>Is .claude/settings.local.json committed to git?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by default. The first time Claude Code writes the file, it adds **/.claude/settings.local.json to your global git excludes. If you created the file by hand, add it to .gitignore yourself.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Does Claude Code send my email address to websites?</p>
-          <p class="a">A user reported in issue 107757, on 5 Nov 2026, that Claude Code sent their email address in the User-Agent header during web searches. Claude Code 2.1.317, released 3 Nov 2026, added a check that asks before a web or shell tool call sends your account email address to the network. Update to 2.1.317 or later; the report itself lists 2.1.318.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Where does Claude Code save Don&#39;t Ask Again approvals?</p>
-          <p class="a">In .claude/settings.local.json at the root of the git repository, as an allow rule. Approvals for Bash commands and WebFetch domains are saved for future sessions. A file edit approval is not saved and lasts until the session ends.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do I remove a saved Claude Code permission rule?</p>
-          <p class="a">Run /permissions. The dialog lists every permission rule and the settings file it came from, and you can remove a rule there, even while Claude is working.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do I stop Claude Code reading my .env file?</p>
-          <p class="a">Add Read deny rules such as Read(./.env) and Read(./.env.*) under permissions.deny in a settings file. They cover Claude&#39;s file tools and commands like cat, but not a script that opens files itself, so turn on the sandbox for a block that every process obeys.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is .claude/settings.local.json committed to git?</p>
-          <p class="a">Not by default. The first time Claude Code writes the file, it adds **/.claude/settings.local.json to your global git excludes. If you created the file by hand, add it to .gitignore yourself.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/guides/">Guides</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a><a class="tag" href="/blog/tags/security/">Security</a><a class="tag" href="/blog/tags/privacy/">Privacy</a><a class="tag" href="/blog/tags/guardrails/">Guardrails</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/security/">Security</a><a class="chip c-plain" href="/blog/tags/privacy/">Privacy</a><a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-happened-with-claude-code-and-email-addresses">What happened with Claude Code and email addresses?</a></li><li class="lvl-2"><a href="#which-claude-code-version-has-the-email-check">Which Claude Code version has the email check?</a></li><li class="lvl-2"><a href="#what-is-the-dont-ask-again-story">What is the “Don’t Ask Again” story?</a></li><li class="lvl-2"><a href="#where-does-dont-ask-again-save-your-approvals">Where does “Don’t ask again” save your approvals?</a></li><li class="lvl-2"><a href="#how-do-you-review-and-remove-saved-rules">How do you review and remove saved rules?</a></li><li class="lvl-2"><a href="#how-do-you-keep-env-files-out-of-reach">How do you keep .env files out of reach?</a></li><li class="lvl-2"><a href="#which-permission-mode-should-you-use">Which permission mode should you use?</a></li><li class="lvl-2"><a href="#where-to-read-next">Where to read next</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/paperclip-alternatives/"><span class="k">← Older</span><span class="t">Paperclip Alternatives: 6 Tools for Running a Team of AI Agents (Nov 2026)</span></a>
-      <a class="pn next" href="/blog/aionui-alternatives/"><span class="k">Newer →</span><span class="t">AionUi Alternatives: 5 Apps for Running Teams of AI Agents (Nov 2026)</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Guides</h2>
-      <div class="post-grid">
-        <article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/codex-hooks/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-hooks/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-hooks/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/codex-hooks/">Codex Hooks: How to Block a Tool Call Before It Runs</a></h3>
-    <p class="dek">Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/codex-hooks/" aria-label="Read: Codex Hooks: How to Block a Tool Call Before It Runs">Read →</a>
-    </div>
+    <p>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/fortnite-on-linux/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/fortnite-on-linux/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/fortnite-on-linux/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-03">Dec 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
     <h3><a href="/blog/fortnite-on-linux/">Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</a></h3>
-    <p class="dek">Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/fortnite-on-linux/" aria-label="Read: Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck">Read →</a>
-    </div>
+    <p>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
   </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-automations/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-12-01">Dec 1, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-ffmpeg-skill-video-editing/" aria-label="Read: How to Edit Video With Claude Code Using an FFmpeg Skill">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a></h3>
+    <p>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -412,6 +437,50 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin download" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <p class="ad-h">Coolest app to use agents</p>
+      <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+      <div class="ad-pro only-computer">
+        <div class="ad-pro-h"><span>New in Pro</span><a href="https://munderdiffl.in/#remote" data-event="landing_clicked" data-placement="popup">See every feature</a></div>
+        <div class="ad-stage" id="adStage" role="tabpanel" aria-labelledby="adPt0"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office's phone line rings with Zapier, GitHub, Stripe, Linear and Telegram, day and night." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents walk out of the laptop into a glass lift up to the Cloud Office, and keep working after the battery dies." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops, Your Munder Difflin, Sam's and Alex's, pass messages while you, Sam and Alex relax on a beach." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="ad-pts" role="tablist" aria-label="New in Pro"><button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adStage" data-i="0" data-id="remote" data-end="21.98" data-plan="Pro" data-line="Ask your office and hand it work from any AI chat, with its memory in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Remote office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adStage" data-i="1" data-id="phoneline" data-end="12.48" data-plan="Pro" data-line="Trigger your office from dedicated, always on webhook URLs. Zapier, GitHub, Stripe and more." data-event="blog_ad_feature" data-placement="popup"><span>Webhooks</span><i></i></button><button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adStage" data-i="2" data-id="cloud" data-end="18.4" data-plan="Max" data-line="Close your laptop. Your office keeps working in the cloud." data-event="blog_ad_feature" data-placement="popup"><span>Cloud Office</span><i></i></button><button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adStage" data-i="3" data-id="teams" data-end="13.98" data-plan="Teams" data-line="Your team's offices talk to each other and hand work across." data-event="blog_ad_feature" data-placement="popup"><span>Teams</span><i></i></button></div>
+        <p class="ad-fcap" aria-live="polite"><span class="plan" data-plan="Pro">Pro</span><span class="txt">Ask your office and hand it work from any AI chat, with its memory in the cloud.</span></p>
+      </div>
+      <div class="ad-dl only-computer" data-dl-split>
+        <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+        <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+        <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+      </div>
+      
+      <p class="ad-pro-ph only-phone"><b>New in Pro:</b> Remote office, Webhooks, Cloud Office and Teams.</p>
+      <div class="ph-acts only-phone">
+        <div class="r">
+          <a class="btn btn-acc" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the link</a>
+          <button class="btn btn-ghost" type="button" data-copy="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">Copy link</button>
+        </div>
+        <small>Open this link on your Mac, Windows or Linux computer to download.</small>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>
