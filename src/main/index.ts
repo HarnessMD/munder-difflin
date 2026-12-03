@@ -136,7 +136,7 @@ import { readWorktreeBase } from '../core/worktreeBase';
 import { PERSON_ENDS, RESPAWNING, reasonFromRenderer, type TeardownReason } from '../shared/worktreeFate';
 import { floorCardIds, isLive, QUICK_EXIT_MS, type RestoreHold } from '../shared/agentLive';
 import { effortFromArgs, modelFromArgs, spawnedCard } from '../shared/spawnedCard';
-import { TEMP_ID_PREFIX } from '../shared/tempAgent';
+import { isTempAgentId, TEMP_ID_PREFIX } from '../shared/tempAgent';
 import { IdeDirtyLedger, ideQuitWarning } from '../shared/ideBuffers';
 import { integrationHandlers } from './integrationIpc';
 import { keyCheckHandlers } from './keyCheck';
@@ -149,6 +149,7 @@ import { DEFAULT_SWITCH_CLEAR, SwitchClear, askedHandoffRequestText, handoffReas
 import { CodexSizeClear } from '../shared/codexSizeClear';
 import { AskedClear, CLEAR_REQUESTS_DIR, CLEAR_REQUEST_MAX_BYTES, parseClearRequest } from '../shared/askedClear';
 import { AskedCompact, COMPACT_REQUESTS_DIR } from '../shared/askedCompact';
+import { ARCHIVE_REQUESTS_DIR, ARCHIVE_REQUEST_MAX_BYTES, archiveRequestRefusal, parseArchiveRequest } from '../shared/askedArchive';
 import { ClearHistory, type PendingSave } from '../shared/lastSession';
 import { handoffPathOf, lastSessionPathOf, saveLastSessionAt } from '../core/lastSessionSave';
 import { stat as statFile } from 'node:fs/promises';
@@ -1065,6 +1066,62 @@ function runClearRequests(): void {
     for (const wc of allLiveWebContents()) {
       try { wc.send('hive:codexSizeClear', { agentId, asked: true }); } catch { /* window gone */ }
     }
+  }
+}
+// The orchestrator can file a sessionless temp after a restart. Main refuses
+// live workers and persistent agents; archival only changes the hive state.
+function archiveRequestsDir(): string | null {
+  const root = hive.root();
+  return root ? join(root, ARCHIVE_REQUESTS_DIR) : null;
+}
+function runArchiveRequests(): void {
+  if (!hive.enabled()) return;
+  const dir = archiveRequestsDir();
+  if (!dir) return;
+  let names: string[] = [];
+  try { names = readdirSync(dir).filter((n) => n.endsWith('.json')); } catch { names = []; }
+  if (!names.length) return;
+  const reg = hive.registry();
+  const live = new Set(ptyToAgent.values());
+  for (const name of names) {
+    const path = join(dir, name);
+    let raw: unknown = null;
+    let error: string | null = null;
+    try {
+      const st = statSync(path);
+      // A file still being written is read on the next beat.
+      if (Date.now() - st.mtimeMs < 1_000) continue;
+      if (st.size > ARCHIVE_REQUEST_MAX_BYTES) error = 'The file is too large.';
+      else raw = JSON.parse(readFileSync(path, 'utf8'));
+    } catch { error = error ?? 'The file is not valid JSON.'; }
+    const parsed = error ? { ok: false as const, error } : parseArchiveRequest(raw, name);
+    const agent = parsed.ok ? reg.agents[parsed.agent] : undefined;
+    let refusal = parsed.ok ? archiveRequestRefusal({
+      isGod: parsed.agent === reg.godId || !!agent?.isGod,
+      known: !!agent,
+      isTemp: isTempAgentId(parsed.agent) && agent?.role === 'temp',
+      live: live.has(parsed.agent)
+    }) : parsed.error;
+    if (parsed.ok && !refusal) {
+      hive.setArchived(parsed.agent, true);
+      if (!hive.registry().agents[parsed.agent]?.archived) refusal = 'The app could not archive this temp.';
+    }
+    const kept = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+    const body = refusal ? { ...kept, error: refusal } : { ...kept, acceptedAt: new Date().toISOString() };
+    try {
+      const to = join(dir, refusal ? '.failed' : '.done');
+      mkdirSync(to, { recursive: true });
+      writeFileSync(join(to, `${Date.now()}-${name}`), JSON.stringify(body, null, 2));
+      unlinkSync(path);
+    } catch { continue; }
+    if (refusal || !parsed.ok) {
+      try { hive.appendLog({ kind: 'archive-request-refused', agentId: parsed.ok ? parsed.agent : undefined, error: refusal }); } catch { /* best-effort */ }
+      continue;
+    }
+    for (const wc of allLiveWebContents()) {
+      try { wc.send('hive:agentArchived', { id: parsed.agent }); } catch { /* window gone */ }
+    }
+    try { hive.appendLog({ kind: 'archive-requested', agentId: parsed.agent, reason: parsed.reason }); } catch { /* best-effort */ }
   }
 }
 // Any agent asks the app to compact an agent (shared/askedCompact.ts).
@@ -8111,11 +8168,11 @@ function armAlwaysOnBeats(): void {
   hookHealthTimer = setInterval(() => { hookServer.ensureListening().catch((e) => console.error('[hooks beat]', e)); }, HOOK_HEALTH_MS);
   // A Codex conversation file too large (0.5.6): stat only, a minute per agent at most.
   if (codexSizeTimer) clearInterval(codexSizeTimer);
-  codexSizeTimer = setInterval(() => { try { runCodexSizeBeat(); } catch (e) { console.error('[codex-size beat]', e); } try { runClearRequests(); } catch (e) { console.error('[clear-requests beat]', e); } try { runCompactRequests(); } catch (e) { console.error('[compact-requests beat]', e); } }, CODEX_SIZE_BEAT_MS);
-  // And the orchestrator's clear requests (0.5.6) and any agent's compact
-  // requests ride the same beat.
+  codexSizeTimer = setInterval(() => { try { runCodexSizeBeat(); } catch (e) { console.error('[codex-size beat]', e); } try { runClearRequests(); } catch (e) { console.error('[clear-requests beat]', e); } try { runCompactRequests(); } catch (e) { console.error('[compact-requests beat]', e); } try { runArchiveRequests(); } catch (e) { console.error('[archive-requests beat]', e); } }, CODEX_SIZE_BEAT_MS);
+  // Orchestrator clear/archive requests and agent compact requests share this beat.
   { const dir = clearRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
   { const dir = compactRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
+  { const dir = archiveRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
 }
 
 /** Wall-clock instant we last observed the machine suspend or lock, so a resume
