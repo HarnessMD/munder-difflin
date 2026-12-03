@@ -1040,7 +1040,9 @@ html[data-theme="dark"] .qa:hover{border-color:#5A564D}
 .foot .devtv{border-color:#34312A;box-shadow:none}
 @media (max-width:860px){.foot-dev{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>@media (max-width:700px){.hero .h1{font-size:min(calc((100vw - 20px) / 9.6),64px)}}</style>
+<style>/* hero "Agentic Workspace for / Productivity Maxxing" (founder, 3 Dec): each line is about 10.9 em wide, so the size follows the width; on phones 24 px of side room each way */
+.hero .h1{font-size:clamp(40px,7.4vw,108px);max-width:none}
+@media (max-width:700px){.hero .h1{font-size:min(calc((100vw - 48px) / 10.9),64px)}}</style>
 <style>
 /* ===== V2 · Drawn: line illustrations in the pattern's style, drawn on as you scroll ===== */
 .kicker .pro{margin-left:2px}
@@ -1135,7 +1137,7 @@ html[data-theme="dark"] .qa:hover{border-color:#5A564D}
 .b-more .b-card{padding:22px;display:flex;flex-direction:column;gap:12px}
 
 @media (max-width:980px){
-  .b-big{grid-template-columns:1fr}.b-big .b-art{border-right:0;border-bottom:1px solid var(--line2)}
+  .b-big,.ill:not(.simx) .b-big{grid-template-columns:1fr}.b-big .b-art{border-right:0;border-bottom:1px solid var(--line2)}
   .b-flip .b-art{order:0;border-left:0}
   .b-free{grid-template-columns:1fr 1fr}
   .b-more{grid-template-columns:1fr 1fr}
@@ -1178,8 +1180,8 @@ html[data-theme="dark"] .qa:hover{border-color:#5A564D}
       <a class="site-badge ph-badge" id="phBadge" href="https://www.producthunt.com/products/munder-difflin?embed=true&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-munder-difflin" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1221363&amp;theme=light&amp;period=daily&amp;t=1786777619876" alt="Munder Difflin, number 5 Product of the Day on Product Hunt" width="250" height="54"></a>
     </div>
     <h1 class="h1" id="h1">
-      <span class="hl">Workspace <span class="hav" data-cast="pam" data-say="Hi, I'm Pam. I design." style="--bd:-.4s"></span> that</span>
-      <span class="hl">makes you <span class="hav" data-cast="dwight" data-say="Dwight. Sales. Obviously." style="--bd:-1.8s"></span> <span class="mark">10X</span></span>
+      <span class="hl">Agentic <span class="hav" data-cast="pam" data-say="Hi, I'm Pam. I design." style="--bd:-.4s"></span> Workspace for</span>
+      <span class="hl">Productivity <span class="hav" data-cast="dwight" data-say="Dwight. Sales. Obviously." style="--bd:-1.8s"></span><span class="hav" data-cast="jim" data-say="Jim. Deals, mostly." style="--bd:-1.1s"></span> <span class="mark">Maxxing</span></span>
     </h1>
     <p class="lede" data-r style="--d:2">Munder Difflin is a workspace designed for <strong>individuals and teams</strong> to do more with their existing AI subscriptions. Become the 10x employee/founder/team.</p>
     <div class="cta-row" data-r style="--d:3">
