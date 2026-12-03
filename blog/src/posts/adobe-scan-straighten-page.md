@@ -14,7 +14,7 @@ faq:
   - q: "Does it fix a tilted page by itself?"
     a: "Adobe says so. Its App Store page says the Straighten tool \"fixes pages that come out curved or tilted while you scan\" and \"automatically detects and corrects for curves in pages\"."
   - q: "Does it remove shadows?"
-    a: "Not on the free plan. On its Google Play listing for India, Adobe lists \"Remove distracting fingers or shadows with Magic eraser\" under Adobe Scan Premium."
+    a: "That is a different tool. On its Google Play listing for India, Adobe lists \"Remove distracting fingers or shadows with Magic eraser\" under Adobe Scan Premium."
   - q: "Where do the scans go?"
     a: "Adobe's answer: \"Scans are saved to Adobe Document Cloud storage so you can access them across devices.\""
 ---
@@ -82,7 +82,7 @@ The same list offers a trial: "Try the yearly plan free for 7 days."
 
 The listings name no error rate, so the limits to know are the ones Adobe puts behind Premium.
 
-* Removing shadows and fingers is paid. Magic eraser is the tool for those, and the App Store note on it is marked "Paid subscribers".
+* Removing shadows and fingers is a paid tool. Adobe lists Magic eraser under Premium, and the App Store note on it is marked "Paid subscribers".
 * Long documents hit a ceiling. Text recognition "from 5 to 100 pages" is in the Premium list.
 
 Our view: read every scanned page once before you send it.
