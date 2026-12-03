@@ -75,9 +75,30 @@ test('a late write into an archived outbox is routed by the periodic full sweep'
   hive.routeOnce();
   post(outboxOf('temp-3'), 'late.json', 'written after archive');
 
-  let routed = 0;
-  for (let i = 0; i < HiveManager.ROUTER_FULL_SWEEP_EVERY; i++) routed += hive.routeOnce();
-  assert.equal(routed, 1);
+  for (let tick = 1; tick < HiveManager.ROUTER_FULL_SWEEP_EVERY; tick++) {
+    assert.equal(hive.routeOnce(), 0, `ordinary tick ${tick} routes nothing`);
+    assert.equal(fs.existsSync(path.join(outboxOf('temp-3'), 'late.json')), true);
+  }
+  assert.equal(hive.routeOnce(), 1, 'the periodic full sweep delivers it');
   assert.equal(hive.inbox('god-1').at(-1).body, 'written after archive');
   assert.equal(fs.existsSync(path.join(outboxOf('temp-3'), '.sent', 'late.json')), true);
+});
+
+test('an unarchived agent is routed on the next tick even if the registry stat does not move', async (t) => {
+  const { hive, outboxOf } = await floor(t);
+  // A coarse-timestamp filesystem: registry.json looks unchanged after a rewrite.
+  const original = fs.statSync;
+  let frozen;
+  fs.statSync = (p, ...rest) => {
+    if (typeof p !== 'string' || path.basename(p) !== 'registry.json') return original(p, ...rest);
+    return (frozen ??= original(p, ...rest));
+  };
+  t.after(() => { fs.statSync = original; });
+
+  hive.routeOnce();
+  hive.setArchived('temp-3', false);
+  post(outboxOf('temp-3'), 'back.json', 'sent after unarchive');
+
+  assert.equal(hive.routeOnce(), 1);
+  assert.equal(hive.inbox('god-1').at(-1).body, 'sent after unarchive');
 });

@@ -1844,12 +1844,13 @@ export class HiveManager {
     if (this.routerTimer) { clearInterval(this.routerTimer); this.routerTimer = null; }
   }
 
-  /** Archived ids from registry.json, re-parsed only when the file changes.
-   *  `changed` is true on the call that saw a new version of the file. */
+  /** Archived ids from registry.json, re-parsed only when the file changes: our
+   *  own writes drop the cache, writes from outside the process change the stat
+   *  key. `changed` is true on the call that saw a new version of the file. */
   private routerArchivedIds(root: string): { ids: Set<string>; changed: boolean } {
     const path = join(root, 'registry.json');
     let key = 'missing';
-    try { const st = statSync(path); key = `${st.mtimeMs}:${st.size}`; } catch { /* no registry yet */ }
+    try { const st = statSync(path); key = `${st.mtimeMs}:${st.ctimeMs}:${st.ino}:${st.size}`; } catch { /* no registry yet */ }
     if (this.routerArchived && this.routerArchived.key === key) {
       return { ids: this.routerArchived.ids, changed: false };
     }
@@ -2826,13 +2827,20 @@ export class HiveManager {
   private readJson<T>(p: string, fallback: T): T {
     try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return fallback; }
   }
+  /** Drop the router's cached archived set after a registry write of our own, so
+   *  it does not depend on the filesystem's timestamp resolution. */
+  private forgetRouterArchived(written: string): void {
+    if (basename(written) === 'registry.json') this.routerArchived = null;
+  }
   private writeJson(p: string, data: unknown): void {
     writeFileSync(p, JSON.stringify(data, null, 2), 'utf8');
+    this.forgetRouterArchived(p);
   }
   private atomicWriteJson(p: string, data: unknown): void {
     const tmp = `${p}.tmp-${shortRand()}`;
     writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
     renameSync(tmp, p);
+    this.forgetRouterArchived(p);
   }
 
   // — git (single committer, retry + stale-lock recovery) —
