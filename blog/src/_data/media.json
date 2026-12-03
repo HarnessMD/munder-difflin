@@ -7581,5 +7581,27 @@
       "prompt": "Launch art by Pam for the 0.6.0 set, from hive/shared/design/blog-060-art/connect-munder-difflin-to-gemini, 1600 by 900.",
       "status": "ready"
     }
+  },
+  "lumo-ai": {
+    "inline": {},
+    "title": "How to ask a private question with Lumo, Proton's free AI chat",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/lumo-ai/hero.png",
+      "alt": "Title card on white. The title How to ask a private question with Lumo, Proton's free AI chat over a yellow underline, the line Open Lumo in a browser, stay signed out and type., a mint chip reading Guest chats are \"erased at the end of each session\" and a sky chip reading \"The server decrypts the message temporarily\", beside a soft white chat card with a sky bubble, a mint bubble and a lilac text box, above a lilac lockbox outline.",
+      "prompt": "Title card: the hero scene in assets/media/lumo-ai/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "adobe-scan-straighten-page": {
+    "inline": {},
+    "title": "Turn a crooked photo of a page into a flat scan with Adobe Scan",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/adobe-scan-straighten-page/hero.png",
+      "alt": "Title card on white. The title Turn a crooked photo of a page into a flat scan with Adobe Scan over a yellow underline, the line Adobe says it straightens a curved or tilted page as you scan it., a lilac chip reading Shadow removal is a paid tool and a sky chip reading Scans are saved to Adobe Document Cloud storage, beside a soft white page card with lilac and blue lines, flat and square, with a sky dot at each corner.",
+      "prompt": "Title card: the hero scene in assets/media/adobe-scan-straighten-page/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

@@ -99,7 +99,7 @@ Start with your network, then your model.
 * You run out during the day. "Lower cost models use your limits more efficiently than higher cost models", and the same page says to use "Fast" mode by default.
 * Something else is broken. Use the "Share Feedback" button at the bottom of the chat page. A chat you send as feedback is stored and reviewed by DuckDuckGo ([privacy help](https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy)).
 
-Also on this blog: [Buzz: free, offline Whisper transcription for a long recording](/blog/buzz-whisper-transcription/) and [Goblin Tools Magic ToDo: break a scary chore into small steps](/blog/goblin-tools-magic-todo/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
+Also on this blog: [Buzz: free, offline Whisper transcription for a long recording](/blog/buzz-whisper-transcription/), [Goblin Tools Magic ToDo: break a scary chore into small steps](/blog/goblin-tools-magic-todo/) and [How to ask a private question with Lumo, Proton's free AI chat](/blog/lumo-ai/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
 
 ## Sources
 
