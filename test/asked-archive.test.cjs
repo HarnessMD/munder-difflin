@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const loadTs = require('./load-ts.cjs');
 
 const loadArchive = () => loadTs('src/shared/askedArchive.ts');
@@ -47,4 +48,11 @@ test('only a known, non-live temporary worker can be archived', () => {
     archiveRequestRefusal({ isGod: false, known: false, isTemp: true, live: false }),
     'No agent on the floor has this id.'
   );
+});
+
+test('main consumes archive requests on the always-on beat', () => {
+  const source = fs.readFileSync('src/main/index.ts', 'utf8');
+  const beat = source.split('\n').find((line) => line.includes('codexSizeTimer = setInterval('));
+  assert.ok(beat, 'the main process always-on beat is present');
+  assert.match(beat, /runArchiveRequests\(\)/);
 });
