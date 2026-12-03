@@ -465,7 +465,7 @@ Saturday 24 October 2026.
 
 ### story
 
-- [Munder Difflin 0.6.0: Your Office, Wherever You Are](https://munderdiffl.in/blog/munder-difflin-0-6-0/): Munder Difflin 0.6.0 brings a remote office, webhooks with a fixed address, the Cloud Office on Max, Teams, and better Messages on every plan.
+- [Munder Difflin 0.6.0: Your Office, Wherever You Are](https://munderdiffl.in/blog/munder-difflin-0-6-0/): Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.
 - [I Built a GTA 6 Style City for My Claude Code and Codex Agents. They Work While I Play the Real GTA 6](https://munderdiffl.in/blog/gta-6-for-ai-agents/): On GTA 6 launch night, I gave my AI agent office one request: 21 posts and a sunny caper crew office. Here is the overnight playbook.
 - [Munder Difflin 0.5.10: Sleeping Agents and a Drag to the Cloud Office](https://munderdiffl.in/blog/munder-difflin-0-5-10/): In 0.5.10 only the orchestrator starts with the app and other agents wake when a message arrives. You can also drag an agent to your Cloud Office and back.
 - [Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally](https://munderdiffl.in/blog/munder-difflin-0-5-3/): 0.5.3 turns the Stapler into dictation for any app and a meeting recorder that hears both sides of a call, all on your machine. Plus the new sidebar, a Tasks tab with real ticket keys, two floors on one computer, Opus 5.5 as the default, and a long list of fixes.
