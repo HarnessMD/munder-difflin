@@ -362,8 +362,6 @@ h1{font:900 clamp(38px,5.4vw,66px)/1.02 var(--sans);letter-spacing:-.045em;margi
 .ad-quiet a svg{width:15px;height:15px}
 .ad-grab{display:none}
 .ph-acts{flex-direction:column;gap:10px}
-.ph-acts .r{display:flex;gap:10px}.ph-acts .r .btn{flex:1}
-.ph-acts small{font:500 13px/1.45 var(--sans);color:var(--ink3)}
 /* minimised: a vertical sticky tab in the right gutter, outside the article */
 .ad-tab{position:fixed;right:0;bottom:28px;z-index:71;width:46px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 14px;background:var(--acc);border:1px solid var(--ink);border-right:0;border-radius:12px 0 0 12px;cursor:pointer;
   font:800 14px/1 var(--sans);letter-spacing:-.01em;color:var(--acc-ink);box-shadow:0 12px 28px -14px rgba(26,25,22,.5);
@@ -376,7 +374,7 @@ h1{font:900 clamp(38px,5.4vw,66px)/1.02 var(--sans);letter-spacing:-.045em;margi
 @media (max-width:640px){
   .ad-card{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0;border-bottom:0;transform:translateY(105%);transform-origin:50% 100%;box-shadow:0 -18px 40px -18px rgba(26,25,22,.45)}
   .ad-card .tape.c{display:none}
-  .ad-scroll{max-height:40vh;max-height:40svh;padding:8px 18px calc(14px + env(safe-area-inset-bottom));border-radius:21px 21px 0 0}
+  .ad-scroll{max-height:88vh;max-height:88svh;padding:8px 18px calc(14px + env(safe-area-inset-bottom));border-radius:21px 21px 0 0}
   .mdad[data-state="open"] .ad-card{transform:translateY(var(--drag,0px))}
   .mdad[data-state="min"] .ad-card{transform:translateY(105%);opacity:1}
   .ad-grab{display:flex;justify-content:center;align-items:flex-start;width:100%;height:22px;padding:6px 0 0;margin:0;border:0;background:none;cursor:grab}
@@ -404,45 +402,86 @@ html.ua-phone .ad-shot{display:none}
 .ad-tab .face{width:30px;height:30px;border:0;border-radius:8px;background:none}
 .ad-tab .face .logo{width:30px;height:30px;border-radius:8px;display:block}
 
-/* ---- round 3: what is new in Pro ---- */
-@media (min-width:641px){html:not(.ua-phone) .ad-card{width:408px}}
+/* ---- 3 Dec 2026 (founder): a bigger pop up, one tab per feature with the landing's own drawing ----
+   Computer, 961px and wider: two columns, the tabs listed down the left, the drawing and its points on the right.
+   Computer, 641 to 960px: one column, tabs in a row. Phone: a tall sheet, tabs that wrap, one line per feature,
+   and the main button goes to the landing page. */
+.ad-scroll{padding:20px 24px 16px}
+.ad-top{margin-bottom:14px}
 .ad-h{font-size:25px;margin-bottom:8px}
 .ad-line{font-size:14.5px;line-height:1.5;margin-bottom:14px}
-.ad-pro{margin:0 0 14px}
-.ad-pro-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
-.ad-pro-h span{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
-.ad-pro-h a{font:600 13px/1 var(--sans);color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(26,25,22,.3)}
-.ad-pro-h a:hover{text-decoration-color:var(--acc-text)}
-.ad-stage{position:relative;aspect-ratio:16/10;border:1px solid var(--frame);border-radius:12px;overflow:hidden;background:#fff}
-.ad-stage .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
-.ad-stage .pp.on{opacity:1}
-.ad-stage .pf{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .25s;background:transparent}
-.ad-stage.live .pf{opacity:1}
-.ad-pts{display:flex;gap:4px;margin:8px 0 0;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--raise)}
-.ad-pts .pt{position:relative;flex:1 1 auto;min-width:0;height:32px;padding:0 6px;border:1px solid transparent;border-radius:9px;background:none;cursor:pointer;
-  font:600 12.5px/1 var(--sans);letter-spacing:-.01em;color:var(--ink3);white-space:nowrap;overflow:hidden}
+.ad-body{display:flex;flex-direction:column}
+.ad-pts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ad-pts .pt{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 12px;border:1px solid var(--frame);border-radius:10px;background:#fff;cursor:pointer;
+  font:600 14px/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink3);text-align:left;overflow:hidden}
+.ad-pts .pt:hover{color:var(--ink);border-color:var(--ink3)}
+.ad-pts .pt[aria-selected="true"]{border-color:var(--ink);color:var(--ink);box-shadow:0 1px 2px rgba(26,25,22,.08)}
 .ad-pts .pt span{position:relative;z-index:1}
-.ad-pts .pt:hover{color:var(--ink)}
-.ad-pts .pt[aria-selected="true"]{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(26,25,22,.06)}
-.ad-pts .pt i{position:absolute;left:8px;right:8px;bottom:3px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.ad-pts .pt .plan{display:none}
+.ad-pts .pt i{position:absolute;left:10px;right:10px;bottom:4px;height:2px;border-radius:2px;background:#E7B43E;transform:scaleX(0);transform-origin:0 50%;opacity:0}
 .ad-pts .pt[aria-selected="true"].run i{opacity:1;animation:adrun var(--dur,15s) linear forwards}
 @keyframes adrun{to{transform:scaleX(1)}}
-.ad-pts .pt:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.ad-fcap{display:flex;align-items:flex-start;gap:8px;min-height:42px;margin:9px 0 0;font:400 13.5px/1.5 var(--sans);color:var(--ink2)}
-.ad-fcap .plan{flex:none;margin-top:1px;padding:3px 7px;border:1px solid var(--acc-line);border-radius:999px;background:var(--acc-soft);
+.ad-pts .pt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mdad .plan{flex:none;padding:3px 7px;border:1px solid var(--acc-line);border-radius:999px;background:var(--acc-soft);
   font:700 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-text)}
+.mdad .plan[data-plan="Free"]{border-color:var(--frame);background:var(--raise);color:var(--ink2)}
+.ad-panel{margin:0 0 12px}
+.ad-stage{position:relative;aspect-ratio:16/10;width:100%;border:1px solid var(--frame);border-radius:12px;overflow:hidden;background:#fff}
+.ad-stage .pp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.ad-stage .pp.on{opacity:1}
+.ad-stage .pf,.ad-stage .pv{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .25s;background:transparent;object-fit:contain}
+.ad-stage.live[data-kind="px"] .pf,.ad-stage.live[data-kind="video"] .pv{opacity:1}
+/* every feature's words sit in one grid cell, so the tallest sets the height and the card never jumps between tabs */
+.ad-feats{display:grid;margin:12px 0 0}
+.ad-feat{grid-area:1/1}
+.ad-feat[hidden]{display:block;visibility:hidden}
+.ad-ft{display:flex;align-items:center;gap:9px;margin:0;font:750 17px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.ad-fl{display:none;margin:6px 0 0;font:400 14px/1.5 var(--sans);color:var(--ink2)}
+.ad-fp{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;list-style:none;margin:10px 0 0;padding:0}
+.ad-fp li{margin:0;font:400 13.5px/1.45 var(--sans);color:var(--ink2)}
+.ad-fp li b{display:block;margin:0 0 2px;font-weight:650;color:var(--ink)}
+.ad-site{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:40px;margin:0 0 4px;font:600 14px/1 var(--sans);color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(26,25,22,.3)}
+.ad-site:hover{text-decoration-color:var(--acc-text)}
+.ad-site svg{width:14px;height:14px}
 .ad-dl{flex-direction:row;flex-wrap:wrap;align-items:center}
 .ad-dl .dl-main{flex:0 0 100%}
 .ad-dl .dl-more{align-self:auto;margin:6px auto 0 -6px}
 .ad-dl .ad-gh{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;font:500 13.5px/1 var(--sans);color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(26,25,22,.3)}
 .ad-dl .ad-gh svg{width:15px;height:15px}
 .ad-dl .dl-menu{flex:0 0 100%;margin-top:6px}
-.ad-scroll{padding:20px 24px 14px}
-.ad-top{margin-bottom:14px}
-.ad-pro-ph{margin:0 0 12px;font:400 14px/1.5 var(--sans);color:var(--ink2)}
-.ad-pro-ph b{color:var(--ink);font-weight:650}
-@media (max-width:640px){.ad-pro-ph.only-phone{display:block!important}}
-html.ua-phone .ad-pro-ph.only-phone{display:block!important}
+.ph-main{width:100%}
+.ph-main svg{width:16px;height:16px}
+.ph-mail{align-self:center;display:inline-flex;align-items:center;min-height:40px;font:600 14px/1 var(--sans);color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(26,25,22,.3)}
+@media (min-width:641px){html:not(.ua-phone) .ad-card{width:min(600px,calc(100vw - 48px))}}
+@media (min-width:961px){
+  html:not(.ua-phone) .ad-card{width:min(1000px,calc(100vw - 48px))}
+  html:not(.ua-phone) .ad-scroll{padding:22px 28px 18px}
+  html:not(.ua-phone) .ad-body{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;
+    grid-template-areas:"h panel" "line panel" "tabs panel" "site panel" "dl panel";column-gap:30px}
+  html:not(.ua-phone) .ad-h{grid-area:h;font-size:28px}
+  html:not(.ua-phone) .ad-line{grid-area:line}
+  html:not(.ua-phone) .ad-pts{grid-area:tabs;flex-direction:column;flex-wrap:nowrap;margin-bottom:8px}
+  html:not(.ua-phone) .ad-pts .pt{width:100%;min-height:44px}
+  html:not(.ua-phone) .ad-pts .pt .plan{display:inline-block}
+  html:not(.ua-phone) .ad-panel{grid-area:panel;margin:0}
+  /* the drawing shrinks on short windows so the points still fit without scrolling */
+  html:not(.ua-phone) .ad-stage{width:min(100%,calc((100vh - var(--navh) - 56px - 330px) * 1.6));width:min(100%,calc((100dvh - var(--navh) - 56px - 330px) * 1.6))}
+  html:not(.ua-phone) .ad-site{grid-area:site}
+  html:not(.ua-phone) .ad-dl{grid-area:dl;align-self:end}
+}
+@media (max-width:640px){
+  .ad-h{font-size:22px;margin-bottom:6px}
+  .ad-line{font-size:14.5px;margin-bottom:12px}
+  .ad-pts{margin-bottom:10px}
+  .ad-pts .pt{min-height:38px;padding:0 11px;font-size:13.5px}
+  .ad-feats{margin-top:10px}
+  .ad-ft{font-size:16px}
+}
+@media (max-width:640px){.ad-fp{display:none}.ad-fl{display:block}.ad-panel{margin-bottom:6px}
+  /* the phone buttons stay in view at the foot of the sheet while the rest scrolls */
+  .ad-scroll{padding-bottom:0}
+  .ph-acts{position:sticky;bottom:0;z-index:2;gap:2px;margin:0 -18px;padding:10px 18px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -12px 16px -14px rgba(26,25,22,.3)}}
+html.ua-phone .ad-fp{display:none}html.ua-phone .ad-fl{display:block}
 @media (prefers-reduced-motion:reduce){.ad-stage .pp{transition:none}.ad-pts .pt i{display:none}}
 
 /* ---------- 3. the blog's own components on the board ---------- */
