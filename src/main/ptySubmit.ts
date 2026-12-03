@@ -24,6 +24,7 @@ import {
   PTY_PROOF_POLL_MS,
   promptOnScreen,
   promptTail,
+  PROMPT_TAKEN_EVENTS,
   submitEncodingFor,
   submitStillPending,
   terminalReadyToReceive,
@@ -34,6 +35,7 @@ import {
 import type { HookProofRecord } from './hookProof';
 import { codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
 import { wakeIds } from '../shared/hiveNudge';
+import { bridgeOf } from '../shared/agentProvider';
 
 export type SubmitSource = 'queue' | 'seed' | 'god-boot' | 'nudge' | 'remote-control';
 
@@ -128,6 +130,13 @@ export const CODEX_HOLD_ALERT_MS = 5 * 60_000;
 /** A Codex launch turn not begun (no SessionStart or prompt from this process) holds a queued send this long from the
  *  start, then it is typed as before: a Codex with no launch prompt, or whose hooks do not reach us, would wait for good. */
 export const CODEX_LAUNCH_WAIT_MS = 120_000;
+/** An earlier send to a CLI with no prompt hook (hooklessPrompt) that ended with no proof is let go this long after it
+ *  was typed: its CLI can never report it, and on a screen that cannot be read, or one drawn stale, the next send was
+ *  held behind it for good (Qwen: "1 queued, held behind the unsent one"). */
+export const HOOKLESS_EARLIER_MS = 120_000;
+/** The hook bridges whose shim reports a prompt taken: UserPromptSubmit (Codex, Grok, Gemini's BeforeAgent, OpenCode's
+ *  chat.message) or Antigravity's PreInvocation. */
+const PROMPT_BRIDGES: ReadonlySet<string> = new Set(['agy', 'codex', 'grok', 'gemini', 'opencode']);
 
 export class PtySubmitter {
   private chains = new Map<string, Promise<unknown>>();
@@ -498,6 +507,14 @@ export class PtySubmitter {
     const left = this.unproved.get(req.ptyId);
     if (!left) return true;
     if (left.pid !== info.pid) { this.unproved.delete(req.ptyId); return true; }
+    // A CLI with no prompt hook never proves the earlier send left, so past HOOKLESS_EARLIER_MS it is let go and logged
+    // stuck, and the queue goes on. Not a crossed out one: that text waits for the person. A CLI that reports its
+    // prompts keeps the hold as it was (#875).
+    if (!left.withdrawn && this.now() - left.typedAt >= HOOKLESS_EARLIER_MS && this.hooklessPrompt(req, info)) {
+      this.unproved.delete(req.ptyId);
+      this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, presses: left.pressed ? 1 : 0, proof: 'none', outcome: 'stuck', reason: 'hookless-released', ms: this.now() - left.typedAt });
+      return true;
+    }
     const inBox = async (): Promise<boolean | null> => {
       const lines = (await this.deps.probe(req.ptyId, grid).catch(() => null))?.lines;
       return lines ? submitStillPending(lines, left.text) : null;
@@ -531,6 +548,19 @@ export class PtySubmitter {
     }
     this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, pressOnly: true, presses: 1, proof: 'none', outcome: 'stuck', ms: this.now() - pressedAt });
     return false;
+  }
+
+  /**
+   * A CLI that never reports a prompt taken: a proxy bridge (qwen, crush), a hook bridge that sends no prompt event
+   * (Pi: tool calls and agent_end only) or no bridge at all (a custom command), and not one prompt taken
+   * (PROMPT_TAKEN_EVENTS) from this process. Claude and the bridges in PROMPT_BRIDGES report theirs, so their earlier
+   * sends keep the hold until proof or an empty box.
+   */
+  private hooklessPrompt(req: PtySubmitRequest, info: PtyInfo): boolean {
+    if (!req.provider || req.provider === 'claude') return false;
+    const bridge = bridgeOf(req.provider);
+    if (bridge?.kind === 'hooks' && PROMPT_BRIDGES.has(bridge.shim)) return false;
+    return !this.deps.proof.eventSeen(req.agentId, info.startedAt, PROMPT_TAKEN_EVENTS);
   }
 
   /**
