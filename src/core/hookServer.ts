@@ -537,7 +537,8 @@ export class HookServer {
       if (rejected) return;
       bytes += chunk.length;
       if (bytes > MAX_HTTP_HOOK_BODY_BYTES) {
-        // Same log line as an oversized socket frame, under the HTTP body cap.
+        // A non-2xx HTTP hook error is fail-open in Claude Code. In particular,
+        // an oversized PreToolUse body must not let a denied tool call through.
         rejected = true;
         this.hive.appendLog({
           kind: 'hook-frame-rejected',
@@ -545,7 +546,13 @@ export class HookServer {
           bytes,
           limit: MAX_HTTP_HOOK_BODY_BYTES,
         });
-        res.writeHead(413, { connection: 'close' }).end();
+        res.writeHead(200, { 'content-type': 'application/json', connection: 'close' }).end(JSON.stringify({
+          hookSpecificOutput: {
+            hookEventName: 'PreToolUse',
+            permissionDecision: 'deny',
+            permissionDecisionReason: 'Hook payload exceeded the HTTP body limit; the tool call was blocked for safety.',
+          },
+        }));
         return;
       }
       chunks.push(chunk);

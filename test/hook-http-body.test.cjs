@@ -82,16 +82,23 @@ test('an HTTP hook over the 256 KB socket frame limit is accepted, and its tool_
   assert.equal(logs.some((l) => l.kind === 'hook-frame-rejected'), false);
 });
 
-test('an HTTP hook over the HTTP body cap is still refused with 413 and logged', () => {
+test('an oversized HTTP hook returns a fail-closed PreToolUse deny and is logged', () => {
   const { server, handled, logs } = makeServer();
   const token = server.httpToken;
-  const payload = { hook_event_name: 'PostToolUse', tool_name: 'Write', tool_input: { content: 'B'.repeat(5 * 1024 * 1024) } };
+  const payload = { hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: { content: 'B'.repeat(5 * 1024 * 1024) } };
   const req = fakeReq('/hook/agent-1', token, JSON.stringify(payload));
   const res = fakeRes();
   send(server, req, res);
 
-  assert.equal(res.statusCode, 413);
-  assert.equal(handled.length, 0, 'an over-cap body never reaches handle()');
+  assert.equal(res.statusCode, 200, 'HTTP hook errors can fail open in Claude Code');
+  assert.equal(handled.length, 0, 'an over-cap body is not buffered or passed to handle()');
+  assert.deepEqual(JSON.parse(res.body), {
+    hookSpecificOutput: {
+      hookEventName: 'PreToolUse',
+      permissionDecision: 'deny',
+      permissionDecisionReason: 'Hook payload exceeded the HTTP body limit; the tool call was blocked for safety.',
+    },
+  });
   const rejected = logs.find((l) => l.kind === 'hook-frame-rejected');
   assert.ok(rejected, 'the rejection is logged');
   assert.equal(rejected.reason, 'frame-too-large');
