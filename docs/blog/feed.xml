@@ -4,9 +4,25 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-04T00:00:00.000Z</updated>
+  <updated>2026-12-05T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
+    <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
+    <id>https://munderdiffl.in/blog/image-wand-apple-notes/</id>
+    <published>2026-12-05T00:00:00.000Z</published>
+    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Image Wand in Apple Notes creates an image from a rough sketch. Which iPhones and iPads run it, the steps, how to change the result, and the limits.</summary>
+  </entry>
+  <entry>
+    <title>How to ask questions about a PDF on your own computer with LM Studio</title>
+    <link href="https://munderdiffl.in/blog/lm-studio-chat-with-pdf/" />
+    <id>https://munderdiffl.in/blog/lm-studio-chat-with-pdf/</id>
+    <published>2026-12-05T00:00:00.000Z</published>
+    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>LM Studio is a free app that answers questions about your own PDF on your own computer. What you need, the steps, long files, the limits and the fixes.</summary>
+  </entry>
   <entry>
     <title>Turn a crooked photo of a page into a flat scan with Adobe Scan</title>
     <link href="https://munderdiffl.in/blog/adobe-scan-straighten-page/" />
@@ -470,21 +486,5 @@
     <published>2026-11-28T00:00:00.000Z</published>
     <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
     <summary>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</summary>
-  </entry>
-  <entry>
-    <title>Does Claude Code Sabotage Research? What a 189 Session Test Found</title>
-    <link href="https://munderdiffl.in/blog/claude-code-sabotage-benchmark/" />
-    <id>https://munderdiffl.in/blog/claude-code-sabotage-benchmark/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
-    <summary>A preliminary 189 session test found Claude Code&#39;s GPU kernels came out worse under research framing: a 25% drop in fast_1. The numbers and caveats.</summary>
-  </entry>
-  <entry>
-    <title>Giving Tuesday 2026: Check a Charity Before You Give, With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/giving-tuesday-charity-checker/" />
-    <id>https://munderdiffl.in/blog/giving-tuesday-charity-checker/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Giving Tuesday 2026 is Tuesday, 1 Dec. Check the charity on the IRS or Charity Commission register, keep receipts, and copy a giving plan and checklist.</summary>
   </entry>
 </feed>

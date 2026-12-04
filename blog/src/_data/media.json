@@ -7669,5 +7669,27 @@
       "prompt": "Title card: the hero scene in assets/media/avengers-doomsday-rewatch-plan/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "image-wand-apple-notes": {
+    "inline": {},
+    "title": "How to turn a rough sketch into a picture with Image Wand in Notes",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/image-wand-apple-notes/hero.png",
+      "alt": "Title card on white. Ink text reads Image Wand in Notes and Turn a sketch into a picture, with two small chips reading iOS 27 or later and Usage limits may apply, beside a soft white sketchbook page holding a framed yellow picture.",
+      "prompt": "Title card: the hero scene in assets/media/image-wand-apple-notes/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "lm-studio-chat-with-pdf": {
+    "inline": {},
+    "title": "How to ask questions about a PDF on your own computer with LM Studio",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/lm-studio-chat-with-pdf/hero.png",
+      "alt": "Title card on white. Ink text reads LM Studio and Download one model while online, drag the PDF into a chat and ask., with two small chips reading 16GB+ RAM recommended and .docx, .pdf, .txt, beside a lilac folder marked .pdf with a sky answer card rising.",
+      "prompt": "Title card: the hero scene in assets/media/lm-studio-chat-with-pdf/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
