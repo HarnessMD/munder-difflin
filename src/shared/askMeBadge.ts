@@ -19,6 +19,7 @@
 
 import { isLive } from './agentLive';
 import { askClosed } from './humanAsk';
+import { isTempAgentId } from './tempAgent';
 
 /** The one field of a humanQA entry the scoping reads besides its state. */
 export interface AskEntryLike { q?: unknown; a?: string; dismissedAt?: string; from?: string }
@@ -40,17 +41,20 @@ export interface AskMeBadge {
  *  orchestrator records it, and a card without one falls back to its
  *  assignee, the agent whose work waits on the answer. Empty means global. */
 export function askerOf(w: WaitingTaskLike): string {
+  return openFrom(w) || (w.assignee ?? '').trim();
+}
+
+/** The open entry's `from`; empty when it names nobody or nothing is open. */
+function openFrom(w: WaitingTaskLike): string {
   const qa = Array.isArray(w.humanQA) ? w.humanQA : [];
   for (let i = qa.length - 1; i >= 0; i--) {
     const e = qa[i];
     // Closed only by an answer or a dismissal written as text, as openQuestion reads it (0.5.8).
     if (e && typeof e.q === 'string' && !askClosed(e)) {
-      const from = typeof e.from === 'string' ? e.from.trim() : '';
-      if (from) return from;
-      break;
+      return typeof e.from === 'string' ? e.from.trim() : '';
     }
   }
-  return (w.assignee ?? '').trim();
+  return '';
 }
 
 /** The roster as answerRecipient reads it (hive:registry). */
@@ -64,13 +68,24 @@ export interface AnswerRoster {
  *  it on that agent's tab (askerOf: the entry's `from`, else the card's
  *  assignee; an id or a name), while that agent is on the floor. The god gets
  *  a floor wide ask, one whose agent is archived or gone, and every answer
- *  when the roster could not be read, so no answer is filed where nobody reads. */
+ *  when the roster could not be read, so no answer is filed where nobody reads.
+ *  An assignee written as a name is the lasting agent of that name before a
+ *  temp of the same name. */
 export function answerRecipient(task: WaitingTaskLike, roster: AnswerRoster | null | undefined): string {
   const who = askerOf(task).toLowerCase();
   if (!who || who === 'god' || !roster?.agents) return 'god';
   const live = Object.entries(roster.agents).filter(([id, a]) => id !== roster.godId && isLive(a) && !a?.isAssistant);
-  const hit = live.find(([id]) => id.toLowerCase() === who) ?? live.find(([, a]) => (a?.name ?? '').trim().toLowerCase() === who);
+  const named = live.filter(([, a]) => (a?.name ?? '').trim().toLowerCase() === who);
+  const lasting = openFrom(task) ? undefined : named.find(([id]) => !isTempAgentId(id));
+  const hit = live.find(([id]) => id.toLowerCase() === who) ?? lasting ?? named[0];
   return hit ? hit[0] : 'god';
+}
+
+/** Whether the god also gets a copy of what `to` was sent (#919): `to` is a
+ *  temp that got it as the card's assignee, not by name in `from`. It may be on
+ *  another part of the card, and it is archived when its job ends. */
+export function godGetsCopy(task: WaitingTaskLike, to: string): boolean {
+  return isTempAgentId(to) && !openFrom(task);
 }
 
 /** Whether a waiting card belongs to this agent. The asker is an agent id on
