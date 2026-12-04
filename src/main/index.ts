@@ -300,6 +300,7 @@ installScopedInterruptHandler(hive, ptyToAgent, primaryWebContents, executeAgent
 let hiveInstanceLock: HiveInstanceLock | null = null;
 // LOG-STALL-AV: the app keeps log.jsonl / cost-ledger.jsonl open (closed on reset, change-home, quit).
 hive.keepAppendFilesOpen(true);
+hive.setAsyncCommits(true);
 if (process.env.MD_HOOKS_PIPE) {
   const customPipe = process.env.MD_HOOKS_PIPE;
   hive.sockPath = () => customPipe;
@@ -557,6 +558,7 @@ function createSecondaryFloorRuntime(
     return root ? hookEndpointForInstance(app.getPath('userData'), root) : null;
   };
   floorHive.keepAppendFilesOpen(true);
+  floorHive.setAsyncCommits(true);
 
   const floorRoster = new RosterStore(getHome);
   const floorControl = new ControlRegistry();

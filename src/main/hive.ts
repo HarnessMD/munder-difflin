@@ -233,9 +233,8 @@ export interface SpawnInjection {
 
 const HOP_CAP = 12;
 
-function sleepSync(ms: number): void {
-  const sab = new SharedArrayBuffer(4);
-  Atomics.wait(new Int32Array(sab), 0, 0, ms);
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 /** Filesystem- and sort-safe timestamp, e.g. 2026-05-30T14-03-11-123Z. */
@@ -3483,30 +3482,68 @@ export class HiveManager {
     renameSync(tmp, p);
   }
 
-  // — git (single committer, retry + stale-lock recovery) —
+  // — git (single committer, async coalescing queue, retry + stale-lock recovery) —
   //
-  // `gc.autoDetach=false` is what makes this call actually synchronous.
-  //
-  // A commit runs `gc --auto`, and git detaches that into a BACKGROUND process
-  // by default. `spawnSync` returns when `git commit` exits, so the caller
-  // believes the hive is quiescent while a gc it cannot see is still writing
-  // into `.git/objects/`. Anything that touches the hive directory right after
-  // a commit races that process: removing a hive home throws ENOTEMPTY, and a
-  // read can catch a half-written pack.
-  //
-  // It reproduces on its own — create a HiveManager on a fresh temp home, call
-  // ensureAgent, then remove the home: ~3.5% of iterations throw ENOTEMPTY,
-  // and the leftover is always `.git/objects/`, sometimes still holding a
-  // `bitmap-ref-tips_*` temp file that vanishes a fraction of a second later.
-  // With this flag, gc runs inline and 200 iterations pass clean.
-  //
-  // The gc still happens — this only stops it from outliving the command that
-  // triggered it, which is what "single committer" was supposed to mean.
+  // All routine commits run asynchronously via `spawn` in a serialized,
+  // coalescing queue so `git add -A` / `git commit` never block the Electron
+  // main thread. `-c gc.auto=0` keeps `git commit` from triggering an inline
+  // `git gc --auto` inside a short-lived commit; instead, `gc --auto` runs
+  // asynchronously in the same single-writer queue every `GC_EVERY_N_COMMITS`
+  // commits so it never races commits or blocks the event loop.
+  private static readonly GC_EVERY_N_COMMITS = 100;
+  private asyncCommits = false;
+  private commitInFlight: Promise<void> | null = null;
+  private pendingCommitMessage: string | null = null;
+  private commitsSinceGc = 0;
+
+  /**
+   * Enable non-blocking async git commits (used by the Electron main process).
+   * Unit tests leave this false so temp-dir cleanup never races a background git child.
+   */
+  setAsyncCommits(on: boolean): void {
+    this.asyncCommits = on;
+  }
+
+  /** Synchronous git — used ONLY for one-time `git init -q` on an empty dir. */
   private git(args: string[], cwd: string): { ok: boolean; out: string; err: string } {
-    const res = spawnSync('git', ['-c', 'commit.gpgsign=false', '-c', 'gc.autoDetach=false', '-c', 'user.name=Hive', '-c', 'user.email=hive@local', ...args], {
-      cwd, encoding: 'utf8', timeout: 8000
+    const res = spawnSync('git', ['-c', 'commit.gpgsign=false', '-c', 'gc.auto=0', '-c', 'user.name=Hive', '-c', 'user.email=hive@local', ...args], {
+      cwd, encoding: 'utf8', timeout: 8000, windowsHide: true
     });
     return { ok: res.status === 0, out: res.stdout ?? '', err: res.stderr ?? '' };
+  }
+
+  /** Asynchronous git — never blocks the Electron main thread. */
+  private gitAsync(args: string[], cwd: string, timeoutMs = 30_000): Promise<{ ok: boolean; out: string; err: string }> {
+    return new Promise((resolve) => {
+      let settled = false;
+      let out = '';
+      let err = '';
+      const child = spawn(
+        'git',
+        ['-c', 'commit.gpgsign=false', '-c', 'gc.autoDetach=false', '-c', 'user.name=Hive', '-c', 'user.email=hive@local', ...args],
+        { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }
+      );
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        try { child.kill(); } catch { /* noop */ }
+        resolve({ ok: false, out, err: err || `git ${args[0] ?? ''} timed out after ${timeoutMs}ms` });
+      }, timeoutMs);
+      child.stdout?.on('data', (d: Buffer | string) => { out += typeof d === 'string' ? d : d.toString('utf8'); });
+      child.stderr?.on('data', (d: Buffer | string) => { err += typeof d === 'string' ? d : d.toString('utf8'); });
+      child.on('error', (e) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve({ ok: false, out, err: err || e.message });
+      });
+      child.on('close', (code) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve({ ok: code === 0, out, err });
+      });
+    });
   }
 
   /** Has the one-time cost-ledger untrack pass run in this process yet? */
@@ -3526,14 +3563,14 @@ export class HiveManager {
    * line alone reads as a fix while the repo goes on growing. The ledger stays
    * on disk, so the cost history the app reads is untouched.
    */
-  private untrackCostLedger(root: string): void {
+  private async untrackCostLedgerAsync(root: string): Promise<void> {
     if (this.untrackedCostLedger) return;
     this.untrackedCostLedger = true;
     // Probe before mutating: `rm --cached` on a repo that never tracked it
     // would still rewrite the index on every launch, inside the retry path.
-    const tracked = this.git(['ls-files', '--', 'cost-ledger.jsonl'], root);
+    const tracked = await this.gitAsync(['ls-files', '--', 'cost-ledger.jsonl'], root);
     if (!tracked.ok || !tracked.out.trim()) return;
-    this.git(['rm', '--cached', '-q', '--ignore-unmatch', '--', 'cost-ledger.jsonl'], root);
+    await this.gitAsync(['rm', '--cached', '-q', '--ignore-unmatch', '--', 'cost-ledger.jsonl'], root);
     console.warn('[hive] untracked the cost ledger from the hive repo');
   }
 
@@ -3553,7 +3590,7 @@ export class HiveManager {
    * `.codex` path from the index. The files stay on disk, so `codex --resume`
    * is unaffected; only their history stops.
    */
-  private untrackCodexHomes(root: string): void {
+  private async untrackCodexHomesAsync(root: string): Promise<void> {
     if (this.untrackedCodexHomes) return;
     this.untrackedCodexHomes = true;
     const agentsDir = join(root, 'agents');
@@ -3563,29 +3600,108 @@ export class HiveManager {
     } catch { /* best-effort */ }
     // Probe before mutating: `rm --cached` on a clean repo would still rewrite
     // the index on every launch, and this runs inside the commit retry path.
-    const tracked = this.git(['ls-files', '--', 'agents/*/.codex'], root);
+    const tracked = await this.gitAsync(['ls-files', '--', 'agents/*/.codex'], root);
     if (!tracked.ok || !tracked.out.trim()) return;
-    this.git(['rm', '-r', '--cached', '-q', '--ignore-unmatch', '--', 'agents/*/.codex'], root);
+    await this.gitAsync(['rm', '-r', '--cached', '-q', '--ignore-unmatch', '--', 'agents/*/.codex'], root);
     console.warn('[hive] untracked previously-committed Codex homes from the hive repo');
   }
 
-  /** Commit all hive changes. No-op if there is nothing staged. */
+  /** Commit hive changes. Non-blocking coalesced queue when `setAsyncCommits(true)` is active. */
   commit(message: string): void {
     const root = this.root();
     if (!root || !existsSync(join(root, '.git'))) return;
-    this.untrackCostLedger(root);
-    this.untrackCodexHomes(root);
-    for (let attempt = 0; attempt < 5; attempt++) {
+    if (!this.asyncCommits) {
+      this.commitSync(root, message);
+      return;
+    }
+    this.pendingCommitMessage = message;
+    if (!this.commitInFlight) {
+      this.commitInFlight = this.drainCommitQueue().finally(() => {
+        this.commitInFlight = null;
+        if (this.pendingCommitMessage !== null) {
+          this.commitInFlight = this.drainCommitQueue().finally(() => {
+            this.commitInFlight = null;
+          });
+        }
+      });
+    }
+  }
+
+  private commitSync(root: string, message: string): void {
+    if (!this.untrackedCostLedger) {
+      this.untrackedCostLedger = true;
+      const tracked = this.git(['ls-files', '--', 'cost-ledger.jsonl'], root);
+      if (tracked.ok && tracked.out.trim()) {
+        this.git(['rm', '--cached', '-q', '--ignore-unmatch', '--', 'cost-ledger.jsonl'], root);
+      }
+    }
+    if (!this.untrackedCodexHomes) {
+      this.untrackedCodexHomes = true;
+      const agentsDir = join(root, 'agents');
+      if (existsSync(agentsDir)) {
+        try { for (const id of readdirSync(agentsDir)) ensureMineIgnore(join(agentsDir, id)); } catch { /* best-effort */ }
+      }
+      const tracked = this.git(['ls-files', '--', 'agents/*/.codex'], root);
+      if (tracked.ok && tracked.out.trim()) {
+        this.git(['rm', '-r', '--cached', '-q', '--ignore-unmatch', '--', 'agents/*/.codex'], root);
+      }
+    }
+    for (let attempt = 0; attempt < 3; attempt++) {
       this.clearStaleLock(root);
       const add = this.git(['add', '-A'], root);
       const commit = this.git(['commit', '-q', '-m', message], root);
       if (commit.ok) return;
       if (/nothing to commit/i.test(commit.out + commit.err)) return;
-      if (!add.ok || /index\.lock/i.test(commit.err)) { sleepSync(50 * (attempt + 1)); continue; }
+      if (!add.ok || /index\.lock/i.test(commit.err)) continue;
       console.warn(`[hive] commit gave up after ${attempt + 1} attempts:`, commit.err || commit.out);
       return;
     }
-    console.warn('[hive] commit gave up after 5 attempts');
+    console.warn('[hive] commit gave up after 3 attempts');
+  }
+
+  /** Wait for any in-flight or queued hive commits to finish (for shutdown/tests). */
+  flushCommits(): Promise<void> {
+    return this.commitInFlight ?? Promise.resolve();
+  }
+
+  private async drainCommitQueue(): Promise<void> {
+    let lastRoot: string | null = null;
+    while (this.pendingCommitMessage !== null) {
+      const message = this.pendingCommitMessage;
+      this.pendingCommitMessage = null;
+      const root = this.root();
+      if (!root || !existsSync(join(root, '.git'))) break;
+      lastRoot = root;
+      await this.untrackCostLedgerAsync(root);
+      await this.untrackCodexHomesAsync(root);
+      let committed = false;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        this.clearStaleLock(root);
+        const add = await this.gitAsync(['add', '-A'], root);
+        const commit = await this.gitAsync(['-c', 'gc.auto=0', 'commit', '-q', '-m', message], root);
+        if (commit.ok) {
+          this.commitsSinceGc++;
+          committed = true;
+          break;
+        }
+        if (/nothing to commit/i.test(commit.out + commit.err)) {
+          committed = true;
+          break;
+        }
+        if (!add.ok || /index\.lock/i.test(commit.err)) {
+          await delay(50 * (attempt + 1));
+          continue;
+        }
+        console.warn(`[hive] commit gave up after ${attempt + 1} attempts:`, commit.err || commit.out);
+        committed = true;
+        break;
+      }
+      if (!committed) console.warn('[hive] commit gave up after 3 attempts');
+    }
+    if (lastRoot && this.commitsSinceGc >= HiveManager.GC_EVERY_N_COMMITS && existsSync(join(lastRoot, '.git'))) {
+      this.commitsSinceGc = 0;
+      await this.gitAsync(['gc', '--auto', '--quiet'], lastRoot, 120_000);
+    }
   }
 
   private clearStaleLock(root: string): void {

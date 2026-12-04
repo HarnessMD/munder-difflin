@@ -5,7 +5,8 @@
  * `cost-ledger.jsonl`) and live OpenTelemetry samples/spans, then delegates to
  * `buildHiveAnalyticsReport` in `src/shared/agentAnalytics.ts`.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { filesInOrder } from './appendLog';
 import type { HiveManager } from './hive';
@@ -21,68 +22,115 @@ import {
 } from '../shared/agentAnalytics';
 import { inferAgentProvider } from '../shared/agentProvider';
 
-function readCostLedgerRows(hiveRoot: string | null): AnalyticsCostRow[] {
+interface LedgerFileCache {
+  size: number;
+  tail: string;
+  rows: AnalyticsCostRow[];
+}
+
+const ledgerCache = new Map<string, LedgerFileCache>();
+
+function parseCostLedgerLine(line: string): AnalyticsCostRow | null {
+  const trimmed = line.trim();
+  if (!trimmed) return null;
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(trimmed) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  const agentId = typeof parsed.agent_id === 'string'
+    ? parsed.agent_id
+    : typeof parsed.agentId === 'string'
+      ? parsed.agentId
+      : '';
+  if (!agentId) return null;
+  const sessionId = typeof parsed.session_id === 'string'
+    ? parsed.session_id
+    : typeof parsed.sessionId === 'string'
+      ? parsed.sessionId
+      : '_default';
+  return {
+    agentId,
+    sessionId,
+    ts: typeof parsed.ts === 'number' ? parsed.ts : undefined,
+    input: typeof parsed.input === 'number' && Number.isFinite(parsed.input) ? parsed.input : 0,
+    output: typeof parsed.output === 'number' && Number.isFinite(parsed.output) ? parsed.output : 0,
+    cacheRead: typeof parsed.cache_read === 'number' && Number.isFinite(parsed.cache_read)
+      ? parsed.cache_read
+      : typeof parsed.cacheRead === 'number' && Number.isFinite(parsed.cacheRead)
+        ? parsed.cacheRead
+        : 0,
+    cacheCreation: typeof parsed.cache_creation === 'number' && Number.isFinite(parsed.cache_creation)
+      ? parsed.cache_creation
+      : typeof parsed.cacheCreation === 'number' && Number.isFinite(parsed.cacheCreation)
+        ? parsed.cacheCreation
+        : 0,
+    model: typeof parsed.model === 'string' ? parsed.model : undefined,
+    usd: typeof parsed.usd === 'number' && Number.isFinite(parsed.usd) ? parsed.usd : 0
+  };
+}
+
+async function readCostLedgerFileIncremental(file: string): Promise<AnalyticsCostRow[]> {
+  let fileSize = 0;
+  try {
+    fileSize = (await stat(file)).size;
+  } catch {
+    ledgerCache.delete(file);
+    return [];
+  }
+
+  let entry = ledgerCache.get(file);
+  if (entry && fileSize === entry.size) {
+    return entry.rows;
+  }
+  if (!entry || fileSize < entry.size) {
+    entry = { size: 0, tail: '', rows: [] };
+  }
+
+  const start = entry.size;
+  if (fileSize > start) {
+    try {
+      const stream = createReadStream(file, { encoding: 'utf8', start, end: fileSize - 1 });
+      let pending = entry.tail;
+      for await (const chunk of stream) {
+        pending += chunk as string;
+        const lastNl = pending.lastIndexOf('\n');
+        if (lastNl === -1) continue;
+        const complete = pending.slice(0, lastNl);
+        pending = pending.slice(lastNl + 1);
+        for (const line of complete.split('\n')) {
+          const row = parseCostLedgerLine(line);
+          if (row) entry.rows.push(row);
+        }
+      }
+      entry.tail = pending;
+      entry.size = fileSize;
+      ledgerCache.set(file, entry);
+    } catch {
+      return entry.rows;
+    }
+  }
+  return entry.rows;
+}
+
+async function readCostLedgerRows(hiveRoot: string | null): Promise<AnalyticsCostRow[]> {
   if (!hiveRoot) return [];
   const basePath = join(hiveRoot, 'cost-ledger.jsonl');
   const files = filesInOrder(basePath);
   const rows: AnalyticsCostRow[] = [];
 
   for (const file of files) {
-    if (!existsSync(file)) continue;
-    let raw = '';
-    try {
-      raw = readFileSync(file, 'utf8');
-    } catch {
-      continue;
-    }
-    for (const line of raw.split('\n')) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      let parsed: Record<string, unknown>;
-      try {
-        parsed = JSON.parse(trimmed) as Record<string, unknown>;
-      } catch {
-        continue;
-      }
-      const agentId = typeof parsed.agent_id === 'string'
-        ? parsed.agent_id
-        : typeof parsed.agentId === 'string'
-          ? parsed.agentId
-          : '';
-      if (!agentId) continue;
-      const sessionId = typeof parsed.session_id === 'string'
-        ? parsed.session_id
-        : typeof parsed.sessionId === 'string'
-          ? parsed.sessionId
-          : '_default';
-      rows.push({
-        agentId,
-        sessionId,
-        ts: typeof parsed.ts === 'number' ? parsed.ts : undefined,
-        input: typeof parsed.input === 'number' && Number.isFinite(parsed.input) ? parsed.input : 0,
-        output: typeof parsed.output === 'number' && Number.isFinite(parsed.output) ? parsed.output : 0,
-        cacheRead: typeof parsed.cache_read === 'number' && Number.isFinite(parsed.cache_read)
-          ? parsed.cache_read
-          : typeof parsed.cacheRead === 'number' && Number.isFinite(parsed.cacheRead)
-            ? parsed.cacheRead
-            : 0,
-        cacheCreation: typeof parsed.cache_creation === 'number' && Number.isFinite(parsed.cache_creation)
-          ? parsed.cache_creation
-          : typeof parsed.cacheCreation === 'number' && Number.isFinite(parsed.cacheCreation)
-            ? parsed.cacheCreation
-            : 0,
-        model: typeof parsed.model === 'string' ? parsed.model : undefined,
-        usd: typeof parsed.usd === 'number' && Number.isFinite(parsed.usd) ? parsed.usd : 0
-      });
-    }
+    const fileRows = await readCostLedgerFileIncremental(file);
+    for (const r of fileRows) rows.push(r);
   }
   return rows;
 }
 
-export function computeHiveAnalytics(
+export async function computeHiveAnalytics(
   hive: HiveManager,
   telemetry: TelemetryCollector
-): HiveAnalyticsReport {
+): Promise<HiveAnalyticsReport> {
   const reg = hive.registry();
   const agents: Record<string, AnalyticsAgentMeta> = {};
 
@@ -128,7 +176,7 @@ export function computeHiveAnalytics(
   }
 
   const logEvents = (hive.logTail(2000) ?? []) as AnalyticsLogEvent[];
-  const costRows = readCostLedgerRows(hive.root());
+  const costRows = await readCostLedgerRows(hive.root());
 
   const snap = telemetry.snapshot();
   const liveUsage: Record<string, AnalyticsCostRow | null | undefined> = {};
