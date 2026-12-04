@@ -7658,5 +7658,16 @@
       "prompt": "Title card: the hero scene in assets/media/qwen4-35b-a3b/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "avengers-doomsday-rewatch-plan": {
+    "inline": {},
+    "title": "What to Watch Before Avengers: Doomsday, Planned With AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/avengers-doomsday-rewatch-plan/hero.png",
+      "alt": "Title card on white. Ink text reads What to Watch Before Avengers: Doomsday and A rewatch calendar, an opening week checklist and a recap plan, with two small chips reading In US cinemas Fri 18 Dec and 14 films in Marvel's guide, beside a lilac calendar with mint ticks and a yellow star on Fri 18 Dec.",
+      "prompt": "Title card: the hero scene in assets/media/avengers-doomsday-rewatch-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
