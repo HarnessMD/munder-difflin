@@ -24,6 +24,14 @@
     <summary>Lumo is a free AI chat from Proton, and you can start chatting with no account. The steps, which model to pick, what Proton keeps and the limits.</summary>
   </entry>
   <entry>
+    <title>Munder Difflin 0.6.2: A Quieter, Lighter Office</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-2/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-2/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.2 ends the avatar flicker and the background loop behind it, cuts idle CPU and memory, and shows one card per office message.</summary>
+  </entry>
+  <entry>
     <title>Ask AI about a web page with Brave Leo, no account needed</title>
     <link href="https://munderdiffl.in/blog/brave-leo-ai/" />
     <id>https://munderdiffl.in/blog/brave-leo-ai/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-27T00:00:00.000Z</published>
     <updated>2026-11-27T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Intel&#39;s free OpenVINO AI effects split a song into vocals and instruments inside Audacity. Which version to install, the steps, limits and fixes.</summary>
-  </entry>
-  <entry>
-    <title>Buzz: free, offline Whisper transcription for a long recording</title>
-    <link href="https://munderdiffl.in/blog/buzz-whisper-transcription/" />
-    <id>https://munderdiffl.in/blog/buzz-whisper-transcription/</id>
-    <published>2026-11-27T00:00:00.000Z</published>
-    <updated>2026-11-27T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Buzz is a free, open source app that turns audio and video into text on your own computer. Setup, model choice, speaker labels, limits and fixes.</summary>
   </entry>
 </feed>

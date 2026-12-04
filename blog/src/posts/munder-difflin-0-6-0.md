@@ -131,3 +131,5 @@ Download it, install it over your copy and sign in.
 4. On a Pro or Max plan of your own, **Pro setup** opens once by itself. Its four steps are **This computer** (confirm this computer for your Pro account), **Webhooks** (each webhook's fixed address), **Memory** (keep a cloud copy or not) and **AI tools** (connect your AI), then **Done**. Any step can wait: open it again from the You menu, **Pro setup**.
 
 New here? [Your first hour with Munder Difflin](/blog/your-first-hour-with-munder-difflin/) gets you to your first agent, and the last release was [0.5.10](/blog/munder-difflin-0-5-10/). The code is on [GitHub](https://github.com/HarnessMD/munder-difflin).
+
+Also on this blog: [Munder Difflin 0.6.2: A Quieter, Lighter Office](/blog/munder-difflin-0-6-2/), the fix release that ends the avatar flicker.
