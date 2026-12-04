@@ -55,7 +55,7 @@ import { setSharedDataDir, sharedDataDir, isFloorProcess } from './sharedData';
 import { claimFloorNumber, releaseFloorNumber, liveOfficeCount, officeLabel, windowTitle } from './floorNumber';
 import { pidAlive } from './floorLock';
 import { CircuitBreaker, type BreakerInput } from './breaker';
-import { CumulativeSampleGate, type AgentUsageSample, type UsageProvider } from './usage';
+import { CumulativeSampleGate, type UsageProvider } from './usage';
 import { MemoryManager } from './memory';
 import Database from 'better-sqlite3';
 import { removeCodexMemory } from './codexMemory';
@@ -106,6 +106,7 @@ import { adoptArchiveSide } from '../core/archiveSide';
 import { initCompletionWatcher } from './realtimeCompletionWatcher';
 import type { TaskCard, InboxMessage } from './realtimeCompletionWatcher';
 import { TelemetryCollector } from './telemetry';
+import { EngineUsageFeed } from './engineUsageFeed';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
 import { QwenUsageScheduler } from './qwenUsage';
@@ -776,10 +777,14 @@ const telemetry = new TelemetryCollector({
 // live OTel arrives. Codex, Antigravity and Qwen export no OTel and keep no Claude
 // transcript: their newest sample, read from their own session files
 // (codexUsage.ts, agyUsage.ts, qwenUsage.ts), waits in engineUsage and answers when telemetry
-// has nothing for that agent.
-const engineUsage = new Map<string, AgentUsageSample>();
+// has nothing for that agent. engineUsage also sends it to the windows (the Command Center
+// card's token count), where telemetry has nothing for that agent (engineUsageFeed.ts).
+const engineUsage = new EngineUsageFeed({
+  telemetryUsage: (agentId) => telemetry.getAgentUsage(agentId),
+  emit: (channel, payload) => { try { liveWebContents()?.send(channel, payload); } catch { /* window tore down */ } }
+});
 const usageProvider: UsageProvider = {
-  getAgentUsage: (agentId) => telemetry.getAgentUsage(agentId) ?? engineUsage.get(agentId) ?? null
+  getAgentUsage: (agentId) => engineUsage.getAgentUsage(agentId)
 };
 // Every provider's sample is cumulative, so an idle agent hands the beat the
 // same totals every 30 s. The liveness gate below only asks "is there a live
@@ -849,7 +854,7 @@ const codexUsage = new CodexUsageScheduler({
     if (!root || hive.registry().agents[agentId]?.provider !== 'codex') return null;
     return join(root, 'agents', agentId, '.codex');
   },
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); },
+  ingest: (sample) => engineUsage.ingest(sample),
   limits: (agentId, tail) => usageLimits.noteCodexSession(agentId, tail)
 });
 // An agy agent's tokens, from its conversation's transcript_full.jsonl
@@ -857,7 +862,7 @@ const codexUsage = new CodexUsageScheduler({
 // on the same hooks as Codex, the same way (AgyUsageScheduler).
 const agyUsage = new AgyUsageScheduler({
   isAgy: (agentId) => hive.registry().agents[agentId]?.provider === 'antigravity',
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
+  ingest: (sample) => engineUsage.ingest(sample)
 });
 // A Qwen agent's tokens, from the usage file Qwen Code writes per request
 // (<runtime dir>/usage/token-usage-<month>.jsonl), for the session its own
@@ -890,7 +895,7 @@ const qwenUsage = new QwenUsageScheduler({
     });
     return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
   },
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
+  ingest: (sample) => engineUsage.ingest(sample)
 });
 // HookServer needs BOTH: Oscar's control registry (HITL pause/gate/steer/halt via
 // hook returns) AND Jim's breaker (feed recordToolUse on each PostToolUse).
@@ -1516,7 +1521,7 @@ function teardownPty(id: string, reason: TeardownReason): void {
     try { breaker.forget(agentId); } catch { /* best-effort */ }
     // A replacement using this id needs a new usage counter, not the dead PTY's.
     try { telemetry.forgetAgent(agentId); } catch { /* best-effort */ }
-    engineUsage.delete(agentId);
+    engineUsage.forget(agentId);
     try { codexUsage.forget(agentId); } catch { /* best-effort */ }
     try { agyUsage.forget(agentId); } catch { /* best-effort */ }
     try { qwenUsage.forget(agentId); } catch { /* best-effort */ }
@@ -5791,7 +5796,7 @@ ipcMain.handle('history:search', (_evt, query: unknown, limit: unknown) =>
 
 ipcMain.handle('telemetry:usage', (_evt, agentId: unknown) => (typeof agentId === 'string' ? usageProvider.getAgentUsage(agentId) : null));
 ipcMain.handle('telemetry:spans', (_evt, agentId: unknown) => (typeof agentId === 'string' ? telemetry.getSpans(agentId) : []));
-ipcMain.handle('telemetry:snapshot', () => telemetry.snapshot());
+ipcMain.handle('telemetry:snapshot', () => engineUsage.snapshot(telemetry.snapshot()));
 ipcMain.handle('telemetry:usageLimits', (_evt, opts: unknown) =>
   usageLimits.read(opts && typeof opts === 'object' ? (opts as UsageLimitsReadOptions) : {}));
 

@@ -202,7 +202,7 @@ test('main reads a Qwen agent on the breaker beat and forgets it at teardown', (
   const beat = src.slice(src.indexOf('function runBreakerBeat'), src.indexOf('const sample = usageProvider.getAgentUsage(id);'));
   assert.match(beat, /a\.provider === 'qwen'\) void qwenUsage\.poll\(id\)/);
   assert.match(src, /qwenUsage\.forget\(agentId\)/);
-  assert.match(src, /new QwenUsageScheduler\(\{[\s\S]*?ingest: \(sample\) => \{ engineUsage\.set\(sample\.agentId, sample\); \}/);
+  assert.match(src, /new QwenUsageScheduler\(\{[\s\S]*?ingest: \(sample\) => engineUsage\.ingest\(sample\)/);
 });
 
 test('with the proxy live, its proxy- id never becomes a Qwen agent\'s resume key', async (t) => {
