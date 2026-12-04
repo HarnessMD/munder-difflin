@@ -41,3 +41,6 @@ docs/blog-preview-*/
 /resources/themes/*
 !/resources/themes/plain/
 /my-themes/
+.agents/
+data/
+electron.vite.config.*.mjs
