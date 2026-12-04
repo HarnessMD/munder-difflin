@@ -16,6 +16,30 @@
     <summary>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</summary>
   </entry>
   <entry>
+    <title>Agent Tools Today, 4 Dec 2026: Qwen4-35B-A3B and Gemini 4 Live</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-04/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-04/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 2 to 4 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>What to Watch Before Avengers: Doomsday, Planned With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/" />
+    <id>https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Avengers: Doomsday opens in US cinemas Friday 18 December 2026. A rewatch calendar for Marvel&#39;s 14 film guide, an opening week checklist and a recap plan.</summary>
+  </entry>
+  <entry>
+    <title>Personal Finance in Claude: What It Does and Who Gets It</title>
+    <link href="https://munderdiffl.in/blog/claude-personal-finance/" />
+    <id>https://munderdiffl.in/blog/claude-personal-finance/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Personal Finance in Claude reads your bank accounts through Plaid and answers money questions. In US beta on Pro, Max and Ultra. Checked 4 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>How to ask a private question with Lumo, Proton&#39;s free AI chat</title>
     <link href="https://munderdiffl.in/blog/lumo-ai/" />
     <id>https://munderdiffl.in/blog/lumo-ai/</id>
@@ -38,6 +62,14 @@
     <published>2026-12-04T00:00:00.000Z</published>
     <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
     <summary>Munder Difflin 0.6.3 fixes the Linux app that would not open on Ubuntu 24.04, Linux Mint 22 and Debian 13, and checks every Linux build before it ships.</summary>
+  </entry>
+  <entry>
+    <title>Qwen4-35B-A3B: Size, Licence and How to Run It Locally</title>
+    <link href="https://munderdiffl.in/blog/qwen4-35b-a3b/" />
+    <id>https://munderdiffl.in/blog/qwen4-35b-a3b/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Qwen4-35B-A3B is Qwen&#39;s open weights model: 35B total, 3B active, 1M context, Apache 2.0. Its size, Mac memory and how to run it, checked 4 Dec 2026.</summary>
   </entry>
   <entry>
     <title>Ask AI about a web page with Brave Leo, no account needed</title>
@@ -454,37 +486,5 @@
     <published>2026-11-28T00:00:00.000Z</published>
     <updated>2026-11-28T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>Giving Tuesday 2026 is Tuesday, 1 Dec. Check the charity on the IRS or Charity Commission register, keep receipts, and copy a giving plan and checklist.</summary>
-  </entry>
-  <entry>
-    <title>OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</title>
-    <link href="https://munderdiffl.in/blog/opusclip-alternatives/" />
-    <id>https://munderdiffl.in/blog/opusclip-alternatives/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Are Cursor Plugins? The Official List and How to Add One</title>
-    <link href="https://munderdiffl.in/blog/what-are-cursor-plugins/" />
-    <id>https://munderdiffl.in/blog/what-are-cursor-plugins/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Cursor plugins bundle rules, skills, agents, commands, MCP servers and hooks. The official repo&#39;s README lists 150. What is in the list and how to add one.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 27 Nov 2026: Workspace MCP Servers, Crush v0.103.0 and Browser Use 1.0.9</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-27/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-27/</id>
-    <published>2026-11-27T00:00:00.000Z</published>
-    <updated>2026-11-27T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 26 to 27 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>App Store Rejection Checklist: Catch It Before Review With AI</title>
-    <link href="https://munderdiffl.in/blog/app-store-rejection-checklist/" />
-    <id>https://munderdiffl.in/blog/app-store-rejection-checklist/</id>
-    <published>2026-11-27T00:00:00.000Z</published>
-    <updated>2026-11-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>An app store rejection checklist from the App Store Compliance Playbook: eight common causes, the Apple guideline or Play policy, the fix, and the scan to run.</summary>
   </entry>
 </feed>
