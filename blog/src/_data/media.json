@@ -7625,5 +7625,38 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "agent-tools-today-2026-12-04": {
+    "inline": {},
+    "title": "Agent Tools Today, 4 Dec 2026: Qwen4-35B-A3B and Gemini 4 Live",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-04/hero.png",
+      "alt": "Title card on white. Ink text reads Agent Tools Today and 4 Dec 2026, with two small chips reading Qwen4 35B A3B and Gemini 4 Live, beside a blue windmill tower with three lilac sails and a yellow hub.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-04/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-personal-finance": {
+    "inline": {},
+    "title": "Personal Finance in Claude: What It Does and Who Gets It",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-personal-finance/hero.png",
+      "alt": "Title card on white. Ink text reads Personal Finance in Claude and Ask Claude about your money, with two small chips reading Read only access and Pro, Max and Ultra, US only, beside a mint ledger with sky ticks.",
+      "prompt": "Title card: the hero scene in assets/media/claude-personal-finance/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "qwen4-35b-a3b": {
+    "inline": {},
+    "title": "Qwen4-35B-A3B: Size, Licence and How to Run It Locally",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/qwen4-35b-a3b/hero.png",
+      "alt": "Title card on white. Ink text reads Qwen4 35B A3B and Open weights under Apache 2.0, with two small chips reading 35B total, 3B active and 1M token context, beside a beehive where a few sky cells glow.",
+      "prompt": "Title card: the hero scene in assets/media/qwen4-35b-a3b/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

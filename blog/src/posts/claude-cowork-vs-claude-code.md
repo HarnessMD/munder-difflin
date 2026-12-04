@@ -80,7 +80,7 @@ Each reaches only what you allow, but the defaults differ. This table is our sel
 | Deleting | "Deleting anything needs your approval" | Not stated on the pages we opened |
 | First plan | Pro | Pro |
 
-The Claude Code rows come from its [permissions page](https://code.claude.com/docs/en/permissions) and [Chrome page](https://code.claude.com/docs/en/chrome). On folders, the Cowork product page is blunt: "You choose the folders and tools. Claude can't reach anything else."
+The Claude Code rows come from its [permissions page](https://code.claude.com/docs/en/permissions) and [Chrome page](https://code.claude.com/docs/en/chrome). On folders, the Cowork product page is blunt: "You choose the folders and tools. Claude can't reach anything else." Bank accounts linked in [Personal Finance in Claude](/blog/claude-personal-finance/) stay out of both, as Anthropic's [Help Center](https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude), read 4 Dec 2026, says "Claude can’t use your linked accounts in scheduled tasks, Cowork tasks, or Claude Code".
 
 <figure class="mg" data-scene="fence"><img src="/blog/assets/media/claude-cowork-vs-claude-code/fence.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A picket fence rises around three folders. A parcel slides in through the gate and lands inside, while a fourth folder outside the fence stays grey and untouched."><figcaption>Cowork works only in the folders and tools you choose, per Anthropic's product page, 6 Oct 2026.</figcaption></figure>
 
