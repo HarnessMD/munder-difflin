@@ -1,0 +1,330 @@
+/**
+ * Qwen Code token usage for the cost ledger, the dashboard and the breaker.
+ *
+ * A Qwen agent sends no hooks and no OTel, and its only other path, the proxy
+ * bridge, feeds the cost ledger alone (and Qwen skips the proxy when its own
+ * settings.json names a baseUrl). So a Qwen agent read as zero tokens
+ * everywhere. Qwen Code (0.29.3) writes one line per model request to
+ * `<runtime dir>/usage/token-usage-<YYYY-MM>.jsonl` (local month), with its
+ * sessionId, model, authType, inputTokens (cached ones included),
+ * outputTokens, cachedTokens, thoughtsTokens and totalTokens. This module sums
+ * one session's lines into the cumulative sample the beat takes.
+ *
+ * Which session is the agent's: each Qwen process writes
+ * `<runtime dir>/projects/<cwd slug>/chats/<sessionId>.runtime.json` with its
+ * own pid and start time. The one whose pid is the agent's terminal process
+ * (the pty spawns the CLI itself) and that started in this run is the agent's.
+ * Two agents in one folder have two pids, so neither is counted for the other.
+ * No such file yet: no sample.
+ *
+ * Tokens, as Qwen's own totals count them (its addRecordToTotals): input is
+ * inputTokens less cachedTokens, cacheRead is cachedTokens, and output is
+ * Qwen's outputTokenCount: totalTokens less inputTokens when that lies between
+ * outputTokens and outputTokens plus thoughtsTokens, else outputTokens, plus
+ * thoughtsTokens unless the auth type's output already holds them. So thoughts
+ * are never added twice, and the three add up to Qwen's totalTokens.
+ *
+ * Only requests from this process's start of the session on are counted: Qwen
+ * writes started_at again when a process resumes a session (/resume, or the
+ * app's Restart & Continue), and that session's earlier requests were counted
+ * by the run that made them.
+ *
+ * Read only, on the beat, async, one read per agent at a time. Only the bytes
+ * added since the last read are read. Every file is confined with realpath to
+ * the runtime dir, and opened so a pipe swapped in cannot hold the read.
+ */
+import { open, readdir, realpath, stat } from 'node:fs/promises';
+import { isAbsolute, join, relative } from 'node:path';
+import { READ_FLAGS, guardHolds } from '../core/guardedFile';
+
+export interface QwenUsageTotals {
+  input: number;
+  output: number;
+  cacheRead: number;
+  cacheCreation: number;
+  ts: number;
+}
+
+/** One Qwen usage snapshot, in the shape engineUsage takes. */
+export interface QwenUsageSample extends QwenUsageTotals {
+  agentId: string;
+  sessionId: string;
+  model: string;
+  usd: number;
+}
+
+/** What the reader needs to know about one live Qwen agent. */
+export interface QwenTarget {
+  /** Qwen's runtime dir for this agent's environment (resumeStore's qwen root). */
+  root: string;
+  /** The agent's terminal process id, which is the Qwen process. */
+  pid: number;
+  /** Epoch ms the terminal was spawned. */
+  startedAt: number;
+}
+
+const SESSION_RE = /^[0-9A-Za-z-]{8,64}$/;
+const RUNTIME_SUFFIX = '.runtime.json';
+/** A runtime file is written a moment after the spawn; this much clock slack either way. */
+const START_SLACK_MS = 5_000;
+/** A request is logged after the session's started_at; this much slack for rounding. */
+const SINCE_SLACK_MS = 1_000;
+const MAX_RUNTIME_BYTES = 64 * 1024;
+const READ_BLOCK_BYTES = 256 * 1024;
+/** A usage line is a few hundred bytes; a longer unfinished one is not a usage line. */
+const MAX_LINE_BYTES = 1024 * 1024;
+/** Auth types whose outputTokens already include the thoughts (qwen-code's outputIncludesThoughts). */
+const OUTPUT_HOLDS_THOUGHTS: ReadonlySet<string> = new Set(['openai', 'openai-responses', 'qwen-oauth', 'qwen-subscription']);
+
+function count(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && Number.isInteger(value) && value >= 0 ? value : 0;
+}
+
+/** Qwen's outputTokenCount: output with its thoughts, counted once. */
+export function qwenOutputTokens(input: number, output: number, thoughts: number, total: number, authType: string): number {
+  const derived = total - input;
+  if (total > 0 && derived >= output && derived <= output + thoughts) return derived;
+  return OUTPUT_HOLDS_THOUGHTS.has(authType) ? output : output + thoughts;
+}
+
+/** Add one usage line of `sessionId` made at or after `sinceMs` to `into`; its model when it was one, else null. */
+export function addQwenUsageLine(line: string, sessionId: string, into: QwenUsageTotals, sinceMs = 0): string | null {
+  // A cheap test first: most lines in a busy month are other sessions'.
+  if (!line.includes(sessionId)) return null;
+  let row: unknown;
+  try { row = JSON.parse(line); } catch { return null; }
+  if (!row || typeof row !== 'object') return null;
+  const r = row as Record<string, unknown>;
+  if (r.sessionId !== sessionId) return null;
+  const ts = typeof r.timestamp === 'string' ? Date.parse(r.timestamp) : NaN;
+  // Before this process took the session up: counted by the run that made it.
+  if (Number.isFinite(ts) && ts < sinceMs) return null;
+  const input = count(r.inputTokens);
+  const cached = Math.min(count(r.cachedTokens), input);
+  into.input += input - cached;
+  into.cacheRead += cached;
+  into.output += qwenOutputTokens(input, count(r.outputTokens), count(r.thoughtsTokens), count(r.totalTokens), String(r.authType));
+  if (Number.isFinite(ts)) into.ts = Math.max(into.ts, ts);
+  return typeof r.model === 'string' && r.model ? r.model : '';
+}
+
+/** The local months (YYYY-MM) a session that started at `fromMs` can have written to by `toMs`, one either side
+ *  for a clock or zone that differs from Qwen's. At most 14. */
+export function usageMonths(fromMs: number, toMs: number): string[] {
+  const from = new Date(fromMs);
+  let y = from.getFullYear();
+  let m = from.getMonth() - 1;
+  const to = new Date(toMs);
+  const endKey = to.getFullYear() * 12 + to.getMonth() + 1;
+  const out: string[] = [];
+  while (out.length < 14) {
+    if (m < 0) { m += 12; y -= 1; }
+    if (m > 11) { m -= 12; y += 1; }
+    if (y * 12 + m > endKey) break;
+    out.push(`${y}-${String(m + 1).padStart(2, '0')}`);
+    m += 1;
+  }
+  return out;
+}
+
+function isWithin(root: string, candidate: string): boolean {
+  const rel = relative(root, candidate);
+  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
+}
+
+async function listDir(dir: string): Promise<string[]> {
+  try { return await readdir(dir); } catch { return []; }
+}
+
+/** A small file under `root`, or null: confined, not a pipe, not over `max` bytes. */
+async function readSmall(root: string, file: string, max: number): Promise<string | null> {
+  try {
+    const resolved = await realpath(file);
+    if (!isWithin(root, resolved)) return null;
+    const fh = await open(resolved, READ_FLAGS);
+    try {
+      const st = await fh.stat();
+      if (!guardHolds(resolved, st) || st.size > max) return null;
+      const buf = Buffer.alloc(st.size);
+      const { bytesRead } = await fh.read(buf, 0, st.size, 0);
+      return buf.subarray(0, bytesRead).toString('utf8');
+    } finally {
+      await fh.close();
+    }
+  } catch {
+    return null;
+  }
+}
+
+/** Where one usage file was read to, for one agent. */
+interface FileState {
+  ino: number;
+  offset: number;
+  rest: string;
+  totals: QwenUsageTotals;
+  model: string;
+  any: boolean;
+}
+
+interface AgentState {
+  sessionId: string;
+  since: number;
+  files: Map<string, FileState>;
+}
+
+const zero = (): QwenUsageTotals => ({ input: 0, output: 0, cacheRead: 0, cacheCreation: 0, ts: 0 });
+
+export class QwenUsageReader {
+  private readonly agents = new Map<string, AgentState>();
+
+  constructor(private readonly now: () => number = Date.now) {}
+
+  /** The session the Qwen process `pid` started in this run, newest first; null when none is on disk yet. */
+  async sessionOf(target: QwenTarget): Promise<{ sessionId: string; startedAt: number } | null> {
+    let root: string;
+    try { root = await realpath(target.root); } catch { return null; }
+    let best: { sessionId: string; startedAt: number } | null = null;
+    for (const project of await listDir(join(root, 'projects'))) {
+      const chats = join(root, 'projects', project, 'chats');
+      for (const entry of await listDir(chats)) {
+        if (!entry.endsWith(RUNTIME_SUFFIX)) continue;
+        const file = join(chats, entry);
+        // Written when its process started: one older than this run is another process's.
+        try { if ((await stat(file)).mtimeMs < target.startedAt - START_SLACK_MS) continue; } catch { continue; }
+        const text = await readSmall(root, file, MAX_RUNTIME_BYTES);
+        if (!text) continue;
+        let rt: Record<string, unknown>;
+        try { rt = JSON.parse(text) as Record<string, unknown>; } catch { continue; }
+        const sid = rt.session_id;
+        const started = typeof rt.started_at === 'number' ? rt.started_at * 1000 : NaN;
+        if (rt.pid !== target.pid || typeof sid !== 'string' || !SESSION_RE.test(sid)) continue;
+        if (!Number.isFinite(started) || started < target.startedAt - START_SLACK_MS) continue;
+        if (!best || started > best.startedAt) best = { sessionId: sid, startedAt: started };
+      }
+    }
+    return best;
+  }
+
+  /** The agent's session totals and model, or null when it has no request on disk yet. */
+  async read(agentId: string, target: QwenTarget): Promise<{ sessionId: string; model: string; totals: QwenUsageTotals } | null> {
+    const session = await this.sessionOf(target);
+    if (!session) return null;
+    let root: string;
+    try { root = await realpath(target.root); } catch { return null; }
+    let agent = this.agents.get(agentId);
+    // A new session (a new process, /clear or /resume in this one) counts from zero, as its own sample.
+    const since = session.startedAt - SINCE_SLACK_MS;
+    if (!agent || agent.sessionId !== session.sessionId || agent.since !== since) agent = { sessionId: session.sessionId, since, files: new Map() };
+    const totals = zero();
+    let model = '';
+    let any = false;
+    for (const month of usageMonths(session.startedAt, this.now())) {
+      const state = await this.readFile(root, join(root, 'usage', `token-usage-${month}.jsonl`), session.sessionId, since, agent.files.get(month));
+      if (!state) { agent.files.delete(month); continue; }
+      agent.files.set(month, state);
+      if (!state.any) continue;
+      any = true;
+      totals.input += state.totals.input;
+      totals.output += state.totals.output;
+      totals.cacheRead += state.totals.cacheRead;
+      totals.ts = Math.max(totals.ts, state.totals.ts);
+      if (state.model) model = state.model;
+    }
+    this.agents.set(agentId, agent);
+    if (!any) return null;
+    return { sessionId: session.sessionId, model, totals: { ...totals, ts: totals.ts || this.now() } };
+  }
+
+  /** One month's file read on from `prior`; null when it is not there (or cannot be read). */
+  private async readFile(root: string, path: string, sessionId: string, since: number, prior: FileState | undefined): Promise<FileState | null> {
+    try {
+      const resolved = await realpath(path);
+      if (!isWithin(root, resolved)) return null;
+      const file = await open(resolved, READ_FLAGS);
+      try {
+        const opened = await file.stat();
+        if (!guardHolds(resolved, opened)) return null;
+        // A new file under the same name, or one that shrank: read it from the start.
+        let state: FileState = prior && prior.ino === opened.ino && opened.size >= prior.offset
+          ? { ...prior, totals: { ...prior.totals } }
+          : { ino: opened.ino, offset: 0, rest: '', totals: zero(), model: '', any: false };
+        while (state.offset < opened.size) {
+          const length = Math.min(READ_BLOCK_BYTES, opened.size - state.offset);
+          const block = Buffer.allocUnsafe(length);
+          const { bytesRead } = await file.read(block, 0, length, state.offset);
+          if (!bytesRead) break;
+          state.offset += bytesRead;
+          const lines = (state.rest + block.subarray(0, bytesRead).toString('utf8')).split('\n');
+          // The last piece may be a line Qwen is still writing: kept, and read whole next time.
+          state.rest = lines.pop() ?? '';
+          if (state.rest.length > MAX_LINE_BYTES) state.rest = '';
+          for (const line of lines) {
+            const model = addQwenUsageLine(line, sessionId, state.totals, since);
+            if (model === null) continue;
+            state.any = true;
+            if (model) state.model = model;
+          }
+        }
+        return state;
+      } finally {
+        await file.close();
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  forget(agentId: string): void {
+    this.agents.delete(agentId);
+  }
+}
+
+export interface QwenUsageSchedulerDeps {
+  /** The agent's Qwen runtime dir, pid and start, or null when it is not a live Qwen agent (or its dir cannot be told). */
+  target(agentId: string): QwenTarget | null;
+  /** Where a fresh snapshot goes (engineUsage). */
+  ingest(sample: QwenUsageSample): void;
+  /** The reader; tests hand in one of their own. */
+  reader?: Pick<QwenUsageReader, 'read' | 'forget'>;
+}
+
+/** Reads on the beat: one read per agent at a time, async, and a read that was in flight when the agent was
+ *  forgotten is dropped (the Codex and agy schedulers' epoch). No electron import. */
+export class QwenUsageScheduler {
+  private readonly busy = new Set<string>();
+  private readonly epochs = new Map<string, number>();
+  private readonly reader: Pick<QwenUsageReader, 'read' | 'forget'>;
+
+  constructor(private readonly deps: QwenUsageSchedulerDeps) {
+    this.reader = deps.reader ?? new QwenUsageReader();
+  }
+
+  /** Start a read for this agent unless one is running. Resolves when it is done; never rejects. */
+  poll(agentId: string): Promise<void> {
+    if (!agentId || this.busy.has(agentId)) return Promise.resolve();
+    const target = this.deps.target(agentId);
+    if (!target) return Promise.resolve();
+    this.busy.add(agentId);
+    const epoch = this.epochOf(agentId);
+    return (async () => {
+      try {
+        const usage = await this.reader.read(agentId, target);
+        // Forgotten while the read was in flight: this is the dead run's total.
+        if (!usage || this.epochOf(agentId) !== epoch) return;
+        this.deps.ingest({ agentId, sessionId: usage.sessionId, model: usage.model, usd: 0, ...usage.totals });
+      } catch { /* usage must never affect the beat */ } finally {
+        this.busy.delete(agentId);
+      }
+    })();
+  }
+
+  /** The agent's PTY is torn down: invalidate a read in flight and start the next run's count afresh. */
+  forget(agentId: string): void {
+    this.epochs.set(agentId, this.epochOf(agentId) + 1);
+    this.reader.forget(agentId);
+  }
+
+  private epochOf(agentId: string): number {
+    return this.epochs.get(agentId) ?? 0;
+  }
+}

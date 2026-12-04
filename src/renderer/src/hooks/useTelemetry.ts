@@ -70,6 +70,14 @@ interface Rate {
 
 const SPARK_LEN = 14;
 
+/** An agent's tokens/min since its first push. Never below 0: an engine's
+ *  sample (Codex, Antigravity, Qwen) is per session, so after /clear or
+ *  /resume its total starts again from zero, below the first push. */
+export function tokensPerMinute(r: Pick<Rate, 'firstTs' | 'firstTotal' | 'lastTs' | 'lastTotal'>): number {
+  const minutes = Math.max(1 / 60, (r.lastTs - r.firstTs) / 60000);
+  return Math.max(0, (r.lastTotal - r.firstTotal) / minutes);
+}
+
 export interface FleetTelemetry {
   samples: Record<string, AgentUsageSample>;
   /** sparkline series (token deltas between pushes), oldest→newest, per agent */
@@ -108,8 +116,7 @@ export function useFleetTelemetry(): FleetTelemetry {
         r.deltas = [...r.deltas, delta].slice(-SPARK_LEN);
         r.lastTs = s.ts;
         r.lastTotal = total;
-        const minutes = Math.max(1 / 60, (r.lastTs - r.firstTs) / 60000);
-        const perMin = (r.lastTotal - r.firstTotal) / minutes;
+        const perMin = tokensPerMinute(r);
         setSpark((prev) => ({ ...prev, [s.agentId]: r.deltas }));
         setRate((prev) => ({ ...prev, [s.agentId]: perMin }));
       }

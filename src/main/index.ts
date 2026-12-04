@@ -55,7 +55,7 @@ import { setSharedDataDir, sharedDataDir, isFloorProcess } from './sharedData';
 import { claimFloorNumber, releaseFloorNumber, liveOfficeCount, officeLabel, windowTitle } from './floorNumber';
 import { pidAlive } from './floorLock';
 import { CircuitBreaker, type BreakerInput } from './breaker';
-import { CumulativeSampleGate, type AgentUsageSample, type UsageProvider } from './usage';
+import { CumulativeSampleGate, type UsageProvider } from './usage';
 import { MemoryManager } from './memory';
 import Database from 'better-sqlite3';
 import { removeCodexMemory } from './codexMemory';
@@ -106,8 +106,11 @@ import { adoptArchiveSide } from '../core/archiveSide';
 import { initCompletionWatcher } from './realtimeCompletionWatcher';
 import type { TaskCard, InboxMessage } from './realtimeCompletionWatcher';
 import { TelemetryCollector } from './telemetry';
+import { EngineUsageFeed } from './engineUsageFeed';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
+import { QwenUsageScheduler } from './qwenUsage';
+import { providerSessionStore } from '../shared/resumeStore';
 import { UsageLimits, engineEnv } from './usageLimits';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
@@ -771,13 +774,17 @@ const telemetry = new TelemetryCollector({
 // IS the provider, replacing Lane A's interim StubUsageProvider. Same
 // getAgentUsage(agentId) pull seam, so the breaker + cost ledger consumers are
 // untouched; telemetry has a transcript fallback built in, so it works before any
-// live OTel arrives. Codex and Antigravity export no OTel and keep no Claude
+// live OTel arrives. Codex, Antigravity and Qwen export no OTel and keep no Claude
 // transcript: their newest sample, read from their own session files
-// (codexUsage.ts, agyUsage.ts), waits in engineUsage and answers when telemetry
-// has nothing for that agent.
-const engineUsage = new Map<string, AgentUsageSample>();
+// (codexUsage.ts, agyUsage.ts, qwenUsage.ts), waits in engineUsage and answers when telemetry
+// has nothing for that agent. engineUsage also sends it to the windows (the Command Center
+// card's token count), where telemetry has nothing for that agent (engineUsageFeed.ts).
+const engineUsage = new EngineUsageFeed({
+  telemetryUsage: (agentId) => telemetry.getAgentUsage(agentId),
+  emit: (channel, payload) => { try { liveWebContents()?.send(channel, payload); } catch { /* window tore down */ } }
+});
 const usageProvider: UsageProvider = {
-  getAgentUsage: (agentId) => telemetry.getAgentUsage(agentId) ?? engineUsage.get(agentId) ?? null
+  getAgentUsage: (agentId) => engineUsage.getAgentUsage(agentId)
 };
 // Every provider's sample is cumulative, so an idle agent hands the beat the
 // same totals every 30 s. The liveness gate below only asks "is there a live
@@ -847,7 +854,7 @@ const codexUsage = new CodexUsageScheduler({
     if (!root || hive.registry().agents[agentId]?.provider !== 'codex') return null;
     return join(root, 'agents', agentId, '.codex');
   },
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); },
+  ingest: (sample) => engineUsage.ingest(sample),
   limits: (agentId, tail) => usageLimits.noteCodexSession(agentId, tail)
 });
 // An agy agent's tokens, from its conversation's transcript_full.jsonl
@@ -855,7 +862,40 @@ const codexUsage = new CodexUsageScheduler({
 // on the same hooks as Codex, the same way (AgyUsageScheduler).
 const agyUsage = new AgyUsageScheduler({
   isAgy: (agentId) => hive.registry().agents[agentId]?.provider === 'antigravity',
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
+  ingest: (sample) => engineUsage.ingest(sample)
+});
+// A Qwen agent's tokens, from the usage file Qwen Code writes per request
+// (<runtime dir>/usage/token-usage-<month>.jsonl), for the session its own
+// process started. Qwen sends no hooks, so it is read on the breaker beat
+// (QwenUsageScheduler). Its runtime dir is the one the resume check reads
+// (resumeStore.ts): none when a runtimeOutputDir in its settings moves it.
+// Qwen's settings files are read for the runtime dir on every beat: read again only when one changes.
+const qwenSettingsCache = new Map<string, { mtimeMs: number; text: string | null }>();
+function readQwenSettings(file: string): string | null {
+  let mtimeMs: number;
+  try { mtimeMs = statSync(file).mtimeMs; } catch { qwenSettingsCache.delete(file); return null; }
+  const hit = qwenSettingsCache.get(file);
+  if (hit && hit.mtimeMs === mtimeMs) return hit.text;
+  let text: string | null;
+  try { text = readFileSync(file, 'utf8'); } catch { text = null; }
+  qwenSettingsCache.set(file, { mtimeMs, text });
+  return text;
+}
+const qwenUsage = new QwenUsageScheduler({
+  target: (agentId) => {
+    const a = hive.registry().agents[agentId];
+    const ptyId = a?.provider === 'qwen' ? ptyForAgent(agentId) : undefined;
+    const info = ptyId ? ptyManager.info(ptyId) : null;
+    if (!a || !info) return null;
+    const store = providerSessionStore('qwen', {
+      env: ptyManager.childEnv(),
+      home: homedir(),
+      cwd: a.cwd,
+      readText: readQwenSettings
+    });
+    return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
+  },
+  ingest: (sample) => engineUsage.ingest(sample)
 });
 // HookServer needs BOTH: Oscar's control registry (HITL pause/gate/steer/halt via
 // hook returns) AND Jim's breaker (feed recordToolUse on each PostToolUse).
@@ -1481,9 +1521,10 @@ function teardownPty(id: string, reason: TeardownReason): void {
     try { breaker.forget(agentId); } catch { /* best-effort */ }
     // A replacement using this id needs a new usage counter, not the dead PTY's.
     try { telemetry.forgetAgent(agentId); } catch { /* best-effort */ }
-    engineUsage.delete(agentId);
+    engineUsage.forget(agentId);
     try { codexUsage.forget(agentId); } catch { /* best-effort */ }
     try { agyUsage.forget(agentId); } catch { /* best-effort */ }
+    try { qwenUsage.forget(agentId); } catch { /* best-effort */ }
     // And the live count guard: the next run of this id starts fresh (liveCount.ts).
     try { liveCount.forget(agentId); } catch { /* best-effort */ }
     // Same reason, for the ledger gate: a respawned agent's first sample
@@ -2570,6 +2611,9 @@ function runBreakerBeat(progressWindowMs: number): void {
     // (ptyToAgent is set at spawn), so their breaker behavior is unchanged.
     if (a.isAssistant) continue;
     if (id !== reg.godId && !ptyForAgent(id)) continue;
+    // Qwen has no hooks to time a read: its usage file is read here, and the
+    // sample it finds answers from the next beat on.
+    if (a.provider === 'qwen') void qwenUsage.poll(id);
     const sample = usageProvider.getAgentUsage(id);
     // #56: only append a ledger row for a LIVE session sample. A dead/orphaned
     // agent with a frozen transcript still yields a sample via the transcript
@@ -5752,7 +5796,7 @@ ipcMain.handle('history:search', (_evt, query: unknown, limit: unknown) =>
 
 ipcMain.handle('telemetry:usage', (_evt, agentId: unknown) => (typeof agentId === 'string' ? usageProvider.getAgentUsage(agentId) : null));
 ipcMain.handle('telemetry:spans', (_evt, agentId: unknown) => (typeof agentId === 'string' ? telemetry.getSpans(agentId) : []));
-ipcMain.handle('telemetry:snapshot', () => telemetry.snapshot());
+ipcMain.handle('telemetry:snapshot', () => engineUsage.snapshot(telemetry.snapshot()));
 ipcMain.handle('telemetry:usageLimits', (_evt, opts: unknown) =>
   usageLimits.read(opts && typeof opts === 'object' ? (opts as UsageLimitsReadOptions) : {}));
 
