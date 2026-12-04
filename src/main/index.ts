@@ -108,6 +108,8 @@ import type { TaskCard, InboxMessage } from './realtimeCompletionWatcher';
 import { TelemetryCollector } from './telemetry';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
+import { QwenUsageScheduler } from './qwenUsage';
+import { providerSessionStore } from '../shared/resumeStore';
 import { UsageLimits, engineEnv } from './usageLimits';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
@@ -771,9 +773,9 @@ const telemetry = new TelemetryCollector({
 // IS the provider, replacing Lane A's interim StubUsageProvider. Same
 // getAgentUsage(agentId) pull seam, so the breaker + cost ledger consumers are
 // untouched; telemetry has a transcript fallback built in, so it works before any
-// live OTel arrives. Codex and Antigravity export no OTel and keep no Claude
+// live OTel arrives. Codex, Antigravity and Qwen export no OTel and keep no Claude
 // transcript: their newest sample, read from their own session files
-// (codexUsage.ts, agyUsage.ts), waits in engineUsage and answers when telemetry
+// (codexUsage.ts, agyUsage.ts, qwenUsage.ts), waits in engineUsage and answers when telemetry
 // has nothing for that agent.
 const engineUsage = new Map<string, AgentUsageSample>();
 const usageProvider: UsageProvider = {
@@ -855,6 +857,27 @@ const codexUsage = new CodexUsageScheduler({
 // on the same hooks as Codex, the same way (AgyUsageScheduler).
 const agyUsage = new AgyUsageScheduler({
   isAgy: (agentId) => hive.registry().agents[agentId]?.provider === 'antigravity',
+  ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
+});
+// A Qwen agent's tokens, from the usage file Qwen Code writes per request
+// (<runtime dir>/usage/token-usage-<month>.jsonl), for the session its own
+// process started. Qwen sends no hooks, so it is read on the breaker beat
+// (QwenUsageScheduler). Its runtime dir is the one the resume check reads
+// (resumeStore.ts): none when a runtimeOutputDir in its settings moves it.
+const qwenUsage = new QwenUsageScheduler({
+  target: (agentId) => {
+    const a = hive.registry().agents[agentId];
+    const ptyId = a?.provider === 'qwen' ? ptyForAgent(agentId) : undefined;
+    const info = ptyId ? ptyManager.info(ptyId) : null;
+    if (!a || !info) return null;
+    const store = providerSessionStore('qwen', {
+      env: ptyManager.childEnv(),
+      home: homedir(),
+      cwd: a.cwd,
+      readText: (f) => { try { return readFileSync(f, 'utf8'); } catch { return null; } }
+    });
+    return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
+  },
   ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
 });
 // HookServer needs BOTH: Oscar's control registry (HITL pause/gate/steer/halt via
@@ -1484,6 +1507,7 @@ function teardownPty(id: string, reason: TeardownReason): void {
     engineUsage.delete(agentId);
     try { codexUsage.forget(agentId); } catch { /* best-effort */ }
     try { agyUsage.forget(agentId); } catch { /* best-effort */ }
+    try { qwenUsage.forget(agentId); } catch { /* best-effort */ }
     // And the live count guard: the next run of this id starts fresh (liveCount.ts).
     try { liveCount.forget(agentId); } catch { /* best-effort */ }
     // Same reason, for the ledger gate: a respawned agent's first sample
@@ -2570,6 +2594,9 @@ function runBreakerBeat(progressWindowMs: number): void {
     // (ptyToAgent is set at spawn), so their breaker behavior is unchanged.
     if (a.isAssistant) continue;
     if (id !== reg.godId && !ptyForAgent(id)) continue;
+    // Qwen has no hooks to time a read: its usage file is read here, and the
+    // sample it finds answers from the next beat on.
+    if (a.provider === 'qwen') void qwenUsage.poll(id);
     const sample = usageProvider.getAgentUsage(id);
     // #56: only append a ledger row for a LIVE session sample. A dead/orphaned
     // agent with a frozen transcript still yields a sample via the transcript
