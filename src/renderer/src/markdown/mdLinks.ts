@@ -58,10 +58,6 @@ function hasScheme(href: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/i.test(href);
 }
 
-export function isRelativeMd(href: string): boolean {
-  return !hasScheme(href) && /\.(md|markdown)(#.*)?$/i.test(href);
-}
-
 /** Raw path STRUCTURE — handed to `resolveRel` as-is, never decoded. */
 function isStructuralSegment(encodedSegment: string): boolean {
   return encodedSegment === '' || encodedSegment === '.' || encodedSegment === '..';
@@ -124,16 +120,26 @@ function resolveDecodedRel(baseRel: string | undefined, decoded: { rooted: boole
   return resolveRel(decoded.rooted ? undefined : baseRel, decoded.segments.join('/'));
 }
 
+/** A file NAME (already decoded, no URL suffix) that opens as markdown. */
+const MARKDOWN_FILE_NAME = /\.(md|markdown)$/i;
+
 /**
  * Workspace-relative path for a relative markdown link, or null when it is not
  * one the host should open. Decodes exactly like images do, so
  * `[x](<my notes.md>)` opens `my notes.md` rather than a literal
  * `my%20notes.md`.
+ *
+ * The `.md` check is made on the DECODED last segment, the same name that will
+ * be opened, as `resolveLocalImageSource` does for images. Checking the raw href
+ * instead let `secrets.env?.md` pass as markdown and then open `secrets.env`,
+ * because the decoder cuts the URL suffix at the first literal `?` or `#`.
  */
 export function resolveMdLinkRel(baseRel: string | undefined, href: string): string | null {
-  if (!isRelativeMd(href)) return null;
+  if (typeof href !== 'string' || hasScheme(href)) return null;
   const decoded = decodeHrefPath(href);
   if (!decoded.ok) return null;
+  const fileName = decoded.segments[decoded.segments.length - 1] ?? '';
+  if (!MARKDOWN_FILE_NAME.test(fileName)) return null;
   return resolveDecodedRel(baseRel, decoded) || null;
 }
 

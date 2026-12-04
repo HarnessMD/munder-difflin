@@ -269,6 +269,20 @@ test('relative markdown links decode the same way images do', () => {
   assert.equal(resolveMdLinkRel(base, 'shot.png'), null, 'only markdown files open as markdown');
 });
 
+test('a markdown link is judged by the file it would OPEN, not by how its href ends', () => {
+  // The extension check and the opened path must look at the same string. A
+  // literal `?` or `#` starts the URL suffix, so `.md` after it names nothing.
+  const base = 'docs/report.md';
+  assert.equal(resolveMdLinkRel(base, 'secrets.env?.md'), null, 'a `?.md` suffix must not open secrets.env');
+  assert.equal(resolveMdLinkRel(base, 'secrets.env#.md'), null, 'a `#.md` fragment must not open secrets.env');
+  assert.equal(resolveMdLinkRel(base, 'what?-notes.md'), null, 'the path is `what`, which is not markdown');
+  assert.equal(resolveMdLinkRel(base, 'what%3F-notes.md'), 'docs/what?-notes.md', 'an encoded `?` is file-name data');
+  assert.equal(resolveMdLinkRel(base, 'notes.md?v=2'), 'docs/notes.md', 'a query after a real .md is dropped, as for images');
+  assert.equal(resolveMdLinkRel(base, 'NOTES.MARKDOWN'), 'docs/NOTES.MARKDOWN');
+  assert.equal(resolveMdLinkRel(base, '#intro'), null, 'an anchor into the same document stays inert');
+  assert.equal(resolveMdLinkRel(base, 'mailto:a@b.md'), null);
+});
+
 // ─── the binary read itself ─────────────────────────────────────────────────
 
 /** A 1×1 PNG — a real file with a null byte in its header, i.e. exactly what the
