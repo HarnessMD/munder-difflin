@@ -7603,5 +7603,27 @@
       "prompt": "Title card: the hero scene in assets/media/adobe-scan-straighten-page/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "munder-difflin-0-6-2": {
+    "title": "Munder Difflin 0.6.2: A Quieter, Lighter Office",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-2/hero.png",
+      "alt": "Title card on white. A pill reading Release, the title Munder Difflin 0.6.2, the line A quieter, lighter office and a 4 Dec 2026 line. Beside it, a long lilac bar marked 0.6.1 above a short mint bar marked 0.6.2, and three smiling avatar circles, yellow, sky and lilac, side by side on a blue desk.",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-0-6-2/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "munder-difflin-0-6-3": {
+    "title": "Munder Difflin 0.6.3: The Linux App Opens Again",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-3/hero.png",
+      "alt": "Title card on white. A pill reading Release, the title Munder Difflin 0.6.3, the line The Linux app opens again and a 4 Dec 2026 line. Beside it, an app window with a big mint check mark, above a sky pill reading Ubuntu 24.04.",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-0-6-3/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }
