@@ -7625,5 +7625,71 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "agent-tools-today-2026-12-04": {
+    "inline": {},
+    "title": "Agent Tools Today, 4 Dec 2026: Qwen4-35B-A3B and Gemini 4 Live",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-04/hero.png",
+      "alt": "Title card on white. Ink text reads Agent Tools Today and 4 Dec 2026, with two small chips reading Qwen4 35B A3B and Gemini 4 Live, beside a blue windmill tower with three lilac sails and a yellow hub.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-04/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-personal-finance": {
+    "inline": {},
+    "title": "Personal Finance in Claude: What It Does and Who Gets It",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-personal-finance/hero.png",
+      "alt": "Title card on white. Ink text reads Personal Finance in Claude and Ask Claude about your money, with two small chips reading Read only access and Pro, Max and Ultra, US only, beside a mint ledger with sky ticks.",
+      "prompt": "Title card: the hero scene in assets/media/claude-personal-finance/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "qwen4-35b-a3b": {
+    "inline": {},
+    "title": "Qwen4-35B-A3B: Size, Licence and How to Run It Locally",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/qwen4-35b-a3b/hero.png",
+      "alt": "Title card on white. Ink text reads Qwen4 35B A3B and Open weights under Apache 2.0, with two small chips reading 35B total, 3B active and 1M token context, beside a beehive where a few sky cells glow.",
+      "prompt": "Title card: the hero scene in assets/media/qwen4-35b-a3b/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "avengers-doomsday-rewatch-plan": {
+    "inline": {},
+    "title": "What to Watch Before Avengers: Doomsday, Planned With AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/avengers-doomsday-rewatch-plan/hero.png",
+      "alt": "Title card on white. Ink text reads What to Watch Before Avengers: Doomsday and A rewatch calendar, an opening week checklist and a recap plan, with two small chips reading In US cinemas Fri 18 Dec and 14 films in Marvel's guide, beside a lilac calendar with mint ticks and a yellow star on Fri 18 Dec.",
+      "prompt": "Title card: the hero scene in assets/media/avengers-doomsday-rewatch-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "image-wand-apple-notes": {
+    "inline": {},
+    "title": "How to turn a rough sketch into a picture with Image Wand in Notes",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/image-wand-apple-notes/hero.png",
+      "alt": "Title card on white. Ink text reads Image Wand in Notes and Turn a sketch into a picture, with two small chips reading iOS 27 or later and Usage limits may apply, beside a soft white sketchbook page holding a framed yellow picture.",
+      "prompt": "Title card: the hero scene in assets/media/image-wand-apple-notes/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "lm-studio-chat-with-pdf": {
+    "inline": {},
+    "title": "How to ask questions about a PDF on your own computer with LM Studio",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/lm-studio-chat-with-pdf/hero.png",
+      "alt": "Title card on white. Ink text reads LM Studio and Download one model while online, drag the PDF into a chat and ask., with two small chips reading 16GB+ RAM recommended and .docx, .pdf, .txt, beside a lilac folder marked .pdf with a sky answer card rising.",
+      "prompt": "Title card: the hero scene in assets/media/lm-studio-chat-with-pdf/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
