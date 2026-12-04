@@ -864,6 +864,18 @@ const agyUsage = new AgyUsageScheduler({
 // process started. Qwen sends no hooks, so it is read on the breaker beat
 // (QwenUsageScheduler). Its runtime dir is the one the resume check reads
 // (resumeStore.ts): none when a runtimeOutputDir in its settings moves it.
+// Qwen's settings files are read for the runtime dir on every beat: read again only when one changes.
+const qwenSettingsCache = new Map<string, { mtimeMs: number; text: string | null }>();
+function readQwenSettings(file: string): string | null {
+  let mtimeMs: number;
+  try { mtimeMs = statSync(file).mtimeMs; } catch { qwenSettingsCache.delete(file); return null; }
+  const hit = qwenSettingsCache.get(file);
+  if (hit && hit.mtimeMs === mtimeMs) return hit.text;
+  let text: string | null;
+  try { text = readFileSync(file, 'utf8'); } catch { text = null; }
+  qwenSettingsCache.set(file, { mtimeMs, text });
+  return text;
+}
 const qwenUsage = new QwenUsageScheduler({
   target: (agentId) => {
     const a = hive.registry().agents[agentId];
@@ -874,7 +886,7 @@ const qwenUsage = new QwenUsageScheduler({
       env: ptyManager.childEnv(),
       home: homedir(),
       cwd: a.cwd,
-      readText: (f) => { try { return readFileSync(f, 'utf8'); } catch { return null; } }
+      readText: readQwenSettings
     });
     return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
   },

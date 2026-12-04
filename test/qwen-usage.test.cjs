@@ -34,7 +34,7 @@ function runtime(root, sid, pid, startedAtMs, project = '-work-app') {
 /** One usage line, as Qwen Code 0.29.3 writes it. */
 function line(sid, input, output, cached, extra = {}) {
   return JSON.stringify({
-    schemaVersion: 1, id: 'x', timestamp: '2026-12-03T15:36:04.454Z', localDate: '2026-12-03', localMonth: '2026-12',
+    schemaVersion: 1, id: 'x', timestamp: new Date().toISOString(), localDate: '2026-12-03', localMonth: '2026-12',
     sessionId: sid, model: 'inkling-2-mini:latest', authType: 'openai-responses', source: 'main',
     inputTokens: input, outputTokens: output, cachedTokens: cached, thoughtsTokens: 0, totalTokens: input + output, apiDurationMs: 1,
     ...extra
@@ -125,14 +125,39 @@ test('a session that runs across a month end is summed from both months\' files'
   assert.deepEqual(usageMonths(start, now), ['2026-10', '2026-11', '2026-12', '2027-01']);
 });
 
-test('thoughts: added to output only where Qwen\'s output does not already hold them', () => {
-  const into = { input: 0, output: 0, cacheRead: 0, cacheCreation: 0, ts: 0 };
-  addQwenUsageLine(line(SID_A, 10, 5, 0, { thoughtsTokens: 7, authType: 'openai-responses' }), SID_A, into);
-  assert.equal(into.output, 5);
-  addQwenUsageLine(line(SID_A, 10, 5, 0, { thoughtsTokens: 7, authType: 'gemini' }), SID_A, into);
-  assert.equal(into.output, 17);
-  assert.equal(addQwenUsageLine('{not json', SID_A, into), null);
-  assert.equal(addQwenUsageLine(line(SID_B, 1, 1, 0), SID_A, into), null);
+test('thoughts: Qwen\'s own output count, so they are never added twice', () => {
+  const into = () => ({ input: 0, output: 0, cacheRead: 0, cacheCreation: 0, ts: 0 });
+  // Total says the output already holds the thoughts, whatever the auth type: not added again.
+  const a = into();
+  addQwenUsageLine(line(SID_A, 10, 12, 0, { thoughtsTokens: 7, authType: 'some-new-auth', totalTokens: 22 }), SID_A, a);
+  assert.equal(a.output, 12);
+  // Total says they come on top: added once.
+  const b = into();
+  addQwenUsageLine(line(SID_A, 10, 5, 0, { thoughtsTokens: 7, authType: 'gemini', totalTokens: 22 }), SID_A, b);
+  assert.equal(b.output, 12);
+  assert.equal(b.input + b.output + b.cacheRead, 22, 'adds up to totalTokens');
+  // No usable total: the auth type decides, as in Qwen.
+  const c = into();
+  addQwenUsageLine(line(SID_A, 10, 5, 0, { thoughtsTokens: 7, authType: 'openai-responses', totalTokens: 0 }), SID_A, c);
+  assert.equal(c.output, 5);
+  const d = into();
+  addQwenUsageLine(line(SID_A, 10, 5, 0, { thoughtsTokens: 7, authType: 'gemini', totalTokens: 0 }), SID_A, d);
+  assert.equal(d.output, 12);
+  assert.equal(addQwenUsageLine('{not json', SID_A, d), null);
+  assert.equal(addQwenUsageLine(line(SID_B, 1, 1, 0), SID_A, d), null);
+});
+
+test('a resumed session counts only what this process sent, not the session\'s earlier requests', async () => {
+  const root = home();
+  const start = NOW - 60_000;
+  // Qwen writes started_at again when it resumes a session: the runtime file says "from now".
+  runtime(root, SID_A, 4242, start + 2_000);
+  const before = new Date(NOW - 7 * 86_400_000).toISOString();
+  const after = new Date(start + 30_000).toISOString();
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 2_000_000, 9_000, 0, { timestamp: before }) + line(SID_A, 300, 30, 0, { timestamp: after }));
+  const got = await new QwenUsageReader(() => NOW).read('andy', { root, pid: 4242, startedAt: start });
+  assert.equal(got.totals.input, 300);
+  assert.equal(got.totals.output, 30);
 });
 
 test('a new session in the same process counts from zero as its own sample', async () => {
@@ -178,4 +203,27 @@ test('main reads a Qwen agent on the breaker beat and forgets it at teardown', (
   assert.match(beat, /a\.provider === 'qwen'\) void qwenUsage\.poll\(id\)/);
   assert.match(src, /qwenUsage\.forget\(agentId\)/);
   assert.match(src, /new QwenUsageScheduler\(\{[\s\S]*?ingest: \(sample\) => \{ engineUsage\.set\(sample\.agentId, sample\); \}/);
+});
+
+test('with the proxy live, its proxy- id never becomes a Qwen agent\'s resume key', async (t) => {
+  const { HiveManager } = loadTs('src/main/hive.ts');
+  const { sessionIdFits } = loadTs('src/shared/resumeStore.ts');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qwen-proxy-key-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const hive = new HiveManager(() => dir);
+  // A Qwen agent gets its proxy sidecar here: the proxy is live, as in the default setup.
+  t.after(() => hive.stopAllProxyBridges());
+  await hive.ensureAgent({ id: 'q1', name: 'Q', provider: 'qwen', cwd: dir });
+  const PROXY = 'proxy-q1-0123456789ab';
+  const sessions = () => fs.readFileSync(path.join(dir, 'hive', 'log.jsonl'), 'utf8').split('\n').filter((l) => l.includes('"kind":"session"')).length;
+  // The beat records Qwen's own id; the proxy's hooks (CostSample, PostToolUse, Stop) keep stamping theirs.
+  for (let i = 0; i < 3; i += 1) {
+    hive.recordSession('q1', SID_A);
+    hive.recordSession('q1', PROXY);
+  }
+  assert.equal(hive.registry().agents.q1.sessionId, SID_A);
+  assert.equal(sessions(), 1, 'registry.json written once, not on every flip');
+  assert.equal(sessionIdFits('qwen', PROXY), false);
+  assert.equal(sessionIdFits('qwen', SID_A), true);
+  assert.equal(sessionIdFits('crush', PROXY), true, 'other engines unchanged');
 });

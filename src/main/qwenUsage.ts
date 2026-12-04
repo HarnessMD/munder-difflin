@@ -19,9 +19,15 @@
  *
  * Tokens, as Qwen's own totals count them (its addRecordToTotals): input is
  * inputTokens less cachedTokens, cacheRead is cachedTokens, and output is
- * outputTokens plus thoughtsTokens, except for the auth types whose output
- * already holds the thoughts (Qwen's outputIncludesThoughts). The three add up
- * to Qwen's totalTokens.
+ * Qwen's outputTokenCount: totalTokens less inputTokens when that lies between
+ * outputTokens and outputTokens plus thoughtsTokens, else outputTokens, plus
+ * thoughtsTokens unless the auth type's output already holds them. So thoughts
+ * are never added twice, and the three add up to Qwen's totalTokens.
+ *
+ * Only requests from this process's start of the session on are counted: Qwen
+ * writes started_at again when a process resumes a session (/resume, or the
+ * app's Restart & Continue), and that session's earlier requests were counted
+ * by the run that made them.
  *
  * Read only, on the beat, async, one read per agent at a time. Only the bytes
  * added since the last read are read. Every file is confined with realpath to
@@ -61,6 +67,8 @@ const SESSION_RE = /^[0-9A-Za-z-]{8,64}$/;
 const RUNTIME_SUFFIX = '.runtime.json';
 /** A runtime file is written a moment after the spawn; this much clock slack either way. */
 const START_SLACK_MS = 5_000;
+/** A request is logged after the session's started_at; this much slack for rounding. */
+const SINCE_SLACK_MS = 1_000;
 const MAX_RUNTIME_BYTES = 64 * 1024;
 const READ_BLOCK_BYTES = 256 * 1024;
 /** A usage line is a few hundred bytes; a longer unfinished one is not a usage line. */
@@ -72,8 +80,15 @@ function count(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value) && Number.isInteger(value) && value >= 0 ? value : 0;
 }
 
-/** Add one usage line of `sessionId` to `into`; its model when it was one, else null. */
-export function addQwenUsageLine(line: string, sessionId: string, into: QwenUsageTotals): string | null {
+/** Qwen's outputTokenCount: output with its thoughts, counted once. */
+export function qwenOutputTokens(input: number, output: number, thoughts: number, total: number, authType: string): number {
+  const derived = total - input;
+  if (total > 0 && derived >= output && derived <= output + thoughts) return derived;
+  return OUTPUT_HOLDS_THOUGHTS.has(authType) ? output : output + thoughts;
+}
+
+/** Add one usage line of `sessionId` made at or after `sinceMs` to `into`; its model when it was one, else null. */
+export function addQwenUsageLine(line: string, sessionId: string, into: QwenUsageTotals, sinceMs = 0): string | null {
   // A cheap test first: most lines in a busy month are other sessions'.
   if (!line.includes(sessionId)) return null;
   let row: unknown;
@@ -81,12 +96,14 @@ export function addQwenUsageLine(line: string, sessionId: string, into: QwenUsag
   if (!row || typeof row !== 'object') return null;
   const r = row as Record<string, unknown>;
   if (r.sessionId !== sessionId) return null;
+  const ts = typeof r.timestamp === 'string' ? Date.parse(r.timestamp) : NaN;
+  // Before this process took the session up: counted by the run that made it.
+  if (Number.isFinite(ts) && ts < sinceMs) return null;
   const input = count(r.inputTokens);
   const cached = Math.min(count(r.cachedTokens), input);
   into.input += input - cached;
   into.cacheRead += cached;
-  into.output += count(r.outputTokens) + (OUTPUT_HOLDS_THOUGHTS.has(String(r.authType)) ? 0 : count(r.thoughtsTokens));
-  const ts = typeof r.timestamp === 'string' ? Date.parse(r.timestamp) : NaN;
+  into.output += qwenOutputTokens(input, count(r.outputTokens), count(r.thoughtsTokens), count(r.totalTokens), String(r.authType));
   if (Number.isFinite(ts)) into.ts = Math.max(into.ts, ts);
   return typeof r.model === 'string' && r.model ? r.model : '';
 }
@@ -151,6 +168,7 @@ interface FileState {
 
 interface AgentState {
   sessionId: string;
+  since: number;
   files: Map<string, FileState>;
 }
 
@@ -194,13 +212,14 @@ export class QwenUsageReader {
     let root: string;
     try { root = await realpath(target.root); } catch { return null; }
     let agent = this.agents.get(agentId);
-    // A new session (a new process, or /clear in this one) counts from zero, as its own sample.
-    if (!agent || agent.sessionId !== session.sessionId) agent = { sessionId: session.sessionId, files: new Map() };
+    // A new session (a new process, /clear or /resume in this one) counts from zero, as its own sample.
+    const since = session.startedAt - SINCE_SLACK_MS;
+    if (!agent || agent.sessionId !== session.sessionId || agent.since !== since) agent = { sessionId: session.sessionId, since, files: new Map() };
     const totals = zero();
     let model = '';
     let any = false;
     for (const month of usageMonths(session.startedAt, this.now())) {
-      const state = await this.readFile(root, join(root, 'usage', `token-usage-${month}.jsonl`), session.sessionId, agent.files.get(month));
+      const state = await this.readFile(root, join(root, 'usage', `token-usage-${month}.jsonl`), session.sessionId, since, agent.files.get(month));
       if (!state) { agent.files.delete(month); continue; }
       agent.files.set(month, state);
       if (!state.any) continue;
@@ -217,7 +236,7 @@ export class QwenUsageReader {
   }
 
   /** One month's file read on from `prior`; null when it is not there (or cannot be read). */
-  private async readFile(root: string, path: string, sessionId: string, prior: FileState | undefined): Promise<FileState | null> {
+  private async readFile(root: string, path: string, sessionId: string, since: number, prior: FileState | undefined): Promise<FileState | null> {
     try {
       const resolved = await realpath(path);
       if (!isWithin(root, resolved)) return null;
@@ -240,7 +259,7 @@ export class QwenUsageReader {
           state.rest = lines.pop() ?? '';
           if (state.rest.length > MAX_LINE_BYTES) state.rest = '';
           for (const line of lines) {
-            const model = addQwenUsageLine(line, sessionId, state.totals);
+            const model = addQwenUsageLine(line, sessionId, state.totals, since);
             if (model === null) continue;
             state.any = true;
             if (model) state.model = model;
