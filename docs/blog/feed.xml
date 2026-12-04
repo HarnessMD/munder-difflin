@@ -93,7 +93,7 @@
     <id>https://munderdiffl.in/blog/munder-difflin-0-6-0/</id>
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin 0.6.0 brings a remote office, webhooks with a fixed address, the Cloud Office on Max, Teams, and better Messages on every plan.</summary>
+    <summary>Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.</summary>
   </entry>
   <entry>
     <title>Munder Difflin Automations: Run Your Agents on a Schedule</title>
@@ -157,7 +157,7 @@
     <id>https://munderdiffl.in/blog/munder-difflin-webhooks/</id>
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Munder Difflin webhooks give any app one fixed address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</summary>
+    <summary>Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</summary>
   </entry>
   <entry>
     <title>Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</title>
