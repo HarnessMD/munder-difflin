@@ -581,7 +581,7 @@ export class HookServer {
     const agentId = p.agent_id ?? undefined;
     const event = p.hook_event_name ?? 'Unknown';
     // Autosend proof first, before any other work here can delay it.
-    this.proof.note(agentId, event, p.prompt, { message: p.message, tool: p.tool_name });
+    this.proof.note(agentId, event, p.prompt, { message: p.message, tool: p.tool_name, notificationType: p.notification_type });
     // The session and turn events as they arrive, so a hook lost in the CLI can be told from one lost here.
     // Tool events are left out: they add nothing to delivery and come by the hundred. A prompt's tail
     // length only, never its text.

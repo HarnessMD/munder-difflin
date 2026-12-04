@@ -208,6 +208,7 @@ test('forget clears cooldown + boot grace + HITL state', () => {
 test('classifyHook: permission/approve/confirm shapes are needsHuman', () => {
   assert.equal(classifyHook('Notification', 'Claude needs your permission to use Bash.'), 'needsHuman');
   assert.equal(classifyHook('Notification', 'Approve tool use?'), 'needsHuman');
+  assert.equal(classifyHook('Notification', 'Tool use needs approval'), 'needsHuman');
   assert.equal(classifyHook('Notification', 'confirm the change?'), 'needsHuman');
   assert.equal(
     classifyHook('Notification', 'Permission required — waiting for your input'),

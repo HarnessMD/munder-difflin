@@ -14,6 +14,7 @@ const CLAUDE_IDLE_NOTIFICATION_TYPES: ReadonlySet<string> = new Set([
 const HITL_MESSAGE_MARKERS: readonly string[] = [
   'permission',
   'approve',
+  'approval',
   'confirm',
   'needs your'
 ];
@@ -22,7 +23,7 @@ function normalizeString(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
 }
 
-/** Classify Notification hooks consistently across main and renderer.
+/** Classify Notification hooks consistently for the renderer, WorkerWake and hookProof/ptySubmit.
  *  Known Claude notification types are authoritative. Legacy and unknown
  *  types fall back to message markers, where a HITL signal wins over generic
  *  idle wording. Untrusted runtime field shapes safely normalize to empty. */

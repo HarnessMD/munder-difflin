@@ -12,6 +12,7 @@ const loadTs = require('./load-ts.cjs');
 
 const { HookServer } = loadTs('src/core/hookServer.ts');
 const { WorkerWakeWatchdog } = loadTs('src/main/workerWake.ts');
+const { isIdleWaitNotification } = loadTs('src/shared/hookClassify.ts');
 
 /** The smallest HookServer that can run handle(): no socket, no renderer,
  *  no toasts. `onEvent` is the 7th constructor argument. */
@@ -78,6 +79,17 @@ test('a permission_prompt through HookServer.handle arms the HITL hold despite i
   assert.deepEqual(w.decide([fact()], now), []);
 });
 
+test('a permission_prompt through HookServer.handle opens the proof ask despite idle wording', () => {
+  const server = serverWith();
+  server.handle({
+    hook_event_name: 'Notification',
+    agent_id: 'alice',
+    message: 'Claude is waiting for your input',
+    notification_type: 'permission_prompt'
+  });
+  assert.equal(server.proof.askOpen('alice'), true);
+});
+
 /** Run one Notification through handle() with toasts on; return the toasts. */
 function toastsFor(fields) {
   const toasts = [];
@@ -113,13 +125,11 @@ test('toast: without a known type, only non-HITL idle wording notifies', () => {
   assert.deepEqual(toastsFor({ message: '' }), []);
 });
 
-test('toast: the idle-prompt toast belongs to Notification only', () => {
-  const toasts = [];
-  const server = new HookServer({ appendLog() {} }, () => null, () => ({ notifications: true }));
-  server.setNotifier((title, body) => toasts.push({ title, body }));
-  server.handle({ hook_event_name: 'Stop', agent_id: 'alice', message: 'waiting for your input', notification_type: 'idle_prompt' });
-  // Stop has its own "finished — idle" toast; the Notification body must not appear.
-  assert.ok(toasts.every((t) => t.body !== 'waiting for your input'), JSON.stringify(toasts));
+test('isIdleWaitNotification: the idle prompt belongs to Notification only', () => {
+  for (const event of ['Stop', 'SubagentStop', 'PreToolUse', undefined]) {
+    assert.equal(isIdleWaitNotification(event, 'waiting for your input', 'idle_prompt'), false, String(event));
+  }
+  assert.equal(isIdleWaitNotification('Notification', 'waiting for your input', 'idle_prompt'), true);
 });
 
 test('an idle_prompt through HookServer.handle does not arm the HITL hold despite HITL wording', () => {
