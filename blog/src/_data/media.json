@@ -7614,5 +7614,16 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "munder-difflin-0-6-3": {
+    "title": "Munder Difflin 0.6.3: The Linux App Opens Again",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-3/hero.png",
+      "alt": "Title card on white. A pill reading Release, the title Munder Difflin 0.6.3, the line The Linux app opens again and a 4 Dec 2026 line. Beside it, an app window with a big mint check mark, above a sky pill reading Ubuntu 24.04.",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-0-6-3/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

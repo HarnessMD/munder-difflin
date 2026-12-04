@@ -132,4 +132,4 @@ Download it, install it over your copy and sign in.
 
 New here? [Your first hour with Munder Difflin](/blog/your-first-hour-with-munder-difflin/) gets you to your first agent, and the last release was [0.5.10](/blog/munder-difflin-0-5-10/). The code is on [GitHub](https://github.com/HarnessMD/munder-difflin).
 
-Also on this blog: [Munder Difflin 0.6.2: A Quieter, Lighter Office](/blog/munder-difflin-0-6-2/), the fix release that ends the avatar flicker.
+Also on this blog: [Munder Difflin 0.6.2: A Quieter, Lighter Office](/blog/munder-difflin-0-6-2/), the fix release that ends the avatar flicker, and [Munder Difflin 0.6.3: The Linux App Opens Again](/blog/munder-difflin-0-6-3/).
