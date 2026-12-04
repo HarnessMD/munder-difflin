@@ -129,3 +129,40 @@ test('main routes all three engine readers and the snapshot through the feed', (
   assert.match(src, /engineUsage\.forget\(agentId\)/);
   assert.match(src, /new EngineUsageFeed\(\{\s*telemetryUsage: \(agentId\) => telemetry\.getAgentUsage\(agentId\)/);
 });
+
+test('telemetry that arrives after an engine sample takes over, and forget leaves nothing behind', async (t) => {
+  const { telemetry, feed, sent, endpoint } = await wired(t);
+  const s = engineSample('q1', 2426, 174, 15872);
+  feed.ingest(s);
+  assert.equal(sent.length, 1, 'the engine sample is shown while telemetry has none');
+
+  // Telemetry for the same agent arrives later: the card switches to it once.
+  await postMetrics(endpoint, tokenBatch('q1', 'otel-session', 900));
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].payload.sample.output, 900);
+
+  // Later engine samples are kept but never shown, so the card cannot switch back.
+  feed.ingest(engineSample('q1', 5000, 300, 20000));
+  assert.equal(sent.length, 2, 'no event once telemetry has a sample');
+  assert.deepEqual(feed.snapshot(telemetry.snapshot()).usage.map((u) => [u.agentId, u.output]), [['q1', 900]]);
+  assert.equal(feed.getAgentUsage('q1').output, 900);
+
+  // Teardown forgets both, in main's order: nothing is left for the snapshot or the seam.
+  telemetry.forgetAgent('q1');
+  feed.forget('q1');
+  assert.deepEqual(feed.snapshot(telemetry.snapshot()).usage, []);
+  assert.equal(feed.getAgentUsage('q1'), null);
+});
+
+test('the fleet rate never goes negative when an engine session starts again from zero', () => {
+  const { tokensPerMinute } = loadTs('src/renderer/src/hooks/useTelemetry.ts');
+  // Andy's card was at 18.5K; after /clear the new session's first sample is 500.
+  assert.equal(tokensPerMinute({ firstTs: 0, firstTotal: 18472, lastTs: 120_000, lastTotal: 500 }), 0);
+  // A growing total keeps its rate: 2,000 tokens over one minute.
+  assert.equal(tokensPerMinute({ firstTs: 0, firstTotal: 1000, lastTs: 60_000, lastTotal: 3000 }), 2000);
+  // Two pushes in the same instant still divide by at least one second.
+  assert.equal(tokensPerMinute({ firstTs: 5, firstTotal: 0, lastTs: 5, lastTotal: 10 }), 600);
+
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'src', 'hooks', 'useTelemetry.ts'), 'utf8');
+  assert.match(src, /const perMin = tokensPerMinute\(r\);/, 'the fleet hook uses the clamped rate');
+});
