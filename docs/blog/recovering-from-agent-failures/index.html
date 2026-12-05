@@ -55,8 +55,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -140,70 +141,137 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-internals">
-  <header class="post-head wrap">
+
+<article class="post t-internals" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/internals/">Internals</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/internals/">Internals</a></li>
+        <li aria-current="page">Recovering From Agent Failures</li>
+      </ol>
     </nav>
-    <h1>Recovering From Agent Failures: Resilience Patterns for a Hive</h1>
+    <h1 id="post-title">Recovering From Agent Failures: Resilience Patterns for a Hive</h1>
     <p class="dek">How multi-agent systems survive partial failure: retry with stale-lock recovery, poison-message quarantine, hop-cap circuit breaking, idempotent handling.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-06-04">4 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
-      <span class="tag kind">Internals</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-internals" href="/blog/topics/internals/">Internals</a>
+      <a class="chip c-plain" href="/blog/tags/concurrency/">Concurrency</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
+      <a class="chip c-plain" href="/blog/tags/messaging/">Messaging</a>
     </div>
   </header>
-
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/recovering-from-agent-failures/hero.png" alt="Illustration: Recovering From Agent Failures: Resilience Patterns for a Hive" loading="lazy" decoding="async" /></figure></div>
-
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="callout tldr"><span class="ic">TL;DR</span><p>In a multi-agent system, <strong>partial
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a long"><p>In a multi-agent system, <strong>partial
 failure is the default</strong>, not the exception — a crashed committer, a contended lock, a malformed
 message, a routing loop. Resilience isn't avoiding those; it's making each one <strong>local,
 recoverable, and idempotent</strong>. A handful of small patterns do most of the work: <strong>retry with
 backoff + stale-lock recovery</strong> for shared writes, <strong>quarantine</strong> for poison messages,
 a <strong>hop-cap circuit breaker</strong> for runaway loops, <strong>idempotent handling</strong> so
 replays are no-ops, and <strong>error isolation</strong> so one bad step never takes down the loop.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-04">4 Jun 2026</time></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#partial-failure-is-the-default">Partial failure is the default</a></li>
+          <li><a href="#make-shared-writes-survivable">Make shared writes survivable</a></li>
+          <li><a href="#dont-choke-on-a-poison-message">Don’t choke on a poison message</a></li>
+          <li><a href="#circuit-break-the-runaways">Circuit-break the runaways</a></li>
+          <li><a href="#idempotent-by-construction">Idempotent by construction</a></li>
+          <li><a href="#keep-the-loop-alive-keep-a-record">Keep the loop alive, keep a record</a></li>
+          <li><a href="#a-resilience-checklist">A resilience checklist</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#partial-failure-is-the-default">Partial failure is the default</a></li>
+            <li><a href="#make-shared-writes-survivable">Make shared writes survivable</a></li>
+            <li><a href="#dont-choke-on-a-poison-message">Don’t choke on a poison message</a></li>
+            <li><a href="#circuit-break-the-runaways">Circuit-break the runaways</a></li>
+            <li><a href="#idempotent-by-construction">Idempotent by construction</a></li>
+            <li><a href="#keep-the-loop-alive-keep-a-record">Keep the loop alive, keep a record</a></li>
+            <li><a href="#a-resilience-checklist">A resilience checklist</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/recovering-from-agent-failures/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: Recovering From Agent Failures: Resilience Patterns for a Hive">
+          </figure>
+        </div>
+
+        
 <p>Run one agent and failures are simple: it works or it doesn’t. Run a <em>hive</em> of them sharing files and a
 message bus, and you inherit the unglamorous reality of distributed systems — things fail halfway, two
 writers collide, a message arrives twice or malformed, a conversation loops. The goal isn’t a system that
 never fails; it’s one where any single failure is contained and the team keeps moving. Here are the
 patterns that get you there, grounded in how a real <a href="/#what">multi-agent harness</a> handles each.</p>
-<h2 id="partial-failure-is-the-default" tabindex="-1">Partial failure is the default <a class="anchor" href="#partial-failure-is-the-default" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="partial-failure-is-the-default">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="partial-failure-is-the-default" tabindex="-1">Partial failure is the default <a class="anchor" href="#partial-failure-is-the-default" aria-hidden="true">#</a></h2>
 <p>The mental shift is to stop treating failure as exceptional. With many agents writing files concurrently
 and a router draining their outboxes, on any given tick <em>something</em> can be mid-write, locked, or garbage.
 A resilient design assumes that and answers four questions up front: when a shared write collides, then
 what? When a message won’t parse, then what? When a conversation loops, then what? When one step throws,
 does the whole loop die? Good answers to those four are most of fault tolerance.</p>
-<h2 id="make-shared-writes-survivable" tabindex="-1">Make shared writes survivable <a class="anchor" href="#make-shared-writes-survivable" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="make-shared-writes-survivable">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="make-shared-writes-survivable" tabindex="-1">Make shared writes survivable <a class="anchor" href="#make-shared-writes-survivable" aria-hidden="true">#</a></h2>
 <p>The hive commits all coordination to one git repo with a <a href="/blog/single-committer-git-pattern/">single committer</a>.
 That removes interleaved writes, but the committer can still race itself or inherit a lock from a crashed
 run. So the commit isn’t a single shot — it’s a small retry loop with backoff and <strong>stale-lock recovery</strong>:</p>
@@ -226,7 +294,11 @@ wedge the repo forever. And <strong>graceful give-up:</strong> a non-lock error 
 because the <em>next</em> mutation will stage and commit the same pending changes anyway. Nothing is lost by
 bailing early.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/recovering-from-agent-failures/note-1.png" alt="Hand-drawn sketch from “Recovering From Agent Failures: Resilience Patterns for a Hive”" loading="lazy" decoding="async" /></figure>
-<h2 id="dont-choke-on-a-poison-message" tabindex="-1">Don’t choke on a poison message <a class="anchor" href="#dont-choke-on-a-poison-message" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="dont-choke-on-a-poison-message">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="dont-choke-on-a-poison-message" tabindex="-1">Don’t choke on a poison message <a class="anchor" href="#dont-choke-on-a-poison-message" aria-hidden="true">#</a></h2>
 <p>A file-based mailbox will eventually contain a half-written or malformed JSON file. The naive router
 reads it, throws, and — if it retries the same file — spins on it forever. The fix is to <strong>quarantine</strong>:</p>
 <pre class="language-ts"><code class="language-ts"><span class="token keyword">try</span> <span class="token punctuation">{</span>
@@ -239,7 +311,26 @@ reads it, throws, and — if it retries the same file — spins on it forever. T
 <p>A message that won’t parse is moved aside with a <code>bad-</code> prefix and the router moves on. One corrupt file
 can’t stall the bus, and the quarantined file is still on disk for you to inspect. (Successful messages
 get archived too — moved out of the outbox so they’re never routed twice.)</p>
-<h2 id="circuit-break-the-runaways" tabindex="-1">Circuit-break the runaways <a class="anchor" href="#circuit-break-the-runaways" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="skills" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Skills</span></p>
+    <p class="uc-h" id="ucH">Plug in a skill. Your agent knows it.</p>
+    <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Catalog</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar&#39;s tools</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div></div><div class="mk-row"><span class="mk-chip y">GitHub</span><span class="mk-chip y">Notion</span><span class="mk-chip y">Slack</span><span class="mk-chip">+ Add a skill</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="circuit-break-the-runaways">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="circuit-break-the-runaways" tabindex="-1">Circuit-break the runaways <a class="anchor" href="#circuit-break-the-runaways" aria-hidden="true">#</a></h2>
 <p>Two agents can get into a polite infinite loop — A asks B, B asks A, forever. Protocol etiquette helps
 (only <code>request</code>/<code>query</code>/<code>propose</code> expect a reply; <code>inform</code>/<code>done</code> are terminal), but you still want a hard
 backstop. Every message carries a <strong>hop count</strong>, and the router drops anything past the cap:</p>
@@ -251,7 +342,11 @@ backstop. Every message carries a <strong>hop count</strong>, and the router dro
 runaway leaves a breadcrumb instead of a silent hang — you can read the log and see exactly which thread
 ran away.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/recovering-from-agent-failures/note-2.png" alt="Hand-drawn sketch from “Recovering From Agent Failures: Resilience Patterns for a Hive”" loading="lazy" decoding="async" /></figure>
-<h2 id="idempotent-by-construction" tabindex="-1">Idempotent by construction <a class="anchor" href="#idempotent-by-construction" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="idempotent-by-construction">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="idempotent-by-construction" tabindex="-1">Idempotent by construction <a class="anchor" href="#idempotent-by-construction" aria-hidden="true">#</a></h2>
 <p>The cheapest way to survive duplicates and replays is to make re-handling a no-op. In the hive, an agent
 moves a message to <code>inbox/.done/</code> once it’s handled, and the protocol is explicit: <em>re-reading a message
 you already moved to <code>.done/</code> is a no-op — don’t reprocess.</em> Delivery is <strong>at-least-once</strong>; handling is
@@ -259,7 +354,11 @@ you already moved to <code>.done/</code> is a no-op — don’t reprocess.</em> 
 second time. The same property underwrites the <a href="/blog/append-only-event-log-agents/">append-only event log</a>:
 each consumer tracks how far it has read, and re-reading a line it already processed changes no state.
 Idempotency turns “did this run twice?” from a bug into a shrug.</p>
-<h2 id="keep-the-loop-alive-keep-a-record" tabindex="-1">Keep the loop alive, keep a record <a class="anchor" href="#keep-the-loop-alive-keep-a-record" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="keep-the-loop-alive-keep-a-record">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="keep-the-loop-alive-keep-a-record" tabindex="-1">Keep the loop alive, keep a record <a class="anchor" href="#keep-the-loop-alive-keep-a-record" aria-hidden="true">#</a></h2>
 <p>The last pattern is error isolation: a failure in one step must not kill the whole system. The hive’s
 router wraps each pass so a single bad tick can’t bring it down —</p>
 <pre class="language-ts"><code class="language-ts"><span class="token keyword">try</span> <span class="token punctuation">{</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">routeOnce</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">{</span> <span class="token comment">/* keep the loop alive */</span> <span class="token punctuation">}</span></code></pre>
@@ -269,7 +368,11 @@ the system’s history to find exactly where it diverged, and <strong>agent arch
 keeps its memory and history intact rather than deleting them — a stopped agent is recoverable, not gone.
 This is the same timeline you’d reach for when <a href="/blog/debugging-multi-agent-systems/">debugging a multi-agent system</a>;
 resilience and debuggability come from the same record.</p>
-<h2 id="a-resilience-checklist" tabindex="-1">A resilience checklist <a class="anchor" href="#a-resilience-checklist" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="a-resilience-checklist">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="a-resilience-checklist" tabindex="-1">A resilience checklist <a class="anchor" href="#a-resilience-checklist" aria-hidden="true">#</a></h2>
 <p>For any multi-agent system you build:</p>
 <ol>
 <li><strong>Retry shared writes</strong> with backoff, and recover stale locks — never let one crash wedge shared state.</li>
@@ -286,132 +389,64 @@ agents into a system you can trust to run unattended. Build them in once, at the
 <a href="/#install">download Munder Difflin</a> free — it’s open source, and the whole coordination layer is right
 there to read.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What happens when an AI agent in a multi-agent system fails?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a well-built hive, a single failure stays local. A crashed step doesn&#39;t take down the router; a malformed message is quarantined instead of retried forever; a runaway loop is dropped by a hop cap; and shared state is protected by retries so one stalled write doesn&#39;t block the rest. The system keeps running and the failure is recoverable, not fatal.</p></details>
+          <details><summary>How do you make agent message handling idempotent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Make &#39;already handled&#39; a cheap, observable fact. In a file-based hive, an agent moves a message to inbox/.done/ once handled, and re-reading a done message is a no-op. Delivery is at-least-once; handling is idempotent — so a duplicate or replayed message does nothing the second time. The same idea drives an append-only event log: re-reading a line you&#39;ve already processed changes nothing.</p></details>
+          <details><summary>How do you stop AI agents from looping forever?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Put a circuit breaker on the message path. Every message carries a hop count; once it exceeds a cap, the router drops it and logs the drop rather than letting two agents ping-pong indefinitely. It&#39;s a blunt instrument on purpose — it guarantees termination, and the dropped, logged message tells you where to look.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">What happens when an AI agent in a multi-agent system fails?</p>
-          <p class="a">In a well-built hive, a single failure stays local. A crashed step doesn&#39;t take down the router; a malformed message is quarantined instead of retried forever; a runaway loop is dropped by a hop cap; and shared state is protected by retries so one stalled write doesn&#39;t block the rest. The system keeps running and the failure is recoverable, not fatal.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do you make agent message handling idempotent?</p>
-          <p class="a">Make &#39;already handled&#39; a cheap, observable fact. In a file-based hive, an agent moves a message to inbox/.done/ once handled, and re-reading a done message is a no-op. Delivery is at-least-once; handling is idempotent — so a duplicate or replayed message does nothing the second time. The same idea drives an append-only event log: re-reading a line you&#39;ve already processed changes nothing.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How do you stop AI agents from looping forever?</p>
-          <p class="a">Put a circuit breaker on the message path. Every message carries a hop count; once it exceeds a cap, the router drops it and logs the drop rather than letting two agents ping-pong indefinitely. It&#39;s a blunt instrument on purpose — it guarantees termination, and the dropped, logged message tells you where to look.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/internals/">Internals</a><a class="tag" href="/blog/tags/concurrency/">Concurrency</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="tag" href="/blog/tags/messaging/">Messaging</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-internals" href="/blog/topics/internals/">Internals</a><a class="chip c-plain" href="/blog/tags/concurrency/">Concurrency</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="chip c-plain" href="/blog/tags/messaging/">Messaging</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#partial-failure-is-the-default">Partial failure is the default</a></li><li class="lvl-2"><a href="#make-shared-writes-survivable">Make shared writes survivable</a></li><li class="lvl-2"><a href="#dont-choke-on-a-poison-message">Don’t choke on a poison message</a></li><li class="lvl-2"><a href="#circuit-break-the-runaways">Circuit-break the runaways</a></li><li class="lvl-2"><a href="#idempotent-by-construction">Idempotent by construction</a></li><li class="lvl-2"><a href="#keep-the-loop-alive-keep-a-record">Keep the loop alive, keep a record</a></li><li class="lvl-2"><a href="#a-resilience-checklist">A resilience checklist</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/scheduling-autonomous-agent-missions/"><span class="k">← Older</span><span class="t">Make a Hive Work While You Sleep: Scheduling Autonomous Agent Missions</span></a>
-      <a class="pn next" href="/blog/prompt-caching-for-ai-agents/"><span class="k">Newer →</span><span class="t">Prompt Caching for AI Agents: Stop Paying for the Same Tokens Twice</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Internals</h2>
-      <div class="post-grid">
-        <article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/the-spend-counter-that-went-back-to-zero/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/the-spend-counter-that-went-back-to-zero/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Internals</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/the-spend-counter-that-went-back-to-zero/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-22">Aug 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>10 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-08-22">22 Aug 2026</time></p>
     <h3><a href="/blog/the-spend-counter-that-went-back-to-zero/">The Spend Counter That Went Back to Zero</a></h3>
-    <p class="dek">Our own floor was under reporting what it cost by 59 percent. The counter was cumulative since process start, the app restarts, and the session id stayed the same. Here is how a monotonic invariant let us recover the real number from an append-only log.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/the-spend-counter-that-went-back-to-zero/" aria-label="Read: The Spend Counter That Went Back to Zero">Read →</a>
-    </div>
+    <p>Our own floor was under reporting what it cost by 59 percent. The counter was cumulative since process start, the app restarts, and the session id stayed the same. Here is how a monotonic invariant let us recover the real number from an append-only log.</p>
   </div>
-</article>
-<article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/the-newline-that-silenced-windows-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/the-newline-that-silenced-windows-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/the-newline-that-silenced-windows-agents/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-19">Aug 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-08-19">19 Aug 2026</time></p>
     <h3><a href="/blog/the-newline-that-silenced-windows-agents/">The Newline That Silenced Every Windows Agent</a></h3>
-    <p class="dek">A cmd.exe parsing rule from the 1980s meant Windows agents received exactly one line of their multi-line startup protocol — and nothing errored. The anatomy of our worst silent failure, and the fix.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/the-newline-that-silenced-windows-agents/" aria-label="Read: The Newline That Silenced Every Windows Agent">Read →</a>
-    </div>
+    <p>A cmd.exe parsing rule from the 1980s meant Windows agents received exactly one line of their multi-line startup protocol — and nothing errored. The anatomy of our worst silent failure, and the fix.</p>
   </div>
-</article>
-<article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/why-our-auto-update-never-ran/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-our-auto-update-never-ran/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-our-auto-update-never-ran/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-08">Aug 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-08-08">8 Aug 2026</time></p>
     <h3><a href="/blog/why-our-auto-update-never-ran/">Our Auto-Update Never Ran Once: A CommonJS Export That Vanished Into an ESM Namespace</a></h3>
-    <p class="dek">Munder Difflin shipped auto-update in v0.3.4 and it silently never worked in a single packaged build. The cause was one destructuring assignment across the CommonJS/ESM boundary — and a catch block that threw the evidence away. Here&#39;s how we found it, and what v0.3.7 changes.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/why-our-auto-update-never-ran/" aria-label="Read: Our Auto-Update Never Ran Once: A CommonJS Export That Vanished Into an ESM Namespace">Read →</a>
-    </div>
+    <p>Munder Difflin shipped auto-update in v0.3.4 and it silently never worked in a single packaged build. The cause was one destructuring assignment across the CommonJS/ESM boundary — and a catch block that threw the evidence away. Here&#39;s how we found it, and what v0.3.7 changes.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -440,6 +475,81 @@ there to read.</p>
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

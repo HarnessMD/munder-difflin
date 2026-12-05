@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Munder Difflin Webhooks: Start Work From Any App</title>
+<meta name="description" content="Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it." />
+<link rel="canonical" href="https://munderdiffl.in/blog/munder-difflin-webhooks/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Munder Difflin Webhooks: Start Work From Any App" />
+<meta property="og:description" content="Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it." />
+<meta property="og:url" content="https://munderdiffl.in/blog/munder-difflin-webhooks/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/munder-difflin-webhooks/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel drawing at dusk: you nap on the sofa while, in your office, an agent at the Webhook desk takes in events from apps such as GitHub, Linear, Telegram and your own code, and three agents work at their desks." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-03T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Webhooks" />
+<meta property="article:tag" content="Automations" />
+<meta property="article:tag" content="Pro" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Munder Difflin Webhooks: Start Work From Any App" />
+<meta name="twitter:description" content="Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/munder-difflin-webhooks/hero.png" />
+<meta name="twitter:image:alt" content="Pixel drawing at dusk: you nap on the sofa while, in your office, an agent at the Webhook desk takes in events from apps such as GitHub, Linear, Telegram and your own code, and three agents work at their desks." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Munder Difflin Webhooks: Start Work in Your Office From Any App",
+  "description": "Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.",
+  "image": ["https://munderdiffl.in/blog/assets/media/munder-difflin-webhooks/hero.png"],
+  "datePublished": "2026-12-03T00:00:00.000Z",
+  "dateModified": "2026-12-03T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/munder-difflin-webhooks/" },
+  "keywords": "munder difflin webhooks, munder difflin webhook setup, permanent webhook address, trigger ai agents from zapier, github webhook to ai agents, telegram bot to ai agents",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/munder-difflin-webhooks/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Munder Difflin Webhooks: Start Work in Your Office From Any App", "item": "https://munderdiffl.in/blog/munder-difflin-webhooks/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does a Munder Difflin webhook address ever change?", "acceptedAnswer": { "@type": "Answer", "text": "Not on Pro. Each webhook keeps one permanent address through restarts, and a new secret keeps the same address. On Free the address is a tunnel that changes at least every 12 hours." } },
+    { "@type": "Question", "name": "What happens to a call while my computer is off?", "acceptedAnswer": { "@type": "Answer", "text": "On Pro it waits up to 7 days and arrives the moment your computer is back. With a Cloud Office you can set the webhook to land there instead, and calls land whether the app is open or not." } },
+    { "@type": "Question", "name": "Who answers a webhook call?", "acceptedAnswer": { "@type": "Answer", "text": "The agent you pick for that webhook. With none picked, the default agent answers, and that is your orchestrator unless you change it. If the chosen agent is stopped, the orchestrator answers." } },
+    { "@type": "Question", "name": "Can I approve calls before any work starts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Set Mode to strict under More. Each call then waits in Inbox, Webhooks with Approve and Reject, and nothing runs until you approve it." } },
+    { "@type": "Question", "name": "Do replies go back to GitHub, Linear or Telegram?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. The event goes to your agent, and the result shows in the Inbox after the call once its task is done." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Munder Difflin Webhooks</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Munder Difflin Webhooks: Start Work in Your Office From Any App</h1>
+    <p class="dek">Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-03">3 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/webhooks/">Webhooks</a>
+      <a class="chip c-plain" href="/blog/tags/automations/">Automations</a>
+      <a class="chip c-plain" href="/blog/tags/pro/">Pro</a>
+    </div>
+  </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in two">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a"><p>A Munder Difflin webhook turns a call from another app into work for your agents. On Pro each webhook keeps one permanent address, and calls made while your computer is off wait up to 7 days.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Checked <time datetime="2026-12-03">3 Dec 2026</time></p>
+      </div>
+      <div>
+        <p class="tk-title"><span class="lbl">Key takeaways</span></p>
+        <ul class="tk">
+          <li class="ecard"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>In the app</span><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="27" height="42" alt=""></div><div><b>One address for good</b><span class="s">On Pro each webhook keeps one permanent address through restarts and a new secret.</span></div></li>
+          <li class="ecard w"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>In the app</span><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="27" height="42" alt=""></div><div><b>Calls wait up to 7 days</b><span class="s">Calls made while your computer is off arrive the moment it is back.</span></div></li>
+          <li class="ecard p"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>In the app</span><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="27" height="42" alt=""></div><div><b>Your orchestrator routes it</b><span class="s">Leave a webhook on the orchestrator, or send it straight to the agent you choose.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-do-webhooks-bring-to-your-office">What do webhooks bring to your office?</a></li>
+          <li><a href="#how-do-you-set-up-a-webhook">How do you set up a webhook?</a></li>
+          <li><a href="#how-do-you-test-it-and-see-the-calls">How do you test it and see the calls?</a></li>
+          <li><a href="#what-can-different-roles-set-up">What can different roles set up?</a></li>
+          <li><a href="#which-plan-do-you-need-and-must-your-computer-be-on">Which plan do you need, and must your computer be on?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>6 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-do-webhooks-bring-to-your-office">What do webhooks bring to your office?</a></li>
+            <li><a href="#how-do-you-set-up-a-webhook">How do you set up a webhook?</a></li>
+            <li><a href="#how-do-you-test-it-and-see-the-calls">How do you test it and see the calls?</a></li>
+            <li><a href="#what-can-different-roles-set-up">What can different roles set up?</a></li>
+            <li><a href="#which-plan-do-you-need-and-must-your-computer-be-on">Which plan do you need, and must your computer be on?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/munder-difflin-webhooks/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel drawing at dusk: you nap on the sofa while, in your office, an agent at the Webhook desk takes in events from apps such as GitHub, Linear, Telegram and your own code, and three agents work at their desks.">
+          </figure>
+        </div>
+
+        
+<p>Munder Difflin webhooks let Zapier, GitHub, Linear, Telegram or your own code start work in your office with one web call. Each accepted call becomes a task for your orchestrator or for the agent you pick. Webhooks come with Pro, which gives each one a permanent address that keeps calls while your computer is off.</p>
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Webhooks with a permanent address are new in <a href="/blog/munder-difflin-0-6-0/">Munder Difflin 0.6.0</a>. The free plan lets you use Pro features up to a monthly allowance of work tokens. New to the app? Start with <a href="/blog/how-to-install-and-use-munder-difflin/">how to install Munder Difflin</a>.</p>
+
+        <section class="sec" aria-labelledby="what-do-webhooks-bring-to-your-office">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-do-webhooks-bring-to-your-office" tabindex="-1">What do webhooks bring to your office? <a class="anchor" href="#what-do-webhooks-bring-to-your-office" aria-hidden="true">#</a></h2>
+<p>Webhooks bring four things.</p>
+<figure class="fig"><img src="/art/posters/phoneline.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing at dusk: you rest on the sofa while, in your office, an agent at a webhook desk takes calls from apps and sends agents to work."><figcaption>A webhook call reaches your office and an agent starts the work.</figcaption></figure>
+<ol>
+<li><strong>Any app can start work.</strong> GitHub, Linear and Telegram each have a ready type. The blank <strong>Webhook</strong> type takes “Any service that can call a web address”, such as a Zapier step or your own script.</li>
+<li><strong>One address, for good.</strong> On Pro the address lives on our relay: “Restarts and new tunnels do not touch it.” A new secret keeps the same address too.</li>
+<li><strong>Nothing gets missed.</strong> With the permanent address, calls made while your computer is off “wait up to 7 days and arrive the moment it is back.” They are encrypted in transit and at rest, and only your computer holds the key.</li>
+<li><strong>The right agent answers.</strong> Leave a webhook on your <a href="/blog/munder-difflin-orchestrator/">orchestrator</a> and it routes each call, or send it straight to one agent or to a temp. If that agent is stopped, the orchestrator answers.</li>
+</ol>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-set-up-a-webhook">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-do-you-set-up-a-webhook" tabindex="-1">How do you set up a webhook? <a class="anchor" href="#how-do-you-set-up-a-webhook" aria-hidden="true">#</a></h2>
+<p>You set it up in Integrations, and nothing is saved until you press <strong>Save</strong>.</p>
+<ol>
+<li>Open <strong>Integrations</strong> in the sidebar and stay on the <strong>Apps and services</strong> tab.</li>
+<li>Under <strong>Webhooks</strong>, press <strong>Add a webhook</strong>, then pick <strong>GitHub</strong>, <strong>Linear</strong>, <strong>Telegram</strong> or <strong>Webhook</strong>.</li>
+<li>In <strong>Add inbound webhook</strong>, fill in <strong>Name</strong> and <strong>Description</strong>. For a blank <strong>Webhook</strong>, keep <strong>Authentication</strong> on <strong>Secret in a header</strong>.</li>
+<li>Under <strong>Which agent it goes to</strong>, keep the orchestrator, marked (recommended), or pick an agent. Use <strong>Prompt added to each event</strong> for a standing instruction. Press <strong>Add webhook</strong>.</li>
+<li>Press <strong>Save</strong> at the bottom of the screen. On Pro the form says the webhook “Gets its own fixed address when you press Save.”</li>
+<li>Open the webhook. The <strong>Fixed address</strong> card shows the address, and that address is permanent; press <strong>Copy</strong>. Under <strong>Secret</strong>, press <strong>copy</strong> as well, and paste both into the other app.</li>
+<li>Check that the switch at the top reads <strong>On</strong>. Under <strong>More</strong>, <strong>Mode</strong> decides what gets through: <strong>allow all</strong> (the default for a new webhook), <strong>communication only</strong>, or <strong>strict</strong>, which holds every call for your yes.</li>
+</ol>
+<p>Our view: start a caller you do not control on <strong>strict</strong>, and move it to <strong>allow all</strong> once its calls look right. The same webhooks show in <strong>Automations</strong>, under <strong>Webhooks</strong>, where <strong>Regenerate</strong> makes a new secret if one leaks.</p>
+<h3 id="how-do-you-point-github-at-it" tabindex="-1">How do you point GitHub at it? <a class="anchor" href="#how-do-you-point-github-at-it" aria-hidden="true">#</a></h3>
+<p>Pick <strong>GitHub</strong> in step 2. The form explains that “GitHub signs every delivery with the secret”, so paste the address and the secret into a repository webhook, as <a href="https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks">GitHub’s guide</a> shows, with content type <code>application/json</code>. GitHub’s first ping is ignored, and pull requests, issues and comments reach your agent.</p>
+<h3 id="how-do-you-point-zapier-at-it" tabindex="-1">How do you point Zapier at it? <a class="anchor" href="#how-do-you-point-zapier-at-it" aria-hidden="true">#</a></h3>
+<p>Pick the blank <strong>Webhook</strong> in step 2 and keep <strong>Secret in a header</strong>. In your Zap, add a POST step from Webhooks by Zapier, as <a href="https://help.zapier.com/hc/en-us/articles/8496326446989-Send-webhooks-in-Zaps">Zapier’s guide</a> shows. Send JSON with a <code>message</code> field, and add the header <code>x-md-webhook-secret</code> with your secret.</p>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-test-it-and-see-the-calls">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-do-you-test-it-and-see-the-calls" tabindex="-1">How do you test it and see the calls? <a class="anchor" href="#how-do-you-test-it-and-see-the-calls" aria-hidden="true">#</a></h2>
+<p>Send one call by hand from a terminal:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-X</span> POST <span class="token string">"PASTE_THE_ADDRESS"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-H</span> <span class="token string">"content-type: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-H</span> <span class="token string">"x-md-webhook-secret: PASTE_THE_SECRET"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-d</span> <span class="token string">'{"message": "Say hello and tell me who took this."}'</span></code></pre>
+<p>Open the webhook in Integrations and unfold <strong>Activity</strong>. A call that got through reads “A call came in and went to” the agent that took it.</p>
+<p>The full record is in <strong>Inbox</strong>, under <strong>Outside</strong>, <strong>Webhooks</strong>. Each call shows there, and once its task is done the result follows it. A call held by <strong>strict</strong> has <strong>Approve</strong> and <strong>Reject</strong>; reject it and nothing runs. In <strong>Automations</strong>, <strong>History</strong> opens the Inbox, and each webhook lists its <strong>Recent</strong> calls.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-different-roles-set-up">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-can-different-roles-set-up" tabindex="-1">What can different roles set up? <a class="anchor" href="#what-can-different-roles-set-up" aria-hidden="true">#</a></h2>
+<p>Each role points one app at a webhook and reads results in the Inbox.</p>
+<p><strong>A founder</strong> wants a thank you note drafted for every new order. A Zap on each order posts to a blank <strong>Webhook</strong> whose prompt asks for the draft. The orchestrator routes it to a writer, and the draft shows in the Inbox.</p>
+<p><strong>A developer</strong> wants a first review of each pull request. A <strong>GitHub</strong> webhook goes straight to their reviewer agent, with a prompt to list the problems it finds. The review lands as the task’s result in the Inbox; the app does not post it back to GitHub.</p>
+<p><strong>A product manager</strong> wants a spec started for each new Linear issue. A <strong>Linear</strong> webhook goes to a writer agent. Linear makes its own signing secret, which goes into <strong>Secret</strong> before a second <strong>Save</strong>. Each event Linear sends becomes a task, and the draft waits in the Inbox.</p>
+<p><strong>A solopreneur</strong> wants to hand off work from their phone. A <strong>Telegram</strong> webhook takes the bot token from <a href="https://core.telegram.org/bots/tutorial">BotFather</a> once, at <strong>Save</strong>, and the bot then sends its messages to the office. Replies do not go back to Telegram yet. To ask from your phone and get answers in the chat, <a href="/blog/connect-munder-difflin-to-ai-with-mcp/">connect your AI with MCP</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-plan-do-you-need-and-must-your-computer-be-on">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="which-plan-do-you-need-and-must-your-computer-be-on" tabindex="-1">Which plan do you need, and must your computer be on? <a class="anchor" href="#which-plan-do-you-need-and-must-your-computer-be-on" aria-hidden="true">#</a></h2>
+<p>Webhooks come with Pro, and only the permanent address (Pro, Max or a Teams seat on this computer) takes calls while the computer is off.</p>
+<ul>
+<li>On Free, within the monthly allowance, a webhook gets a public address that “changes when the tunnel reconnects, at least every 12 hours”, and it works only while your computer is on and the app is open. The page offers <strong>See Pro plans</strong>.</li>
+<li>On Pro, a webhook lands on <strong>This computer</strong>. Its work runs there, so calls made while the computer is off wait up to 7 days and arrive when it is back.</li>
+<li>With a <a href="/blog/munder-difflin-cloud-office/">Cloud Office</a> (Max, or the Teams add on), set <strong>Lands in</strong> to <strong>Cloud Office</strong>: “Calls land in your office, whether this app is open or not.”</li>
+<li>If the page says <strong>This computer is not confirmed yet</strong>, confirm it for your Pro account. Until then, webhooks use the tunnel address.</li>
+</ul>
+<p>Plans are on the <a href="https://munderdiffl.in/pricing.html">pricing page</a>. For schedules, see <a href="/blog/munder-difflin-automations/">automations</a>; for teammates’ offices, see <a href="/blog/munder-difflin-teams/">Teams</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Does a Munder Difflin webhook address ever change?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not on Pro. Each webhook keeps one permanent address through restarts, and a new secret keeps the same address. On Free the address is a tunnel that changes at least every 12 hours.</p></details>
+          <details><summary>What happens to a call while my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On Pro it waits up to 7 days and arrives the moment your computer is back. With a Cloud Office you can set the webhook to land there instead, and calls land whether the app is open or not.</p></details>
+          <details><summary>Who answers a webhook call?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The agent you pick for that webhook. With none picked, the default agent answers, and that is your orchestrator unless you change it. If the chosen agent is stopped, the orchestrator answers.</p></details>
+          <details><summary>Can I approve calls before any work starts?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Set Mode to strict under More. Each call then waits in Inbox, Webhooks with Approve and Reject, and nothing runs until you approve it.</p></details>
+          <details><summary>Do replies go back to GitHub, Linear or Telegram?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not yet. The event goes to your agent, and the result shows in the Inbox after the call once its task is done.</p></details>
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/webhooks/">Webhooks</a><a class="chip c-plain" href="/blog/tags/automations/">Automations</a><a class="chip c-plain" href="/blog/tags/pro/">Pro</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-hooks/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/codex-hooks/">Codex Hooks: How to Block a Tool Call Before It Runs</a></h3>
+    <p>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/fortnite-on-linux/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/fortnite-on-linux/">Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</a></h3>
+    <p>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-automations/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a></h3>
+    <p>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

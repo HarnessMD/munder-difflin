@@ -35,6 +35,9 @@ permalink: /index.html
 </script>
 {% endblock %}
 {% block content %}
+{% if theme.corkboard %}
+{% include "corkboard/index.njk" %}
+{% else %}
 {%- set posts = collections.posts -%}
 <header class="page-head wrap">
   <p class="eyebrow">Notes from the office floor</p>
@@ -115,5 +118,6 @@ permalink: /index.html
     <p>New posts land here. Subscribe via <a href="{{ site.baseUrl }}feed.xml">RSS</a>.</p>
   </div>
 </div>
+{% endif %}
 {% endif %}
 {% endblock %}

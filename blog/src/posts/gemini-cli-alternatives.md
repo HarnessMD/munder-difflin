@@ -28,7 +28,7 @@ Our view: Antigravity CLI is the first Gemini CLI alternative to try, because Go
 
 ## What is Gemini CLI, and what does it cost now?
 
-Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys".
+Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys". Our [Gemini CLI explainer](/blog/what-is-gemini-cli/) covers what it does day to day.
 
 [Google's announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) of 19 May 2026 set that date and said Gemini CLI "will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys." Stable [v0.67.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0) shipped on 4 Nov 2026.
 
@@ -65,7 +65,7 @@ The [models page](https://antigravity.google/docs/models/) lists Gemini 4 Argon,
 
 ## 2. Munder Difflin: if one agent at a time is the bottleneck
 
-[Munder Difflin](https://harnessmd.com/download) is ours, for several agents on research, writing, ops and code side by side. Engines such as Claude Code, Codex and Gemini CLI do the work, so Gemini CLI can stay as one engine. Slack and webhooks bring jobs in; MCP servers, skills and plugins add tools. A Cloud Office and a mobile app are coming soon. Today, agents run while your computer runs. See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+[Munder Difflin](https://harnessmd.com/download) is ours, for several agents on research, writing, ops and code side by side. Engines such as Claude Code, Codex and Gemini CLI do the work, so Gemini CLI can stay as one engine. Slack and webhooks bring jobs in; MCP servers, skills and plugins add tools. Agents run on your computer, or in its Cloud Office, always on, with your computer off. A mobile app is coming soon. See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Claude Code: if you want Anthropic's models
 
@@ -89,6 +89,6 @@ If you came for a free tier, keep walking. The [auth docs](https://qwenlm.github
 
 ## When should you stay on Gemini CLI?
 
-Stay if your company already pays for Gemini Code Assist Standard or Enterprise. Google's announcement tells those customers "your access remains unchanged" and promises "access to the latest Gemini models and other updates." Scripts built on `gemini -p --output-format json` are another reason not to rush.
+Stay if your company already pays for Gemini Code Assist Standard or Enterprise. Google's announcement tells those customers "your access remains unchanged" and promises "access to the latest Gemini models and other updates." Scripts built on `gemini -p --output-format json` are another reason not to rush. If you are weighing GitHub's terminal agent instead, our [GitHub Copilot CLI alternatives](/blog/github-copilot-cli-alternatives/) page compares five options, checked 19 Nov 2026.
 
 <link rel="stylesheet" href="/blog/assets/media/gemini-cli-alternatives/motion.css"><script defer src="/blog/assets/media/gemini-cli-alternatives/motion.js"></script>

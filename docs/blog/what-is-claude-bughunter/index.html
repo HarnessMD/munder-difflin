@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What is Claude-BugHunter? Claude Code Bug Bounty Skills</title>
+<meta name="description" content="Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects." />
+<link rel="canonical" href="https://munderdiffl.in/blog/what-is-claude-bughunter/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What is Claude-BugHunter? Claude Code Bug Bounty Skills" />
+<meta property="og:description" content="Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects." />
+<meta property="og:url" content="https://munderdiffl.in/blog/what-is-claude-bughunter/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/what-is-claude-bughunter/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. A sky pill reading Concepts, the title What is Claude-BugHunter?, the line A Claude Code skill bundle for bug hunting, and a Checked 27 Nov 2026 line. Two cards: a lilac card reading 85 skills under a small yellow tool roll, and a mint card reading Written authorization under a small soft white permit card." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-11-27T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="Open Source" />
+<meta property="article:tag" content="Skills" />
+<meta property="article:tag" content="Claude Code" />
+<meta property="article:tag" content="Security" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What is Claude-BugHunter? Claude Code Bug Bounty Skills" />
+<meta name="twitter:description" content="Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/what-is-claude-bughunter/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. A sky pill reading Concepts, the title What is Claude-BugHunter?, the line A Claude Code skill bundle for bug hunting, and a Checked 27 Nov 2026 line. Two cards: a lilac card reading 85 skills under a small yellow tool roll, and a mint card reading Written authorization under a small soft white permit card." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting",
+  "description": "Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects.",
+  "image": ["https://munderdiffl.in/blog/assets/media/what-is-claude-bughunter/hero.png"],
+  "datePublished": "2026-11-27T00:00:00.000Z",
+  "dateModified": "2026-11-27T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/what-is-claude-bughunter/" },
+  "keywords": "claude bughunter, claude bug hunter, claude code bug bounty, claude code security skills, claude code skill bundle, claude bughunter install",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/what-is-claude-bughunter/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting", "item": "https://munderdiffl.in/blog/what-is-claude-bughunter/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is it legal to use?", "acceptedAnswer": { "@type": "Answer", "text": "The README says the skills \"are intended for assets you own or have written authorization to assess (bug-bounty in-scope assets, pentest engagement letters, CTF challenges, your own infrastructure).\" Its SECURITY.md says the bundle is not intended for any activity that violates laws such as the Computer Fraud and Abuse Act or the UK Computer Misuse Act. Our view: use it only on systems you are allowed to test, get written permission first and keep to the program's scope." } },
+    { "@type": "Question", "name": "How do I install Claude-BugHunter in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Per the README, from inside Claude Code run `/plugin marketplace add elementalsouls/Claude-BugHunter`, then `/plugin install claude-bughunter@elementalsouls`. Or clone the repo and run `bash scripts/install.sh` on macOS or Linux, or `pwsh ./scripts/install.ps1` on Windows." } },
+    { "@type": "Question", "name": "Do I need a HackerOne account?", "acceptedAnswer": { "@type": "Answer", "text": "No. The README says \"A HackerOne account is optional.\" The username and token only let the HackerOne MCP read your private programs and your own reports, and every skill and command works without them." } },
+    { "@type": "Question", "name": "Does Claude-BugHunter work outside Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "The skills do, per the README: they load in Claude Code, OpenCode, OpenAI Codex CLI, Hermes Agent and Google AntiGravity. The README says \"the slash commands and `/hunt` engine stay Claude-Code-only by design.\"" } },
+    { "@type": "Question", "name": "What licence is Claude-BugHunter under?", "acceptedAnswer": { "@type": "Answer", "text": "Two licences, per the README: the code (Python helpers and shell scripts) is MIT, and the content (skill methodology, wordlists, docs) is Creative Commons Attribution 4.0. The GitHub API lists the repo as MIT, checked 27 Nov 2026." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting</h1>
+    <p class="dek">Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-27">27 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/skills/">Skills</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-claude-bughunter">What is Claude-BugHunter?</a></li>
+          <li><a href="#what-is-inside-claude-bughunter">What is inside Claude-BugHunter?</a></li>
+          <li><a href="#how-do-you-install-claude-bughunter">How do you install Claude-BugHunter?</a></li>
+          <li><a href="#who-is-claude-bughunter-for-and-what-must-you-have-first">Who is Claude-BugHunter for, and what must you have first?</a></li>
+          <li><a href="#how-does-claude-bughunter-fit-with-other-claude-code-skills">How does Claude-BugHunter fit with other Claude Code skills?</a></li>
+          <li><a href="#claude-bughunter-at-a-glance">Claude-BugHunter at a glance</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>7 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-claude-bughunter">What is Claude-BugHunter?</a></li>
+            <li><a href="#what-is-inside-claude-bughunter">What is inside Claude-BugHunter?</a></li>
+            <li><a href="#how-do-you-install-claude-bughunter">How do you install Claude-BugHunter?</a></li>
+            <li><a href="#who-is-claude-bughunter-for-and-what-must-you-have-first">Who is Claude-BugHunter for, and what must you have first?</a></li>
+            <li><a href="#how-does-claude-bughunter-fit-with-other-claude-code-skills">How does Claude-BugHunter fit with other Claude Code skills?</a></li>
+            <li><a href="#claude-bughunter-at-a-glance">Claude-BugHunter at a glance</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-claude-bughunter/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A sky pill reading Concepts, the title What is Claude-BugHunter?, the line A Claude Code skill bundle for bug hunting, and a Checked 27 Nov 2026 line. Two cards: a lilac card reading 85 skills under a small yellow tool roll, and a mint card reading Written authorization under a small soft white permit card.">
+          </figure>
+        </div>
+
+        <p>Claude-BugHunter is “a self-contained Claude skill bundle for bug hunting and external red-team work”, per its <a href="https://github.com/elementalsouls/Claude-BugHunter">README</a>. It is a set of Claude Code skills and slash commands, published on GitHub by elementalsouls. Checked 27 Nov 2026.</p>
+<p>If you run AI agents, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
+
+        <section class="sec" aria-labelledby="what-is-claude-bughunter">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-claude-bughunter" tabindex="-1">What is Claude-BugHunter? <a class="anchor" href="#what-is-claude-bughunter" aria-hidden="true">#</a></h2>
+<p>Claude-BugHunter is “a drop-in skill bundle for the Claude Code skills system”, in the README’s words. You do not call its skills by name: “describe what you’re testing in plain English and the relevant skill loads.”</p>
+<p>The README stacks four layers, which it calls Think, Hunt webapps, Hit the perimeter and Ship it. It covers the “external attack surface”, which it defines as “anything reachable from the internet without first compromising an internal endpoint”. Its “In scope” list starts with “Bug bounty hunting” and “Web application pentesting”, and ends with “Reporting”.</p>
+<p>The README also lists what it leaves out, such as internal Active Directory attacks and C2 frameworks. It calls these “not gaps, design decisions”.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-inside-claude-bughunter">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-is-inside-claude-bughunter" tabindex="-1">What is inside Claude-BugHunter? <a class="anchor" href="#what-is-inside-claude-bughunter" aria-hidden="true">#</a></h2>
+<p>It holds 85 skills and 16 slash commands, the project’s own figures. On 27 Nov 2026 the repo’s <a href="https://github.com/elementalsouls/Claude-BugHunter/tree/main/skills"><code>skills</code> folder</a> held 85 folders and its <code>commands</code> folder 16 files. The README sorts the skills into five categories:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Category, per the README</th>
+<th>Skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hunt, web app vuln classes</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Enterprise platform attack</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Reporting and validation</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Recon and OSINT</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Methodology and mindset</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The README’s examples for the hunt category include XSS, SSRF and IDOR. Reporting skills include <code>triage-validation</code>, <code>evidence-hygiene</code> and <code>report-writing</code>. The slash commands include <code>/hunt</code> and <code>/report</code>.</p>
+<figure class="mg" data-scene="toolroll"><img src="/blog/assets/media/what-is-claude-bughunter/toolroll.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue tool roll on a blue strap unrolls from left to right and shows five yellow pockets labelled Hunt, Enterprise platform, Reporting and validation, Recon and OSINT, and Methodology and mindset. A soft white card rises from each pocket in turn with its count: 58, 10, 7, 5 and 5. A lilac tag on the strap reads 85 skills. Tap a pocket to lift its card again."><figcaption>The README sorts 85 skills into five categories, from Hunt to Methodology and mindset. Read 27 Nov 2026.</figcaption></figure>
+<p>The hunt skills draw on what the README calls “681 disclosed-report patterns (433 now individually cited &amp; auditable) across 24 core vulnerability classes”. It says those patterns come from disclosed HackerOne reports.</p>
+<figure class="mg" data-scene="filingtray"><img src="/blog/assets/media/what-is-claude-bughunter/filingtray.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, soft white report cards slide one at a time into a yellow filing tray and drop into blue folders labelled XSS, SSRF and IDOR. A lilac counter on the tray reads 681 report patterns and a sky tag beside it reads 24 classes. Tap a folder to open it and see its cards."><figcaption>The project's own figures: 681 report patterns across 24 classes. Read 27 Nov 2026.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-install-claude-bughunter">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-do-you-install-claude-bughunter" tabindex="-1">How do you install Claude-BugHunter? <a class="anchor" href="#how-do-you-install-claude-bughunter" aria-hidden="true">#</a></h2>
+<p>The README recommends installing it as a Claude Code plugin. From inside Claude Code:</p>
+<pre class="language-text"><code class="language-text">/plugin marketplace add elementalsouls/Claude-BugHunter
+/plugin install claude-bughunter@elementalsouls</code></pre>
+<p>Per the README, “All 85 skills + 16 commands load namespaced under <code>claude-bughunter:</code>”. The install asks for a HackerOne API username and token, but “A HackerOne account is optional.” Leave both blank if you do not need the HackerOne MCP to read your private programs and your own reports.</p>
+<p>Or copy the files in from a clone, which the README calls Option B:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/elementalsouls/Claude-BugHunter.git
+<span class="token builtin class-name">cd</span> Claude-BugHunter</code></pre>
+<pre class="language-bash"><code class="language-bash"><span class="token comment"># macOS / Linux</span>
+<span class="token function">bash</span> scripts/install.sh
+
+<span class="token comment"># Windows (PowerShell)</span>
+pwsh ./scripts/install.ps1</code></pre>
+<p>Both copy the skills and commands into <code>~/.claude/</code> on macOS and Linux, the README says. Then open Claude Code and describe your task in plain English, or start a slash command such as <code>/hunt</code>. The <a href="https://github.com/elementalsouls/Claude-BugHunter/blob/main/INSTALL.md"><code>INSTALL.md</code></a> guide lists Claude Code as a prerequisite, plus Python 3.9 or later for its <code>cbh</code> CLI runner.</p>
+<p>Its <a href="https://github.com/elementalsouls/Claude-BugHunter/blob/main/SECURITY.md"><code>SECURITY.md</code></a> adds: “Agent Skills are third-party code”, so “treat them like any dependency you run”. It says “Review before you trust” and to pin to a reviewed tag or commit “rather than tracking <code>main</code>”.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="who-is-claude-bughunter-for-and-what-must-you-have-first">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="who-is-claude-bughunter-for-and-what-must-you-have-first" tabindex="-1">Who is Claude-BugHunter for, and what must you have first? <a class="anchor" href="#who-is-claude-bughunter-for-and-what-must-you-have-first" aria-hidden="true">#</a></h2>
+<p>It is for authorised security work, and you need permission before you start. The README’s <a href="https://github.com/elementalsouls/Claude-BugHunter#authorization">Authorization</a> section says: “These skills are intended for assets you own or have written authorization to assess (bug-bounty in-scope assets, pentest engagement letters, CTF challenges, your own infrastructure).”</p>
+<figure class="mg" data-scene="permitcard"><img src="/blog/assets/media/what-is-claude-bughunter/permitcard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white permit card slides out of a blue wallet. A yellow stamp presses down and leaves the words In scope, and a mint check mark appears beside the line Written authorization. A lilac gate behind the card swings open only after the stamp lands. Tap the card to stamp it again."><figcaption>The README says the skills are for assets you own or have written authorization to assess. Read 27 Nov 2026.</figcaption></figure>
+<p>The README says the “7-Question Gate” in <code>triage-validation</code> “explicitly asks whether the asset is in scope (Q3)”, and that <code>/hunt</code> “states the engagement frame (authorized, scope-bounded, remediable finding) on its first turn”. It says the bundle “explicitly excludes” items such as “weaponizing 0-days against unauthorized targets” and “malware development”. <code>SECURITY.md</code> says the bundle is not intended for any activity that violates laws such as the Computer Fraud and Abuse Act or the UK Computer Misuse Act. It ends: if you are unsure, “stop and verify in writing” before proceeding.</p>
+<p>The README also warns that Anthropic’s safeguards mean “even authorized, in-scope work can hit a refusal”. It says: “Do not reword an offensive engagement to look defensive to get past a classifier”. It points to Anthropic’s <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a>, which Anthropic says “lets verified security professionals use our most capable models for advanced security work with fewer interruptions from our cyber safeguards”. That page says bug bounty hunters can apply for Defense Access, and “It isn’t available on the Free plan.”</p>
+<p>Our view: test only systems you have written permission to test, read the program’s scope before each session, and keep your agent inside it. <a href="/blog/security-for-ai-coding-agents/">Security for AI Coding Agents: A Practical Guide</a> covers habits for any agent.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-claude-bughunter-fit-with-other-claude-code-skills">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="how-does-claude-bughunter-fit-with-other-claude-code-skills" tabindex="-1">How does Claude-BugHunter fit with other Claude Code skills? <a class="anchor" href="#how-does-claude-bughunter-fit-with-other-claude-code-skills" aria-hidden="true">#</a></h2>
+<p>Its skills are plain <code>SKILL.md</code> files, the format Claude Code loads for any skill. The README says Claude Code, OpenCode, OpenAI Codex CLI, Hermes Agent and Google AntiGravity all load them, while “the slash commands and <code>/hunt</code> engine stay Claude-Code-only by design.”</p>
+<p>Our pages on skills: <a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a> and <a href="/blog/what-is-superpowers/">What is Superpowers? The skills library for coding agents</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="claude-bughunter-at-a-glance">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="claude-bughunter-at-a-glance" tabindex="-1">Claude-BugHunter at a glance <a class="anchor" href="#claude-bughunter-at-a-glance" aria-hidden="true">#</a></h2>
+<p>Checked on 27 Nov 2026.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>A Claude Code skill bundle for bug hunting and external red team work</td>
+</tr>
+<tr>
+<td>Made by</td>
+<td>elementalsouls on GitHub</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>elementalsouls/Claude-BugHunter, created 5 May 2026</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>Code MIT, content CC BY 4.0, per the README; the GitHub API lists MIT</td>
+</tr>
+<tr>
+<td>Last push</td>
+<td>27 Nov 2026, 02:38 UTC</td>
+</tr>
+<tr>
+<td>Latest release</td>
+<td><a href="https://github.com/elementalsouls/Claude-BugHunter/releases/tag/v2.1">v2.1</a>, 5 Jun 2026</td>
+</tr>
+<tr>
+<td>Stars</td>
+<td>24,800 at 03:48 UTC on 27 Nov 2026</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>85, in five categories (the project’s own figures)</td>
+</tr>
+<tr>
+<td>Slash commands</td>
+<td>16 (the project’s own figures)</td>
+</tr>
+<tr>
+<td>Report patterns</td>
+<td>681 report patterns across 24 classes (the project’s own figures)</td>
+</tr>
+<tr>
+<td>Meant for</td>
+<td>Assets you own or have written authorization to assess</td>
+</tr>
+</tbody>
+</table>
+</div>
+<link rel="stylesheet" href="/blog/assets/media/what-is-claude-bughunter/motion.css"><script defer src="/blog/assets/media/what-is-claude-bughunter/motion.js"></script>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is it legal to use?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The README says the skills &quot;are intended for assets you own or have written authorization to assess (bug-bounty in-scope assets, pentest engagement letters, CTF challenges, your own infrastructure).&quot; Its SECURITY.md says the bundle is not intended for any activity that violates laws such as the Computer Fraud and Abuse Act or the UK Computer Misuse Act. Our view: use it only on systems you are allowed to test, get written permission first and keep to the program&#39;s scope.</p></details>
+          <details><summary>How do I install Claude-BugHunter in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Per the README, from inside Claude Code run `/plugin marketplace add elementalsouls/Claude-BugHunter`, then `/plugin install claude-bughunter@elementalsouls`. Or clone the repo and run `bash scripts/install.sh` on macOS or Linux, or `pwsh ./scripts/install.ps1` on Windows.</p></details>
+          <details><summary>Do I need a HackerOne account?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The README says &quot;A HackerOne account is optional.&quot; The username and token only let the HackerOne MCP read your private programs and your own reports, and every skill and command works without them.</p></details>
+          <details><summary>Does Claude-BugHunter work outside Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The skills do, per the README: they load in Claude Code, OpenCode, OpenAI Codex CLI, Hermes Agent and Google AntiGravity. The README says &quot;the slash commands and `/hunt` engine stay Claude-Code-only by design.&quot;</p></details>
+          <details><summary>What licence is Claude-BugHunter under?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Two licences, per the README: the code (Python helpers and shell scripts) is MIT, and the content (skill methodology, wordlists, docs) is Creative Commons Attribution 4.0. The GitHub API lists the repo as MIT, checked 27 Nov 2026.</p></details>
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/skills/">Skills</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/security/">Security</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</a></h3>
+    <p>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-live/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/gemini-4-live/">Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</a></h3>
+    <p>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

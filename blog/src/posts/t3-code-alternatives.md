@@ -28,7 +28,7 @@ Our view: Claude Code's desktop app is the T3 Code alternative to try first if C
 
 ## What is T3 Code?
 
-T3 Code is a free, MIT licensed app that controls the coding agents already set up on your computer. Its [README](https://github.com/pingdotgg/t3code), read 3 Nov 2026, calls it an "agent harness control surface", with a mobile app, a web app and an Electron desktop app. It "Works with your subscriptions on Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigravity, and fx."
+T3 Code is a free, MIT licensed app that controls the coding agents already set up on your computer. Its [README](https://github.com/pingdotgg/t3code), read 3 Nov 2026, calls it an "agent harness control surface", with a mobile app, a web app and an Electron desktop app. It "Works with your subscriptions on Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigravity, and fx." For Kiro, which the [3 Nov nightly](https://github.com/pingdotgg/t3code/releases/tag/v0.1.7-nightly.20261103.4106) adds as a beta provider, see [What is Kiro?](/blog/what-is-kiro/).
 
 On cost, its [FAQ](https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md) says: "Nothing. There's no way to pay us to use T3 Code." You still pay each agent's plan. T3 Connect, its remote link, is "free too, for now" for up to 3 machines per account.
 
@@ -71,7 +71,7 @@ The same docs ask for "an active paid subscription: Pro, Max, Ultra, Team, or En
 
 ## 2. Munder Difflin: if you want a team for more than code
 
-[Munder Difflin](https://harnessmd.com/download) is what we make, and it fits if you want several agents on research, writing, ops and coding, not only threads in one repo. It runs on engines such as Claude Code, Codex and Gemini CLI. Work comes in from Slack and webhooks, and tools connect through MCP servers, skills and plugins. As with T3 Code, agents run while your computer runs. A Cloud Office and a mobile app are coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+[Munder Difflin](https://harnessmd.com/download) is what we make, and it fits if you want several agents on research, writing, ops and coding, not only threads in one repo. It runs on engines such as Claude Code, Codex and Gemini CLI. Work comes in from Slack and webhooks, and tools connect through MCP servers, skills and plugins. As with T3 Code, agents can run on your computer. They can also run in Munder Difflin's Cloud Office, always on, with your computer off. A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Codex in the ChatGPT app: if Codex is your main agent
 

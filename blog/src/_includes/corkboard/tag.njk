@@ -1,0 +1,13 @@
+{#- A tag page on the board. Expects `tag` and `matches` from tag.njk. -#}
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li><a href="{{ '/' | u }}">Blog</a></li><li><a href="{{ '/topics/' | u }}">Topics</a></li><li aria-current="page">#{{ tag.name }}</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tag</p>
+  <h1 class="ix-title sm">#{{ tag.name }}</h1>
+  <p class="ix-lead">{{ matches.length }} post{{ "s" if matches.length != 1 }} tagged <strong>{{ tag.name }}</strong>.</p>
+</header>
+<div class="wrap">
+  <h2 class="sr">Posts tagged {{ tag.name }}</h2>
+  {%- set board = "tag" %}
+  {%- set boardList = matches %}
+  {% include "corkboard/board.njk" %}
+</div>

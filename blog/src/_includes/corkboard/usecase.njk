@@ -1,0 +1,20 @@
+{#- The in article plug: one feature with a small app mock (aside.usecase[data-feature]).
+    Picked by frontmatter `feature`, else by category (see _data/corkboard.js).
+    Placed once, after about 40 percent of the post's H2s. -#}
+{%- from "corkboard/usecase-mock.njk" import mock -%}
+{%- set fkey = feature if (feature and corkboard.features[feature]) else (corkboard.categoryFeature[category] or corkboard.defaultFeature) -%}
+{%- set f = corkboard.features[fkey] -%}
+<aside class="usecase" id="usecase" data-feature="{{ fkey }}" data-variants="{{ '/assets/corkboard/usecases.json' | u }}" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">{{ f.key }}</span></p>
+    <p class="uc-h" id="ucH">{{ f.h }}</p>
+    <p class="uc-p" id="ucP">{{ f.p }}</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="{{ corkboard.download }}" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="{{ site.origin }}/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock">{{ mock(f, corkboard.tints) }}</div>
+</aside>

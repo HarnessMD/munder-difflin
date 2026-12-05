@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qwen4-Max vs Claude Opus 5.5 (2026): Price and Claude Code</title>
+<meta name="description" content="Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026." />
+<link rel="canonical" href="https://munderdiffl.in/blog/qwen4-max-vs-claude-opus-5-5/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Qwen4-Max vs Claude Opus 5.5 (2026): Price and Claude Code" />
+<meta property="og:description" content="Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026." />
+<meta property="og:url" content="https://munderdiffl.in/blog/qwen4-max-vs-claude-opus-5-5/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/qwen4-max-vs-claude-opus-5-5/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. A pill reading Comparisons, the title Qwen4-Max vs Claude Opus 5.5, the line Price, limits and Claude Code setup and a Checked 16 Nov 2026 line. Two tiles joined by a thin line read Qwen4-Max $6.00 and Claude Opus 5.5 $24.00, labelled 1M input plus 1M output." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-11-16T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Comparisons" />
+<meta property="article:tag" content="Models" />
+<meta property="article:tag" content="Claude Code" />
+<meta property="article:tag" content="Cost" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Qwen4-Max vs Claude Opus 5.5 (2026): Price and Claude Code" />
+<meta name="twitter:description" content="Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/qwen4-max-vs-claude-opus-5-5/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. A pill reading Comparisons, the title Qwen4-Max vs Claude Opus 5.5, the line Price, limits and Claude Code setup and a Checked 16 Nov 2026 line. Two tiles joined by a thin line read Qwen4-Max $6.00 and Claude Opus 5.5 $24.00, labelled 1M input plus 1M output." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Qwen4-Max vs Claude Opus 5.5: Price, Limits and Claude Code Setup (Nov 2026)",
+  "description": "Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026.",
+  "image": ["https://munderdiffl.in/blog/assets/media/qwen4-max-vs-claude-opus-5-5/hero.png"],
+  "datePublished": "2026-11-16T00:00:00.000Z",
+  "dateModified": "2026-11-16T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/qwen4-max-vs-claude-opus-5-5/" },
+  "keywords": "qwen4-max vs claude opus 5.5, qwen4 max vs opus 5.5, qwen4-max vs claude, qwen4-max price vs claude opus, qwen4-max in claude code, qwen vs claude opus 5.5",
+  "articleSection": "Comparisons",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/qwen4-max-vs-claude-opus-5-5/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Qwen4-Max vs Claude Opus 5.5: Price, Limits and Claude Code Setup (Nov 2026)", "item": "https://munderdiffl.in/blog/qwen4-max-vs-claude-opus-5-5/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Qwen4-Max cheaper than Claude Opus 5.5?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, about four times cheaper for the same tokens at list prices on 16 Nov 2026. One million input tokens plus one million output tokens cost $6.00 on Qwen4-Max ($1.50 plus $4.50, QwenCloud's Singapore region list price) and $24.00 on Claude Opus 5.5 ($4 plus $20, Anthropic's pricing page)." } },
+    { "@type": "Question", "name": "Can I use Qwen4-Max in Claude Code instead of Opus 5.5?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. QwenCloud's Claude Code guide, read 16 Nov 2026, points ANTHROPIC_BASE_URL at its Anthropic compatible endpoint, sets ANTHROPIC_DEFAULT_OPUS_MODEL to qwen4-max and keeps CLAUDE_CODE_MAX_CONTEXT_TOKENS at 983616. The guide says these variables apply only to the current terminal." } },
+    { "@type": "Question", "name": "Is Qwen4-Max better than Claude Opus 5.5 at coding?", "acceptedAnswer": { "@type": "Answer", "text": "No published number compares them directly. The text of Qwen's launch post of 16 Nov 2026 reports gains against Qwen3.8-Max, its previous Max model. Anthropic's post of 22 Sep 2026 gives Claude Opus 5.5 66.4% on Terminal-Bench 4.0 at xhigh effort, and predates Qwen4-Max." } },
+    { "@type": "Question", "name": "Do Qwen4-Max and Claude Opus 5.5 have the same context window?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, 1M tokens each, per Qwen's launch post and Anthropic's models overview, read 16 Nov 2026. Output differs: Anthropic lists 128K tokens for Opus 5.5, and QwenCloud's Claude Code guide gives Qwen4-Max 131,072 tokens in non thinking mode and 262,144 for thinking and the final answer combined." } },
+    { "@type": "Question", "name": "Can I download the weights of either model?", "acceptedAnswer": { "@type": "Answer", "text": "Neither vendor names a download. Qwen's post says Qwen4-Max is available on QwenCloud through the Token Plan or the API, and that \"Smaller models in the family are coming to open source.\" Anthropic says Claude Opus 5.5 is available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-comparisons" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/comparisons/">Comparisons</a></li>
+        <li aria-current="page">Qwen4-Max vs Claude Opus 5.5</li>
+      </ol>
+    </nav>
+    <h1 id="post-title" class="long">Qwen4-Max vs Claude Opus 5.5: Price, Limits and Claude Code Setup (Nov 2026)</h1>
+    <p class="dek">Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-16">16 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
+      <a class="chip c-plain" href="/blog/tags/models/">Models</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/cost/">Cost</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#qwen4-max-vs-claude-opus-55-at-a-glance-checked-16-nov-2026">Qwen4-Max vs Claude Opus 5.5 at a glance (checked 16 Nov 2026)</a></li>
+          <li><a href="#which-is-cheaper-qwen4-max-or-claude-opus-55">Which is cheaper, Qwen4-Max or Claude Opus 5.5?</a></li>
+          <li><a href="#which-has-the-bigger-limits">Which has the bigger limits?</a></li>
+          <li><a href="#how-does-each-run-in-claude-code">How does each run in Claude Code?</a></li>
+          <li><a href="#can-you-download-either-model">Can you download either model?</a></li>
+          <li><a href="#what-do-the-vendors-own-benchmarks-say">What do the vendors’ own benchmarks say?</a></li>
+          <li><a href="#how-to-choose">How to choose</a></li>
+          <li><a href="#where-does-a-team-of-agents-fit">Where does a team of agents fit?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#qwen4-max-vs-claude-opus-55-at-a-glance-checked-16-nov-2026">Qwen4-Max vs Claude Opus 5.5 at a glance (checked 16 Nov 2026)</a></li>
+            <li><a href="#which-is-cheaper-qwen4-max-or-claude-opus-55">Which is cheaper, Qwen4-Max or Claude Opus 5.5?</a></li>
+            <li><a href="#which-has-the-bigger-limits">Which has the bigger limits?</a></li>
+            <li><a href="#how-does-each-run-in-claude-code">How does each run in Claude Code?</a></li>
+            <li><a href="#can-you-download-either-model">Can you download either model?</a></li>
+            <li><a href="#what-do-the-vendors-own-benchmarks-say">What do the vendors’ own benchmarks say?</a></li>
+            <li><a href="#how-to-choose">How to choose</a></li>
+            <li><a href="#where-does-a-team-of-agents-fit">Where does a team of agents fit?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Comparisons, the title Qwen4-Max vs Claude Opus 5.5, the line Price, limits and Claude Code setup and a Checked 16 Nov 2026 line. Two tiles joined by a thin line read Qwen4-Max $6.00 and Claude Opus 5.5 $24.00, labelled 1M input plus 1M output.">
+          </figure>
+        </div>
+
+        <p>Qwen4-Max is the cheaper pick, at a quarter of Claude Opus 5.5’s cost for 1M input plus 1M output tokens at list prices, while Opus 5.5 is what Claude Code runs by default with nothing to set up. Both take a 1M token context. Checked 16 Nov 2026.</p>
+<p>This page sits in our <a href="/blog/topics/comparisons/">Comparisons hub</a>; our <a href="/blog/qwen4-max/">Qwen4-Max page</a> covers the model on its own.</p>
+
+        <section class="sec" aria-labelledby="qwen4-max-vs-claude-opus-55-at-a-glance-checked-16-nov-2026">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="qwen4-max-vs-claude-opus-55-at-a-glance-checked-16-nov-2026" tabindex="-1">Qwen4-Max vs Claude Opus 5.5 at a glance (checked 16 Nov 2026) <a class="anchor" href="#qwen4-max-vs-claude-opus-55-at-a-glance-checked-16-nov-2026" aria-hidden="true">#</a></h2>
+<p>Qwen4-Max wins on price; the context window is a tie.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Qwen4-Max</th>
+<th>Claude Opus 5.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released</td>
+<td>16 Nov 2026</td>
+<td>22 Sep 2026</td>
+</tr>
+<tr>
+<td>Model ID</td>
+<td><code>qwen4-max</code></td>
+<td><code>claude-opus-5-5</code></td>
+</tr>
+<tr>
+<td>Input, per 1M tokens</td>
+<td>$1.50</td>
+<td>$4</td>
+</tr>
+<tr>
+<td>Output, per 1M tokens</td>
+<td>$4.50</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>Cache read, per 1M tokens</td>
+<td>$0.075</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>1M tokens</td>
+<td>1M tokens</td>
+</tr>
+<tr>
+<td>Max output</td>
+<td>131,072 non thinking; 262,144 thinking plus answer</td>
+<td>128K tokens</td>
+</tr>
+<tr>
+<td>Weights</td>
+<td>No download named</td>
+<td>No download named</td>
+</tr>
+<tr>
+<td>In Claude Code</td>
+<td>Through QwenCloud’s Anthropic compatible endpoint</td>
+<td>Default on Pro, Max, Ultra, Team, Enterprise and the API</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sources, read 16 Nov 2026: Qwen’s <a href="https://qwen.ai/blog?id=qwen4-max">launch post</a>, <a href="https://www.qwencloud.com/models/qwen4-max">model page</a> (Singapore) and <a href="https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code">Claude Code guide</a>; Anthropic’s <a href="https://platform.claude.com/docs/en/models/overview">models overview</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing</a> and <a href="https://www.anthropic.com/claude-opus-5-5">Opus 5.5 post</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-is-cheaper-qwen4-max-or-claude-opus-55">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="which-is-cheaper-qwen4-max-or-claude-opus-55" tabindex="-1">Which is cheaper, Qwen4-Max or Claude Opus 5.5? <a class="anchor" href="#which-is-cheaper-qwen4-max-or-claude-opus-55" aria-hidden="true">#</a></h2>
+<p>Qwen4-Max, by about four times for the same tokens. On 16 Nov 2026 the QwenCloud model page listed $1.50 per million input tokens and $4.50 per million output tokens as its Singapore region list price, and Anthropic’s pricing page listed $4 and $20 for Claude Opus 5.5. For 1M input plus 1M output tokens at those prices:</p>
+<ul>
+<li>Qwen4-Max: $1.50 + $4.50 = $6.00</li>
+<li>Claude Opus 5.5: $4 + $20 = $24.00</li>
+</ul>
+<p>Opus costs about 2.7 times more for input and cache reads ($0.20 against $0.075) and 4.4 times more for output, on 16 Nov 2026. Anthropic’s Batch API takes 50% off, which brings the Opus pair to $12.00 on 16 Nov 2026.</p>
+<p>Qwen’s post of 16 Nov 2026 adds its own figure: average cost per task on its Work360 test “drops from $4.43 to $1.67” against Qwen3.8-Max.</p>
+<p>Who it suits, in our view: Qwen4-Max fits volume work where the token bill is the main cost.</p>
+<figure class="mg" data-scene="odometer"><img src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/odometer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, two odometers sit side by side under a yellow banner reading 1M input plus 1M output. The lilac odometer labelled Qwen rolls up to $6.00 and stops; the mint odometer labelled Opus keeps rolling to $24.00. Tapping either odometer splits its count into two sky rows: Input $1.50 and Output $4.50 for Qwen, Input $4 and Output $20 for Opus."><figcaption>List prices per 1M tokens on 16 Nov 2026: QwenCloud's Singapore region model page and Anthropic's pricing page.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="which-has-the-bigger-limits">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="which-has-the-bigger-limits" tabindex="-1">Which has the bigger limits? <a class="anchor" href="#which-has-the-bigger-limits" aria-hidden="true">#</a></h2>
+<p>They tie on context and differ on output. Qwen’s launch post gives Qwen4-Max a 1M token context, and Anthropic’s models overview lists 1M tokens of context and 128K tokens of max output for Claude Opus 5.5, both read 16 Nov 2026.</p>
+<p>For Qwen4-Max, QwenCloud’s Claude Code guide says “The maximum output is 131,072 tokens in non-thinking mode and 262,144 tokens for thinking and the final answer combined.” Its model page lists 393K Max Output instead. We think the guide’s figures are safer to plan around.</p>
+<p>Who it suits: Qwen4-Max, if you want long answers with thinking on.</p>
+<figure class="mg" data-scene="ferry"><img src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/ferry.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, two ferries cross a sky strip of water: a lilac one labelled Qwen and a mint one labelled Opus. Each carries the same yellow crate stamped 1M tokens. At the far dock each unloads a smaller blue crate stamped max output: 131,072 for Qwen and 128K for Opus. Tapping the Qwen ferry flips a small sign to thinking and its crate changes to 262,144."><figcaption>Context and output limits, read 16 Nov 2026: QwenCloud's Claude Code guide and Anthropic's models overview.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Subscriptions</span></p>
+    <p class="uc-h" id="ucH">Bring the subscriptions you already pay for.</p>
+    <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Engines</span></div><div class="mk-body"><p class="mk-ex">Example: three plans, one office</p><div class="mk-agent"><div><b>Claude Code</b><small>Pam, Product designer</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Codex</b><small>Angela, Bookkeeper</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Grok</b><small>Oscar, Research analyst</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-each-run-in-claude-code">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-does-each-run-in-claude-code" tabindex="-1">How does each run in Claude Code? <a class="anchor" href="#how-does-each-run-in-claude-code" aria-hidden="true">#</a></h2>
+<p>Opus 5.5 runs with no setup; Qwen4-Max needs an endpoint swap. Claude Code’s <a href="https://code.claude.com/docs/en/model-config">model configuration page</a>, read 16 Nov 2026, says the default on Pro, Max, Ultra, Team, Enterprise and the Anthropic API is Opus 5.5, which “requires v2.1.280 or later”.</p>
+<p>For Qwen4-Max, QwenCloud’s guide sets <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> to <code>qwen4-max</code> and keeps <code>CLAUDE_CODE_MAX_CONTEXT_TOKENS</code> at 983616. With a Token Plan key:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">ANTHROPIC_AUTH_TOKEN</span><span class="token operator">=</span><span class="token string">"YOUR_API_KEY"</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">ANTHROPIC_BASE_URL</span><span class="token operator">=</span><span class="token string">"https://token-plan.maas.qwencloudapi.com/apps/anthropic"</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="token operator">=</span><span class="token string">"qwen4-max"</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">CLAUDE_CODE_MAX_CONTEXT_TOKENS</span><span class="token operator">=</span><span class="token string">"983616"</span></code></pre>
+<p>Claude Code still calls the slot Opus; it just has a different model sitting in it. The guide’s sample block still shows <code>qwen4-max-preview</code> there, so change that line. If long output is cut off, the guide says to set <code>CLAUDE_CODE_MAX_OUTPUT_TOKENS=131072</code>.</p>
+<p>Two catches. The <a href="https://docs.qwencloud.com/token-plan/overview">Token Plan overview</a> says the plan “can be purchased and used only in the Singapore region”. And the variables “apply only to the current terminal”, the guide says, so another terminal can keep Opus 5.5.</p>
+<p>Who it suits: Opus 5.5 fits anyone already on a Claude plan; Qwen4-Max fits a Token Plan holder.</p>
+<figure class="mg" data-scene="toytrain"><img src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/toytrain.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue toy train labelled Claude Code runs along a mint track to a set of yellow points marked ANTHROPIC_BASE_URL and turns toward a lilac station labelled Anthropic. Tapping the points flips them, and the train runs to a sky station labelled QwenCloud instead, while the sign on its carriage still reads Opus."><figcaption>Claude Code's model configuration page and QwenCloud's Claude Code guide, read 16 Nov 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="can-you-download-either-model">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="can-you-download-either-model" tabindex="-1">Can you download either model? <a class="anchor" href="#can-you-download-either-model" aria-hidden="true">#</a></h2>
+<p>No, going by the vendors. Qwen’s post of 16 Nov 2026 says Qwen4-Max “is now available on QwenCloud” through the Token Plan or the API and names no weights download, though it adds: “Smaller models in the family are coming to open source.” Anthropic’s post of 22 Sep 2026 says Opus 5.5 “is now available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.”</p>
+<p>Who it suits: if you need weights on your own hardware, neither; <a href="/blog/mistral-large-4-vs-claude-opus-5-5/">Mistral Large 4 vs Claude Opus 5.5</a> covers a model you can download.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-the-vendors-own-benchmarks-say">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="what-do-the-vendors-own-benchmarks-say" tabindex="-1">What do the vendors’ own benchmarks say? <a class="anchor" href="#what-do-the-vendors-own-benchmarks-say" aria-hidden="true">#</a></h2>
+<p>No published number compares the two directly: the text of Qwen’s post reports gains against Qwen3.8-Max, its previous Max model, and Anthropic’s post predates Qwen4-Max.</p>
+<p>Qwen says Qwen4-Max scored 52.69 on Work360, a benchmark Qwen built, up from 47.74 for Qwen3.8-Max, and used about 48% and 49% fewer tokens than it on Terminal-Bench 4.0 at Xhigh and High effort, in its 16 Nov 2026 post. Anthropic’s post of 22 Sep 2026 gives Opus 5.5 66.4% on Terminal-Bench 4.0 at xhigh effort, against 52.3% for Opus 5 in its setup. It also says “at these levels of capability we’ve found that benchmark margins have become a less reliable guide to real-world differences.”</p>
+<p>Our view: these are sellers’ claims. Try both on a few of your own tasks before you move a team over.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-to-choose">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="how-to-choose" tabindex="-1">How to choose <a class="anchor" href="#how-to-choose" aria-hidden="true">#</a></h2>
+<p>Our view: pick on price, limits and setup.</p>
+<p><strong>Pick Qwen4-Max if:</strong></p>
+<ul>
+<li>The token bill decides it: $6.00 against $24.00 for 1M input plus 1M output on 16 Nov 2026.</li>
+<li>You want up to 262,144 tokens of thinking plus answer.</li>
+<li>You already use a Token Plan in Qwen Code, Codex or Cursor.</li>
+</ul>
+<p><strong>Pick Claude Opus 5.5 if:</strong></p>
+<ul>
+<li>You have a Pro, Max, Ultra, Team or Enterprise plan, where Claude Code uses it by default.</li>
+<li>You want it through Amazon Web Services, Google Cloud or Microsoft Azure.</li>
+<li>Your work can wait for the Batch API’s 50% discount (16 Nov 2026).</li>
+</ul>
+<p>For another match up, see <a href="/blog/gemini-4-argon-vs-claude-opus-5-5/">Gemini 4 Argon vs Claude Opus 5.5</a>; for another recent launch, <a href="/blog/what-is-kimi-k3-1-pro/">Kimi K3.1 Pro</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-a-team-of-agents-fit">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="where-does-a-team-of-agents-fit" tabindex="-1">Where does a team of agents fit? <a class="anchor" href="#where-does-a-team-of-agents-fit" aria-hidden="true">#</a></h2>
+<p>We think a team works best with an expensive model on review and a cheaper one on volume. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI, take work in from Slack and webhooks, and use MCP servers, skills and plugins. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. Start with <a href="/blog/how-to-install-and-use-munder-difflin/">the install guide</a>.</p>
+<link rel="stylesheet" href="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/motion.css"><script defer src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/motion.js"></script>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is Qwen4-Max cheaper than Claude Opus 5.5?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, about four times cheaper for the same tokens at list prices on 16 Nov 2026. One million input tokens plus one million output tokens cost $6.00 on Qwen4-Max ($1.50 plus $4.50, QwenCloud&#39;s Singapore region list price) and $24.00 on Claude Opus 5.5 ($4 plus $20, Anthropic&#39;s pricing page).</p></details>
+          <details><summary>Can I use Qwen4-Max in Claude Code instead of Opus 5.5?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. QwenCloud&#39;s Claude Code guide, read 16 Nov 2026, points ANTHROPIC_BASE_URL at its Anthropic compatible endpoint, sets ANTHROPIC_DEFAULT_OPUS_MODEL to qwen4-max and keeps CLAUDE_CODE_MAX_CONTEXT_TOKENS at 983616. The guide says these variables apply only to the current terminal.</p></details>
+          <details><summary>Is Qwen4-Max better than Claude Opus 5.5 at coding?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No published number compares them directly. The text of Qwen&#39;s launch post of 16 Nov 2026 reports gains against Qwen3.8-Max, its previous Max model. Anthropic&#39;s post of 22 Sep 2026 gives Claude Opus 5.5 66.4% on Terminal-Bench 4.0 at xhigh effort, and predates Qwen4-Max.</p></details>
+          <details><summary>Do Qwen4-Max and Claude Opus 5.5 have the same context window?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, 1M tokens each, per Qwen&#39;s launch post and Anthropic&#39;s models overview, read 16 Nov 2026. Output differs: Anthropic lists 128K tokens for Opus 5.5, and QwenCloud&#39;s Claude Code guide gives Qwen4-Max 131,072 tokens in non thinking mode and 262,144 for thinking and the final answer combined.</p></details>
+          <details><summary>Can I download the weights of either model?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Neither vendor names a download. Qwen&#39;s post says Qwen4-Max is available on QwenCloud through the Token Plan or the API, and that &quot;Smaller models in the family are coming to open source.&quot; Anthropic says Claude Opus 5.5 is available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.</p></details>
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/models/">Models</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/cost/">Cost</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Comparisons</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/aws-quick-alternatives/">AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</a></h3>
+    <p>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opusclip-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
+    <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
+    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

@@ -45,8 +45,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
@@ -82,463 +83,342 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/" aria-current="page">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/" aria-current="page">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<header class="page-head wrap">
-  <p class="eyebrow">Browse by cluster</p>
-  <h1>Topics</h1>
-  <p class="lead">Everything we write, grouped into clusters. Technical guides and engineering
+
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://munderdiffl.in/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Topics</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Browse by cluster</p>
+  <h1 class="ix-title sm">Topics</h1>
+  <p class="ix-lead">Everything we write, grouped into clusters. Technical guides and engineering
   deep-dives on the left; the human side of running an agent office on the right.</p>
 </header>
-
-<section class="wrap">
-  <div class="post-grid">
-    
-    <a class="card" href="/blog/topics/comparisons/" style="text-decoration:none">
-      <span class="thumb t-comparisons" aria-hidden="true"><img src="/blog/assets/media/topics/comparisons.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
-      <div class="body">
-        <h3 style="color:var(--ink)">comparisons</h3>
-        <p class="dek">73 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+<div class="wrap">
+  <div class="topic-grid">
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/comparisons.png" alt="" width="960" height="540" loading="lazy" decoding="async">
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/guides/" style="text-decoration:none">
-      <span class="thumb t-guides" aria-hidden="true"><img src="/blog/assets/media/topics/guides.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
       <div class="body">
-        <h3 style="color:var(--ink)">guides</h3>
-        <p class="dek">61 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-comparisons">Comparisons</span><span>103 posts</span></p>
+        <h3><a href="/blog/topics/comparisons/">Comparisons</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/concepts/" style="text-decoration:none">
-      <span class="thumb t-concepts" aria-hidden="true"><img src="/blog/assets/media/topics/concepts.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/concepts.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">concepts</h3>
-        <p class="dek">60 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-concepts">Concepts</span><span>97 posts</span></p>
+        <h3><a href="/blog/topics/concepts/">Concepts</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/news/" style="text-decoration:none">
-      <span class="thumb t-news" aria-hidden="true"><img src="/blog/assets/media/topics/news.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/guides.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">news</h3>
-        <p class="dek">33 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-guides">Guides</span><span>96 posts</span></p>
+        <h3><a href="/blog/topics/guides/">Guides</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/internals/" style="text-decoration:none">
-      <span class="thumb t-internals" aria-hidden="true"><img src="/blog/assets/media/topics/internals.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/news.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">internals</h3>
-        <p class="dek">19 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-news">News</span><span>58 posts</span></p>
+        <h3><a href="/blog/topics/news/">News</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/story/" style="text-decoration:none">
-      <span class="thumb t-story" aria-hidden="true"><img src="/blog/assets/media/topics/story.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/use-cases.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">story</h3>
-        <p class="dek">19 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-usecases">Use Cases</span><span>24 posts</span></p>
+        <h3><a href="/blog/topics/use-cases/">Use Cases</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/orchestration/" style="text-decoration:none">
-      <span class="thumb t-orchestration" aria-hidden="true"><img src="/blog/assets/media/topics/orchestration.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/story.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">orchestration</h3>
-        <p class="dek">9 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-story">Story</span><span>24 posts</span></p>
+        <h3><a href="/blog/topics/story/">Story</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/use-cases/" style="text-decoration:none">
-      <span class="thumb t-use-cases" aria-hidden="true"><img src="/blog/assets/media/topics/use-cases.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <span class="tile grid-bg" style="--tb:#E3F0FA"><span class="k">Topic</span><span class="w sm">AI tools</span><span class="cast"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="54" height="84" alt=""></span></span>
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">use-cases</h3>
-        <p class="dek">9 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-aitools">AI tools</span><span>20 posts</span></p>
+        <h3><a href="/blog/topics/ai-tools/">AI tools</a></h3>
       </div>
-    </a>
-    
-    <a class="card" href="/blog/topics/memory/" style="text-decoration:none">
-      <span class="thumb t-memory" aria-hidden="true"><img src="/blog/assets/media/topics/memory.png" alt="" width="960" height="540" loading="lazy" decoding="async" /></span>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/internals.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
       <div class="body">
-        <h3 style="color:var(--ink)">memory</h3>
-        <p class="dek">5 posts.</p>
-        <div class="foot"><span class="more">View topic →</span></div>
+        <p class="meta"><span class="chip c-internals">Internals</span><span>19 posts</span></p>
+        <h3><a href="/blog/topics/internals/">Internals</a></h3>
       </div>
-    </a>
-    
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/orchestration.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="meta"><span class="chip c-orchestration">Orchestration</span><span>9 posts</span></p>
+        <h3><a href="/blog/topics/orchestration/">Orchestration</a></h3>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        <img src="/blog/assets/media/topics/memory.png" alt="" width="960" height="540" loading="lazy" decoding="async">
+      </div>
+      <div class="body">
+        <p class="meta"><span class="chip c-memory">Memory</span><span>5 posts</span></p>
+        <h3><a href="/blog/topics/memory/">Memory</a></h3>
+      </div>
+    </div>
   </div>
+  <section class="tag-cloud" aria-labelledby="tags-h">
+    <h2 id="tags-h">Tags</h2>
+    <div class="ix-chips wrapall">
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source <span class="n">157</span></a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code <span class="n">156</span></a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents <span class="n">109</span></a>
+      <a class="chip c-plain" href="/blog/tags/guides/">Guides <span class="n">106</span></a>
+      <a class="chip c-plain" href="/blog/tags/comparisons/">Comparisons <span class="n">105</span></a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent <span class="n">99</span></a>
+      <a class="chip c-plain" href="/blog/tags/concepts/">Concepts <span class="n">94</span></a>
+      <a class="chip c-plain" href="/blog/tags/daily-brief/">Daily Brief <span class="n">53</span></a>
+      <a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started <span class="n">49</span></a>
+      <a class="chip c-plain" href="/blog/tags/codex/">Codex <span class="n">47</span></a>
+      <a class="chip c-plain" href="/blog/tags/mcp/">MCP <span class="n">45</span></a>
+      <a class="chip c-plain" href="/blog/tags/skills/">Skills <span class="n">45</span></a>
+      <a class="chip c-plain" href="/blog/tags/automation/">Automation <span class="n">40</span></a>
+      <a class="chip c-plain" href="/blog/tags/cli-agents/">CLI Agents <span class="n">40</span></a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security <span class="n">35</span></a>
+      <a class="chip c-plain" href="/blog/tags/cost/">Cost <span class="n">34</span></a>
+      <a class="chip c-plain" href="/blog/tags/local-first/">Local-First <span class="n">33</span></a>
+      <a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop <span class="n">31</span></a>
+      <a class="chip c-plain" href="/blog/tags/tools/">Tools <span class="n">29</span></a>
+      <a class="chip c-plain" href="/blog/tags/internals/">Internals <span class="n">27</span></a>
+      <a class="chip c-plain" href="/blog/tags/use-cases/">Use Cases <span class="n">26</span></a>
+      <a class="chip c-plain" href="/blog/tags/story/">Story <span class="n">25</span></a>
+      <a class="chip c-plain" href="/blog/tags/engines/">Engines <span class="n">25</span></a>
+      <a class="chip c-plain" href="/blog/tags/orchestration/">Orchestration <span class="n">21</span></a>
+      <a class="chip c-plain" href="/blog/tags/release/">Release <span class="n">21</span></a>
+      <a class="chip c-plain" href="/blog/tags/privacy/">Privacy <span class="n">14</span></a>
+      <a class="chip c-plain" href="/blog/tags/models/">Models <span class="n">14</span></a>
+      <a class="chip c-plain" href="/blog/tags/research/">Research <span class="n">13</span></a>
+      <a class="chip c-plain" href="/blog/tags/memory/">Memory <span class="n">12</span></a>
+      <a class="chip c-plain" href="/blog/tags/ide/">IDE <span class="n">11</span></a>
+      <a class="chip c-plain" href="/blog/tags/workflow/">Workflow <span class="n">10</span></a>
+      <a class="chip c-plain" href="/blog/tags/pro/">Pro <span class="n">9</span></a>
+      <a class="chip c-plain" href="/blog/tags/content/">Content <span class="n">8</span></a>
+      <a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails <span class="n">7</span></a>
+      <a class="chip c-plain" href="/blog/tags/voice/">Voice <span class="n">7</span></a>
+      <a class="chip c-plain" href="/blog/tags/integrations/">Integrations <span class="n">7</span></a>
+      <a class="chip c-plain" href="/blog/tags/pricing/">Pricing <span class="n">7</span></a>
+      <a class="chip c-plain" href="/blog/tags/openai/">OpenAI <span class="n">7</span></a>
+      <a class="chip c-plain" href="/blog/tags/mempalace/">MemPalace <span class="n">6</span></a>
+      <a class="chip c-plain" href="/blog/tags/hive/">Hive <span class="n">6</span></a>
+      <a class="chip c-plain" href="/blog/tags/observability/">Observability <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/git/">Git <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/electron/">Electron <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/autonomous/">Autonomous <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/model-routing/">Model Routing <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/orca/">Orca <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/cursor/">Cursor <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/opencode/">OpenCode <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/ide-agents/">IDE Agents <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/worktrees/">Worktrees <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/gemini/">Gemini <span class="n">5</span></a>
+      <a class="chip c-plain" href="/blog/tags/architecture/">Architecture <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/reliability/">Reliability <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/debugging/">Debugging <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/slack/">Slack <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/launch/">Launch <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/editors/">Editors <span class="n">4</span></a>
+      <a class="chip c-plain" href="/blog/tags/terminals/">Terminals <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/hooks/">Hooks <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/agentic-ai/">Agentic AI <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/aeo/">AEO <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/seo/">SEO <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/ollama/">Ollama <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/github-copilot/">GitHub Copilot <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/gemini-cli/">Gemini CLI <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/antigravity/">Antigravity <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/claude/">Claude <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/anthropic/">Anthropic <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/google/">Google <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/shopping/">Shopping <span class="n">3</span></a>
+      <a class="chip c-plain" href="/blog/tags/god/">GOD <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/messaging/">Messaging <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/faq/">FAQ <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/concurrency/">Concurrency <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/pixijs/">Pixi.js <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/visualization/">Visualization <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/xtermjs/">xterm.js <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/node-pty/">node-pty <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/performance/">Performance <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/prompt-caching/">Prompt Caching <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/protocols/">Protocols <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/tutorial/">Tutorial <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/code-review/">Code Review <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/webhooks/">Webhooks <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/agent-design/">Agent Design <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/windows/">Windows <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/postmortem/">Postmortem <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/community/">Community <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/context/">Context <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/computer-use/">Computer Use <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/pi/">Pi <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/browser-use/">Browser Use <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/cloud-office/">Cloud Office <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/automations/">Automations <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/teams/">Teams <span class="n">2</span></a>
+      <a class="chip c-plain" href="/blog/tags/subagents/">Subagents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/markdown/">Markdown <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/coordination/">Coordination <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/event-log/">Event Log <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/glossary/">Glossary <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/game-dev/">Game Dev <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/error-handling/">Error Handling <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/context-engineering/">Context Engineering <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/evaluation/">Evaluation <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/ai-search/">AI Search <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/cloud-agents/">Cloud Agents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/long-running-agents/">Long-Running Agents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/trends/">Trends <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/trust/">Trust <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/prompt-injection/">Prompt Injection <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/coding-agents/">Coding Agents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/hitl/">HITL <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/brand/">Brand <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/the-office/">The Office <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/munder-difflin/">Munder Difflin <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/devrel/">DevRel <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/industry/">Industry <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/interoperability/">Interoperability <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/ai-coding-agents/">AI Coding Agents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/cline/">Cline <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/geo/">GEO <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/non-technical/">Non-Technical <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/setup/">Setup <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/github/">GitHub <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/command-injection/">Command Injection <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/ssrf/">SSRF <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/mac-mini/">Mac Mini <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/lm-studio/">LM Studio <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/byok/">BYOK <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/realtime/">Realtime <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/command-center/">Command Center <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/kanban/">Kanban <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/crewai/">CrewAI <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/autogen/">AutoGen <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/langgraph/">LangGraph <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/copilot-cli/">Copilot CLI <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/talk-mode/">Talk Mode <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/copilot/">Copilot <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/autonomy/">Autonomy <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/monaco-ide/">Monaco IDE <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/tmux/">tmux <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/git-worktrees/">Git Worktrees <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/ade/">ADE <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/tooling-landscape/">Tooling Landscape <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/harness-engineering/">Harness Engineering <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/onboarding/">Onboarding <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/design/">Design <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/eleventy/">Eleventy <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/meta/">Meta <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/product-hunt/">Product Hunt <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/changelog/">Changelog <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/feedback/">Feedback <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/product/">Product <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/discord/">Discord <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/reddit/">Reddit <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/telemetry/">Telemetry <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/i18n/">i18n <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/india/">India <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/transcription/">Transcription <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/mistral/">Mistral <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/usage-limits/">Usage Limits <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/claude-api/">Claude API <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/python/">Python <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/desktop-apps/">Desktop Apps <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/deepseek/">DeepSeek <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/aws/">AWS <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/llamacpp/">llama.cpp <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/vllm/">vLLM <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/lovable/">Lovable <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/qwen/">Qwen <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/paradev/">Paradev <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/microsoft/">Microsoft <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/frameworks/">Frameworks <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/firecrawl/">Firecrawl <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/web-scraping/">Web Scraping <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/images/">Images <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/news/">News <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/giving/">Giving <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/plugins/">Plugins <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/kiro/">Kiro <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/gemini-api/">Gemini API <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/agents/">Agents <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/chatgpt/">ChatGPT <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/grok/">Grok <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/schedules/">Schedules <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/max/">Max <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/stapler/">Stapler <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/dictation/">Dictation <span class="n">1</span></a>
+      <a class="chip c-plain" href="/blog/tags/collaboration/">Collaboration <span class="n">1</span></a>
+    </div>
+  </section>
+</div>
 
-  
-  <div class="filters" style="padding-top:36px">
-    <span class="eyebrow" style="align-self:center">Tags</span>
-    
-    <a class="chip" href="/blog/tags/claude-code/">Claude Code<span class="ct">123</span></a>
-    
-    <a class="chip" href="/blog/tags/open-source/">Open Source<span class="ct">110</span></a>
-    
-    <a class="chip" href="/blog/tags/multi-agent/">Multi-Agent<span class="ct">91</span></a>
-    
-    <a class="chip" href="/blog/tags/comparisons/">Comparisons<span class="ct">74</span></a>
-    
-    <a class="chip" href="/blog/tags/concepts/">Concepts<span class="ct">57</span></a>
-    
-    <a class="chip" href="/blog/tags/guides/">Guides<span class="ct">50</span></a>
-    
-    <a class="chip" href="/blog/tags/ai-agents/">AI Agents<span class="ct">49</span></a>
-    
-    <a class="chip" href="/blog/tags/codex/">Codex<span class="ct">32</span></a>
-    
-    <a class="chip" href="/blog/tags/daily-brief/">Daily Brief<span class="ct">32</span></a>
-    
-    <a class="chip" href="/blog/tags/cost/">Cost<span class="ct">29</span></a>
-    
-    <a class="chip" href="/blog/tags/local-first/">Local-First<span class="ct">27</span></a>
-    
-    <a class="chip" href="/blog/tags/cli-agents/">CLI Agents<span class="ct">27</span></a>
-    
-    <a class="chip" href="/blog/tags/internals/">Internals<span class="ct">26</span></a>
-    
-    <a class="chip" href="/blog/tags/skills/">Skills<span class="ct">25</span></a>
-    
-    <a class="chip" href="/blog/tags/getting-started/">Getting Started<span class="ct">21</span></a>
-    
-    <a class="chip" href="/blog/tags/tools/">Tools<span class="ct">21</span></a>
-    
-    <a class="chip" href="/blog/tags/orchestration/">Orchestration<span class="ct">20</span></a>
-    
-    <a class="chip" href="/blog/tags/story/">Story<span class="ct">20</span></a>
-    
-    <a class="chip" href="/blog/tags/engines/">Engines<span class="ct">20</span></a>
-    
-    <a class="chip" href="/blog/tags/automation/">Automation<span class="ct">18</span></a>
-    
-    <a class="chip" href="/blog/tags/mcp/">MCP<span class="ct">18</span></a>
-    
-    <a class="chip" href="/blog/tags/security/">Security<span class="ct">18</span></a>
-    
-    <a class="chip" href="/blog/tags/release/">Release<span class="ct">16</span></a>
-    
-    <a class="chip" href="/blog/tags/memory/">Memory<span class="ct">11</span></a>
-    
-    <a class="chip" href="/blog/tags/use-cases/">Use Cases<span class="ct">10</span></a>
-    
-    <a class="chip" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop<span class="ct">10</span></a>
-    
-    <a class="chip" href="/blog/tags/workflow/">Workflow<span class="ct">8</span></a>
-    
-    <a class="chip" href="/blog/tags/ide/">IDE<span class="ct">8</span></a>
-    
-    <a class="chip" href="/blog/tags/mempalace/">MemPalace<span class="ct">6</span></a>
-    
-    <a class="chip" href="/blog/tags/guardrails/">Guardrails<span class="ct">6</span></a>
-    
-    <a class="chip" href="/blog/tags/hive/">Hive<span class="ct">6</span></a>
-    
-    <a class="chip" href="/blog/tags/observability/">Observability<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/git/">Git<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/electron/">Electron<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/autonomous/">Autonomous<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/model-routing/">Model Routing<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/voice/">Voice<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/research/">Research<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/pricing/">Pricing<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/ide-agents/">IDE Agents<span class="ct">5</span></a>
-    
-    <a class="chip" href="/blog/tags/architecture/">Architecture<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/reliability/">Reliability<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/debugging/">Debugging<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/slack/">Slack<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/openai/">OpenAI<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/editors/">Editors<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/worktrees/">Worktrees<span class="ct">4</span></a>
-    
-    <a class="chip" href="/blog/tags/terminals/">Terminals<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/agentic-ai/">Agentic AI<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/aeo/">AEO<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/seo/">SEO<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/ollama/">Ollama<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/launch/">Launch<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/cursor/">Cursor<span class="ct">3</span></a>
-    
-    <a class="chip" href="/blog/tags/god/">GOD<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/messaging/">Messaging<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/faq/">FAQ<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/concurrency/">Concurrency<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/pixijs/">Pixi.js<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/visualization/">Visualization<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/xtermjs/">xterm.js<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/hooks/">Hooks<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/node-pty/">node-pty<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/performance/">Performance<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/prompt-caching/">Prompt Caching<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/protocols/">Protocols<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/tutorial/">Tutorial<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/code-review/">Code Review<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/agent-design/">Agent Design<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/github-copilot/">GitHub Copilot<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/windows/">Windows<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/postmortem/">Postmortem<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/community/">Community<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/gemini-cli/">Gemini CLI<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/opencode/">OpenCode<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/computer-use/">Computer Use<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/pi/">Pi<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/models/">Models<span class="ct">2</span></a>
-    
-    <a class="chip" href="/blog/tags/subagents/">Subagents<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/markdown/">Markdown<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/coordination/">Coordination<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/event-log/">Event Log<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/glossary/">Glossary<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/privacy/">Privacy<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/game-dev/">Game Dev<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/error-handling/">Error Handling<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/context-engineering/">Context Engineering<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/evaluation/">Evaluation<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/ai-search/">AI Search<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/cloud-agents/">Cloud Agents<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/long-running-agents/">Long-Running Agents<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/trends/">Trends<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/trust/">Trust<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/prompt-injection/">Prompt Injection<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/coding-agents/">Coding Agents<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/hitl/">HITL<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/brand/">Brand<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/the-office/">The Office<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/munder-difflin/">Munder Difflin<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/devrel/">DevRel<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/industry/">Industry<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/interoperability/">Interoperability<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/ai-coding-agents/">AI Coding Agents<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/cline/">Cline<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/geo/">GEO<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/non-technical/">Non-Technical<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/content/">Content<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/setup/">Setup<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/github/">GitHub<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/webhooks/">Webhooks<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/command-injection/">Command Injection<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/ssrf/">SSRF<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/mac-mini/">Mac Mini<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/lm-studio/">LM Studio<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/byok/">BYOK<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/realtime/">Realtime<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/command-center/">Command Center<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/kanban/">Kanban<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/crewai/">CrewAI<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/autogen/">AutoGen<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/langgraph/">LangGraph<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/copilot-cli/">Copilot CLI<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/talk-mode/">Talk Mode<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/copilot/">Copilot<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/autonomy/">Autonomy<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/orca/">Orca<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/monaco-ide/">Monaco IDE<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/tmux/">tmux<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/git-worktrees/">Git Worktrees<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/ade/">ADE<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/tooling-landscape/">Tooling Landscape<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/harness-engineering/">Harness Engineering<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/onboarding/">Onboarding<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/design/">Design<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/eleventy/">Eleventy<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/meta/">Meta<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/product-hunt/">Product Hunt<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/changelog/">Changelog<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/feedback/">Feedback<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/product/">Product<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/discord/">Discord<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/reddit/">Reddit<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/telemetry/">Telemetry<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/i18n/">i18n<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/pro/">Pro<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/integrations/">Integrations<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/india/">India<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/transcription/">Transcription<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/mistral/">Mistral<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/usage-limits/">Usage Limits<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/claude-api/">Claude API<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/python/">Python<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/context/">Context<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/desktop-apps/">Desktop Apps<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/deepseek/">DeepSeek<span class="ct">1</span></a>
-    
-    <a class="chip" href="/blog/tags/antigravity/">Antigravity<span class="ct">1</span></a>
-    
-  </div>
-  
-</section>
+
 
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -567,6 +447,9 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
 
 </body>
 </html>

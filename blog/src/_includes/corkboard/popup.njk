@@ -1,0 +1,119 @@
+{#- The pop up, first copied from the approved round 3 design
+    (hive/agents/pam-mt6kt8lf/work/landing-src/site/blog-r3/index.html), then made
+    bigger on 3 Dec 2026 (founder): one tab per feature, each with the landing's
+    own illustration, and on phones the main button goes to the landing page.
+    End of body, outside <article>, data-nosnippet. Minimise only; the state
+    machine and the stage live in assets/corkboard/popup.js. The stage loads the
+    landing's /art/posters, /art/pixel4 and /media/sim-switch files from the site root.
+    Words come from the landing's own sections (docs/index.html #remote, #hooks,
+    #cloud, #teams, #themes); plans as on the pricing page. -#}
+{%- set adFeats = [
+  { id: "remote", sec: "remote", tab: "Remote office", plan: "Pro", kind: "px", end: "21.98",
+    poster: "/art/posters/remote.webp", w: 2080, h: 1300,
+    alt: "You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office.",
+    title: "Your office, wherever you are.",
+    line: "Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.",
+    pts: [
+      ["Synced every day", "Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now."],
+      ["Ask from any chat", "Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off."],
+      ["Hand off from your phone", "Name the agent and the task. Your office does it and replies in the chat."],
+      ["Private to you", "Your memory stays in your account. Turn the cloud copy off any time."]
+    ] },
+  { id: "phoneline", sec: "hooks", tab: "Webhooks", plan: "Pro", kind: "px", end: "12.48",
+    poster: "/art/posters/phoneline.webp", w: 2080, h: 1300,
+    alt: "Your office's phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV.",
+    title: "Webhooks to trigger your office from anywhere.",
+    line: "Zapier, GitHub, Linear, Telegram or your own code can start work in your office.",
+    pts: [
+      ["Connect any app", "Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work."],
+      ["One address, for good", "Paste it once. Restarts and new networks never change it."],
+      ["Nothing gets missed", "Calls wait up to 7 days and arrive as soon as your office is back."],
+      ["The right agent answers", "Your orchestrator routes each call, or send it straight to the agent you choose."]
+    ] },
+  { id: "cloud", sec: "cloud", tab: "Cloud Office", plan: "Max", kind: "px", end: "18.4",
+    poster: "/art/posters/cloud.webp", w: 2080, h: 1300,
+    alt: "Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone.",
+    title: "Close your laptop. Your office keeps working.",
+    line: "A second office on our servers keeps working while your laptop sleeps.",
+    pts: [
+      ["Room for more agents", "A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk."],
+      ["It never sleeps", "Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am."],
+      ["Its own orchestrator", "Work keeps getting routed to the right agent, day and night."],
+      ["Every agent in a sandbox", "Each one runs in a sandbox it cannot leave."]
+    ] },
+  { id: "teams", sec: "teams", tab: "Teams", plan: "Teams", kind: "px", end: "13.98",
+    poster: "/art/posters/teams.webp", w: 2200, h: 1000,
+    alt: "Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach.",
+    title: "Your team's offices talk to each other.",
+    line: "Each teammate gets an office of their own, and agents hand work across.",
+    pts: [
+      ["Pro for every seat", "Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code."],
+      ["Agents work across offices", "Your researcher hands findings to Sam’s writer, files and all."],
+      ["Cloud Offices for the team", "Add one to any seat, or to all of them."]
+    ] },
+  { id: "sims", sec: "themes", tab: "Simulations", plan: "Free", kind: "video", end: "19.17",
+    poster: "/media/sim-switch-poster.webp", w: 1600, h: 1000,
+    alt: "Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme.",
+    title: "Build custom simulations for your agents.",
+    line: "Pick a world for your team, or say what you want and an agent builds it.",
+    pts: [
+      ["Pick a world", "Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more."],
+      ["Create your own", "Say what you want and an agent builds it on a copy. Nothing changes until you save."],
+      ["Edit or import", "Every simulation has an Edit button, and you can bring in one that someone else made."],
+      ["No tokens to run", "Simulations do not use tokens. Once designed, they play on their own."]
+    ] }
+] -%}
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="{{ site.origin }}/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          {%- for f in adFeats %}
+          <button class="pt" type="button" role="tab" id="adPt{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="adPanel"{% if not loop.first %} tabindex="-1"{% endif %} data-i="{{ loop.index0 }}" data-id="{{ f.id }}" data-kind="{{ f.kind }}" data-end="{{ f.end }}" data-sec="{{ f.sec }}" data-event="blog_ad_feature" data-placement="popup"><span class="nm">{{ f.tab }}</span><span class="plan" data-plan="{{ f.plan }}">{{ f.plan }}</span><i></i></button>
+          {%- endfor %}
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage">
+            {%- for f in adFeats %}<img class="pp{% if loop.first %} on{% endif %}" data-src="{{ f.poster }}" width="{{ f.w }}" height="{{ f.h }}" alt="{{ f.alt }}" decoding="async">{% endfor -%}
+            <iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          {%- for f in adFeats %}
+          <div class="ad-feat"{% if not loop.first %} hidden{% endif %}>
+            <p class="ad-ft"><span class="plan" data-plan="{{ f.plan }}">{{ f.plan }}</span><b>{{ f.title }}</b></p>
+            <p class="ad-fl">{{ f.line }}</p>
+            <ul class="ad-fp">
+              {%- for p in f.pts %}<li><b>{{ p[0] }}</b>{{ p[1] }}</li>{% endfor -%}
+            </ul>
+          </div>
+          {%- endfor %}
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="{{ site.origin }}/#remote" data-base="{{ site.origin }}/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="{{ site.origin }}/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="{{ site.origin }}/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>

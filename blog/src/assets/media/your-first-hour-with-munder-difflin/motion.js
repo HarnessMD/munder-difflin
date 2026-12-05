@@ -63,7 +63,7 @@
     w: 960, h: 540, dur: 4, still: 2.6,
     build(svg) {
       txt(svg, 66, 92, "From first sign in to a working office", { "font-size": 25, "font-weight": 500, fill: MUTE });
-      const L = ["Your First Hour", "With Munder Difflin", "0.5.6"].map((s, i) => txt(svg, 62, 176 + i * 74, s, { "font-size": 76, "font-weight": 700 }));
+      const L = ["Your First Hour", "With Munder Difflin", "0.6.0"].map((s, i) => txt(svg, 62, 176 + i * 74, s, { "font-size": 76, "font-weight": 700 }));
       const w = Math.max(...L.map((n) => n.getComputedTextLength()));
       if (w > 556) L.forEach((n) => n.setAttribute("font-size", Math.floor((76 * 556) / w)));
       el("path", { d: `M68 344 H${Math.round(56 + L[2].getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
@@ -101,16 +101,16 @@
     },
   };
 
-  /* ---- hour: a bus route with six stops, one for each part of the hour; the bus takes the hairpin a little fast ---- */
+  /* ---- hour: a bus route with eight stops, one for each part of the hour; the bus takes the hairpin a little fast ---- */
   SC.hour = {
-    dur: 14, still: 12.4,
+    dur: 17.8, still: 15.8,
     build(svg, api) {
       head(svg, "Your first hour", "tap a stop");
-      const X0 = 122, XE = 634, R1 = 222, R2 = 406, RAD = 92, RUN = XE - X0, ARC = Math.PI * RAD, LEN = 2 * RUN + ARC;
-      const S = [0, 216, 432, RUN + ARC + 80, RUN + ARC + 296, LEN];
-      const LIT = [0.8, 2.6, 4.6, 7.3, 9.3, 11.3], DEP = [1.6, 3.5, 5.5, 8.2, 10.2];
-      const ST = [["Minute 0", ["sign in"]], ["Minute 10", ["a first job"]], ["Minute 20", ["a small team"]], ["Minute 35", ["work that starts", "without you"]], ["Minute 45", ["temps and tokens"]], ["Minute 50", ["the Pro screens"]]];
-      const SAY = ["Minute 0: sign in", "Minute 10: give your orchestrator one real job", "Minute 20: hire a small team", "Minute 35: set up work that starts without you", "Minute 45: temps and tokens", "Minute 50: learn the Pro screens"];
+      const X0 = 96, XE = 634, R1 = 222, R2 = 406, RAD = 92, RUN = XE - X0, ARC = Math.PI * RAD, LEN = 2 * RUN + ARC;
+      const S = [0, 172, 344, 516, RUN + ARC + 80, RUN + ARC + 236, RUN + ARC + 390, LEN];
+      const LIT = [0.8, 2.6, 4.4, 6.2, 8.9, 10.7, 12.5, 14.3], DEP = [1.6, 3.4, 5.2, 7.0, 9.7, 11.5, 13.3], END = LIT[LIT.length - 1];
+      const ST = [["Minute 0", ["sign in"]], ["Minute 10", ["a first job"]], ["Minute 20", ["a small team"]], ["Minute 35", ["work that starts", "without you"]], ["Minute 45", ["temps and tokens"]], ["Minute 50", ["the Pro view"]], ["Minute 55", ["the Cloud Office"]], ["Minute 58", ["accounts", "and teams"]]];
+      const SAY = ["Minute 0: sign in", "Minute 10: give your orchestrator one real job", "Minute 20: hire a small team", "Minute 35: set up work that starts without you", "Minute 45: temps and tokens", "Minute 50: learn the Pro view", "Minute 55: the Cloud Office", "Minute 58: accounts and teams"];
       /* where the bus is at distance s along the route, and how far round the hairpin it has come */
       const at = (s) => {
         if (s <= RUN) return [X0 + s, R1, 0];
@@ -118,14 +118,14 @@
         return [XE - (s - RUN - ARC), R2, Math.PI];
       };
       /* trees and a pond, because it is a map */
-      const trees = [[700, 164, 17], [744, 160, 23], [668, 494, 15], [710, 498, 23], [752, 492, 17]].map(([x, y, r]) => {
+      const trees = [[718, 164, 17], [758, 160, 23], [668, 494, 15], [710, 498, 23], [752, 492, 17]].map(([x, y, r]) => {
         const g = el("g", {}, svg);
         el("path", { d: `M${x} ${y} V${y - r - 10}`, stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round" }, g);
         el("circle", { cx: x, cy: y - r - 14, r, fill: MINT, stroke: INK, "stroke-width": 2.5 }, g);
         return { g, x, y };
       });
-      el("ellipse", { cx: 662, cy: 314, rx: 36, ry: 24, fill: SKY, stroke: INK, "stroke-width": 2.5 }, svg);
-      const rip = el("ellipse", { cx: 662, cy: 314, fill: "none", stroke: "#fff", "stroke-width": 3 }, svg);
+      el("ellipse", { cx: 672, cy: 330, rx: 36, ry: 24, fill: SKY, stroke: INK, "stroke-width": 2.5 }, svg);
+      const rip = el("ellipse", { cx: 672, cy: 330, fill: "none", stroke: "#fff", "stroke-width": 3 }, svg);
       /* the road, and the part of it the bus has already driven */
       const D = `M${X0} ${R1} H${XE} A${RAD} ${RAD} 0 0 1 ${XE} ${R2} H${X0}`;
       el("path", { d: D, fill: "none", stroke: INK, "stroke-width": 18, "stroke-linecap": "round" }, svg);
@@ -137,15 +137,15 @@
         const p = (a) => `${(XE + r * Math.sin(a)).toFixed(1)} ${(R1 + RAD - r * Math.cos(a)).toFixed(1)}`;
         return { n: el("path", { d: `M${p(A0)} A${r} ${r} 0 0 1 ${p(A1)}`, fill: "none", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg), L: r * (A1 - A0) };
       });
-      /* the six stops; each one is a button that sends the bus there */
+      /* the stops; each one is a button that sends the bus there (the stops on the way back sit closer, so their rings are narrower) */
       let ov = null, cur = 0;
       const send = (i) => { ov = { s: cur, to: S[i], t0: api.now() }; api.seek(LIT[i] - 0.8); };
       const stops = ST.map(([m, nm], i) => {
-        const [x, y] = at(S[i]), g = el("g", {}, svg);
-        el("rect", { x: x - 102, y: y - 112, width: 204, height: nm.length > 1 ? 192 : 162, rx: 16, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, g);
+        const [x, y] = at(S[i]), g = el("g", {}, svg), rw = i < 4 ? 172 : 148;
+        el("rect", { x: x - rw / 2, y: y - 112, width: rw, height: nm.length > 1 ? 192 : 162, rx: 16, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, g);
         const p = pill(g, m, SOFT);
         const dot = el("circle", { cx: x, cy: y, r: 12, fill: "#fff", stroke: INK, "stroke-width": 3 }, g);
-        const names = nm.map((s, j) => txt(g, x, y + 44 + j * 27, s, { "text-anchor": "middle", "font-size": 22, fill: MUTE }));
+        const names = nm.map((s, j) => fit(txt(g, x, y + 44 + j * 27, s, { "text-anchor": "middle", "font-size": 22, fill: MUTE }), i < 4 ? 160 : 150));
         button(g, `Send the bus to ${m.toLowerCase()}: ${nm.join(" ")}`, () => send(i));
         return { x, y, p, r: p.firstChild, dot, names };
       });
@@ -164,10 +164,10 @@
       const sp = el("g", { "pointer-events": "none" }, svg); star(sp, 0, 0, 13, YEL);
       const cap = strip(svg, 508, 740);
       return (t, now) => {
-        const out = seg(t, 13.2, 13.45), vis = 1 - out, home = t >= 13.45;
+        const out = seg(t, END + 2.7, END + 2.95), vis = 1 - out, home = t >= END + 2.95;
         let s = home ? 0 : LEN, last = 0, turn = 1;
-        for (let i = 0; i < 6; i++) if (t >= LIT[i]) last = i;
-        if (!home) for (let i = 0; i < 5; i++) if (t < LIT[i + 1]) { s = lerp(S[i], S[i + 1], io(seg(t, DEP[i], LIT[i + 1]))); break; }
+        for (let i = 0; i < ST.length; i++) if (t >= LIT[i]) last = i;
+        if (!home) for (let i = 0; i < ST.length - 1; i++) if (t < LIT[i + 1]) { s = lerp(S[i], S[i + 1], io(seg(t, DEP[i], LIT[i + 1]))); break; }
         /* after a tap the bus drives from where it was to the stop that was tapped, then turns to face the route again */
         if (ov) {
           const k = (now - ov.t0) / 0.8;
@@ -178,9 +178,9 @@
         const [x, y, a] = at(s);
         const face = lerp(1, -1, io(seg(a, 1.15, 2.0))) * turn, lean = 13 * Math.sin(a);
         const ta = t - LIT[last], hop = !ov && ta > 0 && ta < 1.2 ? 4 * Math.exp(-6 * ta) * Math.abs(Math.sin(15 * ta)) : 0;
-        const idle = t > 11.9 && !home ? 0.8 * Math.sin(now * 14) : 0;
+        const idle = t > END + 0.6 && !home ? 0.8 * Math.sin(now * 14) : 0;
         bus.setAttribute("transform", `translate(${x.toFixed(2)} ${(y - 8 - hop + idle).toFixed(2)}) rotate(${lean.toFixed(2)}) scale(${face.toFixed(3)} 1)`);
-        bus.setAttribute("opacity", (home ? seg(t, 13.5, 13.75) : vis).toFixed(2));
+        bus.setAttribute("opacity", (home ? seg(t, END + 3.0, END + 3.25) : vis).toFixed(2));
         wh.forEach((w) => w.w.setAttribute("transform", `translate(${w.x} -8) rotate(${((s / 8) * 57.3).toFixed(1)})`));
         done.setAttribute("stroke-dasharray", `${s.toFixed(1)} ${LEN + 40}`);
         done.setAttribute("opacity", vis.toFixed(2));
@@ -194,7 +194,7 @@
           st.dot.setAttribute("r", (12 + 3 * bump).toFixed(2));
           st.names.forEach((n) => n.setAttribute("fill", lit ? INK : MUTE));
         });
-        tf(sp, 182, 366, (land(seg(t, 11.5, 11.9), 2.6) * (home ? 0 : vis) * (1 + 0.12 * Math.sin(now * 3))).toFixed(3), (now * 20).toFixed(1));
+        tf(sp, X0 + 60, 366, (land(seg(t, END + 0.2, END + 0.6), 2.6) * (home ? 0 : vis) * (1 + 0.12 * Math.sin(now * 3))).toFixed(3), (now * 20).toFixed(1));
         trees.forEach((tr, i) => tr.g.setAttribute("transform", `rotate(${(1.6 * Math.sin(now * 1.4 + i * 1.3)).toFixed(2)} ${tr.x} ${tr.y})`));
         const rp = (now * 0.4 + 0.35) % 1;
         rip.setAttribute("rx", (6 + 24 * rp).toFixed(1)); rip.setAttribute("ry", (4 + 15 * rp).toFixed(1)); rip.setAttribute("opacity", (1 - rp).toFixed(2));
@@ -317,7 +317,7 @@
     build(svg, api) {
       head(svg, "Hire a small team", "tap the builder");
       const XS = [150, 400, 650], FL = 400, COL = [SKY, LIL, MINT], PR = [0.7, 2.6, 4.3], IN = [0.85, 2.75, 4.45];
-      const ROLE = ["builder", "reviewer", "helper"], ENG = ["on Claude Code", "on Codex", "on a free engine"];
+      const ROLE = ["builder", "reviewer", "helper"], ENG = ["on Claude Code", "on Codex", "on Antigravity"];
       el("path", { d: `M44 ${FL + 2} H756`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       /* three open seats, drawn as dotted outlines */
       const ghost = XS.map((x) => {
@@ -409,7 +409,7 @@
           tf(p.g, (XS[2] + lerp(p.dx, (j - 1) * 3, td)).toFixed(2), (FL - 130 - 60 * (1 - dk) - 3 * j * td).toFixed(2), 1, lerp(p.r, 0, td).toFixed(2));
           p.g.setAttribute("opacity", t < 6.0 + 0.12 * j ? 0 : vis.toFixed(2));
         });
-        say(cap, t < PR[0] || t >= 13.2 ? "Press Add an agent" : t < PR[1] ? "A builder on Claude Code, writing the feature" : t < PR[2] ? "A reviewer on Codex, reading every change the builder makes" : t < 6.6 ? "A helper on a free engine, for docs and tidying" : t < 11 ? "Reading every change the builder makes" : "A first team of three", 700);
+        say(cap, t < PR[0] || t >= 13.2 ? "Press Add an agent" : t < PR[1] ? "A builder on Claude Code, writing the feature" : t < PR[2] ? "A reviewer on Codex, reading every change the builder makes" : t < 6.6 ? "A helper on Antigravity, for docs and tidying" : t < 11 ? "Reading every change the builder makes" : "A first team of three", 700);
       };
     },
   };
@@ -536,7 +536,7 @@
     },
   };
 
-  /* ---- slack: switch Slack on under Connections and pick who answers; each card sends a note down its own string and the reply comes back into the same thread. Once, the strings go slack ---- */
+  /* ---- slack: under Integrations, Slack app, switch on Slack line and pick who answers; each card sends a note down its own string and the reply comes back into the same thread ---- */
   SC.slack = {
     dur: 14, still: 12.6,
     build(svg, api) {
@@ -557,18 +557,18 @@
         el("rect", { x: -56, y: -104, width: 112, height: 22, rx: 11, fill: c, stroke: INK, "stroke-width": 3 }, b);
         return g;
       };
-      /* Settings, then Connections: the Slack switch and Every channel the bot is in */
+      /* Integrations, then the Slack app: the Slack line switch and Every channel the bot is in; laid out from the measured words */
       el("rect", { x: 44, y: 84, width: 712, height: 72, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
-      txt(svg, 66, 111, "Settings", { "font-size": 16, "font-weight": 600, fill: MUTE });
-      txt(svg, 66, 139, "Connections", { "font-size": 22, "font-weight": 700 });
-      txt(svg, 248, 128, "Slack", { "font-size": 20, "font-weight": 700 });
-      const trk = el("rect", { x: 314, y: 106, width: 54, height: 28, rx: 14, fill: SOFT, stroke: INK, "stroke-width": 2.5 }, svg);
+      const hw = Math.max(txt(svg, 66, 111, "Integrations", { "font-size": 16, "font-weight": 600, fill: MUTE }).getComputedTextLength(), txt(svg, 66, 139, "Slack app", { "font-size": 22, "font-weight": 700 }).getComputedTextLength());
+      const LX = Math.round(66 + hw + 34), lw = txt(svg, LX, 128, "Slack line", { "font-size": 20, "font-weight": 700 }).getComputedTextLength();
+      const TX = Math.round(LX + lw + 14), CX = TX + 54 + 28;
+      const trk = el("rect", { x: TX, y: 106, width: 54, height: 28, rx: 14, fill: SOFT, stroke: INK, "stroke-width": 2.5 }, svg);
       const knob = el("circle", { cy: 120, r: 9, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
-      const cb = el("rect", { x: 398, y: 107, width: 26, height: 26, rx: 7, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
-      const tick = el("path", { d: "M404.5 120.5 l5 5.5 l9 -11", fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "0 1" }, svg);
-      fit(txt(svg, 436, 128, "Every channel the bot is in", { "font-size": 20, "font-weight": 600 }), 300);
+      const cb = el("rect", { x: CX, y: 107, width: 26, height: 26, rx: 7, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
+      const tick = el("path", { d: `M${CX + 6.5} 120.5 l5 5.5 l9 -11`, fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "0 1" }, svg);
+      fit(txt(svg, CX + 38, 128, "Every channel the bot is in", { "font-size": 20, "font-weight": 600 }), 736 - CX - 38);
       /* who answers: an empty seat until the chair rolls in */
-      fit(txt(svg, XC - 12, 292, "Who answers inbound messages", { "text-anchor": "middle", "font-size": 18, "font-weight": 700 }), 290);
+      fit(txt(svg, XC - 12, 292, "Who answers", { "text-anchor": "middle", "font-size": 20, "font-weight": 700 }), 290);
       el("path", { d: `M440 ${FL + 2} H758`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       const ghost = el("g", { fill: "none", stroke: LIL, "stroke-width": 3, "stroke-dasharray": "7 8", "stroke-linecap": "round", transform: `translate(${XC} ${FL}) scale(${S})` }, svg);
       el("rect", { x: -50, y: -214, width: 100, height: 92, rx: 22 }, ghost);
@@ -617,14 +617,14 @@
       const ptr = el("path", { d: "M0 0 V26 L7 19.5 L12 30 L16.5 28 L11.5 17.5 H21 Z", fill: "#fff", stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round", "pointer-events": "none" }, svg);
       const cap = strip(svg, 516, 740);
       const PR = [0.6, 1.45, 2.3];
-      const KP = [[0, 540, 232], [0.45, 354, 126], [0.95, 354, 126], [1.25, 412, 128], [1.75, 412, 128], [2.1, 652, 402], [2.45, 652, 402], [3.0, 880, 232], [13.4, 880, 232], [14, 540, 232]];
+      const KP = [[0, 540, 232], [0.45, TX + 40, 126], [0.95, TX + 40, 126], [1.25, CX + 14, 128], [1.75, CX + 14, 128], [2.1, 652, 402], [2.45, 652, 402], [3.0, 880, 232], [13.4, 880, 232], [14, 540, 232]];
       const at = (t) => { for (let i = 1; i < KP.length; i++) if (t < KP[i][0]) { const a = KP[i - 1], b = KP[i], k = io((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; } return KP[KP.length - 1].slice(1); };
       const bump = (t, a) => Math.sin(Math.PI * seg(t, a, a + 0.3));
       return (t, now) => {
         const out = seg(t, 13.2, 13.6), vis = 1 - out, live = t < 13.2;
-        /* the switch: on at the first press; once it drops out and comes back by itself */
-        const g1 = io(seg(t, 10.4, 10.6)), g2 = land(seg(t, 11.3, 11.6), 2.4), on = io(seg(t, PR[0], PR[0] + 0.25)) * (1 - io(seg(t, 13.2, 13.6))) * (1 - g1 + g1 * g2);
-        knob.setAttribute("cx", (328 + 26 * on).toFixed(2));
+        /* the Slack line switch: on at the first press, and it stays on */
+        const on = io(seg(t, PR[0], PR[0] + 0.25)) * (1 - io(seg(t, 13.2, 13.6)));
+        knob.setAttribute("cx", (TX + 14 + 26 * on).toFixed(2));
         trk.setAttribute("fill", on > 0.5 ? MINT : SOFT);
         const chk = t >= PR[1] + 0.05 && live;
         cb.setAttribute("fill", chk ? YEL : "#fff");
@@ -636,10 +636,8 @@
         tf(ag, x.toFixed(2), (FL - hop).toFixed(2), 1, lean.toFixed(2));
         ag.setAttribute("opacity", t < IN ? 0 : vis.toFixed(2));
         ghost.setAttribute("opacity", Math.max(1 - seg(t, IN + 0.6, IN + 1.0), out).toFixed(2));
-        /* the strings: drawn out, taut; slack while Slack is off; a twang when it comes back */
-        const tau = t - 11.3, twang = tau > 0 && tau < 1.2 ? 9 * Math.exp(-4 * tau) * Math.sin(22 * tau) : 0;
-        const slack = 66 * io(seg(t, 10.4, 10.8)) * (1 - oc(seg(t, 11.3, 11.75))) + 3 * Math.sin(now * 3) * seg(t, 10.6, 10.9) * (1 - seg(t, 11.3, 11.5));
-        const sag = 8 + slack + twang + (t > 12.2 && live ? 1.5 * Math.sin(now * 2) : 0);
+        /* the strings: drawn out, then taut, with a small sway once the work is done */
+        const sag = 8 + (t > 10.4 && live ? 1.5 * Math.sin(now * 2) : 0);
         strs.forEach((p, i) => {
           const [cx, cy] = ctl(i, sag);
           p.setAttribute("d", `M${P0[i][0]} ${P0[i][1]} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${E[0]} ${E[1]}`);
@@ -660,7 +658,7 @@
         });
         const press = Math.max(...PR.map((a) => bump(t, a))), [px, py] = at(t);
         ptr.setAttribute("transform", `translate(${(px + 2 * press).toFixed(2)} ${(py + 3 * press).toFixed(2)})`);
-        say(cap, t < 1.0 || t >= 13.2 ? "Under Settings, then Connections" : t < 2.0 ? "One bot can listen to Every channel the bot is in" : t < 3.6 ? "You choose the agent under Who answers inbound messages" : t < 6.2 ? "Send work from a channel and read the answer in the same thread" : t < 9.0 ? "A direct message to the bot is always answered" : t < 10.4 ? "The reply comes back in the same thread" : t < 12.0 ? "If Slack fails to start, it now comes back by itself" : "Read the answer in the same thread", 700);
+        say(cap, t < 1.0 || t >= 13.2 ? "Under Integrations, then Slack app, switch on Slack line" : t < 2.0 ? "One bot can listen to Every channel the bot is in" : t < 3.6 ? "You choose the agent under Who answers" : t < 6.2 ? "Send work from a channel and read the answer in the same thread" : t < 9.0 ? "A direct message to the bot is always answered" : t < 12.0 ? "The reply comes back in the same thread" : "Read the answer in the same thread", 700);
       };
     },
   };
@@ -764,14 +762,15 @@
     },
   };
 
-  /* ---- tokens: slips fill a tall glass to the line and a press squashes them into one summary; on a switch of work the
-     glass is turned over and shaken out (the summary clings on for one more shake), and a handoff.md note lands in it ---- */
+  /* ---- tokens: slips fill a tall glass to the line and a press squashes them into one summary (Compact is on from the start);
+     Clear on a switch of work starts off, is switched on, the glass is turned over and shaken out (the summary clings on
+     for one more shake), and a handoff.md note lands in it ---- */
   SC.tokens = {
-    dur: 14, still: 12.6,
+    dur: 15.5, still: 8.4,
     build(svg, api) {
       head(svg, "Keep sessions small", "tap the glass");
       const GX = 214, GY = 356, PX = 360, PY = 196;
-      /* the two rules, in Automations under Context, both switched on */
+      /* the two rules, in Automations under Context, as 0.6.0 ships them: Compact on, Clear off */
       el("rect", { x: 446, y: 92, width: 310, height: 290, rx: 18, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
       txt(svg, 468, 126, "Automations", { "font-size": 17, "font-weight": 600, fill: MUTE });
       txt(svg, 468, 158, "Context", { "font-size": 26, "font-weight": 700 });
@@ -779,14 +778,14 @@
       const rows = [["Compact when", "context fills"], ["Clear on a switch", "of work"]].map((L, i) => {
         const y = 176 + i * 102, r = el("rect", { x: 462, y, width: 278, height: 90, rx: 14, fill: SOFT, stroke: INK, "stroke-width": 2 }, svg);
         L.forEach((s, j) => lab.push(fit(txt(svg, 480, y + 38 + j * 30, s, { "font-size": 21, "font-weight": 700 }), 184)));
-        el("rect", { x: 676, y: y + 32, width: 50, height: 26, rx: 13, fill: MINT, stroke: INK, "stroke-width": 2.5 }, svg);
-        el("circle", { cx: 713, cy: y + 45, r: 8.5, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
-        return r;
+        const trk = el("rect", { x: 676, y: y + 32, width: 50, height: 26, rx: 13, fill: i ? SOFT : MINT, stroke: INK, "stroke-width": 2.5 }, svg);
+        const knob = el("circle", { cx: i ? 689 : 713, cy: y + 45, r: 8.5, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, svg);
+        return { r, trk, knob };
       });
       const fs = Math.min(...lab.map((n) => parseFloat(n.getAttribute("font-size"))));
       lab.forEach((n) => n.setAttribute("font-size", fs));
       const keep = el("g", {}, svg);
-      pill(keep, "Leave them on", MINT, true);
+      pill(keep, "Leave compacting on", MINT, true);
       /* the coaster and the glass; the slips, the summary and the note live inside the glass and turn with it */
       el("rect", { x: GX - 110, y: 476, width: 220, height: 10, rx: 5, fill: SOFT, stroke: INK, "stroke-width": 2 }, svg);
       const G = mv(el("g", {}, svg));
@@ -826,13 +825,17 @@
       button(hit, "Fill the glass again", () => api.seek(0.3));
       const cap = strip(svg, 516, 740);
       return (t, now) => {
-        const out = seg(t, 13.3, 13.7);
+        const out = seg(t, 14.8, 15.2);
+        /* the Clear rule is switched on before it acts, and goes back off as the loop ends */
+        const sw = cl(land(seg(t, 9.0, 9.3), 1.6), 0, 1.08) * (1 - io(seg(t, 14.8, 15.1)));
+        rows[1].knob.setAttribute("cx", (689 + 24 * sw).toFixed(2));
+        rows[1].trk.setAttribute("fill", sw > 0.5 ? MINT : SOFT);
         /* the glass: turned over, shaken twice, turned back */
-        const flip = io(seg(t, 8.0, 8.6)) + io(seg(t, 10.5, 11.1));
-        const lift = 24 * (io(seg(t, 8.0, 8.4)) - io(seg(t, 10.7, 11.1)));
-        const shA = t > 8.6 && t < 9.2 ? Math.sin((t - 8.6) * 46) * (1 - seg(t, 8.6, 9.2)) : 0;
-        const shB = t > 9.5 && t < 10.1 ? Math.sin((t - 9.5) * 50) * (1 - seg(t, 9.5, 10.1)) : 0;
-        const st = t - 11.1, settle = st > 0 && st < 0.7 ? 3 * Math.exp(-6 * st) * Math.sin(18 * st) : 0;
+        const flip = io(seg(t, 9.5, 10.1)) + io(seg(t, 12.0, 12.6));
+        const lift = 24 * (io(seg(t, 9.5, 9.9)) - io(seg(t, 12.2, 12.6)));
+        const shA = t > 10.1 && t < 10.7 ? Math.sin((t - 10.1) * 46) * (1 - seg(t, 10.1, 10.7)) : 0;
+        const shB = t > 11.0 && t < 11.6 ? Math.sin((t - 11.0) * 50) * (1 - seg(t, 11.0, 11.6)) : 0;
+        const st = t - 12.6, settle = st > 0 && st < 0.7 ? 3 * Math.exp(-6 * st) * Math.sin(18 * st) : 0;
         const gr = 180 * flip + 5 * shA + 8 * shB + settle;
         tf(G, (GX + 7 * shA + 12 * shB).toFixed(2), (GY - lift).toFixed(2), 1, gr.toFixed(2));
         /* the press: parked with a small bob, swings over, presses down, comes back */
@@ -851,45 +854,45 @@
           if (t < TL[i]) { const k = seg(t, a, TL[i]); x = lerp(rx * 0.6, rx, io(k)); y = lerp(-196, ry, k * k); r = ROT[i] * (5 - 4 * k); s = Math.min(1.2, land(seg(t, a, a + 0.18), 2)); }
           else { const b = t - TL[i]; if (b < 0.3) y -= 6 * Math.sin((Math.PI * b) / 0.3) * (1 - b / 0.3); }
           if (i < 14) { y = 100 - (100 - y) * sq; sy = Math.min(1, Math.max(0.3, sq * 1.15)); o *= 1 - gone; }
-          else if (t > 8.6) { const f0 = 8.62 + (i - 14) * 0.07, u = seg(t, f0, f0 + 0.45); y = lerp(ry, -180, u * u); r += 25 * u * (i % 2 ? 1 : -1); o *= 1 - seg(u, 0.55, 0.95); }
+          else if (t > 10.1) { const f0 = 10.12 + (i - 14) * 0.07, u = seg(t, f0, f0 + 0.45); y = lerp(ry, -180, u * u); r += 25 * u * (i % 2 ? 1 : -1); o *= 1 - seg(u, 0.55, 0.95); }
           g.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(3)} ${(s * sy).toFixed(3)})`);
           g.setAttribute("opacity", o.toFixed(2));
           g.setAttribute("display", o < 0.01 ? "none" : "inline");
         });
         /* the summary: pops out of the squash, clings through the first shake, drops on the second */
         let sY = 81, sR = 0, so = t < 5.4 ? 0 : 1;
-        if (t > 8.6 && t < 9.75) sY = 81 + 1.5 * shA;
-        if (t >= 9.75) { const u = seg(t, 9.75, 10.25); sY = lerp(81, -180, u * u); sR = -30 * u; so = 1 - seg(u, 0.55, 0.95); }
+        if (t > 10.1 && t < 11.25) sY = 81 + 1.5 * shA;
+        if (t >= 11.25) { const u = seg(t, 11.25, 11.75); sY = lerp(81, -180, u * u); sR = -30 * u; so = 1 - seg(u, 0.55, 0.95); }
         tf(sum, 0, sY.toFixed(2), Math.min(1.3, land(seg(t, 5.4, 5.7), 2.2)).toFixed(3), sR.toFixed(2));
         /* the slip turns with the glass; its word flips over halfway, while it is on its side, so it never reads upside down */
         sumT.setAttribute("transform", Math.round(flip) === 1 ? "rotate(180 0 -0.5)" : "");
         sum.setAttribute("opacity", so.toFixed(2));
         sum.setAttribute("display", so < 0.01 ? "none" : "inline");
         /* the handoff note drops into the clean glass and stays */
-        const hk = seg(t, 11.25, 11.7), hb = t - 11.7;
-        const hy = t < 11.7 ? lerp(-196, 79, hk * hk) : 79 - (hb < 0.35 ? 7 * Math.sin((Math.PI * hb) / 0.35) * (1 - hb / 0.35) : 0);
-        tf(ho, 0, hy.toFixed(2), Math.min(1.2, land(seg(t, 11.25, 11.45), 2)).toFixed(3), (t < 11.7 ? 8 * (1 - hk) : 0).toFixed(2));
-        const hoo = t < 11.25 ? 0 : 1 - out;
+        const hk = seg(t, 12.75, 13.2), hb = t - 13.2;
+        const hy = t < 13.2 ? lerp(-196, 79, hk * hk) : 79 - (hb < 0.35 ? 7 * Math.sin((Math.PI * hb) / 0.35) * (1 - hb / 0.35) : 0);
+        tf(ho, 0, hy.toFixed(2), Math.min(1.2, land(seg(t, 12.75, 12.95), 2)).toFixed(3), (t < 13.2 ? 8 * (1 - hk) : 0).toFixed(2));
+        const hoo = t < 12.75 ? 0 : 1 - out;
         ho.setAttribute("opacity", hoo.toFixed(2));
         ho.setAttribute("display", hoo < 0.01 ? "none" : "inline");
-        rows[0].setAttribute("fill", t >= 3.9 && t < 6.4 ? YEL : SOFT);
-        rows[1].setAttribute("fill", t >= 7.7 && t < 11.9 ? YEL : SOFT);
-        tf(keep, 601, 432, (1 + 0.12 * Math.sin(Math.PI * seg(t, 12.0, 12.35))).toFixed(3));
-        say(cap, t < 0.5 || t >= 13.3 ? "Two defaults in 0.5.6 keep sessions small" : t < 3.9 ? "Long sessions fill an agent's context" : t < 6.4 ? "Compact when context fills summarises a long session" : t < 7.7 ? "and carries the summary forward" : t < 11.2 ? "Clear on a switch of work clears the session" : t < 12.0 ? "and leaves a handoff file to carry the thread" : "Both rules are in Automations under Context", 700);
+        rows[0].r.setAttribute("fill", t >= 3.9 && t < 6.4 ? YEL : SOFT);
+        rows[1].r.setAttribute("fill", t >= 9.2 && t < 13.4 ? YEL : SOFT);
+        tf(keep, 601, 432, (1 + 0.12 * Math.sin(Math.PI * seg(t, 13.5, 13.85))).toFixed(3));
+        say(cap, t < 0.5 || t >= 14.8 ? "Two rules keep sessions small" : t < 3.9 ? "Long sessions fill an agent's context" : t < 6.4 ? "Compact when context fills summarises a long session" : t < 7.7 ? "and carries the summary forward" : t < 9.0 ? "Clear on a switch of work starts off" : t < 12.7 ? "Switched on, it clears the session on a switch of work" : t < 13.5 ? "and leaves a handoff file to carry the thread" : "Both rules are in Automations under Context", 700);
       };
     },
   };
 
-  /* ---- sidebar: the Pro view's six rows; a highlight walks down them and each row writes its one line in the pane.
+  /* ---- sidebar: the Pro view's eight rows; a highlight walks down them and each row writes its one line in the pane.
      Once it is picked, the Stapler row floats a little above the sidebar ---- */
   SC.sidebar = {
-    dur: 14, still: 12.4,
+    dur: 16, still: 14.4,
     build(svg, api) {
       head(svg, "One window with a sidebar", "tap a row");
-      const X0 = 44, X1 = 756, Y0 = 88, YB = 140, Y1 = 498, SW = 262, NX = 304;
-      const RY = [182, 238, 294, 350, 406, 462], LIT = [1.0, 2.7, 4.4, 6.1, 7.8, 9.5];
-      const NAMES = ["Tasks", "Inbox", "Automations", "Memory", "Capabilities", "Stapler"];
-      const NOTE = ["every card in the office", "one conversation per agent", "Scheduled, Context and Webhooks", "Search every agent's memory", "what each agent can reach", "a small window that floats above every app"];
+      const X0 = 44, X1 = 756, Y0 = 88, YB = 140, Y1 = 498, SW = 262, NX = 304, RH = 43;
+      const NAMES = ["Home", "Tasks", "Inbox", "Automations", "Memory", "Capabilities", "Integrations", "Stapler"];
+      const NOTE = ["the theme button opens Simulation", "every card in the office", "one conversation per agent", "Scheduled, Context and Webhooks", "Search or ask the whole office", "what your agents can reach", "connected apps, chat apps, webhooks and keys", "a small window that floats above every app"];
+      const N = NAMES.length, L = N - 1, RY = NAMES.map((_, i) => 163 + i * RH), LIT = NAMES.map((_, i) => 1.0 + 1.5 * i), OUT = LIT[L] + 3.8;
       el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, rx: 18, fill: "#fff" }, svg);
       el("path", { d: `M${X0} ${YB} H${SW} V${Y1} H${X0 + 18} Q${X0} ${Y1} ${X0} ${Y1 - 18} Z`, fill: SOFT }, svg);
       [LIL, SKY, MINT].forEach((c, i) => el("circle", { cx: 72 + i * 24, cy: 114, r: 7, fill: c, stroke: INK, "stroke-width": 2 }, svg));
@@ -900,31 +903,33 @@
       txt(svg, 693, 120, "PRO", { "text-anchor": "middle", "font-size": 17, "font-weight": 700 });
       /* the pane: a slot for each row's line, dashed while it is empty */
       const notes = NOTE.map((s, i) => {
-        const bar = el("rect", { x: NX - 14, y: RY[i] - 21, height: 42, rx: 12, fill: SOFT, stroke: LIL, "stroke-width": 2, "stroke-dasharray": "6 6" }, svg);
+        const bar = el("rect", { x: NX - 14, y: RY[i] - 17, height: 34, rx: 11, fill: SOFT, stroke: LIL, "stroke-width": 2, "stroke-dasharray": "6 6" }, svg);
         el("circle", { cx: 278, cy: RY[i], r: 5, fill: LIL, stroke: INK, "stroke-width": 2 }, svg);
-        const n = fit(txt(svg, NX, RY[i] + 7, s, { "font-size": 21, "font-weight": 600 }), 420), w = n.getComputedTextLength();
+        const n = fit(txt(svg, NX, RY[i] + 6.5, s, { "font-size": 19, "font-weight": 600 }), 424), w = n.getComputedTextLength();
         bar.setAttribute("width", (w + 28).toFixed(1));
         const id = `mg-sidebar-note-${i}`, cp = el("clipPath", { id }, svg);
-        const cr = el("rect", { x: NX - 4, y: RY[i] - 24, width: 0, height: 48 }, cp);
+        const cr = el("rect", { x: NX - 4, y: RY[i] - 20, width: 0, height: 40 }, cp);
         n.setAttribute("clip-path", `url(#${id})`);
         return { n, bar, cr, w };
       });
       /* the highlight, then the rows; the Stapler row's shadow shows when it floats */
-      const shadow = el("ellipse", { cx: 153, cy: 487, rx: 78, ry: 3.5, fill: LIL }, svg);
-      const hl = el("rect", { x: 54, y: -23, width: 198, height: 46, rx: 12, fill: YEL, stroke: INK, "stroke-width": 2 }, svg);
+      const shadow = el("ellipse", { cx: 153, cy: RY[L] + 23, rx: 78, ry: 3.5, fill: LIL }, svg);
+      const hl = el("rect", { x: 54, y: -19, width: 198, height: 38, rx: 11, fill: YEL, stroke: INK, "stroke-width": 2 }, svg);
       const ICON = [
+        (p, x, y) => { el("path", { d: `M${x - 10} ${y + 10} V${y - 2} L${x} ${y - 11} L${x + 10} ${y - 2} V${y + 10} Z`, fill: MINT, stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, p); el("rect", { x: x - 3.5, y: y + 2, width: 7, height: 8, rx: 1.5, fill: "#fff", stroke: INK, "stroke-width": 2 }, p); },
         (p, x, y) => { el("rect", { x: x - 11, y: y - 10, width: 22, height: 20, rx: 4, fill: SKY, stroke: INK, "stroke-width": 2 }, p); el("path", { d: `M${x - 4} ${y - 10} V${y + 10} M${x + 4} ${y - 10} V${y + 10}`, stroke: INK, "stroke-width": 2 }, p); },
         (p, x, y) => el("path", { d: `M${x - 10} ${y - 10} h20 a3 3 0 0 1 3 3 v10 a3 3 0 0 1 -3 3 h-11 l-7 6 v-6 h-2 a3 3 0 0 1 -3 -3 v-10 a3 3 0 0 1 3 -3 z`, fill: LIL, stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, p),
         (p, x, y) => el("path", { d: `M${x + 3} ${y - 12} L${x - 8} ${y + 2} H${x} L${x - 3} ${y + 12} L${x + 8} ${y - 2} H${x} Z`, fill: YEL, stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, p),
         (p, x, y) => { el("path", { d: `M${x - 8} ${y + 6} L${x} ${y - 7} L${x + 8} ${y + 6} Z`, fill: "none", stroke: INK, "stroke-width": 2 }, p); [[-8, 6], [0, -7], [8, 6]].forEach(([a, b]) => el("circle", { cx: x + a, cy: y + b, r: 4.5, fill: MINT, stroke: INK, "stroke-width": 2 }, p)); },
         (p, x, y) => star(p, x, y, 12, BLUE),
+        (p, x, y) => { el("path", { d: `M${x - 4.5} ${y - 6} V${y - 12} M${x + 4.5} ${y - 6} V${y - 12} M${x} ${y + 6} V${y + 12}`, stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, p); el("rect", { x: x - 9, y: y - 7, width: 18, height: 14, rx: 4, fill: SKY, stroke: INK, "stroke-width": 2 }, p); },
         (p, x, y) => { el("rect", { x: x - 13, y: y + 3, width: 26, height: 7, rx: 3.5, fill: "#fff", stroke: INK, "stroke-width": 2 }, p); el("rect", { x: x - 13, y: y - 8, width: 24, height: 8, rx: 4, fill: YEL, stroke: INK, "stroke-width": 2, transform: `rotate(-8 ${x + 10} ${y - 4})` }, p); el("circle", { cx: x + 10, cy: y + 1, r: 3, fill: INK }, p); },
       ];
       const rows = NAMES.map((s, i) => {
         const g = el("g", {}, svg), inner = el("g", {}, g);
-        el("rect", { x: 50, y: RY[i] - 26, width: 206, height: 52, rx: 14, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, inner);
-        ICON[i](inner, 80, RY[i]);
-        fit(txt(inner, 104, RY[i] + 7, s, { "font-size": 21, "font-weight": 700 }), 142);
+        el("rect", { x: 50, y: RY[i] - 20, width: 206, height: 40, rx: 12, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, inner);
+        ICON[i](el("g", { transform: `translate(80 ${RY[i]}) scale(0.86) translate(-80 ${-RY[i]})` }, inner), 80, RY[i]);
+        fit(txt(inner, 102, RY[i] + 6.5, s, { "font-size": 19, "font-weight": 700 }), 144);
         button(g, `Show what ${s} is for`, () => api.seek(LIT[i] - 0.5));
         return inner;
       });
@@ -933,24 +938,24 @@
       el("path", { d: `M${X0} ${YB} H${X1} M${SW} ${YB} V${Y1}`, stroke: INK, "stroke-width": 2, "pointer-events": "none" }, svg);
       const cap = strip(svg, 516, 740);
       return (t, now) => {
-        const out = seg(t, 13.3, 13.7);
+        const out = seg(t, OUT, OUT + 0.4);
         /* the PRO side of the switch gives one small press at the start */
         const pr = 1 - 0.08 * Math.sin(Math.PI * seg(t, 0.2, 0.5));
         thumb.setAttribute("transform", `translate(693.5 114) scale(${pr.toFixed(3)}) translate(-693.5 -114)`);
         /* the Stapler row lifts off and floats once it is picked */
-        const fl = io(seg(t, LIT[5], LIT[5] + 0.5)) * (1 - out), fy = -9 * fl + 2.2 * fl * Math.sin(now * 2.4);
-        rows[5].setAttribute("transform", `translate(0 ${fy.toFixed(2)}) rotate(${(-1.5 * fl).toFixed(2)} 153 462)`);
+        const fl = io(seg(t, LIT[L], LIT[L] + 0.5)) * (1 - out), fy = -8 * fl + 2 * fl * Math.sin(now * 2.4);
+        rows[L].setAttribute("transform", `translate(0 ${fy.toFixed(2)}) rotate(${(-1.5 * fl).toFixed(2)} 153 ${RY[L]})`);
         shadow.setAttribute("opacity", (0.85 * fl).toFixed(2));
         shadow.setAttribute("transform", `translate(153 0) scale(${(1 - 0.04 * Math.sin(now * 2.4) * fl).toFixed(3)} 1) translate(-153 0)`);
         /* the highlight walks down the rows, landing with a small overshoot */
-        let hy = RY[0], on5 = 0;
-        for (let j = 1; j < 6; j++) { const k = seg(t, LIT[j] - 0.45, LIT[j]); if (k > 0) hy = lerp(RY[j - 1], RY[j], land(k, 1.6)); if (j === 5) on5 = k; }
+        let hy = RY[0], onL = 0;
+        for (let j = 1; j < N; j++) { const k = seg(t, LIT[j] - 0.45, LIT[j]); if (k > 0) hy = lerp(RY[j - 1], RY[j], land(k, 1.6)); if (j === L) onL = k; }
         const hs = Math.min(1.15, land(seg(t, 0.5, 0.85), 2)) * (1 - out);
-        hl.setAttribute("transform", `translate(153 ${(hy + fy * on5).toFixed(2)}) rotate(${(-1.5 * fl).toFixed(2)}) scale(${hs.toFixed(3)}) translate(-153 0)`);
+        hl.setAttribute("transform", `translate(153 ${(hy + fy * onL).toFixed(2)}) rotate(${(-1.5 * fl).toFixed(2)}) scale(${hs.toFixed(3)}) translate(-153 0)`);
         hl.setAttribute("opacity", hs > 0.01 ? 1 : 0);
         /* each row writes its line; the current one keeps its soft slot */
         notes.forEach((nn, j) => {
-          const k = oc(seg(t, LIT[j], LIT[j] + 0.6)) * (1 - out), cur = t >= LIT[j] && (j === 5 || t < LIT[j + 1]) && t < 13.3;
+          const k = oc(seg(t, LIT[j], LIT[j] + 0.6)) * (1 - out), cur = t >= LIT[j] && (j === L || t < LIT[j + 1]) && t < OUT;
           nn.cr.setAttribute("width", ((nn.w + 8) * k).toFixed(1));
           nn.n.setAttribute("opacity", k > 0.01 ? 1 : 0);
           nn.bar.setAttribute("stroke-opacity", k > 0.4 ? 0 : 1);
@@ -968,7 +973,7 @@
     build(svg, api) {
       head(svg, "Answering unblocks the task", "tap the card");
       const BX = 52, BY = 124, BW = 424, BH = 330, QX = 630, QY = [214, 326, 438], QW = 196, QH = 90, QB = [306, 280], FY = BY + 217;
-      txt(svg, QX, 152, "waiting on a person", { "text-anchor": "middle", "font-size": 18, "font-weight": 600, fill: MUTE });
+      fit(txt(svg, QX, 152, "Questions waiting on a person", { "text-anchor": "middle", "font-size": 18, "font-weight": 600, fill: MUTE }), 300);
       const qcard = () => {
         const g = el("g", { "pointer-events": "none" }, svg);
         el("rect", { x: -QW / 2, y: -QH / 2, width: QW, height: QH, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, g);
@@ -999,16 +1004,12 @@
       el("circle", { r: 18, fill: MINT, stroke: INK, "stroke-width": 2.5 }, tb);
       el("path", { d: "M-8 0 l5 6 l11 -12", fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, tb);
       const field = el("rect", { x: BX + 24, y: FY - 27, width: BW - 48, height: 54, rx: 14, fill: "#fff", stroke: INK, "stroke-width": 2 }, BG);
-      const ph = txt(BG, BX + 44, FY + 6, "Answer in one line", { "font-size": 20, "font-weight": 500, fill: MUTE });
+      const ph = fit(txt(BG, BX + 44, FY + 6, "Your answer. Short is fine.", { "font-size": 20, "font-weight": 500, fill: MUTE }), BW - 96);
       const typed = el("path", { d: `M${BX + 46} ${FY} H${BX + 110} M${BX + 124} ${FY} H${BX + 186}`, stroke: INK, "stroke-width": 9, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0 1" }, BG);
       const caret = el("path", { d: `M0 ${FY - 15} V${FY + 15}`, stroke: BLUE, "stroke-width": 2.5, "stroke-linecap": "round" }, BG);
-      const send = el("g", {}, BG);
-      el("circle", { r: 18, fill: BLUE, stroke: INK, "stroke-width": 2.5 }, send);
-      el("path", { d: "M-7 0 H6 M1 -6 L7 0 L1 6", fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, send);
-      const wait = pill(BG, "waiting on you", SKY);
-      const ww = parseFloat(wait.firstChild.getAttribute("width"));
-      const unb = pill(BG, "unblocks the task", MINT, true);
-      const uw = parseFloat(unb.firstChild.getAttribute("width"));
+      /* the card's Answer button, under the field as in the app */
+      const send = pill(BG, "Answer", BLUE);
+      const sw = parseFloat(send.firstChild.getAttribute("width"));
       const hit = el("g", {}, svg);
       el("rect", { x: BX - 7, y: BY - 7, width: BW + 14, height: BH + 14, rx: 27, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, hit);
       button(hit, "Ask again", () => api.seek(0.3));
@@ -1033,17 +1034,12 @@
         const len = ty * 126, cx = len <= 64 ? BX + 46 + len : BX + 124 + (len - 64);
         caret.setAttribute("transform", `translate(${(cx + (ty > 0 ? 9 : 0)).toFixed(2)} 0)`);
         caret.setAttribute("opacity", focus && Math.floor(now * 2.6) % 2 === 0 ? 1 : 0);
-        tf(send, BX + BW - 50, FY, (1 - 0.14 * press).toFixed(3));
+        tf(send, BX + 24 + sw / 2, BY + 288, (1 - 0.1 * press).toFixed(3));
         const breathe = tick ? 0 : 0.05 * Math.sin(now * 3);
         tf(qb, QB[0], QB[1], (tick ? 1 - oc(tk) : 1 + breathe).toFixed(3));
         qb.setAttribute("opacity", tick && tk >= 1 ? 0 : 1);
         tf(tb, QB[0], QB[1], (tick ? Math.min(1.25, land(tk, 2.4)) : 0).toFixed(3));
         tb.setAttribute("opacity", tick ? 1 : 0);
-        const wk = tick ? io(seg(tk, 0, 0.5)) : 0, uk = tick ? Math.min(1.2, land(seg(tk, 0.4, 1), 2.2)) : 0;
-        tf(wait, BX + 24 + ww / 2, BY + 288, (1 - wk).toFixed(3));
-        wait.setAttribute("opacity", wk >= 1 ? 0 : 1);
-        tf(unb, BX + 24 + uw / 2, BY + 288, uk.toFixed(3));
-        unb.setAttribute("opacity", uk > 0.01 ? 1 : 0);
         /* the big card grows out of the front of the queue */
         const mk = io(seg(t, M0, M0 + 0.65)), mvis = t >= M0 && t < M0 + 0.8;
         const x0 = QX - QW / 2, y0 = QY[0] - QH / 2;
@@ -1068,7 +1064,7 @@
           pos[3] = [lerp(QX + 80, QX, oc(k3)), QY[2], 0, cl(k3 * 3)];
         }
         Q.forEach((g, j) => { tf(g, pos[j][0].toFixed(2), pos[j][1].toFixed(2), 1, pos[j][2].toFixed(2)); g.setAttribute("opacity", pos[j][3].toFixed(2)); });
-        say(cap, t < 0.7 ? "Ask me is the list of questions waiting on a person" : t < 2.3 ? "Answer in one line" : t < 3.3 ? "Answering unblocks the task" : t < 5.7 ? "and the card moves on" : t < 7.3 ? "Answer in one line" : t < 12.6 ? "A short answer unblocks the task, and the card moves on" : "This is the screen that keeps an office moving", 700);
+        say(cap, t < 0.7 ? "Ask me is the list of questions waiting on a person" : t < 2.3 ? "Type a short answer and press Answer" : t < 3.3 ? "Answering unblocks the task" : t < 5.7 ? "and the card moves on" : t < 7.3 ? "Type a short answer and press Answer" : t < 12.6 ? "A short answer unblocks the task, and the card moves on" : "This is the screen that keeps an office moving", 700);
       };
     },
   };
@@ -1118,23 +1114,29 @@
       const nph = txt(note, 232, 340, "your note", { "font-size": 18, "font-weight": 500, fill: MUTE });
       const ntx = el("path", { d: "M234 334 H330 M344 334 H420", stroke: INK, "stroke-width": 7, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0 1" }, note);
       const staple = el("path", { d: "M-12 5 V-4 H12 V5", fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, Pin);
-      /* the ring: four actions that open out of the stapler */
-      const RING = [["Screenshot", 502, 420], ["Record message", 512, 344], ["Record meeting", 566, 274], ["Make invisible", 650, 216]];
+      /* the ring: five actions that open out of the stapler. The stapler sits in a corner, so the app draws a fan, clockwise
+         from its lowest end: Computer use (drawn disabled, Coming soon), Record message, Screenshot, Record meeting, Make invisible */
+      const RING = [["Computer use", 484, 454], ["Record message", 498, 386], ["Screenshot", 520, 320], ["Record meeting", 568, 256], ["Make invisible", 640, 196]];
+      const SHOT = 2, SOON = 0;
       const ICO = [
-        (g) => el("path", { d: "M-8 -3 V-8 H-3 M3 -8 H8 V-3 M8 3 V8 H3 M-3 8 H-8 V3", fill: "none", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g),
+        (g) => { el("rect", { x: -9, y: -8, width: 18, height: 12, rx: 2.5, fill: "none", stroke: MUTE, "stroke-width": 2.2 }, g); el("path", { d: "M0 4 V8 M-5 8.5 H5", stroke: MUTE, "stroke-width": 2.2, "stroke-linecap": "round" }, g); },
         (g) => { el("rect", { x: -4, y: -10, width: 8, height: 13, rx: 4, fill: LIL, stroke: INK, "stroke-width": 2 }, g); el("path", { d: "M-7 0 Q-7 7 0 7 Q7 7 7 0 M0 7 V10", fill: "none", stroke: INK, "stroke-width": 2, "stroke-linecap": "round" }, g); },
+        (g) => el("path", { d: "M-8 -3 V-8 H-3 M3 -8 H8 V-3 M8 3 V8 H3 M-3 8 H-8 V3", fill: "none", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g),
         (g) => { el("circle", { r: 9.5, fill: "none", stroke: INK, "stroke-width": 2 }, g); el("circle", { r: 5.5, fill: BLUE }, g); },
         (g) => el("circle", { r: 8, fill: "none", stroke: MUTE, "stroke-width": 2.5, "stroke-dasharray": "3.5 3.5" }, g),
       ];
       const pills = RING.map(([s, x, y], i) => {
-        const g = el("g", { "pointer-events": "none" }, svg);
-        const r = el("rect", { y: -22, height: 44, rx: 22, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, g);
-        const tx = txt(g, 0, 7, s, { "font-size": 20, "font-weight": 700 }), w = tx.getComputedTextLength() + 70;
+        const g = el("g", { "pointer-events": "none" }, svg), off = i === SOON;
+        const r = el("rect", { y: -22, height: 44, rx: 22, fill: "#fff", stroke: off ? MUTE : INK, "stroke-width": 2.5 }, g);
+        const tx = txt(g, 0, 7, s, { "font-size": 20, "font-weight": 700, fill: off ? MUTE : INK }), tw = tx.getComputedTextLength();
+        const sub = off ? txt(g, 0, 6, "Coming soon", { "font-size": 15, "font-weight": 600, fill: MUTE }) : null, sw = sub ? sub.getComputedTextLength() + 12 : 0;
+        const w = tw + sw + 70;
         r.setAttribute("x", (-w / 2).toFixed(1)); r.setAttribute("width", w.toFixed(1)); tx.setAttribute("x", (-w / 2 + 50).toFixed(1));
+        if (sub) sub.setAttribute("x", (-w / 2 + 50 + tw + 12).toFixed(1));
         const ic = el("g", { transform: `translate(${(-w / 2 + 25).toFixed(1)} 0)` }, g);
         el("circle", { r: 16, fill: SOFT }, ic);
         ICO[i](ic);
-        return { g, x, y, r };
+        return { g, x, y, r, w };
       });
       /* the stapler: a dashed spot until the setting is on, then a round button that floats */
       const HG = el("g", {}, svg);
@@ -1150,7 +1152,8 @@
       const ptr = el("path", { d: "M0 0 V26 L7 19.5 L12 30 L16.5 28 L11.5 17.5 H21 Z", fill: "#fff", stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round", "pointer-events": "none" }, svg);
       const xh = el("path", { d: "M-13 0 H13 M0 -13 V13", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round", "pointer-events": "none" }, svg);
       const cap = strip(svg, 516, 740);
-      const KP = [[0, 560, 300], [0.15, 560, 300], [0.45, 700, 110], [0.7, 700, 110], [1.35, 686, 412], [1.75, 686, 412], [2.3, 600, 470], [2.65, 444, 432], [3.1, 444, 432]];
+      const SPX = Math.round(RING[SHOT][1] - pills[SHOT].w / 2 + 30), SPY = RING[SHOT][2] + 2;
+      const KP = [[0, 560, 300], [0.15, 560, 300], [0.45, 700, 110], [0.7, 700, 110], [1.35, 686, 412], [1.75, 686, 412], [2.3, 612, 352], [2.65, SPX, SPY], [3.1, SPX, SPY]];
       const at = (t) => { for (let i = 1; i < KP.length; i++) if (t < KP[i][0]) { const a = KP[i - 1], b = KP[i], k = io((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; } return KP[KP.length - 1].slice(1); };
       return (t, now) => {
         const out = seg(t, 13.3, 13.7);
@@ -1170,19 +1173,19 @@
         arm.setAttribute("transform", `rotate(${(9 - 11 * chomp).toFixed(2)} 16 -3)`);
         /* the ring opens, Screenshot is picked, it closes; later it opens again and stays */
         pills.forEach((p, i) => {
-          const o1 = land(seg(t, 1.65 + 0.07 * i, 2.05 + 0.07 * i), 1.6), c1 = i === 0 ? io(seg(t, 3.05, 3.3)) : io(seg(t, 2.9, 3.15));
+          const o1 = land(seg(t, 1.65 + 0.07 * i, 2.05 + 0.07 * i), 1.6), c1 = i === SHOT ? io(seg(t, 3.05, 3.3)) : io(seg(t, 2.9, 3.15));
           const o2 = land(seg(t, 9.3 + 0.08 * i, 9.75 + 0.08 * i), 1.6), c2 = io(seg(t, 13.2, 13.5));
-          const k = t < 6 ? o1 * (1 - c1) : o2 * (1 - c2), pick = i === 0 ? Math.sin(Math.PI * seg(t, 2.8, 3.0)) : 0;
+          const k = t < 6 ? o1 * (1 - c1) : o2 * (1 - c2), pick = i === SHOT ? Math.sin(Math.PI * seg(t, 2.8, 3.0)) : 0;
           tf(p.g, lerp(SX, p.x, cl(k)).toFixed(2), lerp(SY, p.y, cl(k)).toFixed(2), (Math.min(1.12, Math.max(0, k)) * (1 + 0.08 * pick)).toFixed(3));
           p.g.setAttribute("opacity", k > 0.02 ? 1 : 0);
-          p.r.setAttribute("fill", i === 0 && t > 2.8 && t < 3.3 ? YEL : "#fff");
+          p.r.setAttribute("fill", i === SHOT && t > 2.8 && t < 3.3 ? YEL : "#fff");
         });
         /* the pointer: the setting, the stapler, Screenshot; then the crosshair drags the region */
         const [px, py] = at(t), click = Math.max(Math.sin(Math.PI * seg(t, 0.5, 0.7)), press, Math.sin(Math.PI * seg(t, 2.8, 3.0)));
         ptr.setAttribute("transform", `translate(${(px + 2 * click).toFixed(2)} ${(py + 3 * click).toFixed(2)})`);
         ptr.setAttribute("opacity", t < 3.1 ? 1 : 0);
         const xk = io(seg(t, 3.1, 3.6)), dk = io(seg(t, 3.7, 4.7));
-        const xx = t < 3.7 ? lerp(444, 212, xk) : lerp(212, 458, dk), xy = t < 3.7 ? lerp(432, 210, xk) : lerp(210, 318, dk);
+        const xx = t < 3.7 ? lerp(SPX, 212, xk) : lerp(212, 458, dk), xy = t < 3.7 ? lerp(SPY, 210, xk) : lerp(210, 318, dk);
         tf(xh, xx.toFixed(2), xy.toFixed(2));
         xh.setAttribute("opacity", t >= 3.1 && t < 4.9 ? 1 : 0);
         box.setAttribute("width", (246 * dk).toFixed(2)); box.setAttribute("height", (108 * dk).toFixed(2));
@@ -1207,7 +1210,255 @@
         ag.setAttribute("transform", `translate(0 ${(-hop).toFixed(2)})`);
         tf(agK, 0, 0, 1);
         agK.setAttribute("opacity", t < 8.35 ? 0 : Math.min(1, ak * 3 * (1 - out)).toFixed(2));
-        say(cap, t < 0.7 || t >= 13.3 ? "Turn on Show the stapler" : t < 1.55 ? "The Stapler is a small window that floats above every app" : t < 2.9 ? "Then click it for its ring" : t < 5.0 ? "Screenshot captures a region of the screen" : t < 6.9 ? "and sends it to an agent with a note" : t < 9.2 ? "When you see a bug in any app, do not describe it. Staple it" : "Its ring offers Screenshot, Record message, Record meeting and Make invisible", 700);
+        say(cap, t < 0.7 || t >= 13.3 ? "Turn on Show the stapler" : t < 1.55 ? "The Stapler is a small window that floats above every app" : t < 2.9 ? "Then click it for its ring" : t < 5.0 ? "Screenshot captures a region of the screen" : t < 6.9 ? "and sends it to an agent with a note" : t < 9.2 ? "When you see a bug in any app, do not describe it. Staple it" : t < 11.4 ? "Its ring offers Screenshot, Record message, Record meeting and Make invisible" : "Plus Computer use, which cannot be turned on yet", 700);
+      };
+    },
+  };
+
+  /* ---- cloud: the laptop shuts its lid and a moon comes up, while the Cloud Office keeps working; mail goes both ways.
+     Tapping the cloud shows what comes with it ---- */
+  SC.cloud = {
+    dur: 9, still: 7.6,
+    build(svg, api) {
+      const mid = { "text-anchor": "middle" };
+      const LX = 150, HY = 336, LW = 172, LH = 122, CX = 612, CY = 262, A0 = 262, A1 = 440, AY = 312, TG = 4.4;
+      /* the moon waits behind the laptop and comes up once the lid is shut */
+      const moon = el("g", {}, svg);
+      el("path", { d: "M14.5 -23.95 A28 28 0 1 0 14.5 23.95 A24 24 0 0 1 14.5 -23.95 Z", fill: LIL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, moon);
+      /* the laptop: a soft white lid that folds down onto its base */
+      const lid = el("rect", { x: LX - LW / 2, width: LW, rx: 10, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
+      const scr = el("g", {}, svg);
+      el("rect", { x: LX - LW / 2 + 13, y: HY - LH + 13, width: LW - 26, height: LH - 26, rx: 6, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, scr);
+      [[SKY, 86], [LIL, 62], [MINT, 74]].forEach(([c, w], j) => el("rect", { x: LX - 54, y: HY - LH + 34 + 22 * j, width: w, height: 10, rx: 5, fill: c, stroke: INK, "stroke-width": 2 }, scr));
+      el("path", { d: `M${LX - 104} ${HY} H${LX + 104} L${LX + 116} ${HY + 16} Q${LX + 119} ${HY + 22} ${LX + 112} ${HY + 22} H${LX - 112} Q${LX - 119} ${HY + 22} ${LX - 116} ${HY + 16} Z`, fill: SOFT, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      el("path", { d: `M${LX - 22} ${HY + 8} H${LX + 22}`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
+      /* the arrow between them, with a head at each end; a dot rides each way along it */
+      const arw = el("g", {}, svg);
+      el("path", { d: `M${A0} ${AY} L${A0 + 24} ${AY - 19} V${AY - 8} H${A1 - 24} V${AY - 19} L${A1} ${AY} L${A1 - 24} ${AY + 19} V${AY + 8} H${A0 + 24} V${AY + 19} Z`, fill: YEL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, arw);
+      const ride = [0, 1].map(() => el("circle", { r: 3, fill: "#fff", stroke: INK, "stroke-width": 1.5 }, arw));
+      const lab = txt(svg, (A0 + A1) / 2, AY - 34, "Mail both ways", Object.assign({ "font-size": 23, "font-weight": 700 }, mid));
+      fit(lab, A1 - A0 + 10);
+      /* the cloud, which is the button; a mint card inside reads Cloud Office and its three dots keep blinking */
+      const cg = el("g", {}, svg), cloud = el("g", {}, cg);
+      el("rect", { x: CX - 186, y: CY - 112, width: 372, height: 222, rx: 26, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, cg);
+      el("path", { d: "M-110 94 H115 C157 94 162 26 117 20 C123 -46 53 -65 34 -27 C24 -88 -68 -95 -75 -32 C-117 -49 -153 -9 -129 27 C-170 36 -162 94 -110 94 Z", fill: SKY, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, cloud);
+      el("rect", { x: -98, y: -10, width: 196, height: 84, rx: 14, fill: MINT, stroke: INK, "stroke-width": 3 }, cloud);
+      fit(txt(cloud, 0, 24, "Cloud Office", Object.assign({ "font-size": 27, "font-weight": 700 }, mid)), 176);
+      const dots = [-24, 0, 24].map((x) => el("circle", { cx: x, cy: 51, r: 7, fill: YEL, stroke: INK, "stroke-width": 2.5 }, cloud));
+      button(cg, "Show what comes with a Cloud Office", () => api.seek(TG - 0.4));
+      /* the tags: two rows under the picture; each one comes out from behind the cloud */
+      const TAGS = [["Its own orchestrator", "2 vCPU", "4 GB memory"], ["100 GB disk", "On Max"]];
+      const tags = [];
+      TAGS.forEach((row, r) => {
+        const ps = row.map((s) => pill(svg.insertBefore(el("g", { "pointer-events": "none" }), cg), s, SOFT));
+        const ws = ps.map((p) => parseFloat(p.firstChild.getAttribute("width")));
+        let x = 400 - (ws.reduce((a, b) => a + b, 0) + 16 * (ws.length - 1)) / 2;
+        ps.forEach((p, i) => { const g = mv(p.parentNode); tags.push({ g, x: x + ws[i] / 2, y: 446 + 54 * r }); x += ws[i] + 16; });
+      });
+      return (t, now) => {
+        const out = seg(t, 8.3, 8.9), bk = io(out);
+        /* the lid shuts, and opens again at the end of the loop */
+        const k = 1 - io(seg(t, 0.9, 1.8)) * (1 - bk), h = Math.max(10, LH * k);
+        lid.setAttribute("y", (HY - h).toFixed(2)); lid.setAttribute("height", h.toFixed(2));
+        scr.setAttribute("transform", `translate(0 ${HY}) scale(1 ${k.toFixed(4)}) translate(0 ${-HY})`);
+        scr.setAttribute("opacity", seg(k, 0.3, 0.7).toFixed(2));
+        /* the moon comes up over it */
+        const mr = io(seg(t, 1.8, 3.0)) * (1 - bk);
+        tf(moon, LX + 8, (lerp(322, 152, mr) + 2.5 * mr * Math.sin(now * 1.2)).toFixed(2), 1, (-30 + 12 * mr).toFixed(2));
+        moon.setAttribute("opacity", seg(mr, 0, 0.35).toFixed(2));
+        /* the cloud floats, and gives a small squash when it is tapped */
+        const sq = Math.sin(Math.PI * seg(t, TG - 0.4, TG - 0.05));
+        cloud.setAttribute("transform", `translate(${CX} ${(CY + 3 * Math.sin(now * 1.1)).toFixed(2)}) scale(${(1 + 0.05 * sq).toFixed(3)} ${(1 - 0.05 * sq).toFixed(3)})`);
+        dots.forEach((d, i) => {
+          const b = Math.max(0, Math.sin(now * 4.2 - i * 0.9));
+          d.setAttribute("cy", (51 - 5 * b).toFixed(2));
+          d.setAttribute("opacity", (1 - 0.4 * b).toFixed(2));
+        });
+        ride.forEach((d, i) => {
+          const p = (now * 0.45 + 0.25) % 1, x = i ? lerp(A1 - 30, A0 + 30, p) : lerp(A0 + 30, A1 - 30, p);
+          d.setAttribute("cx", x.toFixed(2)); d.setAttribute("cy", AY + (i ? 3 : -3));
+          d.setAttribute("opacity", Math.min(1, 4 * Math.min(p, 1 - p)).toFixed(2));
+        });
+        tags.forEach((g, i) => {
+          const a = TG + 0.2 * i, e = io(seg(t, a, a + 0.45)), s = land(seg(t, a, a + 0.5), 2) * (1 - bk);
+          g.g.setAttribute("transform", `translate(${lerp(CX, g.x, e).toFixed(2)} ${lerp(CY + 50, g.y, e).toFixed(2)}) scale(${s.toFixed(3)})`);
+          g.g.setAttribute("opacity", s > 0.02 ? 1 : 0);
+        });
+      };
+    },
+  };
+
+  /* ---- move: the 0.5.10 sidebar. The Writer row is dragged from the Main Office onto the Cloud Office, which lights up,
+     and the drop opens the Run in sheet. A tap plays the way back ---- */
+  SC.move = {
+    dur: 10, still: 8.0,
+    build(svg, api) {
+      const X0 = 28, X1 = 772, Y0 = 24, Y1 = 576, SB = 388, L = 44, R = 372, DL = 24, MT = 40, CT = 348, RH = 37;
+      const mid = { "text-anchor": "middle" }, cap = { "font-size": 13, "font-weight": 700, fill: MUTE, "letter-spacing": 1.3 };
+      const bar = (p, x, y, w, h = 7) => el("rect", { x, y, width: w, height: h, rx: h / 2, fill: MUTE, opacity: 0.3 }, p);
+      const chev = (p, x, y) => el("path", { d: `M${x - 4} ${y - 2} l4 4 l4 -4`, fill: "none", stroke: MUTE, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+      let back = false, lastT = 0, held = false;
+      /* the sidebar, soft white, with the window's plain area to its right */
+      el("path", { d: `M${X0 + 16} ${Y0} H${SB} V${Y1} H${X0 + 16} Q${X0} ${Y1} ${X0} ${Y1 - 16} V${Y0 + 16} Q${X0} ${Y0} ${X0 + 16} ${Y0} Z`, fill: SOFT }, svg);
+      /* the soft yellow a section turns while a row is held over it, with its line at the top */
+      const hi = (y, h, s) => {
+        const g = el("g", { opacity: 0 }, svg);
+        el("rect", { x: 34, y, width: 348, height: h, rx: 12, fill: "#fff" }, g);
+        el("rect", { x: 34, y, width: 348, height: h, rx: 12, fill: YEL, "fill-opacity": 0.26, stroke: YEL, "stroke-width": 3 }, g);
+        fit(txt(g, 46, y + 19, s, { "font-size": 14.5, "font-weight": 700 }), 326);
+        return g;
+      };
+      const hiM = hi(MT - 8, 336 - MT + 8 + DL + 4, "Drop to bring Writer back to the Main Office");
+      const hiC = hi(CT - 8, Y1 - 4 - CT + 8, "Drop to run Writer in Cloud Office");
+      /* a section: its heading, Add an agent, the Agents group and its rows */
+      const add = (p, y) => {
+        el("rect", { x: L, y, width: R - L, height: 28, rx: 8, fill: "#fff", stroke: MUTE, "stroke-opacity": 0.55, "stroke-width": 1.5, "stroke-dasharray": "4 4" }, p);
+        el("path", { d: `M${L + 10} ${y + 14} h12 M${L + 16} ${y + 8} v12`, stroke: INK, "stroke-width": 2, "stroke-linecap": "round" }, p);
+        bar(p, L + 32, y + 10.5, 84, 8);
+      };
+      const group = (p, y) => {
+        [[0, 0], [7, 0], [0, 7], [7, 7]].forEach(([a, b]) => el("rect", { x: L + 8 + a, y: y + 5 + b, width: 5.5, height: 5.5, rx: 1.2, fill: "none", stroke: MUTE, "stroke-width": 1.5 }, p));
+        bar(p, L + 32, y + 8, 52, 8);
+        chev(p, R - 14, y + 12);
+      };
+      const row = (p, top, c, i, nm, orch) => {
+        const g = el("g", {}, p), y = top + RH / 2;
+        el("circle", { cx: L + 18, cy: y, r: 11, fill: c, stroke: INK, "stroke-width": 2 }, g);
+        if (nm) txt(g, L + 38, y - 2, nm, { "font-size": 16, "font-weight": 700 });
+        else bar(g, L + 38, y - 11, [62, 54, 40, 48][i], 9);
+        if (orch) el("rect", { x: L + 108, y: y - 11, width: 46, height: 11, rx: 5.5, fill: YEL, opacity: 0.6 }, g);
+        bar(g, L + 38, y + 5, [58, 70, 52, 62][i]);
+        el("circle", { cx: R - 36, cy: y, r: 3.8, fill: "none", stroke: MUTE, "stroke-width": 1.5 }, g);
+        bar(g, R - 28, y - 3.5, 22);
+        return g;
+      };
+      const gM = el("g", {}, svg);
+      chev(gM, L + 8, MT + 17); txt(gM, L + 20, MT + 22, "MAIN OFFICE", cap);
+      add(gM, MT + 32); group(gM, MT + 66);
+      const mainRows = [LIL, SKY, LIL, SKY].map((c, i) => row(gM, MT + 96 + RH * i, c, i, i === 3 ? "Writer" : null, i === 0));
+      el("circle", { cx: L + 16, cy: MT + 258, r: 6.5, fill: "none", stroke: INK, "stroke-width": 1.8 }, gM);
+      el("path", { d: `M${L + 16} ${MT + 254} V${MT + 258} H${L + 19}`, fill: "none", stroke: INK, "stroke-width": 1.6, "stroke-linecap": "round" }, gM);
+      bar(gM, L + 32, MT + 254.5, 44, 8);
+      el("path", { d: `M${L + 9} ${MT + 277} h5 l2 2 h7 v9 h-14 Z`, fill: "none", stroke: INK, "stroke-width": 1.6, "stroke-linejoin": "round" }, gM);
+      bar(gM, L + 32, MT + 278.5, 58, 8);
+      const gC = el("g", {}, svg);
+      chev(gC, L + 8, CT + 17); txt(gC, L + 20, CT + 22, "CLOUD OFFICE", cap);
+      el("rect", { x: R - 64, y: CT + 9, width: 62, height: 18, rx: 9, fill: MINT, stroke: INK, "stroke-width": 1.5 }, gC);
+      el("circle", { cx: R - 53, cy: CT + 18, r: 3.2, fill: "#fff", stroke: INK, "stroke-width": 1.2 }, gC);
+      el("rect", { x: R - 45, y: CT + 15, width: 34, height: 6, rx: 3, fill: "#fff" }, gC);
+      bar(gC, L + 20, CT + 31, 54);
+      add(gC, CT + 46); group(gC, CT + 80);
+      [SKY, LIL].forEach((c, i) => row(gC, CT + 110 + RH * i, c, i + 1, null, i === 0));
+      const cloudW = row(gC, CT + 110 + RH * 2, SKY, 3, "Writer", false);
+      el("path", { d: `M${SB} ${Y0} V${Y1}`, stroke: INK, "stroke-width": 2, "pointer-events": "none" }, svg);
+      /* a white veil over the sidebar while the sheet is open */
+      const veil = el("rect", { x: X0, y: Y0, width: SB - X0, height: Y1 - Y0, fill: "#fff", opacity: 0 }, svg);
+      /* the Run in sheet: a title, the ticked Stop line, what comes with Writer and what does not, then Cancel and Move */
+      const sheet = (title, stop, gone) => {
+        const g = el("g", { "pointer-events": "none", opacity: 0 }, svg), x0 = 318, x1 = 758, cx = x0 + 22, S0 = 34, F = S0 + 302 + 48 * gone.length;
+        el("rect", { x: x0, y: S0, width: x1 - x0, height: F + 80 - S0, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, g);
+        el("circle", { cx: cx + 11, cy: S0 + 33, r: 11, fill: SKY, stroke: INK, "stroke-width": 2 }, g);
+        fit(txt(g, cx + 32, S0 + 40, title, { "font-size": 19, "font-weight": 700 }), x1 - 52 - cx - 32);
+        el("path", { d: `M${x1 - 32} ${S0 + 27} l12 12 M${x1 - 20} ${S0 + 27} l-12 12`, stroke: MUTE, "stroke-width": 2, "stroke-linecap": "round" }, g);
+        el("path", { d: `M${x0} ${S0 + 62} H${x1} M${x0} ${F + 20} H${x1}`, stroke: INK, "stroke-width": 1.5, opacity: 0.25 }, g);
+        bar(g, cx, S0 + 78, 372, 8); bar(g, cx, S0 + 94, 232, 8);
+        el("rect", { x: cx, y: S0 + 114, width: x1 - 22 - cx, height: 64, rx: 10, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, g);
+        el("rect", { x: cx + 14, y: S0 + 127, width: 18, height: 18, rx: 4, fill: YEL, stroke: INK, "stroke-width": 1.8 }, g);
+        const tk = el("path", { d: "M-5 0 l3.5 4 l7 -8", fill: "none", stroke: INK, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+        fit(txt(g, cx + 42, S0 + 142, stop, { "font-size": 16, "font-weight": 700 }), x1 - 36 - cx - 42);
+        bar(g, cx + 42, S0 + 153, 300); bar(g, cx + 42, S0 + 164, 196);
+        txt(g, cx + 2, S0 + 204, "COMES WITH WRITER", Object.assign({}, cap, { "font-size": 12.5 }));
+        el("rect", { x: cx, y: S0 + 214, width: x1 - 22 - cx, height: 50, rx: 10, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, g);
+        el("circle", { cx: cx + 20, cy: S0 + 233, r: 8, fill: SOFT, stroke: MUTE, "stroke-width": 1.5 }, g);
+        el("path", { d: `M${cx + 16} ${S0 + 233} l3 3 l5 -6`, fill: "none", stroke: INK, "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+        txt(g, cx + 42, S0 + 238, "Memory, skills and settings", { "font-size": 15, "font-weight": 600 });
+        bar(g, cx + 42, S0 + 248, 244);
+        txt(g, cx + 2, S0 + 290, "DOES NOT COME", Object.assign({}, cap, { "font-size": 12.5 }));
+        el("rect", { x: cx, y: S0 + 300, width: x1 - 22 - cx, height: 48 * gone.length + 2, rx: 10, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, g);
+        gone.forEach((s, j) => {
+          const y = S0 + 301 + 48 * j;
+          if (j) el("path", { d: `M${cx} ${y} H${x1 - 22}`, stroke: INK, "stroke-width": 1.5, opacity: 0.2 }, g);
+          el("circle", { cx: cx + 20, cy: y + 19, r: 8, fill: SOFT, stroke: MUTE, "stroke-width": 1.5 }, g);
+          el("path", { d: `M${cx + 16} ${y + 19} h8`, stroke: MUTE, "stroke-width": 2, "stroke-linecap": "round" }, g);
+          txt(g, cx + 42, y + 24, s, { "font-size": 15, "font-weight": 600, fill: MUTE });
+          bar(g, cx + 42, y + 33, [258, 292, 236][j]);
+        });
+        const by = F + 32, cn = el("g", {}, g), mvb = el("g", {}, g);
+        el("rect", { x: x1 - 22 - 70 - 10 - 80, y: by, width: 80, height: 34, rx: 9, fill: "#fff", stroke: INK, "stroke-width": 1.8 }, cn);
+        txt(cn, x1 - 22 - 70 - 10 - 40, by + 23, "Cancel", Object.assign({ "font-size": 15, "font-weight": 700 }, mid));
+        el("rect", { x: x1 - 92, y: by, width: 70, height: 34, rx: 9, fill: YEL, stroke: INK, "stroke-width": 1.8 }, mvb);
+        txt(mvb, x1 - 57, by + 23, "Move", Object.assign({ "font-size": 15, "font-weight": 700 }, mid));
+        return { g, tk, tx: cx + 23, ty: S0 + 136, mvb, mc: [x1 - 57, by + 17], rest: [x1 - 40, by + 27] };
+      };
+      const SO = sheet("Run Writer in the Cloud Office", "Stop Writer in your Main Office", ["The open conversation", "Keys", "Mail and tasks"]);
+      const SBk = sheet("Run Writer in the Main Office", "Stop Writer in your Cloud Office", ["The open conversation", "Mail and tasks"]);
+      /* the floating copy of the row, and the pointer that carries it */
+      const fl = mv(el("g", { "pointer-events": "none", opacity: 0 }, svg)), FLX = 110;
+      el("rect", { x: -6, y: -RH / 2, width: 214, height: RH, rx: 10, fill: "#fff", stroke: INK, "stroke-width": 2 }, fl);
+      el("circle", { cx: 18, cy: 0, r: 11, fill: SKY, stroke: INK, "stroke-width": 2 }, fl);
+      txt(fl, 38, -2, "Writer", { "font-size": 16, "font-weight": 700 });
+      bar(fl, 38, 5, 62);
+      const ptr = mv(el("path", { d: "M0 0 V24 L6 18.5 L10.5 28 L15 26 L10.8 17 H18 Z", fill: INK, stroke: "#fff", "stroke-width": 1.6, "stroke-linejoin": "round", "pointer-events": "none", opacity: 0 }, svg));
+      /* below the window nothing shows; the window's edge goes on last, so the border stays even */
+      el("rect", { x: 0, y: Y1, width: 800, height: 600 - Y1, fill: "#fff", "pointer-events": "none" }, svg);
+      el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, rx: 16, fill: "none", stroke: INK, "stroke-width": 2.5, "pointer-events": "none" }, svg);
+      /* the whole scene is the button: it plays the way back */
+      const hit = el("g", {}, svg);
+      el("rect", { x: 12, y: 10, width: 776, height: 580, rx: 20, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, hit);
+      button(hit, "Play the way back to the Main Office", () => { back = true; held = true; api.seek(0); });
+      const MR = MT + 96 + RH * 3 + RH / 2, CR = CT + 110 + RH * 2 + RH / 2;
+      const path = (t, a, b, t0, t1, bow) => { const e = io(seg(t, t0, t1)); return [lerp(a[0], b[0], e) + bow * Math.sin(Math.PI * e), lerp(a[1], b[1], e)]; };
+      return (t) => {
+        if (t < lastT - 1 && !held) back = false;
+        held = false; lastT = t;
+        const end = seg(t, 9.2, 9.7);
+        let P, po, fo, fs, m = 0, c = 0, wm = 1, wc = 0, so = 0, sb = 0, tk = 1, pr = 0;
+        if (!back) {
+          const G = [L + FLX, MR], D = [L + 150, CT + 126], M = SO.rest;
+          P = t < 1.3 ? path(t, [250, 196], G, 0.4, 1.0, 0) : t < 4.6 ? path(t, G, D, 1.3, 3.0, 34) : path(t, D, M, 4.6, 5.6, 0);
+          po = seg(t, 0.2, 0.5) * (1 - end);
+          fo = seg(t, 1.0, 1.25) * (1 - seg(t, 3.15, 3.35));
+          fs = 1 + 0.03 * seg(t, 1.0, 1.25) - 0.07 * seg(t, 3.15, 3.35);
+          wm = 1 - 0.65 * seg(t, 1.0, 1.25) * (1 - seg(t, 3.3, 3.6));
+          c = oc(seg(t, 2.05, 2.35)) * (1 - io(seg(t, 3.3, 3.6)));
+          so = oc(seg(t, 3.5, 4.1)) * (1 - end);
+          tk = land(seg(t, 4.2, 4.5), 2.4);
+        } else {
+          const G = [L + FLX, CR], D = [L + 150, MT + 150], A = SO.rest, M = SBk.rest;
+          P = t < 1.6 ? A : t < 2.6 ? path(t, A, G, 1.6, 2.3, 0) : t < 5.9 ? path(t, G, D, 2.6, 4.3, 34) : path(t, D, M, 5.9, 6.9, 0);
+          po = 1 - end;
+          pr = Math.sin(Math.PI * seg(t, 0.45, 0.75));
+          so = 1 - io(seg(t, 0.8, 1.2));
+          wm = 1 - 0.55 * seg(t, 1.0, 1.4);
+          wc = oc(seg(t, 1.2, 1.6)) * (1 - 0.65 * seg(t, 2.3, 2.55) * (1 - seg(t, 4.6, 4.9)));
+          fo = seg(t, 2.3, 2.55) * (1 - seg(t, 4.45, 4.65));
+          fs = 1 + 0.03 * seg(t, 2.3, 2.55) - 0.07 * seg(t, 4.45, 4.65);
+          m = oc(seg(t, 3.5, 3.8)) * (1 - io(seg(t, 4.6, 4.9)));
+          sb = oc(seg(t, 4.8, 5.4)) * (1 - end);
+          tk = land(seg(t, 5.5, 5.8), 2.4);
+        }
+        /* a section opens a line at its top while it is lit, so what is under it steps down */
+        gM.setAttribute("transform", `translate(0 ${(DL * m).toFixed(2)})`);
+        gC.setAttribute("transform", `translate(0 ${(DL * (m + c)).toFixed(2)})`);
+        hiM.setAttribute("opacity", m.toFixed(2));
+        hiC.setAttribute("opacity", c.toFixed(2)); hiC.setAttribute("transform", `translate(0 ${(DL * m).toFixed(2)})`);
+        mainRows[3].setAttribute("opacity", wm.toFixed(2));
+        cloudW.setAttribute("opacity", wc.toFixed(2));
+        cloudW.setAttribute("transform", `translate(${(-14 * (1 - oc(seg(t, 1.2, 1.6))) * (back ? 1 : 0)).toFixed(2)} 0)`);
+        /* the sheets slide up into place */
+        [[SO, so], [SBk, sb]].forEach(([S, v]) => {
+          S.g.setAttribute("opacity", v.toFixed(2));
+          S.g.setAttribute("transform", `translate(0 ${(26 * (1 - v)).toFixed(2)})`);
+        });
+        [[SO, back ? 1 : tk], [SBk, back ? tk : 0]].forEach(([S, k]) => tf(S.tk, S.tx, S.ty, k.toFixed(3)));
+        const [mx, my] = SO.mc;
+        SO.mvb.setAttribute("transform", `translate(${mx} ${my}) scale(${(1 - 0.08 * pr).toFixed(3)}) translate(${-mx} ${-my})`);
+        veil.setAttribute("opacity", (0.5 * Math.max(so, sb)).toFixed(2));
+        /* the copy rides under the pointer */
+        fl.setAttribute("opacity", (0.95 * fo).toFixed(2));
+        fl.setAttribute("transform", `translate(${(P[0] - FLX).toFixed(2)} ${P[1].toFixed(2)}) rotate(${(-2 * fo).toFixed(2)} ${FLX} 0) scale(${fs.toFixed(3)})`);
+        ptr.setAttribute("opacity", po.toFixed(2));
+        ptr.setAttribute("transform", `translate(${P[0].toFixed(2)} ${(P[1] + 2 * pr).toFixed(2)})`);
       };
     },
   };
