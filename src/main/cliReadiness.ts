@@ -37,7 +37,8 @@
  *     store, which may be a keychain item the CLI created; that is the same
  *     read the CLI makes every time an agent starts.
  */
-import { spawn } from 'node:child_process';
+import { spawn, type SpawnOptions } from 'node:child_process';
+import { win32 } from 'node:path';
 import type { AgentProvider } from '../shared/agentProvider';
 
 export type SignInState = 'signed-in' | 'signed-out' | 'unknown';
@@ -90,6 +91,30 @@ export function readSignInStatus(provider: AgentProvider, exitCode: number | nul
   }
 }
 
+/** A Windows .cmd/.bat needs cmd.exe; null when the path is unsafe there. */
+export function statusSpawn(
+  binPath: string,
+  args: readonly string[],
+  platform: NodeJS.Platform = process.platform
+): { command: string; args: string[]; shell: boolean } | null {
+  if (platform !== 'win32' || !/\.(cmd|bat)$/i.test(binPath)) {
+    return { command: binPath, args: [...args], shell: false };
+  }
+  if (!win32.isAbsolute(binPath) || /[%"\r\n\0]/.test(binPath)) return null;
+  if (!args.every((a) => /^[A-Za-z0-9-]+$/.test(a))) return null;
+  return { command: [`"${binPath}"`, ...args].join(' '), args: [], shell: true };
+}
+
+/** `taskkill /T /F` without blocking the main process (hardKillTree is sync).
+ *  Exit 128: the process had already ended. */
+function killTreeAsync(pid: number): void {
+  try {
+    spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+      .on('error', (e) => console.warn('[signin-check] taskkill failed:', e.message))
+      .on('exit', (code) => { if (code !== 0 && code !== 128) console.warn('[signin-check] taskkill exited', code); });
+  } catch { /* gone */ }
+}
+
 /**
  * Run the provider's status command and read it. `binPath` is the resolved
  * binary; `env` is the full environment the agent is spawned with. Never
@@ -104,12 +129,15 @@ export function checkSignedIn(
 ): Promise<SignInState> {
   const args = STATUS_ARGS[provider];
   if (!args) return Promise.resolve('unknown');
+  const how = statusSpawn(binPath, args);
+  if (!how) return Promise.resolve('unknown');
   return new Promise((resolve) => {
     let settled = false;
     const done = (s: SignInState) => { if (!settled) { settled = true; resolve(s); } };
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(binPath, args, { cwd, env: env as NodeJS.ProcessEnv, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+      const options: SpawnOptions = { cwd, env: env as NodeJS.ProcessEnv, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true };
+      child = how.shell ? spawn(how.command, { ...options, shell: true }) : spawn(how.command, how.args, options);
     } catch { done('unknown'); return; }
     let stdout = '';
     let stderr = '';
@@ -117,8 +145,11 @@ export function checkSignedIn(
     child.stdout?.on('data', (d: Buffer) => { if (stdout.length < cap) stdout += d.toString('utf8'); });
     child.stderr?.on('data', (d: Buffer) => { if (stderr.length < cap) stderr += d.toString('utf8'); });
     const timer = setTimeout(() => {
-      // Over time: killed by pid, and the answer is "cannot tell".
-      if (child.pid) { try { process.kill(child.pid, 'SIGKILL'); } catch { /* already gone */ } }
+      // Over time: killed by pid (via cmd.exe, the whole tree), and the answer is "cannot tell".
+      if (child.pid) {
+        if (how.shell) killTreeAsync(child.pid);
+        else { try { process.kill(child.pid, 'SIGKILL'); } catch { /* already gone */ } }
+      }
       done('unknown');
     }, timeoutMs);
     child.on('error', () => { clearTimeout(timer); done('unknown'); });
