@@ -62,3 +62,10 @@ test('non-string message and notificationType values never throw', () => {
     }
   }
 });
+
+test('a past-tense report with idle wording does not open the ask', () => {
+  // Nothing closes an ask on an idle agent, so a false open would hold every send while the screen is unreadable.
+  const proof = new HookProofRecord(() => 1_000);
+  proof.note('alice', 'Notification', undefined, { message: 'Changes approved — waiting for your input' });
+  assert.equal(proof.askOpen('alice'), false);
+});

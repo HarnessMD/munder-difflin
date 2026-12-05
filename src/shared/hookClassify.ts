@@ -11,13 +11,16 @@ const CLAUDE_IDLE_NOTIFICATION_TYPES: ReadonlySet<string> = new Set([
   'idle_prompt'
 ]);
 
-const HITL_MESSAGE_MARKERS: readonly string[] = [
-  'permission',
-  'approve',
-  'approval',
-  'confirm',
-  'needs your'
-];
+/** A notification type from before Claude's typed notifications, still passed
+ *  through unchanged by engine shims such as Grok's. It only means "toast";
+ *  classification falls back to the message as for any unknown type. */
+const LEGACY_IDLE_TOAST_TYPES: ReadonlySet<string> = new Set([
+  'idle'
+]);
+
+/** Whole words only: "approved" or "confirmed" in an idle report must not open
+ *  an ask, because nothing closes one on an idle agent. */
+const HITL_MESSAGE_MARKERS = /\b(?:permissions?|approve|approval|confirm|confirmation|needs your)\b/;
 
 function normalizeString(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
@@ -39,9 +42,7 @@ export function classifyHook(
   if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type)) return 'idle';
 
   const msg = normalizeString(message);
-  return HITL_MESSAGE_MARKERS.some((marker) => msg.includes(marker))
-    ? 'needsHuman'
-    : 'idle';
+  return HITL_MESSAGE_MARKERS.test(msg) ? 'needsHuman' : 'idle';
 }
 
 /** Whether a Notification is the "done, waiting for you" idle prompt that
@@ -58,7 +59,7 @@ export function isIdleWaitNotification(
   if (event !== 'Notification') return false;
 
   const type = normalizeString(notificationType);
-  if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type)) return true;
+  if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type) || LEGACY_IDLE_TOAST_TYPES.has(type)) return true;
   if (CLAUDE_BLOCKING_NOTIFICATION_TYPES.has(type)) return false;
 
   return classifyHook(event, message, type) === 'idle'

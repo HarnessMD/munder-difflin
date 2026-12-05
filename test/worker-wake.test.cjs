@@ -216,6 +216,13 @@ test('classifyHook: permission/approve/confirm shapes are needsHuman', () => {
   );
 });
 
+test('classifyHook: HITL markers match whole words, not past-tense reports', () => {
+  assert.equal(classifyHook('Notification', 'Changes approved — waiting for your input'), 'idle');
+  assert.equal(classifyHook('Notification', 'Order confirmed — waiting for your input'), 'idle');
+  assert.equal(classifyHook('Notification', 'Claude needs your permissions to continue'), 'needsHuman');
+  assert.equal(classifyHook('Notification', 'Awaiting confirmation'), 'needsHuman');
+});
+
 test('classifyHook: known structured notification types are authoritative', () => {
   for (const notificationType of [
     'permission_prompt',

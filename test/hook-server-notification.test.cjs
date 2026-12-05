@@ -107,6 +107,11 @@ test('toast: Claude idle_prompt notifies, whatever the wording', () => {
   assert.equal(toastsFor({ message: 'Claude has finished', notification_type: 'idle_prompt' }).length, 1);
 });
 
+test('toast: the legacy idle type still notifies, whatever the wording', () => {
+  // main toasted on notification_type 'idle'; the Grok shim passes its type through unchanged.
+  assert.equal(toastsFor({ message: 'Grok finished', notification_type: 'idle' }).length, 1);
+});
+
 test('toast: a blocking type never notifies, even with idle wording', () => {
   for (const notification_type of ['permission_prompt', 'elicitation_dialog']) {
     assert.deepEqual(
