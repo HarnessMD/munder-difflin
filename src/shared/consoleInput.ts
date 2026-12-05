@@ -4,6 +4,10 @@
  * The inbox conhost before Windows build 20348 predates microsoft/terminal#4856 and drops CSI sequences it does not
  * know, including Claude's submit key `ESC[13u`. Hosts are described by the rules below; a host no rule matches
  * delivers every key. Pure: main passes in the platform, os.release() and the settings.
+ *
+ * A host known to drop the key presses a plain Return from the first press. Every other Windows host presses the key
+ * first as always and a plain Return on every later press: Windows 11 consoles that no rule covers were seen dropping
+ * it too (HarnessMD/munder-difflin#980), so no build number can tell them apart.
  */
 import { CLAUDE_SUBMIT_KEY, PLAIN_RETURN_KEY, submitKeyName } from './providerAutomation';
 
@@ -90,9 +94,10 @@ export function consoleInputProfileFor(facts: ConsoleHostFacts, rules: readonly 
 
 /**
  * The submit key fallback setting:
- *  - 'auto' (default): replace a key this host is known to drop;
+ *  - 'auto' (default): replace a key this host is known to drop; on any other Windows host, press it first and a plain
+ *    Return on every later press;
  *  - 'on': replace on every host;
- *  - 'off': never replace.
+ *  - 'off': never replace, never retry with another key.
  * The env var wins over config.json.
  */
 export type SubmitKeyFallbackMode = 'auto' | 'on' | 'off';
@@ -115,6 +120,8 @@ export type SubmitKeyFallbackSource = 'env' | 'config' | 'default';
 export interface SubmitKeyPolicy {
   /** Keys this host drops, each with the key to press in its place. Empty: every key as always. */
   replaceDropped: ReadonlyMap<string, string>;
+  /** Keys this host may drop: the first press as always, every later press with the mapped key. Empty: none. */
+  retryWith: ReadonlyMap<string, string>;
   mode: SubmitKeyFallbackMode;
   modeSource: SubmitKeyFallbackSource;
   /** A set value that is not a mode: ignored, and logged by its type only. */
@@ -136,6 +143,9 @@ export const NO_KEY_REPLACEMENTS: ReadonlyMap<string, string> = new Map<string, 
 /** The keys each delivery replaces, and with what. */
 const DROPPED_KEY_REPLACEMENTS: ReadonlyMap<string, string> = new Map([[CLAUDE_SUBMIT_KEY, PLAIN_RETURN_KEY]]);
 
+/** The keys retried with a plain Return: for now, the keys some host is known to drop. */
+const RETRY_KEY_REPLACEMENTS: ReadonlyMap<string, string> = DROPPED_KEY_REPLACEMENTS;
+
 function valueTypeOf(value: unknown): string {
   if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
@@ -143,8 +153,8 @@ function valueTypeOf(value: unknown): string {
 }
 
 /**
- * Which keys to replace on this host, and why, from its profile and the setting. `configError` is for the log line
- * only. Never throws.
+ * Which keys to replace or retry with another key on this host, and why, from its profile and the setting. `configError`
+ * is for the log line only. Never throws.
  */
 export function submitKeyPolicyFor(profile: ConsoleInputProfile, envValue: string | undefined, configValue: unknown, configError?: string): SubmitKeyPolicy {
   let invalidSetting: SubmitKeyPolicy['invalidSetting'];
@@ -158,7 +168,16 @@ export function submitKeyPolicyFor(profile: ConsoleInputProfile, envValue: strin
   if (typeof envValue === 'string' && envValue.trim() !== '' && !fromEnv) invalidSetting = { source: 'env', valueType: valueTypeOf(envValue) };
   else if (configValue !== undefined && !fromConfig) invalidSetting = { source: 'config', valueType: valueTypeOf(configValue) };
   const replace = mode === 'on' || (mode === 'auto' && profile.csiUDelivery === 'dropped');
-  return { replaceDropped: replace ? DROPPED_KEY_REPLACEMENTS : NO_KEY_REPLACEMENTS, mode, modeSource, ...(invalidSetting ? { invalidSetting } : {}), ...(configError ? { configError } : {}), profile };
+  const retry = !replace && mode === 'auto' && profile.hostKind !== 'unix-pty';
+  return {
+    replaceDropped: replace ? DROPPED_KEY_REPLACEMENTS : NO_KEY_REPLACEMENTS,
+    retryWith: retry ? RETRY_KEY_REPLACEMENTS : NO_KEY_REPLACEMENTS,
+    mode,
+    modeSource,
+    ...(invalidSetting ? { invalidSetting } : {}),
+    ...(configError ? { configError } : {}),
+    profile
+  };
 }
 
 /** The policy as one log line: key names only, never raw bytes or a setting's text. */
@@ -172,6 +191,8 @@ export function submitKeyPolicyLogEntry(policy: SubmitKeyPolicy): Record<string,
     csiUDelivery: policy.profile.csiUDelivery,
     basis: policy.profile.basis,
     replaces: [...policy.replaceDropped].map(([dropped, pressed]) => `${submitKeyName(dropped)}→${submitKeyName(pressed)}`),
+    // Only where a key is retried with another, so a line without retries reads as it did before them.
+    ...(policy.retryWith.size > 0 ? { retries: [...policy.retryWith].map(([first, retry]) => `${submitKeyName(first)}→${submitKeyName(retry)}`) } : {}),
     ...(policy.invalidSetting ? { invalidSetting: policy.invalidSetting } : {}),
     ...(policy.configError ? { configError: policy.configError } : {})
   };

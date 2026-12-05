@@ -357,3 +357,369 @@ test('a PtySubmitter with no policy logs none', async () => {
   await submitter.submit({ ptyId: 'pty-1', provider: 'claude', text: MESSAGE, source: 'queue', pressOnly: true });
   assert.equal(lines.some((entry) => entry.kind === 'submit-key-policy'), false);
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// #980: on any other Windows host, the first press is CSI u as always and every later press a plain Return.
+
+const { PTY_FINAL_WAIT_MS, PTY_SUBMIT_MAX_PRESSES } = loadTs('src/shared/providerAutomation.ts');
+const MAC_POLICY = submitKeyPolicyFor(consoleInputProfileFor({ platform: 'darwin', osRelease: '24.1.0', usesBundledConpty: false }), undefined, undefined);
+const policyEncoding = (text, policy) =>
+  withSubmitKeyPolicy(submitEncodingFor('claude', text, CLAUDE_VERSION), policy.replaceDropped, policy.retryWith);
+const retryEncoding = (text) => policyEncoding(text, WINDOWS_11_POLICY);
+const keyNames = (writes) => keyWrites(writes).map((entry) => submitKeyName(entry.data));
+/** Hooks the CLI fires stay unseen until `at` (a slow machine, an antivirus): the box shows the truth meanwhile. */
+const hooksLateUntil = (cli, at) => ({
+  ...cli.io,
+  promptSeen: (since, tail) => cli.io.now() >= at && cli.io.promptSeen(since, tail),
+  activitySeen: (since) => cli.io.now() >= at && cli.io.activitySeen(since),
+  eventSeen: (since, names) => cli.io.now() >= at && cli.io.eventSeen(since, names)
+});
+
+test("withSubmitKeyPolicy gives Claude's CSI u a plain Return retry key, and nothing else changes", () => {
+  const plain = submitEncodingFor('claude', MESSAGE, CLAUDE_VERSION);
+  const retried = withSubmitKeyPolicy(plain, WINDOWS_11_POLICY.replaceDropped, WINDOWS_11_POLICY.retryWith);
+  assert.equal(retried.key, CLAUDE_SUBMIT_KEY);
+  assert.equal(retried.retryKey, PLAIN_RETURN_KEY);
+  assert.equal(retried.replacedKey, undefined);
+  assert.equal(retried.firstPressGate, undefined);
+  for (const field of ['payload', 'bracketed', 'pastes', 'slash']) assert.deepEqual(retried[field], plain[field], field);
+  // Keys that are a Return already: Codex, and a Claude older than the CSI u floor. The same object back.
+  const codex = submitEncodingFor('codex', MESSAGE);
+  assert.equal(withSubmitKeyPolicy(codex, WINDOWS_11_POLICY.replaceDropped, WINDOWS_11_POLICY.retryWith), codex);
+  const oldClaude = submitEncodingFor('claude', MESSAGE, [2, 1, 200]);
+  assert.equal(withSubmitKeyPolicy(oldClaude, WINDOWS_11_POLICY.replaceDropped, WINDOWS_11_POLICY.retryWith), oldClaude);
+});
+
+test('a replaced key has no retry key: a Windows 10 replacement wins, on retries nowhere, and macOS gets the same object back', () => {
+  const plain = submitEncodingFor('claude', MESSAGE, CLAUDE_VERSION);
+  const swapped = withSubmitKeyPolicy(plain, WINDOWS_10_POLICY.replaceDropped, WINDOWS_10_POLICY.retryWith);
+  assert.equal(swapped.key, PLAIN_RETURN_KEY);
+  assert.equal(swapped.firstPressGate, 'ingest');
+  assert.equal(swapped.retryKey, undefined);
+  const forced = submitKeyPolicyFor(consoleInputProfileFor({ platform: 'win32', osRelease: '10.0.26300', usesBundledConpty: false }), 'on', undefined);
+  assert.equal(withSubmitKeyPolicy(plain, forced.replaceDropped, forced.retryWith).retryKey, undefined);
+  assert.equal(withSubmitKeyPolicy(plain, MAC_POLICY.replaceDropped, MAC_POLICY.retryWith), plain);
+});
+
+test('#980 fixed: a Windows 11 host that drops CSI u submits on the second press, a plain Return 4 s on', async () => {
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.proof, 'hook');
+  assert.equal(result.presses, 2);
+  assert.equal(result.provedBy, 'cr');
+  assert.equal(result.firstPressGate, undefined);
+  assert.deepEqual(keyNames(cli.writes), ['csi-u', 'cr']);
+  const [first, second] = keyWrites(cli.writes);
+  // The first press as always; the Return at the first retry, within one poll of PTY_RETRY_AFTER_MS.
+  assert.equal(first.at - cli.startedAt, PTY_SUBMIT_DELAY_MS);
+  const gap = second.at - first.at;
+  assert.ok(gap >= PTY_RETRY_AFTER_MS && gap < PTY_RETRY_AFTER_MS + PTY_PROOF_POLL_MS, String(gap));
+  assert.equal(cli.hooks.length, 1);
+  assert.equal(cli.hooks[0].tail, promptTail(MESSAGE));
+});
+
+test('a host that takes CSI u submits on the first press and never presses a Return', async () => {
+  const cli = simulatedClaude();
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 1);
+  assert.equal(result.provedBy, 'csi-u');
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+  assert.equal(keyWrites(cli.writes)[0].at - cli.startedAt, PTY_SUBMIT_DELAY_MS);
+});
+
+test('a late hook on a CSI u that went in: the box is empty at 4 s, so no Return is pressed', async () => {
+  const cli = simulatedClaude();
+  const io = hooksLateUntil(cli, cli.startedAt + PTY_SUBMIT_DELAY_MS + PTY_RETRY_AFTER_MS + 2_000);
+  const result = await typeAndSubmit(io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 1);
+  assert.equal(result.provedBy, 'csi-u');
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+});
+
+test('a retry on an unread screen (hook channel up) is the key itself: the bytes and times of a send with no retry key', async () => {
+  // Nothing after our text can be seen there, so a plain Return could send a `[13u` that a dropped key left in the box.
+  const run = async (encoding) => {
+    const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY], screenReadable: false });
+    const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding, idle: true });
+    return { cli, result };
+  };
+  const retried = await run(retryEncoding(MESSAGE));
+  const before = await run(policyEncoding(MESSAGE, MAC_POLICY));
+  assert.equal(retried.result.outcome, 'stuck');
+  assert.deepEqual(keyNames(retried.cli.writes), ['csi-u', 'csi-u', 'csi-u', 'csi-u']);
+  assert.deepEqual(retried.cli.writes, before.cli.writes);
+  assert.deepEqual(retried.result, before.result);
+  assert.deepEqual(retried.cli.hooks, []);
+});
+
+test('a press only pass on an unread screen presses the key itself, never the retry key', async () => {
+  const cli = simulatedClaude({ initialBox: MESSAGE, droppedKeys: [CLAUDE_SUBMIT_KEY], screenReadable: false });
+  await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true, pressOnly: true });
+  assert.equal(keyNames(cli.writes)[0], 'csi-u');
+  assert.equal(keyNames(cli.writes).includes('cr'), false);
+  assert.equal(cli.boxText(), MESSAGE);
+});
+
+test('no key works: CSI u once, then a Return at each retry, and the text is stuck', async () => {
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY, PLAIN_RETURN_KEY] });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'stuck');
+  assert.equal(result.presses, PTY_SUBMIT_MAX_PRESSES);
+  assert.equal(result.provedBy, undefined);
+  assert.deepEqual(keyNames(cli.writes), ['csi-u', 'cr', 'cr', 'cr']);
+  assert.equal(cli.boxText(), MESSAGE);
+});
+
+test('the one more look after the last press presses the retry key, on the text it reads still in the box', async () => {
+  // The screen cannot be read through the loop, its last read included: every press there is the key itself. The look
+  // after it reads the text still there, and its plain Return sends it.
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  let keysDropped = 0;
+  let lastPressAt = Infinity;
+  let loopEnded = false;
+  const io = {
+    ...cli.io,
+    screen: async () => {
+      if (!loopEnded) {
+        // The loop's read at its final wait is its last: unread. The next read is the look's.
+        if (keysDropped === PTY_SUBMIT_MAX_PRESSES && cli.io.now() >= lastPressAt + PTY_FINAL_WAIT_MS) loopEnded = true;
+        return null;
+      }
+      return cli.io.screen();
+    },
+    hookChannel: () => true,
+    write: async (data) => {
+      if (data === CLAUDE_SUBMIT_KEY) { keysDropped += 1; lastPressAt = cli.io.now(); }
+      return cli.io.write(data);
+    }
+  };
+  const result = await typeAndSubmit(io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(keysDropped, PTY_SUBMIT_MAX_PRESSES);
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, PTY_SUBMIT_MAX_PRESSES + 1);
+  assert.equal(result.provedBy, 'cr');
+  assert.deepEqual(keyNames(cli.writes), ['csi-u', 'csi-u', 'csi-u', 'csi-u', 'cr']);
+});
+
+test("a first press a person's typing refused leaves the next press on CSI u", async () => {
+  const cli = simulatedClaude();
+  let asked = 0;
+  const io = { ...cli.io, safeToPress: async () => (asked += 1) > 1 };
+  const result = await typeAndSubmit(io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 1);
+  assert.equal(result.provedBy, 'csi-u');
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+});
+
+test('a press only pass with a retry key starts on the Return: its text already sat in the box unsent', async () => {
+  const cli = simulatedClaude({ initialBox: MESSAGE, droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true, pressOnly: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 1);
+  assert.equal(result.provedBy, 'cr');
+  assert.deepEqual(cli.writes.map((entry) => [entry.at - cli.startedAt, submitKeyName(entry.data)]), [[0, 'cr']]);
+});
+
+test('a press only pass with a retry key reads the box first: text after ours (a CSI u turned into [13u) gets no Return', async () => {
+  const cli = simulatedClaude({ initialBox: MESSAGE, droppedKeys: [CLAUDE_SUBMIT_KEY], render: (boxText) => `${boxText}[13u` });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true, pressOnly: true });
+  assert.equal(result.outcome, 'stuck');
+  assert.deepEqual(keyNames(cli.writes), []);
+  assert.equal(cli.boxText(), MESSAGE);
+});
+
+test('a press only pass with no retry key presses the key as before (macOS)', async () => {
+  const cli = simulatedClaude({ initialBox: MESSAGE });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: policyEncoding(MESSAGE, MAC_POLICY), idle: true, pressOnly: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.provedBy, undefined);
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+});
+
+test('a slash command with a retry key whose CSI u is dropped gets one Return on its text still in the box', async () => {
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const result = await typeAndSubmit(cli.io, { text: '/clear', encoding: retryEncoding('/clear'), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 2);
+  assert.equal(result.provedBy, 'cr');
+  assert.deepEqual(keyNames(cli.writes), ['csi-u', 'cr']);
+  assert.equal(cli.hooks[0].event, 'SessionStart');
+});
+
+test('a slash command with a retry key that went in (no proof event, box empty) gets no Return, and ends as one press does', async () => {
+  // /model fires no event we wait for: every hook hidden, the box shows it went.
+  const run = async (encoding) => {
+    const cli = simulatedClaude();
+    const result = await typeAndSubmit(hooksLateUntil(cli, Infinity), { text: '/model', encoding, idle: true });
+    return { cli, result };
+  };
+  const b = await run(retryEncoding('/model'));
+  assert.equal(b.result.outcome, 'unconfirmed');
+  assert.equal(b.result.presses, 1);
+  assert.deepEqual(keyNames(b.cli.writes), ['csi-u']);
+  // The same timing as a slash command with no retry key (v0.6.0).
+  const before = await run(policyEncoding('/model', MAC_POLICY));
+  assert.equal(b.result.ms, before.result.ms);
+  assert.deepEqual(b.cli.writes.map((entry) => entry.at), before.cli.writes.map((entry) => entry.at));
+});
+
+test('a slash command with a retry key and an unread screen gets no Return, even with a working hook channel', async () => {
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY], screenReadable: false, hookChannel: true });
+  const result = await typeAndSubmit(cli.io, { text: '/remote-control', encoding: retryEncoding('/remote-control'), idle: true });
+  assert.equal(result.outcome, 'unconfirmed');
+  assert.equal(result.presses, 1);
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+});
+
+test('a box with text after ours (a CSI u turned into [13u) gets no Return: the send stays stuck, as before', async () => {
+  // A host that passes CSI u through as the text [13u: a Return would send it with the message.
+  const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY], render: (boxText) => `${boxText}[13u` });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'stuck');
+  assert.equal(result.presses, 1);
+  assert.deepEqual(keyNames(cli.writes), ['csi-u']);
+  assert.equal(result.retryOnText, undefined);
+  const slash = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY], render: (boxText) => `${boxText}[13u` });
+  const command = await typeAndSubmit(slash.io, { text: '/remote-control', encoding: retryEncoding('/remote-control'), idle: true });
+  assert.equal(command.presses, 1);
+  assert.deepEqual(keyNames(slash.writes), ['csi-u']);
+});
+
+test('a slash command with a retry key that sees activity and no prompt ends when one press would, not 4 s later', async () => {
+  // Activity at 3.9 s after typing, no prompt taken: the agent moved, so no retry, and the send ends at the same time
+  // as a slash command with no retry key.
+  const run = async (encoding) => {
+    const cli = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+    const activityAt = cli.io.now() + 3_900;
+    const io = { ...cli.io, activitySeen: () => cli.io.now() >= activityAt };
+    const result = await typeAndSubmit(io, { text: '/compact', encoding, idle: true });
+    return { cli, result };
+  };
+  const b = await run(retryEncoding('/compact'));
+  assert.equal(b.result.moved, true);
+  assert.equal(b.result.presses, 1);
+  assert.deepEqual(keyNames(b.cli.writes), ['csi-u']);
+  const before = await run(policyEncoding('/compact', MAC_POLICY));
+  assert.equal(before.result.moved, true);
+  assert.equal(b.result.ms, before.result.ms);
+});
+
+test('macOS and Linux anchor: the bytes, times and result of a dropped send are those of v0.6.0', async () => {
+  const encoding = policyEncoding(MESSAGE, MAC_POLICY);
+  assert.equal(encoding.retryKey, undefined);
+  const a = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const b = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const viaPolicy = await typeAndSubmit(a.io, { text: MESSAGE, encoding, idle: true });
+  const plain = await typeAndSubmit(b.io, { text: MESSAGE, encoding: submitEncodingFor('claude', MESSAGE, CLAUDE_VERSION), idle: true });
+  assert.deepEqual(viaPolicy, plain);
+  assert.deepEqual(a.writes, b.writes);
+  assert.deepEqual(keyNames(a.writes), ['csi-u', 'csi-u', 'csi-u', 'csi-u']);
+});
+
+test('the pty-submit line names the retry key and provedBy, only where they apply', () => {
+  const retried = retryEncoding(MESSAGE);
+  const proved = { outcome: 'submitted', proof: 'hook', presses: 2, ms: 4300, provedBy: 'cr' };
+  assert.deepEqual(submitKeyLogFields(retried, proved), { key: 'csi-u', retryKey: 'cr', provedBy: 'cr' });
+  assert.deepEqual(submitKeyLogFields(retried, { outcome: 'stuck', proof: 'none', presses: 4, ms: 32_000 }), { key: 'csi-u', retryKey: 'cr' });
+  assert.equal(/\x1b|\r/.test(JSON.stringify(submitKeyLogFields(retried, proved))), false);
+});
+
+/**
+ * A whole PtySubmitter on a terminal that drops CSI u, a Claude box on a virtual clock. A plain Return on text in the
+ * box submits it. `term.readable` turns the screen read off and on (a window busy elsewhere).
+ */
+function terminalDroppingCsiU(policy) {
+  let clock = 50_000;
+  const hooks = [];
+  const writes = [];
+  const logs = [];
+  const term = { box: '', readable: true, unreadableAfter: null };
+  const lines = () => ['● Done.', '', BOX_RULE, `❯ ${term.box}`, BOX_RULE, '  ? for shortcuts'];
+  const submitter = new PtySubmitter({
+    write: (ptyId, data) => {
+      writes.push({ at: clock, data });
+      if (data === CLAUDE_SUBMIT_KEY) return { ok: true };
+      if (data === PLAIN_RETURN_KEY) {
+        if (term.box) { hooks.push({ at: clock, event: 'UserPromptSubmit', tail: promptTail(term.box) }); term.box = ''; }
+        return { ok: true };
+      }
+      term.box += data.split('\x1b[200~').join('').split('\x1b[201~').join('');
+      if (term.unreadableAfter !== null && term.box.includes(term.unreadableAfter)) term.readable = false;
+      return { ok: true };
+    },
+    info: () => ({ pid: 4242, cols: 120, rows: 40, hasOutput: true, startedAt: 0 }),
+    probe: async () => ({ lines: term.readable ? lines() : null, safe: true, pooled: false }),
+    proof: {
+      promptSeen: (agentId, since, tail) => hooks.some((h) => h.at >= since && h.event === 'UserPromptSubmit' && tailMatches(h.tail, tail)),
+      activitySeen: (agentId, since) => hooks.some((h) => h.at >= since),
+      eventSeen: (agentId, since, names) => hooks.some((h) => h.at >= since && names.includes(h.event)),
+      lastEventAt: () => -Infinity,
+      askOpen: () => false,
+      compactRunningSince: () => 0
+    },
+    claudeVersion: async () => CLAUDE_VERSION,
+    log: (entry) => logs.push(entry),
+    submitKeyPolicy: () => policy,
+    now: () => clock,
+    sleep: async (ms) => { clock += ms; }
+  });
+  return { submitter, term, writes, hooks, logs };
+}
+
+const FIRST = 'First message for stanley about the quarterly paper order, please confirm (msg-1a2b).';
+const SECOND = 'Second message for stanley about the paper order delivery date and the invoice (msg-3c4d).';
+
+/** The first send ends unconfirmed in the box: its screen goes unread once typed, and no hook has come yet. The
+ *  second finds it there again: R7's one Enter goes first. Returns the key of that Enter. */
+async function earlierSendPress(t) {
+  t.term.unreadableAfter = FIRST;
+  const first = await t.submitter.submit({ ptyId: 'pty-1', agentId: 'stanley', provider: 'claude', text: FIRST, source: 'nudge', idle: true });
+  assert.equal(first.outcome, 'unconfirmed');
+  assert.equal(t.term.box, FIRST);
+  t.term.unreadableAfter = null;
+  t.term.readable = true;
+  const pressesBefore = keyNames(t.writes).length;
+  const second = await t.submitter.submit({ ptyId: 'pty-1', agentId: 'stanley', provider: 'claude', text: SECOND, source: 'nudge', idle: true });
+  return { key: keyNames(t.writes)[pressesBefore], second };
+}
+
+test('R7 with a retry key: the one Enter on an earlier unproved send is the plain Return', async () => {
+  const t = terminalDroppingCsiU(WINDOWS_11_POLICY);
+  const { key, second } = await earlierSendPress(t);
+  assert.equal(key, 'cr');
+  assert.equal(t.logs.find((entry) => entry.earlier === true).outcome, 'submitted');
+  assert.ok(t.hooks.some((h) => h.tail === promptTail(FIRST)));
+  // The second, typed after it, goes in on its own Return retry, and its line says so.
+  assert.equal(second.outcome, 'submitted');
+  assert.equal(second.provedBy, 'cr');
+  const line = t.logs.filter((entry) => entry.kind === 'pty-submit' && !entry.earlier).pop();
+  assert.equal(line.key, 'csi-u');
+  assert.equal(line.retryKey, 'cr');
+  assert.equal(line.provedBy, 'cr');
+});
+
+test('R7 with a retry key: an earlier send with text after it in the box (a CSI u turned into [13u) gets no Return', async () => {
+  const t = terminalDroppingCsiU(WINDOWS_11_POLICY);
+  t.term.unreadableAfter = FIRST;
+  assert.equal((await t.submitter.submit({ ptyId: 'pty-1', agentId: 'stanley', provider: 'claude', text: FIRST, source: 'nudge', idle: true })).outcome, 'unconfirmed');
+  t.term.unreadableAfter = null;
+  t.term.readable = true;
+  t.term.box = `${FIRST}[13u`;
+  const pressesBefore = keyNames(t.writes).length;
+  const second = await t.submitter.submit({ ptyId: 'pty-1', agentId: 'stanley', provider: 'claude', text: SECOND, source: 'nudge', idle: true });
+  // Nothing pressed and nothing typed onto it: the next send waits, as it did when this Enter was a CSI u.
+  assert.equal(second.outcome, 'held');
+  assert.equal(keyNames(t.writes).length, pressesBefore);
+  assert.equal(t.term.box, `${FIRST}[13u`);
+  assert.equal(t.hooks.length, 0);
+});
+
+test('R7 with no retry key presses the key as before (macOS)', async () => {
+  const t = terminalDroppingCsiU(MAC_POLICY);
+  const { key } = await earlierSendPress(t);
+  assert.equal(key, 'csi-u');
+});

@@ -303,20 +303,33 @@ export interface SubmitEncoding {
   firstPressGate?: FirstPressGate;
   /** The key `key` replaced, for the log. */
   replacedKey?: string;
+  /** The key for every press after the first, when it differs from `key`. Unset: `key` for every press. */
+  retryKey?: string;
 }
 
 /** A wait before the first press. */
 export type FirstPressGate = 'ingest';
 
+/** No key is pressed differently on a retry. */
+const NO_RETRY_KEYS: ReadonlyMap<string, string> = new Map<string, string>();
+
 /**
  * Applies a host's key replacements. A replaced key becomes a plain Return whose first press waits until the CLI has
- * read the text, so the Return is not read together with it as a newline in the paste. With nothing to replace it
- * returns the same object, so the bytes and timing are unchanged.
+ * read the text, so the Return is not read together with it as a newline in the paste. A key in `retryWith` is pressed
+ * first as always and every later press is its mapped key (`retryKey`): the first retry comes PTY_RETRY_AFTER_MS after
+ * the first press, long after the CLI read the text, and only while the text is still in the box. With nothing to
+ * replace or retry it returns the same object, so the bytes and timing are unchanged.
  */
-export function withSubmitKeyPolicy(encoding: SubmitEncoding, replaceDropped: ReadonlyMap<string, string>): SubmitEncoding {
+export function withSubmitKeyPolicy(
+  encoding: SubmitEncoding,
+  replaceDropped: ReadonlyMap<string, string>,
+  retryWith: ReadonlyMap<string, string> = NO_RETRY_KEYS
+): SubmitEncoding {
   const replacement = replaceDropped.get(encoding.key);
-  if (!replacement || replacement === encoding.key) return encoding;
-  return { ...encoding, key: replacement, replacedKey: encoding.key, firstPressGate: 'ingest' };
+  if (replacement && replacement !== encoding.key) return { ...encoding, key: replacement, replacedKey: encoding.key, firstPressGate: 'ingest' };
+  const retryKey = retryWith.get(encoding.key);
+  if (retryKey && retryKey !== encoding.key) return { ...encoding, retryKey };
+  return encoding;
 }
 
 /** A message cannot end its own paste: the markers are taken out. */
@@ -478,6 +491,9 @@ export interface SubmitResult {
   firstPressGate?: FirstPressGateResult;
   /** How long that wait took, ms. */
   gateMs?: number;
+  /** Submitted with an encoding that has a retryKey: the key pressed last before proof was seen, by name ('csi-u',
+   *  'cr'). Correlation only: a late hook for an earlier press can come after a later one. Unset with no press of ours. */
+  provedBy?: string;
 }
 
 /**
@@ -599,20 +615,36 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
   let presses = 0;
   let seen = plan.pressOnly === true;
   let lastPending: boolean | null = null;
+  // With a retry key: whether the box last read ENDED with our text (submitTextEndsBox). Null: not read.
+  let lastEnds: boolean | null = null;
   let goneReads = 0;
   let goneUnpressed = false;
   let elsewhere = false;
   // The gate's result and wait, on every result once the gate ran.
   let gate: FirstPressGateResult = 'not-gated';
   let gateMs = 0;
-  const result = (outcome: SubmitOutcome, proof: SubmitProof): SubmitResult =>
-    ({ outcome, proof, presses, ms: io.now() - started, ...(gate === 'not-gated' ? {} : { firstPressGate: gate, gateMs }) });
+  // The key written last, for provedBy (only an encoding with a retry key has two keys to tell apart).
+  let lastKey: string | null = null;
+  const result = (outcome: SubmitOutcome, proof: SubmitProof): SubmitResult => ({
+    outcome, proof, presses, ms: io.now() - started,
+    ...(gate === 'not-gated' ? {} : { firstPressGate: gate, gateMs }),
+    ...(outcome === 'submitted' && enc.retryKey !== undefined && lastKey !== null ? { provedBy: submitKeyName(lastKey) } : {})
+  });
 
   if (!plan.pressOnly) {
     if (!(await io.safeToType())) return result('held', 'none');
     if (enc.payload) await io.write(enc.payload);
   }
 
+  // Reads the box: is our text in it (lastPending), and with a retry key, does the box end with it (lastEnds)?
+  let boxRead = false;
+  const readBox = async (): Promise<boolean | null> => {
+    const lines = await io.screen();
+    boxRead = true;
+    lastPending = lines ? (io.stillPending ?? submitStillPending)(lines, text) : null;
+    lastEnds = lines && enc.retryKey !== undefined ? submitTextEndsBox(lines, text) : null;
+    return lastPending;
+  };
   const proof = async (): Promise<SubmitProof | null> => {
     if (io.promptSeen(started, tail)) return 'hook';
     if (events.length && io.eventSeen(started, events)) return 'hook';
@@ -621,18 +653,35 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     // activity is a prompt taken, never a tool or a subagent working again: that
     // is a dialog our Enter answered (trigger-prompt-058).
     if (plan.idle && presses > 0 && io.eventSeen(started, PROMPT_TAKEN_EVENTS)) return 'activity';
-    const lines = await io.screen();
-    const p = lines ? (io.stillPending ?? submitStillPending)(lines, text) : null;
-    lastPending = p;
+    const p = await readBox();
     if (p === true) { seen = true; goneReads = 0; return null; }
     goneReads = p === false && seen ? goneReads + 1 : 0;
     if (goneReads < 2) return null;
     if (presses === 0) { goneUnpressed = true; return null; }
     return 'screen';
   };
+  // The key for the next press: the encoding's key until one press went out, its retry key after. Counted by presses
+  // written, not tried: a first press a person's typing refused leaves the next one on the key. A press only pass is
+  // a retry already (its text sat in the box unsent), so it starts on the retry key.
+  const keyForPress = (): string => ((presses === 0 && !plan.pressOnly) || enc.retryKey === undefined ? enc.key : enc.retryKey);
   const press = async (): Promise<void> => {
     if (!(await io.safeToPress())) { io.log?.('a person is typing or a menu is open, press skipped'); return; }
-    await io.write(enc.key);
+    let key = keyForPress();
+    // A press only pass has not read the box yet: read it before its first retry key press.
+    if (key !== enc.key && !boxRead) await readBox();
+    // The retry key only on a box that ends with our text: text after it (a dropped key turned into `[13u`) would be
+    // sent with the message. Not pressed, the send ends stuck, as it did before the retry key.
+    if (key !== enc.key && lastPending === true && lastEnds === false) {
+      io.log?.('our text is in the box with more after it: no retry key press');
+      return;
+    }
+    // A box that could not be read gets the key itself, as before the retry key: what follows our text is unseen.
+    if (key !== enc.key && lastEnds !== true) {
+      io.log?.('the box could not be read: the key itself, not the retry key');
+      key = enc.key;
+    }
+    await io.write(key);
+    lastKey = key;
     presses += 1;
   };
 
@@ -662,12 +711,17 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     }
   }
   await press();
+  const firstPressAt = io.now();
   const once = enc.slash;
-  const maxAttempts = once ? 1 : PTY_SUBMIT_MAX_PRESSES;
+  // A slash command with a retry key gets one more press, a plain Return, and only on its own text seen still in the
+  // box after PTY_RETRY_AFTER_MS: a menu it opened shows no such text, and an unread screen gets nothing (#980: a
+  // host that drops the first key would fail /remote-control at every start). Any other slash command: one press.
+  const slashRetry = once && enc.retryKey !== undefined;
+  const maxAttempts = once ? (slashRetry ? 2 : 1) : PTY_SUBMIT_MAX_PRESSES;
   let attempts = 1;
   let gap = PTY_RETRY_AFTER_MS;
   let nextAt = io.now() + gap;
-  let finalAt = once ? io.now() + PTY_FINAL_WAIT_MS : Infinity;
+  let finalAt = once && !slashRetry ? io.now() + PTY_FINAL_WAIT_MS : Infinity;
   for (;;) {
     const found = await proof();
     if (found) return result('submitted', found);
@@ -680,7 +734,16 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     if (!elsewhere && plan.idle && presses > 0 && io.activitySeen(started) && !io.eventSeen(started, PROMPT_TAKEN_EVENTS)) {
       elsewhere = true;
       io.log?.('the agent moved after our press with no prompt taken: no more presses');
-      if (finalAt === Infinity) finalAt = now + PTY_FINAL_WAIT_MS;
+      // A slash command whose retry was not pressed ends when one with a single press does; it gets no retry now.
+      if (finalAt === Infinity) finalAt = slashRetry ? firstPressAt + PTY_FINAL_WAIT_MS : now + PTY_FINAL_WAIT_MS;
+    }
+    if (!elsewhere && now >= nextAt && attempts < maxAttempts && slashRetry) {
+      // Not seen in the box: ends now, as a slash command with one press ends at this time.
+      if (lastPending !== true) break;
+      io.log?.('no proof of the slash command and its text is still in the box, pressing the retry key once');
+      await press();
+      attempts += 1;
+      finalAt = io.now() + PTY_FINAL_WAIT_MS;
     }
     if (!elsewhere && now >= nextAt && attempts < maxAttempts) {
       // Press again only where proof can still come: the text is visibly in
@@ -716,6 +779,7 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     const lines = await io.screen();
     if (lines && (io.stillPending ?? submitStillPending)(lines, text) === true) {
       lastPending = true;
+      lastEnds = enc.retryKey !== undefined ? submitTextEndsBox(lines, text) : null;
       seen = true;
       io.log?.('no proof and the text is still in the box, pressing the submit key once more');
       await press();
@@ -817,6 +881,20 @@ export function submitStillPending(screen: readonly string[], text: string): boo
   const raw = inputBoxText(screen);
   if (raw === null) return null;
   return boxHoldsTail(raw, text, 'in');
+}
+
+/** Control characters other than tab and newline: a console can leave them around the text in a box. */
+const BOX_CONTROL_CHARACTERS = /[\x00-\x08\x0B-\x1F\x7F]/g;
+
+/**
+ * Does the input box END with our text, so nothing was added after it? Control characters are ignored (Windows 10's
+ * console can leave an SI after the last character). A host that turns a dropped key into text (`[13u`) fails this:
+ * a retry key there would send that text with the message.
+ */
+export function submitTextEndsBox(screen: readonly string[], text: string): boolean | null {
+  const raw = inputBoxText(screen);
+  if (raw === null) return null;
+  return boxHoldsTail(raw.replace(BOX_CONTROL_CHARACTERS, ''), text, 'end');
 }
 
 /**
