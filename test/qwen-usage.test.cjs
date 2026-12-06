@@ -12,7 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
-const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf, parsePidTable, descendsFrom } = loadTs('src/main/qwenUsage.ts');
+const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf, parsePidTable, descendsFrom, readPidTable, procStartToken } = loadTs('src/main/qwenUsage.ts');
 
 const SID_A = '44528962-9db6-4b79-8c07-96e8afe07adf';
 const SID_B = '604ae9c1-d321-4471-b634-31079b25ecb4';
@@ -103,7 +103,8 @@ test('Qwen\'s own child process writes the session: it is still the agent\'s, an
   runtime(root, SID_B, 7777, start + 600); // bob's, under bob's terminal 9999, same folder
   fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0) + line(SID_B, 7000, 70, 0));
   let reads = 0;
-  const table = new Map([[5555, 4242], [4242, 1], [7777, 9999], [9999, 1]]);
+  const pt = (pairs) => new Map(pairs.map(([pid, ppid, startMs = null]) => [pid, { ppid, startMs }]));
+  const table = pt([[5555, 4242], [4242, 1], [7777, 9999], [9999, 1]]);
   const r = new QwenUsageReader(() => NOW, async () => { reads++; return table; });
   const andy = await r.read('andy', { root, pid: 4242, startedAt: start });
   assert.deepEqual([andy.sessionId, andy.totals.input], [SID_A, 100]);
@@ -121,26 +122,124 @@ test('Qwen\'s own child process writes the session: it is still the agent\'s, an
   fs.writeFileSync(usageFile(direct, MONTH), line(SID_A, 100, 10, 0) + line(SID_B, 7000, 70, 0));
   assert.equal((await r.read('carol', { root: direct, pid: 4242, startedAt: start })).sessionId, SID_A);
   assert.equal(reads, 2);
-  // An unrelated process (not under the terminal) is never counted; one not in the table yet is asked again.
+  // A file whose process is gone (Qwen leaves it on exit): "no", and cached after a good read.
   const stranger = home();
   runtime(stranger, SID_A, 8888, start + 500);
   fs.writeFileSync(usageFile(stranger, MONTH), line(SID_A, 100, 10, 0));
   assert.equal(await r.read('dave', { root: stranger, pid: 4242, startedAt: start }), null);
-  assert.equal(await r.read('dave', { root: stranger, pid: 4242, startedAt: start }), null);
-  assert.equal(reads, 4, 'a pid missing from the table is not cached');
+  for (let beat = 0; beat < 5; beat++) assert.equal(await r.read('dave', { root: stranger, pid: 4242, startedAt: start }), null);
+  assert.equal(reads, 3, 'an exited process is not asked about every beat');
+});
+
+test('a failed process table read is not cached: the next beat asks again', async () => {
+  const root = home();
+  const start = NOW - 60_000;
+  runtime(root, SID_A, 5555, start + 500);
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0));
+  const answers = [() => Promise.reject(new Error('ps missing')), () => Promise.resolve(new Map()),
+    () => Promise.resolve(new Map([[5555, { ppid: 4242, startMs: null }]]))];
+  let reads = 0;
+  const r = new QwenUsageReader(() => NOW, () => answers[reads++]());
+  const t = { root, pid: 4242, startedAt: start };
+  assert.equal(await r.read('andy', t), null, 'the read threw');
+  assert.equal(await r.read('andy', t), null, 'the read came back empty');
+  assert.equal((await r.read('andy', t)).sessionId, SID_A, 'a good read finds it');
+  assert.equal(reads, 3);
+});
+
+test('a reused pid does not adopt another session: start time, and Qwen\'s proc_start on Linux', async () => {
+  const start = NOW - 60_000;
+  const fileStart = start + 500;
+  const at = (procStart) => {
+    const root = home();
+    runtime(root, SID_A, 5555, fileStart);
+    if (procStart) {
+      const f = path.join(root, 'projects', '-work-app', 'chats', `${SID_A}.runtime.json`);
+      fs.writeFileSync(f, JSON.stringify({ ...JSON.parse(fs.readFileSync(f, 'utf8')), proc_start: procStart }));
+    }
+    fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0));
+    return { root, pid: 4242, startedAt: start };
+  };
+  const reader = (startMs, token = null) =>
+    new QwenUsageReader(() => NOW, async () => new Map([[5555, { ppid: 4242, startMs }]]), async () => token);
+  // The pid now belongs to a process under the terminal that started after the file was written.
+  assert.equal(await reader(fileStart + 60_000).read('a', at()), null, 'started after the file: a reused pid');
+  assert.equal((await reader(fileStart - 3_000).read('a', at())).sessionId, SID_A, 'started before it: the writer');
+  assert.equal((await reader(fileStart + 1_500).read('a', at())).sessionId, SID_A, 'ps start is whole seconds: slack');
+  assert.equal((await reader(null).read('a', at())).sessionId, SID_A, 'no start time known: the pid decides');
+  // Linux: the file's proc_start must be the live process's, as Qwen checks it.
+  assert.equal(await reader(null, 'boot:222').read('a', at('boot:111')), null, 'another process');
+  assert.equal((await reader(null, 'boot:111').read('a', at('boot:111'))).sessionId, SID_A, 'the same process');
+  assert.equal((await reader(null, null).read('a', at('boot:111'))).sessionId, SID_A, 'unreadable here: the pid decides');
+});
+
+test('procStartToken reads Qwen\'s token on Linux, and nothing elsewhere', async () => {
+  const stat = '4242 (qwen (cli)) S 1 4242 4242 0 -1 4194560 100 0 0 0 5 2 0 0 20 0 11 0 987654 123 456';
+  const files = { '/proc/sys/kernel/random/boot_id': 'ab12-cd34\n', '/proc/4242/stat': stat };
+  const readText = async (f) => { if (f in files) return files[f]; throw new Error('ENOENT'); };
+  assert.equal(await procStartToken(4242, 'linux', readText), 'ab12-cd34:987654', 'field 22, after a comm with ) in it');
+  assert.equal(await procStartToken(4243, 'linux', readText), null, 'gone');
+  assert.equal(await procStartToken(4242, 'darwin', readText), null, 'Linux only, as Qwen writes it');
+});
+
+test('readPidTable: an error or a timeout gives an empty table, never a partial one', async () => {
+  const ok = (stdout) => (file, args, opts, cb) => { cb(null, stdout); };
+  const got = await readPidTable('darwin', ok('    1     0 Sun Dec  6 12:00:00 2026\n 5555     1 Sun Dec  6 12:48:16 2026\n'));
+  assert.deepEqual([...got.keys()], [1, 5555]);
+  assert.equal(got.get(5555).startMs, new Date(2026, 11, 6, 12, 48, 16).getTime());
+  // execFile kills ps on the 10 s timeout and still hands back what it printed.
+  const timedOut = (file, args, opts, cb) => { const e = new Error('timeout'); e.killed = true; e.signal = 'SIGTERM'; cb(e, ' 5555  412 Sun Dec  6 12:48:16 2026\n 412'); };
+  assert.equal((await readPidTable('darwin', timedOut)).size, 0);
+  assert.equal((await readPidTable('linux', (f, a, o, cb) => cb(Object.assign(new Error('spawn ps ENOENT'), { code: 'ENOENT' }), ''))).size, 0, 'no ps (BusyBox, minimal images)');
+  assert.equal((await readPidTable('linux', () => { throw new Error('EAGAIN'); })).size, 0, 'spawn throws');
+  // What each platform runs.
+  const seen = [];
+  const spy = (file, args, opts, cb) => { seen.push([file, args[args.length - 1], opts.env.LC_ALL, opts.timeout]); cb(null, ''); };
+  await readPidTable('darwin', spy);
+  await readPidTable('win32', spy);
+  assert.deepEqual(seen[0], ['ps', 'pid=,ppid=,lstart=', 'C', 10_000]);
+  assert.equal(seen[1][0], 'powershell.exe');
+  assert.match(seen[1][1], /Get-CimInstance Win32_Process/);
+});
+
+test('Qwen\'s /cd rewrites started_at in the same session: the count goes on, its runStart too', async () => {
+  const root = home();
+  const start = NOW - 120_000;
+  const t1 = start + 500;
+  const ts = (ms) => ({ timestamp: new Date(ms).toISOString() });
+  runtime(root, SID_A, 4242, t1);
+  const file = usageFile(root, MONTH);
+  fs.writeFileSync(file, line(SID_A, 100, 10, 0, ts(t1 + 10_000)));
+  const r = new QwenUsageReader(() => NOW);
+  const t = { root, pid: 4242, startedAt: start };
+  assert.equal((await r.read('andy', t)).totals.input, 100);
+  // A request, then /cd before the next beat: same session, same process, a later started_at.
+  fs.appendFileSync(file, line(SID_A, 200, 20, 0, ts(t1 + 40_000)));
+  const t2 = t1 + 50_000;
+  runtime(root, SID_A, 4242, t2);
+  fs.appendFileSync(file, line(SID_A, 400, 40, 0, ts(t2 + 5_000)));
+  const after = await r.read('andy', t);
+  assert.equal(after.totals.input, 700, 'nothing is lost or counted again');
+  assert.equal(after.startedAt, t1, 'the same runStart: token limits and the fleet rate go on');
+  // A new process resuming the same session (Restart & Continue) still starts its own count.
+  runtime(root, SID_A, 4343, t2 + 20_000);
+  fs.appendFileSync(file, line(SID_A, 800, 80, 0, ts(t2 + 25_000)));
+  const resumed = await r.read('andy', { root, pid: 4343, startedAt: t2 + 19_000 });
+  assert.deepEqual([resumed.totals.input, resumed.startedAt], [800, t2 + 20_000]);
 });
 
 test('the process table: ps and Windows lines parse, and descent stops after three links', () => {
-  const ps = parsePidTable('    1     0\n  412     1\n 5555  412\n');
-  assert.deepEqual([...ps], [[1, 0], [412, 1], [5555, 412]]);
-  const win = parsePidTable('4 0\r\n1200 4\r\n1300 1200\r\n\r\n');
-  assert.deepEqual([...win], [[4, 0], [1200, 4], [1300, 1200]]);
-  const chain = new Map([[5, 4], [4, 3], [3, 2], [2, 1], [1, 0]]);
+  const ps = parsePidTable('    1     0 Sun Dec  6 12:00:00 2026\n  412     1 Sun Dec  6 12:30:05 2026\n 5555  412\n');
+  assert.deepEqual([...ps], [[1, { ppid: 0, startMs: new Date(2026, 11, 6, 12, 0, 0).getTime() }],
+    [412, { ppid: 1, startMs: new Date(2026, 11, 6, 12, 30, 5).getTime() }], [5555, { ppid: 412, startMs: null }]]);
+  const win = parsePidTable('4 0 \r\n1200 4 1796578510609\r\n1300 1200 1796578511000\r\n\r\n');
+  assert.deepEqual([...win], [[4, { ppid: 0, startMs: null }], [1200, { ppid: 4, startMs: 1796578510609 }], [1300, { ppid: 1200, startMs: 1796578511000 }]]);
+  const chain = new Map([[5, 4], [4, 3], [3, 2], [2, 1], [1, 0]].map(([p, pp]) => [p, { ppid: pp, startMs: null }]));
   assert.equal(descendsFrom(chain, 5, 4), true);
   assert.equal(descendsFrom(chain, 5, 2), true, 'three links up');
   assert.equal(descendsFrom(chain, 5, 1), false, 'four links is too far');
   assert.equal(descendsFrom(chain, 5, 5), false, 'a process does not descend from itself');
-  assert.equal(descendsFrom(new Map([[7, 7]]), 7, 1), false, 'a loop ends');
+  assert.equal(descendsFrom(new Map([[7, { ppid: 7, startMs: null }]]), 7, 1), false, 'a loop ends');
 });
 
 test('a real child process: the default table finds the session its pid wrote', { skip: process.platform === 'win32' }, async (t) => {
