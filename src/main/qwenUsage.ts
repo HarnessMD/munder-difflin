@@ -15,6 +15,12 @@
  * own pid and start time. The one whose pid is the agent's terminal process
  * (the pty spawns the CLI itself) and that started in this run is the agent's.
  * Two agents in one folder have two pids, so neither is counted for the other.
+ * Qwen often runs its CLI in a child process of its own (relaunchAppInChildProcess:
+ * always on Windows, and on macOS and Linux when a .env or settings env is
+ * loaded, autoConfigureMemory raises the heap, or Node has no process.execve);
+ * the child, with a new pid, writes the runtime file. So when no file carries
+ * the terminal's pid, one whose process descends from it (up to three levels)
+ * is the agent's, found with one async process table read.
  * No such file yet: no sample.
  *
  * Tokens, as Qwen's own totals count them (its addRecordToTotals): input is
@@ -33,6 +39,7 @@
  * added since the last read are read. Every file is confined with realpath to
  * the runtime dir, and opened so a pipe swapped in cannot hold the read.
  */
+import { execFile } from 'node:child_process';
 import { open, readdir, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative } from 'node:path';
 import { READ_FLAGS, guardHolds } from '../core/guardedFile';
@@ -199,6 +206,50 @@ interface AgentState {
   files: Map<string, FileState>;
 }
 
+/** How many parent links a session's process may be below the terminal's: Qwen's
+ *  supervised child (1), under a shim or interpreter the terminal started (2 or 3). */
+const MAX_ANCESTOR_HOPS = 3;
+/** Ancestry answers kept (pid parentage is fixed for a process's life). */
+const MAX_ANCESTRY_CACHE = 512;
+
+/** pid to parent pid, from `ps -axo pid=,ppid=` or the Windows line form "pid ppid". */
+export function parsePidTable(stdout: string): Map<number, number> {
+  const table = new Map<number, number>();
+  for (const line of stdout.split(/\r?\n/)) {
+    const m = /^\s*(\d+)\s+(\d+)\s*$/.exec(line);
+    if (m) table.set(Number(m[1]), Number(m[2]));
+  }
+  return table;
+}
+
+/** Every process's parent, read with one async call; empty when it cannot be read. */
+export function readPidTable(): Promise<Map<number, number>> {
+  const [file, args] = process.platform === 'win32'
+    ? ['powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+        'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }']]
+    : ['ps', ['-axo', 'pid=,ppid=']];
+  return new Promise((resolve) => {
+    try {
+      execFile(file, args as string[], { timeout: 10_000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
+        (_err, stdout) => resolve(parsePidTable(String(stdout ?? ''))));
+    } catch {
+      resolve(new Map());
+    }
+  });
+}
+
+/** True when `ancestor` is `pid`'s parent, or that parent's, up to MAX_ANCESTOR_HOPS links. */
+export function descendsFrom(table: Map<number, number>, pid: number, ancestor: number): boolean {
+  let at = pid;
+  for (let hop = 0; hop < MAX_ANCESTOR_HOPS; hop++) {
+    const parent = table.get(at);
+    if (parent === undefined || parent <= 0 || parent === at) return false;
+    if (parent === ancestor) return true;
+    at = parent;
+  }
+  return false;
+}
+
 const zero = (): QwenUsageTotals => ({ input: 0, output: 0, cacheRead: 0, cacheCreation: 0, ts: 0 });
 
 export class QwenUsageReader {
@@ -209,13 +260,22 @@ export class QwenUsageReader {
   /** Reads in flight per agent. */
   private readonly reading = new Map<string, number>();
 
-  constructor(private readonly now: () => number = Date.now) {}
+  /** `${terminal pid}/${runtime pid}/${started}` to whether that process descends from the terminal. */
+  private readonly ancestry = new Map<string, boolean>();
 
-  /** The session the Qwen process `pid` started in this run, newest first; null when none is on disk yet. */
+  constructor(
+    private readonly now: () => number = Date.now,
+    /** Every process's parent (readPidTable); tests hand in their own. */
+    private readonly pidTable: () => Promise<Map<number, number>> = readPidTable
+  ) {}
+
+  /** The session the Qwen process `pid` (or its own child) started in this run, newest first; null when none is on disk yet. */
   async sessionOf(target: QwenTarget): Promise<{ sessionId: string; startedAt: number } | null> {
     let root: string;
     try { root = await realpath(target.root); } catch { return null; }
     let best: { sessionId: string; startedAt: number } | null = null;
+    // Sessions of this run written by another pid: the terminal's, if that pid descends from it.
+    const others: { pid: number; sessionId: string; startedAt: number }[] = [];
     for (const project of await listDir(join(root, 'projects'))) {
       const chats = join(root, 'projects', project, 'chats');
       for (const entry of await listDir(chats)) {
@@ -229,9 +289,18 @@ export class QwenUsageReader {
         try { rt = JSON.parse(text) as Record<string, unknown>; } catch { continue; }
         const sid = rt.session_id;
         const started = typeof rt.started_at === 'number' ? rt.started_at * 1000 : NaN;
-        if (rt.pid !== target.pid || typeof sid !== 'string' || !SESSION_RE.test(sid)) continue;
+        if (typeof rt.pid !== 'number' || typeof sid !== 'string' || !SESSION_RE.test(sid)) continue;
         if (!Number.isFinite(started) || started < target.startedAt - START_SLACK_MS) continue;
+        if (rt.pid !== target.pid) { others.push({ pid: rt.pid, sessionId: sid, startedAt: started }); continue; }
         if (!best || started > best.startedAt) best = { sessionId: sid, startedAt: started };
+      }
+    }
+    if (!best && others.length) {
+      let table: Promise<Map<number, number>> | null = null;
+      const once = (): Promise<Map<number, number>> => (table ??= this.pidTable().catch(() => new Map<number, number>()));
+      for (const o of others) {
+        if (!(await this.descends(o.pid, o.startedAt, target.pid, once))) continue;
+        if (!best || o.startedAt > best.startedAt) best = { sessionId: o.sessionId, startedAt: o.startedAt };
       }
     }
     return best;
@@ -319,6 +388,21 @@ export class QwenUsageReader {
     } catch {
       return null;
     }
+  }
+
+  /** Whether process `pid` (whose session started at `started`) descends from the terminal `ancestor`.
+   *  Read once per process, then cached: a process's parent is fixed for its life. */
+  private async descends(pid: number, started: number, ancestor: number, pidTable: () => Promise<Map<number, number>>): Promise<boolean> {
+    const key = `${ancestor}/${pid}/${started}`;
+    const known = this.ancestry.get(key);
+    if (known !== undefined) return known;
+    const table = await pidTable();
+    // Not in the table: it may have exited, or the read failed. Ask again next time.
+    if (!table.has(pid)) return false;
+    const yes = descendsFrom(table, pid, ancestor);
+    if (this.ancestry.size >= MAX_ANCESTRY_CACHE) this.ancestry.clear();
+    this.ancestry.set(key, yes);
+    return yes;
   }
 
   forget(agentId: string): void {

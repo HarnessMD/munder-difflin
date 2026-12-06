@@ -12,7 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
-const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf } = loadTs('src/main/qwenUsage.ts');
+const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf, parsePidTable, descendsFrom } = loadTs('src/main/qwenUsage.ts');
 
 const SID_A = '44528962-9db6-4b79-8c07-96e8afe07adf';
 const SID_B = '604ae9c1-d321-4471-b634-31079b25ecb4';
@@ -92,6 +92,76 @@ test('two agents in one folder each get their own session, by pid', async () => 
   const r = new QwenUsageReader(() => NOW);
   assert.equal((await r.read('andy', { root, pid: 4242, startedAt: start })).totals.input, 100);
   assert.equal((await r.read('bob', { root, pid: 5353, startedAt: start })).totals.input, 7000);
+});
+
+test('Qwen\'s own child process writes the session: it is still the agent\'s, and only its', async () => {
+  // Qwen relaunches its CLI in a child (always on Windows; on macOS and Linux when a .env
+  // or settings env is loaded, or autoConfigureMemory is on): the child's pid is in the file.
+  const root = home();
+  const start = NOW - 60_000;
+  runtime(root, SID_A, 5555, start + 500); // andy's Qwen child, under andy's terminal 4242
+  runtime(root, SID_B, 7777, start + 600); // bob's, under bob's terminal 9999, same folder
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0) + line(SID_B, 7000, 70, 0));
+  let reads = 0;
+  const table = new Map([[5555, 4242], [4242, 1], [7777, 9999], [9999, 1]]);
+  const r = new QwenUsageReader(() => NOW, async () => { reads++; return table; });
+  const andy = await r.read('andy', { root, pid: 4242, startedAt: start });
+  assert.deepEqual([andy.sessionId, andy.totals.input], [SID_A, 100]);
+  assert.equal(reads, 1, 'one process table read for every candidate');
+  const bob = await r.read('bob', { root, pid: 9999, startedAt: start });
+  assert.deepEqual([bob.sessionId, bob.totals.input], [SID_B, 7000], 'two agents in one folder stay apart');
+  // Parentage is fixed for a process's life: the next beats ask nothing.
+  await r.read('andy', { root, pid: 4242, startedAt: start });
+  await r.read('bob', { root, pid: 9999, startedAt: start });
+  assert.equal(reads, 2);
+  // A terminal whose pid wrote its own file never reads the table.
+  const direct = home();
+  runtime(direct, SID_A, 4242, start + 500);
+  runtime(direct, SID_B, 5555, start + 900);
+  fs.writeFileSync(usageFile(direct, MONTH), line(SID_A, 100, 10, 0) + line(SID_B, 7000, 70, 0));
+  assert.equal((await r.read('carol', { root: direct, pid: 4242, startedAt: start })).sessionId, SID_A);
+  assert.equal(reads, 2);
+  // An unrelated process (not under the terminal) is never counted; one not in the table yet is asked again.
+  const stranger = home();
+  runtime(stranger, SID_A, 8888, start + 500);
+  fs.writeFileSync(usageFile(stranger, MONTH), line(SID_A, 100, 10, 0));
+  assert.equal(await r.read('dave', { root: stranger, pid: 4242, startedAt: start }), null);
+  assert.equal(await r.read('dave', { root: stranger, pid: 4242, startedAt: start }), null);
+  assert.equal(reads, 4, 'a pid missing from the table is not cached');
+});
+
+test('the process table: ps and Windows lines parse, and descent stops after three links', () => {
+  const ps = parsePidTable('    1     0\n  412     1\n 5555  412\n');
+  assert.deepEqual([...ps], [[1, 0], [412, 1], [5555, 412]]);
+  const win = parsePidTable('4 0\r\n1200 4\r\n1300 1200\r\n\r\n');
+  assert.deepEqual([...win], [[4, 0], [1200, 4], [1300, 1200]]);
+  const chain = new Map([[5, 4], [4, 3], [3, 2], [2, 1], [1, 0]]);
+  assert.equal(descendsFrom(chain, 5, 4), true);
+  assert.equal(descendsFrom(chain, 5, 2), true, 'three links up');
+  assert.equal(descendsFrom(chain, 5, 1), false, 'four links is too far');
+  assert.equal(descendsFrom(chain, 5, 5), false, 'a process does not descend from itself');
+  assert.equal(descendsFrom(new Map([[7, 7]]), 7, 1), false, 'a loop ends');
+});
+
+test('a real child process: the default table finds the session its pid wrote', { skip: process.platform === 'win32' }, async (t) => {
+  const { spawn } = require('node:child_process');
+  // The terminal stands in as a shell that starts a child, as Qwen's supervisor does.
+  const parent = spawn('/bin/sh', ['-c', 'sleep 30 & echo $!; wait'], { stdio: ['ignore', 'pipe', 'ignore'] });
+  t.after(() => { try { process.kill(-parent.pid); } catch {} try { parent.kill('SIGKILL'); } catch {} });
+  const childPid = await new Promise((resolve) => parent.stdout.once('data', (d) => resolve(Number(String(d).trim()))));
+  t.after(() => { try { process.kill(childPid, 'SIGKILL'); } catch {} });
+  const root = home();
+  const start = Date.now() - 1000;
+  runtime(root, SID_A, childPid, start + 500);
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0));
+  const r = new QwenUsageReader();
+  const got = await r.read('andy', { root, pid: parent.pid, startedAt: start });
+  assert.ok(got, 'the child\'s session is found through the real process table');
+  assert.equal(got.sessionId, SID_A);
+  // Another terminal, a sibling of that shell: the child does not descend from it.
+  const other = spawn('/bin/sh', ['-c', 'sleep 30'], { stdio: 'ignore' });
+  t.after(() => { try { other.kill('SIGKILL'); } catch {} });
+  assert.equal(await r.read('bob', { root, pid: other.pid, startedAt: start }), null, 'not for a process it does not descend from');
 });
 
 test('no usage file, no runtime file, or an older process\'s runtime file: no sample', async () => {

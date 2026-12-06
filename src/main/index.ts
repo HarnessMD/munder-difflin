@@ -780,6 +780,7 @@ const telemetry = new TelemetryCollector({
 // card's token count), where telemetry has nothing for that agent (engineUsageFeed.ts).
 const engineUsage = new EngineUsageFeed({
   telemetryUsage: (agentId) => telemetry.getAgentUsage(agentId),
+  telemetryLive: (agentId) => telemetry.getLiveUsage(agentId),
   emit: (channel, payload) => { try { liveWebContents()?.send(channel, payload); } catch { /* window tore down */ } }
 });
 const usageProvider: UsageProvider = {

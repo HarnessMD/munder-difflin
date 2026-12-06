@@ -59,7 +59,7 @@ async function wired(t) {
   const telemetry = new TelemetryCollector({ host: '127.0.0.1', port: 0, emit });
   await telemetry.start();
   t.after(() => telemetry.stop());
-  const feed = new EngineUsageFeed({ telemetryUsage: (id) => telemetry.getAgentUsage(id), emit });
+  const feed = new EngineUsageFeed({ telemetryUsage: (id) => telemetry.getAgentUsage(id), telemetryLive: (id) => telemetry.getLiveUsage(id), emit });
   return { telemetry, feed, sent, endpoint: telemetry.endpoint() };
 }
 
@@ -127,7 +127,7 @@ test('main routes all three engine readers and the snapshot through the feed', (
   assert.match(src, /ipcMain\.handle\('telemetry:snapshot', \(\) => engineUsage\.snapshot\(telemetry\.snapshot\(\)\)\)/);
   assert.match(src, /getAgentUsage: \(agentId\) => engineUsage\.getAgentUsage\(agentId\)/);
   assert.match(src, /engineUsage\.forget\(agentId\)/);
-  assert.match(src, /new EngineUsageFeed\(\{\s*telemetryUsage: \(agentId\) => telemetry\.getAgentUsage\(agentId\)/);
+  assert.match(src, /new EngineUsageFeed\(\{\s*telemetryUsage: \(agentId\) => telemetry\.getAgentUsage\(agentId\),\s*telemetryLive: \(agentId\) => telemetry\.getLiveUsage\(agentId\)/);
 });
 
 test('telemetry that arrives after an engine sample takes over, and forget leaves nothing behind', async (t) => {
@@ -208,4 +208,27 @@ test('a resumed Qwen run that starts above the old total starts the fleet rate a
   assert.equal(k.firstTs, 0);
   assert.deepEqual(k.deltas, [2000, 2000]);
   assert.equal(tokensPerMinute(k), 2000);
+});
+
+test('ingest and snapshot never reach telemetry\'s file fallbacks; the seam still does', async (t) => {
+  // getAgentUsage falls back to Grok's usage.json and Claude's transcript (synchronous reads
+  // on the main thread) for an agent with no live OTel: every engine agent.
+  let lookups = 0;
+  const sent = [];
+  const emit = (channel, payload) => sent.push({ channel, payload });
+  const telemetry = new TelemetryCollector({
+    host: '127.0.0.1', port: 0, emit,
+    resolveCwd: () => { lookups++; return null; },
+    resolveSessionId: () => { lookups++; return undefined; }
+  });
+  await telemetry.start();
+  t.after(() => telemetry.stop());
+  const feed = new EngineUsageFeed({ telemetryUsage: (id) => telemetry.getAgentUsage(id), telemetryLive: (id) => telemetry.getLiveUsage(id), emit });
+  for (let i = 0; i < 5; i++) feed.ingest(engineSample('codex-1', 100 + i, 10, 0));
+  feed.snapshot(telemetry.snapshot());
+  assert.equal(lookups, 0, 'a hook burst does no file reads');
+  assert.equal(sent.length, 5, 'and every sample still reaches the windows');
+  // The seam is unchanged: telemetry first, fallbacks included, then the engine sample.
+  assert.equal(feed.getAgentUsage('codex-1').input, 104);
+  assert.ok(lookups > 0, 'the seam still asks the fallbacks');
 });
