@@ -36,6 +36,7 @@
 import { open, readdir, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative } from 'node:path';
 import { READ_FLAGS, guardHolds } from '../core/guardedFile';
+import { providerSessionStore } from '../shared/resumeStore';
 
 export interface QwenUsageTotals {
   input: number;
@@ -63,6 +64,29 @@ export interface QwenTarget {
   pid: number;
   /** Epoch ms the terminal was spawned. */
   startedAt: number;
+}
+
+/** What qwenTargetOf needs from the terminal manager (PtyManager). */
+export interface QwenPtyView {
+  info(id: string): { pid: number; startedAt: number } | null;
+  /** The env the pty's child was started with, or null when there is no such pty. */
+  envOf(id: string): Record<string, string> | null;
+  childEnv(): Record<string, string>;
+}
+
+/** A live Qwen pty's target: its pid and start, and the runtime dir the env Qwen
+ *  itself was started with points to. An agent's own env (a custom secret such as
+ *  QWEN_RUNTIME_DIR) moves the dir Qwen writes to. Null when there is no such pty,
+ *  or a runtimeOutputDir in its settings moves the dir (resumeStore). */
+export function qwenTargetOf(
+  ptyId: string,
+  pty: QwenPtyView,
+  ctx: { home: string; cwd?: string; readText: (file: string) => string | null }
+): QwenTarget | null {
+  const info = pty.info(ptyId);
+  if (!info) return null;
+  const store = providerSessionStore('qwen', { env: pty.envOf(ptyId) ?? pty.childEnv(), home: ctx.home, cwd: ctx.cwd, readText: ctx.readText });
+  return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
 }
 
 const SESSION_RE = /^[0-9A-Za-z-]{8,64}$/;
@@ -179,8 +203,11 @@ const zero = (): QwenUsageTotals => ({ input: 0, output: 0, cacheRead: 0, cacheC
 
 export class QwenUsageReader {
   private readonly agents = new Map<string, AgentState>();
-  /** Bumped by forget, so a read in flight then does not put the dead run's state back. */
+  /** Bumped by forget, so a read in flight then does not put the dead run's state back.
+   *  Kept only while a read of the agent is in flight (reading). */
   private readonly generations = new Map<string, number>();
+  /** Reads in flight per agent. */
+  private readonly reading = new Map<string, number>();
 
   constructor(private readonly now: () => number = Date.now) {}
 
@@ -212,6 +239,17 @@ export class QwenUsageReader {
 
   /** The agent's session totals and model, or null when it has no request on disk yet. */
   async read(agentId: string, target: QwenTarget): Promise<{ sessionId: string; startedAt: number; model: string; totals: QwenUsageTotals } | null> {
+    this.reading.set(agentId, (this.reading.get(agentId) ?? 0) + 1);
+    try {
+      return await this.readSession(agentId, target);
+    } finally {
+      const left = (this.reading.get(agentId) ?? 1) - 1;
+      if (left > 0) this.reading.set(agentId, left);
+      else { this.reading.delete(agentId); this.generations.delete(agentId); }
+    }
+  }
+
+  private async readSession(agentId: string, target: QwenTarget): Promise<{ sessionId: string; startedAt: number; model: string; totals: QwenUsageTotals } | null> {
     const generation = this.generations.get(agentId) ?? 0;
     const session = await this.sessionOf(target);
     if (!session) return null;
@@ -285,7 +323,8 @@ export class QwenUsageReader {
 
   forget(agentId: string): void {
     this.agents.delete(agentId);
-    this.generations.set(agentId, (this.generations.get(agentId) ?? 0) + 1);
+    // Only a read in flight needs the bump; the last read to end drops it.
+    if (this.reading.has(agentId)) this.generations.set(agentId, (this.generations.get(agentId) ?? 0) + 1);
   }
 }
 

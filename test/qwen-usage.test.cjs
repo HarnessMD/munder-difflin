@@ -12,7 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
-const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths } = loadTs('src/main/qwenUsage.ts');
+const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf } = loadTs('src/main/qwenUsage.ts');
 
 const SID_A = '44528962-9db6-4b79-8c07-96e8afe07adf';
 const SID_B = '604ae9c1-d321-4471-b634-31079b25ecb4';
@@ -263,6 +263,33 @@ test('a read in flight when the agent is forgotten does not put its state back',
   assert.equal(r.agents.has('andy'), true, 'the next read keeps its state as usual');
 });
 
+test('forget keeps nothing for an agent once no read of it is in flight', async () => {
+  const root = home();
+  const start = NOW - 60_000;
+  runtime(root, SID_A, 4242, start + 500);
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0));
+  const t = { root, pid: 4242, startedAt: start };
+  const r = new QwenUsageReader(() => NOW);
+  // No read in flight: nothing is left behind.
+  await r.read('andy', t);
+  r.forget('andy');
+  r.forget('gone');
+  assert.equal(r.generations.size, 0);
+  assert.equal(r.reading.size, 0);
+  // Forgotten during one read while a later read runs: the earlier read is still dropped,
+  // the later one keeps its state, and the map is empty once both end.
+  const first = r.read('andy', t);
+  r.forget('andy');
+  const second = r.read('andy', t);
+  await first;
+  assert.equal(r.agents.has('andy'), false, 'the read from before forget put nothing back');
+  assert.equal(r.generations.get('andy'), 1, 'kept while a read is still in flight');
+  await second;
+  assert.equal(r.agents.has('andy'), true, 'the read from after forget keeps its state');
+  assert.equal(r.generations.size, 0);
+  assert.equal(r.reading.size, 0);
+});
+
 test('token limits count a resumed Qwen session in full: a new runStart is a new count', () => {
   const { TokenUsage } = loadTs('src/main/tokenUsage.ts');
   const tu = new TokenUsage(() => null);
@@ -278,14 +305,35 @@ test('token limits count a resumed Qwen session in full: a new runStart is a new
   assert.equal(claude.record(s(12000), 0), 2000);
 });
 
-test('the reader finds Qwen\'s dir from the env Qwen was started with', () => {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'index.ts'), 'utf8');
-  const target = src.slice(src.indexOf('const qwenUsage = new QwenUsageScheduler'), src.indexOf('ingest: (sample) => engineUsage.ingest(sample)', src.indexOf('const qwenUsage = new QwenUsageScheduler')));
-  assert.match(target, /env: ptyManager\.envOf\(ptyId!\) \?\? ptyManager\.childEnv\(\)/);
-  const pty = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'pty.ts'), 'utf8');
-  assert.match(pty, /const env = buildPtyEnv\(process\.env, userPath, opts\.env\);\s*const proc = pty\.spawn\(file, spawnArgs, \{[\s\S]*?\n\s*env\n\s*\}\);/);
-  const { providerSessionStore } = loadTs('src/shared/resumeStore.ts');
+test('the reader finds Qwen\'s dir from the env Qwen was started with: a real terminal', { skip: process.platform === 'win32' }, async (t) => {
+  const { PtyManager } = loadTs('src/main/pty.ts');
   const dir = home();
-  const store = providerSessionStore('qwen', { env: { QWEN_RUNTIME_DIR: dir }, home: '/nowhere', cwd: '/work/app', readText: () => null });
-  assert.equal(store.root, dir, 'a QWEN_RUNTIME_DIR in the agent env moves the dir the reader reads');
+  const seen = path.join(home(), 'env.txt');
+  const mgr = new PtyManager();
+  t.after(() => mgr.killAll());
+  // The agent's own env (a custom secret) sets QWEN_RUNTIME_DIR; the child prints what it got.
+  const res = mgr.spawn({ id: 'qwen-env', cwd: process.cwd(), command: '/bin/sh',
+    args: ['-c', `printf %s "$QWEN_RUNTIME_DIR" > '${seen}'; sleep 30`], env: { QWEN_RUNTIME_DIR: dir } });
+  assert.equal(res.ok, true, `spawn failed: ${res.error}`);
+  for (let i = 0; i < 100 && !(fs.existsSync(seen) && fs.readFileSync(seen, 'utf8')); i++) await new Promise((r) => setTimeout(r, 20));
+  assert.equal(fs.readFileSync(seen, 'utf8'), dir, 'the child runs with the agent env');
+
+  const ctx = { home: '/nowhere', cwd: '/work/app', readText: () => null };
+  const info = mgr.info('qwen-env');
+  assert.deepEqual(qwenTargetOf('qwen-env', mgr, ctx), { root: dir, pid: info.pid, startedAt: info.startedAt }, 'the target is the dir the child sees');
+
+  // The reader then counts the session that process writes there.
+  runtime(dir, SID_A, info.pid, info.startedAt);
+  fs.writeFileSync(usageFile(dir, MONTH), line(SID_A, 100, 10, 0));
+  const samples = [];
+  const s = new QwenUsageScheduler({ target: () => qwenTargetOf('qwen-env', mgr, ctx), ingest: (x) => samples.push(x) });
+  await s.poll('andy');
+  assert.equal(samples.length, 1);
+  assert.deepEqual([samples[0].sessionId, samples[0].input, samples[0].output, samples[0].runStart], [SID_A, 100, 10, info.startedAt]);
+
+  // envOf hands out a copy: changing it moves nothing.
+  mgr.envOf('qwen-env').QWEN_RUNTIME_DIR = '/elsewhere';
+  assert.equal(qwenTargetOf('qwen-env', mgr, ctx).root, dir);
+  // No such terminal: no target.
+  assert.equal(qwenTargetOf('nope', mgr, ctx), null);
 });

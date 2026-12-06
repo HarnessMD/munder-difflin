@@ -183,5 +183,29 @@ test('after an engine session restarts from zero, the fleet rate is the new sess
   assert.equal(c.firstTs, 0);
   assert.equal(tokensPerMinute(c), 1500);
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'src', 'hooks', 'useTelemetry.ts'), 'utf8');
-  assert.match(src, /const r = foldRate\(before, totalTokens\(s\), s\.ts\);/, 'the fleet hook folds through foldRate');
+  assert.match(src, /const r = foldRate\(before, totalTokens\(s\), s\.ts, s\.runStart\);/, 'the fleet hook folds through foldRate, with the run');
+});
+
+test('a resumed Qwen run that starts above the old total starts the fleet rate afresh', () => {
+  const { foldRate, tokensPerMinute } = loadTs('src/renderer/src/hooks/useTelemetry.ts');
+  let r = foldRate(undefined, 10000, 0, 1000);
+  r = foldRate(r, 11000, 60_000, 1000);
+  assert.equal(tokensPerMinute(r), 1000);
+  // Restart & Continue: the resumed run (new runStart) has already used 12k at its first push.
+  r = foldRate(r, 12000, 120_000, 2000);
+  assert.equal(r.deltas.at(-1), 12000, 'the sparkline shows the new run\'s tokens, not 12k less 11k');
+  r = foldRate(r, 14000, 180_000, 2000);
+  assert.equal(tokensPerMinute(r), 2000, 'the new run\'s own rate, not averaged across the gap');
+  // A drop with no runStart (Codex, agy) still restarts, and its first push counts in full too.
+  let c = foldRate(undefined, 5000, 0);
+  c = foldRate(c, 300, 60_000);
+  assert.equal(c.deltas.at(-1), 300);
+  assert.equal(c.firstTotal, 300);
+  // Claude: no runStart, a growing total: one rate from its first push.
+  let k = foldRate(undefined, 1000, 0);
+  k = foldRate(k, 3000, 60_000);
+  k = foldRate(k, 5000, 120_000);
+  assert.equal(k.firstTs, 0);
+  assert.deepEqual(k.deltas, [2000, 2000]);
+  assert.equal(tokensPerMinute(k), 2000);
 });

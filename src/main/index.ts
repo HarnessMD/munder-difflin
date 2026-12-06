@@ -109,8 +109,7 @@ import { TelemetryCollector } from './telemetry';
 import { EngineUsageFeed } from './engineUsageFeed';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
-import { QwenUsageScheduler } from './qwenUsage';
-import { providerSessionStore } from '../shared/resumeStore';
+import { QwenUsageScheduler, qwenTargetOf } from './qwenUsage';
 import { UsageLimits, engineEnv } from './usageLimits';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
@@ -885,17 +884,7 @@ const qwenUsage = new QwenUsageScheduler({
   target: (agentId) => {
     const a = hive.registry().agents[agentId];
     const ptyId = a?.provider === 'qwen' ? ptyForAgent(agentId) : undefined;
-    const info = ptyId ? ptyManager.info(ptyId) : null;
-    if (!a || !info) return null;
-    // The env Qwen itself was started with: an agent's own env (a custom secret
-    // such as QWEN_RUNTIME_DIR) moves the dir Qwen writes to.
-    const store = providerSessionStore('qwen', {
-      env: ptyManager.envOf(ptyId!) ?? ptyManager.childEnv(),
-      home: homedir(),
-      cwd: a.cwd,
-      readText: readQwenSettings
-    });
-    return store ? { root: store.root, pid: info.pid, startedAt: info.startedAt } : null;
+    return a && ptyId ? qwenTargetOf(ptyId, ptyManager, { home: homedir(), cwd: a.cwd, readText: readQwenSettings }) : null;
   },
   ingest: (sample) => engineUsage.ingest(sample)
 });
