@@ -39,11 +39,12 @@
  * request since the count began was this process's.
  *
  * A runtime file outlives its process (Qwen removes it only on a session
- * switch). So a file written by another pid counts only if that process is
- * still alive under the terminal, started before the file's started_at (a
- * later one reuses the pid), and, where Qwen writes one (Linux), has the same
- * proc_start token. Each answer is cached per file; only a failed process
- * table read is asked again.
+ * switch or when the session is removed). So a file written by another pid
+ * counts only if that process is still alive under the terminal and is the
+ * one that wrote it: the same proc_start token where Qwen writes one (Linux),
+ * else started before the file's started_at (a later one reuses the pid).
+ * Each answer is cached per file; only a failed process table read is asked
+ * again.
  *
  * Read only, on the beat, async, one read per agent at a time. Only the bytes
  * added since the last read are read. Every file is confined with realpath to
@@ -475,23 +476,25 @@ export class QwenUsageReader {
     const table = await pidTable();
     if (table.size === 0) return false;
     const entry = table.get(file.pid);
-    const yes = entry !== undefined
-      && descendsFrom(table, file.pid, ancestor)
-      // The process that wrote the file was running when it wrote started_at: one that
-      // started later reuses the pid of a process that has exited.
-      && (entry.startMs === null || entry.startMs <= file.startedAt + PID_START_SLACK_MS)
-      // Qwen's own guard, where it writes one (Linux): the same process start token.
-      && (file.procStart === null || await this.sameProcStart(file.pid, file.procStart));
+    const yes = entry !== undefined && descendsFrom(table, file.pid, ancestor) && await this.sameWriter(file, entry);
     if (this.ancestry.size >= MAX_ANCESTRY_CACHE) this.ancestry.clear();
     this.ancestry.set(key, yes);
     return yes;
   }
 
-  private async sameProcStart(pid: number, expected: string): Promise<boolean> {
-    let current: string | null;
-    try { current = await this.procStart(pid); } catch { current = null; }
-    // Unreadable here (not Linux, or /proc denied): as Qwen's isSameProcess, the pid decides.
-    return current === null || current === expected;
+  /** Whether the live process with the file's pid is the one that wrote the file, not a
+   *  later process reusing the pid. Where Qwen wrote a proc_start token and it can be read
+   *  again (Linux), the token alone decides, as Qwen's own isSameProcess: it is exact and
+   *  does not move with the wall clock. Elsewhere (macOS, Windows, or /proc unreadable),
+   *  the process must have started no later than the file's started_at: the writer was
+   *  running when it wrote it. */
+  private async sameWriter(file: { pid: number; startedAt: number; procStart: string | null }, entry: PidEntry): Promise<boolean> {
+    if (file.procStart !== null) {
+      let current: string | null;
+      try { current = await this.procStart(file.pid); } catch { current = null; }
+      if (current !== null) return current === file.procStart;
+    }
+    return entry.startMs === null || entry.startMs <= file.startedAt + PID_START_SLACK_MS;
   }
 
   forget(agentId: string): void {

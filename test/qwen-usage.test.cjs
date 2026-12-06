@@ -171,6 +171,14 @@ test('a reused pid does not adopt another session: start time, and Qwen\'s proc_
   assert.equal(await reader(null, 'boot:222').read('a', at('boot:111')), null, 'another process');
   assert.equal((await reader(null, 'boot:111').read('a', at('boot:111'))).sessionId, SID_A, 'the same process');
   assert.equal((await reader(null, null).read('a', at('boot:111'))).sessionId, SID_A, 'unreadable here: the pid decides');
+  // Linux: where the token can be compared it alone decides, so a wall clock stepped
+  // forward after the child started (ps then shows a later start) cannot reject it...
+  const stepped = fileStart + 60_000;
+  assert.equal((await reader(stepped, 'boot:111').read('a', at('boot:111'))).sessionId, SID_A, 'same token: the start time is not asked');
+  assert.equal(await reader(fileStart - 3_000, 'boot:222').read('a', at('boot:111')), null, 'other token: rejected even with an earlier start');
+  // ...while with no token to compare (macOS and Windows write none; /proc unreadable) the start time still guards.
+  assert.equal(await reader(stepped, null).read('a', at()), null, 'no proc_start in the file');
+  assert.equal(await reader(stepped, null).read('a', at('boot:111')), null, 'a token in the file that cannot be read again');
 });
 
 test('procStartToken reads Qwen\'s token on Linux, and nothing elsewhere', async () => {
