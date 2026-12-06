@@ -1,287 +1,259 @@
 ---
-title: "Your First Hour With Munder Difflin: Onboarding to a Pro Office"
-description: "Munder Difflin 0.5.2 from download to a working Pro office: install Claude Code, Codex or OpenCode, sign in, go Pro, then automate reviews, Slack and email."
+title: "Your First Hour With Munder Difflin 0.6.0: Onboarding From First Sign In to a Working Office"
+seoTitle: "Munder Difflin Onboarding: Your First Hour With 0.6.0"
+description: "Your first hour with Munder Difflin 0.6.0: sign in, brief your orchestrator on Home, hire a team, set up automations, tour Pro, then the Cloud Office."
 date: 2026-07-03
-updated: 2026-09-14
+updated: 2026-12-03
+checked: 2026-12-03
 category: guides
 categoryLabel: Guides
 type: Non-technical
 pinned: true
 pinOrder: 2
 primaryKeyword: "munder difflin onboarding"
-secondaryKeywords: ["getting started with munder difflin", "munder difflin tutorial", "munder difflin pro", "munder difflin setup", "scheduled agent automations", "munder difflin stapler"]
-tags: ["Guides", "Onboarding", "Getting Started", "Multi-Agent", "Local-First"]
+secondaryKeywords: ["getting started with munder difflin", "munder difflin tutorial", "munder difflin 0.6.0", "munder difflin pro", "munder difflin messages", "munder difflin temps", "munder difflin automations", "munder difflin webhooks", "munder difflin cloud office", "munder difflin teams"]
+tags: ["Guides", "Onboarding", "Getting Started", "Multi-Agent"]
+feature: team
 author:
   name: Chaitanya Giri
   initials: CG
+takeaways:
+  - title: "Everyone starts in Pro"
+    text: "Every install opens in the Pro view, and Free covers Pro features up to a monthly allowance of work tokens."
+    source: "In the app"
+  - title: "One box runs the office"
+    text: "Write a brief on Home, and your orchestrator hands the work to the right agent."
+    source: "In the app"
+  - title: "Webhooks keep one address"
+    text: "On Pro a webhook gets a permanent address, and calls made while your computer is off wait up to 7 days."
+    source: "In the app"
 faq:
   - q: "How long does it take to get Munder Difflin running?"
-    a: "About ten minutes if Claude Code, Codex or OpenCode is already installed and signed in: download, sign in, answer four setup steps. Allow the rest of the hour to hire a small team and set up your first automations."
-  - q: "Do I need an account to use Munder Difflin?"
-    a: "Yes, in 0.5.2. The first launch asks you to sign in with an email address in your browser, on the free plan as well. Pro then needs a licence key on top of that account."
-  - q: "What does Pro add over the free version?"
-    a: "The free version is the classic office. Pro adds a single window workspace with screens for the orchestrator, agents, agent rooms, tasks, inbox, automations, memory, capabilities and temps, plus the Stapler. It runs on one machine at a time and has a 14 day trial; the pricing page has the rest."
-  - q: "Can one Pro office mix Claude Code, Codex and OpenCode agents?"
-    a: "Yes. Each agent picks its own provider and model when you add it, and can have its own token cap. Claude Code and Codex use their own logins; OpenCode can use a provider key you save under Settings."
+    a: "Setup is a few short screens once you have an email address and one AI engine: sign in, name your workspace, pick a simulation, meet your orchestrator and answer the permission questions. The rest of the hour goes on a first job, a small team and the first work that starts without you."
+  - q: "Do I need Pro for this first hour?"
+    a: "No. Every install opens in the Pro view, and Free covers Pro features up to a monthly token allowance. The remote office from Claude, ChatGPT, Grok or Gemini and the cloud copy of memory need a Pro licence, and the Cloud Office needs Max or the Teams add on."
+  - q: "Which engines run on the free plan?"
+    a: "Claude Code, Codex, Antigravity, Grok, Qwen and Crush. On Free, an agent on another engine does not start yet, because the app cannot count its tokens. Pro and Max run every engine."
+  - q: "What is a temp?"
+    a: "A temp is a short lived agent started for one job. Your orchestrator or any lasting agent can start one, and a temp can answer inbound messages. It does the job, reports done and leaves, and a temp cannot start a temp."
   - q: "Does the office keep working when I close my laptop?"
-    a: "No. Agents, automations, Slack and webhooks all run on your machine, so they stop when the app closes or the laptop sleeps. A schedule missed while the laptop slept runs once when the app wakes; a weekly one only if that is within six hours of its slot."
-  - q: "Is the Stapler free?"
-    a: "No. The Stapler is Pro only, and it is off until you turn on **Show the stapler** on the Stapler screen."
+    a: "The office on your computer stops when the app closes or the laptop sleeps. On Pro, webhook calls made meanwhile wait up to 7 days. A Cloud Office, on Max or the Teams add on, keeps its agents, schedules and webhooks running while your computer sleeps."
+  - q: "Why did my agent's session clear itself?"
+    a: "In 0.6.0 a clear comes from a context rule you switched on, such as Clear on a switch of work, which starts off, from a Codex conversation file over 100 MB, or from your orchestrator, as a last resort when an agent's context stays near full. The agent writes its handoff first. A Sleeping agent is different: it wakes into the same conversation."
+startHere: true
+startOrder: 2
 ---
 
-Your first hour with [Munder Difflin](https://harnessmd.com/download) 0.5.2 goes like this. Download the app, install one coding CLI, sign in and name your orchestrator. Then activate Pro and set the office up to work without you: a mixed team of agents, a pull request reviewer, a Slack responder, a morning email brief and a content agent on a schedule.
+<div class="callout tldr"><span class="ic">TL;DR</span><p>Sign in, name your workspace and meet your orchestrator, then send it one real job from Home. Hire a small team, put one job on a schedule, and learn the Pro view. A Cloud Office on Max keeps working while your laptop sleeps, and Teams joins your team's offices.</p></div>
 
-The app screenshots below are the real 0.5.2 Pro app, with personal details blurred. The order follows a new user from the download page to a working office.
+Your first hour of Munder Difflin onboarding goes like this: sign in, give your orchestrator one real job, hire a small team, set up work that starts without you, then learn the Pro view, the Cloud Office and Teams. This guide follows the clock and matches [Munder Difflin 0.6.0](/blog/munder-difflin-0-6-0/).
 
-## Where do you download Munder Difflin?
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The free plan lets you use Pro features up to a monthly allowance of work tokens. Not installed yet? The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers the download, the engines and every fix.
 
-Download it from [harnessmd.com/download](https://harnessmd.com/download). You get there from **Download free** on [munderdiffl.in](https://munderdiffl.in/), or from **Download** in its top bar.
+<figure class="mg" data-scene="hour"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/hour.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A bus route map on white: one road runs left to right, bends round a hairpin past a pond and comes back, with eight stops on it. Each stop has a minute mark and a name: Minute 0, sign in; Minute 10, a first job; Minute 20, a small team; Minute 35, work that starts without you; Minute 45, temps and tokens; Minute 50, the Pro view; Minute 55, the Cloud Office; Minute 58, accounts and teams. A small yellow bus drives from stop to stop, the road turns blue behind it, and each stop lights up yellow as the bus arrives. The bus leans through the hairpin and leaves two skid marks."><figcaption>The first hour as a route: sign in, a first job, a small team, work that starts without you, temps and tokens, the Pro view, the Cloud Office, then accounts and teams. Tap a stop to send the bus there.</figcaption></figure>
 
-{% img "a1-landing" %}
+## Minute 0: what do you need, and how do you sign in?
 
-On 14 Sep 2026 the page listed version 0.5.2, published 9 Sep 2026, in three builds:
+You need the app, one AI engine and an email address. The app can install a missing engine for you later.
 
-* **macOS:** one build for Apple silicon and Intel, 246 MB.
-* **Windows:** x64 installer, 132 MB.
-* **Linux:** x86_64 AppImage, 175 MB.
+The first screen, **What we count**, says the app counts the tokens your agents use and anonymous app events, never your projects, your messages or your agents' work. Press **Continue**, then pick **On my own** at **How are you using Munder Difflin?**
 
-{% img "a3-download" %}
+1. Press **Open browser to sign in**; the browser does not open by itself. Sign in there and the screen moves on. If it does not, paste the code into **Code from the browser** and press **Use this code**.
+2. **Name your workspace**: a name, which also names its folder (move it later in Settings), and **Technical** or **Non-technical**, which sets how much raw detail the app shows.
+3. **Pick a simulation.** You can change it any time in Settings.
+4. **Meet your orchestrator**: pick its engine and answer **What do you want to call it?**
+5. **Allow what your agents need**. Each permission is optional.
+6. At **Your office is ready**, press **Open the workspace**.
 
-Open the file the usual way for your system: drag the app to Applications on a Mac, run the installer on Windows, or make the AppImage executable on Linux. [What changed in this version](https://harnessmd.com/download#whats-new) is written out on the download page.
+With a Pro key on your account, **Memory**, **AI tools** and **Webhooks** screens come before the last one, and **Pro setup** asks you to confirm this computer.
 
-## What do you need installed before the first launch?
+Every install opens in the Pro view: *Pro is the full office, and everyone starts here.* On Free, Profile shows how much of the month is left, and **Get PRO** under the logo opens the plans. Classic, the pixel office, is one click away on the switch in the title bar. The labels below are the Pro view's.
 
-You need at least one coding CLI on your path, signed in with your own subscription or key. Munder Difflin supports twelve; this guide uses Claude Code, Codex and OpenCode. The commands below come from each vendor's install docs, checked on 14 Sep 2026.
+A walkthrough opens on the first start: **Start the tour** or **Skip everything**. Its cards **What do you work on?** and **Pick your first agents** build a prompt for your orchestrator. Press **Put it in the box**, read it, then press **Send**. **Replay the walkthrough** is under Help.
 
-### Claude Code
+## Minute 10: how do you give your orchestrator a first job?
 
-```bash
-# macOS, Linux, WSL
-curl -fsSL https://claude.ai/install.sh | bash
-```
+Write a brief in the box on Home and send it to your orchestrator. On Home every agent sits at its desk, with one box underneath to message any of them. [Your orchestrator](/blog/munder-difflin-orchestrator/) is the agent that runs the office; you named it during setup.
 
-```powershell
-# Windows PowerShell
-irm https://claude.ai/install.ps1 | iex
-```
+<figure class="fig"><img src="/art/posters/messages.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing of the Messages window beside a small office: an agent works on a task in the thread while you reply from the message box."><figcaption>Messages: questions, replies and files in one thread.</figcaption></figure>
 
-Homebrew (`brew install --cask claude-code`) and WinGet (`winget install Anthropic.ClaudeCode`) work too. Run `claude` once in any folder and sign in with your Claude account.
+Leave **To** on your orchestrator, and it hands the work to the right agent. Pick another agent under **To**, and the message goes straight to that agent; your orchestrator is not told.
 
-### Codex
+Brief it like a capable new hire: the outcome, the folder, and what done looks like. A vague brief gets a vague job. Compare:
 
-```bash
-# macOS, Linux
-curl -fsSL https://chatgpt.com/codex/install.sh | sh
-# or, with Node installed
-npm install -g @openai/codex
-```
+* Weak: *"clean up my project"*
+* Better: *"In the folder notes, read last week's meeting notes. Write one page of the decisions and the open questions, with who owns each one. Do not change the notes."*
 
-Run `codex` and sign in with ChatGPT or an API key. Watch out for `npm install -g codex` without the `@openai/` scope: that is an unrelated package. [How to install Codex CLI](/blog/how-to-install-codex-cli/) covers Windows and updates, and the [Munder Difflin install guide](/blog/how-to-install-and-use-munder-difflin/) has the commands for all twelve CLIs.
+Your orchestrator turns the brief into cards on **Tasks**, hands them to agents, or starts a temp. Open an agent from the sidebar: **Terminal** shows it working live, and **IDE** opens an editor on its work.
 
-### OpenCode
+<figure class="mg" data-scene="brief"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/brief.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two notepads on white above a long toaster marked your orchestrator. The pad tagged Weak reads clean up my project; the pad tagged Better reads the outcome, the folder, what done looks like. A slip drops from the weak pad into the first slot, the toaster works, and one grey card with a question mark pops up, wobbles and keeps smoking a little. A slip drops from the better pad into the second slot, and three task cards pop up, hop apart and each one gets a tick in its box."><figcaption>A brief with the outcome, the folder and what done looks like turns into clear tasks. A vague one turns into a question. Tap a note to drop it again.</figcaption></figure>
 
-```bash
-# macOS, Linux
-curl -fsSL https://opencode.ai/install | bash
-# or
-npm install -g opencode-ai
-```
+### Where do you answer an agent in 0.6.0?
 
-On Windows, OpenCode's docs list `choco install opencode` and `scoop install opencode`. Start `opencode` and run `/connect` to choose a model provider.
+In its thread, which 0.6.0 improved on every plan. The thread is the agent's **Inbox** tab and its row in **Inbox**; on your orchestrator's screen the tab is **Messages**.
 
-With Node installed, npm can put all three on your machine in one command. For the screenshot we installed them into a throwaway folder, then checked each with `--version`:
+* **Questions in the box.** When an engine such as Claude Code or Codex asks something, a badge such as **1 question** or **Permission** appears in the message box. Pick your answer and press **Submit**.
+* **Replies that quote.** Each answer quotes the question it answers.
+* **Model and usage.** Change the model from the **Model** menu in the message box. Type **/** for the command menu; **Usage** is in it.
+* **The queue.** A message for a busy agent waits in its queue. **Edit** it before it sends, **Steer** it in now, or **Send now**.
+* **Pages, photos and videos** arrive as cards: **Show here**, or open them in your browser, photo viewer or video player.
 
-{% img "b1-terminal" %}
+A question about a task waits in **Inbox**, under **Ask me**, covered at minute 50.
 
-If you skip this step, the app has a fallback. When you start an agent whose CLI is missing, 0.5.2 installs it in that agent's own terminal, installing Node first if it has to, then relaunches the agent. You finish the CLI's sign in right there. **Settings, Prerequisites** shows the status of each tool, with a **Check now** button. For memory search you also want `uv` and MemPalace, covered under memory below.
+## Minute 20: how do you hire a small team?
 
-{% img "b2-prerequisites" %}
+Let your orchestrator add the agents, or press **Add an agent** yourself. The walkthrough's **Pick your first agents** has your orchestrator add up to three, and you can ask it for more at any time. It adds lasting agents while **Can add lasting agents on its own** is on, in its **Configuration** tab. That switch is on unless you turn it off, and each agent it adds is listed in your Inbox.
 
-## How do you sign in on the first launch?
+By hand, open **Agents** and press **Add an agent**. Fill in **Name**, **Role: what this agent owns** and **Goal: what done looks like, in one line**, choose a **Folder**, **Provider** and **Model**, and press **Add agent**.
 
-You sign in through your browser with an email address; 0.5.2 asks for an account even on the free plan. The first screen asks **How are you using Munder Difflin?** Pick **On my own**, or **With my team** if an admin sent you an invite code.
+Each agent can run on a different engine. Our view: put your best model on the hard work and a cheaper one on the chores. One split for day one:
 
-{% img "c1-entry" %}
+* a builder on **Claude Code**, doing the main work: a report, a page or a feature
+* a reviewer on **Codex**, reading every change the builder makes
+* a helper on a third engine such as Antigravity, for docs and tidying
 
-**On my own** leads to **Sign in to continue**, which opens your browser. If your browser does not come back to the app on its own, the screen lets you paste a code instead. New to Munder Difflin? The same sign in page on [harnessmd.com](https://harnessmd.com/signup) creates the account.
+On Free, Claude Code, Codex, Antigravity, Grok, Qwen and Crush run. An agent on another engine does not start yet, because the app cannot count its tokens; Pro and Max run every engine.
 
-{% img "c2-signin" %}
+Sign each engine in before you hire on it. An agent that still needs one shows **Sign in needed**: sign in in its Terminal tab, then press **Setup complete, start agent**. To cap one agent, set its **Token limit** under **Budget** in **Show details** on its screen.
 
-## How do you set up your workspace and orchestrator?
+<figure class="mg" data-scene="team"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/team.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three dotted outlines of office chairs stand in a row on white under a yellow button reading Add an agent, with the roles builder, reviewer and helper below them. A pointer presses the button three times; each press rolls in a chair, and an engine tag appears under it: on Claude Code, on Codex, on Antigravity. The third chair arrives still spinning. A sheet of paper leaves the builder's chair, crosses to the reviewer's chair, is read line by line, gets a tick and comes back. Then the helper's heap of papers squares itself into a neat stack."><figcaption>A first team of three: a builder on Claude Code, a reviewer on Codex that reads every change, and a helper on Antigravity for docs and tidying. Tap the builder to send another change for review.</figcaption></figure>
 
-Three short steps follow the sign in, and the header counts all four for you.
+## Minute 35: how do you set up work that starts without you?
 
-1. **Name your workspace.** A workspace name (HarnessAgents by default), a folder for the app's own files, and whether you are technical or non technical. That last answer only changes how much jargon the app shows.
-2. **Meet your orchestrator.** Name the one agent that runs the others, then pick its engine and model. Each engine shows **Installed**, **Installs on first start** or **Not installed**. On Claude Code the default model is Opus 4.8 with a 1M context window, which suits the job: the orchestrator does the planning and delegating.
-3. **Open the workspace.** A last card shows the orchestrator and your first agent, with **Open the workspace** at the bottom.
+With a schedule, a webhook or Slack. Schedules live in **Automations**; webhooks and Slack live in **Integrations**. Automations and webhooks come with Pro, and Free covers them while the month's allowance lasts.
 
-We call the orchestrator Michael in this guide. Call yours whatever you like.
+<figure class="fig"><img src="/art/posters/phoneline.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing at dusk: you rest on the sofa while, in your office, an agent at a webhook desk takes calls from apps and sends agents to work."><figcaption>Webhooks: GitHub, Linear, Telegram or your own code can start work.</figcaption></figure>
 
-{% img "c4-orchestrator" %}
+**A schedule** sends a message to an agent on a clock:
 
-{% img "c5-engines" %}
+1. Open **Automations**, press **New automation**, then **Schedule**.
+2. Fill in **Label**, then **When**: an **Interval**, from every 15 minutes to every 24 hours, or **Weekly**.
+3. Under **Sends to**, keep your orchestrator, or pick one agent, **everyone** or **A temp**.
+4. Write the **Message** the agent gets on every run.
+5. Turn the schedule's switch on, since a new one starts off, and press **Save**.
 
-## How do you get Pro?
+A good first one: every weekday morning, ask an agent to check something and write you three lines. Each run lands in **Inbox**. [Automations](/blog/munder-difflin-automations/) has the rest.
 
-When you open the workspace without a licence, the app shows **Go PRO on this machine**. You have three choices:
+<figure class="mg" data-scene="schedule"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/schedule.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A card on white titled Automations with a yellow New automation button; on the right, a horizon with an empty sky and an office chair. A pointer presses New automation, picks Schedule over Webhook endpoint, and four fields fill in: Label, morning check; When, Weekly rather than Interval; Sends to, an agent; Message, check something and write you three lines. The pointer leaves. A sun climbs over the horizon, the card fires by itself, and a paper slip flies to the chair and gets a tick. The pointer peeks back in to check, then leaves again."><figcaption>A schedule has four parts: a Label, When (an Interval or Weekly), Sends to, and the Message the agent gets every time it fires. Tap the card to fire it again.</figcaption></figure>
 
-* **Continue with the free version** takes you to the classic office, free, with everything local.
-* **Get PRO** opens checkout in your browser. Pro has a 14 day trial and runs on one machine at a time. Plans and prices are on the [pricing page](https://munderdiffl.in/#pricing).
-* **I have a licence key** opens **Enter your license key**. Paste the key from your console at app.harnessmd.com, press **Activate**, and it is bound to this machine.
+**A webhook** lets another app start work with one web call. Open **Integrations**, press **Add a webhook**, pick its type, choose **Which agent it goes to**, press **Add webhook**, then **Save**. On Pro it gets a permanent address that restarts never change, and calls made while your computer is off wait up to 7 days. On Free it uses a tunnel address that changes at least every 12 hours. [Webhooks](/blog/munder-difflin-webhooks/) covers GitHub, Zapier and a test call.
 
-{% img "c7-paywall" %}
+**Slack** lets people send work from Slack and get the answer in the same thread. Open **Integrations**, then **Slack** (in Classic, **Settings**, **Integrations**). Under **Setup: tokens and channel**, press **Copy manifest** and create the Slack app from it, then paste the tokens and the channel. Switch on **Slack line** and pick the agent under **Who answers**. The [Slack guide](/blog/connect-slack-to-munder-difflin/) covers the Slack side.
 
-A key that is already active on another machine is refused: release it in your console, then activate it again. After that the app rechecks the licence in the background, and you do nothing.
+<figure class="mg" data-scene="slack"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/slack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a card headed Integrations, then Slack app, with a Slack line switch, a box for Every channel the bot is in and an empty seat under Who answers; below it, three chat cards labelled a channel, another channel and a direct message. A pointer switches Slack line on and ticks the box, and an office chair rolls into the seat under Who answers. A string runs from each card to the chair. Each card posts a message, a note travels down its string to the chair, and a reply comes back and lands under that message as a thread."><figcaption>Under Integrations, then Slack app, switch on Slack line and choose the agent under Who answers. One bot hears every channel it is in, a direct message to it is always answered, and the reply comes back in the same thread. Tap a card to send a message.</figcaption></figure>
 
-{% img "c8-license" %}
+## Minute 45: what are temps, and how do you keep token use down?
 
-## What does a set up Pro office look like?
+A temp is an agent for one job. It gets an objective, does the work, reports done and leaves. Ask your orchestrator: *"Start a temp to rename every file in this folder to lower case."*
 
-A Pro office is one window. The sidebar lists the orchestrator and your agents, and has a screen each for **Agents**, **Tasks**, **Inbox**, **Automations**, **Memory**, **Capabilities**, **Stapler** and **Temps** (short lived agents the orchestrator starts for one job).
+* **Any lasting agent can start a temp**, not only the orchestrator. A temp cannot start a temp.
+* **A temp can answer inbound messages.** Wherever you pick who answers, the list offers **A temp** and **A temp, clone of** one of your agents.
+* **You set the limits** on the orchestrator's **Budget & breaker** tab: **Temps per agent**, from 0 to 4, and **Max temps at once**. **Temps**, in the sidebar, lists them.
 
-The **Agents** screen puts the orchestrator on top, with today's spend, the circuit breaker, open tasks and questions waiting on you. Below him, each agent has a card with its engine, model, current ticket and a live terminal preview.
+<figure class="mg" data-scene="temp"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/temp.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three office chairs stand on white over the words your lasting agents, beside the dotted outline of a folding chair. A message card reading one job waits at the top left, then flies across while a yellow folding chair slides in folded, half opens, snaps shut, then opens properly and gets a tag reading A temp. The message lands on its seat, a done card pops up and flies to the first office chair, and the folding chair folds flat and slides away. The three office chairs never move."><figcaption>A temp answers one message or does one job, reports done and leaves; your lasting agents keep their seats. Tap the message to send another.</figcaption></figure>
 
-You give work to the orchestrator in his terminal, the way you would brief a capable new hire: the outcome, the folder, and what done looks like. He turns it into tasks, hands them to agents and brings you only what needs your decision. How he decides is in [how the orchestrator routes work](/blog/how-the-god-orchestrator-works/).
+Tokens are the other limit. A full context is slow and uses up your plan's limits faster. Three rules under **Automations**, **Context** keep sessions small:
 
-{% img "d2-agents" %}
+* **Compact when context fills** is on from the start. It summarises a long session and carries the summary forward.
+* **Clear on a switch of work** starts off. Switched on, when an agent is woken for other work than it is on and its session is old enough, it writes its handoff to `handoff.md`, its context is cleared, and then it gets the new work.
+* **Clear when context fills** starts off too. Switched on, it discards a full context; nothing is summarised.
 
-## What can your office do in its first hour?
+Our view: leave compacting on, and try the switch rule once your agents move between unrelated jobs.
 
-Each of these six use cases takes a few minutes to set up.
+<figure class="mg" data-scene="tokens"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/tokens.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a tall glass on a coaster stands beside a card titled Context under Automations, with two rules: Compact when context fills, switched on, and Clear on a switch of work, switched off. A pill below the card reads Leave compacting on. Paper slips drop into the glass until the pile nears a dashed line. The first rule lights up, a press with a yellow knob swings over and pushes down, and the slips squash into one slip labelled summary. A few more slips land on top. Then the second rule switches on: the glass turns upside down and is shaken, the slips fall out, the summary clings on until a second shake, and the glass turns back. A yellow note labelled with the handoff file's name drops into the empty glass."><figcaption>Compact when context fills starts on and summarises a long session. Clear on a switch of work starts off; switched on, it clears the session and leaves a handoff file to carry the thread. Tap the glass to fill it again.</figcaption></figure>
 
-### Use case: a mixed team of agents
+Sleep saves resources too. Agents other than your orchestrator and temps sleep after 20 idle minutes; change that in **Settings**, **General**. A resting agent shows **Sleeping**. Send it a message or press **Wake**, and it carries on the same conversation.
 
-Different models are good at different work, so give each agent the engine that fits its job. In **Agents**, press **Add an agent**. Under **Providers**, pick the provider (Claude Code, Codex, OpenCode or any of the others) and the model. **Command** then shows the exact command that starts the agent. Last comes the **Token cap**, the session budget before a restart: **Workspace budget**, **200k**, **800k**, **2M** or **Other**. When an agent passes its cap, the circuit breaker steers it, then constrains it, and stops it only if Hard stop is on.
+## Minute 50: what does the Pro view add?
 
-One split to try: a Claude Code agent writing features, a Codex agent reviewing every diff, and an OpenCode agent on a cheaper model for docs and chores. OpenCode, Crush, Pi and Qwen read provider keys you save under **Settings, Agents & Models**; Claude Code and Codex use their own logins.
+One window with a sidebar, and a screen for each part of the office: **Home**, **Tasks**, **Inbox**, **Automations**, **Memory**, **Capabilities**, **Integrations** and **Stapler**. Under **Main Office**, **Agents** and **Temps** list who works here. The switch in the title bar moves between **Classic** and **PRO**.
 
-{% img "d3-add-agent" %}
+<figure class="mg" data-scene="sidebar"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/sidebar.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An app window on white with a switch in the title bar reading Classic and PRO, with PRO selected, and a sidebar of eight rows: Home, Tasks, Inbox, Automations, Memory, Capabilities, Integrations and Stapler. A yellow highlight walks down the rows, and as each one lights, its one line note writes itself into the pane beside it: the theme button opens Simulation; every card in the office; one conversation per agent; Scheduled, Context and Webhooks; Search or ask the whole office; what your agents can reach; connected apps, chat apps, webhooks and keys; a small window that floats above every app. When the highlight reaches Stapler, that row lifts off the sidebar and floats above it with a small shadow under it."><figcaption>The Pro view is one window with a sidebar of eight rows, one for each part of the office. Tap a row to see what it is for.</figcaption></figure>
 
-Sign each CLI in before you hire it. In the office we set up for these screenshots, the Codex account had no credits and the OpenCode key was invalid, so Angela and Oscar sat idle and Michael moved their tasks to Dwight, a Claude Code agent.
+{% img "pro-sidebar-060", "The Pro sidebar in Munder Difflin 0.6.0, with sample data: Home, Tasks, Inbox, Automations, Memory, Capabilities, Integrations and Stapler, then the Main Office and its agents. Pam's row reads Asked you: its question waits on you." %}
 
-Every agent also gets its own room: the live terminal on one side, and its goal, engine, capabilities and token cap on the other.
+On Home, the theme button opens **Simulation**, the looks your floor can take. *Simulations do not consume tokens.* **Create your own** makes a new one.
 
-{% img "d4-agent" %}
+**Tasks** is every card in the office, as a **Board**, a **List** or **Cards**. Start the day on the **Asks me** filter.
 
-### Use case: an agent that reviews new pull requests
+**Inbox** starts with **For you**: **Ask me**, then your orchestrator. **Your team** has one conversation per agent, **Everyone** holds **All routed messages**, and **Outside** has **Slack** and **Webhooks**. When an agent asks you something, the question waits in **Ask me**, and its row in the sidebar reads **Asked you**. Type a short answer and press **Answer**; it goes to the agent and unblocks the task.
 
-0.5.2 has no built in GitHub trigger, so use a schedule. In **Automations**, press **New automation**, then **Schedule**. Set the interval (15 minutes up to 24 hours), send it to your reviewer agent, and write the message: run `gh pr list` for the repo, review any pull request opened since the last sweep, and post the review as a comment. The agent needs the GitHub CLI signed in on your machine.
+{% img "ask-me-060", "Ask me at the top of the Inbox, under For you, in Munder Difflin 0.6.0 with sample data: one question waits with an answer box, Answer and Dismiss." %}
 
-Want reviews the moment a pull request opens? A GitHub Action can post to a Munder Difflin webhook instead; see the webhook use case below.
+<figure class="mg" data-scene="askme"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/askme.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a large card with an Ask me chip and the word Inbox shows a question as grey lines with a lilac question mark, an answer field with the hint Your answer. Short is fine, and an Answer button. Beside it, three smaller question cards wait in a column under the heading Questions waiting on a person. A short answer types itself into the field and Answer is pressed; the question mark turns into a mint tick. The card slides away, the next question card grows into its place, and the queue shuffles up; the last card arrives a little too fast and bumps the one ahead. The new question gets its short answer and its tick too."><figcaption>Ask me collects the questions waiting on a person. Type a short answer and press Answer; answering unblocks the task, and the card moves on. Tap the card to ask again.</figcaption></figure>
 
-{% img "e1-pr-sweep" %}
+**Automations** lists your schedules, context rules and webhooks, filtered by **Scheduled**, **Context** and **Webhooks**; each one's editor shows when it **Last fired**.
 
-### Use case: an agent that answers Slack
+**Memory** is what your agents remember. Its box, *Search or ask the whole office*, searches what every agent wrote down, so search before you brief. **Privacy and sync** holds the Pro cloud copy; [Office Memory](/blog/munder-difflin-office-memory/) explains it.
 
-Your team mentions the bot in a Slack channel, and an agent does the work and replies in the thread. The basics:
+**Capabilities** is what your agents can reach: MCP servers, skills and tools. **Marketplace** reads the public [HarnessMD/awesome-agent-capabilities](https://github.com/HarnessMD/awesome-agent-capabilities) list, **Installed** is what this computer has, and **Agent templates** are ready made agents. Some entries read **Listed, not reviewed by us**.
 
-1. Create a Slack app at api.slack.com/apps with the bot scopes `channels:history`, `groups:history`, `chat:write` and `files:read`, plus `channels:read` and `groups:read` so the app can list your channels. Install it and invite the bot to your channel.
-2. In **Settings, Connections**, choose **Who answers inbound messages**. The orchestrator is the recommended default.
-3. In the **Slack** card, paste the bot token, press **Test connection**, pick the channel, then press **Turn on**. The card starts on **Check for messages**, the recommended way in, which you can change under **Advanced**.
+**Integrations** holds connected apps, chat apps, webhooks, keys and **AI tools**; see [the integrations guide](/blog/munder-difflin-integrations/).
 
-The full walkthrough, with all three connection modes and the common failures, is [How to Connect Slack to Munder Difflin 0.5.2](/blog/connect-slack-to-munder-difflin/).
+**The Stapler** is a small window that floats above every app. On the **Stapler** screen, turn on **Show the stapler** and pick an agent under **Send captures to**. Its ring offers **Screenshot**, **Record message**, **Record meeting** and **Make invisible**, plus **Computer use**, which cannot be turned on yet. When you see a bug in any app, staple it instead of describing it. More in [the Stapler guide](/blog/munder-difflin-stapler/).
 
-{% img "h3-slack" %}
+<figure class="mg" data-scene="stapler"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/stapler.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a plain app window made of grey bars, with a setting above it reading Show the stapler and a chip reading an agent. The setting switches on and a round stapler button pops up and floats over the corner of the app window. A pointer clicks it and a ring of five actions opens around it: Computer use, greyed out and marked Coming soon, then Record message, Screenshot, Record meeting and Make invisible. Screenshot is picked, a crosshair drags a dashed box over part of the app, and the region lifts out as a capture. A note field reading your note slides in under it and a short line types itself in. The stapler's arm comes down and a staple joins the note to the capture, then the pair flies to the agent chip, which gets a tick. The ring opens again and stays."><figcaption>The Stapler floats above every app. Its ring offers Screenshot, Record message, Record meeting and Make invisible, plus Computer use, which cannot be turned on yet, and a capture goes to an agent with your note. Tap the stapler to open the ring.</figcaption></figure>
 
-### Use case: a morning email and calendar brief
+Your orchestrator's screen, the top card on **Agents**, has **Budget & breaker**: a **Spend cap (USD)** across every agent and temp, and a **Breaker** that watches every agent for loops, error storms and runaway spend. Our view: set a cap before you leave agents running overnight.
 
-Claude Code has Gmail and Google Calendar connectors. Add them once at [claude.ai/customize/connectors](https://claude.ai/customize/connectors), and every Claude Code session signed in with that claude.ai subscription can use them, which includes your Claude Code agents in Munder Difflin. [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp) note that connectors do not load when an API key is the active login, and `/mcp` in the agent's terminal shows whether they are there.
+### How do you reach your office from Claude, ChatGPT, Grok or Gemini?
 
-Then schedule the brief. **New automation, Schedule**, set **When** to **Weekly**, pick Monday to Friday at 08:30, send it to a Claude Code agent, and write: "Use the Gmail and Google Calendar connectors to summarise unread email and today's meetings. Write it to `brief.md`." Weekly times use your computer's local clock.
+Add one MCP address as a custom connector in your AI app and sign in with your Munder Difflin account. This remote office needs a Pro licence, on trial or paid, your own or your team's; the free allowance does not cover it.
 
-{% img "e2-morning-brief" %}
+<figure class="fig"><img src="/art/posters/remote.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing of a house where your laptop keeps working at a desk, its notes rising to a cloud memory above the roof that an AI chat can reach."><figcaption>Your private cloud memory, open to your AI chat.</figcaption></figure>
 
-{% img "e7-connectors" %}
+Your AI can then search what your office knows: your computer answers while it is on, and your cloud copy answers once you turn it on under **Memory**, **Privacy and sync**. In **Integrations**, **AI tools**, **What AI tools may do** starts on **Search only**; pick **Search and hand off work** to let it hand tasks to your agents. The [MCP guide](/blog/connect-munder-difflin-to-ai-with-mcp/) has the address and the steps for each app.
 
-### Use case: a content agent that publishes on a schedule
+## Minute 55: how does the Cloud Office keep work going while you sleep?
 
-This blog runs this way. An agent takes the next topic from a backlog every few hours, researches and writes a post, runs its checks, and opens a pull request that a person merges. For your own version, schedule a message to the orchestrator every 6 hours: "Write one blog post from the backlog, run the checks, open a pull request." Keep the human merge; it is where mistakes get caught.
+A Cloud Office is a second office on our servers, with its own orchestrator and 2 vCPU, 4 GB memory and 100 GB disk. Its agents, schedules and webhooks keep working while your computer sleeps; the office on your computer stops when the app closes or the laptop sleeps. It comes with Max, and on Teams it is an add on for some or all seats. The [pricing page](https://munderdiffl.in/pricing.html) lists the plans.
 
-Every automation sits in one list, with filters for **Scheduled**, **Context** and **Webhooks**, and a **History** of what fired. The list starts with an **Hourly ops standup** that pings the orchestrator every hour (on by default, switched off in this screenshot), and context rules that compact or clear an agent's terminal when its context fills. Turn off the standup if you do not want those tokens spent.
+To set one up, open the You menu at the foot of the sidebar and choose **See Cloud Office**; on Pro without Max, the sidebar offers **Rent a Cloud Office** instead. Pick its engine under **Choose what its orchestrator runs on** and press **Create my Cloud Office**. At **Your Cloud Office is ready.**, press **Next: sign in** and sign in to that engine with your own plan. The two offices write to each other by mail. The [Cloud Office guide](/blog/munder-difflin-cloud-office/) has every step.
 
-{% img "e4-automations" %}
+<figure class="mg" data-scene="cloud"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/cloud.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white laptop on the left closes its lid and a small lilac moon rises over it. On the right a sky blue cloud holds a mint card reading Cloud Office, where three yellow dots keep blinking as its agents work. A yellow arrow reading Mail both ways runs between them. Tapping the cloud shows soft white tags: Its own orchestrator, 2 vCPU, 4 GB memory, 100 GB disk and On Max."><figcaption>Its agents work while your computer sleeps, and a Cloud Office is part of the Max plan. Tap the cloud to see what it holds.</figcaption></figure>
 
-### Use case: run a smoke test when a deploy finishes (webhooks)
+### How do you move an agent to the Cloud Office?
 
-Webhooks let any tool that can send an HTTP request start work. In **Automations**, choose **New automation, Webhook endpoint**. The endpoint gets a public address once the webhook server is running and the tunnel picks it up. Each endpoint also has:
+Use **Run in**, or drag it, then confirm in the sheet. Nothing moves until you do. With an agent called Writer:
 
-* **Secret:** senders send it in the `x-md-webhook-secret` header, and **Regenerate** revokes every sender at once.
-* **Gate:** the default, strict, asks you before anything reaches the workspace.
-* **Prompt sent with every request:** a standing instruction that rides ahead of the caller's own text. The screenshot shows a support desk example; for deploys, try "Run the smoke test and report what fails. Never deploy."
-* **A security warning switch:** it adds a short note that the message is data, not instructions.
-* **Payload schema:** a request whose body does not match is refused.
+1. Right click Writer under your **Main Office** and choose **Run in**, then **Cloud Office**. Or drag its row onto the **Cloud Office** section, which reads **Drop to run Writer in Cloud Office**.
+2. The sheet, **Run Writer in the Cloud Office**, says: *Writer stops in your Main Office and starts in your Cloud Office. Its folder and files here are not touched.*
+3. Read **Comes with Writer**: memory, skills and settings, copied now by the app, and work that is pushed. Then **Does not come**: the open conversation, keys, mail and tasks. Work that is not pushed stays here: *Push first to bring them.*
+4. Keep **Stop Writer in your Main Office** ticked to move it. Untick it to run a second copy there and keep this one going.
+5. Press **Move**, or **Copy and start** with the tick off. **Cancel** leaves Writer where it is.
 
-The sender posts JSON with a `message` field and the secret in the `x-md-webhook-secret` header:
+The way back: drag Writer's Cloud Office row onto the **Main Office**, which reads **Drop to bring Writer back to the Main Office**. The sheet reads **Run Writer in the Main Office**, and Writer knows here what it learned there.
 
-```bash
-curl -X POST "$MD_WEBHOOK_URL" \
-  -H "x-md-webhook-secret: $MD_WEBHOOK_SECRET" \
-  -H "content-type: application/json" \
-  -d '{"message":"Deploy finished, run the smoke test","title":"deploy"}'
-```
+{% img "shot-move-060", "The real screens in Munder Difflin 0.6.0, from a sample office: the Cloud Office lit up under a dragged row, and the Run in sheet the drop opens. The sample agent there is Pam; the folder and the repository are made up." %}
 
-With the default strict gate, the request waits in **Inbox, Outside** until you approve it, and only then does the orchestrator get a task card. For an unattended smoke test, set the gate to **allow all**. Two limits to know: new endpoints start switched off, and the tunnel URL changes every time the app restarts, so update the sender after a restart.
+<figure class="mg" data-scene="move"><img src="/blog/assets/media/your-first-hour-with-munder-difflin/move.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A soft white sidebar shows two sections headed MAIN OFFICE and CLOUD OFFICE, with agent rows marked by lilac and sky dots. Under an ink pointer, the row reading Writer lifts out of the Main Office and its place fades. As it reaches the Cloud Office, the whole section turns soft yellow with a yellow outline and the line Drop to run Writer in Cloud Office. On the drop a white sheet slides in titled Run Writer in the Cloud Office, with a yellow tick reading Stop Writer in your Main Office, a group Comes with Writer listing Memory, skills and settings, a group Does not come listing The open conversation, Keys and Mail and tasks, and two buttons, Cancel and a yellow Move. Tapping the scene plays the way back: the Main Office lights up with Drop to bring Writer back to the Main Office, and the sheet title reads Run Writer in the Main Office."><figcaption>The drop opens the Run in sheet, and nothing moves until you press Move. Munder Difflin 0.6.0. Tap the scene to play the way back.</figcaption></figure>
 
-{% img "e5-webhook" %}
+## Minute 58: what about accounts and teams?
 
-## Which Pro features should you learn next?
+On Teams, every seat gets Pro, and your team's offices talk to each other. Teammates join with an invite code from the admin.
 
-Learn the screens you will open every day: tasks, inbox, memory and capabilities. Then add the voice features and the Stapler.
+<figure class="fig"><img src="/art/posters/teams.webp" width="2200" height="1000" loading="lazy" decoding="async" alt="Pixel drawing of three laptops on a desk, each running its own office, passing messages to each other while their owners relax on a beach."><figcaption>Teams: agents pass work between offices.</figcaption></figure>
 
-### Feature: Tasks board
+On a new install, pick **With my team** at **How are you using Munder Difflin?**, sign in, and type the code under **Invite code**. On an install already in use, choose **Switch to Teams** in the profile menu; with no code yet, **Generate invite code** opens a page in your browser. Your Pro plan keeps running until you cancel it on your account page.
 
-**Tasks** shows every card in the office as a board, a list or cards, with filters for **Asks me**, **Unassigned** and **Archived**, plus search. **New task** opens the orchestrator's dispatch box so work still goes through him. If you drag cards between columns, the moves wait as proposals until you press **Send to Michael**.
+The gear on the **Team** row opens **Team settings**. Under **What teammates can do**, **Talk with me** keeps messages both ways while a request for work waits in **Requests** for your yes; **Ask for work** lets their requests start work here without asking. **Who answers teammates** picks the agent that takes their messages. The [Teams guide](/blog/munder-difflin-teams/) has the rest.
 
-{% img "f1-tasks" %}
+## What trips people up in the first hour?
 
-### Feature: Inbox
+Seven things, all normal.
 
-**Inbox** puts every conversation in one place. **For you** holds the questions waiting on you and the orchestrator's messages. **Your team** has a row per agent, and **Everyone** shows all routed messages. **Outside** collects Slack threads and webhook requests, and held webhook requests are approved or rejected right there.
+1. **The plans screen.** On Free it opens by itself only when the Pro view is closed to you, such as once the month's allowance is used. **Continue with the free version** carries on in Classic.
+2. **The sign in browser does not open by itself.** Press the button. If the screen does not move on, paste the code.
+3. **An engine is not installed.** The agent's screen says so and offers **Install**. Then sign in and start the agent.
+4. **An agent on Free will not start.** Its engine is one the app cannot count tokens for yet; use Claude Code, Codex, Antigravity, Grok, Qwen or Crush.
+5. **An agent reads Looping.** The circuit breaker steers an agent that repeats itself or spends fast. That is the app working, not a crash.
+6. **An agent reads Sleeping.** Send it a message or press **Wake**; it keeps its conversation.
+7. **Agents ask before each tool call.** That is **Auto mode** off. Switch it on in the orchestrator's **Budget & breaker** tab, and they ask only when blocked. It applies when an agent next starts.
 
-{% img "f2-inbox" %}
+## What should you do after the first hour?
 
-### Feature: Memory search
+Add one seat at a time. A reviewer first, then one scheduled job, then a scout. [Every agent on our own floor](/blog/ai-agent-use-cases-our-office/) has starter messages for four seats. [How the orchestrator routes work](/blog/how-the-god-orchestrator-works/) explains what your orchestrator does with your briefs, and [build your personal AGI](/blog/build-your-personal-agi-on-your-computer/) turns the office into something that briefs you each morning.
 
-**Memory** searches every agent's notes at once. Type a query, and results come back in three groups, **Tickets**, **Agents** and **Memories**, which you can narrow with **Whose memory** and **Kind**. Each ticket links to the agents and notes connected to it, and you can send selected results to an agent. Exact text search works out of the box. Search by meaning needs `uv` and MemPalace (`uv tool install mempalace`); **Search across memory** under **Settings, Memory & Knowledge** is on by default.
+Each 0.6.0 feature has its own guide: [the orchestrator](/blog/munder-difflin-orchestrator/), [automations](/blog/munder-difflin-automations/), [webhooks](/blog/munder-difflin-webhooks/), [Office Memory](/blog/munder-difflin-office-memory/), [the Stapler](/blog/munder-difflin-stapler/), [integrations](/blog/munder-difflin-integrations/), [the Cloud Office](/blog/munder-difflin-cloud-office/) and [Teams](/blog/munder-difflin-teams/).
 
-{% img "f4-memory" %}
-
-### Feature: Capabilities, MCP servers and skills
-
-**Capabilities** is a marketplace we curate and check against each release: skills, MCP servers, plugins and engines. **Install** puts a skill in place for your Claude Code agents. Plugins install from inside a Claude Code session: press **Copy command** and paste it into the agent's terminal. An MCP server can be turned on for the whole workspace or limited with **Choose agents**. **Who has what** shows which agent holds which capability, and **Grant a role bundle** sets an agent up in one go, with eleven role bundles to choose from. MCP servers reach Claude Code agents only.
-
-{% img "f5-capabilities" %}
-
-### Feature: Talk and dictation
-
-**Talk** is a live voice conversation with the orchestrator on OpenAI's Realtime API. Save an OpenAI API key under **Settings, Voice**, then press **Talk** on the orchestrator's screen. OpenAI bills the voice usage to your key, and the session disconnects after 3 idle minutes by default.
-
-**Free Flow** is dictation on Groq's Whisper. It is on by default in the same Voice settings; save a Groq API key and pick a model, then click the mic above Send, or hold Option while you look at an agent's terminal.
-
-{% img "f8-voice" %}
-
-### Feature: Stapler
-
-The **Stapler** is a small floating window that stays above every app, full screen ones included, and sends things to the orchestrator from anywhere. Turn on **Show the stapler** in the Stapler screen, then click it:
-
-* **Screenshot:** drag a box, add a note ("What should Michael do with this?"), send. The first capture makes macOS ask for screen recording permission.
-* **Record message:** speak, read the transcript, send.
-* **Record meeting:** records your microphone and writes a transcript you can send from **Meeting transcripts**.
-* **Leave invisible:** hides the Stapler from screen sharing.
-
-Recording needs the Groq key: until one is saved, **Record message** and **Record meeting** stay greyed out on the ring. Under **Actions, Send captures to**, you can point captures at any agent instead of the orchestrator.
-
-{% img "g1-stapler" %}
-
-{% img "g3-ring" %}
-
-## What should you change on day one?
-
-Check four defaults before you leave the office alone. Setup turns them on or off for you:
-
-* **Auto mode is on.** Agents act without stopping to ask permission. That is what lets them work unattended, and it is also why they belong in folders you are happy for them to change. The switch is **Auto mode** in the orchestrator's **Budget & breaker** tab.
-* **The orchestrator cannot start agents on his own** until you turn on **Can start agents on its own** in his **Configuration** tab. Turn it on if you want temps.
-* **The Hourly ops standup is on.** Keep it if you like the check ins; otherwise switch it off in Automations.
-* **New Claude Code agents default to Fable 5.** The orchestrator starts on Opus 4.8. As of September 2026, [Fable runs on usage credits](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan) on Claude Pro; on Max it can use up to half of your weekly limit at no extra cost, then usage credits. Pick another default under **Settings, Agents & Models** if you run many agents.
-
-That is the hour: download, one CLI, sign in, Pro, a mixed team, and five jobs that keep running while you do something else. Once it runs, [build your personal AGI](/blog/build-your-personal-agi-on-your-computer/) turns that office into a team that briefs you, sweeps pull requests, remembers you and answers from Slack. [Download Munder Difflin](https://harnessmd.com/download), and if the hour earns it, [a GitHub star](https://github.com/chaitanyagiri/munder-difflin) helps other people find it.
+<link rel="stylesheet" href="/blog/assets/media/your-first-hour-with-munder-difflin/motion.css"><script defer src="/blog/assets/media/your-first-hour-with-munder-difflin/motion.js"></script>

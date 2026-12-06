@@ -3,6 +3,9 @@ import { DateTime } from "luxon";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import { readFileSync } from "node:fs";
+import theme from "./src/_data/theme.js";
+import { corkPost, useCaseAfter } from "./lib/corkboard.js";
+import corkData from "./src/_data/corkboard.js";
 
 // The blog is always served under this path on munderdiffl.in. We prefix links
 // explicitly (via the `u` filter) instead of Eleventy's pathPrefix, whose HTML
@@ -73,6 +76,35 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date)
   );
 
+  // "Start here" on the blog index: the guides marked `startHere: true`, in
+  // `startOrder`. The index adds the newest posts after them. Pillars keep
+  // `pinned` for topic pages; it no longer puts them in Start here.
+  eleventyConfig.addCollection("startHere", (api) =>
+    api
+      .getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft && p.data.startHere)
+      .sort((a, b) => (a.data.startOrder ?? 99) - (b.data.startOrder ?? 99) || b.date - a.date)
+  );
+
+  // Every other post, newest first: the newest few join Start here and the
+  // rest fill the index grid, pillars included.
+  eleventyConfig.addCollection("notStartHere", (api) =>
+    api
+      .getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft && !p.data.startHere)
+      .sort((a, b) => b.date - a.date)
+  );
+
+  // Featured posts for the blog home hero, newest first. Opt a post in with
+  // `featured: true` in its frontmatter; the newest one leads the hero.
+  eleventyConfig.addCollection("featured", (api) =>
+    api
+      .getFilteredByGlob("src/posts/*.md")
+      .filter((p) => !p.data.draft && p.data.featured)
+      // `featuredLead: true` keeps a post at the front of the board (the 0.6.0 launch post, founder 2 Dec 2026)
+      .sort((a, b) => (b.data.featuredLead ? 1 : 0) - (a.data.featuredLead ? 1 : 0) || b.date - a.date)
+  );
+
   // Topic clusters (categories) — derived from each post's `category` field.
   eleventyConfig.addCollection("categories", (api) => {
     const map = {};
@@ -124,6 +156,14 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("htmlDate", (d) =>
     DateTime.fromJSDate(d, { zone: "utc" }).toFormat("yyyy-LL-dd")
+  );
+  // Newest publish or update date across posts. The sitemap uses it for the
+  // home page lastmod so a rebuild on a later day does not change the file.
+  eleventyConfig.addFilter("newestPostDate", (posts) =>
+    (posts || []).reduce((max, p) => {
+      const d = new Date(p.data.updated || p.date);
+      return d > max ? d : max;
+    }, new Date(0))
   );
 
   // Reading time from rendered HTML / raw content (~225 wpm).
@@ -183,6 +223,8 @@ export default function (eleventyConfig) {
   // tinted by the post's topic — never a broken <img>.
   const renderFigure = (entry, category, extraClass = "", caption = "") => {
     if (!entry) return "";
+    // Corkboard ships no empty slots: a figure that is not ready is left out.
+    if (theme.corkboard && entry.status !== "ready") return "";
     const cat = slugify(category || "notes");
     const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
     if (entry.status === "ready") {
@@ -221,9 +263,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("youtube", (id, title = "Watch on YouTube") => {
     const safeTitle = String(title).replace(/"/g, "&quot;");
     if (!id || String(id).startsWith("TODO")) {
+      if (theme.corkboard) return "";
       return `<div class="yt yt-placeholder" role="img" aria-label="Video coming soon: ${safeTitle}">
   <div class="ph-art"><span class="yt-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ph-note">video on its way</span><span class="yt-ph-title">${safeTitle}</span></div>
 </div>`;
+    }
+    if (!/^[A-Za-z0-9_-]{11}$/.test(String(id))) {
+      throw new Error(`youtube shortcode: "${id}" is not an 11 character YouTube video id`);
     }
     return `<div class="yt" data-yt="${id}" data-title="${safeTitle}">
   <button type="button" class="yt-load" aria-label="Play video: ${safeTitle}">
@@ -256,6 +302,77 @@ export default function (eleventyConfig) {
       height: isPng ? png.readUInt32BE(20) : 0,
     };
   });
+
+
+  // ---- corkboard theme helpers ----
+
+  // Split a rendered post body into the board's sections (see lib/corkboard.js).
+  // Pure function of the HTML, so the same post always lays out the same way.
+  eleventyConfig.addFilter("corkPost", (html) => corkPost(html));
+  eleventyConfig.addFilter("useCaseAfter", (n) => useCaseAfter(n));
+
+  // The hero as the board draws it: eager, with its real width and height.
+  // Cards ask for it thousands of times a build, so each slug is read once.
+  const heroCache = new Map();
+  eleventyConfig.addFilter("heroInfo", (slug) => {
+    if (!heroCache.has(slug)) heroCache.set(slug, readHero(slug));
+    return heroCache.get(slug);
+  });
+  const readHero = (slug) => {
+    const hero = media[slug]?.hero;
+    if (hero?.status !== "ready" || !hero.file) return false;
+    let width = 1600, height = 900;
+    try {
+      const png = readFileSync(`src/${hero.file}`);
+      if (png.toString("ascii", 12, 16) === "IHDR") {
+        width = png.readUInt32BE(16);
+        height = png.readUInt32BE(20);
+      }
+    } catch {}
+    return { src: `${BASE}/${hero.file}`, alt: hero.alt || "", width, height };
+  };
+
+  // "19 Nov 2026", the board's date style.
+  eleventyConfig.addFilter("cbDate", (d) =>
+    DateTime.fromJSDate(d instanceof Date ? d : new Date(d), { zone: "utc" }).toFormat("d LLL yyyy")
+  );
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+
+  // Section hosts: the post's `hosts: [oscar, pam]` when every name is in the
+  // cast, otherwise the whole cast in its rotation order.
+  eleventyConfig.addFilter("castHosts", (hosts) => {
+    const all = corkData.cast;
+    const list = (Array.isArray(hosts) ? hosts : hosts ? [hosts] : [])
+      .map((h) => all.find((c) => c.key === String(h).toLowerCase().trim()))
+      .filter(Boolean);
+    if (!list.length) return all;
+    return list.map((c, i) => ({ ...c, hc: corkData.tints[i % corkData.tints.length] }));
+  });
+
+  // A topic's display name: its posts' categoryLabel ("Use Cases", not "use-cases").
+  eleventyConfig.addFilter("catLabel", (c) =>
+    (c && c.posts && c.posts[0] && c.posts[0].data.categoryLabel) || (c && c.name) || ""
+  );
+
+  // Breadcrumb label: the part of a title before its colon, when there is one.
+  eleventyConfig.addFilter("shortTitle", (t) => {
+    const s = String(t || "").trim();
+    const i = s.indexOf(":");
+    return i >= 6 ? s.slice(0, i).trim() : s;
+  });
+
+  // Corkboard only shows each tag once: the category chip already covers a
+  // tag with the same name.
+  eleventyConfig.addFilter("tagsExcept", (tags, category) =>
+    (tags || []).filter((t) => slugify(t) !== slugify(category || ""))
+  );
+
+  // The index board: Start here guides first (in startOrder), then every other
+  // post newest first, minus the featured one shown above the board.
+  eleventyConfig.addFilter("boardPosts", (startHere, rest, featuredUrl) => [
+    ...(startHere || []).filter((p) => p.url !== featuredUrl),
+    ...(rest || []).filter((p) => p.url !== featuredUrl),
+  ]);
 
   // ---- config ----
   return {

@@ -1,0 +1,181 @@
+{#- Corkboard post body. Included by post.njk inside its content block, so the
+    head (JSON-LD, Open Graph, canonical) stays exactly as post.njk and base.njk
+    write it. The post's own text is untouched: lib/corkboard.js only cuts the
+    rendered body at its H2s and lifts the first TL;DR into the yellow band. -#}
+{%- set ck = content | corkPost -%}
+{%- set catSlug = (category | slug) if category else "notes" -%}
+{%- set chipCls = corkboard.chipClass[catSlug] or "c-plain" -%}
+{%- set topicUrl = ('/topics/' + catSlug + '/') | u -%}
+{%- set hero = page.fileSlug | heroInfo -%}
+{%- set hostsL = hosts | castHosts -%}
+{%- set nSec = ck.sections.length -%}
+{%- set ucAt = nSec | useCaseAfter -%}
+{%- set hasFaq = faq and faq.length -%}
+{%- set faqId = "more-questions" if ("faq" in ck.ids) else "faq" -%}
+{%- set faqTitle = "More questions" if ("faq" in ck.ids) else "FAQ" -%}
+{%- set extraTags = tags | tagsExcept(category) -%}
+{%- set toc = [] -%}
+{%- for s in ck.sections %}{% set _n = toc.push({ id: s.id, title: s.title }) %}{% endfor -%}
+{%- if hasFaq %}{% set _n = toc.push({ id: faqId, title: faqTitle }) %}{% endif -%}
+{%- if ck.sources %}{% set _n = toc.push({ id: ck.sources.id, title: ck.sources.title }) %}{% endif -%}
+{%- set walkBase = '/assets/corkboard/cast/kevin-walk-' -%}
+{%- set svgDown = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg>' -%}
+{%- set svgPlus = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>' -%}
+
+{%- macro host(list, i) -%}
+{%- set h = list[i % list.length] -%}
+<span class="who"><span class="pf" style="--hc:{{ h.hc }}"><img class="px" src="{{ ('/assets/corkboard/cast/' + h.key + '.png') | u }}" width="36" height="56" alt="" loading="lazy" decoding="async"></span>{{ h.name }}</span>
+{%- endmacro -%}
+
+<article class="post t-{{ catSlug }}" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.origin }}/">Home</a></li>
+        <li><a href="{{ '/' | u }}">Blog</a></li>
+        <li><a href="{{ topicUrl }}">{{ categoryLabel or category or "Notes" }}</a></li>
+        <li aria-current="page">{{ title | shortTitle }}</li>
+      </ol>
+    </nav>
+    <h1 id="post-title"{% if title.length > 72 %} class="long"{% endif %}>{{ title }}</h1>
+    {% if description %}<p class="dek">{{ description }}</p>{% endif %}
+    <div class="byline">
+      <span class="av" aria-hidden="true">{{ (author.initials if author and author.initials else "MD") }}</span>
+      <span>By <strong>{{ (author.name if author else site.author.name) }}</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="{{ page.date | htmlDate }}">{{ page.date | cbDate }}</time></span>
+      {%- if updated %}
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="{{ updated | htmlDate }}">{{ updated | cbDate }}</time></span>
+      {%- endif %}
+      <span class="sep" aria-hidden="true"></span>
+      <span>{{ content | readingTime }} min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip {{ chipCls }}" href="{{ topicUrl }}">{{ categoryLabel or category or "Notes" }}</a>
+      {%- for t in extraTags %}
+      <a class="chip c-plain" href="{{ ('/tags/' + (t | slug) + '/') | u }}">{{ t }}</a>
+      {%- endfor %}
+    </div>
+  </header>
+
+  {%- if ck.tldr or takeaways %}
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in{% if ck.tldr and takeaways %} two{% endif %}">
+      {%- if ck.tldr %}
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a{% if (ck.tldr | striptags | length) > 360 %} long{% endif %}">{{ ck.tldr | safe }}</div>
+        {%- if checked %}
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Checked <time datetime="{{ checked | htmlDate }}">{{ checked | cbDate }}</time></p>
+        {%- elif updated %}
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="{{ updated | htmlDate }}">{{ updated | cbDate }}</time></p>
+        {%- else %}
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="{{ page.date | htmlDate }}">{{ page.date | cbDate }}</time></p>
+        {%- endif %}
+      </div>
+      {%- endif %}
+      {%- if takeaways %}
+      <div>
+        <p class="tk-title"><span class="lbl">Key takeaways</span></p>
+        <ul class="tk">
+          {%- for k in takeaways %}
+          {%- set h = hostsL[loop.index0 % hostsL.length] %}
+          <li class="ecard{{ ['', ' w', ' p', ''][loop.index0 % 4] }}"><div class="top">{% if k.source %}<span class="st"><span class="dot" aria-hidden="true"></span>{{ k.source }}</span>{% else %}<span></span>{% endif %}<img class="px" src="{{ ('/assets/corkboard/cast/' + h.key + '.png') | u }}" width="27" height="42" alt=""></div><div><b>{{ k.title }}</b>{% if k.text %}<span class="s">{{ k.text }}</span>{% endif %}</div></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <div class="layout{% if not toc.length %} no-rail{% endif %}">
+    {%- if toc.length %}
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          {%- for t in toc %}
+          <li><a href="#{{ t.id }}">{{ t.title }}</a></li>
+          {%- endfor %}
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="{{ (walkBase + '0.png') | u }}" data-frames="{{ (walkBase + '0.png') | u }} {{ (walkBase + '1.png') | u }} {{ (walkBase + '0.png') | u }} {{ (walkBase + '2.png') | u }}" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+    {%- endif %}
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        {%- if toc.length %}
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>{{ toc.length }} part{{ "s" if toc.length != 1 }} {{ svgDown | safe }}</span></summary>
+          <ol>
+            {%- for t in toc %}
+            <li><a href="#{{ t.id }}">{{ t.title }}</a></li>
+            {%- endfor %}
+          </ol>
+        </details>
+        {%- endif %}
+
+        {%- if hero %}
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="{{ hero.src }}" width="{{ hero.width }}" height="{{ hero.height }}" fetchpriority="high" decoding="async" alt="{{ hero.alt }}">
+          </figure>
+        </div>
+        {%- endif %}
+
+        {{ ck.intro | safe }}
+        {%- if ucAt == 0 %}
+        {% include "corkboard/usecase.njk" %}
+        {%- endif %}
+
+        {%- for s in ck.sections %}
+        <section class="sec{% if s.kind %} {{ s.kind }}{% endif %}" aria-labelledby="{{ s.id }}">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ loop.index | pad2 }}</i>{% if s.kind == "sources" %}<span>Sources</span><span class="mid">&middot;</span>{% endif %}{{ host(hostsL, loop.index0) }}</p>
+          {{ s.html | safe }}
+          {%- if loop.index == ucAt %}
+          {% include "corkboard/usecase.njk" %}
+          {%- endif %}
+        </section>
+        {%- endfor %}
+
+        {%- if hasFaq %}
+        <section class="sec faq" aria-labelledby="{{ faqId }}">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ (nSec + 1) | pad2 }}</i><span>FAQ</span><span class="mid">&middot;</span>{{ host(hostsL, nSec) }}</p>
+          <h2 id="{{ faqId }}">{{ faqTitle }}</h2>
+          {%- for item in faq %}
+          <details{% if loop.first %} open{% endif %}><summary>{{ item.q }}<span class="pm" aria-hidden="true">{{ svgPlus | safe }}</span></summary><p>{{ item.a }}</p></details>
+          {%- endfor %}
+        </section>
+        {%- endif %}
+
+        {%- if ck.sources %}
+        {%- set sn = nSec + (2 if hasFaq else 1) %}
+        <section class="sec sources" aria-labelledby="{{ ck.sources.id }}">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ sn | pad2 }}</i><span>Sources</span><span class="mid">&middot;</span>{{ host(hostsL, sn - 1) }}</p>
+          {{ ck.sources.html | safe }}
+        </section>
+        {%- endif %}
+
+        <p class="filed"><span>Filed under</span><a class="chip {{ chipCls }}" href="{{ topicUrl }}">{{ categoryLabel or category or "Notes" }}</a>{% for t in extraTags %}<a class="chip c-plain" href="{{ ('/tags/' + (t | slug) + '/') | u }}">{{ t }}</a>{% endfor %}</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+{%- set related = collections.posts | relatedPosts(page.url, category, 3) %}
+{%- if related.length %}
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in {{ categoryLabel or category or "Notes" }}</h2>
+  <div class="rel-grid">
+    {%- set board = "related" %}
+    {%- for p in related %}{% include "corkboard/card.njk" %}{% endfor %}
+  </div>
+</section>
+{%- endif %}

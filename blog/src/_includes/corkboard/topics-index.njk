@@ -1,0 +1,37 @@
+{#- Every topic as a card, then every tag as a chip. -#}
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li><a href="{{ '/' | u }}">Blog</a></li><li aria-current="page">Topics</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Browse by cluster</p>
+  <h1 class="ix-title sm">Topics</h1>
+  <p class="ix-lead">Everything we write, grouped into clusters. Technical guides and engineering
+  deep-dives on the left; the human side of running an agent office on the right.</p>
+</header>
+<div class="wrap">
+  <div class="topic-grid">
+    {%- for c in collections.categories %}
+    <div class="pcard">
+      <div class="thumb" aria-hidden="true">
+        {%- if c.slug in ["guides", "orchestration", "memory", "internals", "concepts", "comparisons", "use-cases", "story", "news"] %}
+        <img src="{{ ('/assets/media/topics/' + c.slug + '.png') | u }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+        {%- else %}
+        <span class="tile grid-bg" style="--tb:#E3F0FA"><span class="k">Topic</span><span class="w sm">{{ c | catLabel }}</span><span class="cast"><img class="px" src="{{ '/assets/corkboard/cast/oscar.png' | u }}" width="54" height="84" alt=""></span></span>
+        {%- endif %}
+      </div>
+      <div class="body">
+        <p class="meta"><span class="chip {{ corkboard.chipClass[c.slug] or 'c-plain' }}">{{ c | catLabel }}</span><span>{{ c.posts.length }} post{{ "s" if c.posts.length != 1 }}</span></p>
+        <h3><a href="{{ ('/topics/' + c.slug + '/') | u }}">{{ c | catLabel }}</a></h3>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- if collections.tagList.length %}
+  <section class="tag-cloud" aria-labelledby="tags-h">
+    <h2 id="tags-h">Tags</h2>
+    <div class="ix-chips wrapall">
+      {%- for t in collections.tagList %}
+      <a class="chip c-plain" href="{{ ('/tags/' + t.slug + '/') | u }}">{{ t.name }} <span class="n">{{ t.count }}</span></a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>

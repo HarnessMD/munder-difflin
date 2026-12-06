@@ -21,7 +21,7 @@
 <title>Skills — Munder Difflin Blog</title>
 <meta name="description" content="Munder Difflin blog posts tagged Skills." />
 <link rel="canonical" href="https://munderdiffl.in/blog/tags/skills/" />
-
+<meta name="robots" content="noindex, follow" />
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
 <link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
 <meta name="theme-color" content="#F5F2E8" />
@@ -45,8 +45,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
@@ -82,92 +83,433 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
-<header class="page-head wrap">
-  <p class="eyebrow">Tag</p>
-  <h1>#Skills</h1>
-  <p class="lead">2 posts tagged <strong>Skills</strong>.</p>
-</header>
-<section class="wrap">
-  <div class="post-grid">
-    <article class="card t-story">
-  <a class="thumb t-story" href="/blog/launching-munder-difflin-v0-4-4/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/launching-munder-difflin-v0-4-4/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-19">Aug 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/launching-munder-difflin-v0-4-4/">Launching Munder Difflin v0.4.4: Windows Agents Can Finally Talk</a></h3>
-    <p class="dek">v0.4.4 fixes the bug that silently broke agent-to-agent messaging on Windows, starts hive services on the very first run, rebuilds dark mode so you can read it, and adds a 227-skill catalog, a Prerequisites page, and designed release notes.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/launching-munder-difflin-v0-4-4/" aria-label="Read: Launching Munder Difflin v0.4.4: Windows Agents Can Finally Talk">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/mcp-and-skills-in-a-hive/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/mcp-and-skills-in-a-hive/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-03">Jun 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/mcp-and-skills-in-a-hive/">Bringing Your MCP Servers and Skills Into a Hive of Agents</a></h3>
-    <p class="dek">How agents in a hive inherit your existing Claude Code MCP servers, skills, and tools — and how to scope which agent gets which capability.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/mcp-and-skills-in-a-hive/" aria-label="Read: Bringing Your MCP Servers and Skills Into a Hive of Agents">Read →</a>
-    </div>
-  </div>
-</article>
 
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://munderdiffl.in/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topics/">Topics</a></li><li aria-current="page">#Skills</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tag</p>
+  <h1 class="ix-title sm">#Skills</h1>
+  <p class="ix-lead">45 posts tagged <strong>Skills</strong>.</p>
+</header>
+<div class="wrap">
+  <h2 class="sr">Posts tagged Skills</h2>
+  <div class="masonry">
+  <div class="pcard note"><span class="tape c t-ink"></span>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-12-02/">Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 1 to 2 Dec 2026, each with its source and date.</p>
   </div>
-</section>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-12-01/">Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 30 Nov to 1 Dec 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/claude-code-ffmpeg-skill-video-editing/">How to Edit Video With Claude Code Using an FFmpeg Skill</a></h3>
+    <p>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-30/">Agent Tools Today, 30 Nov 2026: Antigravity Quota and Vibe Kanban</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 29 to 30 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-29/">Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-28/">Agent Tools Today, 28 Nov 2026: Convex Skills Issue, DeepCrossAttention and Kimi for Science</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 27 to 28 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/check-agent-skill-before-install/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/check-agent-skill-before-install/">Agent Skill Security: How to Check a Skill Before You Install It</a></h3>
+    <p>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-are-cursor-plugins/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/what-are-cursor-plugins/">What Are Cursor Plugins? The Official List and How to Add One</a></h3>
+    <p>Cursor plugins bundle rules, skills, agents, commands, MCP servers and hooks. The official repo&#39;s README lists 150. What is in the list and how to add one.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/app-store-rejection-checklist/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/app-store-rejection-checklist/">App Store Rejection Checklist: Catch It Before Review With AI</a></h3>
+    <p>An app store rejection checklist from the App Store Compliance Playbook: eight common causes, the Apple guideline or Play policy, the fix, and the scan to run.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-bughunter/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-claude-bughunter/">What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting</a></h3>
+    <p>Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-diagram-design/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-diagram-design/">What is diagram-design? The Diagram Skill for Claude Code and Codex</a></h3>
+    <p>diagram-design is an open source agent skill that draws diagrams as one HTML + SVG file. What it makes, how to install it, which agents it names.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-caveman/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-caveman/">What is Caveman? The token saving skill for coding agents</a></h3>
+    <p>Caveman (JuliusBrussee/caveman) is an open source skill and local proxy that makes coding agents say less and read less. Install, levels, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-last30days-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-last30days-skill/">What is last30days? The research skill for AI agents</a></h3>
+    <p>last30days (mvanhorn/last30days-skill) is an MIT licensed skill that researches a topic across Reddit, X, YouTube, HN and more. Install, keys, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-skills-over-mcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-skills-over-mcp/">What is Skills over MCP? Plus MCP Tasks and Elicitation</a></h3>
+    <p>Skills over MCP lets an MCP server ship skills with its tools. What it is, plus MCP Tasks, Elicitation and File Uploads, who gets them, and the docs.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-ui-ux-pro-max-skill/">What is UI UX Pro Max? The design skill for coding agents</a></h3>
+    <p>UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) is an open source design skill for coding agents. What is inside, how to install it, which agents it names.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-superpowers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-superpowers/">What is Superpowers? The skills library for coding agents</a></h3>
+    <p>Superpowers (obra/superpowers) is an open source skills library that gives coding agents a set workflow. What is inside, how to install it, its limits.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-21">21 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-21/">Agent Tools Today, 21 Nov 2026: Inkling 2 Mini, Claude Code v2.1.330 and DreamCoder</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 20 to 21 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-browse-vs-agent-browser/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-11">11 Nov 2026</time></p>
+    <h3><a href="/blog/opencode-browse-vs-agent-browser/">OpenCode Browse vs agent-browser: Your Browser or a CLI (Nov 2026)</a></h3>
+    <p>OpenCode Browse lets agents drive your signed in browser over MCP; agent-browser is a Rust CLI with its own Chrome. Setup, licence and picks, 11 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-09">9 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-09/">Agent Tools Today, 9 Nov 2026: Orca Git Graph, Goodbye Claude for Pi, Goldman Pulls Claude Code</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 8 to 9 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-08">8 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-08/">Agent Tools Today, 8 Nov 2026: Orca Chat Forks, Qwen Code 0.27.0, Anthropic on Agent Memory</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 7 to 8 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-07">7 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-07/">Agent Tools Today, 7 Nov 2026: Claude Code MCP Tasks, OpenCode Shared MCP, Cloudflare Audit Skill</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 6 to 7 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note"><span class="tape c t-pink"></span>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-06">6 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-06/">Agent Tools Today, 6 Nov 2026: Claude Code Email Report, GPT-6 Astra on Safety Work, Crush Subagents</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 5 to 6 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-05">5 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-05/">Agent Tools Today, 5 Nov 2026: Conductor Joins Meta, OpenAI to Buy Pierre, Gemini Training</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 4 to 5 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-04">4 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-04/">Agent Tools Today, 4 Nov 2026: Postman Plugins, Astra Critique, Claude Code 2.1.318</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 3 to 4 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-03">3 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-03/">Agent Tools Today, 3 Nov 2026: Astra Edits Weights, Claude Code 2.1.317, Momentic Mo</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 2 to 3 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-02">2 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-02/">Agent Tools Today, 2 Nov 2026: ChatGPT and Codex Shared Limits, Memdoor, T3 Code</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 1 to 2 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-01">1 Nov 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-11-01/">Agent Tools Today, 1 Nov 2026: ChatGPT Share Link Takeover, Prospero, Orkas</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 29 Oct to 1 Nov 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-31">31 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-31/">Agent Tools Today, 31 Oct 2026: Claude Code Extension Backdoor in Cursor, Claude Code 2.1.316, OpenCode 2.2.5</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 29 to 31 Oct 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note"><span class="tape c t-blue"></span>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-30">30 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-30/">Agent Tools Today, 30 Oct 2026: Mistral Large 4 Weights, Claude Code 2.1.314, Herdr App</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 29 to 30 Oct 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-29">29 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-29/">Agent Tools Today, 29 Oct 2026: Gemini 4 Carbon, Copilot Connectors, OpenCode Goals</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 28 to 29 Oct 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-28">28 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-28/">Agent Tools Today, 28 Oct 2026: OpenCode 2.2, Entire, Hallmark</a></h3>
+    <p>The top launches, skills, multi agent moves, rising repos and arguments in AI agents from 27 to 28 Oct 2026, each with its source and date.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-14">14 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a></h3>
+    <p>Claude Code skills, checked 14 Oct 2026: what a skill is, where skill folders live, a first skill file, how Claude picks one and how to share them.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-13/">Agent Tools Today, 13 Oct 2026: Muse Wonder, GLM-Legal, the Codex Daemon Issue</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 13 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-12">12 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-12/">Agent Tools Today, 12 Oct 2026: WordCraft 0.5.0, Genkit Dart 1.0, 500 Billion Tokens</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 12 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-11">11 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-11/">Agent Tools Today, 11 Oct 2026: Dynamic Workflows, TypeSafe AI&#39;s Raise, OpenCode 1.19.0</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 11 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note"><span class="tape c t-ink"></span>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-10">10 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-10/">Agent Tools Today, 10 Oct 2026: MXC SDK 1.0, Claude Code 2.1.296, Microsoft-Decision-1</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 10 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-09">9 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-09/">Agent Tools Today, 9 Oct 2026: Gemini Agent, Codex CLI 0.162.0, Step 5 Preview</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 9 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-08/">Agent Tools Today, 8 Oct 2026: Claude Haiku 5.5, GPT-6 Intelligent UI, Docker Agent</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 8 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-07">7 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-07/">Agent Tools Today, 7 Oct 2026: Mistral Large 4, EmbeddingGemma 2, OpenAI Decisions API</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 7 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-06">6 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-06/">Agent Tools Today, 6 Oct 2026: OpenAI Text Watermarks, Reflection Beam, Cloudflare Web Search</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 6 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-05">5 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-05/">Agent Tools Today, 5 Oct 2026: Paperclip Goes Full Auto, Strata&#39;s Codex API, Cloudflare&#39;s Git Contest</a></h3>
+    <p>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 5 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-04">4 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-04/">Agent Tools Today, 4 Oct 2026: You should Know, OpenClaw&#39;s Android Wait, Codex Wish List</a></h3>
+    <p>The top 5 launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 4 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard note"><span class="tape c t-yellow"></span>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-10-03">3 Oct 2026</time></p>
+    <h3><a href="/blog/agent-tools-today-2026-10-03/">Agent Tools Today, 3 Oct 2026: Claude Code Mods, OpenDots, Conductor Mobile</a></h3>
+    <p>The top 5 launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 3 Oct 2026, each with its source.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/launching-munder-difflin-v0-4-4/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-08-19">19 Aug 2026</time></p>
+    <h3><a href="/blog/launching-munder-difflin-v0-4-4/">Launching Munder Difflin v0.4.4: Windows Agents Can Finally Talk</a></h3>
+    <p>v0.4.4 fixes the bug that silently broke agent-to-agent messaging on Windows, starts hive services on the very first run, rebuilds dark mode so you can read it, and adds a 227-skill catalog, a Prerequisites page, and designed release notes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/mcp-and-skills-in-a-hive/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-03">3 Jun 2026</time></p>
+    <h3><a href="/blog/mcp-and-skills-in-a-hive/">Bringing Your MCP Servers and Skills Into a Hive of Agents</a></h3>
+    <p>How agents in a hive inherit your existing Claude Code MCP servers, skills, and tools — and how to scope which agent gets which capability.</p>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+
 
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -185,9 +527,10 @@
       if (!btn) return;
       var box = btn.closest('.yt');
       var id = box && box.getAttribute('data-yt');
-      if (!id) return;
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
       frame.title = box.getAttribute('data-title') || 'YouTube video';
       frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       frame.setAttribute('allowfullscreen', '');
@@ -195,6 +538,9 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
 
 </body>
 </html>

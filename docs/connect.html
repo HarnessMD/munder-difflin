@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Office Connect help page for the Claude and ChatGPT directory listings (M30-693, founder go 1 Dec 2026). Facts match the privacy policy (M30-692) and the 0.6.0 app. -->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Office Connect · Munder Difflin</title>
+<meta name="description" content="Office Connect lets Claude, ChatGPT, Cursor and other AI tools search what your Munder Difflin office knows and hand work to its agents. Setup, choices, data and how to disconnect." />
+<link rel="canonical" href="https://munderdiffl.in/connect" />
+<link rel="icon" type="image/svg+xml" href="./logo.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="robots" content="index, follow" />
+<script>
+// theme init — BEFORE first paint, shared with the landing page.
+(function () {
+  var t;
+  try { t = localStorage.getItem('mdf_theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0A0D14; --surface: #121722; --surface-2: #182030;
+    --border: #232B3A; --border-strong: #303B52;
+    --ink: #E9EDF5; --muted: #A7B0C0; --faint: #717A8C;
+    --accent: #FFCA54; --accent-soft: rgba(255,202,84,0.10); --accent-line: rgba(255,202,84,0.38);
+    --warn-soft: rgba(255,138,76,0.12); --warn-line: rgba(255,138,76,0.42);
+    --radius: 14px; --radius-sm: 10px;
+    --font-display: "Space Grotesk", "Inter", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F6F8FA; --surface: #FFFFFF; --surface-2: #F1F4F8;
+    --border: #E3E8F0; --border-strong: #CDD6E3;
+    --ink: #131722; --muted: #4A5464; --faint: #7D8798;
+    --accent: #E5A00D; --accent-soft: rgba(229,160,13,0.12); --accent-line: rgba(212,148,16,0.45);
+    --warn-soft: rgba(214,90,20,0.10); --warn-line: rgba(214,90,20,0.38);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .top {
+    border-bottom: 1px solid var(--border); background: var(--surface);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .top-in {
+    max-width: 820px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .top-in img { width: 30px; height: 30px; border-radius: 7px; display: block; }
+  .top-in .name {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em;
+    font-size: 0.98rem; color: var(--ink);
+  }
+  .top-in .back { margin-left: auto; font-size: 0.88rem; color: var(--muted); border: none; }
+  .top-in .back:hover { color: var(--accent); }
+
+  main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.7rem);
+    line-height: 1.12; letter-spacing: -0.02em; margin: 10px 0 12px; text-wrap: balance;
+  }
+  .dates { font-family: var(--font-mono); font-size: 0.78rem; color: var(--faint); margin-bottom: 34px; }
+
+  h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.28rem;
+    letter-spacing: -0.01em; margin: 44px 0 12px; scroll-margin-top: 80px;
+  }
+  h2 .num { color: var(--faint); font-family: var(--font-mono); font-size: 0.85rem; margin-right: 9px; }
+  h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; color: var(--muted); }
+  p strong, li strong { color: var(--ink); font-weight: 600; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 7px; }
+  code {
+    font-family: var(--font-mono); font-size: 0.86em;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px 5px; color: var(--ink);
+  }
+
+  .facts { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 22px; margin: 26px 0; }
+  .facts dt { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-top: 16px; }
+  .facts dd { color: var(--ink); margin: 2px 0 16px; }
+
+  .note {
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm); padding: 14px 16px; margin: 18px 0;
+  }
+  .note p { color: var(--ink); margin: 0 0 8px; font-size: 0.94rem; }
+  .note p:last-child { margin-bottom: 0; }
+  .note.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+  .note-h {
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+    display: block; margin-bottom: 6px; opacity: 0.75;
+  }
+
+
+  footer { border-top: 1px solid var(--border); background: var(--surface); }
+  .foot-in {
+    max-width: 820px; margin: 0 auto; padding: 26px 24px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    font-size: 0.85rem; color: var(--faint);
+  }
+  .foot-in .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; }
+  .foot-in a { color: var(--muted); border: none; }
+  .foot-in a:hover { color: var(--accent); }
+  .addr { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 6px 0 18px; }
+  .addr code { font-size: 0.95em; background: none; border: none; padding: 0; overflow-wrap: anywhere; }
+  .facts dd code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <img src="./logo.png" alt="" width="30" height="30" />
+    <span class="name">MUNDER DIFFLIN</span>
+    <a class="back" href="/">← Back to site</a>
+  </div>
+</div>
+
+<main>
+  <div class="eyebrow">Office Connect</div>
+  <h1>Reach your office from Claude, ChatGPT and other AI tools</h1>
+  <p class="dates">Help page · Updated 1 December 2026</p>
+  <p>Office Connect lets an AI tool you choose search what your Munder Difflin office knows and, if you allow it, hand work to your agents. It works with Claude, ChatGPT, Cursor, VS Code, Claude Code, Codex, Gemini CLI and any other AI tool that can add a remote MCP server. MCP, the Model Context Protocol, is how AI tools connect to other services.</p>
+  <dl class="facts">
+    <dt>Address</dt>
+    <dd><code>https://mcp.harnessmd.com/mcp</code></dd>
+    <dt>What you need</dt>
+    <dd>The Munder Difflin app, version 0.6.0 or later, signed in to an account with Pro. Max adds hand offs to your Cloud Office.</dd>
+    <dt>Sign in</dt>
+    <dd>Once in each AI tool, with your Munder Difflin account. No key or token is ever pasted.</dd>
+    <dt>Made by</dt>
+    <dd>HarnessMD Inc.</dd>
+  </dl>
+
+  <h2 id="what"><span class="num">01</span>What it does</h2>
+  <ul>
+    <li><strong>Search your office.</strong> Your agents' memory, notes, reports and task cards, and your Knowledge Graph documents.</li>
+    <li><strong>Check its status.</strong> Whether your computer and your Cloud Office are online, when the cloud copy last synced, what this connection may do, and which hand offs are open.</li>
+    <li><strong>Hand off work.</strong> Give a task to the agent you name, or to your office. It becomes a task on your board, and the result comes back to the AI tool.</li>
+  </ul>
+  <p>Searches run on your computer when it is on. When it is off, they go to the cloud copy of your knowledge base, if you turned it on. Every answer says which one answered and when the knowledge was last synced.</p>
+
+  <h2 id="setup"><span class="num">02</span>Set it up</h2>
+  <h3>From the app, in one click</h3>
+  <p>In Munder Difflin, open Integrations, then the AI tools tab. Under Set up, the app looks for Cursor, VS Code, Claude Code, Codex and Gemini CLI on your computer and adds Munder Difflin to each one you pick. For any other coding agent, copy the prompt it shows and paste it into the agent, which adds Munder Difflin itself. Then start the tool: it asks you to sign in the first time it uses Munder Difflin.</p>
+  <h3>By hand</h3>
+  <p>The app shows the address in Settings, Connect AI tools. It is:</p>
+  <div class="addr"><code>https://mcp.harnessmd.com/mcp</code></div>
+  <ul>
+    <li><strong>Claude:</strong> in Claude's settings, open Connectors and add a custom connector. Paste the address, then Connect.</li>
+    <li><strong>ChatGPT:</strong> in ChatGPT's settings, open Connectors and create one. Paste the address as the server address.</li>
+    <li><strong>Any other AI tool:</strong> add a remote MCP server over HTTP with the address.</li>
+  </ul>
+  <p>Then sign in with your Munder Difflin account. Once Munder Difflin is listed in the Claude and ChatGPT directories, you will be able to add it from there without pasting the address.</p>
+
+  <h2 id="choices"><span class="num">03</span>What AI tools may do</h2>
+  <p>You choose in the app, in Settings, Connect AI tools, under "AI tools may". The same choice is in Integrations, AI tools.</p>
+  <ul>
+    <li><strong>Nothing:</strong> nothing reaches your office from an AI tool.</li>
+    <li><strong>Search only:</strong> the default. AI tools can search what your office knows and see its status. They cannot start work.</li>
+    <li><strong>Search and hand off work:</strong> AI tools can also hand a task to the agent they name. Each hand off becomes a task on your board.</li>
+  </ul>
+  <p>Turn on <strong>Ask me before each hand off</strong> and each one waits in the Inbox until you approve it. With Pro, hand offs go to your computer. With Max, an AI tool can send them to your Cloud Office instead.</p>
+
+  <h2 id="data"><span class="num">04</span>What data passes where</h2>
+  <ul>
+    <li><strong>Searches.</strong> Our server at mcp.harnessmd.com passes a search and its results between the AI tool and your computer, or the cloud copy at Supermemory when your computer is off. It reads them in passing, because the AI tool needs them as plain text, and it does not store them.</li>
+    <li><strong>Hand offs.</strong> A task is sealed to your computer's key, or your Cloud Office's, while it waits on our server, and deleted once it is delivered. If your computer is off, a hand off waits up to 7 days, then it is given up.</li>
+    <li><strong>Results.</strong> Our server keeps a hand off's progress and result so the AI tool can collect them, until 7 days after the hand off ends, so at most 14 days from when it was sent. Then they are deleted.</li>
+    <li><strong>On your computer.</strong> The app lists the requests AI tools sent and what went back, in Integrations, AI tools, Requests, and deletes each one 7 days after it ends.</li>
+    <li><strong>In the AI tool.</strong> What it searches and the results it receives go to that tool's provider, under its own terms and privacy policy.</li>
+  </ul>
+  <p>The full details are in our <a href="https://harnessmd.com/privacy">privacy policy</a>.</p>
+
+  <h2 id="disconnect"><span class="num">05</span>Disconnect</h2>
+  <ul>
+    <li><strong>Every AI tool at once:</strong> in Settings, Connect AI tools, set "AI tools may" to Nothing.</li>
+    <li><strong>One AI tool:</strong> remove the Munder Difflin connector or MCP server in that tool's settings.</li>
+    <li><strong>The cloud copy:</strong> delete it in the app's Settings, and searches stop reaching your office while your computer is off.</li>
+  </ul>
+
+  <h2 id="help"><span class="num">06</span>Help</h2>
+  <p>Questions or problems: write to <a href="mailto:support@harnessmd.com">support@harnessmd.com</a>, or see the <a href="/support">support page</a>.</p>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Munder Difflin, made by HarnessMD Inc. Free and open source.</span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/support">Support</a>
+      <a href="/connect">Office Connect</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://harnessmd.com/privacy">Privacy</a>
+      <a href="https://github.com/HarnessMD/munder-difflin" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

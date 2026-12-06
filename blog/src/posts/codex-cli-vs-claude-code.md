@@ -1,69 +1,98 @@
 ---
-title: "Codex CLI vs Claude Code"
-description: "Codex CLI and Claude Code compared firsthand: sandbox and approval flags, AGENTS.md vs CLAUDE.md, real pricing, and where each terminal agent wins."
+title: "Codex vs Claude Code: Plans, Limits and Computer Use (Oct 2026)"
+description: "Codex vs Claude Code, checked 27 Oct 2026: both CLIs need a $20 a month plan billed monthly. Plans, usage limits, computer use and AGENTS.md compared."
 date: 2026-09-10
+updated: 2026-10-27
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
-primaryKeyword: "codex cli vs claude code"
-secondaryKeywords: ["claude code vs codex cli", "codex cli vs claude code comparison", "codex cli approval mode", "codex cli permission mode", "does codex cli use agents md", "codex cli vs claude code reddit"]
+primaryKeyword: "codex vs claude code"
+secondaryKeywords: ["claude code vs codex", "codex cli vs claude code", "codex vs claude code usage limits", "codex vs claude code computer use", "is codex cli free", "does claude code read agents md"]
 tags: ["Comparisons", "Claude Code", "Codex", "Multi-Agent", "Engines"]
 faq:
-  - q: "Is Codex CLI free to use?"
-    a: "There is a real free tier, but it is capped. OpenAI's own Codex pricing page lists a Free plan at $0 a month for quick coding tasks, a Go plan at $8, and a Plus plan at $20 that adds cloud-based runs and the GPT-5.6 model family, checked 10 Sep 2026. Claude Code has no equivalent free tier: it authenticates against a paid Claude subscription or an Anthropic API key."
-  - q: "Does Codex CLI read AGENTS.md the way Claude Code reads CLAUDE.md?"
-    a: "Yes, but they are separate files, and each CLI's docs describe only its own. Codex CLI's docs list /init as the command that creates an AGENTS.md with instructions for Codex, checked 10 Sep 2026. Claude Code instead reads a project's CLAUDE.md at the start of every session, per Anthropic's own docs checked the same day, and neither doc promises to read the other's file."
-  - q: "What is the real difference between Codex CLI's sandbox and Claude Code's permission mode?"
-    a: "Codex CLI splits the decision in two: --sandbox (read-only, workspace-write, or danger-full-access) decides what it can touch, and --ask-for-approval (on-request or never) decides when it has to stop and ask, confirmed against codex --help on 10 Sep 2026. Claude Code folds both into one --permission-mode flag with six named modes, confirmed against claude --help the same day. Neither approach is wrong, Codex's is more composable and Claude Code's is a single dial to reason about."
-  - q: "Can I run Codex CLI and Claude Code together?"
-    a: "Yes. Munder Difflin wraps both as real terminal processes and runs Codex and Claude Code agents side by side on the same office floor, so each can take its own task at the same time. Munder Difflin 0.5.0 (2026-09-08) added GPT-6 Astra to Codex's model picker, and that slug needs Codex 0.153.1 or newer to be accepted when the agent spawns."
-  - q: "Codex CLI vs Claude Code, which one is actually better?"
-    a: "Neither wins outright. Codex CLI is the better pick when you want an open source binary you can audit, a free way in, and separate dials for sandboxing and approval. Claude Code is the better pick when you already pay for Claude and want a single permission mode, CLAUDE.md, and hooks that run around every tool call."
+  - q: "Is Codex better than Claude Code?"
+    a: "Neither wins outright as of 27 Oct 2026. Codex is the better fit if you want to try it free in the desktop app, limits published per model, and computer use that can run in the background on a Mac. Claude Code is the better fit if you want Opus 5.5 as the default model and computer use from inside the CLI on a Pro or Max plan."
+  - q: "Is Codex CLI free?"
+    a: "No. The Free ($0) and Go ($8 a month) cards on OpenAI's Codex pricing page list GPT-6 Luna in the desktop app only, subject to rollout. Plus ($20 a month) is the first card that lists the CLI, or you can use an API key billed at API rates. Checked 27 Oct 2026. Claude Code is not on Claude's Free plan either; it starts at Pro."
+  - q: "Which has higher usage limits, Codex or Claude Code?"
+    a: "Only Codex can be compared on paper, because OpenAI publishes estimated messages per five hours for each model on Plus and Anthropic does not. The heavy plans are built differently: OpenAI sells Pro at $100, $200 or $500 a month with no five hour limit for now, and Anthropic sells Max 5x at $100 and Max 20x at $200, five and 20 times Pro's per session usage (checked 27 Oct 2026)."
+  - q: "Does Claude Code read AGENTS.md?"
+    a: "Yes, with a catch. Claude Code's memory docs, checked 27 Oct 2026, say it reads AGENTS.md by default only when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above it. If one exists, it reads the CLAUDE.md files only, unless that file imports AGENTS.md or you change the Project instructions setting. It needs Claude Code v2.1.277 or later."
+  - q: "Does Codex CLI have computer use?"
+    a: "Not that OpenAI documents. OpenAI's docs put Computer Use in the ChatGPT desktop app, with ChatGPT Work and Codex, on macOS and Windows in supported regions, checked 27 Oct 2026. Claude Code has it inside the CLI, but only on macOS, as a research preview on Pro and Max plans."
+  - q: "Can I run Codex and Claude Code together?"
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You choose the engine per agent, so Codex and Claude Code agents can work side by side."
 ---
 
-Pick Codex CLI if you want an open source agent with a free plan and separate dials for sandboxing and approval. Pick Claude Code if you already pay for Claude and want one permission mode, `CLAUDE.md` and hooks around every tool call. Both run real commands in your repo; the difference is how each hands you control.
+The Codex CLI and Claude Code both need a $20 a month plan, billed monthly, in October 2026, so your plan should decide: pick Codex for a free desktop tier, limits published per model and background computer use on a Mac; pick Claude Code for Opus 5.5 by default and computer use inside the terminal.
 
-Both are real terminal agents from frontier labs, and the differences that matter show up in how each one is built and how it hands you control, not in vague claims about which model is smarter. It's the same lifecycle question we asked when comparing [GitHub Copilot CLI against Claude Code as hive workers](/blog/github-copilot-cli-vs-claude-code-for-hive-work/): which engine stays resident, and which one behaves the same way the second time you hand it control. If you're weighing whole categories of [multi-agent tooling built around Claude Code](/blog/best-claude-code-multi-agent-tools/) rather than just these two engines, start there instead. This post stays narrow: Codex CLI against Claude Code, checked on 10 Sep 2026.
+You can also skip the choice. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with Codex and Claude Code among its engines. Everything below was checked on 27 Oct 2026 against each vendor's own pricing pages and docs.
 
-## What's the real difference between Codex CLI and Claude Code?
+## Codex vs Claude Code at a glance (checked 27 Oct 2026)
 
-Codex CLI is an open-source, Rust-based binary from OpenAI that wraps each shell command in an OS-level sandbox and asks for approval on a separate policy. Claude Code is Anthropic's CLI, and it folds sandboxing and approval into a single permission-mode setting instead of two.
+| | Codex (OpenAI) | Claude Code (Anthropic) |
+|:--|:--|:--|
+| Source | CLI is Apache 2.0 on GitHub | Closed; the repo says use is subject to Anthropic's Commercial Terms |
+| Models | GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol, GPT-6 Luna, and the GPT-5.6 family | Opus 5.5 by default on the Anthropic API, plus Sonnet 5.5 and Haiku 5.5 |
+| First plan that lists the CLI | Plus, $20 a month (the Free and Go cards list the desktop app only) | Pro, $20 a month |
+| Heavy plans | Pro at $100, $200 or $500 a month; Ultrafast mode on Pro $500 only | Max 5x at $100, Max 20x at $200 |
+| Limits | Published ranges per model per five hours on Plus, weekly limits may apply, credits after | Per session usage plus a weekly limit, no published message counts |
+| Computer use | ChatGPT desktop app on macOS and Windows, background on macOS; OpenAI's docs list no CLI support | In the CLI on macOS, research preview, Pro and Max only |
+| Project instructions | `AGENTS.md` | `CLAUDE.md`; reads `AGENTS.md` only when no `CLAUDE.md` exists, by default |
 
-We checked this ourselves on 10 Sep 2026, with both CLIs already installed (`command -v claude` and `command -v codex` both resolved). `codex --help` lists `-s, --sandbox <SANDBOX_MODE>` with three possible values (`read-only`, `workspace-write`, `danger-full-access`), and a separate `-a, --ask-for-approval <APPROVAL_POLICY>` (`on-request` or `never`). `claude --help` lists one `--permission-mode <mode>` flag instead, with six named modes: `acceptEdits`, `auto`, `bypassPermissions`, `manual`, `dontAsk`, `plan`. Same underlying job, two different shapes: Codex separates "what it's allowed to touch" from "when it must ask," Claude Code bundles both into one choice.
+Sources: OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), Anthropic's [Max plan article](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and Claude Code's [model configuration docs](https://code.claude.com/docs/en/model-config), all read 27 Oct 2026.
 
-OpenAI's own docs describe `workspace-write` as the mode where Codex "can read files, make edits, and run commands in the workspace," and `on-request`, the policy the CLI runs by default, as the one where Codex "requires approval to edit outside the workspace or to access network" and otherwise carries on ([developers.openai.com/codex/agent-approvals-security](https://developers.openai.com/codex/agent-approvals-security), checked 10 Sep 2026). Both projects also named their full escape hatch the same way: Codex's is `--dangerously-bypass-approvals-and-sandbox`, Claude Code's is `--dangerously-skip-permissions`. Somebody in both API design rooms clearly wanted you to feel that flag before you typed it, which is about as close as a CLI flag gets to a performance review.
+## Which one has higher usage limits, Codex or Claude Code?
 
-## Does Codex CLI read `AGENTS.md` the way Claude Code reads `CLAUDE.md`?
+Only Codex lets you compare on paper, because OpenAI publishes estimated local messages per five hours for each model and Anthropic publishes none. OpenAI's pricing page, read 27 Oct 2026, lists these ranges for Plus and says Pro plans currently have no five hour limit:
 
-Yes, but the two files are separate, and each CLI's docs describe only its own. Codex CLI's docs list `/init` as the command to "create an `AGENTS.md` file with instructions for Codex" ([developers.openai.com/codex/cli](https://developers.openai.com/codex/cli/), checked 10 Sep 2026). Claude Code instead reads a project's `CLAUDE.md` at the start of every session, described by Anthropic as "a markdown file you add to your project root that Claude Code reads at the start of every session" ([code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview), checked 10 Sep 2026).
+| Model | Plus, local messages per five hours |
+|:--|:--|
+| GPT-6 Astra | 5 to 45 |
+| GPT-6.1 Sol | 15 to 160 |
+| GPT-6.1 Terra | 35 to 285 |
+| GPT-6 Sol | 15 to 150 |
+| GPT-6 Luna | 350 to 3,000 |
 
-The two overlap heavily in practice: coding standards, architecture notes, a review checklist. What differs is delivery. Neither CLI's docs promise to read the other's file, so a repo that runs both engines usually keeps both `AGENTS.md` and `CLAUDE.md`, or keeps one and symlinks the other to it.
+The same page says these are estimates, not fixed limits, that weekly limits may also apply, and that Plus and Pro users who reach their limit can buy credits. A long Astra session lands near the bottom of its range.
+
+Anthropic describes its limits as multipliers instead. Its Max plan article, read 27 Oct 2026, says Max 5x includes five times the Pro plan's per session usage and Max 20x includes 20 times. Claude Code and the Claude apps share one pool, so a long chat eats into your coding time. Our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover how to stretch it, and the [Codex Max plan tips](/blog/codex-max-plan-tips/) do the same for OpenAI's side.
+
+So the tiers do not line up one to one. On 27 Oct 2026 OpenAI had three Pro prices, $100, $200 and $500 a month, and only Pro $500 gets Ultrafast mode. Anthropic had two Max prices on 27 Oct 2026, $100 and $200. If you burn through either, step up, buy credits, or use an API key.
+
+## Does Codex or Claude Code have better computer use?
+
+Codex does more on a Mac, and Claude Code is the only one of the two that does it from the terminal. OpenAI's [Computer Use docs](https://learn.chatgpt.com/docs/computer-use), read 27 Oct 2026, put the feature in the ChatGPT desktop app with ChatGPT Work and Codex, on macOS and Windows, in supported regions, as a plugin you install. On macOS it can run a scoped task in the background while you keep working. On Windows the target app has to stay visible on the active desktop.
+
+Claude Code's [computer use docs](https://code.claude.com/docs/en/computer-use), read the same day, call it "a research preview on macOS that requires a Pro or Max plan", not on Team or Enterprise, and not with the `-p` flag. Only one session can hold the screen at a time. If you want an agent clicking through your app while you type in another window, Codex's desktop app is the better fit. If you want the agent that just wrote the Swift to launch it and click every button in the same terminal session, that is Claude Code.
 
 {% img "note-1" %}
 
-## Is Codex CLI free to use?
+## Does Claude Code read `AGENTS.md`?
 
-There's a real free tier, but it's capped. OpenAI's Codex pricing page lists a Free plan at $0 a month for exploring Codex "on quick coding tasks," a Go plan at $8 a month, and a Plus plan at $20 a month that adds cloud-based runs and the GPT-5.6 model family ([developers.openai.com/codex/pricing](https://developers.openai.com/codex/pricing), checked 10 Sep 2026). Claude Code has no equivalent free tier of its own: it authenticates against a paid Claude subscription or an Anthropic API key from the first session. If you already pay for ChatGPT Pro, see [how to make the most of your Codex Max plan](/blog/codex-max-plan-tips/).
+Yes, but only when there is no `CLAUDE.md`, by default. Claude Code's [memory docs](https://code.claude.com/docs/en/memory), read 27 Oct 2026, say it reads `AGENTS.md` when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it. If one exists, it reads your `CLAUDE.md` files only. To share one file, import `AGENTS.md` from `CLAUDE.md`, or change the Project instructions setting. Direct reading needs Claude Code v2.1.277 or later. Codex reads `AGENTS.md` before doing any work, so a repo with only an `AGENTS.md` briefs both agents.
 
-## Where does Codex CLI actually win?
+## Is Codex CLI free?
 
-Two places: openness and cost of entry. The CLI itself is Apache-2.0 licensed and public on GitHub, so you can read exactly what the sandbox and approval code does instead of trusting a closed binary ([github.com/openai/codex](https://github.com/openai/codex), checked 10 Sep 2026), and the free plan above gets a curious developer to a real sandboxed agent at no cost. If you want a run that never pauses to ask, `--ask-for-approval never` is also a cleaner single flag than composing Claude Code's mode and its skip flag together. None of that makes Codex CLI the better tool in general. It makes it the better tool when auditability and a no-cost start matter most.
+No: the Free and Go cards list the desktop app, not the CLI. OpenAI's pricing page, read 27 Oct 2026, lists Free at $0 and Go at $8 a month, both with GPT-6 Luna in the desktop app subject to rollout, and Plus at $20 a month for Codex on the web, in the CLI, in the IDE extension and on iOS. You can also run the CLI on an API key and pay API rates. Claude Code is not on Claude's Free plan; it starts at Pro.
 
 {% img "note-2" %}
 
-## Where does Claude Code actually win?
+## Pick Codex if..., pick Claude Code if...
 
-Two places: one engine across the tools you already use, and hooks. The terminal, VS Code, JetBrains, the desktop
-app and the web all run the same Claude Code engine, so a repo's `CLAUDE.md`, settings and MCP servers behave the same
-wherever you open it ([code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview), checked 10 Sep
-2026). Hooks run shell commands before or after Claude Code's own actions, like formatting after every file edit or
-running lint before a commit, so a rule you write once holds for every session instead of living in a README nobody
-rereads. If you already pay for Claude, that is a lot of control for no extra setup.
+**Pick Codex if:**
+* You want to try Codex free in the desktop app before you pay.
+* You like knowing roughly how many messages each model buys you per five hours.
+* You want computer use that runs in the background on a Mac.
+* You want to read the CLI's source (Apache 2.0).
 
-Weighing Google's agent as well? Read [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/).
+**Pick Claude Code if:**
+* You want Opus 5.5 as your default model without touching settings.
+* You want the agent to drive native apps and simulators from the same terminal session.
+* You already pay for Claude and want chat and coding on one plan.
 
-## Can you run Codex CLI and Claude Code together?
+If you are still choosing between whole categories of tools, the [multi agent tools roundup](/blog/best-claude-code-multi-agent-tools/) is the wider map, and [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/) covers Google's agent.
 
-Yes, and running both inside one harness is often more useful than picking a single winner. Munder Difflin wraps CLIs like `claude` and `codex` as real processes in their own terminals and runs them side by side on the same office floor, so a Codex agent and a Claude Code agent can each work on their own task at the same time. Munder Difflin 0.5.0 (2026-09-08) added GPT-6 Astra to Codex's model picker, and that slug needs Codex 0.153.1 or newer to be accepted when the agent spawns; the Codex CLI checked for this piece, `codex-cli 0.153.4`, clears that bar.
+## Can you run Codex and Claude Code together?
 
-For the wider field beyond these two, the [2026 field guide to AI coding agents](/blog/best-ai-coding-agents/) covers where in-editor and autonomous agents fit next to CLI ones. For this specific pair, the honest answer holds: reach for Claude Code when you already pay for Claude and want hooks and one permission mode, reach for Codex CLI when you want separate sandbox and approval dials and a free way to start, and don't feel obligated to pick just one.
+Yes, and for a lot of teams that is the honest answer. In Munder Difflin you pick the engine per agent, Claude Code or Codex among others, and each one runs as a real terminal process on the same floor. A Codex agent can take the UI bug while a Claude Code agent takes the refactor, and other agents can handle research, writing or ops. When one plan hits its weekly limit, the other keeps working.

@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemini Notebook: turn a long contract into an audio summary — Munder Difflin Blog</title>
+<meta name="description" content="Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits." />
+<link rel="canonical" href="https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Gemini Notebook: turn a long contract into an audio summary — Munder Difflin Blog" />
+<meta property="og:description" content="Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits." />
+<meta property="og:url" content="https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. A yellow pill reading Guide, the title Gemini Notebook, the line Turn a long contract into an audio summary, and a Checked 25 Nov 2026 line. Two tiles: a lilac tile reading Free with a Google account under a small blue radio, and a sky tile reading The Brief: under two minutes under a small yellow bookmark." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-11-25T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Getting Started" />
+<meta property="article:tag" content="Research" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gemini Notebook: turn a long contract into an audio summary — Munder Difflin Blog" />
+<meta name="twitter:description" content="Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. A yellow pill reading Guide, the title Gemini Notebook, the line Turn a long contract into an audio summary, and a Checked 25 Nov 2026 line. Two tiles: a lilac tile reading Free with a Google account under a small blue radio, and a sky tile reading The Brief: under two minutes under a small yellow bookmark." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Gemini Notebook: turn a long contract into an audio summary",
+  "description": "Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits.",
+  "image": ["https://munderdiffl.in/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png"],
+  "datePublished": "2026-11-25T00:00:00.000Z",
+  "dateModified": "2026-11-25T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/" },
+  "keywords": "gemini notebook, gemini notebook audio overview, notebooklm audio overview, notebooklm contract, gemini notebook mind map, notebooklm renamed",
+  "articleSection": "AI tools",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Gemini Notebook: turn a long contract into an audio summary", "item": "https://munderdiffl.in/blog/gemini-notebook-contract-audio-summary/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Gemini Notebook the same as NotebookLM?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google renamed NotebookLM to Gemini Notebook on 16 Jul 2026 and called it \"the same standalone product\", per its blog post." } },
+    { "@type": "Question", "name": "Is Gemini Notebook free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with limits. Google's plans page says you can sign up at no charge with a Gmail account. Its usage page says the quota refreshes every 5 hours until you reach a weekly limit. Checked 25 Nov 2026." } },
+    { "@type": "Question", "name": "Can Gemini Notebook read a PDF contract?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. PDF and Word files are supported, and one uploaded file can hold up to 500,000 words or 200MB. Treat it as a first read, not legal advice: Google says not to rely on it for legal advice." } },
+    { "@type": "Question", "name": "What are the Audio Overview formats?", "acceptedAnswer": { "@type": "Answer", "text": "There are four: Deep Dive, the default, with two hosts; The Brief, one speaker with the key takeaways in under two minutes; The Critique; and The Debate." } },
+    { "@type": "Question", "name": "Does Google train on an uploaded contract?", "acceptedAnswer": { "@type": "Answer", "text": "On a personal account, Google says your data \"is not used to train Gemini Notebook unless you provide feedback\". When you share feedback, Google \"may review the full context of that interaction, including your queries, uploads, and the model's responses\". Our view: skip the thumbs up or down in a notebook that holds a private document." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-ai-tools" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/ai-tools/">AI tools</a></li>
+        <li aria-current="page">Gemini Notebook</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Gemini Notebook: turn a long contract into an audio summary</h1>
+    <p class="dek">Gemini Notebook, once NotebookLM, answers questions about your contract with quotes, maps it and makes a spoken summary. Steps, questions, limits.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-11-25">25 Nov 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-aitools" href="/blog/topics/ai-tools/">AI tools</a>
+      <a class="chip c-plain" href="/blog/tags/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a>
+      <a class="chip c-plain" href="/blog/tags/research/">Research</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-gemini-notebook">What is Gemini Notebook?</a></li>
+          <li><a href="#what-do-you-need">What do you need?</a></li>
+          <li><a href="#how-do-you-read-a-contract-with-it-step-by-step">How do you read a contract with it, step by step?</a></li>
+          <li><a href="#which-questions-should-you-ask-a-contract">Which questions should you ask a contract?</a></li>
+          <li><a href="#how-do-you-make-a-mind-map-and-an-audio-overview">How do you make a mind map and an Audio Overview?</a></li>
+          <li><a href="#what-does-it-get-wrong-and-how-do-you-check">What does it get wrong, and how do you check?</a></li>
+          <li><a href="#is-your-contract-private">Is your contract private?</a></li>
+          <li><a href="#what-should-you-try-when-it-fails">What should you try when it fails?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-gemini-notebook">What is Gemini Notebook?</a></li>
+            <li><a href="#what-do-you-need">What do you need?</a></li>
+            <li><a href="#how-do-you-read-a-contract-with-it-step-by-step">How do you read a contract with it, step by step?</a></li>
+            <li><a href="#which-questions-should-you-ask-a-contract">Which questions should you ask a contract?</a></li>
+            <li><a href="#how-do-you-make-a-mind-map-and-an-audio-overview">How do you make a mind map and an Audio Overview?</a></li>
+            <li><a href="#what-does-it-get-wrong-and-how-do-you-check">What does it get wrong, and how do you check?</a></li>
+            <li><a href="#is-your-contract-private">Is your contract private?</a></li>
+            <li><a href="#what-should-you-try-when-it-fails">What should you try when it fails?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/gemini-notebook-contract-audio-summary/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A yellow pill reading Guide, the title Gemini Notebook, the line Turn a long contract into an audio summary, and a Checked 25 Nov 2026 line. Two tiles: a lilac tile reading Free with a Google account under a small blue radio, and a sky tile reading The Brief: under two minutes under a small yellow bookmark.">
+          </figure>
+        </div>
+
+        <p>Gemini Notebook, Google’s <a href="https://support.google.com/gemininotebook/answer/16213268?hl=en">free</a> research tool <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">once called NotebookLM</a>, reads a contract you upload, answers questions with quotes from it, draws a mind map and turns it into a spoken Audio Overview. Use it as a first read, then check the clauses that matter yourself. Checked 25 Nov 2026.</p>
+<p>This guide is on the blog of <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You do not need it for this guide; its <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
+
+        <section class="sec" aria-labelledby="what-is-gemini-notebook">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-gemini-notebook" tabindex="-1">What is Gemini Notebook? <a class="anchor" href="#what-is-gemini-notebook" aria-hidden="true">#</a></h2>
+<p>It is Google’s research tool for questions about files you upload. Google’s <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">rename post</a> of 16 Jul 2026 calls it “the same standalone product” as NotebookLM. The <a href="https://support.google.com/gemininotebook/answer/16213268?hl=en">plans page</a> says: “Sign up at no charge by using your gmail account.” Free use has <a href="https://support.google.com/gemininotebook/answer/17670842?hl=en">usage limits</a>.</p>
+<p>One warning: this is a first read, not a replacement for reading the parts that matter, and not legal advice. Google’s <a href="https://support.google.com/gemininotebook/answer/16206563?hl=en">notebook page</a> says: “Don’t rely on Gemini Notebook for medical, legal, financial, or other professional advice.”</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-need">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-do-you-need" tabindex="-1">What do you need? <a class="anchor" href="#what-do-you-need" aria-hidden="true">#</a></h2>
+<p>You need a signed in Google account (a <a href="https://support.google.com/gemininotebook/answer/16164461?hl=en">personal one</a> works), the contract as a PDF or Word file, and a computer.</p>
+<ul>
+<li>One file can hold “up to 500,000 words or up to 200MB” (<a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">sources page</a>).</li>
+<li>The <a href="https://support.google.com/gemininotebook/answer/16212283?hl=en">Mind Maps page</a> says the phone app does not support mind maps yet, so use a browser.</li>
+</ul>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-read-a-contract-with-it-step-by-step">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-do-you-read-a-contract-with-it-step-by-step" tabindex="-1">How do you read a contract with it, step by step? <a class="anchor" href="#how-do-you-read-a-contract-with-it-step-by-step" aria-hidden="true">#</a></h2>
+<p>Make a notebook, upload the file, then ask.</p>
+<ol>
+<li>Go to <a href="https://notebook.google.com/">notebook.google.com</a> and select “Create new notebook”. Use one per contract; Google says “Each notebook is independent.”</li>
+<li>In the pop up window, select “Upload a source” and pick your contract.</li>
+<li>Read the summary in the “Chat” panel to check the right file went in and could be read.</li>
+<li>Ask one plain question at a time there.</li>
+<li>Hover over a citation for the full quote; select it to jump there in your document.</li>
+</ol>
+<p>Citations “help you check response accuracy” (<a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">chat page</a>), so check the quote for every answer you rely on. No citation, or a quote that says something else? Trust the document, not the answer.</p>
+<figure class="mg" data-scene="magnifier"><img src="/blog/assets/media/gemini-notebook-contract-audio-summary/magnifier.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white contract page with lilac lines lies flat. A sky citation bubble pops up beside it and a dotted blue line runs from the bubble to one line on the page. A yellow magnifier glides along the dotted line and stops over it, the line under the glass turns mint, and a blue label reading check the quote appears. Tap the magnifier to send it to another line and play it again."><figcaption>Citations jump to the quote. Google chat help, read 25 Nov 2026.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="which-questions-should-you-ask-a-contract">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="which-questions-should-you-ask-a-contract" tabindex="-1">Which questions should you ask a contract? <a class="anchor" href="#which-questions-should-you-ask-a-contract" aria-hidden="true">#</a></h2>
+<p>Ask about money, then getting out, then who is responsible. Change the words in brackets.</p>
+<ul>
+<li>
+<p>“List every payment this document requires, with its due date.”</p>
+</li>
+<li>
+<p>“Can the [rent, premium, interest rate] change during the term? Quote the clause.”</p>
+</li>
+<li>
+<p>“What fees or penalties can be charged, and what triggers each one?”</p>
+</li>
+<li>
+<p>“What can be deducted from the deposit?”</p>
+</li>
+<li>
+<p>“How can this agreement end early, and what does that cost?”</p>
+</li>
+<li>
+<p>“How much notice must each side give, and in what form?”</p>
+</li>
+<li>
+<p>“Does this renew automatically? If so, when, and how is it stopped?”</p>
+</li>
+<li>
+<p>“Who pays for repairs and maintenance, case by case?”</p>
+</li>
+<li>
+<p>“What does this document forbid?”</p>
+</li>
+<li>
+<p>“What is excluded or not covered?”</p>
+</li>
+<li>
+<p>“Which clauses would a careful reader negotiate or ask about before signing? Quote each one.”</p>
+</li>
+<li>
+<p>“Does any part of this document contradict another part?”</p>
+</li>
+<li>
+<p>“What does this document not say that an agreement like this usually covers?” Treat this answer with extra care: what the file does not say has no quote to cite.</p>
+</li>
+</ul>
+<p>Last: “Explain clause [number] in plain words.” Then read the real clause through its citation.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-make-a-mind-map-and-an-audio-overview">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="how-do-you-make-a-mind-map-and-an-audio-overview" tabindex="-1">How do you make a mind map and an Audio Overview? <a class="anchor" href="#how-do-you-make-a-mind-map-and-an-audio-overview" aria-hidden="true">#</a></h2>
+<p>Select the “Mind Map” chip in the chat for a map, or “Audio Overview” in the “Studio” panel for the spoken summary. The map shows “main topics and related ideas as a branching diagram”; select a node to ask about it.</p>
+<p>The <a href="https://support.google.com/gemininotebook/answer/16212820?hl=en">Audio Overview page</a> lists four formats:</p>
+<ul>
+<li><strong>Deep Dive</strong>, the default: two hosts.</li>
+<li><strong>The Brief</strong>: one speaker, “the key takeaways of a document in under two minutes”. Our view: start here.</li>
+<li><strong>The Critique</strong>: two hosts give “a constructive evaluation”.</li>
+<li><strong>The Debate</strong>: two hosts debate it.</li>
+</ul>
+<p>You can add a prompt; one to try: “Focus on what must be paid, what is not allowed, and how to get out. Skip the definitions.” It “may take a couple of minutes” and runs in the background. Extras: 80+ languages and Download. English only: Shorter or Longer length, and “Interactive mode”, where you select “Join” to question the hosts.</p>
+<figure class="mg" data-scene="radio"><img src="/blog/assets/media/gemini-notebook-contract-audio-summary/radio.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white contract with lilac lines and a sky staple slides into the top of a blue radio. Its lines come out on the radio screen as a mint sound wave, a yellow tag on the radio reads Audio Overview, and a sky dial turns to The Brief. Tap the radio to turn the dial through Deep Dive, The Brief, The Critique and The Debate."><figcaption>The Brief: under two minutes. Google Audio Overview help, read 25 Nov 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-it-get-wrong-and-how-do-you-check">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="what-does-it-get-wrong-and-how-do-you-check" tabindex="-1">What does it get wrong, and how do you check? <a class="anchor" href="#what-does-it-get-wrong-and-how-do-you-check" aria-hidden="true">#</a></h2>
+<p>Google says it can be wrong: <a href="https://support.google.com/gemininotebook/answer/16212820?hl=en">Audio Overviews</a> “may contain inaccuracies or audio glitches”, and its <a href="https://support.google.com/gemininotebook/answer/16212283?hl=en">Mind Maps page</a> says “Gemini Notebook can be inaccurate; please double check its responses.”</p>
+<p>Our view:</p>
+<ul>
+<li>Treat the audio as a tour; check what matters in the chat.</li>
+<li>A summary leaves things out. A skipped clause can still cost you money.</li>
+<li>With a scan, a thin or odd first summary may mean the text was misread, which spoils later answers.</li>
+<li>It does not know your local law or what is normal in your market.</li>
+<li>Anything with a number, a date or the word “must”: read it yourself in the original. Take what stays unclear to a professional.</li>
+</ul>
+<figure class="mg" data-scene="bookmark"><img src="/blog/assets/media/gemini-notebook-contract-audio-summary/bookmark.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white contract page with lilac lines lies open. A yellow bookmark slides down the page and stops at a line that reads must, the line glows mint, and a blue tag on the bookmark reads read it yourself while a sky dot blinks beside it. Tap the bookmark to move it to the next line and play it again."><figcaption>It can be inaccurate. Google Mind Maps help, read 25 Nov 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="is-your-contract-private">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="is-your-contract-private" tabindex="-1">Is your contract private? <a class="anchor" href="#is-your-contract-private" aria-hidden="true">#</a></h2>
+<p>On a personal account, Google says your data “is not used to train Gemini Notebook unless you provide feedback”. When you share feedback, Google “may review the full context of that interaction, including your queries, uploads, and the model’s responses” (<a href="https://support.google.com/gemininotebook/answer/16213268?hl=en">plans page</a>).</p>
+<ul>
+<li>Chat history “is retained and kept private to you”. Clear it with “Delete Chat History” in the chat panel’s three dots menu.</li>
+<li>“Avoid uploading documents you don’t have rights to,” says Google.</li>
+<li>Work and school accounts follow Workspace terms and their admin.</li>
+</ul>
+<p>Our view: skip thumbs up or down on private documents, consider blacking out ID numbers, bank details and signatures, and use a personal account for personal papers.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-should-you-try-when-it-fails">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="what-should-you-try-when-it-fails" tabindex="-1">What should you try when it fails? <a class="anchor" href="#what-should-you-try-when-it-fails" aria-hidden="true">#</a></h2>
+<p>Usually a usage limit, an unclear question or the phone app.</p>
+<ul>
+<li><strong>“Limit reached.”</strong> The quota “refreshes every 5 hours until you reach your weekly limit” (<a href="https://support.google.com/gemininotebook/answer/17670842?hl=en">usage page</a>). Check “Settings”, then “Usage”, top right. On the web, “Generate later” waits for your limit; it “may take a couple hours”.</li>
+<li><strong>No answer.</strong> Google names safety flags and unclear phrasing: “Try to rephrase your question to be clearer or more specific.”</li>
+<li><strong>No “Mind Map” chip.</strong> You are probably in the phone app. Use a browser.</li>
+<li><strong>Not offered.</strong> It is for users “above the age of consent” in listed countries (<a href="https://support.google.com/gemininotebook/answer/16164461?hl=en">help page</a>).</li>
+</ul>
+<p>Also on this blog: <a href="/blog/upscayl-make-a-small-photo-sharp/">How to use Upscayl to make a small photo sharp again</a> and <a href="/blog/what-is-gemini-spark/">Gemini Spark: what it is, what it costs and who can get it</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is Gemini Notebook the same as NotebookLM?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Google renamed NotebookLM to Gemini Notebook on 16 Jul 2026 and called it &quot;the same standalone product&quot;, per its blog post.</p></details>
+          <details><summary>Is Gemini Notebook free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with limits. Google&#39;s plans page says you can sign up at no charge with a Gmail account. Its usage page says the quota refreshes every 5 hours until you reach a weekly limit. Checked 25 Nov 2026.</p></details>
+          <details><summary>Can Gemini Notebook read a PDF contract?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. PDF and Word files are supported, and one uploaded file can hold up to 500,000 words or 200MB. Treat it as a first read, not legal advice: Google says not to rely on it for legal advice.</p></details>
+          <details><summary>What are the Audio Overview formats?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>There are four: Deep Dive, the default, with two hosts; The Brief, one speaker with the key takeaways in under two minutes; The Critique; and The Debate.</p></details>
+          <details><summary>Does Google train on an uploaded contract?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On a personal account, Google says your data &quot;is not used to train Gemini Notebook unless you provide feedback&quot;. When you share feedback, Google &quot;may review the full context of that interaction, including your queries, uploads, and the model&#39;s responses&quot;. Our view: skip the thumbs up or down in a notebook that holds a private document.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Checked on 25 Nov 2026:</p>
+<ul>
+<li><a href="https://support.google.com/gemininotebook/answer/16164461?hl=en">About</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16213268?hl=en">Learn about Gemini Notebook’s plans</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16206563?hl=en">Create a notebook</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16215270?hl=en">Sources</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Chat</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16212283?hl=en">Mind Maps</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/16212820?hl=en">Audio Overview</a></li>
+<li><a href="https://support.google.com/gemininotebook/answer/17670842?hl=en">Usage limits</a></li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">NotebookLM is now Gemini Notebook</a>, 16 Jul 2026</li>
+</ul>
+<p>This guide is independent. It is not made, checked or paid for by Google.</p>
+<link rel="stylesheet" href="/blog/assets/media/gemini-notebook-contract-audio-summary/motion.css"><script defer src="/blog/assets/media/gemini-notebook-contract-audio-summary/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-aitools" href="/blog/topics/ai-tools/">AI tools</a><a class="chip c-plain" href="/blog/tags/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a><a class="chip c-plain" href="/blog/tags/research/">Research</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in AI tools</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/adobe-scan-straighten-page/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-04">4 Dec 2026</time></p>
+    <h3><a href="/blog/adobe-scan-straighten-page/">Turn a crooked photo of a page into a flat scan with Adobe Scan</a></h3>
+    <p>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/lumo-ai/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-04">4 Dec 2026</time></p>
+    <h3><a href="/blog/lumo-ai/">How to ask a private question with Lumo, Proton&#39;s free AI chat</a></h3>
+    <p>Lumo is a free AI chat from Proton, and you can start chatting with no account. The steps, which model to pick, what Proton keeps and the limits.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/brave-leo-ai/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-aitools">AI tools</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/brave-leo-ai/">Ask AI about a web page with Brave Leo, no account needed</a></h3>
+    <p>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

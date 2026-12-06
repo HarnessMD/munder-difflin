@@ -1,232 +1,148 @@
 ---
-title: "How to Install and Use Munder Difflin: A Beginner's Guide"
-description: "A plain language guide to Munder Difflin 0.5.2. What a coding agent is, which AI engine to pick based on what you already pay for, the one terminal command you'll ever run, and how to install and set it up on macOS, Windows or Linux."
+title: "How to Install Munder Difflin 0.6.0: A Beginner's Guide From Zero to a Working Office"
+seoTitle: "How to Install Munder Difflin 0.6.0: Beginner's Guide"
+description: "Install Munder Difflin 0.6.0 on macOS, Windows or Linux: which AI engine to pick, the sign in, first open, Messages, the Cloud Office and a fix for each failure"
 date: 2026-06-05
-updated: 2026-09-10
+updated: 2026-12-03
+checked: 2026-12-03
 category: guides
 categoryLabel: Guides
 type: Non-technical
 pinned: true
 pinOrder: 1
 primaryKeyword: "how to install munder difflin"
-secondaryKeywords: ["munder difflin download", "munder difflin setup", "what is a coding agent", "munder difflin windows", "free ai coding agent", "antigravity free", "munder difflin beginner guide"]
-tags: ["Guides", "Getting Started", "Tutorial", "Non-Technical", "Automation"]
+secondaryKeywords: ["munder difflin download", "munder difflin setup", "install munder difflin windows", "install munder difflin mac", "what is an ai engine", "munder difflin free plan engines", "munder difflin beginner guide", "munder difflin not installed fix", "munder difflin cloud office"]
+tags: ["Guides", "Getting Started", "Tutorial", "Non-Technical"]
+feature: subscriptions
 author:
   name: Chaitanya Giri
   initials: CG
+takeaways:
+  - title: "Six steps to a working office"
+    text: "On Free, setup has six steps: the sign in, your workspace, a simulation, your orchestrator, permissions and a last look."
+    source: "In the app"
+  - title: "Six engines start on Free"
+    text: "Claude Code, Codex, Antigravity, Grok, Qwen and Crush start on Free. Pro, Max or a Teams seat unlocks every engine."
+    source: "In the app"
+  - title: "The Cloud Office comes with Max"
+    text: "Its agents keep working while your computer sleeps, and Teams can add one to some or all seats."
+    source: "Pricing page"
 faq:
-  - q: "Do I need to know how to code to use Munder Difflin?"
-    a: "No. The onboarding asks whether you are technical or not on its very first screen, and the non-technical path replaces every piece of jargon with plain language. You will open a terminal exactly once, to install and log into your AI engine, and you can copy and paste those commands."
-  - q: "Does Munder Difflin cost anything?"
-    a: "The classic app is free and open source, with unlimited local agents. Pro and Teams are optional paid plans with a 14 day trial. What you may pay for is the AI engine behind it. Antigravity is available at no charge and OpenCode has a free path, so you can run the whole thing without paying anything. If you already pay for ChatGPT or Claude, you can use those subscriptions instead."
+  - q: "Do I need to know how to code to install Munder Difflin?"
+    a: "No. You type two or three commands, to install an AI engine and sign in to it, and you can copy and paste them. If you skip that, the app offers to install a missing engine when an agent starts. You still sign in to the engine yourself."
+  - q: "Do I need an account?"
+    a: "Yes. Setup asks you to sign in through your browser, on the free plan as well. The browser does not open by itself: press Open browser to sign in and sign in there. The screen usually moves on by itself; if it does not, paste the code the browser shows into the app."
+  - q: "Which operating systems does Munder Difflin 0.6.0 run on?"
+    a: "macOS on Apple silicon or Intel, 64 bit Windows and 64 bit Linux. The 0.6.0 installers are a universal .dmg for Macs, a setup .exe for Windows and an .AppImage for Linux, from the download page."
+  - q: "Which AI engines work on the free plan?"
+    a: "Claude Code, Codex, Antigravity, Grok, Qwen and Crush. Gemini CLI, OpenCode, Pi, Copilot, Kimi Code, Cursor and a custom command do not start on Free, because the app cannot count their tokens yet. Pro, Max or a Teams seat unlocks every engine."
   - q: "Can these agents really change files on my computer?"
-    a: "Yes, and that is the point, so it is worth understanding before you start. An agent can read files, write files and run commands in the folders you give it. You choose how much freedom it has during setup, and you can set it to ask permission before every change."
-  - q: "Which operating systems does Munder Difflin run on?"
-    a: "macOS, Windows and Linux. macOS ships as one universal .dmg for Apple Silicon and Intel, Windows 10 and 11 as a setup installer or a portable build, and Linux as an AppImage."
-  - q: "Is my code or data sent anywhere?"
-    a: "The app runs on your machine and stores its files there. Your prompts and the files an agent reads do go to whichever AI engine you picked, the same as if you used that tool directly. Anonymous usage telemetry is opt-out and every event is listed publicly in TELEMETRY.md."
+    a: "Yes, and that is the point, so understand it before you start. An agent starts in its own folder and can read files, write files and run commands. It is not locked in there: it can reach anything your account can. Start with a new empty folder and watch what the agents do before you point one at anything you care about."
+  - q: "Do my agents keep working when my computer is off?"
+    a: "In a Cloud Office, yes. The office on your computer stops when the app closes or the laptop sleeps. A Cloud Office runs on our servers, with its own orchestrator, so its agents keep working day and night. It comes with Max, or as an add on for Teams seats."
+startHere: true
+startOrder: 1
 ---
 
-<div class="callout tldr"><span class="ic">TL;DR</span><p>Pick an AI engine based on what you
-already pay for (or pick a free one). Install it with one command in the terminal, which is the
-only time you will open a terminal. Download Munder Difflin, answer six onboarding screens, and
-you have an office of AI workers you can watch on a screen.</p></div>
+<div class="callout tldr"><span class="ic">TL;DR</span><p>Download the app, install one AI engine and sign in to it. Open the app, sign in, name your workspace, pick a simulation and name your orchestrator. On <strong>Home</strong>, give it a first job in the message box.</p></div>
 
-If you have never used an AI coding tool, most guides start three steps ahead of you. This one does
-not. It starts with what these things actually are, then walks the whole way to a working setup.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. This guide installs Munder Difflin 0.6.0 for someone who has never used an AI agent, and has a fix for every way setup can fail.
 
-You will need about twenty minutes.
+What is new in this release is in [the 0.6.0 launch post](/blog/munder-difflin-0-6-0/).
 
-## First, what is Munder Difflin?
+## What is the short version?
 
-Munder Difflin is a desktop app that runs a small office of AI workers on your computer.
+Five steps. Each one links to its details below.
 
-You see an actual office floor on screen, with characters at desks. Each character is an AI agent
-working on something you asked for. One of them is your clone, the boss of the floor, who takes what
-you ask for, breaks it into jobs, and hands those jobs to the others. You talk to your clone, and
-your clone manages everyone else.
+1. [Download the app](#how-do-you-download-and-install-munder-difflin) and install it.
+2. [Pick one AI engine](#which-ai-engine-should-you-pick), by what you already pay for.
+3. [Install it and sign in](#how-do-you-install-an-engine-and-sign-in), or let the app install it.
+4. [Open the app](#what-happens-the-first-time-you-open-it): sign in, name your workspace, pick a simulation and name your orchestrator.
+5. [Give your orchestrator a first job](#what-do-you-do-in-your-first-ten-minutes) on **Home**, and watch.
 
-The app is free and open source. It runs on your machine, and it keeps its files on your machine. There are
-optional paid plans, Pro and Teams, but nothing in this guide needs them.
+## What is Munder Difflin?
 
-The thing it is not: a chatbot. You are not sitting there typing and waiting for replies. You give
-your clone a job, close the laptop, and come back to work that was done while you were gone.
+In plain words, it is a small office of AI workers on your computer, for research, writing, analysis, code and the rest of your knowledge work. One of them is your [orchestrator](/blog/munder-difflin-orchestrator/), the one you talk to. You give it a job, it splits the job into tasks, hands them to other agents and comes back to you only when something needs your decision. In the Munder Difflin simulation it starts as Michael, and setup lets you rename it.
 
-{% img "note-1" %}
+It is not a chatbot. You brief your orchestrator, do something else, and come back to finished work.
 
-## What is a coding agent, and how can it touch my computer?
+<figure class="mg" data-scene="office"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/office.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An office seen from the front on white. One wide desk with a screen stands at the front, marked your orchestrator. Behind it, on a step marked other agents, are four smaller desks, each with its own screen. A slip marked your job lands on the front screen, is torn into three smaller slips, and each flies to a different desk at the back, where a progress bar starts to fill. Two of those desks finish with a tick. The third stops part way and sends back a slip marked needs your decision, which lands on the front screen. The fourth desk gets no slip, and its screen runs a bouncing screensaver. A filing cabinet and a water cooler stand at the sides."><figcaption>What Munder Difflin does: you brief one orchestrator, it hands the pieces to other agents, and only the decisions come back to you. Tap the front desk to send another job.</figcaption></figure>
 
-This is the part worth reading slowly, because it is the part that surprises people.
+## What is an AI engine, and what can it touch on your computer?
 
-A **coding agent** is an AI that does not just talk back. It can act. Give a normal chatbot a
-question and it returns text. Give a coding agent a job and it will read your files, write new ones,
-run commands, install things, and check its own work, in a loop, until the job is done or it gets
-stuck.
+An AI engine is the program each agent runs on, such as Claude Code, Codex or Antigravity, and it can touch anything your account can. A chatbot answers with text. An engine reads your files, writes new ones, runs commands and checks its own work, in a loop, until the job is done. The job does not have to be code: a report or a sorted folder works the same way.
 
-It does this through a program on your computer called a **CLI agent**. CLI stands for command line
-interface, which is the text-only way of controlling a computer that predates windows and buttons.
-Claude Code, Codex, Antigravity and the others in this guide are all CLI agents. They are the engine.
-Munder Difflin is the office that runs a team of them and keeps track of everything around them:
-memory, tasks, schedules, files, and when to come ask you something.
+Each engine is a command line tool from an AI company, signed in with your own plan, and each agent runs it in a terminal of its own. The engine does the thinking. Munder Difflin is the office around them: tasks, memory, schedules, messages, and when to come and ask you.
 
-**So how does it reach your computer?** When you install one of these engines, it runs as a program
-with your permissions. Anything you can do from your own account, it can technically do: open your
-files, edit them, delete them, run software, reach the internet. It is not sandboxed away from your
-machine by default. That is exactly why it is useful, and exactly why you should be deliberate.
+An engine runs with your own permissions: anything you can do from your account, it can do, from changing files to deleting them. That is why it is useful, and why you should be deliberate. Three things keep it sane:
 
-Three things keep this sane, and Munder Difflin sets all three up during onboarding:
+1. **You choose the folder.** An agent starts in its own folder: one you give it, or one the app makes inside your workspace. It is not locked in there, so do not give your first one your whole home folder.
+2. **You choose how much freedom they have.** **Settings**, then **Autonomy & Budgets**, sets whether agents act on their own (**autonomous**) or pause for approval (**ask-first**). A new install starts on autonomous, so check it before your first real job.
+3. **You can watch.** Every agent has a live **Terminal** tab you can open and watch.
 
-1. **You choose which folders it can work in.** Agents work inside the projects you add. A project
-   is just a folder. Do not point your first one at your entire home directory.
-2. **You choose how much freedom it has.** During setup you pick whether agents work on their own or
-   pause and ask you before changing files and running commands. If you are new, pick ask.
-3. **You can watch it happen.** Every agent has a terminal you can open and read, live. Nothing
-   happens off-screen.
+{% img "autonomy-060", "Settings, then Autonomy & Budgets in Munder Difflin 0.6.0, with sample data: how much agents do alone, who may add agents, and the circuit breaker." %}
 
-<div class="callout note"><span class="ic">Start safe</span><p>For your first project, make a brand
-new empty folder and use that. Watch what the agents do for an hour before you point one at
-anything you care about.</p></div>
+<figure class="mg" data-scene="rooms"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/rooms.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. The floor plan of a house on white. Four pale rooms are each labelled as a folder: Documents, Photos, Projects and Downloads. Beside them is a hatched plot with a plus sign, labelled new empty folder. Its walls are drawn in and it becomes a fifth room, the only one drawn in colour. A small desk with a terminal on it drops into that room, a tag reading agent works here appears under it, and three new files appear beside it. The other rooms stay pale, and loose pages keep piling up in Downloads. Tapping a pale room colours it and moves a second desk in."><figcaption>For your first job, make a new empty folder and use that. The agent is not locked in there: it can reach anything your account can. Tap a room to give it another folder.</figcaption></figure>
 
-## Step 1: Which AI engine will you use?
+## What do you need before you install?
 
-Munder Difflin does not include an AI. It drives one you install. Twelve engines are supported, but
-you only need one, and the right one is usually decided by what you already pay for.
+Less than you would think. The app itself needs nothing else installed.
 
-Find yourself below.
+* **A computer.** A Mac with Apple silicon or Intel, or 64 bit Windows or Linux.
+* **An email address.** Setup asks you to sign in, on the free plan as well.
+* **One AI engine, signed in.** You can install it now with one command, or let the app install it later. Either way you sign in to the engine yourself, with your own subscription or key.
 
-### You do not want to pay anything
+Good to have, and you can add them after setup: git, and two small tools called `uv` and MemPalace that let agents search their memory by meaning. **Settings**, then **Prerequisites**, checks for these and for every engine: press **Check now**, and each row reads **Found** or **Not found**.
 
-**Use Antigravity.** It is Google's agentic development platform and it is
-[available at no charge](https://antigravity.google/). It ships with a command line tool called
-`agy`, which is what Munder Difflin drives. This is the best starting point for most people reading
-this guide.
+{% img "prerequisites-060", "Settings, then Prerequisites in Munder Difflin 0.6.0, with sample data: each engine shows Found or Not found, and a missing one shows the command that installs it." %}
 
-**OpenCode** is the other free path. It is open source, and it lets you bring your own model,
-including free and local ones.
+## How do you download and install Munder Difflin?
 
-<div class="callout note"><span class="ic">If you are in India, on Jio</span><p>Jio is running an
-offer that gives eligible users <a href="https://www.jio.com/google-gemini-offer/">Google AI Pro
-free for 18 months</a>. The terms on Jio's page: you must be over 18 and on an active unlimited 5G
-plan of ₹349 or above, prepaid or postpaid, kept active for the whole period, claimable once per
-number. Google AI Pro raises the daily request limits on <strong>Gemini CLI</strong>, which is a
-separate supported engine in Munder Difflin. Note that Jio's page does not mention Antigravity, so
-treat this as a boost to the Gemini CLI path rather than to Antigravity. Antigravity is free for
-everyone anyway. Check Jio's page for current terms, offers change.</p></div>
+Get the file for your system from the [download page](https://harnessmd.com/download), which lists every installer straight from the release server. For 0.6.0, these are the files:
 
-### You already pay for ChatGPT
+* **macOS, Apple silicon and Intel:** `Munder-Difflin-0.6.0-mac-universal.dmg`. It is one universal file. Open it and drag Munder Difflin into Applications. If it will not open, see [the fixes](#what-do-you-do-when-an-install-fails).
+* **Windows x64:** `Munder-Difflin-0.6.0-win-x64-setup.exe`. Run it and follow its steps.
+* **Linux x86_64:** `Munder-Difflin-0.6.0-linux-x86_64.AppImage`. Mark it as executable (`chmod +x` on the file), then run it.
 
-**Use Codex.** Your ChatGPT Plus or Pro subscription covers it. Nothing more to buy.
+Every plan uses the same app. Already on an older version? Install 0.6.0 over it; your agents, memory and settings stay.
 
-### You already pay for Claude
+<figure class="mg" data-scene="download"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/download.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A download page on white shows the address harnessmd.com/download and three buttons labelled macOS, Windows and Linux. A file hangs from a clip under each button: universal .dmg, setup .exe and .AppImage. Each button is pressed in turn and lets go of its file, which opens a parachute and floats down to a landing pad on the ground."><figcaption>The 0.6.0 downloads: a universal .dmg for macOS, a setup .exe for Windows and an .AppImage for Linux. Tap a button to drop its file again.</figcaption></figure>
 
-**Use Claude Code.** Your Claude Pro or Max subscription covers it. This is the engine the app was
-built against first, and it is the most thoroughly tested of the twelve.
+## Which AI engine should you pick?
 
-### The other engines
+Pick the engine you already pay for. Munder Difflin does not include an AI: it drives one you install. [harnessmd.com](https://harnessmd.com/) names twelve engines, plus a custom command of your own, and you need exactly one to start.
 
-Any of these work. Pick one only if you already use it.
+* **You pay for Claude:** use **Claude Code**. It is the app's default engine.
+* **You pay for ChatGPT:** use **Codex**.
+* **You pay for nothing:** use **Antigravity**, Google's engine, whose command is `agy`. You sign in with a Google account.
+* **You have a key from an AI provider:** use **Crush** on Free, or **OpenCode** on Pro, Max or Teams. Both run on the provider and model you choose, and you pay that provider.
 
-| Engine | Command | Good reason to pick it |
-|---|---|---|
-| Gemini CLI | `gemini` | You have Google AI Pro, including via the Jio offer |
-| Grok | `grok` | You have an xAI subscription |
-| Kimi Code | `kimi` | You use Kimi already |
-| Qwen | `qwen` | You want to run a model locally on your own hardware |
-| Crush | `crush` | You like Charm's tools |
-| Copilot | `copilot` | You have GitHub Copilot |
-| Cursor | `cursor-agent` | You have a Cursor subscription |
-| pi | `pi` | You use pi already |
+<figure class="mg" data-scene="engine"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/engine.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three cards lie on a white table, reading You pay for Claude, You pay for ChatGPT and You pay for nothing. Each card turns over in turn to show the engine to pick: use Claude Code with a Claude subscription, use Codex with a ChatGPT subscription, and use Antigravity if you pay for nothing. The third card turns over once more than it needs to and lands crooked before it straightens. The line under the cards ends on You need exactly one to start."><figcaption>Pick your first engine by what you already pay for: Claude Code with a Claude subscription, Codex with a ChatGPT subscription, Antigravity if you pay for nothing. Tap a card to flip it back.</figcaption></figure>
 
-You can add more engines later and run several at once, with different agents on different engines.
+Your plan decides which engines can start. On Free the app counts every agent's tokens toward the monthly allowance, and it can count six engines today. The others do not start on Free, and Pro, Max or a Teams seat unlocks every engine.
 
-## Step 2: Install your engine, and log in
+| Engine | Command | Installs with | Starts on Free |
+| --- | --- | --- | --- |
+| Claude Code | `claude` | npm or its own installer | Yes |
+| Codex | `codex` | npm | Yes |
+| Antigravity | `agy` | its own installer | Yes |
+| Grok | `grok` | its own installer | Yes |
+| Qwen | `qwen` | npm | Yes |
+| Crush | `crush` | npm | Yes |
+| Gemini CLI | `gemini` | npm | No |
+| OpenCode | `opencode` | npm or its own installer | No |
+| Pi | `pi` | npm | No |
+| Copilot | `copilot` | npm | No |
+| Kimi Code | `kimi` | its own installer | No |
+| Cursor | `cursor-agent` | its own installer | No |
 
-**This is the only step where you open a terminal.** Once it is done you will not need it again.
+The app can install any of them for you, and later you can run several at once, one per agent. The [Gemini CLI install guide](/blog/how-to-install-gemini-cli/) has that engine's steps.
 
-The terminal is a plain text window for typing commands. On macOS press `Cmd+Space`, type
-`Terminal`, press Enter. On Windows press the Start button, type `PowerShell`, press Enter. On Linux
-you already know.
+## How do you install an engine and sign in?
 
-Find your engine below, copy the block, paste it, press Enter. Wait for it to finish before typing
-the next line.
+Open a terminal and paste the lines for your engine one at a time, pressing Enter after each. A terminal is a plain text window for typing commands. On macOS press `Cmd+Space`, type `Terminal` and press Enter. On Windows press Start, type `PowerShell` and press Enter.
 
-{% img "shot-terminal", "Checking that the engines installed. This is the only time you need this window." %}
-
-### First: do you have Node.js?
-
-Most of these engines install through `npm`, which comes with Node.js. Check with:
-
-```bash
-node --version
-```
-
-If that prints a version number, you are ready. If it says "command not found", get the **LTS**
-build from [nodejs.org/en/download](https://nodejs.org/en/download), install it, then close the
-terminal window and open a fresh one.
-
-Antigravity, Claude Code and Cursor can be installed without Node.js. Everything else needs it.
-
-### Antigravity (free, no subscription)
-
-Google's coding agent. The command is `agy`. Homepage:
-[antigravity.google](https://antigravity.google/) · Install docs:
-[antigravity.google/docs/cli/install](https://antigravity.google/docs/cli/install/)
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://antigravity.google/cli/install.sh | bash
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://antigravity.google/cli/install.ps1 | iex
-```
-
-Then sign in:
-
-```bash
-agy
-```
-
-Your browser opens. Sign in with a Google account.
-
-### OpenCode (free, bring your own model)
-
-Open source, works with free and local models. Docs:
-[opencode.ai/docs](https://opencode.ai/docs)
-
-```bash
-npm install -g opencode-ai@latest
-opencode auth login
-```
-
-### Codex (with a ChatGPT subscription)
-
-Covered by ChatGPT Plus or Pro. Docs:
-[github.com/openai/codex](https://github.com/openai/codex)
-
-```bash
-npm install -g @openai/codex
-codex
-```
-
-On first run it opens a browser to sign you into your ChatGPT account.
-
-### Claude Code (with a Claude subscription)
-
-Covered by Claude Pro or Max. Docs:
-[docs.claude.com/en/docs/claude-code](https://docs.claude.com/en/docs/claude-code)
-
-```bash
-npm install -g @anthropic-ai/claude-code
-claude
-```
-
-If you would rather not install Node.js, use the standalone installer instead.
-
-macOS and Linux:
+**Claude Code** (a Claude subscription). macOS and Linux:
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
@@ -238,259 +154,205 @@ Windows PowerShell:
 irm https://claude.ai/install.ps1 | iex
 ```
 
-Then run `claude` and sign in when the browser opens.
+On any system, close the terminal and open a new one, then run `claude` once and sign in when the browser opens.
 
-### The other engines
-
-Same idea: install, then run the command once on its own to sign in.
-
-| Engine | Install it with | Then run | Official docs |
-|---|---|---|---|
-| Gemini CLI | `npm install -g @google/gemini-cli` | `gemini` | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
-| Grok | `npm install -g @xai-official/grok` | `grok` | [docs.x.ai](https://docs.x.ai/build/overview) |
-| Kimi Code | `npm install -g @moonshot-ai/kimi-code` | `kimi` | [kimi.com/code](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html) |
-| Qwen | `npm install -g @qwen-code/qwen-code@latest` | `qwen` | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) |
-| Crush | `npm install -g @charmland/crush` | `crush` | [charmbracelet/crush](https://github.com/charmbracelet/crush) |
-| Copilot | `npm install -g @github/copilot` | `copilot` | [docs.github.com](https://docs.github.com/copilot/concepts/agents/about-copilot-cli) |
-| Cursor | `curl https://cursor.com/install -fsS \| bash` | `cursor-agent` | [cursor.com/docs](https://cursor.com/docs/cli/overview) |
-| pi | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` | `pi` | [pi.dev/docs](https://pi.dev/docs/latest) |
-
-On Windows, the Cursor line is `irm 'https://cursor.com/install?win32=true' | iex` in PowerShell.
-
-### Check it actually installed
-
-Run this, swapping `claude` for whichever command you installed:
+**Codex** (a ChatGPT subscription) installs through npm, which comes with Node, on every system. It is the route the app itself takes:
 
 ```bash
-claude --version
+npm install -g @openai/codex
 ```
 
-A version number means you are done with the terminal. "Command not found" means the install did
-not finish, or the terminal is still running from before the install: close the window, open a new
-one, and try again.
+No Node on this computer? The app's **Install** button puts it on first, from nodejs.org, checksum checked.
 
-<div class="callout warn"><span class="ic">The one thing people skip</span><p><strong>You must
-actually sign in.</strong> Installing the tool is not the same as logging into it. Run the command
-once on its own and complete the sign-in before moving on, or Munder Difflin will find the engine
-and every agent will still fail the moment it starts.</p></div>
+Then close the terminal, open a new one and run `codex`. The first `codex` opens a sign in; choose to sign in with ChatGPT. [How to install Codex CLI](/blog/how-to-install-codex-cli/) covers Windows and updates.
 
-## Step 3: Install Munder Difflin
+**Antigravity** (no subscription). macOS and Linux:
 
-Go to [munderdiffl.in](https://munderdiffl.in) and download the build for your system, or take it
-straight from the
-[latest release on GitHub](https://github.com/chaitanyagiri/munder-difflin/releases/latest).
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-{% img "shot-download", "The download page. Pick the file that matches your computer." %}
+Windows PowerShell:
 
-**macOS.** Download the universal `.dmg`, which runs on Apple Silicon and Intel. Open it and drag
-Munder Difflin into Applications. The app is signed and notarized by Apple, so the first launch only
-shows the usual question about opening an app downloaded from the internet. Click Open.
+```powershell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
 
-**Windows.** Download the setup `.exe` and run it. If Windows SmartScreen shows a warning, click
-More info, then Run anyway. If the installer will not start at all, download the portable `.exe`
-from the release instead, which needs no installation.
+Then close the terminal, open a new one, run `agy` and sign in with a Google account.
 
-**Linux.** Download the `.AppImage`, make it executable (`chmod +x` on the file) and run it.
+**Crush** (a key from an AI provider you choose; you pay that provider):
 
-**Want to be sure the file is genuine?** Every release carries a `SHA256SUMS.txt`. Run
-`shasum -a 256` on the file you downloaded (or `Get-FileHash` in Windows PowerShell) and check that
-the value matches that file's line.
+```bash
+npm install -g @charmland/crush
+```
 
-## Step 4: Onboarding, six screens
+Crush takes your provider's key in the app: **Integrations**, then **AI providers**, where OpenCode, Pi and Qwen keep theirs too. Claude Code and Codex use their own sign in.
 
-Open the app. It walks you through setup. There are two intro screens and then four numbered steps.
+To check any of them, ask for its version, for example `claude --version`. A version number means you are done with the terminal.
 
-### Screen 1: Who are you?
+<figure class="mg" data-scene="terminal"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/terminal.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A light terminal window on white, above a row of keyboard keys with a large Enter key. A line types itself: npm install -g @openai/codex. Enter is pressed and a progress bar fills, slips back one block near the end, then finishes with a tick. A second line types codex, a dotted arrow runs from it to a small browser window that slides in over the terminal showing Sign in, and the button in that window turns into a tick. A third line types codex --version and prints three blocks that stand in for a version number, a tick and the words a version number."><figcaption>Install the engine, run it once to sign in, then ask for its version. The drawing uses Codex; every engine follows the same three steps. Tap the terminal to run it again.</figcaption></figure>
 
-It asks whether you are technical or not.
+<div class="callout warn"><span class="ic">The step people skip</span><p><strong>Installing an engine is not the same as signing in to it.</strong> Run its command once and finish the sign in. Otherwise the agent cannot start, and the app asks you to sign in: a <strong>Sign in to continue</strong> box, or a <strong>Sign in</strong> button on the agent's screen.</p></div>
 
-**Pick the non-technical option.** This is not a downgrade. It changes the language of the entire
-rest of the app, replacing engine ids, flags and model slugs with plain descriptions. You can change
-it later in Settings.
+### Or let the app install it
 
-{% img "shot-persona", "The first onboarding screen. Choosing the non-technical path rewrites the rest of the setup in plain language." %}
+You can skip the terminal. When you start an agent whose engine is missing, the app names the command it would run and offers an **Install** button. Nothing installs until you press it. It takes the first route that works here: npm, Node and then npm, the engine's own installer, or **Open the docs**.
 
-### Screen 2: Meet your office
+The sign in is still yours. The app shows the engine's link in a **Sign in to continue** box, with **Open link**, a code or a field for one when the engine uses them, and **Use the terminal instead**. When the sign in is done, press **Setup complete, start agent**.
 
-An explanation of what you are about to set up. Read it and continue.
+## What happens the first time you open it?
 
-{% img "shot-welcome", "The office tour screen." %}
+First the app says what it counts, then setup asks for the rest: on Free, six steps. The words in bold are the words on the screen.
 
-### Step 1 of 4: A home for the app
+Before anything else, **What we count** says the app counts your agents' tokens and anonymous app events: "Never your projects, your messages or your agents' work." Press **Continue**.
 
-The app needs an empty folder to keep its own files: its settings, and your agents' memory.
+1. **How are you using Munder Difflin?** Pick **On my own**, or **With my team** if your admin sent you an invite code, and press **Continue**. Then comes **Sign in to continue**: press **Open browser to sign in**. The browser never opens by itself. Sign in there, and the screen moves on by itself. If it does not, copy the code the browser shows, paste it into **Code from the browser** and press **Use this code**, and setup goes on to the next step.
+2. **Name your workspace.** The default name is `HarnessAgents`. Everything your agents do lives in this one folder: their work, memory, tasks and history. **Browse** picks where it goes. The name cannot hold a space, and the app offers a fixed one. This screen also asks: **Are you technical or non-technical?** It changes the words, never what you can do.
+3. **Pick a simulation.** The world your agents live in: Munder Difflin first, six more, and **Minimal** for no office at all. Change it any time in Settings.
+4. **Meet your orchestrator.** Under **What do you want to call it?**, give it a name, then pick its engine: **Installed**, **Installs on first start** or **Not installed**. It starts on that engine's recommended model.
+5. **Allow what your agents need.** On a Mac, four rows: **Documents folder**, **Notifications** and **Microphone**, each with **Allow**, and **The rest of this Mac (optional)**, with **Open System Settings**. Each one is optional. On Windows and Linux there is one row, **Notifications**.
+6. **Your office is ready.** It lists what you set up. Press **Open the workspace**, and you are in.
 
-Something like `HarnessAgents` in your home folder is fine. It will create it if it does not exist.
-This is not where your work goes. It is the app's own filing cabinet.
+If your account owns a Pro key, the sign in adds it, the workspace screen shows **PRO key active**, and setup adds three screens: **Memory**, **AI tools** and **Webhooks**.
 
-{% img "shot-home", "Choosing a home folder. Make a new empty one." %}
+<figure class="mg" data-scene="signin"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/signin.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two windows on white. An app window on the left holds a button reading Open browser to sign in, an empty field labelled Code from the browser and a pale button reading Use this code. A dotted outline on the right marks the browser, which is not open yet. The first button is pressed and a browser window opens in the outline, with a crowded row of tabs, a tick, the words copy the code and a code drawn as a row of boxes with a dot in each. A copy of the code lifts out of the browser, travels across and drops into the field. Use this code turns yellow and is pressed, and the app window shows You are signed in."><figcaption>Sign in takes two windows: press Open browser to sign in and sign in there. If the screen does not move on by itself, copy the code from the browser, paste it into Code from the browser and press Use this code. Tap the app window to watch it again.</figcaption></figure>
 
-### Step 2 of 4: Your clone
+### Where do Free, a licence key and Pro come in?
 
-Name your clone and pick the engine that powers it. This is where the engine you installed in Step 2
-shows up. If it is not listed as installed, the sign-in did not finish, so go back and run the
-command once more.
+You start on Free, and the plans screen is where you change that. The free plan lets you use Pro features up to a monthly allowance of work tokens. While this month's allowance lasts, the app opens straight on Home. **Get PRO**, under the logo in the sidebar, opens the plans any time.
 
-Give your clone the most capable model available to you. It is doing the thinking and delegating,
-so it benefits from the extra capability more than the workers do.
+When Pro is not on, for example once the allowance is used up, the full plans screen opens instead, **Run your agents like a company**:
 
-{% img "shot-engine", "Naming your clone and picking its engine." %}
+* **Get PRO**, **Get Max** or **Set up a team** on the Pro, Max and Teams cards. Each opens our website with that plan picked.
+* **Continue with the free version**, under the cards: Free, in the Classic office.
+* **I have a licence key** and **I have an invite code**, at the foot.
 
-### Step 3 of 4: Your projects
+Compare the plans any time in **Settings**, then **Billing**, or on the [pricing page](https://munderdiffl.in/pricing.html).
 
-Add the folders you want agents working in. A project is just a folder. It can hold code, documents,
-notes, or anything else.
+<figure class="mg" data-scene="fork"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/fork.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A mini golf course on white, seen from above. A putter taps a ball off a mat marked after setup. The green lane splits into three branches, and a button sits on each one: Continue with the free version, I have a licence key and Get PRO. Each branch ends at a hole, marked Free, paste a key and checkout in your browser. The ball rolls to the split, stops, leans toward two of the branches, then takes the one under Continue with the free version, which turns yellow. It circles the rim of the hole once before it drops in, and a tick appears on the hole beside Free. The other two buttons then light up in turn. Tapping a branch sends the ball down that one."><figcaption>Without a licence, press Continue with the free version to start on Free. The plans screen also offers Get Max, Set up a team and I have an invite code. Tap a branch to take it.</figcaption></figure>
 
-You can skip this and add projects later. If you are adding one now, make it a new empty folder.
+With Pro on, from the allowance or a paid plan, the app opens on **Home**: your office's floor, with one message box under it. On a new install your orchestrator is the only agent. Lasting agents added later show **Sleeping** after 20 idle minutes, a time you change in **Settings**, **General**; a message or **Wake** on its screen wakes one.
 
-{% img "shot-repos", "Adding a project. A project is simply a folder." %}
+In the top bar, **Usage limits** shows the percent used for each engine, amber from 80 percent; a click shows reset times. Next to it, the Theme button opens **Simulation**: "Simulations do not consume tokens." The title bar switches between **Classic**, the plain office floor, and **PRO**, with Home and the other screens.
 
-### Step 4 of 4: Permissions
+## What do you do in your first ten minutes?
 
-The important screen. It asks how much agents can do on their own.
-
-**On** means agents carry out tasks without stopping to ask. Smoothest, and how you will eventually
-want it.
-
-**Off** means agents pause and ask you before changing files or running commands.
-
-**Start with off.** Watch a few tasks run, see what the agents actually try to do, and turn it on
-when you are comfortable. You can change this any time.
-
-{% img "shot-permissions", "The autonomy choice. Start with agents asking permission." %}
-
-## Step 5: Your first job
-
-You are looking at the office floor. Your clone is there. Nobody else yet.
-
-Talk to your clone the way you would talk to a capable new hire who has not met you yet. Be specific
-about the outcome, and do not bother specifying the steps.
+Send your orchestrator one clear job from **Home**, then watch it work. The message box's **To** picker starts on your orchestrator, which "hands the work to the right agent", or you pick one agent directly. Brief it the way you would brief a capable new hire: the outcome, the folder, and what done looks like.
 
 Weak: *"organise my files"*
 
-Better: *"Look in my Documents/receipts folder. Sort every PDF into subfolders by year, based on the
-date inside the document, not the filename. Tell me about anything you cannot read."*
+Better: *"Look in my Documents/receipts folder. Sort every PDF into folders by year, using the date inside the document, not the file name. Tell me about any file you cannot read."*
 
-Your clone will decide it needs a worker, hire one, and hand the job over. You will see a new
-character appear at a desk.
+Your orchestrator decides whether it needs help, and adds it: a temp for one job, or a lasting agent with a project folder inside your workspace. They show in the sidebar under **Agents** and **Temps**. Click any agent to open its screen, and its **Terminal** tab to watch it work.
 
-{% img "shot-floor", "The office floor on a fresh setup. Michael, your clone, is the only one here yet. The Command Center on the right is where work gets dispatched." %}
+### How do you talk to an agent in Messages?
 
-Click any agent to open its terminal and watch it work in real time.
+You talk to an agent in its thread, with a message box under it: the **Inbox** tab on an agent's screen, or the **Messages** tab on your orchestrator's. On every plan, 0.6.0 brings these:
 
-### Things people actually use this for
+<figure class="fig"><img src="/art/posters/messages.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing of the Messages window beside a small office: an agent works on a task in the thread while you reply from the message box."><figcaption>Messages: questions, replies and files in one thread.</figcaption></figure>
 
-Not all of these are coding.
+* **Questions in the box.** When an agent asks you something, a badge such as **1 question** shows in the message box. Click it, pick an answer or **Type your own answer**, and press **Submit**.
+* **Replies that quote you.** Each answer quotes the question it answers, so a long thread stays easy to follow.
+* **The model and your usage.** The model button by the message box opens the **Model** menu. Type / for the engine's commands, and find **Usage** there.
+* **A queue you can edit.** A message to a busy agent waits in the queue, under a line such as **1 queued**, and **Edit** changes it before it goes.
+* **Pages, photos and videos.** What an agent sends arrives as a card: **Show here**, or **Open in browser**, **Open in Photo viewer** or **Open in Video player**.
 
-- **Documents.** Sort a folder of files, rename them consistently, pull the numbers out of fifty
-  invoices into one spreadsheet.
-- **Research.** Give an agent a question and a place to write, and let it work through it while you
-  do something else.
-- **Code.** The obvious one. Fix a bug, add a feature, upgrade a dependency, write the tests.
-- **Repeating chores.** Anything you do every Monday, handed to a schedule instead.
-- **Long jobs.** The ones you keep not starting because they take four hours. Start one before bed.
+When that works, [your first hour](/blog/your-first-hour-with-munder-difflin/) covers the rest of the office, and [how to brief your orchestrator](/blog/how-to-talk-to-your-orchestrator/) has better requests. For ideas, [every agent on our own floor](/blog/ai-agent-use-cases-our-office/) shows the jobs we give ours.
 
-## Step 6: Add agents yourself
+## What does the Cloud Office add?
 
-Your clone hires people on its own, but you can hire directly too.
+A Cloud Office is a second office on our servers, with its own orchestrator, and its agents keep working while your computer sleeps or is closed. The office on your computer stops when the app closes or the laptop sleeps. A Cloud Office does not, and schedules and webhooks saved there still fire.
 
-Click add agent. You pick a name, an engine, a model and a project. Different agents can run on
-different engines, so you can put a free engine on the boring jobs and your paid one on the hard
-ones.
+Its agents have the same screens: **Inbox**, **Tasks**, **Terminal** and **History**. On Home, **To** lists them too: "Goes to your Cloud Office. Nothing changes in this office." Every agent there runs in a sandbox it cannot leave.
 
-{% img "shot-addagent", "The add agent panel: identity, workspace, engine, briefing. Yes, you pick which Office character they are." %}
+<figure class="mg" data-scene="cloud"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/cloud.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white laptop on the left closes its lid and a small lilac moon rises over it. On the right a sky blue cloud holds a mint card reading Cloud Office, where three yellow dots keep blinking as its agents work. A yellow arrow reading Mail both ways runs between them. Tapping the cloud shows soft white tags: Its own orchestrator, 2 vCPU, 4 GB memory, 100 GB disk and On Max."><figcaption>A Cloud Office keeps working while your computer sleeps, with mail both ways, and it is part of the Max plan. Tap the cloud to see what it holds.</figcaption></figure>
 
-Agents persist. Close an agent and its memory and inbox reattach when you bring it back, with the
-same identity.
+Max is the plan with a Cloud Office: everything in Pro, plus a machine of 2 vCPU, 4 GB memory and 100 GB disk. On Teams it is an add on for some or all seats. The [Cloud Office guide](/blog/munder-difflin-cloud-office/) has every step.
 
-## Step 7: Work that starts without you
+To start one, get Max: **Get Max** on the plans screen, or **Rent a Cloud Office** in the sidebar on Pro. Then open the You menu (your name, at the foot of the sidebar), choose **See Cloud Office**, pick its engine under **Choose what its orchestrator runs on** and press **Create my Cloud Office**.
 
-Open the triggers tab. Everything here starts work when you are not typing.
+## How do you move an agent to the Cloud Office and back?
 
-{% img "shot-triggers", "The triggers tab: schedules, context, webhooks and organisation." %}
+You drag the agent onto the Cloud Office in the sidebar, or right click it and choose **Run in**, then **Cloud Office**, and confirm in the sheet that opens. With an agent called Writer:
 
-**Schedules** run a prompt on a repeating clock. You give it a label, choose who it goes to, and
-write the prompt, which is sent word for word on every run. This is the feature that turns the app
-from a tool you use into something that runs on its own.
+1. Drag Writer's row out of the **Main Office** by its middle. The dots handle under its avatar works too; it shows when **Keep my agent order** is on in **Settings**, **General**.
+2. Drop it on the **Cloud Office** section. Under the pointer the whole section lights up and reads **Drop to run Writer in Cloud Office**.
+3. The drop opens the **Run in** sheet: **Run Writer in the Cloud Office**.
+4. Read what comes and what does not. Under **Comes with Writer**: memory, skills and settings, and work that is pushed. "Writer knows there what it knows here." Under **Does not come**: the open conversation, keys, mail and tasks, and work that is not pushed. "Push first to bring them."
+5. Keep or untick **Stop Writer in your Main Office**: "Writer runs in one office at a time. Untick to run a second copy there and keep this one going."
+6. Press **Move**, or **Copy and start** with the box unticked. **Cancel** leaves everything as it was.
 
-Good first schedule: every morning, ask an agent to check something and write you a short summary.
+Nothing moves until you confirm. You can close the sheet while it works: the agent's row shows the same steps.
 
-{% img "shot-schedule", "Creating a schedule. The prompt is sent word for word on every run." %}
+<figure class="mg" data-scene="move"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/move.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A soft white sidebar shows two sections headed MAIN OFFICE and CLOUD OFFICE, with agent rows marked by lilac and sky dots. Under an ink pointer, the row reading Writer lifts out of the Main Office and its place fades. As it reaches the Cloud Office, the whole section turns soft yellow with a yellow outline and the line Drop to run Writer in Cloud Office. On the drop a white sheet slides in titled Run Writer in the Cloud Office, with a yellow tick reading Stop Writer in your Main Office, a group Comes with Writer listing Memory, skills and settings, a group Does not come listing The open conversation, Keys and Mail and tasks, and two buttons, Cancel and a yellow Move. Tapping the scene plays the way back: the Main Office lights up with Drop to bring Writer back to the Main Office, and the sheet title reads Run Writer in the Main Office."><figcaption>The drop opens the Run in sheet, and nothing moves until you press Move. Munder Difflin 0.6.0. Tap the scene to play the way back.</figcaption></figure>
 
-**Context** handles what happens as an agent's memory fills up (see below).
+The way back is the same drag in reverse: drag Writer's Cloud Office row onto the **Main Office**, which reads **Drop to bring Writer back to the Main Office**. The sheet opens as **Run Writer in the Main Office**, and "Writer knows here what it learned there."
 
-**Webhooks** let an outside system post work in.
+{% img "shot-move-060", "The real screens in Munder Difflin 0.6.0, from a sample office: the Cloud Office lit up under a dragged row, and the Run in sheet the drop opens. The sample agent there is Pam; the folder and the repository are made up." %}
 
-**Organisation** lets a teammate's Munder Difflin send work to yours.
+## What is the IDE button for?
 
-## Step 8: Context and auto-compaction, briefly
+It opens a code editor on an agent's working folder, inside the app. Click an agent and press **IDE** on its screen. Use it to see what an agent just did without leaving the office.
 
-Every AI model has a limited working memory, called its context. A long-running agent will fill it.
-When it is full, the agent gets confused or stops.
+* Open, edit and save any file, or make a **New file**.
+* See what the agent changed: **changes**, **history** and **compare**.
+* Preview Markdown files, the plain text format agents write reports in, as **code**, **split** or **preview**.
+* Open images.
 
-**Auto-compaction** is the fix. When an agent's context gets close to full, the app has it summarise
-what has happened so far and carry the summary forward instead of the raw history. The agent keeps
-going without losing the thread.
+It is the quickest way to check an agent's work. Ask for a report, open the IDE and read the report in preview next to the files it describes.
 
-You control this under Context in the triggers tab: compact automatically, clear entirely, or leave
-it alone. The default is sensible and most people never touch it.
+<figure class="mg" data-scene="ide"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/ide.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A light code editor window on white. Its title bar holds a button reading IDE and the words an agent's working folder. Under it are three tabs, changes, history and compare, and a switch reading code, split and preview. A file list runs down the left side with a New file button at the bottom, and one file is selected. The code pane shows the file as grey bars, one bar per line. Two new lines type themselves in at the bottom, and a yellow dot marks the selected file as changed. The changes tab lights up and the two new lines are marked in green. The switch then slides to split, and a formatted preview with a heading and a bullet list opens beside the code. It slides to preview, where the preview fills the pane, and back to split. The scroll bar handle is tiny, because the file is long."><figcaption>The IDE button opens an editor on an agent's working folder: edit and save files, see changes, history and compare, and preview Markdown as code, split or preview. Tap the switch to change the view.</figcaption></figure>
 
-## Step 9: Settings worth knowing
+## What can you add after setup?
 
-Seven sections. These are the ones that matter early:
+Almost all of 0.6.0: setup asks for the minimum. Each line below names the plan it needs and links its guide. Free's monthly allowance opens the Pro view, but four things need a Pro licence, on trial or paid, or a Teams seat: connecting an AI app, a webhook's permanent address, the Office Memory cloud copy and the services you sign in to through Nango.
 
-- **General.** Change your home folder, switch between technical and plain language, pick your
-  language. The app runs in English, Simplified Chinese and Arabic.
-- **Prerequisites.** Checks whether your engines are actually installed and logged in. **This is the
-  first place to look when something is not working.**
-- **Agents & Models.** Which engines are available and which models each uses. New models show up
-  without an app update, because the model pickers read the latest list when the app launches.
-- **Autonomy & Budgets.** The permission choice from onboarding, plus spending limits per agent.
-  Worth setting a cap before leaving anything running overnight.
-- **Connections.** Slack, webhooks, MCP and the REST API.
-- **Voice.** Talk to your agents out loud.
-- **Memory & Knowledge.** What your agents remember between sessions.
+<figure class="fig"><img src="/art/posters/remote.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing of a house where your laptop keeps working at a desk, its notes rising to a cloud memory above the roof that an AI chat can reach."><figcaption>Your private cloud memory, open to your AI chat.</figcaption></figure>
 
-{% img "shot-settings", "The settings panel. Prerequisites is where you check that an engine is really installed." %}
+* **Remote office (Pro).** Claude, ChatGPT, Grok or Gemini search what your office knows and, if you allow it, hand a task to an agent. [Connect your AI with MCP](/blog/connect-munder-difflin-to-ai-with-mcp/).
+* **Webhooks (Pro).** GitHub, Linear, Telegram or your own code start work at one permanent address; calls made while your computer is off wait up to 7 days. [Webhooks](/blog/munder-difflin-webhooks/).
+* **Automations (Pro).** Work on a clock, every 15 minutes to every 24 hours, or on the days you pick. [Automations](/blog/munder-difflin-automations/).
+* **Integrations (Pro).** Gmail, Google Calendar, Drive and any REST API, with the keys kept away from your agents. [Integrations](/blog/munder-difflin-integrations/).
+* **Office Memory (Pro).** Shared notes searched by meaning, plus a private cloud copy your AI can search with your computer off. [Office Memory](/blog/munder-difflin-office-memory/).
+* **The Stapler (Pro).** Screenshot, record or dictate from any app, straight to an agent. [The Stapler](/blog/munder-difflin-stapler/).
+* **The Cloud Office (Max).** Above, and in [its guide](/blog/munder-difflin-cloud-office/).
+* **Teams.** Every seat gets Pro, and teammates' agents pass work across offices. [Teams](/blog/munder-difflin-teams/).
 
-## Step 10: Focus mode
+The rest lives in **Settings**, at the foot of the sidebar: **Prerequisites**, **Autonomy & Budgets** and **Memory & Knowledge** among them. A second engine comes with a new agent: on **Agents**, press **Add an agent** and pick it under **Provider**. The [Slack guide](/blog/connect-slack-to-munder-difflin/) walks through Slack. The plans are Free, Pro, Max and Teams; compare them in **Settings**, then **Billing**, or on the [pricing page](https://munderdiffl.in/pricing.html).
 
-When you want to stop watching the office and work with one agent, press the fullscreen control on
-its terminal. The floor disappears and you get a full-width terminal.
+## What do you do when an install fails?
 
-Press `Esc` to come back.
+Read the message first. The app says what is wrong in a sentence, and most screens carry the button that fixes it.
 
-{% img "shot-focus", "Focus mode. One agent, full width, no office." %}
+| What you see | What to do |
+| --- | --- |
+| "… is not installed on this computer.", with your engine's name in front | Press **Install**. If it stops, **Try again**. Or install it by **Open the docs**, then press **Check again**. |
+| At setup, the engine reads **Not installed** | Install it and press **Check again**, or pick Claude Code, which installs itself on first start. |
+| **Sign in needed** | Finish the engine's sign in in that agent's **Terminal** tab, then press **Setup complete, start agent**. |
+| "On the free plan this engine cannot start yet, because the app cannot count its tokens." | Pick Claude Code, Codex, Antigravity, Grok, Qwen or Crush, or move to Pro, Max or Teams. |
+| "Signing in needs the internet. Your work is safe on this machine. Reconnect and try again." | Reconnect, then try again. Nothing is lost. |
+| "Munder Difflin could not verify the secure connection to our server." | Check the computer's date and time. If they are right, ask whoever runs your network to allow the address in the message, then press **Try again**. |
+| "A folder name cannot hold a space." | Press the button that reads **Use** and the suggested name. |
+| A note that a port (a numbered door programs listen on) was in use and the session listens on another one | Nothing, unless something on this computer calls that port, such as a webhook. Then point it at the new number. |
+| macOS will not open the app | Try to open it once, then **System Settings**, then **Privacy & Security**, then **Open Anyway**, and enter your password. |
+| The plans screen says "Your PRO licence has ended." | Your agents and files are still on this computer. Press **Already paid? Sign in again**, or **Continue with the free version**. |
 
-## When something goes wrong
+If the message does not settle it, work up this list and stop at the first step that fixes it. The order is our view; the app itself only offers the first step.
 
-**An agent dies the moment it starts.** Almost always the engine is installed but not logged in.
-Open Settings, then Prerequisites. Or run the engine's command once in a terminal and finish the
-sign-in.
+1. **Check again.** Press **Check again** or **Try again** on the screen.
+2. **Restart the agent.** Close that agent and start it again.
+3. **Reopen the app.** Quit Munder Difflin completely and open it again.
+4. **Restart the computer.** The last resort, if step 3 did not help.
 
-**"Engine not installed" during onboarding, but you installed it.** The app looks for the command on
-your system path. Close the app completely and reopen it, since it reads your environment at launch.
+<figure class="mg" data-scene="fixes"><img src="/blog/assets/media/how-to-install-and-use-munder-difflin/fixes.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four stepping stones cross a small stream on white, between two green banks, each stone a little bigger than the last. They are labelled Check again, restart the agent, reopen the app and restart the computer. Every stone carries the same round restart arrow, drawn around a button, a terminal, an app window and a computer. Above the near bank a crooked card reading Install shows a progress bar snapped in two and a yellow warning mark. A pebble hops from the bank onto the first stone, the arrow spins, the broken half of the bar lifts and drops again, and the stone gets a lilac cross. The second stone goes the same way. On the third stone the bar mends and fills, the card straightens, a tick appears and the pebble stays there. The fourth stone is never needed. Past the far bank a speech bubble reads Still stuck? Ask your orchestrator. Tapping a stone makes that stone the one that works."><figcaption>When an install fails, work up four steps and stop at the first that fixes it: Check again, restart the agent, reopen the app, restart the computer. Tap a stone to hop that far.</figcaption></figure>
 
-**Windows blocks the installer.** If SmartScreen flags it, choose More info, then Run anyway, or use
-the portable build.
+Still stuck? Ask your orchestrator: *"The Codex install failed. Read the log and tell me why."* If its own engine failed, run its lines from the terminal section above, then press **Check again**. The log is `hive/log.jsonl` in your workspace folder, and a crashed agent's output is in `hive/crashes`.
 
-**macOS asks whether to open an app downloaded from the internet.** That is normal for anything you
-download. Click Open.
+Four things look like failures and are not:
 
-**Nothing is happening.** Check whether message delivery is paused in the Command Center. Paused
-means queued work is being held for every agent, and nothing is lost when you switch it back on.
+* **An agent reads Sleeping.** It rests until a message wakes it. Press **Wake** to start it now.
+* **An agent reads Looping.** That is the circuit breaker warning an agent that repeats itself or spends fast. It is the app working.
+* **An agent's session was cleared.** With **Clear on a switch of work** on in **Automations** (off by default), a session that has run 60 minutes is cleared when the agent's work switches. A file called `handoff.md` in its folder carries the thread across.
+* **Everything is slow with many agents.** Our view: each agent runs its own engine, so a big team needs memory. Run fewer at once, or move some to a Cloud Office.
 
-## The short version
-
-1. Pick an engine. Antigravity if you want free, Codex if you pay for ChatGPT, Claude Code if you
-   pay for Claude.
-2. Install it and sign in. One terminal command. The only one.
-3. Download Munder Difflin and install it.
-4. Six onboarding screens. Pick the non-technical path, use a new empty folder, start with agents
-   asking permission.
-5. Give your clone a real job and watch what happens.
-
-{% img "note-2" %}
-
-The app is [open source on GitHub](https://github.com/chaitanyagiri/munder-difflin). If you get
-stuck, the [Discord](https://munderdiffl.in) is the fastest place to ask.
+<link rel="stylesheet" href="/blog/assets/media/how-to-install-and-use-munder-difflin/motion.css"><script defer src="/blog/assets/media/how-to-install-and-use-munder-difflin/motion.js"></script>

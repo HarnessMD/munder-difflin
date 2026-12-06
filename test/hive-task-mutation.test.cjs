@@ -134,6 +134,7 @@ test('repairing the ledger restores normal mutation', (t) => {
 
   hive.writeTasks([card('slack-triage')]);
   const goodBytes = fs.readFileSync(tasksPath, 'utf8');
+  const originalId = tasks(hive)[0].id;
   fs.writeFileSync(tasksPath, 'not json at all', 'utf8');
   assert.throws(() => hive.addTask(card('webhook-1')), /unreadable/);
 
@@ -141,7 +142,10 @@ test('repairing the ledger restores normal mutation', (t) => {
   // a guard, not a tombstone.
   fs.writeFileSync(tasksPath, goodBytes, 'utf8');
   hive.writeTasks([card('slack-triage'), card('webhook-1')]);
-  assert.deepEqual(tasks(hive).map((task) => task.id), ['slack-triage', 'webhook-1']);
+  // Ticket keys replace legacy IDs; the alias tracks the original identity.
+  const repaired = tasks(hive);
+  assert.deepEqual(repaired.map((task) => task.alias ?? task.id), ['slack-triage', 'webhook-1']);
+  assert.equal(repaired[0].id, originalId, 'recovery must preserve the existing ticket key');
   assert.equal(hive.addTask(card('webhook-1')), false, 'dedupe still works on a healthy ledger');
 });
 

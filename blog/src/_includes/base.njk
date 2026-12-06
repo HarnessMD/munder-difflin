@@ -61,7 +61,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="{{ theme.fonts }}" rel="stylesheet" />
 <link rel="stylesheet" href="{{ theme.css | u }}" />
-{% block head %}{% endblock %}
+{% if theme.corkboard %}<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+{% endif %}{% block head %}{% endblock %}
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
   // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
@@ -97,12 +98,17 @@
 </script>
 </head>
 <body class="theme-{{ theme.key }}">
+{% if theme.corkboard %}
+<a class="skip" href="#main">Skip to content</a>
+{% include "corkboard/nav.njk" %}
+{% else %}
 <a class="skip-link" href="#main">Skip to content</a>
 {% include "nav.njk" %}
+{% endif %}
 <main id="main">
 {% block content %}{{ content | safe }}{% endblock %}
 </main>
-{% include "footer.njk" %}
+{% if theme.corkboard %}{% include "corkboard/footer.njk" %}{% else %}{% include "footer.njk" %}{% endif %}
 <script>
   // sticky-nav border on scroll
   (function () {
@@ -118,9 +124,10 @@
       if (!btn) return;
       var box = btn.closest('.yt');
       var id = box && box.getAttribute('data-yt');
-      if (!id) return;
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
       frame.title = box.getAttribute('data-title') || 'YouTube video';
       frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       frame.setAttribute('allowfullscreen', '');
@@ -129,5 +136,12 @@
   })();
 </script>
 {% block scripts %}{% endblock %}
+{% if theme.corkboard %}
+<script defer src="{{ '/assets/corkboard/blog.js' | u }}"></script>
+{%- if layout == "post.njk" or page.url == "/" %}
+{% include "corkboard/popup.njk" %}
+<script defer src="{{ '/assets/corkboard/popup.js' | u }}"></script>
+{%- endif %}
+{% endif %}
 </body>
 </html>
