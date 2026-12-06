@@ -51,6 +51,8 @@ export interface QwenUsageSample extends QwenUsageTotals {
   sessionId: string;
   model: string;
   usd: number;
+  /** When this count started from zero (the session's started_at): a resumed session keeps its id but counts again. */
+  runStart: number;
 }
 
 /** What the reader needs to know about one live Qwen agent. */
@@ -160,7 +162,8 @@ async function readSmall(root: string, file: string, max: number): Promise<strin
 interface FileState {
   ino: number;
   offset: number;
-  rest: string;
+  /** Bytes after the last newline: a line still being written, kept as bytes so a character split across reads stays whole. */
+  rest: Buffer;
   totals: QwenUsageTotals;
   model: string;
   any: boolean;
@@ -176,6 +179,8 @@ const zero = (): QwenUsageTotals => ({ input: 0, output: 0, cacheRead: 0, cacheC
 
 export class QwenUsageReader {
   private readonly agents = new Map<string, AgentState>();
+  /** Bumped by forget, so a read in flight then does not put the dead run's state back. */
+  private readonly generations = new Map<string, number>();
 
   constructor(private readonly now: () => number = Date.now) {}
 
@@ -206,7 +211,8 @@ export class QwenUsageReader {
   }
 
   /** The agent's session totals and model, or null when it has no request on disk yet. */
-  async read(agentId: string, target: QwenTarget): Promise<{ sessionId: string; model: string; totals: QwenUsageTotals } | null> {
+  async read(agentId: string, target: QwenTarget): Promise<{ sessionId: string; startedAt: number; model: string; totals: QwenUsageTotals } | null> {
+    const generation = this.generations.get(agentId) ?? 0;
     const session = await this.sessionOf(target);
     if (!session) return null;
     let root: string;
@@ -230,9 +236,9 @@ export class QwenUsageReader {
       totals.ts = Math.max(totals.ts, state.totals.ts);
       if (state.model) model = state.model;
     }
-    this.agents.set(agentId, agent);
+    if ((this.generations.get(agentId) ?? 0) === generation) this.agents.set(agentId, agent);
     if (!any) return null;
-    return { sessionId: session.sessionId, model, totals: { ...totals, ts: totals.ts || this.now() } };
+    return { sessionId: session.sessionId, startedAt: session.startedAt, model, totals: { ...totals, ts: totals.ts || this.now() } };
   }
 
   /** One month's file read on from `prior`; null when it is not there (or cannot be read). */
@@ -247,17 +253,20 @@ export class QwenUsageReader {
         // A new file under the same name, or one that shrank: read it from the start.
         let state: FileState = prior && prior.ino === opened.ino && opened.size >= prior.offset
           ? { ...prior, totals: { ...prior.totals } }
-          : { ino: opened.ino, offset: 0, rest: '', totals: zero(), model: '', any: false };
+          : { ino: opened.ino, offset: 0, rest: Buffer.alloc(0), totals: zero(), model: '', any: false };
         while (state.offset < opened.size) {
           const length = Math.min(READ_BLOCK_BYTES, opened.size - state.offset);
           const block = Buffer.allocUnsafe(length);
           const { bytesRead } = await file.read(block, 0, length, state.offset);
           if (!bytesRead) break;
           state.offset += bytesRead;
-          const lines = (state.rest + block.subarray(0, bytesRead).toString('utf8')).split('\n');
-          // The last piece may be a line Qwen is still writing: kept, and read whole next time.
-          state.rest = lines.pop() ?? '';
-          if (state.rest.length > MAX_LINE_BYTES) state.rest = '';
+          // Split on newline bytes, then decode whole lines: a character that falls across two reads stays whole.
+          const bytes = state.rest.length ? Buffer.concat([state.rest, block.subarray(0, bytesRead)]) : block.subarray(0, bytesRead);
+          const end = bytes.lastIndexOf(0x0a);
+          // After the last newline may be a line Qwen is still writing: kept, and read whole next time.
+          state.rest = Buffer.from(bytes.subarray(end + 1));
+          if (state.rest.length > MAX_LINE_BYTES) state.rest = Buffer.alloc(0);
+          const lines = end < 0 ? [] : bytes.subarray(0, end).toString('utf8').split('\n');
           for (const line of lines) {
             const model = addQwenUsageLine(line, sessionId, state.totals, since);
             if (model === null) continue;
@@ -276,6 +285,7 @@ export class QwenUsageReader {
 
   forget(agentId: string): void {
     this.agents.delete(agentId);
+    this.generations.set(agentId, (this.generations.get(agentId) ?? 0) + 1);
   }
 }
 
@@ -311,7 +321,7 @@ export class QwenUsageScheduler {
         const usage = await this.reader.read(agentId, target);
         // Forgotten while the read was in flight: this is the dead run's total.
         if (!usage || this.epochOf(agentId) !== epoch) return;
-        this.deps.ingest({ agentId, sessionId: usage.sessionId, model: usage.model, usd: 0, ...usage.totals });
+        this.deps.ingest({ agentId, sessionId: usage.sessionId, runStart: usage.startedAt, model: usage.model, usd: 0, ...usage.totals });
       } catch { /* usage must never affect the beat */ } finally {
         this.busy.delete(agentId);
       }

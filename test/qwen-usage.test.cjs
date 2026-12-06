@@ -180,7 +180,7 @@ test('the scheduler ingests the sample, one read at a time, and drops a read the
   const seen = [];
   let release;
   const reader = {
-    read: () => new Promise((resolve) => { release = () => resolve({ sessionId: SID_A, model: 'm', totals: { input: 1, output: 2, cacheRead: 3, cacheCreation: 0, ts: 9 } }); }),
+    read: () => new Promise((resolve) => { release = () => resolve({ sessionId: SID_A, startedAt: 7000, model: 'm', totals: { input: 1, output: 2, cacheRead: 3, cacheCreation: 0, ts: 9 } }); }),
     forget: () => {}
   };
   const s = new QwenUsageScheduler({ target: (id) => (id === 'none' ? null : { root: '/r', pid: 1, startedAt: 0 }), ingest: (x) => seen.push(x), reader });
@@ -189,7 +189,7 @@ test('the scheduler ingests the sample, one read at a time, and drops a read the
   await s.poll('andy'); // still busy: no second read
   release();
   await first;
-  assert.deepEqual(seen, [{ agentId: 'andy', sessionId: SID_A, model: 'm', usd: 0, input: 1, output: 2, cacheRead: 3, cacheCreation: 0, ts: 9 }]);
+  assert.deepEqual(seen, [{ agentId: 'andy', sessionId: SID_A, runStart: 7000, model: 'm', usd: 0, input: 1, output: 2, cacheRead: 3, cacheCreation: 0, ts: 9 }]);
   const second = s.poll('andy');
   s.forget('andy');
   release();
@@ -226,4 +226,66 @@ test('with the proxy live, its proxy- id never becomes a Qwen agent\'s resume ke
   assert.equal(sessionIdFits('qwen', PROXY), false);
   assert.equal(sessionIdFits('qwen', SID_A), true);
   assert.equal(sessionIdFits('crush', PROXY), true, 'other engines unchanged');
+});
+
+test('a character split across two reads is decoded whole', async () => {
+  const root = home();
+  const start = NOW - 60_000;
+  runtime(root, SID_A, 4242, start + 500);
+  const model = 'qwen-ñ-模型';
+  // Pad with another session's lines so the model's first multibyte character straddles the 256 KB read boundary.
+  const target = line(SID_A, 100, 10, 0, { model });
+  const lead = target.indexOf('ñ');
+  const pad = line(SID_B, 1, 1, 0);
+  let body = '';
+  while (Buffer.byteLength(body) + Buffer.byteLength(pad) <= 256 * 1024 - lead - 1 - 400) body += pad;
+  const filler = 256 * 1024 - lead - 1 - Buffer.byteLength(body);
+  body += line(SID_B, 1, 1, 0, { note: 'x'.repeat(filler - Buffer.byteLength(line(SID_B, 1, 1, 0, { note: '' }))) });
+  body += target;
+  assert.equal(Buffer.from(body).subarray(256 * 1024 - 1, 256 * 1024 + 1).toString('utf8'), 'ñ', 'the test puts ñ across the boundary');
+  fs.writeFileSync(usageFile(root, MONTH), body);
+  const got = await new QwenUsageReader(() => NOW).read('andy', { root, pid: 4242, startedAt: start });
+  assert.equal(got.model, model);
+  assert.equal(got.totals.output, 10);
+});
+
+test('a read in flight when the agent is forgotten does not put its state back', async () => {
+  const root = home();
+  const start = NOW - 60_000;
+  runtime(root, SID_A, 4242, start + 500);
+  fs.writeFileSync(usageFile(root, MONTH), line(SID_A, 100, 10, 0));
+  const r = new QwenUsageReader(() => NOW);
+  const reading = r.read('andy', { root, pid: 4242, startedAt: start });
+  r.forget('andy');
+  await reading;
+  assert.equal(r.agents.has('andy'), false);
+  await r.read('andy', { root, pid: 4242, startedAt: start });
+  assert.equal(r.agents.has('andy'), true, 'the next read keeps its state as usual');
+});
+
+test('token limits count a resumed Qwen session in full: a new runStart is a new count', () => {
+  const { TokenUsage } = loadTs('src/main/tokenUsage.ts');
+  const tu = new TokenUsage(() => null);
+  const s = (value, extra) => ({ agentId: 'andy', sessionId: SID_A, ts: 1, input: value, output: 0, cacheRead: 0, cacheCreation: 0, model: 'm', usd: 0, ...extra });
+  assert.equal(tu.record(s(5000, { runStart: 1000 }), 0), 0, 'the first sample is the baseline');
+  assert.equal(tu.record(s(10000, { runStart: 1000 }), 0), 5000);
+  // Restart & Continue: qwen --resume SID_A counts again from zero, and its first beat already sees 12k.
+  assert.equal(tu.record(s(12000, { runStart: 2000 }), 0), 12000);
+  assert.equal(tu.record(s(12500, { runStart: 2000 }), 0), 500);
+  // A provider without runStart keeps the old rule: same session, higher, is the difference.
+  const claude = new TokenUsage(() => null);
+  claude.record(s(10000), 0);
+  assert.equal(claude.record(s(12000), 0), 2000);
+});
+
+test('the reader finds Qwen\'s dir from the env Qwen was started with', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'index.ts'), 'utf8');
+  const target = src.slice(src.indexOf('const qwenUsage = new QwenUsageScheduler'), src.indexOf('ingest: (sample) => engineUsage.ingest(sample)', src.indexOf('const qwenUsage = new QwenUsageScheduler')));
+  assert.match(target, /env: ptyManager\.envOf\(ptyId!\) \?\? ptyManager\.childEnv\(\)/);
+  const pty = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'pty.ts'), 'utf8');
+  assert.match(pty, /const env = buildPtyEnv\(process\.env, userPath, opts\.env\);\s*const proc = pty\.spawn\(file, spawnArgs, \{[\s\S]*?\n\s*env\n\s*\}\);/);
+  const { providerSessionStore } = loadTs('src/shared/resumeStore.ts');
+  const dir = home();
+  const store = providerSessionStore('qwen', { env: { QWEN_RUNTIME_DIR: dir }, home: '/nowhere', cwd: '/work/app', readText: () => null });
+  assert.equal(store.root, dir, 'a QWEN_RUNTIME_DIR in the agent env moves the dir the reader reads');
 });

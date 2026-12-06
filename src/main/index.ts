@@ -887,8 +887,10 @@ const qwenUsage = new QwenUsageScheduler({
     const ptyId = a?.provider === 'qwen' ? ptyForAgent(agentId) : undefined;
     const info = ptyId ? ptyManager.info(ptyId) : null;
     if (!a || !info) return null;
+    // The env Qwen itself was started with: an agent's own env (a custom secret
+    // such as QWEN_RUNTIME_DIR) moves the dir Qwen writes to.
     const store = providerSessionStore('qwen', {
-      env: ptyManager.childEnv(),
+      env: ptyManager.envOf(ptyId!) ?? ptyManager.childEnv(),
       home: homedir(),
       cwd: a.cwd,
       readText: readQwenSettings

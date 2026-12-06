@@ -166,3 +166,22 @@ test('the fleet rate never goes negative when an engine session starts again fro
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'src', 'hooks', 'useTelemetry.ts'), 'utf8');
   assert.match(src, /const perMin = tokensPerMinute\(r\);/, 'the fleet hook uses the clamped rate');
 });
+
+test('after an engine session restarts from zero, the fleet rate is the new session\'s at once', () => {
+  const { foldRate, tokensPerMinute } = loadTs('src/renderer/src/hooks/useTelemetry.ts');
+  let r = foldRate(undefined, 18472, 0);
+  r = foldRate(r, 20472, 60_000);
+  assert.equal(tokensPerMinute(r), 2000);
+  // /clear: the new session's first sample is 500, then 2,500 a minute later.
+  r = foldRate(r, 500, 120_000);
+  r = foldRate(r, 2500, 180_000);
+  assert.equal(tokensPerMinute(r), 2000, 'the new session\'s own rate, not 0 until it passes 18.5K');
+  // A growing total (Claude's) keeps its first push as the baseline.
+  let c = foldRate(undefined, 1000, 0);
+  c = foldRate(c, 2000, 60_000);
+  c = foldRate(c, 4000, 120_000);
+  assert.equal(c.firstTs, 0);
+  assert.equal(tokensPerMinute(c), 1500);
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'renderer', 'src', 'hooks', 'useTelemetry.ts'), 'utf8');
+  assert.match(src, /const r = foldRate\(before, totalTokens\(s\), s\.ts\);/, 'the fleet hook folds through foldRate');
+});
