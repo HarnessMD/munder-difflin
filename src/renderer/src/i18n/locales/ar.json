@@ -771,6 +771,8 @@
     "noTerminal": "{{name}} ليس لديه طرفية حيّة.",
     "noChat": "لا توجد محادثة بعد.",
     "noChatSource": "الدردشة لا تستطيع قراءة واجهة {{name}} بعد — السجل الكامل في تبويب الطرفية.",
+    "chatShowAll": "عرض الكل ({{size}})",
+    "chatShowLess": "عرض أقل",
     "dispatchViaMichael": "إرسال — عبر {{godName}}",
     "suggestedOwner": "المالك المقترَح",
     "michaelDecides": "{{godName}} يقرّر",

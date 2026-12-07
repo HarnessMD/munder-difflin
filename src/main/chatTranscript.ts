@@ -75,15 +75,37 @@ function tsOf(value: unknown): number {
   return Number.isFinite(parsed) ? parsed : Date.now();
 }
 
+/** Text Claude Code itself writes into a `user` record, shaped like a prompt
+ * but never typed by the person: a slash command and its output (`<command-…>`,
+ * `<local-command-…>`), a `!` shell line and its output (`<bash-…>`), a
+ * background task finishing (`<task-notification>`), and the interrupt notice.
+ * The same set main/sessionTurn.ts and main/historyNormalize.ts skip. */
+export function isClaudeHarnessText(text: string): boolean {
+  return /^<(command-|local-command-|bash-|task-notification>)/.test(text) || text.startsWith('[Request interrupted');
+}
+
+/** `<system-reminder>` blocks Claude Code appends to a prompt; never the person's words. */
+function withoutSystemReminders(text: string): string {
+  return text.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim();
+}
+
 /** Claude Code's JSONL: `{type:'user'|'assistant', message:{content}, timestamp}`.
  * A record whose content is ONLY tool_use/tool_result blocks yields no text and
- * is skipped — that is exactly the raw tool traffic the chat view exists to hide. */
+ * is skipped — that is exactly the raw tool traffic the chat view exists to hide.
+ * So are records Claude Code marks as its own: `isMeta` (caveats, injected
+ * context), `isCompactSummary` (the "This session is being continued…" summary
+ * a compaction writes as a user turn) and `isSidechain` (a subagent's turns). */
 export const parseClaudeRecord: ChatRecordParser = (rec) => {
-  const r = rec as { type?: unknown; message?: { content?: unknown }; timestamp?: unknown };
+  const r = rec as {
+    type?: unknown; message?: { content?: unknown }; timestamp?: unknown;
+    isMeta?: unknown; isCompactSummary?: unknown; isSidechain?: unknown;
+  };
   if (r.type !== 'user' && r.type !== 'assistant') return null;
-  const body = textOfBlocks(r.message?.content);
+  if (r.isMeta === true || r.isCompactSummary === true || r.isSidechain === true) return null;
+  let body = textOfBlocks(r.message?.content);
+  if (r.type === 'user') body = withoutSystemReminders(body);
   if (!body) return null;
-  if (r.type === 'user' && isAppGeneratedPrompt(body)) return null;
+  if (r.type === 'user' && (isClaudeHarnessText(body) || isAppGeneratedPrompt(body))) return null;
   return { role: r.type, text: body, ts: tsOf(r.timestamp) };
 };
 

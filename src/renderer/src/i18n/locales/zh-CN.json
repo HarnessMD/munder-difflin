@@ -771,6 +771,8 @@
     "noTerminal": "{{name}} 没有实时终端。",
     "noChat": "还没有对话。",
     "noChatSource": "对话还无法读取 {{name}} 的 CLI — 完整记录在终端标签页。",
+    "chatShowAll": "显示全部（{{size}}）",
+    "chatShowLess": "收起",
     "dispatchViaMichael": "派发——经由 {{godName}}",
     "suggestedOwner": "建议负责人",
     "michaelDecides": "{{godName}} 决定",

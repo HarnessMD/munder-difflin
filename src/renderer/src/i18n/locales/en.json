@@ -771,6 +771,8 @@
     "noTerminal": "{{name}} has no live terminal.",
     "noChat": "No conversation yet.",
     "noChatSource": "Chat cannot read {{name}}'s CLI yet — the terminal tab has the full record.",
+    "chatShowAll": "show all ({{size}})",
+    "chatShowLess": "show less",
     "dispatchViaMichael": "DISPATCH — VIA {{godName}}",
     "suggestedOwner": "SUGGESTED OWNER",
     "michaelDecides": "{{godName}} decides",
