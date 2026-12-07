@@ -94,6 +94,7 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
   const { t } = useTranslation();
   const open = openQuestion(task);
   const answer = useAskAnswer(task.id, open);
+  const [note, setNote] = useState<string | null>(null);
   if (!open) return null;
   const label = askButtonLabel(t, answer, answer.note);
 
@@ -101,12 +102,16 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
     const text = answer.text.trim();
     if (!text || locked) return;
     onBusy(task.id);
+    setNote(null);
     const chosen = answer.picked.length ? answer.picked : undefined;
     const result = await saveAnswer(task, open, text, chosen);
     if (result.ok) {
       answer.clear();
       await sendAnswerNotice(task, open, text, chosen);
       await onDone();
+    } else {
+      setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
+      if (result.error === 'gone') await onDone();
     }
     onBusy(null);
   };
@@ -114,10 +119,14 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
   const dismiss = async () => {
     if (locked) return;
     onBusy(task.id);
+    setNote(null);
     const result = await saveDismissal(task, open);
     if (result.ok) {
       answer.clear();
       await onDone();
+    } else {
+      setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
+      if (result.error === 'gone') await onDone();
     }
     onBusy(null);
   };
@@ -157,7 +166,7 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
         value={answer.note}
         aria-label={t(answer.hasOptions ? 'askMe.notePlaceholder' : 'askMe.answerPlaceholder')}
         placeholder={t(answer.hasOptions ? 'askMe.notePlaceholder' : 'askMe.answerPlaceholder')}
-        onChange={(e) => answer.setNote(e.target.value)}
+        onChange={(e) => { setNote(null); answer.setNote(e.target.value); }}
         onKeyDown={(e) => {
           if (isComposingKey(e)) return;
           if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
@@ -178,6 +187,13 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
           padding: '4px 6px'
         }}
       />
+      {note && (
+        <div style={{
+          fontFamily: 'var(--cth-font-ui)',
+          fontSize: 11,
+          color: 'var(--cth-ink-700)'
+        }}>{note}</div>
+      )}
       <div style={{ display: 'flex', gap: 6 }}>
         <PixelButton size="sm" disabled={busy || !answer.text.trim()} onClick={() => { void send(); }}>
           {busy ? t('askMe.sending') : (label ?? t('askMe.respond'))}

@@ -1732,5 +1732,4 @@ export function useHive(config: HarnessConfig | null): void {
       for (const id of dead) void revive(id);
     });
   }, [config?.onboardingComplete]);
-
 }
