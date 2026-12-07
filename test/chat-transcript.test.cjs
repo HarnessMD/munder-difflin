@@ -151,7 +151,7 @@ test('the hook server keeps the session id out of the registry', () => {
   // recordSession() owns the registry's resume key. The chat lane only reads, so
   // it captures the id into its own map — before the Status early-return, so a
   // telemetry-only payload still carries it.
-  const hooks = read('src/main/hooks.ts');
+  const hooks = read('src/core/hookServer.ts');
   const capture = hooks.indexOf('this.sessionIds.set(agentId, p.session_id)');
   const statusArm = hooks.indexOf("if (event === 'Status')");
   const record = hooks.indexOf('this.hive.recordSession(agentId, p.session_id)');
