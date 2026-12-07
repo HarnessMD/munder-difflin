@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PixelButton } from './PixelButton';
 import { SpritePortrait } from './SpritePortrait';
 import { useStore, type Agent } from '@/store/store';
+import { resolveGodName } from '@shared/godIdentity';
 
 type Dundie = { id: string; title: string; winner: string; detail: string };
 
@@ -35,7 +36,7 @@ export function StageTab() {
   const { t } = useTranslation();
   const agents = useStore((s) => s.agents);
   const god = agents.find((a) => a.isGod) ?? null;
-  const godName = god?.name ?? 'Michael';
+  const godName = resolveGodName(god?.name);
   const workers = useMemo(
     () => agents.filter((a) => !a.isGod && !a.isAssistant && !a.id.startsWith('worker-')),
     [agents]
@@ -50,7 +51,7 @@ export function StageTab() {
   const [interimPick, setInterimPick] = useState('');
   const [drillBusy, setDrillBusy] = useState(false);
   const [lines, setLines] = useState<string[]>([]);
-  const [cameraOn, setCameraOn] = useState(true);
+  const [cameraOn, setCameraOn] = useState(false);
   const [annexNote, setAnnexNote] = useState<string | null>(null);
   const [annexBusy, setAnnexBusy] = useState(false);
 
@@ -189,6 +190,10 @@ export function StageTab() {
     if (!window.confirm(t('stage.drillConfirm', { godName, interim: interimName }))) return;
     setDrillBusy(true);
     const heldBefore = !!god.onHold;
+    const releaseHold = async (): Promise<void> => {
+      if (heldBefore) return;
+      try { await window.cth.hiveSetAgentHold(god.id, false); } catch { /* noop */ }
+    };
     try {
       const hold = await window.cth.hiveSetAgentHold(god.id, true);
       if (!hold?.ok) {
@@ -199,7 +204,7 @@ export function StageTab() {
         setDrillBusy(false);
         return;
       }
-      await window.cth.hiveSend(
+      const toInterim = await window.cth.hiveSend(
         {
           to: interim.id,
           act: 'request',
@@ -211,7 +216,16 @@ export function StageTab() {
         },
         'human'
       );
-      await window.cth.hiveSend(
+      if (!toInterim?.ok) {
+        await releaseHold();
+        persistDrill({
+          ...emptyDrill,
+          note: t('stage.drillFailed', { error: toInterim?.error ?? 'mail failed' })
+        });
+        setDrillBusy(false);
+        return;
+      }
+      const toGod = await window.cth.hiveSend(
         {
           to: 'god',
           act: 'inform',
@@ -220,6 +234,15 @@ export function StageTab() {
         },
         'human'
       );
+      if (!toGod?.ok) {
+        await releaseHold();
+        persistDrill({
+          ...emptyDrill,
+          note: t('stage.drillFailed', { error: toGod?.error ?? 'mail failed' })
+        });
+        setDrillBusy(false);
+        return;
+      }
       persistDrill({
         active: true,
         interimId: interim.id,
@@ -230,9 +253,7 @@ export function StageTab() {
       });
     } catch (e) {
       // Hold may already be on; leave it if we did not start from heldBefore.
-      if (!heldBefore) {
-        try { await window.cth.hiveSetAgentHold(god.id, false); } catch { /* noop */ }
-      }
+      await releaseHold();
       persistDrill({
         ...emptyDrill,
         note: t('stage.drillFailed', { error: e instanceof Error ? e.message : String(e) })
@@ -259,7 +280,7 @@ export function StageTab() {
         }
       }
       const interim = workers.find((a) => a.id === drill.interimId);
-      await window.cth.hiveSend(
+      const mail = await window.cth.hiveSend(
         {
           to: 'god',
           act: 'inform',
@@ -271,9 +292,13 @@ export function StageTab() {
         },
         'human'
       );
+      // Hold is already restored above when this drill owned it. Clear the
+      // rehearsal either way; surface a mail failure in the note.
       persistDrill({
         ...emptyDrill,
-        note: t('stage.drillCleared', { godName })
+        note: mail?.ok
+          ? t('stage.drillCleared', { godName })
+          : t('stage.drillFailed', { error: mail?.error ?? 'mail failed' })
       });
     } catch (e) {
       persistDrill({
