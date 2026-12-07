@@ -17,7 +17,6 @@ export function requestComposerFocus(id: string): void {
 }
 import { isComposingKey } from '@shared/imeGuard';
 import { AskMeStrip } from './AskMeStrip';
-import { TempSpawnBox } from './TempSpawnBox';
 import { useRtl } from '@/i18n/useDirection';
 import { attachWants, type AttachWant } from '@shared/attachDialog';
 import { SeasonCorner } from './season/SeasonCorner';
@@ -193,7 +192,6 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
   return (
     <>
     <AskMeStrip agent={agent} />
-    <TempSpawnBox agent={agent} />
     <div
       onDragOver={(e) => { e.preventDefault(); if (!dragOver) setDragOver(true); }}
       onDragLeave={(e) => {

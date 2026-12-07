@@ -5599,30 +5599,6 @@ ipcMain.handle('hive:patchTask', (_evt, id: unknown, patch: unknown) => {
   if (!hive.enabled()) return { ok: false, error: 'hive disabled (no harnessHome)' };
   return { ok: hive.patchTask(id, patch as Partial<Omit<HiveTask, 'id'>>) };
 });
-ipcMain.handle('hive:writeHandoff', (_evt, agentId: unknown, markdown: unknown) => {
-  if (typeof agentId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(agentId)) {
-    return { ok: false, error: 'bad agent id' };
-  }
-  if (typeof markdown !== 'string' || !markdown.trim() || markdown.length > 60_000) {
-    return { ok: false, error: 'bad handoff' };
-  }
-  const root = hive.root();
-  if (!root) return { ok: false, error: 'hive disabled (no harnessHome)' };
-  try {
-    const dir = join(root, 'agents', agentId);
-    mkdirSync(dir, { recursive: true });
-    const file = join(dir, 'handoff.md');
-    let prior = '';
-    try { prior = readFileSync(file, 'utf8'); } catch { /* first handoff */ }
-    const next = prior.trim()
-      ? `${markdown.trim()}\n\n---\n\n${prior.trim()}\n`
-      : `${markdown.trim()}\n`;
-    writeFileSync(file, next.slice(0, 80_000), 'utf8');
-    return { ok: true };
-  } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : String(e) };
-  }
-});
 ipcMain.handle('hive:patchTasks', (_evt, patches: unknown) => {
   if (!Array.isArray(patches)) return { ok: false, applied: [], error: 'invalid task patches' };
   if (!hive.enabled()) return { ok: false, applied: [], error: 'hive disabled (no harnessHome)' };

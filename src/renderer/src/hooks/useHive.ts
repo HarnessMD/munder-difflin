@@ -37,7 +37,6 @@ import { RESPONSE_STYLE_TAG, renderResponseStyle } from '../../../shared/respons
 import { acquireTerminal, resetTerminal, isTerminalAutomationSafe, terminalAutomationBlockFor } from '@/components/terminalPool';
 import { TURN_END_READING_MS, compactAwaited, decideContextTrigger } from '../../../shared/contextTriggerDecide';
 import { canDeliverToAgent, canSendNowMidTurn, deliverWithAcknowledgement, promptSeenSince, STUCK_MAX_AUTO_PRESSES, checkPrecondition, FORCE_COMPACT_CARRY_ON, forceCompactDue, statusAfterDelivery, statusWhenBreakerClears, stuckHeadAction, stuckHeadsReleasedBy } from './queueDelivery';
-import { runWorkSwitchClear, type WorkStretch } from './workSwitchClear';
 import { forgetExitedTerminals } from '../../../shared/openQuestion';
 import { openQuestions } from '@/store/openQuestions';
 import { OFFICE_CAST, DEFAULT_CHARACTER } from '@/scene/office/castRoster';
@@ -353,8 +352,6 @@ export function useHive(config: HarnessConfig | null): void {
   // mid-revive) within REVIVE_DEBOUNCE_MS is skipped. Set BEFORE the async spawn
   // so a re-entrant event can't race a second respawn for the same id.
   const reviving = useRef<Record<string, number>>({});
-  // Per lasting agent: when the current set of in-progress tasks started.
-  const workStretch = useRef<Record<string, WorkStretch>>({});
   // Reactive so the assistant bootstrap (effect #1b) re-runs once Michael is ready.
   const godStatus = useStore((s) => s.godStatus);
   // Per-pty `lastOutputAt`, refreshed by the quiescence sweep (#2e) and read by
@@ -1736,28 +1733,4 @@ export function useHive(config: HarnessConfig | null): void {
     });
   }, [config?.onboardingComplete]);
 
-  // Work-switch clear: after ~60 min on one task set, write handoff.md and queue a clear.
-  useEffect(() => {
-    if (!config?.onboardingComplete) return;
-    let stopped = false;
-    let running = false;
-    const tick = async (): Promise<void> => {
-      if (stopped || running) return;
-      running = true;
-      try {
-        await runWorkSwitchClear({
-          quietMs: ptyQuietMs,
-          quiesceMs: QUIESCE_IDLE_MS,
-          stretches: workStretch.current
-        });
-      } catch (err) {
-        console.error('[work-switch] clear failed', err);
-      } finally {
-        running = false;
-      }
-    };
-    void tick();
-    const timer = setInterval(() => { void tick(); }, 20_000);
-    return () => { stopped = true; clearInterval(timer); };
-  }, [config?.onboardingComplete]);
 }

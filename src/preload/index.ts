@@ -1548,9 +1548,6 @@ const api = {
     id: string,
     patch: Partial<Omit<HiveTask, 'id'>>
   ): Promise<{ ok: boolean; error?: string }> => ipcRenderer.invoke('hive:patchTask', id, patch),
-  /** Append a work-switch handoff note under hive/agents/<id>/handoff.md. */
-  writeHandoff: (agentId: string, markdown: string): Promise<{ ok: boolean; error?: string }> =>
-    ipcRenderer.invoke('hive:writeHandoff', agentId, markdown),
   /** Patch many cards in one write and one commit; `applied` names the ones
    *  that were patched (a card that is gone is skipped). */
   hivePatchTasks: (
