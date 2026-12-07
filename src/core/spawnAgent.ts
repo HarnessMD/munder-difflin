@@ -28,6 +28,7 @@ import { pickResumableSession } from '../shared/resumeKey';
 import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
 import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
+import { withClaudeRemoteControlSessionPrefix } from '../shared/claudeSpawnFlags';
 import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from '../main/cliInstall';
 import { isPrintModeRun, type CliSetupState } from '../shared/cliSetup';
 import { checkSignedIn, hasSignInCheck } from '../main/cliReadiness';
@@ -515,7 +516,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // flags. The permission posture for every provider was applied above.
     if (opts.hive && claudeProvider) {
       const cfg = readConfig();
-      const args = [...(opts.args ?? [])];
+      let args = [...(opts.args ?? [])];
       // Model precedence: an explicit per-agent --model (from the renderer) wins;
       // else the user's global defaultModel; else the role-based default tier. The
       // GOD is special-cased: it has its own engine config (godProvider/godModel), so
@@ -526,17 +527,16 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           : cfg.defaultModel ?? modelForRole(opts.hive, cfg);
         if (m) args.push('--model', m);
       }
-      // Name the Remote Control session after the agent (Michael, Jim, Dev1…) so it
-      // is identifiable in claude.ai / the mobile app. Otherwise Claude defaults the
-      // prefix to the machine hostname (e.g. "vyapaks-macbook-pro-…"), which is
-      // opaque when several agents run at once — especially with remoteControlAtStartup
-      // on, where RC auto-enables for every session. Slugify the friendly name into a
-      // single safe token; Claude still appends its own random suffix for uniqueness.
-      if (!args.includes('--remote-control-session-name-prefix')) {
-        const label = (opts.hive.name || opts.hive.id || '')
-          .trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
-        if (label) args.push('--remote-control-session-name-prefix', label);
-      }
+      // Remote Control session naming: only pass --remote-control-session-name-prefix
+      // when the installed Claude advertises it. Claude 2.1.83 rejects the flag and
+      // the agent exits before the first prompt. Naming still happens by typing
+      // `/remote-control <name>` at boot (remoteControlCommandForProvider). Until a
+      // cached `claude --help` probe exists, pass null help so we never risk spawn.
+      args = withClaudeRemoteControlSessionPrefix(
+        args,
+        opts.hive.name || opts.hive.id || '',
+        null
+      );
       // Coarse runaway cap.
       if (typeof cfg.maxTurns === 'number' && cfg.maxTurns > 0 && !args.includes('--max-turns')) {
         args.push('--max-turns', String(cfg.maxTurns));
