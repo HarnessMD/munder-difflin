@@ -103,32 +103,42 @@ function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
     if (!text || locked) return;
     onBusy(task.id);
     setNote(null);
-    const chosen = answer.picked.length ? answer.picked : undefined;
-    const result = await saveAnswer(task, open, text, chosen);
-    if (result.ok) {
-      answer.clear();
-      await sendAnswerNotice(task, open, text, chosen);
-      await onDone();
-    } else {
-      setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
-      if (result.error === 'gone') await onDone();
+    try {
+      const chosen = answer.picked.length ? answer.picked : undefined;
+      const result = await saveAnswer(task, open, text, chosen);
+      if (result.ok) {
+        answer.clear();
+        await sendAnswerNotice(task, open, text, chosen);
+        await onDone();
+      } else {
+        setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
+        if (result.error === 'gone') await onDone();
+      }
+    } catch {
+      setNote(t('askMe.failed'));
+    } finally {
+      onBusy(null);
     }
-    onBusy(null);
   };
 
   const dismiss = async () => {
     if (locked) return;
     onBusy(task.id);
     setNote(null);
-    const result = await saveDismissal(task, open);
-    if (result.ok) {
-      answer.clear();
-      await onDone();
-    } else {
-      setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
-      if (result.error === 'gone') await onDone();
+    try {
+      const result = await saveDismissal(task, open);
+      if (result.ok) {
+        answer.clear();
+        await onDone();
+      } else {
+        setNote(t(result.error === 'gone' ? 'askMe.gone' : 'askMe.failed'));
+        if (result.error === 'gone') await onDone();
+      }
+    } catch {
+      setNote(t('askMe.failed'));
+    } finally {
+      onBusy(null);
     }
-    onBusy(null);
   };
 
   return (
