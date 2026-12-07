@@ -155,6 +155,26 @@ export function codexScreenVerdict(lines: readonly string[], mode: 'type' | 'pre
   // The whole composer, not only its first row: a row drawn under the
   // placeholder before the blank is text too.
   if (mode === 'type' && bottom.composer !== '') return { ok: false, reason: 'the codex prompt is not empty' };
-  if (mode === 'press' && !boxHoldsTail(bottom.composer, text, 'end')) return { ok: false, reason: 'the codex prompt holds other text' };
+  if (mode === 'press') {
+    if (boxHoldsTail(bottom.composer, text, 'end')) return { ok: true, reason: 'prompt' };
+    // A long paste can wrap or keep trailing chrome so `end` fails while our
+    // text is still clearly in the composer. Pressing then is right; typing
+    // again pastes a second copy and the queue stalls (#978).
+    if (codexComposerHoldsOurs(rows, text)) return { ok: true, reason: 'prompt' };
+    return { ok: false, reason: 'the codex prompt holds other text' };
+  }
   return { ok: true, reason: mode === 'type' ? 'empty prompt' : 'prompt' };
+}
+
+/**
+ * Our delivery is already sitting in Codex's open composer (nothing covering
+ * it). Used to press Enter instead of typing the same paste again (#978).
+ */
+export function codexComposerHoldsOurs(lines: readonly string[], text: string): boolean {
+  const rows = lines.map((l) => l.replace(/\s+$/, ''));
+  const bottom = codexBottom(rows);
+  if (!bottom || codexCovered(rows, bottom) !== null) return false;
+  if (bottom.footer.some((r) => CODEX_TRANSIENT_FOOTER.some((f) => r.includes(f)))) return false;
+  if (!bottom.composer) return false;
+  return boxHoldsTail(bottom.composer, text, 'in');
 }
