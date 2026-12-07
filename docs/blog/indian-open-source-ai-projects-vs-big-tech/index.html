@@ -51,8 +51,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -137,52 +138,120 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-comparisons">
-  <header class="post-head wrap">
+
+<article class="post t-comparisons" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/comparisons/">Comparisons</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/comparisons/">Comparisons</a></li>
+        <li aria-current="page">Top 10 Indian open source projects that are giving US big tech a tough time</li>
+      </ol>
     </nav>
-    <h1>Top 10 Indian open source projects that are giving US big tech a tough time</h1>
+    <h1 id="post-title" class="long">Top 10 Indian open source projects that are giving US big tech a tough time</h1>
     <p class="dek">Ten open source AI projects from Indian developers, each lined up against the big tech product it takes on. Laya vs Jev, Munder Difflin vs Muse and Grok Bot.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-09-25">Sep 25, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-09-25">25 Sep 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>8 min read</span>
-      <span class="tag kind">Comparisons</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+      <a class="chip c-plain" href="/blog/tags/india/">India</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
     </div>
   </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a"><p>Big tech ships an AI product, charges $20 to $120 a month for it, and a few weeks later someone in Kerala or Bengaluru puts a free version on GitHub. Here are ten Indian open source AI projects doing exactly that, each one next to the big tech product it is up against.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-09-25">25 Sep 2026</time></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/indian-open-source-ai-projects-vs-big-tech/hero.png" alt="Ten small colourful mascots labelled Laya, Mem0, Munder Difflin, Plane, ToolJet, Khoj, Chatwoot, SigNoz, Supermemory and Composio pull a rope against a sweating grey robot labelled big tech, covered in stickers for Meta, Google, Microsoft, OpenAI, Amazon, SpaceXAI, Salesforce and Atlassian" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#1-laya-vs-typesafes-jev">1. Laya vs TypeSafe’s Jev</a></li>
+          <li><a href="#2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory">2. Mem0 vs OpenAI’s ChatGPT memory and Amazon’s AgentCore Memory</a></li>
+          <li><a href="#3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot">3. Munder Difflin vs Meta’s Muse and SpaceXAI’s Grok Bot</a></li>
+          <li><a href="#4-plane-vs-atlassians-jira">4. Plane vs Atlassian’s Jira</a></li>
+          <li><a href="#5-tooljet-vs-microsoft-power-apps">5. ToolJet vs Microsoft Power Apps</a></li>
+          <li><a href="#6-khoj-vs-googles-gemini-deep-research">6. Khoj vs Google’s Gemini Deep Research</a></li>
+          <li><a href="#7-chatwoot-vs-salesforces-agentforce">7. Chatwoot vs Salesforce’s Agentforce</a></li>
+          <li><a href="#8-signoz-vs-datadog">8. SigNoz vs Datadog</a></li>
+          <li><a href="#9-supermemory-vs-googles-notebooklm">9. Supermemory vs Google’s NotebookLM</a></li>
+          <li><a href="#10-composio-vs-openais-connectors">10. Composio vs OpenAI’s connectors</a></li>
+          <li><a href="#what-this-list-is-not">What this list is not</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <div class="ind10">
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>12 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#1-laya-vs-typesafes-jev">1. Laya vs TypeSafe’s Jev</a></li>
+            <li><a href="#2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory">2. Mem0 vs OpenAI’s ChatGPT memory and Amazon’s AgentCore Memory</a></li>
+            <li><a href="#3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot">3. Munder Difflin vs Meta’s Muse and SpaceXAI’s Grok Bot</a></li>
+            <li><a href="#4-plane-vs-atlassians-jira">4. Plane vs Atlassian’s Jira</a></li>
+            <li><a href="#5-tooljet-vs-microsoft-power-apps">5. ToolJet vs Microsoft Power Apps</a></li>
+            <li><a href="#6-khoj-vs-googles-gemini-deep-research">6. Khoj vs Google’s Gemini Deep Research</a></li>
+            <li><a href="#7-chatwoot-vs-salesforces-agentforce">7. Chatwoot vs Salesforce’s Agentforce</a></li>
+            <li><a href="#8-signoz-vs-datadog">8. SigNoz vs Datadog</a></li>
+            <li><a href="#9-supermemory-vs-googles-notebooklm">9. Supermemory vs Google’s NotebookLM</a></li>
+            <li><a href="#10-composio-vs-openais-connectors">10. Composio vs OpenAI’s connectors</a></li>
+            <li><a href="#what-this-list-is-not">What this list is not</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/indian-open-source-ai-projects-vs-big-tech/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Ten small colourful mascots labelled Laya, Mem0, Munder Difflin, Plane, ToolJet, Khoj, Chatwoot, SigNoz, Supermemory and Composio pull a rope against a sweating grey robot labelled big tech, covered in stickers for Meta, Google, Microsoft, OpenAI, Amazon, SpaceXAI, Salesforce and Atlassian">
+          </figure>
+        </div>
+
+        <div class="ind10">
 <style>
 /* the static hero is for cards and link previews; on the page the animated one leads */
 article .hero-wrap{display:none}
@@ -368,10 +437,13 @@ article .hero-wrap{display:none}
 <g transform="translate(700,96)"><path class="drip" style="animation-delay:0s" d="M0,0 C4,6 4,10 0,11 C-4,10 -4,6 0,0Z" fill="#A9D4F5" stroke="#1A1320" stroke-width="1.8"/></g><g transform="translate(842,104)"><path class="drip" style="animation-delay:0.7s" d="M0,0 C4,6 4,10 0,11 C-4,10 -4,6 0,0Z" fill="#A9D4F5" stroke="#1A1320" stroke-width="1.8"/></g><g transform="translate(724,76)"><path class="drip" style="animation-delay:1.3s" d="M0,0 C4,6 4,10 0,11 C-4,10 -4,6 0,0Z" fill="#A9D4F5" stroke="#1A1320" stroke-width="1.8"/></g>
 <g class="dust"><circle cx="720" cy="258" r="7" fill="#E4DEE9"/><circle cx="706" cy="252" r="5" fill="#E4DEE9"/><circle cx="824" cy="258" r="6" fill="#E4DEE9"/></g>
 </g></svg></figure>
-<div class="callout tldr"><span class="ic">TL;DR</span><p>Big tech ships an AI product, charges $20 to $120 a month for it, and a few weeks later someone in Kerala or Bengaluru puts a free version on GitHub. Here are ten Indian open source AI projects doing exactly that, each one next to the big tech product it is up against.</p></div>
+
 <p><strong>Full disclosure:</strong> number three is ours. We made the list, so we put ourselves on it. We did put ourselves third and not first, which we think shows admirable restraint.</p>
 <p><strong>How we picked:</strong> the project is open source on GitHub, AI sits at the core of it, it was started by Indian founders or developers, and there is a clear big tech product on the other side of the ring. Star counts come from the GitHub API on 25 September 2026. Stars measure attention, not quality, so treat them as a rough signal.</p>
-<h2 id="1-laya-vs-typesafes-jev" tabindex="-1">1. Laya vs TypeSafe’s Jev <a class="anchor" href="#1-laya-vs-typesafes-jev" aria-hidden="true">#</a></h2>
+</div>
+        <section class="sec" aria-labelledby="1-laya-vs-typesafes-jev">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <div data-cb-cont class="ind10"><h2 id="1-laya-vs-typesafes-jev" tabindex="-1">1. Laya vs TypeSafe’s Jev <a class="anchor" href="#1-laya-vs-typesafes-jev" aria-hidden="true">#</a></h2>
 <p class="vs">Open decision model vs hosted decision model</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Laya, a small lilac mascot, stamps decision cards with yes, no and a pick while a stopwatch reads 33 milliseconds; a grey hosted API robot in the corner is still loading"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g class="belt"><g transform="translate(360,196)"><g class="card-in" style="animation-delay:0s"><rect x="-24" y="-30" width="48" height="36" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="-5" text-anchor="middle" class="big">?</text></g></g><g transform="translate(450,196)"><g class="card-in" style="animation-delay:-1s"><rect x="-24" y="-30" width="48" height="36" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="-5" text-anchor="middle" class="big">?</text></g></g><g transform="translate(540,196)"><g class="card-in" style="animation-delay:-2s"><rect x="-24" y="-30" width="48" height="36" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="-5" text-anchor="middle" class="big">?</text></g></g><g transform="translate(630,196)"><g class="card-in" style="animation-delay:-3s"><rect x="-24" y="-30" width="48" height="36" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="-5" text-anchor="middle" class="big">?</text></g></g></g>
@@ -400,7 +472,11 @@ article .hero-wrap{display:none}
 <ul class="chips"><li class="star">22.7k stars</li><li class="who"><a href="https://github.com/NandhaKishorM" target="_blank" rel="noopener noreferrer"><img src="https://github.com/NandhaKishorM.png?size=64" alt="" width="22" height="22" loading="lazy"/>Nandakishor M</a></li><li>Kasaragod, Kerala</li><li>Apache 2.0</li></ul>
 <p>Jev went viral this month. It comes from TypeSafe AI, a startup brought out of stealth by a former OpenAI researcher, and its pitch is “decisions, not strings”: you ask a typed question, it answers with a choice, a score or a yes or no probability, and it never writes a paragraph you did not ask for. You reach it through TypeSafe’s hosted API.</p>
 <p>Convai Innovations, a small team in Kasaragod, Kerala, answered with <a href="https://github.com/NandhaKishorM/laya">Laya</a>. It is a 421 million parameter model under the Apache 2.0 license, with weights on Hugging Face, and it ships a self hosted server that speaks the same wire protocol as Jev’s API. There is a multilingual version for 100+ languages, and the project site quotes 33 millisecond answers. The community has already ported it to Apple’s MLX, to Node.js and into a plain browser tab.</p>
-<h2 id="2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory" tabindex="-1">2. Mem0 vs OpenAI’s ChatGPT memory and Amazon’s AgentCore Memory <a class="anchor" href="#2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <div data-cb-cont class="ind10"><h2 id="2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory" tabindex="-1">2. Mem0 vs OpenAI’s ChatGPT memory and Amazon’s AgentCore Memory <a class="anchor" href="#2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory" aria-hidden="true">#</a></h2>
 <p class="vs">Memory for any agent vs memory for one company's agent</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Mem0, a mint mascot, drops little memory bubbles into a jar that feeds three different robots, while a grey vault keeps its memory locked inside one app"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(96,206) scale(1,1)"><g class="bob" style="animation-delay:0s">
@@ -418,7 +494,11 @@ article .hero-wrap{display:none}
 <ul class="chips"><li class="star">65.9k stars</li><li class="who"><a href="https://github.com/taranjeet" target="_blank" rel="noopener noreferrer"><img src="https://github.com/taranjeet.png?size=64" alt="" width="22" height="22" loading="lazy"/>Taranjeet Singh</a></li><li class="who"><a href="https://github.com/deshraj" target="_blank" rel="noopener noreferrer"><img src="https://github.com/deshraj.png?size=64" alt="" width="22" height="22" loading="lazy"/>Deshraj Yadav</a></li><li>Y Combinator</li></ul>
 <p>ChatGPT remembers you, but only inside ChatGPT. Amazon sells agent memory, but inside AWS. <a href="https://github.com/mem0ai/mem0">Mem0</a> is a drop in memory layer that works with whatever model and agent you already use.</p>
 <p>Taranjeet Singh started out as an engineer at Paytm, and Deshraj Yadav led the AI platform for Tesla Autopilot. They built an open source ML platform, EvalAI, together before this. Mem0 has raised $24 million from Y Combinator, Peak XV and Basis Set, and it is the most starred project on this list.</p>
-<h2 id="3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot" tabindex="-1">3. Munder Difflin vs Meta’s Muse and SpaceXAI’s Grok Bot <a class="anchor" href="#3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <div data-cb-cont class="ind10"><h2 id="3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot" tabindex="-1">3. Munder Difflin vs Meta’s Muse and SpaceXAI’s Grok Bot <a class="anchor" href="#3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot" aria-hidden="true">#</a></h2>
 <p class="vs">An office of agents on your laptop vs a subscription in someone else's cloud</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="A tiny office floor: three mascots type at desks while sticky notes slide across a kanban board from to do to done; price tags of 100 and 120 dollars a month swing on the right and a yellow tag says free"><rect width="100%" height="100%" fill="#FFF8E7"/><rect x="30" y="30" width="330" height="120" rx="10" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/>
 <text x="85" y="54" text-anchor="middle" class="lbl">todo</text><text x="195" y="54" text-anchor="middle" class="lbl">doing</text><line x1="140" y1="40" x2="140" y2="140" stroke="#B9B0C4" stroke-width="2"/><text x="305" y="54" text-anchor="middle" class="lbl">done</text><line x1="250" y1="40" x2="250" y2="140" stroke="#B9B0C4" stroke-width="2"/>
@@ -451,7 +531,11 @@ article .hero-wrap{display:none}
 <ul class="chips"><li class="star">7.9k stars</li><li class="who"><a href="https://github.com/chaitanyagiri" target="_blank" rel="noopener noreferrer"><img src="https://github.com/chaitanyagiri.png?size=64" alt="" width="22" height="22" loading="lazy"/>Chaitanya Giri</a></li><li>Free and open source</li><li>macOS, Windows, Linux</li></ul>
 <p>Meta launched Muse on 8 September with a free tier plus $20 and $100 monthly plans, and it launched for US users first. SpaceXAI’s Grok Bot gives you always on agent teammates for $120 a month and passed 400,000 weekly users in its first month. People clearly want AI coworkers.</p>
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> gives you a whole office of them, running on your own computer. You bring the AI engine you already have, like a Claude Code or Codex subscription, and the agents get desks, an inbox, a shared task board and a memory that survives the weekend. It is free and open source.</p>
-<h2 id="4-plane-vs-atlassians-jira" tabindex="-1">4. Plane vs Atlassian’s Jira <a class="anchor" href="#4-plane-vs-atlassians-jira" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="4-plane-vs-atlassians-jira">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <div data-cb-cont class="ind10"><h2 id="4-plane-vs-atlassians-jira" tabindex="-1">4. Plane vs Atlassian’s Jira <a class="anchor" href="#4-plane-vs-atlassians-jira" aria-hidden="true">#</a></h2>
 <p class="vs">Open project planning with AI built in vs the incumbent</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Plane: a paper plane loops through a blue sky carrying a task card while a grey stack of forms wobbles on the ground"><rect width="100%" height="100%" fill="#FFF8E7"/><rect width="640" height="280" fill="#A9D4F5" opacity=".45"/>
 <g class="clouds"><ellipse cx="110" cy="70" rx="50" ry="18" fill="#FCFAF0"/><ellipse cx="420" cy="50" rx="60" ry="18" fill="#FCFAF0"/><ellipse cx="560" cy="120" rx="40" ry="14" fill="#FCFAF0"/></g>
@@ -468,7 +552,26 @@ article .hero-wrap{display:none}
 </g></g></svg></figure>
 <ul class="chips"><li class="star">59.8k stars</li><li class="who"><a href="https://github.com/vamsi" target="_blank" rel="noopener noreferrer"><img src="https://github.com/vamsi.png?size=64" alt="" width="22" height="22" loading="lazy"/>Vamsi Kurama</a></li><li class="who"><a href="https://github.com/vihar" target="_blank" rel="noopener noreferrer"><img src="https://github.com/vihar.png?size=64" alt="" width="22" height="22" loading="lazy"/>Vihar Kurama</a></li><li>Hyderabad</li></ul>
 <p><a href="https://github.com/makeplane/plane">Plane</a> calls itself the open source alternative to Jira, Linear, Monday and ClickUp, and nearly 60,000 GitHub stars suggest a lot of people were waiting for one. Brothers Vamsi and Vihar Kurama started it in Hyderabad in late 2022. Plane AI now sits inside the product, alongside projects and a wiki, and you can self host the lot.</p>
-<h2 id="5-tooljet-vs-microsoft-power-apps" tabindex="-1">5. ToolJet vs Microsoft Power Apps <a class="anchor" href="#5-tooljet-vs-microsoft-power-apps" aria-hidden="true">#</a></h2>
+</div>
+          <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Subscriptions</span></p>
+    <p class="uc-h" id="ucH">Bring the subscriptions you already pay for.</p>
+    <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Engines</span></div><div class="mk-body"><p class="mk-ex">Example: three plans, one office</p><div class="mk-agent"><div><b>Claude Code</b><small>Pam, Product designer</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Codex</b><small>Angela, Bookkeeper</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Grok</b><small>Oscar, Research analyst</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="5-tooljet-vs-microsoft-power-apps">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <div data-cb-cont class="ind10"><h2 id="5-tooljet-vs-microsoft-power-apps" tabindex="-1">5. ToolJet vs Microsoft Power Apps <a class="anchor" href="#5-tooljet-vs-microsoft-power-apps" aria-hidden="true">#</a></h2>
 <p class="vs">Build internal apps with AI vs build them inside Microsoft's walls</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="ToolJet: a mascot in a hard hat watches a table, a chart and a button drop into a browser window; a grey coin marked M12 flies over from the grey side"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(300,140)"><rect x="-130" y="-100" width="260" height="190" rx="12" fill="#FCFAF0" stroke="#1A1320" stroke-width="3"/><line x1="-130" y1="-76" x2="130" y2="-76" stroke="#1A1320" stroke-width="2.5"/><circle cx="-114" cy="-88" r="4" fill="#F29E4C" stroke="#1A1320" stroke-width="1.5"/><circle cx="-100" cy="-88" r="4" fill="#FFCA54" stroke="#1A1320" stroke-width="1.5"/><circle cx="-86" cy="-88" r="4" fill="#9ED9B8" stroke="#1A1320" stroke-width="1.5"/>
@@ -485,7 +588,11 @@ article .hero-wrap{display:none}
 <g class="coin"><circle cx="0" cy="0" r="18" fill="#E4DEE9" stroke="#1A1320" stroke-width="3"/><text x="0" y="5" text-anchor="middle" class="lbl">M12</text></g></svg></figure>
 <ul class="chips"><li class="star">41.0k stars</li><li class="who"><a href="https://github.com/Navaneeth-pk" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Navaneeth-pk.png?size=64" alt="" width="22" height="22" loading="lazy"/>Navaneeth Padanna Kalathil</a></li><li>Self hostable</li></ul>
 <p><a href="https://github.com/ToolJet/ToolJet">ToolJet</a> builds internal tools, dashboards, business apps and AI agents, and describes itself as an enterprise app generation platform. Founder Navaneeth Padanna Kalathil had already sold an earlier startup to Freshworks. The best detail: ToolJet has raised money from M12, Microsoft’s own venture fund. So Microsoft is, in a small way, paying for its competition. We love that for everyone.</p>
-<h2 id="6-khoj-vs-googles-gemini-deep-research" tabindex="-1">6. Khoj vs Google’s Gemini Deep Research <a class="anchor" href="#6-khoj-vs-googles-gemini-deep-research" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="6-khoj-vs-googles-gemini-deep-research">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <div data-cb-cont class="ind10"><h2 id="6-khoj-vs-googles-gemini-deep-research" tabindex="-1">6. Khoj vs Google’s Gemini Deep Research <a class="anchor" href="#6-khoj-vs-googles-gemini-deep-research" aria-hidden="true">#</a></h2>
 <p class="vs">Your own research assistant vs Google's</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Khoj: a detective mascot sweeps a magnifying glass over notes, PDFs and a globe, and sparkles pop where the answer is found"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(180,200)"><rect x="-32" y="-42" width="64" height="80" rx="6" fill="#C9B6E4" stroke="#1A1320" stroke-width="2.5"/><line x1="-20" y1="-20" x2="20" y2="-20" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="-6" x2="20" y2="-6" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="8" x2="20" y2="8" stroke="#1A1320" stroke-width="2" opacity=".5"/><text x="0" y="30" text-anchor="middle" class="lbl">PDF</text></g><g transform="translate(270,200)"><rect x="-32" y="-42" width="64" height="80" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><line x1="-20" y1="-20" x2="20" y2="-20" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="-6" x2="20" y2="-6" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="8" x2="20" y2="8" stroke="#1A1320" stroke-width="2" opacity=".5"/><text x="0" y="30" text-anchor="middle" class="lbl">notes</text></g><g transform="translate(360,200)"><rect x="-32" y="-42" width="64" height="80" rx="6" fill="#A9D4F5" stroke="#1A1320" stroke-width="2.5"/><line x1="-20" y1="-20" x2="20" y2="-20" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="-6" x2="20" y2="-6" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="8" x2="20" y2="8" stroke="#1A1320" stroke-width="2" opacity=".5"/><text x="0" y="30" text-anchor="middle" class="lbl">web</text></g><g transform="translate(450,200)"><rect x="-32" y="-42" width="64" height="80" rx="6" fill="#9ED9B8" stroke="#1A1320" stroke-width="2.5"/><line x1="-20" y1="-20" x2="20" y2="-20" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="-6" x2="20" y2="-6" stroke="#1A1320" stroke-width="2" opacity=".5"/><line x1="-20" y1="8" x2="20" y2="8" stroke="#1A1320" stroke-width="2" opacity=".5"/><text x="0" y="30" text-anchor="middle" class="lbl">docs</text></g>
@@ -507,7 +614,11 @@ article .hero-wrap{display:none}
 </g></g></svg></figure>
 <ul class="chips"><li class="star">37.5k stars</li><li class="who"><a href="https://github.com/debanjum" target="_blank" rel="noopener noreferrer"><img src="https://github.com/debanjum.png?size=64" alt="" width="22" height="22" loading="lazy"/>Debanjum Singh Solanky</a></li><li class="who"><a href="https://github.com/sabaimran" target="_blank" rel="noopener noreferrer"><img src="https://github.com/sabaimran.png?size=64" alt="" width="22" height="22" loading="lazy"/>Saba Imran</a></li><li>Self hostable</li></ul>
 <p>Khoj is Hindi for “search”, which is a pretty good summary. <a href="https://github.com/khoj-ai/khoj">Khoj</a> is an AI second brain that does deep research across the web and your own notes and PDFs, schedules automations, and works with any online or local model. Its founders, Debanjum Singh Solanky and Saba Imran, both worked on Cortana at Microsoft before leaving to build the open version.</p>
-<h2 id="7-chatwoot-vs-salesforces-agentforce" tabindex="-1">7. Chatwoot vs Salesforce’s Agentforce <a class="anchor" href="#7-chatwoot-vs-salesforces-agentforce" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="7-chatwoot-vs-salesforces-agentforce">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <div data-cb-cont class="ind10"><h2 id="7-chatwoot-vs-salesforces-agentforce" tabindex="-1">7. Chatwoot vs Salesforce’s Agentforce <a class="anchor" href="#7-chatwoot-vs-salesforces-agentforce" aria-hidden="true">#</a></h2>
 <p class="vs">Open support desk with an AI agent vs the enterprise suite</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Chatwoot: a mascot in a captain's hat answers chat bubbles arriving from email, web and phone icons in quick succession"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(70,70)"><rect x="-24" y="-20" width="48" height="40" rx="10" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><path d="M-14,-9 H14 V9 H-14Z M-14,-9 L0,2 L14,-9" fill="none" stroke="#1A1320" stroke-width="2"/></g><g transform="translate(70,140)"><rect x="-24" y="-20" width="48" height="40" rx="10" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><circle r="11" fill="none" stroke="#1A1320" stroke-width="2"/><ellipse rx="5" ry="11" fill="none" stroke="#1A1320" stroke-width="2"/><line x1="-11" y1="0" x2="11" y2="0" stroke="#1A1320" stroke-width="2"/></g><g transform="translate(70,210)"><rect x="-24" y="-20" width="48" height="40" rx="10" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><rect x="-7" y="-12" width="14" height="24" rx="3" fill="none" stroke="#1A1320" stroke-width="2"/></g>
@@ -523,7 +634,11 @@ article .hero-wrap{display:none}
 <g transform="translate(590,110)"><g class="swing"><g transform="translate(0,0)"><g class="swing" style="animation-delay:0s"><line x1="0" y1="-26" x2="0" y2="-8" stroke="#1A1320" stroke-width="2"/><path d="M-34,-8 H26 L40,10 L26,28 H-34 Z" fill="#E4DEE9" stroke="#1A1320" stroke-width="2.5"/><circle cx="26" cy="10" r="3.5" fill="#FCFAF0" stroke="#1A1320" stroke-width="2"/><text x="-4" y="16" text-anchor="middle" class="lbl">per seat</text></g></g></g></g></svg></figure>
 <ul class="chips"><li class="star">37.2k stars</li><li class="who"><a href="https://github.com/pranavrajs" target="_blank" rel="noopener noreferrer"><img src="https://github.com/pranavrajs.png?size=64" alt="" width="22" height="22" loading="lazy"/>Pranav Raj S</a></li><li class="who"><a href="https://github.com/sojan-official" target="_blank" rel="noopener noreferrer"><img src="https://github.com/sojan-official.png?size=64" alt="" width="22" height="22" loading="lazy"/>Sojan Jose</a></li><li class="who"><a href="https://github.com/nithindavid" target="_blank" rel="noopener noreferrer"><img src="https://github.com/nithindavid.png?size=64" alt="" width="22" height="22" loading="lazy"/>Nithin David Thomas</a></li><li>Kerala roots</li></ul>
 <p><a href="https://github.com/chatwoot/chatwoot">Chatwoot</a> is an open source support desk for live chat, email, WhatsApp and more, and it lists Intercom, Zendesk and Salesforce Service Cloud as the things it replaces. Its AI agent, Captain, answers common questions and suggests replies to human agents. It was founded in 2017 by Pranav Raj S, Sojan Jose and Nithin David Thomas. Pranav studied at the College of Engineering, Trivandrum, and Sojan built product at Freshworks before this.</p>
-<h2 id="8-signoz-vs-datadog" tabindex="-1">8. SigNoz vs Datadog <a class="anchor" href="#8-signoz-vs-datadog" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="8-signoz-vs-datadog">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <div data-cb-cont class="ind10"><h2 id="8-signoz-vs-datadog" tabindex="-1">8. SigNoz vs Datadog <a class="anchor" href="#8-signoz-vs-datadog" aria-hidden="true">#</a></h2>
 <p class="vs">Open observability vs the famous bill</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="SigNoz: a mascot doctor listens to a server rack while a heartbeat line scrolls on a monitor; on the right a long grey bill keeps unrolling"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(250,110)"><rect x="-120" y="-70" width="240" height="120" rx="10" fill="#1A1320"/><rect x="-110" y="-60" width="220" height="100" rx="6" fill="#241B2C"/><path class="beat" d="M-104,-10 H-60 L-48,-40 L-34,26 L-22,-10 H10 L20,-26 L30,6 L40,-10 H104" fill="none" stroke="#9ED9B8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
@@ -538,7 +653,11 @@ article .hero-wrap{display:none}
 <g transform="translate(520,50)"><rect x="-60" y="-10" width="120" height="16" rx="8" fill="#B9B0C4" stroke="#1A1320" stroke-width="3"/><g class="unroll"><rect x="-50" y="6" width="100" height="190" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><line x1="-38" y1="24" x2="38" y2="24" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="42" x2="38" y2="42" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="60" x2="10" y2="60" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="78" x2="38" y2="78" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="96" x2="38" y2="96" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="114" x2="10" y2="114" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="132" x2="38" y2="132" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="150" x2="38" y2="150" stroke="#8E849B" stroke-width="2"/><line x1="-38" y1="168" x2="10" y2="168" stroke="#8E849B" stroke-width="2"/><text x="0" y="192" text-anchor="middle" class="lbl">total: $$$$</text></g></g></svg></figure>
 <ul class="chips"><li class="star">32.2k stars</li><li class="who"><a href="https://github.com/pranay01" target="_blank" rel="noopener noreferrer"><img src="https://github.com/pranay01.png?size=64" alt="" width="22" height="22" loading="lazy"/>Pranay Prateek</a></li><li class="who"><a href="https://github.com/ankitnayan" target="_blank" rel="noopener noreferrer"><img src="https://github.com/ankitnayan.png?size=64" alt="" width="22" height="22" loading="lazy"/>Ankit Nayan</a></li><li>Bengaluru</li></ul>
 <p>TechCrunch literally called <a href="https://github.com/SigNoz/signoz">SigNoz</a> the “open source Datadog rival”. It gives your team, and now your AI agents, logs, metrics and traces in one tool, built on OpenTelemetry, which you can run yourself. Pranay Prateek (IIT Madras, IIM Ahmedabad) and Ankit Nayan (IIT Delhi) started it in Bengaluru in 2020. If you have ever opened an observability invoice and sat very still for a minute, you already get the appeal.</p>
-<h2 id="9-supermemory-vs-googles-notebooklm" tabindex="-1">9. Supermemory vs Google’s NotebookLM <a class="anchor" href="#9-supermemory-vs-googles-notebooklm" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="9-supermemory-vs-googles-notebooklm">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <div data-cb-cont class="ind10"><h2 id="9-supermemory-vs-googles-notebooklm" tabindex="-1">9. Supermemory vs Google’s NotebookLM <a class="anchor" href="#9-supermemory-vs-googles-notebooklm" aria-hidden="true">#</a></h2>
 <p class="vs">A memory engine you can run locally vs Google's notebook</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Supermemory: a lilac mascot wearing a yellow cape catches flying bookmarks, notes and links and tucks them into its memory"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <g transform="translate(300,206)"><g class="bob"><path class="cape" d="M-24,-20 C-60,0 -70,30 -52,40 L24,30 Z" fill="#FFCA54" stroke="#1A1320" stroke-width="3"/></g></g>
@@ -552,7 +671,11 @@ article .hero-wrap{display:none}
 <g class="fly f0"><rect x="-26" y="-16" width="52" height="32" rx="6" fill="#A9D4F5" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" class="lbl">link</text></g><g class="fly f1"><rect x="-26" y="-16" width="52" height="32" rx="6" fill="#9ED9B8" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" class="lbl">note</text></g><g class="fly f2"><rect x="-26" y="-16" width="52" height="32" rx="6" fill="#FCFAF0" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" class="lbl">tweet</text></g><g class="fly f3"><rect x="-26" y="-16" width="52" height="32" rx="6" fill="#F29E4C" stroke="#1A1320" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" class="lbl">pdf</text></g></svg></figure>
 <ul class="chips"><li class="star">30.9k stars</li><li class="who"><a href="https://github.com/Dhravya" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Dhravya.png?size=64" alt="" width="22" height="22" loading="lazy"/>Dhravya Shah</a></li><li>From Mumbai</li></ul>
 <p><a href="https://github.com/supermemoryai/supermemory">Supermemory</a> is a memory and context engine with an app on top for your links, notes and files, plus a memory API developers can build on. It can run fully on your own machine. Dhravya Shah grew up in Mumbai, skipped the IIT entrance exam, and built the first version during a challenge to ship something new every week for 40 weeks. He raised his seed round at 19. One of his angel investors is Jeff Dean, Google’s AI chief. Google, again, funding the other side.</p>
-<h2 id="10-composio-vs-openais-connectors" tabindex="-1">10. Composio vs OpenAI’s connectors <a class="anchor" href="#10-composio-vs-openais-connectors" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="10-composio-vs-openais-connectors">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <div data-cb-cont class="ind10"><h2 id="10-composio-vs-openais-connectors" tabindex="-1">10. Composio vs OpenAI’s connectors <a class="anchor" href="#10-composio-vs-openais-connectors" aria-hidden="true">#</a></h2>
 <p class="vs">1000+ tools for any agent vs tools for one assistant</p>
 <figure class="stage"><svg viewBox="0 0 640 280" role="img" aria-label="Composio: a friendly blue octopus plugs its arms into eight different app tiles, and each plug lights up in turn"><rect width="100%" height="100%" fill="#FFF8E7"/><line x1="0" y1="250" x2="640" y2="250" stroke="#1A1320" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
 <path class="arm" style="animation-delay:0s" d="M281.25667355485473,191.0262022567029 Q194.08418905327795,225.0786067701087 103.03737190718664,195.21485850496381" fill="none" stroke="#5B9BD5" stroke-width="10" stroke-linecap="round"/>
@@ -567,143 +690,75 @@ article .hero-wrap{display:none}
 <g transform="translate(320,200)"><g class="bob"><path d="M-54,14 C-60,-40 -30,-66 0,-66 C30,-66 60,-40 54,14 C40,30 -40,30 -54,14Z" fill="#A9D4F5" stroke="#1A1320" stroke-width="3"/><g class="blink"><circle cx="-14" cy="-24" r="5" fill="#1A1320"/><circle cx="14" cy="-24" r="5" fill="#1A1320"/></g><ellipse cx="-28" cy="-10" rx="7" ry="4" fill="#F29E4C" opacity=".45"/><ellipse cx="28" cy="-10" rx="7" ry="4" fill="#F29E4C" opacity=".45"/><path d="M-8,-10 Q0,-2 8,-10" fill="none" stroke="#1A1320" stroke-width="3" stroke-linecap="round"/></g></g></svg></figure>
 <ul class="chips"><li class="star">30.3k stars</li><li class="who"><a href="https://github.com/sohamganatra" target="_blank" rel="noopener noreferrer"><img src="https://github.com/sohamganatra.png?size=64" alt="" width="22" height="22" loading="lazy"/>Soham Ganatra</a></li><li class="who"><a href="https://github.com/kaavee315" target="_blank" rel="noopener noreferrer"><img src="https://github.com/kaavee315.png?size=64" alt="" width="22" height="22" loading="lazy"/>Karan Vaidya</a></li><li>IIT Bombay grads</li></ul>
 <p>An agent that cannot touch your apps is just a chatbot with ambition. <a href="https://github.com/ComposioHQ/composio">Composio</a> gives agents 1000+ toolkits with login and permissions handled, so they can act inside GitHub, HubSpot and the rest, with any model and any framework. Soham Ganatra and Karan Vaidya were physics Olympiad teammates in 2013, went through IIT Bombay together, and started Composio in 2023.</p>
-<h2 id="what-this-list-is-not" tabindex="-1">What this list is not <a class="anchor" href="#what-this-list-is-not" aria-hidden="true">#</a></h2>
+</div>
+        </section>
+        <section class="sec" aria-labelledby="what-this-list-is-not">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <div data-cb-cont class="ind10"><h2 id="what-this-list-is-not" tabindex="-1">What this list is not <a class="anchor" href="#what-this-list-is-not" aria-hidden="true">#</a></h2>
 <p>It is not a ranking of quality. It is not a claim that any of these projects has beaten the company it is lined up against. Some of those companies are worth a trillion dollars and will be fine. The point is simpler: in almost every corner of AI, there is now an open source option started by an Indian team, and plenty of developers are choosing it.</p>
 <p>A few of these companies now have a US office or headquarters. We counted a project if Indian founders or developers started it.</p>
 <p>Missed one? We almost certainly did. Tell us on <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a> and we will look at it for the next list.</p>
 </div>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Which Indian open source AI project has the most GitHub stars?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Of the ten on this list, Mem0 had the most on 25 September 2026, at about 65.9k stars. Plane was next at about 59.8k.</p></details>
+          <details><summary>What is Laya?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Laya is an open weight decision model from Convai Innovations in Kasaragod, Kerala. It answers typed questions with a choice, a score or a yes or no probability instead of generating text, and it can serve the same API as TypeSafe&#39;s hosted Jev model. It is released under Apache 2.0.</p></details>
+          <details><summary>Is Munder Difflin free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Munder Difflin is free and open source. It runs an office of AI agents on your own computer using an AI engine you already have, such as a Claude Code or Codex subscription.</p></details>
+          <details><summary>How were these projects picked?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Open source on GitHub, AI at the core of the product, started by Indian founders or developers, and a clear big tech product on the other side. Star counts come from the GitHub API on 25 September 2026.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Which Indian open source AI project has the most GitHub stars?</p>
-          <p class="a">Of the ten on this list, Mem0 had the most on 25 September 2026, at about 65.9k stars. Plane was next at about 59.8k.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">What is Laya?</p>
-          <p class="a">Laya is an open weight decision model from Convai Innovations in Kasaragod, Kerala. It answers typed questions with a choice, a score or a yes or no probability instead of generating text, and it can serve the same API as TypeSafe&#39;s hosted Jev model. It is released under Apache 2.0.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is Munder Difflin free?</p>
-          <p class="a">Yes. Munder Difflin is free and open source. It runs an office of AI agents on your own computer using an AI engine you already have, such as a Claude Code or Codex subscription.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How were these projects picked?</p>
-          <p class="a">Open source on GitHub, AI at the core of the product, started by Indian founders or developers, and a clear big tech product on the other side. Star counts come from the GitHub API on 25 September 2026.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/comparisons/">Comparisons</a><a class="tag" href="/blog/tags/open-source/">Open Source</a><a class="tag" href="/blog/tags/india/">India</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/india/">India</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#1-laya-vs-typesafes-jev">1. Laya vs TypeSafe’s Jev</a></li><li class="lvl-2"><a href="#2-mem0-vs-openais-chatgpt-memory-and-amazons-agentcore-memory">2. Mem0 vs OpenAI’s ChatGPT memory and Amazon’s AgentCore Memory</a></li><li class="lvl-2"><a href="#3-munder-difflin-vs-metas-muse-and-spacexais-grok-bot">3. Munder Difflin vs Meta’s Muse and SpaceXAI’s Grok Bot</a></li><li class="lvl-2"><a href="#4-plane-vs-atlassians-jira">4. Plane vs Atlassian’s Jira</a></li><li class="lvl-2"><a href="#5-tooljet-vs-microsoft-power-apps">5. ToolJet vs Microsoft Power Apps</a></li><li class="lvl-2"><a href="#6-khoj-vs-googles-gemini-deep-research">6. Khoj vs Google’s Gemini Deep Research</a></li><li class="lvl-2"><a href="#7-chatwoot-vs-salesforces-agentforce">7. Chatwoot vs Salesforce’s Agentforce</a></li><li class="lvl-2"><a href="#8-signoz-vs-datadog">8. SigNoz vs Datadog</a></li><li class="lvl-2"><a href="#9-supermemory-vs-googles-notebooklm">9. Supermemory vs Google’s NotebookLM</a></li><li class="lvl-2"><a href="#10-composio-vs-openais-connectors">10. Composio vs OpenAI’s connectors</a></li><li class="lvl-2"><a href="#what-this-list-is-not">What this list is not</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/aider-vs-claude-code/"><span class="k">← Older</span><span class="t">Aider vs Claude Code in 2026: Which Should You Use?</span></a>
-      <a class="pn next" href="/blog/munder-difflin-0-5-3/"><span class="k">Newer →</span><span class="t">Munder Difflin 0.5.3: Stapler Listens, And It Listens Locally</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Comparisons</h2>
-      <div class="post-grid">
-        <article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/codex-vs-gemini-cli/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-vs-gemini-cli/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Comparisons</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/codex-vs-gemini-cli/">Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?</a></h3>
-    <p class="dek">Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/codex-vs-gemini-cli/" aria-label="Read: Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/aws-quick-alternatives/">AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</a></h3>
+    <p>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/hermes-agent-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/hermes-agent-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opusclip-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/hermes-agent-alternatives/">Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud</a></h3>
-    <p class="dek">Seven Hermes Agent alternatives sorted by job: OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 19 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/hermes-agent-alternatives/" aria-label="Read: Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
+    <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/kilo-code-vs-cline/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/kilo-code-vs-cline/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/kilo-code-vs-cline/">Kilo Code vs Cline: Two Open Source Coding Agents Compared</a></h3>
-    <p class="dek">Kilo Code vs Cline, checked 19 Oct 2026: licences, where each runs, how you pay for models, team prices and which one to pick.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/kilo-code-vs-cline/" aria-label="Read: Kilo Code vs Cline: Two Open Source Coding Agents Compared">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
+    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -732,6 +787,81 @@ article .hero-wrap{display:none}
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

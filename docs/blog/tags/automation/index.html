@@ -45,8 +45,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
@@ -82,300 +83,415 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
-<header class="page-head wrap">
-  <p class="eyebrow">Tag</p>
-  <h1>#Automation</h1>
-  <p class="lead">15 posts tagged <strong>Automation</strong>.</p>
-</header>
-<section class="wrap">
-  <div class="post-grid">
-    <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-code-routines/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-routines/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-12">Oct 12, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-routines/">Claude routines: what they are, triggers, cost and limits</a></h3>
-    <p class="dek">Claude routines run a saved Claude Code prompt in the cloud on a schedule, an API call or a GitHub event. Plans, steps and limits, checked 12 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-code-routines/" aria-label="Read: Claude routines: what they are, triggers, cost and limits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-claude-cowork/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-claude-cowork/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-03">Oct 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-claude-cowork/">What Is Claude Cowork? Plans, Prices and How to Use It</a></h3>
-    <p class="dek">Claude Cowork is Anthropic&#39;s agent for multi-step office work. Which plans include it, what it costs, where it runs and how to start, checked 3 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-claude-cowork/" aria-label="Read: What Is Claude Cowork? Plans, Prices and How to Use It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-chatgpt-dots/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-chatgpt-dots/lead-still.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-30">Sep 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-chatgpt-dots/">What Is ChatGPT Dots? OpenAI&#39;s Always On Agents Explained</a></h3>
-    <p class="dek">A ChatGPT dot is an always on agent with its own cloud computer. Needs Pro (from $100 a month) or Business Premium, not Plus. Not on Pro in the UK or EU.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-chatgpt-dots/" aria-label="Read: What Is ChatGPT Dots? OpenAI&#39;s Always On Agents Explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/build-your-personal-agi-on-your-computer/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-15">Sep 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>9 min</span>
-    </div>
-    <h3><a href="/blog/build-your-personal-agi-on-your-computer/">Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin</a></h3>
-    <p class="dek">Turn Claude Code into a personal AGI on your own computer: agents with memory, schedules, Gmail, Calendar, voice and Slack, set up in Munder Difflin 0.5.2.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/build-your-personal-agi-on-your-computer/" aria-label="Read: Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-use-cases">
-  <a class="thumb t-use-cases" href="/blog/run-a-release-train-with-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-a-release-train-with-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-08-19">Aug 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>3 min</span>
-    </div>
-    <h3><a href="/blog/run-a-release-train-with-agents/">Run a Release Train with Agents</a></h3>
-    <p class="dek">Version bumps, changelog entries, release notes in plain language, site updates, and link checks — the release chores that always slip are exactly the work a hive does well. The workflow behind our seven-releases-in-eight-days week.</p>
-    <div class="foot">
-      <span class="tag kind">Use Cases</span>
-      <a class="more" href="/blog/run-a-release-train-with-agents/" aria-label="Read: Run a Release Train with Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-use-cases">
-  <a class="thumb t-use-cases" href="/blog/deploy-a-blog-writer-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/deploy-a-blog-writer-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/deploy-a-blog-writer-agent/">Deploy a Blog Writer Agent: The One That Wrote This Post</a></h3>
-    <p class="dek">How the Munder Difflin blog is written by agents in our own office: a brief, a house style, a draft in its own worktree, drawings made in code, a pull request, and one human merge. The pipeline, and how to build your own.</p>
-    <div class="foot">
-      <span class="tag kind">Use Cases</span>
-      <a class="more" href="/blog/deploy-a-blog-writer-agent/" aria-label="Read: Deploy a Blog Writer Agent: The One That Wrote This Post">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/deploy-automated-pr-reviewer-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/deploy-automated-pr-reviewer-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/deploy-automated-pr-reviewer-agent/">Deploy a PR Reviewer That Never Sleeps — In About One Prompt</a></h3>
-    <p class="dek">A how-to for standing up a fully automated PR-reviewing agent in Munder Difflin — one that reads your real source (not just the PR description), de-dupes noise, and only escalates what matters. With a real triage run that turned 22 duplicate firings into a clean v0.2.5 patch queue.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/deploy-automated-pr-reviewer-agent/" aria-label="Read: Deploy a PR Reviewer That Never Sleeps — In About One Prompt">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/run-ai-agent-hive-from-slack-setup/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-ai-agent-hive-from-slack-setup/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/run-ai-agent-hive-from-slack-setup/">Run Your AI Agent Hive from Slack: The Complete Setup</a></h3>
-    <p class="dek">Step-by-step setup for driving Munder Difflin&#39;s AI agent hive from Slack: create the app, set scopes, paste the tunnel Request URL, and @mention your bot to start work — done-summaries post back in-thread.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/run-ai-agent-hive-from-slack-setup/" aria-label="Read: Run Your AI Agent Hive from Slack: The Complete Setup">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/trigger-ai-agents-from-github-webhook/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/trigger-ai-agents-from-github-webhook/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/trigger-ai-agents-from-github-webhook/">How to Trigger Your AI Agent Hive from a GitHub Webhook</a></h3>
-    <p class="dek">Wire a GitHub webhook to Munder Difflin: a secret-gated local endpoint turns each repo event into a task for your GOD orchestrator — POST a message, get a token, poll the result. No server to host.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/trigger-ai-agents-from-github-webhook/" aria-label="Read: How to Trigger Your AI Agent Hive from a GitHub Webhook">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-story">
-  <a class="thumb t-story" href="/blog/one-prompt-automated-pr-review/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/one-prompt-automated-pr-review/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-07">Jun 7, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/one-prompt-automated-pr-review/">One Prompt, Five PR Reviews, and an Hourly Automation — A Dogfooding Story</a></h3>
-    <p class="dek">How a single prompt to the Munder Difflin god agent reviewed all open PRs and set up a recurring hourly PR reviewer — while the repo was blowing up with 400+ stars.</p>
-    <div class="foot">
-      <span class="tag kind">Story</span>
-      <a class="more" href="/blog/one-prompt-automated-pr-review/" aria-label="Read: One Prompt, Five PR Reviews, and an Hourly Automation — A Dogfooding Story">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/claude-code-automation-while-you-sleep/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-automation-while-you-sleep/">Claude Code Automation: Let Agents Build While You Sleep</a></h3>
-    <p class="dek">Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/claude-code-automation-while-you-sleep/" aria-label="Read: Claude Code Automation: Let Agents Build While You Sleep">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/scheduling-autonomous-agent-missions/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/scheduling-autonomous-agent-missions/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/scheduling-autonomous-agent-missions/">Make a Hive Work While You Sleep: Scheduling Autonomous Agent Missions</a></h3>
-    <p class="dek">How scheduled missions make a Claude Code hive work on a cadence — recurring requests that fire on an interval and land in an agent&#39;s queue, hands-free.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/scheduling-autonomous-agent-missions/" aria-label="Read: Make a Hive Work While You Sleep: Scheduling Autonomous Agent Missions">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-guides">
-  <a class="thumb t-guides" href="/blog/trigger-ai-agents-from-slack/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/trigger-ai-agents-from-slack/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/trigger-ai-agents-from-slack/">Trigger Your AI Agent Hive from Slack</a></h3>
-    <p class="dek">Trigger an AI agent hive from Slack: a local webhook verifies each message and drops it into your orchestrator&#39;s queue as a task — no server to host.</p>
-    <div class="foot">
-      <span class="tag kind">Guides</span>
-      <a class="more" href="/blog/trigger-ai-agents-from-slack/" aria-label="Read: Trigger Your AI Agent Hive from Slack">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-internals">
-  <a class="thumb t-internals" href="/blog/claude-code-hooks-explained/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-hooks-explained/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-03">Jun 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>8 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-hooks-explained/">Claude Code Hooks Explained: PreToolUse, PostToolUse, Stop and Exit Codes</a></h3>
-    <p class="dek">How Claude Code hooks work in 2026: the 33 events, where settings go, matcher syntax, exit code 2, and tested PreToolUse and Stop hook examples.</p>
-    <div class="foot">
-      <span class="tag kind">Internals</span>
-      <a class="more" href="/blog/claude-code-hooks-explained/" aria-label="Read: Claude Code Hooks Explained: PreToolUse, PostToolUse, Stop and Exit Codes">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-use-cases">
-  <a class="thumb t-use-cases" href="/blog/run-an-office-of-ai-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/run-an-office-of-ai-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-02">Jun 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>3 min</span>
-    </div>
-    <h3><a href="/blog/run-an-office-of-ai-agents/">Run an Office of AI Agents While You Sleep</a></h3>
-    <p class="dek">What it takes to run a self-coordinating office of AI coding agents that keeps shipping after you log off — and the guardrails that keep it sane.</p>
-    <div class="foot">
-      <span class="tag kind">Use Cases</span>
-      <a class="more" href="/blog/run-an-office-of-ai-agents/" aria-label="Read: Run an Office of AI Agents While You Sleep">Read →</a>
-    </div>
-  </div>
-</article>
 
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://munderdiffl.in/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topics/">Topics</a></li><li aria-current="page">#Automation</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tag</p>
+  <h1 class="ix-title sm">#Automation</h1>
+  <p class="ix-lead">40 posts tagged <strong>Automation</strong>.</p>
+</header>
+<div class="wrap">
+  <h2 class="sr">Posts tagged Automation</h2>
+  <div class="masonry">
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-reinvent-2026-agent-team/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/aws-reinvent-2026-agent-team/">AWS re:Invent 2026: Keep Up All Week With an AI Agent Team</a></h3>
+    <p>AWS re:Invent 2026 runs 30 Nov to 4 Dec in Las Vegas, with free keynote streams. Keynote times in PT, UTC and IST, plus a daily digest prompt.</p>
   </div>
-</section>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/advent-of-code-2026-prep/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-29">29 Nov 2026</time></p>
+    <h3><a href="/blog/advent-of-code-2026-prep/">Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</a></h3>
+    <p>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/devin-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-21">21 Nov 2026</time></p>
+    <h3><a href="/blog/devin-alternatives/">Devin Alternatives: 6 Picks for Autonomous Coding (Nov 2026)</a></h3>
+    <p>Devin&#39;s prices run from $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, checked 21 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-business-ideas/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-business-ideas/">GTA 6 Business Ideas: 9 Real Ways to Profit From the Launch, and the AI Agents That Do the Prep</a></h3>
+    <p>Nine GTA 6 business ideas that sell your own work, from a deals newsletter to a paid Discord tier: who pays, the platform rule, the Rockstar risk.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-content-creator/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-content-creator/">GTA 6 Content Creator Kit: Clips, Thumbnails, Titles and a Posting Plan From an AI Agent Team</a></h3>
+    <p>A GTA 6 content creator kit: PS5 and Xbox capture settings, YouTube thumbnail and banner sizes, spoiler free titles and an agent team&#39;s posting plan.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-day-off-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-day-off-work/">GTA 6 Day Off Work? Skip the Excuse, Let AI Agents Prep Your Queue</a></h3>
+    <p>Want a GTA 6 day off work? Skip the excuse: what a good leave request says, a short template, and AI agents that keep work moving while you play.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-discord-server/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-discord-server/">GTA 6 Discord Server: How to Start, Grow and Moderate One With AI Agents</a></h3>
+    <p>Set up a GTA 6 Discord server from Discord&#39;s own help pages: a spoiler channel, AutoMod, onboarding, a mod rota, and AI agents that draft for you to approve.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-download-size/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-download-size/">GTA 6 Download Size: How Many GB on PS5 and Xbox, and How Long It Takes</a></h3>
+    <p>GTA 6 download size is up to 212 GB on PS5 and Xbox Series X|S. The free space you need, download times at common speeds, and what to delete first.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-how-long-to-beat/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-how-long-to-beat/">GTA 6 How Long to Beat: Story Length in Hours, Every Source</a></h3>
+    <p>GTA 6 takes about 80 hours by Rockstar&#39;s own figure. Every sourced playtime, HowLongToBeat next to GTA 5 and RDR2, and weeks at 1 to 3 hours a night.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-map/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-map/">GTA 6 Map: Leonida, Vice City and How Big It Is Next to GTA 5</a></h3>
+    <p>The GTA 6 map is Leonida, Rockstar&#39;s take on Florida. Its six regions in Rockstar&#39;s words, its size next to GTA 5, and how to explore it spoiler free.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-online-release-date/">GTA 6 Online Release Date: What Rockstar Has Confirmed</a></h3>
+    <p>There is no GTA 6 Online release date. Rockstar calls GTA VI single player. What that means for friends, PS Plus, Game Pass and crossplay.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-productivity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-productivity/">GTA 6 Productivity: How Teams Keep Shipping in Launch Week (an AI Agent Playbook)</a></h3>
+    <p>A launch week playbook for PMs and team leads: what to freeze, async standups, a dependency board, batched approvals and AI agents that draft routine updates.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-review-scores/">GTA 6 Review Scores: Metacritic, OpenCritic and What Critics Actually Said</a></h3>
+    <p>GTA 6 review scores on 19 Nov 2026: Metacritic 99 from 150 critics, OpenCritic 99. How each average works, 7 critics quoted, and is it worth it.</p>
+  </div>
+</div>
+
+  <div class="pcard note">
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-sales/">GTA 6 Sales: Preorders, Records and How Much It Has Made So Far</a></h3>
+    <p>GTA 6 sales so far: Sensor Tower estimates top $1 billion in preorders, Take-Two has no official count yet, and how to read a launch number.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-streaming-setup/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-streaming-setup/">GTA 6 Streaming Setup: Overlays, Rules and an AI Agent Crew Off Camera</a></h3>
+    <p>How to stream GTA 6 from PS5 or Xbox, direct or through a capture card and OBS, plus overlays, the Rockstar, Twitch and YouTube rules, and agents off camera.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-tracker/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-tracker/">GTA 6 Tracker: Build a Morning Brief of News, Servers and Sales With AI Agents</a></h3>
+    <p>Build a GTA 6 tracker that AI agents run each morning: the public pages to watch, how to fetch politely, a sample brief and a Python diff.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/make-money-while-playing-gta-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/make-money-while-playing-gta-6/">Make Real Money While Playing GTA 6: A Freelancer&#39;s AI Agent Setup</a></h3>
+    <p>GTA 6 pays nothing in real money; your client work can. What AI agents prepare for freelancers, what stays yours, and a 20 minute approval routine.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-clipping-farm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-16">16 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-clipping-farm/">GTA 6 Clipping Farm: How to Run One With a Team of AI Agents</a></h3>
+    <p>An honest GTA 6 clipping farm: a few real accounts, paid clipping campaigns, Rockstar&#39;s video rules, and AI agents that cut, caption and track.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-guide-site/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-16">16 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-guide-site/">Start a GTA 6 Guide Site or Newsletter With AI Agents (the Way This Blog Runs)</a></h3>
+    <p>Run a GTA 6 guide site, newsletter or Discord the way this blog runs: you play and take notes, agents draft and fact check, you approve and publish.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-youtube-channel-ideas/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-16">16 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-youtube-channel-ideas/">GTA 6 YouTube Channel Ideas: 6 Content Channels an AI Agent Team Can Help Run</a></h3>
+    <p>Six GTA 6 YouTube channel ideas built on your own play, what Rockstar reportedly allows, how YouTube pays, and the agent team that does the prep.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/make-money-with-gta-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-11-16">16 Nov 2026</time></p>
+    <h3><a href="/blog/make-money-with-gta-6/">How to Make Money From GTA 6: 6 Hustles and the AI Agent Workflow for Each</a></h3>
+    <p>Six ways to earn around the GTA 6 launch, what Rockstar reportedly allows, where each payout comes from, and the AI agent workflow that does the prep.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-sheets-whiteboards-data/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-10">10 Nov 2026</time></p>
+    <h3><a href="/blog/claude-sheets-whiteboards-data/">Claude Sheets, Whiteboards and Data: what launched on 10 Nov 2026</a></h3>
+    <p>Claude Sheets and Whiteboards launched in beta on 10 Nov 2026 and Dashboards became Claude Data. What each does, which plans get it, admin defaults.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-dots-vs-claude-cowork/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-10-28">28 Oct 2026</time></p>
+    <h3><a href="/blog/chatgpt-dots-vs-claude-cowork/">ChatGPT Dots vs Claude Cowork: Plans, Price and Safety (Oct 2026)</a></h3>
+    <p>ChatGPT Dots keeps an ongoing job moving; Claude Cowork hands back finished files. Plans, prices, where each runs and how each asks first, checked 28 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/build-your-own-claude-duet/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/build-your-own-claude-duet/">Build Your Own Claude Duet: A Free Morning Brief Agent</a></h3>
+    <p>No Claude Duet invite? Build a proactive morning brief in Munder Difflin: one agent, one schedule and Slack replies, with a codebase as the example.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-duet/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-claude-duet/">What Is Claude Duet? Anthropic&#39;s Proactive Agent App, Explained</a></h3>
+    <p>Claude Duet is Anthropic&#39;s proactive agent app, in research preview since 21 Oct 2026: who can join, how it works, what it asks first and its limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-routines/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-12">12 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-routines/">Claude routines: what they are, triggers, cost and limits</a></h3>
+    <p>Claude routines run a saved Claude Code prompt in the cloud on a schedule, an API call or a GitHub event. Plans, steps and limits, checked 12 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-cowork/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-03">3 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-claude-cowork/">What Is Claude Cowork? Plans, Prices and How to Use It</a></h3>
+    <p>Claude Cowork is Anthropic&#39;s agent for multi-step office work. Which plans include it, what it costs, where it runs and how to start, checked 3 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-chatgpt-dots/lead-still.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-30">30 Sep 2026</time></p>
+    <h3><a href="/blog/what-is-chatgpt-dots/">What Is ChatGPT Dots? Who Gets a Dot, What It Costs, What It Does</a></h3>
+    <p>A ChatGPT dot is an always on agent with its own cloud computer. You get one on Pro (from $100 a month, Nov 2026) or Business Premium. Plus has none.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-09-15">15 Sep 2026</time></p>
+    <h3><a href="/blog/build-your-personal-agi-on-your-computer/">Build Your Personal AGI on Your Computer Using Claude Code and Munder Difflin</a></h3>
+    <p>Turn Claude Code into a personal AGI on your own computer: agents with memory, schedules, Gmail, Calendar, voice and Slack, set up in Munder Difflin 0.5.2.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-a-release-train-with-agents/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-08-19">19 Aug 2026</time></p>
+    <h3><a href="/blog/run-a-release-train-with-agents/">Run a Release Train with Agents</a></h3>
+    <p>Version bumps, changelog entries, release notes in plain language, site updates, and link checks — the release chores that always slip are exactly the work a hive does well. The workflow behind our seven-releases-in-eight-days week.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/deploy-a-blog-writer-agent/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/deploy-a-blog-writer-agent/">Deploy a Blog Writer Agent: The One That Wrote This Post</a></h3>
+    <p>How the Munder Difflin blog is written by agents in our own office: a brief, a house style, a draft in its own worktree, drawings made in code, a pull request, and one human merge. The pipeline, and how to build your own.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/deploy-automated-pr-reviewer-agent/hero.png" width="1600" height="904" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/deploy-automated-pr-reviewer-agent/">Deploy a PR Reviewer That Never Sleeps — In About One Prompt</a></h3>
+    <p>A how-to for standing up a fully automated PR-reviewing agent in Munder Difflin — one that reads your real source (not just the PR description), de-dupes noise, and only escalates what matters. With a real triage run that turned 22 duplicate firings into a clean v0.2.5 patch queue.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-ai-agent-hive-from-slack-setup/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/run-ai-agent-hive-from-slack-setup/">Run Your AI Agent Hive from Slack: The Complete Setup</a></h3>
+    <p>Step-by-step setup for driving Munder Difflin&#39;s AI agent hive from Slack: create the app, set scopes, paste the tunnel Request URL, and @mention your bot to start work — done-summaries post back in-thread.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/trigger-ai-agents-from-github-webhook/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/trigger-ai-agents-from-github-webhook/">How to Trigger Your AI Agent Hive from a GitHub Webhook</a></h3>
+    <p>Wire a GitHub webhook to Munder Difflin: a secret-gated local endpoint turns each repo event into a task for your GOD orchestrator — POST a message, get a token, poll the result. No server to host.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/one-prompt-automated-pr-review/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-06-07">7 Jun 2026</time></p>
+    <h3><a href="/blog/one-prompt-automated-pr-review/">One Prompt, Five PR Reviews, and an Hourly Automation — A Dogfooding Story</a></h3>
+    <p>How a single prompt to the Munder Difflin god agent reviewed all open PRs and set up a recurring hourly PR reviewer — while the repo was blowing up with 400+ stars.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/claude-code-automation-while-you-sleep/">Claude Code Automation: Let Agents Build While You Sleep</a></h3>
+    <p>Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/scheduling-autonomous-agent-missions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/scheduling-autonomous-agent-missions/">Make a Hive Work While You Sleep: Scheduling Autonomous Agent Missions</a></h3>
+    <p>How scheduled missions make a Claude Code hive work on a cadence — recurring requests that fire on an interval and land in an agent&#39;s queue, hands-free.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/trigger-ai-agents-from-slack/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/trigger-ai-agents-from-slack/">Trigger Your AI Agent Hive from Slack</a></h3>
+    <p>Trigger an AI agent hive from Slack: a local webhook verifies each message and drops it into your orchestrator&#39;s queue as a task — no server to host.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-hooks-explained/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-internals">Internals</span><time datetime="2026-06-03">3 Jun 2026</time></p>
+    <h3><a href="/blog/claude-code-hooks-explained/">Claude Code Hooks Explained: PreToolUse, PostToolUse, Stop and Exit Codes</a></h3>
+    <p>How Claude Code hooks work in 2026: the 33 events, where settings go, matcher syntax, exit code 2, and tested PreToolUse and Stop hook examples.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/run-an-office-of-ai-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-usecases">Use Cases</span><time datetime="2026-06-02">2 Jun 2026</time></p>
+    <h3><a href="/blog/run-an-office-of-ai-agents/">Run an Office of AI Agents While You Sleep</a></h3>
+    <p>What it takes to run a self-coordinating office of AI coding agents that keeps shipping after you log off — and the guardrails that keep it sane.</p>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+
 
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -404,6 +520,9 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
 
 </body>
 </html>

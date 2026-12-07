@@ -54,8 +54,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -141,54 +142,107 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-concepts">
-  <header class="post-head wrap">
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/concepts/">Concepts</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">Gemini Spark</li>
+      </ol>
     </nav>
-    <h1>Gemini Spark: what it is, what it costs and who can get it</h1>
+    <h1 id="post-title">Gemini Spark: what it is, what it costs and who can get it</h1>
     <p class="dek">Gemini Spark is Google&#39;s personal AI agent in the Gemini app. Plans, US prices, countries, limits and how it compares with Grok Bot, checked 3 Oct 2026.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-10-03">Oct 3, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-10-03">3 Oct 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Concepts</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/pricing/">Pricing</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/what-is-gemini-spark/hero.png" alt="Hand drawn sketch: a yellow character pointing at a board with four lines on it, labelled works from your google apps, and an agent inside gemini" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-gemini-spark">What is Gemini Spark?</a></li>
+          <li><a href="#how-much-does-gemini-spark-cost">How much does Gemini Spark cost?</a></li>
+          <li><a href="#who-can-get-gemini-spark">Who can get Gemini Spark?</a></li>
+          <li><a href="#what-can-gemini-spark-do">What can Gemini Spark do?</a></li>
+          <li><a href="#what-can-gemini-spark-not-do">What can Gemini Spark not do?</a></li>
+          <li><a href="#how-do-you-use-gemini-spark">How do you use Gemini Spark?</a></li>
+          <li><a href="#gemini-spark-vs-grok-bot-which-is-better">Gemini Spark vs Grok Bot: which is better?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>Gemini Spark is Google’s personal AI agent inside the Gemini app: you hand it a task or a schedule and it works through your Gmail, Calendar, Drive and the web in Google’s cloud, with your laptop shut. Verdict: worth it if your day already runs on Google apps and you live outside Europe. Checked 3 Oct 2026.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-gemini-spark">What is Gemini Spark?</a></li>
+            <li><a href="#how-much-does-gemini-spark-cost">How much does Gemini Spark cost?</a></li>
+            <li><a href="#who-can-get-gemini-spark">Who can get Gemini Spark?</a></li>
+            <li><a href="#what-can-gemini-spark-do">What can Gemini Spark do?</a></li>
+            <li><a href="#what-can-gemini-spark-not-do">What can Gemini Spark not do?</a></li>
+            <li><a href="#how-do-you-use-gemini-spark">How do you use Gemini Spark?</a></li>
+            <li><a href="#gemini-spark-vs-grok-bot-which-is-better">Gemini Spark vs Grok Bot: which is better?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-gemini-spark/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Hand drawn sketch: a yellow character pointing at a board with four lines on it, labelled works from your google apps, and an agent inside gemini">
+          </figure>
+        </div>
+
+        <p>Gemini Spark is Google’s personal AI agent inside the Gemini app: you hand it a task or a schedule and it works through your Gmail, Calendar, Drive and the web in Google’s cloud, with your laptop shut. Verdict: worth it if your day already runs on Google apps and you live outside Europe. Checked 3 Oct 2026.</p>
 <p>Our <a href="/blog/topics/concepts/">Concepts hub</a> explains the ideas behind agents like this, and <a href="/blog/grok-bot-alternatives/">Grok Bot alternatives</a> lines Spark up against the rest.</p>
-<h2 id="what-is-gemini-spark" tabindex="-1">What is Gemini Spark? <a class="anchor" href="#what-is-gemini-spark" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="what-is-gemini-spark">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-gemini-spark" tabindex="-1">What is Gemini Spark? <a class="anchor" href="#what-is-gemini-spark" aria-hidden="true">#</a></h2>
 <p>Gemini Spark is an agent, not a chat mode. Google’s <a href="https://support.google.com/gemini/answer/17094507">help page</a> calls it a personal AI agent that automates workflows and manages schedules for ongoing tasks in Gemini Apps. Google <a href="https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/">announced it on 19 May 2026</a> at I/O, and said then that it runs on Gemini 3.5 and the Antigravity harness.</p>
 <p>It has three building blocks:</p>
 <ul>
@@ -198,7 +252,11 @@
 </ul>
 <p>Because it <a href="https://support.google.com/gemini/answer/17094710">runs in the cloud</a>, it keeps going after you close the laptop or lock the phone.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-gemini-spark/note-1.png" alt="Hand drawn sketch: a yellow character pointing at a board with a short list" loading="lazy" decoding="async" /></figure>
-<h2 id="how-much-does-gemini-spark-cost" tabindex="-1">How much does Gemini Spark cost? <a class="anchor" href="#how-much-does-gemini-spark-cost" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-much-does-gemini-spark-cost">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="how-much-does-gemini-spark-cost" tabindex="-1">How much does Gemini Spark cost? <a class="anchor" href="#how-much-does-gemini-spark-cost" aria-hidden="true">#</a></h2>
 <p>Spark has no price of its own. It comes with Google AI Pro and Google AI Ultra, and the cheaper plans do not include it. These are the US prices on Google’s <a href="https://gemini.google/us/subscriptions/?hl=en">plans page</a>, checked 3 Oct 2026:</p>
 <div class="table-scroll">
 <table>
@@ -246,7 +304,11 @@
 </div>
 <p>Prices differ by country, so open the plans page from where you live. That page only names Spark on the Ultra card, with the words “in select countries”. The Pro entitlement comes from the help page, which asks for a Google AI Pro or Ultra subscription.</p>
 <p>The dearer plans mainly buy more room. Google’s <a href="https://support.google.com/gemini/answer/16275805">limits page</a> says Gemini Apps use compute based limits, and the plans page says those limits count the complexity of your prompt, the features you use and the length of the chat. Google does not publish a separate Spark quota.</p>
-<h2 id="who-can-get-gemini-spark" tabindex="-1">Who can get Gemini Spark? <a class="anchor" href="#who-can-get-gemini-spark" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="who-can-get-gemini-spark">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="who-can-get-gemini-spark" tabindex="-1">Who can get Gemini Spark? <a class="anchor" href="#who-can-get-gemini-spark" aria-hidden="true">#</a></h2>
 <p>You need to be 18 or over, on a personal Google Account, with Google AI Pro or Ultra and Keep Activity switched on. The help page says work and school accounts are out for now. Google’s <a href="https://gemini.google/us/overview/agent/spark/">product page</a> separately mentions select business users.</p>
 <p>On countries, the help page says Spark is available wherever Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom. It runs in the Gemini mobile app, the Gemini app on Mac and on the web at <a href="http://gemini.google.com">gemini.google.com</a>.</p>
 <p>The dates below come from Google’s <a href="https://support.google.com/gemini/answer/17171264?hl=en">Spark changelog</a> and its <a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-updates-july-2026/">30 July post</a>:</p>
@@ -286,11 +348,34 @@
 </tbody>
 </table>
 </div>
-<h2 id="what-can-gemini-spark-do" tabindex="-1">What can Gemini Spark do? <a class="anchor" href="#what-can-gemini-spark-do" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-gemini-spark-do">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="what-can-gemini-spark-do" tabindex="-1">What can Gemini Spark do? <a class="anchor" href="#what-can-gemini-spark-do" aria-hidden="true">#</a></h2>
 <p>It can read and act across Google’s own apps, a short list of outside apps, and the open web. The help page lists Calendar, Gmail, Docs, Sheets, Slides, Drive, Keep and Tasks, plus Search, Maps, Finance, Flights, Hotels, YouTube, Google Photos, Gemini Notebook and Contacts.</p>
 <p>Outside Google, the changelog shows Canva, Instacart and OpenTable support starting on 1 July, then Dropbox and Zillow on 7 July. Since 29 June you can also connect your own app by pasting in its Model Context Protocol server URL. See <a href="/blog/what-is-an-mcp-server/">what an MCP server is</a>.</p>
 <p>For websites, Spark has two browsers. The remote one lives in Google’s cloud and keeps working with your device off. The local one is your own Chrome, where Spark can reach every site you are signed into. Google’s 30 July post says the Chrome feature is rolling out in the US first.</p>
-<h2 id="what-can-gemini-spark-not-do" tabindex="-1">What can Gemini Spark not do? <a class="anchor" href="#what-can-gemini-spark-not-do" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-gemini-spark-not-do">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="what-can-gemini-spark-not-do" tabindex="-1">What can Gemini Spark not do? <a class="anchor" href="#what-can-gemini-spark-not-do" aria-hidden="true">#</a></h2>
 <p>It is designed to check with you before the risky steps. Google says Spark asks for confirmation before sending messages, changing your data, making purchases, submitting web forms or using Sign in with Google. When it browses in your own Chrome, it also asks for confirmation on every task that involves web browsing. One exception on the same page: it can make bulk changes to your private Google Tasks without asking.</p>
 <p>Other limits from the help page:</p>
 <ul>
@@ -299,7 +384,11 @@
 <li><strong>No secrets in the thread.</strong> Google tells you not to type sign in details or payment details into a task.</li>
 <li><strong>Prompt injection is a real risk.</strong> The page warns that hidden instructions in a web page or file could make Gemini share private data, and says your active supervision is the most important protection.</li>
 </ul>
-<h2 id="how-do-you-use-gemini-spark" tabindex="-1">How do you use Gemini Spark? <a class="anchor" href="#how-do-you-use-gemini-spark" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-use-gemini-spark">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-do-you-use-gemini-spark" tabindex="-1">How do you use Gemini Spark? <a class="anchor" href="#how-do-you-use-gemini-spark" aria-hidden="true">#</a></h2>
 <p>On the web, open <a href="http://gemini.google.com">gemini.google.com</a>, click Switch to Spark in the sidebar, describe the task in the text box and click Submit.</p>
 <ol>
 <li>Type “set up”, “get started” or “interview me” as your first task. Since 17 July, Spark walks you through building your first skills and tasks.</li>
@@ -307,7 +396,11 @@
 </ol>
 <p>Turning Spark off stops schedules and deletes the remote browser and remote code data. Your tasks, threads and schedules stay, and they resume when you turn it back on.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-gemini-spark/note-2.png" alt="Hand drawn sketch: two yellow characters talking, one waiting and one with an answer" loading="lazy" decoding="async" /></figure>
-<h2 id="gemini-spark-vs-grok-bot-which-is-better" tabindex="-1">Gemini Spark vs Grok Bot: which is better? <a class="anchor" href="#gemini-spark-vs-grok-bot-which-is-better" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="gemini-spark-vs-grok-bot-which-is-better">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="gemini-spark-vs-grok-bot-which-is-better" tabindex="-1">Gemini Spark vs Grok Bot: which is better? <a class="anchor" href="#gemini-spark-vs-grok-bot-which-is-better" aria-hidden="true">#</a></h2>
 <p>Spark is better if your work lives in Google apps, and Grok Bot is better if you want several agents with a computer of their own. Spark is one personal agent tied to your Google account. Grok Bot gives you several Bots on a persistent cloud computer and comes bundled with SuperGrok and paid Cursor plans, as our <a href="/blog/grok-bot-pricing/">Grok Bot pricing</a> breakdown shows.</p>
 <ul>
 <li><strong>Pick Gemini Spark</strong> for inbox, calendar and document chores, if you are 18 or over and outside the excluded regions.</li>
@@ -316,142 +409,66 @@
 </ul>
 <p>If Europe rules Spark out for you, <a href="/blog/chatgpt-dots-alternatives/">ChatGPT dots alternatives</a> lists the options that still work there.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is Gemini Spark free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Google&#39;s help page says you need a Google AI Pro or Ultra subscription, so the Free and Google AI Plus plans do not include it. In the US, Google AI Pro was listed at $19.99 a month when we checked on 3 Oct 2026. Spark is not sold on its own.</p></details>
+          <details><summary>Is Gemini Spark available in the UK or Europe?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Google&#39;s help page says Spark is available wherever Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom. That was still the wording on 3 Oct 2026.</p></details>
+          <details><summary>Does Gemini Spark work when my laptop is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with one catch. Spark runs in Google&#39;s cloud, so tasks and schedules keep going with your devices off. A task that uses your own Chrome needs the device and Chrome awake; if the device goes off, Spark might finish it in a remote browser. One line on Google&#39;s help page also says schedules will not run if your device is off, so test any schedule you rely on.</p></details>
+          <details><summary>Can I use Gemini Spark with a work Google account?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not through the Gemini app. The help page says you must sign in with a personal Google Account, and that Spark is not available for now with a work or school account. Google&#39;s product page separately mentions select business users.</p></details>
+          <details><summary>How many tasks can Gemini Spark run at once?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Up to 15. Google&#39;s help page says you can have up to 15 tasks running at a given time, and you wait for one to finish before adding another. Your plan&#39;s compute based usage limits apply on top of that.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Is Gemini Spark free?</p>
-          <p class="a">No. Google&#39;s help page says you need a Google AI Pro or Ultra subscription, so the Free and Google AI Plus plans do not include it. In the US, Google AI Pro was listed at $19.99 a month when we checked on 3 Oct 2026. Spark is not sold on its own.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is Gemini Spark available in the UK or Europe?</p>
-          <p class="a">No. Google&#39;s help page says Spark is available wherever Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom. That was still the wording on 3 Oct 2026.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does Gemini Spark work when my laptop is off?</p>
-          <p class="a">Yes, with one catch. Spark runs in Google&#39;s cloud, so tasks and schedules keep going with your devices off. A task that uses your own Chrome needs the device and Chrome awake; if the device goes off, Spark might finish it in a remote browser. One line on Google&#39;s help page also says schedules will not run if your device is off, so test any schedule you rely on.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Can I use Gemini Spark with a work Google account?</p>
-          <p class="a">Not through the Gemini app. The help page says you must sign in with a personal Google Account, and that Spark is not available for now with a work or school account. Google&#39;s product page separately mentions select business users.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">How many tasks can Gemini Spark run at once?</p>
-          <p class="a">Up to 15. Google&#39;s help page says you can have up to 15 tasks running at a given time, and you wait for one to finish before adding another. Your plan&#39;s compute based usage limits apply on top of that.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/concepts/">Concepts</a><a class="tag" href="/blog/tags/ai-agents/">AI Agents</a><a class="tag" href="/blog/tags/pricing/">Pricing</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/pricing/">Pricing</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#what-is-gemini-spark">What is Gemini Spark?</a></li><li class="lvl-2"><a href="#how-much-does-gemini-spark-cost">How much does Gemini Spark cost?</a></li><li class="lvl-2"><a href="#who-can-get-gemini-spark">Who can get Gemini Spark?</a></li><li class="lvl-2"><a href="#what-can-gemini-spark-do">What can Gemini Spark do?</a></li><li class="lvl-2"><a href="#what-can-gemini-spark-not-do">What can Gemini Spark not do?</a></li><li class="lvl-2"><a href="#how-do-you-use-gemini-spark">How do you use Gemini Spark?</a></li><li class="lvl-2"><a href="#gemini-spark-vs-grok-bot-which-is-better">Gemini Spark vs Grok Bot: which is better?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/what-is-hermes-agent/"><span class="k">← Older</span><span class="t">Hermes Agent: what it is, how to install it and what it costs</span></a>
-      <a class="pn next" href="/blog/what-is-claude-cowork/"><span class="k">Newer →</span><span class="t">What Is Claude Cowork? Plans, Prices and How to Use It</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Concepts</h2>
-      <div class="post-grid">
-        <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/deepseek-v4-1-flash-1017/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/deepseek-v4-1-flash-1017/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup</a></h3>
-    <p class="dek">DeepSeek V4.1 Flash 1017, released 17 Oct 2026 under MIT: what changed, DeepSeek&#39;s benchmarks, the API price and Claude Code setup.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/deepseek-v4-1-flash-1017/" aria-label="Read: DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</a></h3>
+    <p>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-nanoclaw/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-nanoclaw/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-live/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-nanoclaw/">What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</a></h3>
-    <p class="dek">NanoClaw explained on 17 Oct 2026: what the MIT licensed assistant does, how it differs from OpenClaw, how to install it and which models it works with.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-nanoclaw/" aria-label="Read: What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/gemini-4-live/">Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</a></h3>
+    <p>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
   </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-roo-code/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-roo-code/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-roo-code/">What Is Roo Code? The Archived VS Code Agent, Explained</a></h3>
-    <p class="dek">Roo Code was an open source AI coding agent for VS Code. Its GitHub repo was archived in May 2026. What the pages say happened, and what to use now.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-roo-code/" aria-label="Read: What Is Roo Code? The Archived VS Code Agent, Explained">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -480,6 +497,81 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

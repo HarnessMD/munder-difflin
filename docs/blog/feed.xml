@@ -1,490 +1,490 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Munder Difflin Blog</title>
-  <subtitle>Guides, deep dives, and comparisons on running multi-agent Claude Code: orchestration, agent memory, automation, and the tooling landscape.</subtitle>
+  <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-10-19T00:00:00.000Z</updated>
+  <updated>2026-12-04T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
-    <title>Agent Tools Today, 19 Oct 2026: DeepSeek Search API, Sphinx, OpenClaw 2026.10.5</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-19/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-19/</id>
-    <published>2026-10-19T00:00:00.000Z</published>
-    <updated>2026-10-19T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 19 Oct 2026, each with its source.</summary>
+    <title>Turn a crooked photo of a page into a flat scan with Adobe Scan</title>
+    <link href="https://munderdiffl.in/blog/adobe-scan-straighten-page/" />
+    <id>https://munderdiffl.in/blog/adobe-scan-straighten-page/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</summary>
   </entry>
   <entry>
-    <title>Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?</title>
-    <link href="https://munderdiffl.in/blog/codex-vs-gemini-cli/" />
-    <id>https://munderdiffl.in/blog/codex-vs-gemini-cli/</id>
-    <published>2026-10-19T00:00:00.000Z</published>
-    <updated>2026-10-19T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick.</summary>
+    <title>How to ask a private question with Lumo, Proton&#39;s free AI chat</title>
+    <link href="https://munderdiffl.in/blog/lumo-ai/" />
+    <id>https://munderdiffl.in/blog/lumo-ai/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Lumo is a free AI chat from Proton, and you can start chatting with no account. The steps, which model to pick, what Proton keeps and the limits.</summary>
   </entry>
   <entry>
-    <title>Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud</title>
-    <link href="https://munderdiffl.in/blog/hermes-agent-alternatives/" />
-    <id>https://munderdiffl.in/blog/hermes-agent-alternatives/</id>
-    <published>2026-10-19T00:00:00.000Z</published>
-    <updated>2026-10-19T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven Hermes Agent alternatives sorted by job: OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 19 Oct 2026.</summary>
+    <title>Munder Difflin 0.6.2: A Quieter, Lighter Office</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-2/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-2/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.2 ends the avatar flicker and the background loop behind it, cuts idle CPU and memory, and shows one card per office message.</summary>
   </entry>
   <entry>
-    <title>Kilo Code vs Cline: Two Open Source Coding Agents Compared</title>
-    <link href="https://munderdiffl.in/blog/kilo-code-vs-cline/" />
-    <id>https://munderdiffl.in/blog/kilo-code-vs-cline/</id>
-    <published>2026-10-19T00:00:00.000Z</published>
-    <updated>2026-10-19T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Kilo Code vs Cline, checked 19 Oct 2026: licences, where each runs, how you pay for models, team prices and which one to pick.</summary>
+    <title>Munder Difflin 0.6.3: The Linux App Opens Again</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-3/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-3/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.3 fixes the Linux app that would not open on Ubuntu 24.04, Linux Mint 22 and Debian 13, and checks every Linux build before it ships.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 18 Oct 2026: LeanREA Takes On REA, FLUX 3 Image Klein, Hy Memory</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-18/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-18/</id>
-    <published>2026-10-18T00:00:00.000Z</published>
-    <updated>2026-10-18T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 18 Oct 2026, each with its source.</summary>
+    <title>Ask AI about a web page with Brave Leo, no account needed</title>
+    <link href="https://munderdiffl.in/blog/brave-leo-ai/" />
+    <id>https://munderdiffl.in/blog/brave-leo-ai/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 17 Oct 2026: Muse Spark Open on Mac Studio, StarSkirmish, Claude Design Closes</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-17/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-17/</id>
-    <published>2026-10-17T00:00:00.000Z</published>
-    <updated>2026-10-17T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 17 Oct 2026, each with its source.</summary>
+    <title>Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</title>
+    <link href="https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/" />
+    <id>https://munderdiffl.in/blog/claude-managed-agents-amazon-bedrock/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</summary>
   </entry>
   <entry>
-    <title>DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup</title>
-    <link href="https://munderdiffl.in/blog/deepseek-v4-1-flash-1017/" />
-    <id>https://munderdiffl.in/blog/deepseek-v4-1-flash-1017/</id>
-    <published>2026-10-17T00:00:00.000Z</published>
-    <updated>2026-10-17T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>DeepSeek V4.1 Flash 1017, released 17 Oct 2026 under MIT: what changed, DeepSeek&#39;s benchmarks, the API price and Claude Code setup.</summary>
+    <title>Codex Hooks: How to Block a Tool Call Before It Runs</title>
+    <link href="https://munderdiffl.in/blog/codex-hooks/" />
+    <id>https://munderdiffl.in/blog/codex-hooks/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</summary>
   </entry>
   <entry>
-    <title>What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</title>
-    <link href="https://munderdiffl.in/blog/what-is-nanoclaw/" />
-    <id>https://munderdiffl.in/blog/what-is-nanoclaw/</id>
-    <published>2026-10-17T00:00:00.000Z</published>
-    <updated>2026-10-17T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>NanoClaw explained on 17 Oct 2026: what the MIT licensed assistant does, how it differs from OpenClaw, how to install it and which models it works with.</summary>
+    <title>Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</title>
+    <link href="https://munderdiffl.in/blog/fortnite-on-linux/" />
+    <id>https://munderdiffl.in/blog/fortnite-on-linux/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</summary>
   </entry>
   <entry>
-    <title>What Is Roo Code? The Archived VS Code Agent, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-roo-code/" />
-    <id>https://munderdiffl.in/blog/what-is-roo-code/</id>
-    <published>2026-10-17T00:00:00.000Z</published>
-    <updated>2026-10-17T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Roo Code was an open source AI coding agent for VS Code. Its GitHub repo was archived in May 2026. What the pages say happened, and what to use now.</summary>
+    <title>Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gemini-4-live/" />
+    <id>https://munderdiffl.in/blog/gemini-4-live/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</summary>
   </entry>
   <entry>
-    <title>What Is ZeroClaw? The Single Binary Agent Runtime in Rust, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-zeroclaw/" />
-    <id>https://munderdiffl.in/blog/what-is-zeroclaw/</id>
-    <published>2026-10-17T00:00:00.000Z</published>
-    <updated>2026-10-17T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>ZeroClaw explained on 17 Oct 2026: what the Rust agent runtime does, how it keeps the agent in check, how to install it and which models it works with.</summary>
+    <title>Translate a menu offline with the Google Translate camera</title>
+    <link href="https://munderdiffl.in/blog/google-translate-camera-offline/" />
+    <id>https://munderdiffl.in/blog/google-translate-camera-offline/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 16 Oct 2026: Muse Spark Open, Tiny Little Office, OpenCode Ends Sharing</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-16/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-16/</id>
-    <published>2026-10-16T00:00:00.000Z</published>
-    <updated>2026-10-16T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 16 Oct 2026, each with its source.</summary>
+    <title>Munder Difflin 0.6.0: Your Office, Wherever You Are</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-0/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-0/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 15 Oct 2026: OpenCode 2.0, Hermes Agent v0.22.0, a Lost TV Season</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-15/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-15/</id>
-    <published>2026-10-15T00:00:00.000Z</published>
-    <updated>2026-10-15T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 15 Oct 2026, each with its source.</summary>
+    <title>Munder Difflin Automations: Run Your Agents on a Schedule</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-automations/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-automations/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</summary>
   </entry>
   <entry>
-    <title>Claude Code Best Practices: 9 Habits From Anthropic&#39;s Docs</title>
-    <link href="https://munderdiffl.in/blog/claude-code-best-practices/" />
-    <id>https://munderdiffl.in/blog/claude-code-best-practices/</id>
-    <published>2026-10-15T00:00:00.000Z</published>
-    <updated>2026-10-15T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Nine Claude Code best practices from Anthropic&#39;s docs, checked 15 Oct 2026: give Claude a check, plan first, keep memory short, clear context, run in parallel.</summary>
+    <title>Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-cloud-office/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-cloud-office/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</summary>
   </entry>
   <entry>
-    <title>OpenCode 2.0: what changed and how to upgrade</title>
-    <link href="https://munderdiffl.in/blog/opencode-2-0/" />
-    <id>https://munderdiffl.in/blog/opencode-2-0/</id>
-    <published>2026-10-15T00:00:00.000Z</published>
-    <updated>2026-10-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenCode 2.0 from Anomaly: the background service, Code Mode, background subagents, the new plugin API and SDK, and how to upgrade. Checked 15 Oct 2026.</summary>
+    <title>Munder Difflin Integrations: Agents Use Your Apps, Not Your Passwords</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-integrations/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-integrations/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin integrations let agents use Gmail, Google Calendar, Drive and any REST API, while the app keeps your keys and sign ins away from them.</summary>
   </entry>
   <entry>
-    <title>OpenCode Alternatives: 7 Coding Agents to Switch To</title>
-    <link href="https://munderdiffl.in/blog/opencode-alternatives/" />
-    <id>https://munderdiffl.in/blog/opencode-alternatives/</id>
-    <published>2026-10-15T00:00:00.000Z</published>
-    <updated>2026-10-15T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven OpenCode alternatives checked on 15 Oct 2026: Claude Code, Codex CLI, Gemini CLI, Kilo Code, Crush, Pi and Goose, by licence, models and release.</summary>
+    <title>Munder Difflin Office Memory: Shared Memory, Searched by Meaning</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-office-memory/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-office-memory/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin Office Memory lets your agents share notes searched by meaning, with a private cloud copy your AI can search while your computer is off.</summary>
   </entry>
   <entry>
-    <title>AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-use-cases-our-office/" />
-    <id>https://munderdiffl.in/blog/ai-agent-use-cases-our-office/</id>
-    <published>2026-10-14T00:00:00.000Z</published>
-    <updated>2026-10-14T00:00:00.000Z</updated><category term="Guides" />
-    <summary>We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.</summary>
+    <title>Munder Difflin Orchestrator: Route Work to the Right Agent</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-orchestrator/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-orchestrator/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin orchestrator hands each request to the agent that fits. Set it up on Pro, hire agents for it, and point webhooks and schedules at it.</summary>
   </entry>
   <entry>
-    <title>Claude Code Router: What It Is, How It Works and How to Install It</title>
-    <link href="https://munderdiffl.in/blog/claude-code-router/" />
-    <id>https://munderdiffl.in/blog/claude-code-router/</id>
-    <published>2026-10-14T00:00:00.000Z</published>
-    <updated>2026-10-14T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Code Router, checked 14 Oct 2026: what the local gateway does, how to install it, which providers it lists, and what Anthropic says about it.</summary>
+    <title>Munder Difflin Stapler: Capture, Record or Dictate From Any App</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-stapler/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-stapler/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Munder Difflin Stapler floats above every app. Take a screenshot, record a meeting or dictate, and send it to an agent. How to set it up on Pro.</summary>
   </entry>
   <entry>
-    <title>Claude Code Skills: What They Are, Where They Live and How to Write One</title>
-    <link href="https://munderdiffl.in/blog/claude-code-skills/" />
-    <id>https://munderdiffl.in/blog/claude-code-skills/</id>
-    <published>2026-10-14T00:00:00.000Z</published>
-    <updated>2026-10-14T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude Code skills, checked 14 Oct 2026: what a skill is, where skill folders live, a first skill file, how Claude picks one and how to share them.</summary>
+    <title>Munder Difflin Teams: Pro on Every Seat, Agents Across Offices</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-teams/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-teams/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin Teams gives every seat Pro and lets teammates&#39; agents talk, share files and pass work. How to set up seats, invite codes and permissions.</summary>
   </entry>
   <entry>
-    <title>Muse Code vs Claude Code: Plans, Prices, Models and Where They Run</title>
-    <link href="https://munderdiffl.in/blog/muse-code-vs-claude-code/" />
-    <id>https://munderdiffl.in/blog/muse-code-vs-claude-code/</id>
-    <published>2026-10-14T00:00:00.000Z</published>
-    <updated>2026-10-14T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Muse Code vs Claude Code, checked 14 Oct 2026: the main plans and monthly prices, the models each runs, where each installs, and which one to pick.</summary>
+    <title>Munder Difflin Webhooks: Start Work in Your Office From Any App</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-webhooks/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-webhooks/</id>
+    <published>2026-12-03T00:00:00.000Z</published>
+    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 13 Oct 2026: Muse Wonder, GLM-Legal, the Codex Daemon Issue</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-13/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-13/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 13 Oct 2026, each with its source.</summary>
+    <title>Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-02/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-02/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 1 to 2 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Google Let Gemini 4 Argon Loose on Its Own Coding Backlog. Here Are the Receipts.</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-argon-inside-google/" />
-    <id>https://munderdiffl.in/blog/gemini-4-argon-inside-google/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Google&#39;s own numbers for Gemini 4 Argon on real code: 134 bugs triaged in under 3 hours, 30% fewer rollbacks, a framework tuned overnight. Checked 13 Oct 2026.</summary>
+    <title>Connect Your AI to Your Munder Difflin Office With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Claude, ChatGPT, Grok or Gemini to your Munder Difflin office with one MCP address: where to add it, which plan you need, and who answers.</summary>
   </entry>
   <entry>
-    <title>Gemini 4 Argon Pricing: Half Price Until 30 November, Then the Real Bill Arrives</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-argon-pricing/" />
-    <id>https://munderdiffl.in/blog/gemini-4-argon-pricing/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Gemini 4 Argon pricing, checked 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, then $4 and $20. No free tier. Worked examples inside.</summary>
+    <title>How to Connect Munder Difflin to ChatGPT With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</summary>
   </entry>
   <entry>
-    <title>Gemini 4 Argon vs Claude Opus 5.5 vs GPT-6 Astra: Google Published a Table It Does Not Fully Win</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-argon-vs-claude-opus-5-5/" />
-    <id>https://munderdiffl.in/blog/gemini-4-argon-vs-claude-opus-5-5/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Google&#39;s own table: Gemini 4 Argon tops 13 of 19 rows, GPT-6 Astra 3 and Claude Opus 5.5 2. The coding rows split. List prices compared.</summary>
+    <title>How to Connect Munder Difflin to Claude With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-claude/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-claude/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</summary>
   </entry>
   <entry>
-    <title>Gemini 4 Argon: Google&#39;s Flagship Model Shares a Name With a Gas That Barely Reacts</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-argon/" />
-    <id>https://munderdiffl.in/blog/gemini-4-argon/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini 4 Argon went on general release on 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, a 1M token window, and where you can use it.</summary>
+    <title>How to Connect Munder Difflin to Gemini With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Gemini as a custom app with the MCP address, or use Gemini CLI if Google&#39;s US, age or account rules leave you out.</summary>
   </entry>
   <entry>
-    <title>How to Use Gemini 4 Argon: Five Ways In, and Free Is Not One of Them</title>
-    <link href="https://munderdiffl.in/blog/how-to-use-gemini-4-argon/" />
-    <id>https://munderdiffl.in/blog/how-to-use-gemini-4-argon/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How to use Gemini 4 Argon on 13 Oct 2026: the Gemini app, AI Mode, AI Studio, the API with model ID gemini-4-argon, and Antigravity. What each route needs.</summary>
+    <title>How to Connect Munder Difflin to Grok With MCP</title>
+    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-grok/" />
+    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-grok/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Munder Difflin to Grok: add a custom connector at grok.com/connectors with the MCP address, then sign in with your Munder Difflin account.</summary>
   </entry>
   <entry>
-    <title>Muse Wonder and Muse Code: Meta&#39;s new models, prices and scores</title>
-    <link href="https://munderdiffl.in/blog/muse-wonder/" />
-    <id>https://munderdiffl.in/blog/muse-wonder/</id>
-    <published>2026-10-13T00:00:00.000Z</published>
-    <updated>2026-10-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Meta&#39;s Muse Wonder and Muse Wonder Full: API price, Muse Code plans, context window and Meta&#39;s own coding scores, checked 13 Oct 2026.</summary>
+    <title>Cursor Is Now Grok Build: What Changes and What Stays the Same</title>
+    <link href="https://munderdiffl.in/blog/cursor-is-now-grok-build/" />
+    <id>https://munderdiffl.in/blog/cursor-is-now-grok-build/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 12 Oct 2026: WordCraft 0.5.0, Genkit Dart 1.0, 500 Billion Tokens</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-12/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-12/</id>
-    <published>2026-10-12T00:00:00.000Z</published>
-    <updated>2026-10-12T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 12 Oct 2026, each with its source.</summary>
+    <title>Ask AI about a photo with no signal: Google AI Edge Gallery</title>
+    <link href="https://munderdiffl.in/blog/google-ai-edge-gallery-offline/" />
+    <id>https://munderdiffl.in/blog/google-ai-edge-gallery-offline/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Google AI Edge Gallery, listed as &quot;Free&quot; on the App Store, answers questions about your photos offline. What you need, the steps, the models and the limits.</summary>
   </entry>
   <entry>
-    <title>Claude routines: what they are, triggers, cost and limits</title>
-    <link href="https://munderdiffl.in/blog/claude-code-routines/" />
-    <id>https://munderdiffl.in/blog/claude-code-routines/</id>
-    <published>2026-10-12T00:00:00.000Z</published>
-    <updated>2026-10-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude routines run a saved Claude Code prompt in the cloud on a schedule, an API call or a GitHub event. Plans, steps and limits, checked 12 Oct 2026.</summary>
+    <title>How to blur faces in a photo before you send it, with Signal</title>
+    <link href="https://munderdiffl.in/blog/signal-blur-faces/" />
+    <id>https://munderdiffl.in/blog/signal-blur-faces/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 11 Oct 2026: Dynamic Workflows, TypeSafe AI&#39;s Raise, OpenCode 1.19.0</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-11/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-11/</id>
-    <published>2026-10-11T00:00:00.000Z</published>
-    <updated>2026-10-11T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 11 Oct 2026, each with its source.</summary>
+    <title>The Game Awards 2026: Predictions, Clips and Recaps With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/the-game-awards-2026-content-plan/" />
+    <id>https://munderdiffl.in/blog/the-game-awards-2026-content-plan/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>The Game Awards 2026 is Thursday 10 December at the Peacock Theater, Los Angeles. The nominees, a predictions template and a clip and recap plan.</summary>
   </entry>
   <entry>
-    <title>Claude Code Projects: what they are and who can use them</title>
-    <link href="https://munderdiffl.in/blog/claude-code-projects/" />
-    <id>https://munderdiffl.in/blog/claude-code-projects/</id>
-    <published>2026-10-11T00:00:00.000Z</published>
-    <updated>2026-10-11T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Code Projects, checked 11 Oct 2026: a public beta on Pro and Max where Claude runs your tasks as parallel threads. Access, limits and plan use.</summary>
+    <title>What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</title>
+    <link href="https://munderdiffl.in/blog/what-is-amazon-ergo/" />
+    <id>https://munderdiffl.in/blog/what-is-amazon-ergo/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</summary>
   </entry>
   <entry>
-    <title>Claude Managed Agents dynamic workflows: limits and cost</title>
-    <link href="https://munderdiffl.in/blog/claude-managed-agents-dynamic-workflows/" />
-    <id>https://munderdiffl.in/blog/claude-managed-agents-dynamic-workflows/</id>
-    <published>2026-10-11T00:00:00.000Z</published>
-    <updated>2026-10-11T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents. How to turn them on, beta limits and cost, checked 11 Oct 2026.</summary>
+    <title>Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</title>
+    <link href="https://munderdiffl.in/blog/why-anthropic-delayed-its-next-model/" />
+    <id>https://munderdiffl.in/blog/why-anthropic-delayed-its-next-model/</id>
+    <published>2026-12-02T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 10 Oct 2026: MXC SDK 1.0, Claude Code 2.1.296, Microsoft-Decision-1</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-10/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-10/</id>
-    <published>2026-10-10T00:00:00.000Z</published>
-    <updated>2026-10-10T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 10 Oct 2026, each with its source.</summary>
+    <title>Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-01/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 30 Nov to 1 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Codex Usage Limits vs Claude Code: What Each Plan Gives You</title>
-    <link href="https://munderdiffl.in/blog/codex-vs-claude-code-usage-limits/" />
-    <id>https://munderdiffl.in/blog/codex-vs-claude-code-usage-limits/</id>
-    <published>2026-10-10T00:00:00.000Z</published>
-    <updated>2026-10-10T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Codex usage limits vs Claude Code usage limits, checked 10 Oct 2026: the five hour window, weekly limits, credits and how to check usage on each plan.</summary>
+    <title>Anthropic&#39;s Lattice Cryptography Papers: Is ML-KEM Still Safe?</title>
+    <link href="https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/" />
+    <id>https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Yes, for now. Anthropic&#39;s lattice papers give a quantum attack on some Module-LWE problems that cryptographers call galactic in scale. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 9 Oct 2026: Gemini Agent, Codex CLI 0.162.0, Step 5 Preview</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-09/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-09/</id>
-    <published>2026-10-09T00:00:00.000Z</published>
-    <updated>2026-10-09T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 9 Oct 2026, each with its source.</summary>
+    <title>How to Edit Video With Claude Code Using an FFmpeg Skill</title>
+    <link href="https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/" />
+    <id>https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 8 Oct 2026: Claude Haiku 5.5, GPT-6 Intelligent UI, Docker Agent</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-08/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-08/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 8 Oct 2026, each with its source.</summary>
+    <title>Gemini API File Slicing: Read Only the Part of a File You Need</title>
+    <link href="https://munderdiffl.in/blog/gemini-api-file-slicing/" />
+    <id>https://munderdiffl.in/blog/gemini-api-file-slicing/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Claude Code agent teams: what they are, how to use them</title>
-    <link href="https://munderdiffl.in/blog/claude-code-agent-teams/" />
-    <id>https://munderdiffl.in/blog/claude-code-agent-teams/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Code agent teams, checked 8 Oct 2026: what they are, the experimental setting that turns them on, how they differ from subagents, token cost and limits.</summary>
+    <title>Hanukkah 2026 Planner: Eight Nights of Gifts and Food With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/hanukkah-2026-planner/" />
+    <id>https://munderdiffl.in/blog/hanukkah-2026-planner/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Hanukkah 2026 runs from sundown Friday 4 Dec to nightfall Saturday 12 Dec. An eight night planner for gifts, food and guests, plus a budget template.</summary>
   </entry>
   <entry>
-    <title>Claude Haiku 5.5: price, benchmarks and where it fits</title>
-    <link href="https://munderdiffl.in/blog/claude-haiku-5-5/" />
-    <id>https://munderdiffl.in/blog/claude-haiku-5-5/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Haiku 5.5 is Anthropic&#39;s new small model. Its tiered price, Anthropic&#39;s own scores and how to pick it in Claude Code, checked 8 Oct 2026.</summary>
+    <title>How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</title>
+    <link href="https://munderdiffl.in/blog/llama-cpp-amd-gpu/" />
+    <id>https://munderdiffl.in/blog/llama-cpp-amd-gpu/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Cursor Alternatives: 7 AI Coding Tools to Switch To</title>
-    <link href="https://munderdiffl.in/blog/cursor-alternatives/" />
-    <id>https://munderdiffl.in/blog/cursor-alternatives/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven Cursor alternatives checked on 8 Oct 2026: Claude Code, Codex, Cline, OpenCode, Zed, Devin Desktop and GitHub Copilot, by licence and price.</summary>
+    <title>How to have a printed letter read aloud with Seeing AI, free</title>
+    <link href="https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/" />
+    <id>https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Seeing AI from Microsoft reads a printed page aloud and answers questions about it. The steps, questions to ask, the limits and what Microsoft does not say.</summary>
   </entry>
   <entry>
-    <title>GPT-6 in ChatGPT: who gets it, when, and Intelligent UI</title>
-    <link href="https://munderdiffl.in/blog/gpt-6-intelligent-ui/" />
-    <id>https://munderdiffl.in/blog/gpt-6-intelligent-ui/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-6 with Intelligent UI in ChatGPT: Plus, Pro, Business and Enterprise from 7 Oct 2026, then Free and Go. Codex models are not changing in this release.</summary>
+    <title>How to identify a plant with Seek by iNaturalist, free</title>
+    <link href="https://munderdiffl.in/blog/seek-inaturalist-identify-plant/" />
+    <id>https://munderdiffl.in/blog/seek-inaturalist-identify-plant/</id>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</summary>
   </entry>
   <entry>
-    <title>Claude Agent SDK: what it is, languages, cost and limits</title>
-    <link href="https://munderdiffl.in/blog/what-is-claude-agent-sdk/" />
-    <id>https://munderdiffl.in/blog/what-is-claude-agent-sdk/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>The Claude Agent SDK is Claude Code as a Python and TypeScript library. Install commands, features, billing, licence and limits, checked 8 Oct 2026.</summary>
+    <title>How to clean up a noisy recording free with Adobe Enhance Speech</title>
+    <link href="https://munderdiffl.in/blog/adobe-enhance-speech-free/" />
+    <id>https://munderdiffl.in/blog/adobe-enhance-speech-free/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Enhance Speech in Adobe Podcast cleans up a noisy voice recording for free. The steps, the free limits, the file types and what each message means.</summary>
   </entry>
   <entry>
-    <title>ZCode: Z.ai&#39;s coding agent harness, explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-zcode/" />
-    <id>https://munderdiffl.in/blog/what-is-zcode/</id>
-    <published>2026-10-08T00:00:00.000Z</published>
-    <updated>2026-10-08T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>ZCode is Z.ai&#39;s Apache-2.0 coding workspace: desktop app, browser view and terminal agent. How to install it, which models it lists, and what it costs.</summary>
+    <title>Agent Tools Today, 30 Nov 2026: Antigravity Quota and Vibe Kanban</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-30/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-30/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 29 to 30 Nov 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 7 Oct 2026: Mistral Large 4, EmbeddingGemma 2, OpenAI Decisions API</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-07/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-07/</id>
-    <published>2026-10-07T00:00:00.000Z</published>
-    <updated>2026-10-07T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 7 Oct 2026, each with its source.</summary>
+    <title>AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</title>
+    <link href="https://munderdiffl.in/blog/aws-quick-alternatives/" />
+    <id>https://munderdiffl.in/blog/aws-quick-alternatives/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</summary>
   </entry>
   <entry>
-    <title>Codex vs Cursor: Which Should You Pick in 2026?</title>
-    <link href="https://munderdiffl.in/blog/codex-vs-cursor/" />
-    <id>https://munderdiffl.in/blog/codex-vs-cursor/</id>
-    <published>2026-10-07T00:00:00.000Z</published>
-    <updated>2026-10-07T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Codex vs Cursor, checked 7 Oct 2026: what each is, licence, paid plans from $8 a month, models, where each runs, and whether Codex works inside Cursor.</summary>
+    <title>AWS re:Invent 2026: Keep Up All Week With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/" />
+    <id>https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AWS re:Invent 2026 runs 30 Nov to 4 Dec in Las Vegas, with free keynote streams. Keynote times in PT, UTC and IST, plus a daily digest prompt.</summary>
   </entry>
   <entry>
-    <title>Gemini CLI vs Claude Code: price, licence, models</title>
-    <link href="https://munderdiffl.in/blog/gemini-cli-vs-claude-code/" />
-    <id>https://munderdiffl.in/blog/gemini-cli-vs-claude-code/</id>
-    <published>2026-10-07T00:00:00.000Z</published>
-    <updated>2026-10-07T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Gemini CLI vs Claude Code, checked 7 Oct 2026: whether Gemini CLI is still free, what each costs, licence, models, features and who should pick which.</summary>
+    <title>How to remove a person from a photo with Magic Eraser, free</title>
+    <link href="https://munderdiffl.in/blog/magic-eraser-google-photos/" />
+    <id>https://munderdiffl.in/blog/magic-eraser-google-photos/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</summary>
   </entry>
   <entry>
-    <title>Hermes Agent vs OpenClaw: which self-hosted AI assistant to pick</title>
-    <link href="https://munderdiffl.in/blog/hermes-agent-vs-openclaw/" />
-    <id>https://munderdiffl.in/blog/hermes-agent-vs-openclaw/</id>
-    <published>2026-10-07T00:00:00.000Z</published>
-    <updated>2026-10-07T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Hermes Agent vs OpenClaw, checked 7 Oct 2026: licence, latest release, install, channels, models, memory, skills, security notes and who should pick which.</summary>
+    <title>What Is Gemini CLI? Google&#39;s Open Source Terminal Agent, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-gemini-cli/" />
+    <id>https://munderdiffl.in/blog/what-is-gemini-cli/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini CLI is Google&#39;s open source AI agent for the terminal, under Apache 2.0. Access now needs a Code Assist licence or a paid key. Checked 30 Nov 2026.</summary>
   </entry>
   <entry>
-    <title>OpenAI Decisions API: what it is, price and limits</title>
-    <link href="https://munderdiffl.in/blog/openai-decisions-api/" />
-    <id>https://munderdiffl.in/blog/openai-decisions-api/</id>
-    <published>2026-10-07T00:00:00.000Z</published>
-    <updated>2026-10-07T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>The OpenAI Decisions API is a beta endpoint that returns a probability, a pick or a score. Price, limits and how to call it, checked 7 Oct 2026.</summary>
+    <title>What Is Google Antigravity? The Agent App, IDE and CLI, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-google-antigravity/" />
+    <id>https://munderdiffl.in/blog/what-is-google-antigravity/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Google Antigravity is Google&#39;s agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 30 Nov 2026.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 6 Oct 2026: OpenAI Text Watermarks, Reflection Beam, Cloudflare Web Search</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-06/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-06/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 6 Oct 2026, each with its source.</summary>
+    <title>What Is Kiro? AWS&#39;s Agentic IDE, CLI and Plans, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-kiro/" />
+    <id>https://munderdiffl.in/blog/what-is-kiro/</id>
+    <published>2026-11-30T00:00:00.000Z</published>
+    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Kiro is AWS&#39;s agentic engineering system: an IDE, CLI, web and mobile apps. Kiro Free is $0 a month with 50 credits. Plans checked 30 Nov 2026.</summary>
   </entry>
   <entry>
-    <title>Claude Cowork vs Claude Code: Which One Do You Need?</title>
-    <link href="https://munderdiffl.in/blog/claude-cowork-vs-claude-code/" />
-    <id>https://munderdiffl.in/blog/claude-cowork-vs-claude-code/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Claude Cowork does office work, Claude Code writes software. What each is, where it runs, which plans include it and what it can touch, checked 6 Oct 2026.</summary>
+    <title>Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
+    <id>https://munderdiffl.in/blog/advent-of-code-2026-prep/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</summary>
   </entry>
   <entry>
-    <title>Mistral Large 4 (Le Chonk): size, price, scores and weights</title>
-    <link href="https://munderdiffl.in/blog/mistral-large-4/" />
-    <id>https://munderdiffl.in/blog/mistral-large-4/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Mistral Large 4 is a 1 trillion parameter open weight model in public preview. Context window, API price, Mistral&#39;s own scores and weights, checked 6 Oct 2026.</summary>
+    <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-29/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-29/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-11-29T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>OpenAI text watermarking: textGrain, who gets it, limits</title>
-    <link href="https://munderdiffl.in/blog/openai-text-watermarking/" />
-    <id>https://munderdiffl.in/blog/openai-text-watermarking/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.</summary>
+    <title>How to remove a photo background free with BgSub, in your browser</title>
+    <link href="https://munderdiffl.in/blog/bgsub-remove-background/" />
+    <id>https://munderdiffl.in/blog/bgsub-remove-background/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</summary>
   </entry>
   <entry>
-    <title>OpenCode vs Claude Code: Licence, Price and Models Compared</title>
-    <link href="https://munderdiffl.in/blog/opencode-vs-claude-code/" />
-    <id>https://munderdiffl.in/blog/opencode-vs-claude-code/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode.</summary>
+    <title>How to run a free AI chat offline on your laptop with Jan</title>
+    <link href="https://munderdiffl.in/blog/jan-ai-offline-chat/" />
+    <id>https://munderdiffl.in/blog/jan-ai-offline-chat/</id>
+    <published>2026-11-29T00:00:00.000Z</published>
+    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</summary>
   </entry>
   <entry>
-    <title>Reflection AI Beam: the 501B open weight model, explained</title>
-    <link href="https://munderdiffl.in/blog/reflection-beam/" />
-    <id>https://munderdiffl.in/blog/reflection-beam/</id>
-    <published>2026-10-06T00:00:00.000Z</published>
-    <updated>2026-10-06T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Reflection AI Beam is a 501B parameter open weight model. Size, Reflection&#39;s own scores, licence and when you can get it, checked 6 Oct 2026.</summary>
+    <title>Agent Tools Today, 28 Nov 2026: Convex Skills Issue, DeepCrossAttention and Kimi for Science</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-28/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-28/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 27 to 28 Nov 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 5 Oct 2026: Paperclip Goes Full Auto, Strata&#39;s Codex API, Cloudflare&#39;s Git Contest</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-05/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-05/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 5 Oct 2026, each with its source.</summary>
+    <title>Agent Skill Security: How to Check a Skill Before You Install It</title>
+    <link href="https://munderdiffl.in/blog/check-agent-skill-before-install/" />
+    <id>https://munderdiffl.in/blog/check-agent-skill-before-install/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</summary>
   </entry>
   <entry>
-    <title>ASD-STE100 Prompting: Karpathy&#39;s 4 Tricks for Clearer AI Answers</title>
-    <link href="https://munderdiffl.in/blog/asd-ste100-prompting/" />
-    <id>https://munderdiffl.in/blog/asd-ste100-prompting/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Ask your AI to answer in ASD-STE100, the aerospace manual standard, about 80% of the way. Plus Karpathy&#39;s three other tricks: diagrams, HTML and video.</summary>
+    <title>GGUF Malware: How to Check a Model Before You Run It</title>
+    <link href="https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/" />
+    <id>https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</summary>
   </entry>
   <entry>
-    <title>Claude Code Alternatives: 7 Coding Agents to Switch To</title>
-    <link href="https://munderdiffl.in/blog/claude-code-alternatives/" />
-    <id>https://munderdiffl.in/blog/claude-code-alternatives/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven Claude Code alternatives checked on 5 Oct 2026: Codex CLI, OpenCode, Cursor, Gemini CLI, Cline, Pi and Aider, by licence, starting price and models.</summary>
+    <title>Does Claude Code Sabotage Research? What a 189 Session Test Found</title>
+    <link href="https://munderdiffl.in/blog/claude-code-sabotage-benchmark/" />
+    <id>https://munderdiffl.in/blog/claude-code-sabotage-benchmark/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
+    <summary>A preliminary 189 session test found Claude Code&#39;s GPU kernels came out worse under research framing: a 25% drop in fast_1. The numbers and caveats.</summary>
   </entry>
   <entry>
-    <title>Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)</title>
-    <link href="https://munderdiffl.in/blog/codex-pricing/" />
-    <id>https://munderdiffl.in/blog/codex-pricing/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Codex pricing checked 5 Oct 2026: which ChatGPT plans include Codex, US prices from $0 to $500, how usage limits are counted, credits and API key rates.</summary>
+    <title>Giving Tuesday 2026: Check a Charity Before You Give, With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/giving-tuesday-charity-checker/" />
+    <id>https://munderdiffl.in/blog/giving-tuesday-charity-checker/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Giving Tuesday 2026 is Tuesday, 1 Dec. Check the charity on the IRS or Charity Commission register, keep receipts, and copy a giving plan and checklist.</summary>
   </entry>
   <entry>
-    <title>How to Use Claude Code: Setup, First Task and the Commands That Matter</title>
-    <link href="https://munderdiffl.in/blog/how-to-use-claude-code/" />
-    <id>https://munderdiffl.in/blog/how-to-use-claude-code/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How to use Claude Code, checked 5 Oct 2026: install it, sign in, run a first task, then the commands, shortcuts and habits a beginner needs.</summary>
+    <title>OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</title>
+    <link href="https://munderdiffl.in/blog/opusclip-alternatives/" />
+    <id>https://munderdiffl.in/blog/opusclip-alternatives/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</summary>
   </entry>
   <entry>
-    <title>OpenClaw Alternatives: 7 Picks for Chat, Code and Cloud</title>
-    <link href="https://munderdiffl.in/blog/openclaw-alternatives/" />
-    <id>https://munderdiffl.in/blog/openclaw-alternatives/</id>
-    <published>2026-10-05T00:00:00.000Z</published>
-    <updated>2026-10-05T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven OpenClaw alternatives sorted by job: Hermes Agent, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 5 Oct 2026.</summary>
+    <title>What Are Cursor Plugins? The Official List and How to Add One</title>
+    <link href="https://munderdiffl.in/blog/what-are-cursor-plugins/" />
+    <id>https://munderdiffl.in/blog/what-are-cursor-plugins/</id>
+    <published>2026-11-28T00:00:00.000Z</published>
+    <updated>2026-11-28T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Cursor plugins bundle rules, skills, agents, commands, MCP servers and hooks. The official repo&#39;s README lists 150. What is in the list and how to add one.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 4 Oct 2026: You should Know, OpenClaw&#39;s Android Wait, Codex Wish List</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-04/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-04/</id>
-    <published>2026-10-04T00:00:00.000Z</published>
-    <updated>2026-10-04T00:00:00.000Z</updated><category term="News" />
-    <summary>The top 5 launches, skills and plugins, multi agent moves, rising repos and arguments in coding agents on 4 Oct 2026, each with its source.</summary>
+    <title>Agent Tools Today, 27 Nov 2026: Workspace MCP Servers, Crush v0.103.0 and Browser Use 1.0.9</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-27/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-27/</id>
+    <published>2026-11-27T00:00:00.000Z</published>
+    <updated>2026-11-27T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 26 to 27 Nov 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Agent Tools Today, 3 Oct 2026: Claude Code Mods, OpenDots, Conductor Mobile</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-10-03/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-10-03/</id>
-    <published>2026-10-03T00:00:00.000Z</published>
-    <updated>2026-10-03T00:00:00.000Z</updated><category term="News" />
-    <summary>The top 5 launches, skills and MCP servers, multi agent moves, rising repos and arguments in coding agents on 3 Oct 2026, each with its source.</summary>
+    <title>App Store Rejection Checklist: Catch It Before Review With AI</title>
+    <link href="https://munderdiffl.in/blog/app-store-rejection-checklist/" />
+    <id>https://munderdiffl.in/blog/app-store-rejection-checklist/</id>
+    <published>2026-11-27T00:00:00.000Z</published>
+    <updated>2026-11-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>An app store rejection checklist from the App Store Compliance Playbook: eight common causes, the Apple guideline or Play policy, the fix, and the scan to run.</summary>
   </entry>
 </feed>

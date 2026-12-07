@@ -45,8 +45,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script>
   // Anonymous blog analytics (PostHog) — same posture as the main site and the
@@ -82,892 +83,904 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
-<header class="page-head wrap">
-  <p class="eyebrow">Tag</p>
-  <h1>#Concepts</h1>
-  <p class="lead">52 posts tagged <strong>Concepts</strong>.</p>
-</header>
-<section class="wrap">
-  <div class="post-grid">
-    <article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/deepseek-v4-1-flash-1017/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/deepseek-v4-1-flash-1017/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup</a></h3>
-    <p class="dek">DeepSeek V4.1 Flash 1017, released 17 Oct 2026 under MIT: what changed, DeepSeek&#39;s benchmarks, the API price and Claude Code setup.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/deepseek-v4-1-flash-1017/" aria-label="Read: DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-nanoclaw/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-nanoclaw/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-nanoclaw/">What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</a></h3>
-    <p class="dek">NanoClaw explained on 17 Oct 2026: what the MIT licensed assistant does, how it differs from OpenClaw, how to install it and which models it works with.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-nanoclaw/" aria-label="Read: What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-roo-code/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-roo-code/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-roo-code/">What Is Roo Code? The Archived VS Code Agent, Explained</a></h3>
-    <p class="dek">Roo Code was an open source AI coding agent for VS Code. Its GitHub repo was archived in May 2026. What the pages say happened, and what to use now.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-roo-code/" aria-label="Read: What Is Roo Code? The Archived VS Code Agent, Explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-zeroclaw/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-zeroclaw/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-17">Oct 17, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-zeroclaw/">What Is ZeroClaw? The Single Binary Agent Runtime in Rust, Explained</a></h3>
-    <p class="dek">ZeroClaw explained on 17 Oct 2026: what the Rust agent runtime does, how it keeps the agent in check, how to install it and which models it works with.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-zeroclaw/" aria-label="Read: What Is ZeroClaw? The Single Binary Agent Runtime in Rust, Explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/opencode-2-0/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/opencode-2-0/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-15">Oct 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/opencode-2-0/">OpenCode 2.0: what changed and how to upgrade</a></h3>
-    <p class="dek">OpenCode 2.0 from Anomaly: the background service, Code Mode, background subagents, the new plugin API and SDK, and how to upgrade. Checked 15 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/opencode-2-0/" aria-label="Read: OpenCode 2.0: what changed and how to upgrade">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-code-router/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-router/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-14">Oct 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-router/">Claude Code Router: What It Is, How It Works and How to Install It</a></h3>
-    <p class="dek">Claude Code Router, checked 14 Oct 2026: what the local gateway does, how to install it, which providers it lists, and what Anthropic says about it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-code-router/" aria-label="Read: Claude Code Router: What It Is, How It Works and How to Install It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gemini-4-argon-inside-google/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-4-argon-inside-google/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-13">Oct 13, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/gemini-4-argon-inside-google/">Google Let Gemini 4 Argon Loose on Its Own Coding Backlog. Here Are the Receipts.</a></h3>
-    <p class="dek">Google&#39;s own numbers for Gemini 4 Argon on real code: 134 bugs triaged in under 3 hours, 30% fewer rollbacks, a framework tuned overnight. Checked 13 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gemini-4-argon-inside-google/" aria-label="Read: Google Let Gemini 4 Argon Loose on Its Own Coding Backlog. Here Are the Receipts.">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gemini-4-argon/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gemini-4-argon/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-13">Oct 13, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gemini-4-argon/">Gemini 4 Argon: Google&#39;s Flagship Model Shares a Name With a Gas That Barely Reacts</a></h3>
-    <p class="dek">Gemini 4 Argon went on general release on 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, a 1M token window, and where you can use it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gemini-4-argon/" aria-label="Read: Gemini 4 Argon: Google&#39;s Flagship Model Shares a Name With a Gas That Barely Reacts">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/muse-wonder/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/muse-wonder/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-13">Oct 13, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/muse-wonder/">Muse Wonder and Muse Code: Meta&#39;s new models, prices and scores</a></h3>
-    <p class="dek">Meta&#39;s Muse Wonder and Muse Wonder Full: API price, Muse Code plans, context window and Meta&#39;s own coding scores, checked 13 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/muse-wonder/" aria-label="Read: Muse Wonder and Muse Code: Meta&#39;s new models, prices and scores">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-code-routines/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-routines/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-12">Oct 12, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-routines/">Claude routines: what they are, triggers, cost and limits</a></h3>
-    <p class="dek">Claude routines run a saved Claude Code prompt in the cloud on a schedule, an API call or a GitHub event. Plans, steps and limits, checked 12 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-code-routines/" aria-label="Read: Claude routines: what they are, triggers, cost and limits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-code-projects/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-projects/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-11">Oct 11, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-projects/">Claude Code Projects: what they are and who can use them</a></h3>
-    <p class="dek">Claude Code Projects, checked 11 Oct 2026: a public beta on Pro and Max where Claude runs your tasks as parallel threads. Access, limits and plan use.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-code-projects/" aria-label="Read: Claude Code Projects: what they are and who can use them">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-managed-agents-dynamic-workflows/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-managed-agents-dynamic-workflows/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-11">Oct 11, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-managed-agents-dynamic-workflows/">Claude Managed Agents dynamic workflows: limits and cost</a></h3>
-    <p class="dek">Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents. How to turn them on, beta limits and cost, checked 11 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-managed-agents-dynamic-workflows/" aria-label="Read: Claude Managed Agents dynamic workflows: limits and cost">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-code-agent-teams/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-code-agent-teams/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-08">Oct 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-code-agent-teams/">Claude Code agent teams: what they are, how to use them</a></h3>
-    <p class="dek">Claude Code agent teams, checked 8 Oct 2026: what they are, the experimental setting that turns them on, how they differ from subagents, token cost and limits.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-code-agent-teams/" aria-label="Read: Claude Code agent teams: what they are, how to use them">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/claude-haiku-5-5/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/claude-haiku-5-5/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-08">Oct 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/claude-haiku-5-5/">Claude Haiku 5.5: price, benchmarks and where it fits</a></h3>
-    <p class="dek">Claude Haiku 5.5 is Anthropic&#39;s new small model. Its tiered price, Anthropic&#39;s own scores and how to pick it in Claude Code, checked 8 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/claude-haiku-5-5/" aria-label="Read: Claude Haiku 5.5: price, benchmarks and where it fits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/gpt-6-intelligent-ui/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/gpt-6-intelligent-ui/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-08">Oct 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/gpt-6-intelligent-ui/">GPT-6 in ChatGPT: who gets it, when, and Intelligent UI</a></h3>
-    <p class="dek">GPT-6 with Intelligent UI in ChatGPT: Plus, Pro, Business and Enterprise from 7 Oct 2026, then Free and Go. Codex models are not changing in this release.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/gpt-6-intelligent-ui/" aria-label="Read: GPT-6 in ChatGPT: who gets it, when, and Intelligent UI">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-claude-agent-sdk/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-claude-agent-sdk/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-08">Oct 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-claude-agent-sdk/">Claude Agent SDK: what it is, languages, cost and limits</a></h3>
-    <p class="dek">The Claude Agent SDK is Claude Code as a Python and TypeScript library. Install commands, features, billing, licence and limits, checked 8 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-claude-agent-sdk/" aria-label="Read: Claude Agent SDK: what it is, languages, cost and limits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-zcode/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-zcode/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-08">Oct 8, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-zcode/">ZCode: Z.ai&#39;s coding agent harness, explained</a></h3>
-    <p class="dek">ZCode is Z.ai&#39;s Apache-2.0 coding workspace: desktop app, browser view and terminal agent. How to install it, which models it lists, and what it costs.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-zcode/" aria-label="Read: ZCode: Z.ai&#39;s coding agent harness, explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/openai-decisions-api/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/openai-decisions-api/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-07">Oct 7, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/openai-decisions-api/">OpenAI Decisions API: what it is, price and limits</a></h3>
-    <p class="dek">The OpenAI Decisions API is a beta endpoint that returns a probability, a pick or a score. Price, limits and how to call it, checked 7 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/openai-decisions-api/" aria-label="Read: OpenAI Decisions API: what it is, price and limits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/mistral-large-4/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/mistral-large-4/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-06">Oct 6, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/mistral-large-4/">Mistral Large 4 (Le Chonk): size, price, scores and weights</a></h3>
-    <p class="dek">Mistral Large 4 is a 1 trillion parameter open weight model in public preview. Context window, API price, Mistral&#39;s own scores and weights, checked 6 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/mistral-large-4/" aria-label="Read: Mistral Large 4 (Le Chonk): size, price, scores and weights">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/openai-text-watermarking/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/openai-text-watermarking/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-06">Oct 6, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/openai-text-watermarking/">OpenAI text watermarking: textGrain, who gets it, limits</a></h3>
-    <p class="dek">OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/openai-text-watermarking/" aria-label="Read: OpenAI text watermarking: textGrain, who gets it, limits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/reflection-beam/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/reflection-beam/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-06">Oct 6, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/reflection-beam/">Reflection AI Beam: the 501B open weight model, explained</a></h3>
-    <p class="dek">Reflection AI Beam is a 501B parameter open weight model. Size, Reflection&#39;s own scores, licence and when you can get it, checked 6 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/reflection-beam/" aria-label="Read: Reflection AI Beam: the 501B open weight model, explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-claude-cowork/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-claude-cowork/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-03">Oct 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-claude-cowork/">What Is Claude Cowork? Plans, Prices and How to Use It</a></h3>
-    <p class="dek">Claude Cowork is Anthropic&#39;s agent for multi-step office work. Which plans include it, what it costs, where it runs and how to start, checked 3 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-claude-cowork/" aria-label="Read: What Is Claude Cowork? Plans, Prices and How to Use It">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-gemini-spark/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-gemini-spark/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-03">Oct 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-gemini-spark/">Gemini Spark: what it is, what it costs and who can get it</a></h3>
-    <p class="dek">Gemini Spark is Google&#39;s personal AI agent in the Gemini app. Plans, US prices, countries, limits and how it compares with Grok Bot, checked 3 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-gemini-spark/" aria-label="Read: Gemini Spark: what it is, what it costs and who can get it">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-hermes-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-hermes-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-03">Oct 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-hermes-agent/">Hermes Agent: what it is, how to install it and what it costs</a></h3>
-    <p class="dek">Hermes Agent is Nous Research&#39;s MIT licensed AI agent with memory, skills and chat channels. Install command, models, pricing and how it compares.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-hermes-agent/" aria-label="Read: Hermes Agent: what it is, how to install it and what it costs">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-codex/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-codex/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-02">Oct 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/what-is-codex/">What Is Codex? OpenAI&#39;s Coding Agent, Its Free Plan and Models</a></h3>
-    <p class="dek">Codex is OpenAI&#39;s coding agent for your terminal, editor, desktop app and cloud. ChatGPT Free, Go, Plus and Pro include it. Plans and models, 15 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-codex/" aria-label="Read: What Is Codex? OpenAI&#39;s Coding Agent, Its Free Plan and Models">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-pi-agent/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-pi-agent/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-02">Oct 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-pi-agent/">What is Pi agent? The open source coding agent harness, explained</a></h3>
-    <p class="dek">Pi agent is Earendil&#39;s MIT licensed coding agent harness. What it is, how to install it, what Pi 1.0 and Pi Durable add, and how it compares.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-pi-agent/" aria-label="Read: What is Pi agent? The open source coding agent harness, explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-chatgpt-dots/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-chatgpt-dots/lead-still.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-30">Sep 30, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-chatgpt-dots/">What Is ChatGPT Dots? OpenAI&#39;s Always On Agents Explained</a></h3>
-    <p class="dek">A ChatGPT dot is an always on agent with its own cloud computer. Needs Pro (from $100 a month) or Business Premium, not Plus. Not on Pro in the UK or EU.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-chatgpt-dots/" aria-label="Read: What Is ChatGPT Dots? OpenAI&#39;s Always On Agents Explained">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-opencode/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-opencode/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-29">Sep 29, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-opencode/">What Is OpenCode? Free, MIT Licensed, and What You Pay For</a></h3>
-    <p class="dek">OpenCode is a free, MIT licensed coding agent from Anomaly. The tool costs nothing; you pay for the model you connect, unless it is local or free.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-opencode/" aria-label="Read: What Is OpenCode? Free, MIT Licensed, and What You Pay For">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/is-ollama-good-for-coding/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/is-ollama-good-for-coding/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-15">Sep 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/is-ollama-good-for-coding/">Is Ollama Good for Coding? Yes, for Scoped Work on the Right Model</a></h3>
-    <p class="dek">Ollama is good for coding on scoped, private work if the model fits your memory. Which models to pull, how much RAM, and where Claude still wins.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/is-ollama-good-for-coding/" aria-label="Read: Is Ollama Good for Coding? Yes, for Scoped Work on the Right Model">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/is-claude-code-max-worth-it/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/is-claude-code-max-worth-it/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/is-claude-code-max-worth-it/">Claude Max Plan: Is It Worth It? Max 5x vs 20x vs Pro</a></h3>
-    <p class="dek">Is the Claude Max plan worth it? Max 5x and 20x against Pro, checked 29 Sep 2026: price, five hour and weekly limits, Fable, and the API break even.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/is-claude-code-max-worth-it/" aria-label="Read: Claude Max Plan: Is It Worth It? Max 5x vs 20x vs Pro">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/is-claude-code-open-source/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/is-claude-code-open-source/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/is-claude-code-open-source/">Is Claude Code Open Source?</a></h3>
-    <p class="dek">No. Claude Code is proprietary under Anthropic&#39;s terms. What its GitHub repo holds, what the 2026 leak changed, and which open tools sit around it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/is-claude-code-open-source/" aria-label="Read: Is Claude Code Open Source?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-vibe-coding/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-vibe-coding/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-vibe-coding/">What Is Vibe Coding? Meaning, Risks and Safer Habits</a></h3>
-    <p class="dek">Vibe coding means building software from AI prompts without reading the code. Where the term came from, when it is fine, where it bites, and what to check.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-vibe-coding/" aria-label="Read: What Is Vibe Coding? Meaning, Risks and Safer Habits">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-an-mcp-server/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-an-mcp-server/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-11">Sep 11, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-an-mcp-server/">What Is an MCP Server?</a></h3>
-    <p class="dek">An MCP server gives an AI agent tools, data and prompts over one open protocol. What it is, the host, client and server roles, and where Claude Code plugs in.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-an-mcp-server/" aria-label="Read: What Is an MCP Server?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/how-much-does-claude-code-cost/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-much-does-claude-code-cost/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-09-10">Sep 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/how-much-does-claude-code-cost/">Claude Code Pricing (Sep 2026): Every Plan, and Is It Free?</a></h3>
-    <p class="dek">Claude Code pricing checked 29 Sep 2026: Pro, Max, Team, Enterprise and API rates, usage limits, what changed this year, and whether Claude Code is free.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/how-much-does-claude-code-cost/" aria-label="Read: Claude Code Pricing (Sep 2026): Every Plan, and Is It Free?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/loop-engineering-for-ai-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/loop-engineering-for-ai-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/loop-engineering-for-ai-agents/">Loop Engineering: Designing Agent Loops That Converge</a></h3>
-    <p class="dek">Everyone engineers the prompt; almost nobody engineers the loop around it. Stop conditions, drain loops, retry with backoff, compaction cycles, breaker escalation, budgets, and human gates — the outer-loop mechanics that make an agent converge instead of run away.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/loop-engineering-for-ai-agents/" aria-label="Read: Loop Engineering: Designing Agent Loops That Converge">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/review-agent-work-where-it-happens/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/review-agent-work-where-it-happens/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/review-agent-work-where-it-happens/">Review Agent Work Where It Happens</a></h3>
-    <p class="dek">AI agents produce diffs faster than humans can review them, and alt-tabbing to an external editor breaks supervision flow. The case for review-in-place: Munder Difflin&#39;s built-in Monaco IDE puts a CHANGES rail and side-by-side diffs vs HEAD right on the office floor.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/review-agent-work-where-it-happens/" aria-label="Read: Review Agent Work Where It Happens">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/voice-as-a-control-plane-for-agent-fleets/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/voice-as-a-control-plane-for-agent-fleets/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/voice-as-a-control-plane-for-agent-fleets/">Voice Is a Control Plane, Not a Gimmick</a></h3>
-    <p class="dek">Voice is a terrible way to write code and a great way to run a fleet. Why low-bandwidth commands over high-bandwidth work is the right split — with Munder Difflin&#39;s Talk mode (echo-back confirmation, spend caps, michael-voice attribution) as the case study.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/voice-as-a-control-plane-for-agent-fleets/" aria-label="Read: Voice Is a Control Plane, Not a Gimmick">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-an-agent-development-environment/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-an-agent-development-environment/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-an-agent-development-environment/">What Is an Agent Development Environment (ADE)?</a></h3>
-    <p class="dek">ADE means two things in 2026: a platform for building agents (Letta&#39;s sense) and a workspace for shipping code with fleets of coding agents (Orca&#39;s sense). Here&#39;s the full tooling map — chat IDEs, agent CLIs, agent IDEs, and agent harnesses — and how to pick.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-an-agent-development-environment/" aria-label="Read: What Is an Agent Development Environment (ADE)?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-harness-engineering/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-harness-engineering/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-07-03">Jul 3, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/what-is-harness-engineering/">What Is Harness Engineering?</a></h3>
-    <p class="dek">Harness engineering is the discipline of building everything around the model — PTY plumbing, lifecycle hooks, mailboxes, memory, budgets, human gates, observability — because that&#39;s where agent reliability actually comes from. A definition, and four case studies from inside Munder Difflin.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-harness-engineering/" aria-label="Read: What Is Harness Engineering?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/shareable-agent-roles/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/shareable-agent-roles/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-15">Jun 15, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>8 min</span>
-    </div>
-    <h3><a href="/blog/shareable-agent-roles/">Shareable Agent Roles: A Portable Format for Hiring AI Coworkers</a></h3>
-    <p class="dek">Why agent roles should be portable: what a hire manifest encodes, how one-click hiring stays safe, and how The Hiring Fair turns tacit setup into a shareable artifact.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/shareable-agent-roles/" aria-label="Read: Shareable Agent Roles: A Portable Format for Hiring AI Coworkers">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/why-cli-agents-are-powerful/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/why-cli-agents-are-powerful/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-10">Jun 10, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/why-cli-agents-are-powerful/">Why CLI Agents Are So Powerful — and How Munder Difflin Spends Fewer Tokens Doing the Same Work</a></h3>
-    <p class="dek">CLI agents are powerful because they have terminal-level access: they run builds, tests, and git, and verify their own work by executing it. Here&#39;s why that matters — and the concrete ways Munder Difflin cuts token consumption while doing it.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/why-cli-agents-are-powerful/" aria-label="Read: Why CLI Agents Are So Powerful — and How Munder Difflin Spends Fewer Tokens Doing the Same Work">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/generative-engine-optimization-techniques/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/generative-engine-optimization-techniques/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-05">Jun 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/generative-engine-optimization-techniques/">Generative Engine Optimization: The Techniques the Research Backs</a></h3>
-    <p class="dek">What the first peer-reviewed GEO study found works to get content cited by AI — statistics, source citations, quotes — and why keyword stuffing backfires.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/generative-engine-optimization-techniques/" aria-label="Read: Generative Engine Optimization: The Techniques the Research Backs">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-orchestration">
-  <a class="thumb t-orchestration" href="/blog/multi-agent-orchestration-patterns/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/multi-agent-orchestration-patterns/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-05">Jun 5, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/multi-agent-orchestration-patterns/">Multi-Agent Orchestration Patterns: Which Topology, and When</a></h3>
-    <p class="dek">The multi-agent orchestration patterns — orchestrator-worker, pipeline, fan-out, debate, swarm, blackboard — when to use each, and when one agent wins.</p>
-    <div class="foot">
-      <span class="tag kind">Orchestration</span>
-      <a class="more" href="/blog/multi-agent-orchestration-patterns/" aria-label="Read: Multi-Agent Orchestration Patterns: Which Topology, and When">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/agents-rule-of-two/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/agents-rule-of-two/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/agents-rule-of-two/">The Agents Rule of Two: A Simple Safety Rule for Coding Agents</a></h3>
-    <p class="dek">Meta&#39;s Agents Rule of Two for coding agents: don&#39;t let one session combine untrusted input, private data, and external reach at once — or supervise.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/agents-rule-of-two/" aria-label="Read: The Agents Rule of Two: A Simple Safety Rule for Coding Agents">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/can-claude-code-agents-talk-to-each-other/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/can-claude-code-agents-talk-to-each-other/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/can-claude-code-agents-talk-to-each-other/">Can Claude Code Agents Talk to Each Other?</a></h3>
-    <p class="dek">Can Claude Code agents talk to each other? By default they report to their launcher — but a small coordination layer lets them message peer-to-peer.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/can-claude-code-agents-talk-to-each-other/" aria-label="Read: Can Claude Code Agents Talk to Each Other?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/how-ai-agents-verify-their-own-work/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/how-ai-agents-verify-their-own-work/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/how-ai-agents-verify-their-own-work/">How AI Agents Verify Their Own Work (Before Saying &#39;Done&#39;)</a></h3>
-    <p class="dek">The discipline that makes an autonomous coding agent trustworthy: prove every claim, reproduce the green, and check the fix — not just the intent.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/how-ai-agents-verify-their-own-work/" aria-label="Read: How AI Agents Verify Their Own Work (Before Saying &#39;Done&#39;)">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-aeo-for-dev-tools/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-aeo-for-dev-tools/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>7 min</span>
-    </div>
-    <h3><a href="/blog/what-is-aeo-for-dev-tools/">AEO for Dev Tools: Getting Cited by ChatGPT and Claude</a></h3>
-    <p class="dek">Answer Engine Optimization for dev tools: how to get cited by ChatGPT, Claude, and Perplexity with the right robots.txt, JSON-LD, and writing patterns.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-aeo-for-dev-tools/" aria-label="Read: AEO for Dev Tools: Getting Cited by ChatGPT and Claude">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/when-do-agents-need-an-agent-protocol/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/when-do-agents-need-an-agent-protocol/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-04">Jun 4, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/when-do-agents-need-an-agent-protocol/">When Do AI Agents Actually Need an Agent Protocol?</a></h3>
-    <p class="dek">When do AI agents need a protocol like MCP or A2A? Agents you own coordinate fine with file mailboxes; protocols earn their keep across boundaries.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/when-do-agents-need-an-agent-protocol/" aria-label="Read: When Do AI Agents Actually Need an Agent Protocol?">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/ai-agent-glossary/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/ai-agent-glossary/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-02">Jun 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>3 min</span>
-    </div>
-    <h3><a href="/blog/ai-agent-glossary/">The AI Coding Agent Glossary: Harness, Orchestrator, Hive, Subagent</a></h3>
-    <p class="dek">Plain-English definitions of the AI coding agent terms everyone trips over — harness, orchestrator, hive, subagent, agent memory — each in one line.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/ai-agent-glossary/" aria-label="Read: The AI Coding Agent Glossary: Harness, Orchestrator, Hive, Subagent">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/munder-difflin-faq/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/munder-difflin-faq/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-02">Jun 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>1 min</span>
-    </div>
-    <h3><a href="/blog/munder-difflin-faq/">Munder Difflin FAQ: Everything People Ask</a></h3>
-    <p class="dek">Answers to the top Munder Difflin questions — what it is, is it free, does it run locally, which platforms, and how it differs from many terminals.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/munder-difflin-faq/" aria-label="Read: Munder Difflin FAQ: Everything People Ask">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-are-claude-code-agents/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-are-claude-code-agents/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-06-02">Jun 2, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>3 min</span>
-    </div>
-    <h3><a href="/blog/what-are-claude-code-agents/">What Are Claude Code Agents? And How to Use Many at Once</a></h3>
-    <p class="dek">Claude Code agents explained in plain English — what an agent actually is, how subagents differ, and the leap from one agent to a coordinated team.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-are-claude-code-agents/" aria-label="Read: What Are Claude Code Agents? And How to Use Many at Once">Read →</a>
-    </div>
-  </div>
-</article>
-<article class="card t-concepts">
-  <a class="thumb t-concepts" href="/blog/what-is-a-multi-agent-harness/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/what-is-a-multi-agent-harness/hero.png" alt="" loading="lazy" decoding="async" /></a>
-  <div class="body">
-    <div class="meta">
-      <time datetime="2026-05-22">May 22, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>6 min</span>
-    </div>
-    <h3><a href="/blog/what-is-a-multi-agent-harness/">What Is an AI Agent Harness? Single vs Multi-Agent Harness Explained</a></h3>
-    <p class="dek">An agent harness is the code around an AI model that runs its tool loop, memory and permissions. Single vs multi-agent harnesses, compared and dated.</p>
-    <div class="foot">
-      <span class="tag kind">Concepts</span>
-      <a class="more" href="/blog/what-is-a-multi-agent-harness/" aria-label="Read: What Is an AI Agent Harness? Single vs Multi-Agent Harness Explained">Read →</a>
-    </div>
-  </div>
-</article>
 
+<header class="wrap ix-head board-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://munderdiffl.in/">Home</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topics/">Topics</a></li><li aria-current="page">#Concepts</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tag</p>
+  <h1 class="ix-title sm">#Concepts</h1>
+  <p class="ix-lead">94 posts tagged <strong>Concepts</strong>.</p>
+</header>
+<div class="wrap">
+  <h2 class="sr">Posts tagged Concepts</h2>
+  <div class="masonry">
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock: What It Is and What It Costs</a></h3>
+    <p>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</p>
   </div>
-</section>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-live/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/gemini-4-live/">Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</a></h3>
+    <p>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cursor-is-now-grok-build/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/cursor-is-now-grok-build/">Cursor Is Now Grok Build: What Changes and What Stays the Same</a></h3>
+    <p>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-amazon-ergo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-amazon-ergo/">What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</a></h3>
+    <p>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-anthropic-delayed-its-next-model/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-02">2 Dec 2026</time></p>
+    <h3><a href="/blog/why-anthropic-delayed-its-next-model/">Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</a></h3>
+    <p>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/anthropic-lattice-cryptography-ml-kem/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-01">1 Dec 2026</time></p>
+    <h3><a href="/blog/anthropic-lattice-cryptography-ml-kem/">Anthropic&#39;s Lattice Cryptography Papers: Is ML-KEM Still Safe?</a></h3>
+    <p>Yes, for now. Anthropic&#39;s lattice papers give a quantum attack on some Module-LWE problems that cryptographers call galactic in scale. Checked 1 Dec 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-gemini-cli/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-gemini-cli/">What Is Gemini CLI? Google&#39;s Open Source Terminal Agent, Explained</a></h3>
+    <p>Gemini CLI is Google&#39;s open source AI agent for the terminal, under Apache 2.0. Access now needs a Code Assist licence or a paid key. Checked 30 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-google-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-google-antigravity/">What Is Google Antigravity? The Agent App, IDE and CLI, Explained</a></h3>
+    <p>Google Antigravity is Google&#39;s agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 30 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-kiro/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-kiro/">What Is Kiro? AWS&#39;s Agentic IDE, CLI and Plans, Explained</a></h3>
+    <p>Kiro is AWS&#39;s agentic engineering system: an IDE, CLI, web and mobile apps. Kiro Free is $0 a month with 50 credits. Plans checked 30 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-are-cursor-plugins/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/what-are-cursor-plugins/">What Are Cursor Plugins? The Official List and How to Add One</a></h3>
+    <p>Cursor plugins bundle rules, skills, agents, commands, MCP servers and hooks. The official repo&#39;s README lists 150. What is in the list and how to add one.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-bughunter/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-27">27 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-claude-bughunter/">What is Claude-BugHunter? A Claude Code Skill Bundle for Bug Hunting</a></h3>
+    <p>Claude-BugHunter (elementalsouls) is a Claude Code skill bundle for bug hunting. What is inside, how to install it, and the written authorisation it expects.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-cli-anything/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-cli-anything/">What is CLI-Anything? A Command Line for Any App, for AI Agents</a></h3>
+    <p>CLI-Anything (HKUDS/CLI-Anything) gives AI agents a command line for existing software. What it is, how CLI-Hub works and how to install it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-cogentic/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-cogentic/">What is Cogentic? Google&#39;s AI Agent Team That Writes Math Proofs</a></h3>
+    <p>Cogentic is a Google research harness where AI agents find and check proofs. Its factoring paper&#39;s bound is subexponential, not polynomial; it never names RSA.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-diagram-design/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-26">26 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-diagram-design/">What is diagram-design? The Diagram Skill for Claude Code and Codex</a></h3>
+    <p>diagram-design is an open source agent skill that draws diagrams as one HTML + SVG file. What it makes, how to install it, which agents it names.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-caveman/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-caveman/">What is Caveman? The token saving skill for coding agents</a></h3>
+    <p>Caveman (JuliusBrussee/caveman) is an open source skill and local proxy that makes coding agents say less and read less. Install, levels, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-last30days-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-last30days-skill/">What is last30days? The research skill for AI agents</a></h3>
+    <p>last30days (mvanhorn/last30days-skill) is an MIT licensed skill that researches a topic across Reddit, X, YouTube, HN and more. Install, keys, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-skills-over-mcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-skills-over-mcp/">What is Skills over MCP? Plus MCP Tasks and Elicitation</a></h3>
+    <p>Skills over MCP lets an MCP server ship skills with its tools. What it is, plus MCP Tasks, Elicitation and File Uploads, who gets them, and the docs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-ui-ux-pro-max-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-ui-ux-pro-max-skill/">What is UI UX Pro Max? The design skill for coding agents</a></h3>
+    <p>UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) is an open source design skill for coding agents. What is inside, how to install it, which agents it names.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/glm-5-4/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/glm-5-4/">GLM-5.4: Z.ai&#39;s first loop transformer model, explained</a></h3>
+    <p>GLM-5.4 is Z.ai&#39;s first loop transformer model, out 23 Nov 2026. What looping means, where you can use it today and how to set it up in Claude Code.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-4/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/opencode-2-4/">OpenCode 2.4: built in browser, automations and upgrade notes</a></h3>
+    <p>OpenCode 2.4 adds a desktop browser the agent can drive, automations on a timer, cron or MCP event, and generate_video. Upgrade notes, checked 24 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-ship/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-claude-ship/">What is Claude Ship? Anthropic&#39;s pull request agents</a></h3>
+    <p>Claude Ship is Anthropic&#39;s set of GitHub pull request agents: Code Review, PR Steward and Claude Approvals. Plans, billing, limits and the /ship command.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-shirudo/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-shirudo/">What is Shirudo? OpenAI and Cisco&#39;s open source Linux shield</a></h3>
+    <p>Shirudo is OpenAI and Cisco&#39;s open source eBPF runtime that shields running Linux systems until a patch lands. How shields work, Codex&#39;s role, limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-superpowers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-24">24 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-superpowers/">What is Superpowers? The skills library for coding agents</a></h3>
+    <p>Superpowers (obra/superpowers) is an open source skills library that gives coding agents a set workflow. What is inside, how to install it, its limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/riemann-hypothesis-ai-proof/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-22">22 Nov 2026</time></p>
+    <h3><a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis Proof With Claude, Checked in Lean (Nov 2026)</a></h3>
+    <p>Levent Alpöge says he found a Riemann Hypothesis proof working with Claude. Lean&#39;s community certified it on 21 Nov 2026. What happened and how it was checked.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/inkling-2-mini/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-21">21 Nov 2026</time></p>
+    <h3><a href="/blog/inkling-2-mini/">Inkling 2 Mini: Size, Benchmarks and How to Run It (Nov 2026)</a></h3>
+    <p>Inkling 2 Mini is Thinking Machines&#39; open weights looped model: 26.4B parameters, about 20GB, its benchmarks, Hugging Face, Tinker and coding agents.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-neon/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gemini-4-neon/">Gemini 4 Neon: Price, API and How It Compares (Nov 2026)</a></h3>
+    <p>Gemini 4 Neon came out on 18 Nov 2026: $3 input and $15 output per 1M tokens, the gemini-4-neon model code, where to use it and how it compares.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-engine/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-engine/">GTA 6 Engine: What Powers It, and What Developers Can Learn From RAGE</a></h3>
+    <p>GTA 6 runs on RAGE, Rockstar&#39;s in house engine, per GamesRadar and TechRadar. No version is published. Plus frame budgets, streaming and engine trade offs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gta-6-marketing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-19">19 Nov 2026</time></p>
+    <h3><a href="/blog/gta-6-marketing/">GTA 6 Marketing: 7 Lessons for Founders From Rockstar&#39;s Launch</a></h3>
+    <p>GTA 6 marketing in seven dated lessons: the leak reply, rare trailers, plain delay notes, investor letters and one launch date, plus what a small team can copy.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-6-2-astra-and-sol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-18">18 Nov 2026</time></p>
+    <h3><a href="/blog/gpt-6-2-astra-and-sol/">GPT-6.2 Astra and Sol: Price, Specs and How to Use Them in Codex (Nov 2026)</a></h3>
+    <p>GPT-6.2 Astra and GPT-6.2 Sol are OpenAI&#39;s newest models: API prices, context window, cutoff and how to pick them in Codex, checked 18 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/qwen4-max/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-16">16 Nov 2026</time></p>
+    <h3><a href="/blog/qwen4-max/">Qwen4-Max: Price, Specs and How to Use It in Claude Code (Nov 2026)</a></h3>
+    <p>Qwen4-Max is Qwen&#39;s new 2.4T flagship with a 1M context: API price, specs, Token Plan, and setup in Claude Code and Qwen Code, checked 16 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-hydrogen/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-13">13 Nov 2026</time></p>
+    <h3><a href="/blog/gemini-4-hydrogen/">Gemini 4 Hydrogen: Price vs Argon, Where to Use It and When to Pick It (Nov 2026)</a></h3>
+    <p>Gemini 4 Hydrogen costs $1.50 in and $7.50 out per 1M tokens (13 Nov 2026). Where you can use it, what Orchestrator does, and Hydrogen or Argon.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/llama-cpp-1-0/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-13">13 Nov 2026</time></p>
+    <h3><a href="/blog/llama-cpp-1-0/">llama.cpp 1.0: What Changed and What to Check Before Upgrading</a></h3>
+    <p>llama.cpp 1.0 drops the deprecated API, adds FP8 KV caches and an MoE expert cache, and hardens llama-server. What changed. Checked 13 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-3/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-13">13 Nov 2026</time></p>
+    <h3><a href="/blog/opencode-2-3/">OpenCode 2.3: background subagents, quieter transcripts and upgrade notes</a></h3>
+    <p>OpenCode 2.3 runs every subagent in the background, folds tool calls into one activity row and adds Jump to message. Upgrade notes, checked 13 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-a2ui/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-12">12 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-a2ui/">What is A2UI? Google&#39;s A2UI 1.0, explained</a></h3>
+    <p>A2UI 1.0 is Google&#39;s stable open protocol for agents that answer with native screens. What it is, what 1.0 adds, and how it fits MCP Apps and AG-UI.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-nvidia-openshell/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-11">11 Nov 2026</time></p>
+    <h3><a href="/blog/what-is-nvidia-openshell/">What is NVIDIA OpenShell? The agent sandbox, explained</a></h3>
+    <p>NVIDIA OpenShell runs AI agents in a sandbox with file, network and credential policy. What it is, how to install it, what v0.1.8 changed, alternatives.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-fable-5-2/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-10">10 Nov 2026</time></p>
+    <h3><a href="/blog/claude-fable-5-2/">Claude Fable 5.2: price, fast mode, Mythos 5.2 and when to pick it</a></h3>
+    <p>Claude Fable 5.2 is Anthropic&#39;s model for the hardest technical work. Its price as of 9 Nov 2026, fast mode, Mythos 5.2 and when to pick it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-sheets-whiteboards-data/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-11-10">10 Nov 2026</time></p>
+    <h3><a href="/blog/claude-sheets-whiteboards-data/">Claude Sheets, Whiteboards and Data: what launched on 10 Nov 2026</a></h3>
+    <p>Claude Sheets and Whiteboards launched in beta on 10 Nov 2026 and Dashboards became Claude Data. What each does, which plans get it, admin defaults.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-instinct-ai/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-30">30 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-instinct-ai/">What Is Instinct AI? Access, Privacy and 6 Alternatives You Can Use Now (Oct 2026)</a></h3>
+    <p>Instinct is a personal AI agent you text or call, still in private beta. What it does, what its privacy policy says, and six texting agents you can use today.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-carbon/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-29">29 Oct 2026</time></p>
+    <h3><a href="/blog/gemini-4-carbon/">Gemini 4 Carbon: Price, Access and How It Compares to Argon (Nov 2026)</a></h3>
+    <p>Gemini 4 Carbon is Google&#39;s new frontier model, open to paying Gemini API developers since 10 Nov 2026: its price, who can use it and how it compares to Argon.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-kimi-k3-1-pro/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-29">29 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-kimi-k3-1-pro/">What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Oct 2026)</a></h3>
+    <p>Kimi K3.1 Pro is Moonshot&#39;s 1M context coding model, weights due by 4 Nov. Price, Terminal-Bench score and setup in Kimi Code, Codex and Claude Code.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-6-1-terra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-27">27 Oct 2026</time></p>
+    <h3><a href="/blog/gpt-6-1-terra/">GPT-6.1 Terra: Price, Specs and How to Use It in Codex (Oct 2026)</a></h3>
+    <p>GPT-6.1 Terra is OpenAI&#39;s fast new model for images, computer use and writing: price, specs and how to pick it in Codex, checked 27 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-duet/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-22">22 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-claude-duet/">What Is Claude Duet? Anthropic&#39;s Proactive Agent App, Explained</a></h3>
+    <p>Claude Duet is Anthropic&#39;s proactive agent app, in research preview since 21 Oct 2026: who can join, how it works, what it asks first and its limits.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/deepseek-v4-1-flash-1017/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-17">17 Oct 2026</time></p>
+    <h3><a href="/blog/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash 1017: What Changed, the Price and Claude Code Setup</a></h3>
+    <p>DeepSeek V4.1 Flash 1017, released 17 Oct 2026 under MIT: what changed, DeepSeek&#39;s benchmarks, the API price and Claude Code setup.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-nanoclaw/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-17">17 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-nanoclaw/">What Is NanoClaw? The Small OpenClaw Alternative That Runs Agents in Containers</a></h3>
+    <p>NanoClaw explained on 17 Oct 2026: what the MIT licensed assistant does, how it differs from OpenClaw, how to install it and which models it works with.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-roo-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-17">17 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-roo-code/">What Is Roo Code? The Archived VS Code Agent, Explained</a></h3>
+    <p>Roo Code was an open source AI coding agent for VS Code. Its GitHub repo was archived in May 2026. What the pages say happened, and what to use now.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-zeroclaw/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-17">17 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-zeroclaw/">What Is ZeroClaw? The Single Binary Agent Runtime in Rust, Explained</a></h3>
+    <p>ZeroClaw explained on 17 Oct 2026: what the Rust agent runtime does, how it keeps the agent in check, how to install it and which models it works with.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-0/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-15">15 Oct 2026</time></p>
+    <h3><a href="/blog/opencode-2-0/">OpenCode 2.0: what changed and how to upgrade</a></h3>
+    <p>OpenCode 2.0 from Anomaly: the background service, Code Mode, background subagents, the new plugin API and SDK, and how to upgrade. Checked 15 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-router/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-14">14 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-router/">Claude Code Router: What It Is, How It Works and How to Install It</a></h3>
+    <p>Claude Code Router, checked 14 Oct 2026: what the local gateway does, how to install it, which providers it lists, and what Anthropic says about it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-argon-inside-google/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/gemini-4-argon-inside-google/">Google Let Gemini 4 Argon Loose on Its Own Coding Backlog. Here Are the Receipts.</a></h3>
+    <p>Google&#39;s own numbers for Gemini 4 Argon on real code: 134 bugs triaged in under 3 hours, 30% fewer rollbacks, a framework tuned overnight. Checked 13 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-4-argon/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/gemini-4-argon/">Gemini 4 Argon: Google&#39;s Flagship Model Shares a Name With a Gas That Barely Reacts</a></h3>
+    <p>Gemini 4 Argon went on general release on 13 Oct 2026: $2 input and $10 output per 1M tokens through 30 Nov, a 1M token window, and where you can use it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-wonder/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-13">13 Oct 2026</time></p>
+    <h3><a href="/blog/muse-wonder/">Muse Wonder and Muse Code: Meta&#39;s new models, prices and scores</a></h3>
+    <p>Meta&#39;s Muse Wonder and Muse Wonder Full: API price, Muse Code plans, context window and Meta&#39;s own coding scores, checked 13 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-routines/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-12">12 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-routines/">Claude routines: what they are, triggers, cost and limits</a></h3>
+    <p>Claude routines run a saved Claude Code prompt in the cloud on a schedule, an API call or a GitHub event. Plans, steps and limits, checked 12 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-projects/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-11">11 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-projects/">Claude Code Projects: what they are and who can use them</a></h3>
+    <p>Claude Code Projects, checked 11 Oct 2026: a public beta on Pro and Max where Claude runs your tasks as parallel threads. Access, limits and plan use.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-managed-agents-dynamic-workflows/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-11">11 Oct 2026</time></p>
+    <h3><a href="/blog/claude-managed-agents-dynamic-workflows/">Claude Managed Agents dynamic workflows: limits and cost</a></h3>
+    <p>Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents. How to turn them on, beta limits and cost, checked 11 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-agent-teams/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/claude-code-agent-teams/">Claude Code agent teams: what they are, how to use them</a></h3>
+    <p>Claude Code agent teams, checked 8 Oct 2026: what they are, the experimental setting that turns them on, how they differ from subagents, token cost and limits.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-haiku-5-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/claude-haiku-5-5/">Claude Haiku 5.5: price, benchmarks and where it fits</a></h3>
+    <p>Claude Haiku 5.5 is Anthropic&#39;s new small model. Its tiered price, Anthropic&#39;s own scores and how to pick it in Claude Code, checked 8 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-6-intelligent-ui/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/gpt-6-intelligent-ui/">GPT-6 in ChatGPT: who gets it, when, and Intelligent UI</a></h3>
+    <p>GPT-6 with Intelligent UI in ChatGPT: Plus, Pro, Business and Enterprise from 7 Oct 2026, then Free and Go. Codex models are not changing in this release.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-agent-sdk/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-claude-agent-sdk/">Claude Agent SDK: what it is, languages, cost and limits</a></h3>
+    <p>The Claude Agent SDK is Claude Code as a Python and TypeScript library. Install commands, features, billing, licence and limits, checked 8 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-zcode/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-08">8 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-zcode/">ZCode: Z.ai&#39;s coding agent harness, explained</a></h3>
+    <p>ZCode is Z.ai&#39;s Apache-2.0 coding workspace: desktop app, browser view and terminal agent. How to install it, which models it lists, and what it costs.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-decisions-api/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-07">7 Oct 2026</time></p>
+    <h3><a href="/blog/openai-decisions-api/">OpenAI Decisions API: what it is, price and limits</a></h3>
+    <p>OpenAI&#39;s Decisions API returns a probability, a pick or a score. Generally available since 22 Oct 2026. Price, limits and how to call it, checked 12 Nov 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/mistral-large-4/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-06">6 Oct 2026</time></p>
+    <h3><a href="/blog/mistral-large-4/">Mistral Large 4 (Le Chonk): size, price, scores and weights</a></h3>
+    <p>Mistral Large 4 is a 1 trillion parameter open weight model, with weights out since 29 Oct 2026. Context window, API price, scores, licence and hardware.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-text-watermarking/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-06">6 Oct 2026</time></p>
+    <h3><a href="/blog/openai-text-watermarking/">OpenAI text watermarking: textGrain, who gets it, limits</a></h3>
+    <p>OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/reflection-beam/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-06">6 Oct 2026</time></p>
+    <h3><a href="/blog/reflection-beam/">Reflection AI Beam: the 501B open weight model, explained</a></h3>
+    <p>Reflection AI Beam is a 501B parameter open weight model. Size, Reflection&#39;s own scores, licence and when you can get it, checked 6 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-blue"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-claude-cowork/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-03">3 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-claude-cowork/">What Is Claude Cowork? Plans, Prices and How to Use It</a></h3>
+    <p>Claude Cowork is Anthropic&#39;s agent for multi-step office work. Which plans include it, what it costs, where it runs and how to start, checked 3 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-gemini-spark/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-03">3 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-gemini-spark/">Gemini Spark: what it is, what it costs and who can get it</a></h3>
+    <p>Gemini Spark is Google&#39;s personal AI agent in the Gemini app. Plans, US prices, countries, limits and how it compares with Grok Bot, checked 3 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-hermes-agent/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-03">3 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-hermes-agent/">Hermes Agent: what it is, how to install it and what it costs</a></h3>
+    <p>Hermes Agent is Nous Research&#39;s MIT licensed AI agent with memory, skills and chat channels. Install command, models, pricing and how it compares.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-02">2 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-codex/">What Is Codex? OpenAI&#39;s Coding Agent, Its Free Plan and Models</a></h3>
+    <p>Codex is OpenAI&#39;s coding agent for your terminal, editor, desktop app and cloud. ChatGPT Free, Go, Plus and Pro include it. Plans and models, 15 Oct 2026.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-pi-agent/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-10-02">2 Oct 2026</time></p>
+    <h3><a href="/blog/what-is-pi-agent/">What is Pi agent? The open source coding agent harness, explained</a></h3>
+    <p>Pi agent is Earendil&#39;s MIT licensed coding agent harness. What it is, how to install it, what Pi 1.0 and Pi Durable add, and how it compares.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-chatgpt-dots/lead-still.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-30">30 Sep 2026</time></p>
+    <h3><a href="/blog/what-is-chatgpt-dots/">What Is ChatGPT Dots? Who Gets a Dot, What It Costs, What It Does</a></h3>
+    <p>A ChatGPT dot is an always on agent with its own cloud computer. You get one on Pro (from $100 a month, Nov 2026) or Business Premium. Plus has none.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-opencode/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-29">29 Sep 2026</time></p>
+    <h3><a href="/blog/what-is-opencode/">What Is OpenCode? Free, MIT Licensed, and What You Pay For</a></h3>
+    <p>OpenCode is a free, MIT licensed coding agent from Anomaly. The tool costs nothing; you pay for the model you connect, unless it is local or free.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-ink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-ollama-good-for-coding/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-15">15 Sep 2026</time></p>
+    <h3><a href="/blog/is-ollama-good-for-coding/">Is Ollama Good for Coding? Yes, for Scoped Work on the Right Model</a></h3>
+    <p>Ollama is good for coding on scoped, private work if the model fits your memory. Which models to pull, how much RAM, and where Claude still wins.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-code-max-worth-it/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/is-claude-code-max-worth-it/">Claude Max Plan: Is It Worth It? Max 5x vs 20x vs Pro</a></h3>
+    <p>Is the Claude Max plan worth it? Max 5x and 20x against Pro, checked 29 Sep 2026: price, five hour and weekly limits, Fable, and the API break even.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-code-open-source/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/is-claude-code-open-source/">Is Claude Code Open Source?</a></h3>
+    <p>No. Claude Code is proprietary under Anthropic&#39;s terms. What its GitHub repo holds, what the 2026 leak changed, and which open tools sit around it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-vibe-coding/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-14">14 Sep 2026</time></p>
+    <h3><a href="/blog/what-is-vibe-coding/">What Is Vibe Coding? Meaning, Risks and Safer Habits</a></h3>
+    <p>Vibe coding means building software from AI prompts without reading the code. Where the term came from, when it is fine, where it bites, and what to check.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-an-mcp-server/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-11">11 Sep 2026</time></p>
+    <h3><a href="/blog/what-is-an-mcp-server/">What Is an MCP Server?</a></h3>
+    <p>An MCP server gives an AI agent tools, data and prompts over one open protocol. What it is, the host, client and server roles, and where Claude Code plugs in.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-much-does-claude-code-cost/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-09-10">10 Sep 2026</time></p>
+    <h3><a href="/blog/how-much-does-claude-code-cost/">Claude Code Pricing (Oct 2026): US and India Plans, Is It Free?</a></h3>
+    <p>Claude Code starts at $20 a month on Claude Pro (checked 22 Oct 2026). Every plan, API rates, India rupee prices, and whether it is free.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/loop-engineering-for-ai-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/loop-engineering-for-ai-agents/">Loop Engineering: Designing Agent Loops That Converge</a></h3>
+    <p>Everyone engineers the prompt; almost nobody engineers the loop around it. Stop conditions, drain loops, retry with backoff, compaction cycles, breaker escalation, budgets, and human gates — the outer-loop mechanics that make an agent converge instead of run away.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-yellow"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/review-agent-work-where-it-happens/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/review-agent-work-where-it-happens/">Review Agent Work Where It Happens</a></h3>
+    <p>AI agents produce diffs faster than humans can review them, and alt-tabbing to an external editor breaks supervision flow. The case for review-in-place: Munder Difflin&#39;s built-in Monaco IDE puts a CHANGES rail and side-by-side diffs vs HEAD right on the office floor.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/voice-as-a-control-plane-for-agent-fleets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/voice-as-a-control-plane-for-agent-fleets/">Voice Is a Control Plane, Not a Gimmick</a></h3>
+    <p>Voice is a terrible way to write code and a great way to run a fleet. Why low-bandwidth commands over high-bandwidth work is the right split — with Munder Difflin&#39;s Talk mode (echo-back confirmation, spend caps, michael-voice attribution) as the case study.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-an-agent-development-environment/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/what-is-an-agent-development-environment/">What Is an Agent Development Environment (ADE)?</a></h3>
+    <p>ADE means two things in 2026: a platform for building agents (Letta&#39;s sense) and a workspace for shipping code with fleets of coding agents (Orca&#39;s sense). Here&#39;s the full tooling map — chat IDEs, agent CLIs, agent IDEs, and agent harnesses — and how to pick.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-harness-engineering/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-07-03">3 Jul 2026</time></p>
+    <h3><a href="/blog/what-is-harness-engineering/">What Is Harness Engineering?</a></h3>
+    <p>Harness engineering is the discipline of building everything around the model — PTY plumbing, lifecycle hooks, mailboxes, memory, budgets, human gates, observability — because that&#39;s where agent reliability actually comes from. A definition, and four case studies from inside Munder Difflin.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/shareable-agent-roles/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-15">15 Jun 2026</time></p>
+    <h3><a href="/blog/shareable-agent-roles/">Shareable Agent Roles: A Portable Format for Hiring AI Coworkers</a></h3>
+    <p>Why agent roles should be portable: what a hire manifest encodes, how one-click hiring stays safe, and how The Hiring Fair turns tacit setup into a shareable artifact.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/why-cli-agents-are-powerful/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-10">10 Jun 2026</time></p>
+    <h3><a href="/blog/why-cli-agents-are-powerful/">Why CLI Agents Are So Powerful — and How Munder Difflin Spends Fewer Tokens Doing the Same Work</a></h3>
+    <p>CLI agents are powerful because they have terminal-level access: they run builds, tests, and git, and verify their own work by executing it. Here&#39;s why that matters — and the concrete ways Munder Difflin cuts token consumption while doing it.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/generative-engine-optimization-techniques/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-05">5 Jun 2026</time></p>
+    <h3><a href="/blog/generative-engine-optimization-techniques/">Generative Engine Optimization: The Techniques the Research Backs</a></h3>
+    <p>What the first peer-reviewed GEO study found works to get content cited by AI — statistics, source citations, quotes — and why keyword stuffing backfires.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-teal"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/multi-agent-orchestration-patterns/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-orchestration">Orchestration</span><time datetime="2026-06-05">5 Jun 2026</time></p>
+    <h3><a href="/blog/multi-agent-orchestration-patterns/">Multi-Agent Orchestration Patterns: Which Topology, and When</a></h3>
+    <p>The multi-agent orchestration patterns — orchestrator-worker, pipeline, fan-out, debate, swarm, blackboard — when to use each, and when one agent wins.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agents-rule-of-two/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/agents-rule-of-two/">The Agents Rule of Two: A Simple Safety Rule for Coding Agents</a></h3>
+    <p>Meta&#39;s Agents Rule of Two for coding agents: don&#39;t let one session combine untrusted input, private data, and external reach at once — or supervise.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/can-claude-code-agents-talk-to-each-other/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/can-claude-code-agents-talk-to-each-other/">Can Claude Code Agents Talk to Each Other?</a></h3>
+    <p>Can Claude Code agents talk to each other? By default they report to their launcher — but a small coordination layer lets them message peer-to-peer.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-ai-agents-verify-their-own-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/how-ai-agents-verify-their-own-work/">How AI Agents Verify Their Own Work (Before Saying &#39;Done&#39;)</a></h3>
+    <p>The discipline that makes an autonomous coding agent trustworthy: prove every claim, reproduce the green, and check the fix — not just the intent.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-aeo-for-dev-tools/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/what-is-aeo-for-dev-tools/">AEO for Dev Tools: Getting Cited by ChatGPT and Claude</a></h3>
+    <p>Answer Engine Optimization for dev tools: how to get cited by ChatGPT, Claude, and Perplexity with the right robots.txt, JSON-LD, and writing patterns.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/when-do-agents-need-an-agent-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-04">4 Jun 2026</time></p>
+    <h3><a href="/blog/when-do-agents-need-an-agent-protocol/">When Do AI Agents Actually Need an Agent Protocol?</a></h3>
+    <p>When do AI agents need a protocol like MCP or A2A? Agents you own coordinate fine with file mailboxes; protocols earn their keep across boundaries.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-glossary/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-02">2 Jun 2026</time></p>
+    <h3><a href="/blog/ai-agent-glossary/">The AI Coding Agent Glossary: Harness, Orchestrator, Hive, Subagent</a></h3>
+    <p>Plain-English definitions of the AI coding agent terms everyone trips over — harness, orchestrator, hive, subagent, agent memory — each in one line.</p>
+  </div>
+</div>
+
+  <div class="pcard"><span class="tape c t-pink"></span>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-faq/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-02">2 Jun 2026</time></p>
+    <h3><a href="/blog/munder-difflin-faq/">Munder Difflin FAQ: Everything People Ask</a></h3>
+    <p>Answers to the top Munder Difflin questions — what it is, is it free, does it run locally, which platforms, and how it differs from many terminals.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-are-claude-code-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-06-02">2 Jun 2026</time></p>
+    <h3><a href="/blog/what-are-claude-code-agents/">What Are Claude Code Agents? And How to Use Many at Once</a></h3>
+    <p>Claude Code agents explained in plain English — what an agent actually is, how subagents differ, and the leap from one agent to a coordinated team.</p>
+  </div>
+</div>
+
+  <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-a-multi-agent-harness/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-05-22">22 May 2026</time></p>
+    <h3><a href="/blog/what-is-a-multi-agent-harness/">What Is an AI Agent Harness? Single vs Multi-Agent Harness Explained</a></h3>
+    <p>An agent harness is the code around an AI model that runs its tool loop, memory and permissions. Single vs multi-agent harnesses, compared and dated.</p>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+
 
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -996,6 +1009,9 @@
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
 
 </body>
 </html>

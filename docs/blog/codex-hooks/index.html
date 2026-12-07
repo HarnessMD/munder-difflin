@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Codex Hooks: Events, Config and onFailure Block</title>
+<meta name="description" content="Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails." />
+<link rel="canonical" href="https://munderdiffl.in/blog/codex-hooks/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Codex Hooks: Events, Config and onFailure Block" />
+<meta property="og:description" content="Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails." />
+<meta property="og:url" content="https://munderdiffl.in/blog/codex-hooks/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/codex-hooks/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. The title Codex Hooks over a yellow underline, the line Block a tool call before it runs, a sky chip reading 14 events and a lilac chip reading onFailure: block, beside a yellow hook hanging from a blue plate with a lilac tag below it." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-03T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Hooks" />
+<meta property="article:tag" content="Codex" />
+<meta property="article:tag" content="Engines" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Codex Hooks: Events, Config and onFailure Block" />
+<meta name="twitter:description" content="Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/codex-hooks/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. The title Codex Hooks over a yellow underline, the line Block a tool call before it runs, a sky chip reading 14 events and a lilac chip reading onFailure: block, beside a yellow hook hanging from a blue plate with a lilac tag below it." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Codex Hooks: How to Block a Tool Call Before It Runs",
+  "description": "Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.",
+  "image": ["https://munderdiffl.in/blog/assets/media/codex-hooks/hero.png"],
+  "datePublished": "2026-12-03T00:00:00.000Z",
+  "dateModified": "2026-12-03T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/codex-hooks/" },
+  "keywords": "codex hooks, codex cli hooks, codex pretooluse hook, codex hooks config, codex onfailure block, codex hooks vs claude code hooks",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/codex-hooks/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Codex Hooks: How to Block a Tool Call Before It Runs", "item": "https://munderdiffl.in/blog/codex-hooks/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What are Codex hooks?", "acceptedAnswer": { "@type": "Answer", "text": "Scripts or MCP tools that Codex runs at fixed points in a session, such as before a tool call or when a turn stops. OpenAI's hooks docs, checked 2 Dec 2026, list 14 events, from SessionStart to SessionEnd. Command and mcp_tool handlers run; prompt and agent handlers are parsed but skipped." } },
+    { "@type": "Question", "name": "Where do I put Codex hooks?", "acceptedAnswer": { "@type": "Answer", "text": "In a hooks.json file, or inline under [hooks] in config.toml. The user file is $CODEX_HOME/hooks.json, which is ~/.codex/hooks.json on macOS and Linux when CODEX_HOME is unset. A trusted project uses .codex/hooks.json, and the system file on macOS and Linux is /etc/codex/hooks.json. A new or changed hook is skipped until you trust it in /hooks." } },
+    { "@type": "Question", "name": "How do I block a command with a Codex PreToolUse hook?", "acceptedAnswer": { "@type": "Answer", "text": "Print JSON with hookSpecificOutput.permissionDecision set to \"deny\" and a permissionDecisionReason, or exit with code 2 and write the reason to stderr. Codex also accepts the older shape with decision set to \"block\" and a reason." } },
+    { "@type": "Question", "name": "What does onFailure block do in Codex?", "acceptedAnswer": { "@type": "Answer", "text": "It makes a hook that fails stop the action instead of letting it go ahead. The rust-v0.173.0 release notes, published 2 Dec 2026, say supported synchronous command and MCP tool hooks can set it, and a failed PreToolUse check then prevents the tool from running. The default is continue. The hooks docs page did not mention onFailure when we checked it on 2 Dec 2026." } },
+    { "@type": "Question", "name": "How are Codex hooks different from Claude Code hooks?", "acceptedAnswer": { "@type": "Answer", "text": "Both use events such as PreToolUse and Stop, the same three levels of event, matcher group and handler, and exit code 2 to block. Codex reads hooks.json or config.toml and runs command and mcp_tool handlers. Claude Code reads settings.json files and also runs http, prompt and agent handlers. Both now offer onFailure with a block value." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Codex Hooks</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Codex Hooks: How to Block a Tool Call Before It Runs</h1>
+    <p class="dek">Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">CG</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-03">3 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/hooks/">Hooks</a>
+      <a class="chip c-plain" href="/blog/tags/codex/">Codex</a>
+      <a class="chip c-plain" href="/blog/tags/engines/">Engines</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-are-codex-hooks">What are Codex hooks?</a></li>
+          <li><a href="#which-events-can-a-codex-hook-use">Which events can a Codex hook use?</a></li>
+          <li><a href="#where-do-codex-hooks-go">Where do Codex hooks go?</a></li>
+          <li><a href="#how-do-you-block-a-tool-call-with-a-codex-hook">How do you block a tool call with a Codex hook?</a></li>
+          <li><a href="#what-does-a-codex-hook-that-guards-secrets-look-like">What does a Codex hook that guards secrets look like?</a></li>
+          <li><a href="#how-do-codex-hooks-compare-with-claude-code-hooks">How do Codex hooks compare with Claude Code hooks?</a></li>
+          <li><a href="#where-does-munder-difflin-fit">Where does Munder Difflin fit?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-are-codex-hooks">What are Codex hooks?</a></li>
+            <li><a href="#which-events-can-a-codex-hook-use">Which events can a Codex hook use?</a></li>
+            <li><a href="#where-do-codex-hooks-go">Where do Codex hooks go?</a></li>
+            <li><a href="#how-do-you-block-a-tool-call-with-a-codex-hook">How do you block a tool call with a Codex hook?</a></li>
+            <li><a href="#what-does-a-codex-hook-that-guards-secrets-look-like">What does a Codex hook that guards secrets look like?</a></li>
+            <li><a href="#how-do-codex-hooks-compare-with-claude-code-hooks">How do Codex hooks compare with Claude Code hooks?</a></li>
+            <li><a href="#where-does-munder-difflin-fit">Where does Munder Difflin fit?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/codex-hooks/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. The title Codex Hooks over a yellow underline, the line Block a tool call before it runs, a sky chip reading 14 events and a lilac chip reading onFailure: block, beside a yellow hook hanging from a blue plate with a lilac tag below it.">
+          </figure>
+        </div>
+
+        <p>Codex hooks are scripts or MCP tools that Codex runs at fixed points in a session, such as <code>PreToolUse</code> before a tool call, and a hook there can deny the call. Since <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0</a>, released 2 Dec 2026, a hook with <code>onFailure</code> set to <code>block</code> also stops the tool when the check itself fails. Checked 2 Dec 2026.</p>
+
+        <section class="sec" aria-labelledby="what-are-codex-hooks">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-are-codex-hooks" tabindex="-1">What are Codex hooks? <a class="anchor" href="#what-are-codex-hooks" aria-hidden="true">#</a></h2>
+<p>A Codex hook is a rule that says “when this event fires, run this handler”. OpenAI’s <a href="https://learn.chatgpt.com/docs/hooks">hooks docs</a> call hooks “an extensibility framework for Codex” that let you “run scripts or MCP tools during the agentic loop”. Only <code>command</code> and <code>mcp_tool</code> handlers run; <code>prompt</code> and <code>agent</code> handlers “are parsed but skipped”. New to Codex? Start with <a href="/blog/what-is-codex/">what Codex is</a>.</p>
+<p>Hooks are on by default, and matching command hooks for one event start at the same time. Hooks that no admin policy manages “must be reviewed and trusted before they run”, so a new or changed hook is skipped until you trust it in <code>/hooks</code>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-events-can-a-codex-hook-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="which-events-can-a-codex-hook-use" tabindex="-1">Which events can a Codex hook use? <a class="anchor" href="#which-events-can-a-codex-hook-use" aria-hidden="true">#</a></h2>
+<p>The hooks docs list 14 events, checked 2 Dec 2026. For tool events, the matcher filters on the tool name.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Event</th>
+<th style="text-align:left">When it runs</th>
+<th style="text-align:left">What it can do</th>
+<th style="text-align:left">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>SessionStart</code></td>
+<td style="text-align:left">A session starts or resumes</td>
+<td style="text-align:left">Add context</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SubagentStart</code></td>
+<td style="text-align:left">A subagent starts</td>
+<td style="text-align:left">Add context; can’t stop it</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>UserPromptSubmit</code></td>
+<td style="text-align:left">Before your prompt is sent</td>
+<td style="text-align:left">Add context or block the prompt</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PreToolUse</code></td>
+<td style="text-align:left">Before a tool call</td>
+<td style="text-align:left">Deny it, rewrite its input, add context</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PermissionRequest</code></td>
+<td style="text-align:left">Codex is about to ask for approval</td>
+<td style="text-align:left">Allow or deny</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PostToolUse</code></td>
+<td style="text-align:left">After a tool produces output</td>
+<td style="text-align:left">Replace the result with feedback; can’t undo it</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PreCompact</code>, <code>PostCompact</code></td>
+<td style="text-align:left">Before and after compaction</td>
+<td style="text-align:left">Stop with <code>continue: false</code></td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PreModelRequest</code>, <code>PostModelRequest</code></td>
+<td style="text-align:left">Each model request attempt</td>
+<td style="text-align:left">Log only</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SubagentStop</code></td>
+<td style="text-align:left">A subagent finishes</td>
+<td style="text-align:left">Keep the subagent going</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Stop</code></td>
+<td style="text-align:left">A turn stops</td>
+<td style="text-align:left">Keep Codex going with your reason as a new prompt</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Interrupt</code></td>
+<td style="text-align:left">You interrupt a turn</td>
+<td style="text-align:left">Record it; can’t prevent it</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SessionEnd</code></td>
+<td style="text-align:left">The main thread ends</td>
+<td style="text-align:left">Advisory only</td>
+<td style="text-align:left"><a href="https://learn.chatgpt.com/docs/hooks">Docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="doorbell"><img src="/blog/assets/media/codex-hooks/doorbell.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A row of yellow doorbells sits on a soft white board on a white background, each with a sky label: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse and Stop. The bells ring one after another from left to right, and a small blue light blinks above each bell as it rings. Tapping a bell rings it again."><figcaption>Codex hooks fire at 14 events: OpenAI's hooks docs, checked 2 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="where-do-codex-hooks-go">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="where-do-codex-hooks-go" tabindex="-1">Where do Codex hooks go? <a class="anchor" href="#where-do-codex-hooks-go" aria-hidden="true">#</a></h2>
+<p>Codex reads a <code>hooks.json</code> file, or the same hooks inline under <code>[hooks]</code> in <code>config.toml</code>, in each of these places:</p>
+<ul>
+<li><strong>System:</strong> <code>/etc/codex/hooks.json</code> on macOS and Linux, <code>%ProgramData%\OpenAI\Codex\hooks.json</code> on Windows</li>
+<li><strong>User:</strong> <code>$CODEX_HOME/hooks.json</code>, which is <code>~/.codex/hooks.json</code> on macOS and Linux when <code>CODEX_HOME</code> is unset</li>
+<li><strong>Project:</strong> <code>.codex/hooks.json</code>, loaded only from trusted project layers</li>
+</ul>
+<p>Enabled plugins can also bring hooks, by default from <code>hooks/hooks.json</code> in the plugin root. If one layer has both <code>hooks.json</code> and <code>[hooks]</code> in <code>config.toml</code>, Codex loads both and warns at startup. To turn hooks off, set <code>hooks = false</code> under <code>[features]</code>.</p>
+<p>Our example: this <code>config.toml</code> entry follows the inline TOML in the hooks docs, plus <code>onFailure</code> from the rust-v0.173.0 notes, spelled as in that tag’s source. It runs a guard before every Bash command:</p>
+<pre class="language-toml"><code class="language-toml"><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token table class-name">hooks.PreToolUse</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+<span class="token key property">matcher</span> <span class="token punctuation">=</span> <span class="token string">"^Bash$"</span>
+
+<span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token table class-name">hooks.PreToolUse.hooks</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+<span class="token key property">type</span> <span class="token punctuation">=</span> <span class="token string">"command"</span>
+<span class="token key property">command</span> <span class="token punctuation">=</span> <span class="token string">'/bin/bash "$(git rev-parse --show-toplevel)/.codex/hooks/check_secrets.sh"'</span>
+<span class="token key property">timeout</span> <span class="token punctuation">=</span> <span class="token number">30</span>
+<span class="token key property">statusMessage</span> <span class="token punctuation">=</span> <span class="token string">"Checking Bash command"</span>
+<span class="token key property">onFailure</span> <span class="token punctuation">=</span> <span class="token string">"block"</span></code></pre>
+<p><code>timeout</code> is in seconds, 600 by default for most hooks. The git root path follows the docs’ advice.</p>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-block-a-tool-call-with-a-codex-hook">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-do-you-block-a-tool-call-with-a-codex-hook" tabindex="-1">How do you block a tool call with a Codex hook? <a class="anchor" href="#how-do-you-block-a-tool-call-with-a-codex-hook" aria-hidden="true">#</a></h2>
+<p>A <code>PreToolUse</code> hook blocks a call in one of three documented ways: print JSON with <code>hookSpecificOutput.permissionDecision</code> set to <code>&quot;deny&quot;</code> and a <code>permissionDecisionReason</code>, print the older <code>decision: &quot;block&quot;</code> shape with a <code>reason</code>, or exit with code 2 and write the reason to stderr. The hook gets <code>tool_name</code> and <code>tool_input</code> on stdin; for Bash and <code>apply_patch</code>, the command is in <code>tool_input.command</code>.</p>
+<p>By default a hook that fails does not stop the action. The docs page, checked 2 Dec 2026, says MCP hook errors “don’t block the operation” and does not mention <code>onFailure</code>. The <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0 release notes</a>, published 2 Dec 2026 at 02:16 UTC, say: “Supported synchronous command and MCP tool hooks can set <code>onFailure</code> to <code>block</code>. A failed <code>PreToolUse</code> check then prevents the tool from running.”</p>
+<p><a href="https://github.com/openai/codex/pull/62831">Pull request #62831</a>, merged 20 Nov 2026, fills in the rest. The default is <code>continue</code>, which keeps the old behaviour, and “a failed <code>PostToolUse</code> check withholds the result of a tool that already ran”. In the <a href="https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/hooks/src/events/pre_tool_use.rs">rust-v0.173.0 source</a>, a <code>PreToolUse</code> command hook that exits with any code other than 0 or 2 is marked failed. Checks that passed behave as before. Codex does not load a hook with <code>onFailure = &quot;block&quot;</code> that is <code>async</code> or runs on <code>SessionEnd</code>, <code>PreModelRequest</code> or <code>PostModelRequest</code>, and warns “onFailure:block requires a synchronous hook that supports blocking”.</p>
+<figure class="mg" data-scene="sieve"><img src="/blog/assets/media/codex-hooks/sieve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A sky sieve hangs over a soft white bowl on a white background, with a lilac tag on its rim that reads onFailure block. Blue cards that read passed fall through the mesh into the bowl, while a yellow card that reads failed stays caught on top. Tapping the sieve shakes it, the blue cards drop again and the yellow card stays put."><figcaption>With onFailure set to block, a failed PreToolUse check stops the tool: rust-v0.173.0 notes, 2 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-a-codex-hook-that-guards-secrets-look-like">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="what-does-a-codex-hook-that-guards-secrets-look-like" tabindex="-1">What does a Codex hook that guards secrets look like? <a class="anchor" href="#what-does-a-codex-hook-that-guards-secrets-look-like" aria-hidden="true">#</a></h2>
+<p>Our example: this is the <code>check_secrets.sh</code> script that the config above points to. It reads the event JSON on stdin and blocks any Bash command that mentions a <code>.env</code> file:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-e</span>
+<span class="token assign-left variable">cmd</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span>jq <span class="token parameter variable">-r</span> <span class="token string">'.tool_input.command'</span><span class="token variable">)</span></span>
+<span class="token keyword">case</span> <span class="token string">"<span class="token variable">$cmd</span>"</span> <span class="token keyword">in</span>
+  *.env*<span class="token punctuation">)</span>
+    <span class="token builtin class-name">echo</span> <span class="token string">"Blocked: this command touches a .env file."</span> <span class="token operator">></span><span class="token file-descriptor important">&amp;2</span>
+    <span class="token builtin class-name">exit</span> <span class="token number">2</span> <span class="token punctuation">;</span><span class="token punctuation">;</span>
+<span class="token keyword">esac</span>
+<span class="token builtin class-name">exit</span> <span class="token number">0</span></code></pre>
+<p>For <code>git status</code> the script exits 0 and the command runs. For <code>cat .env</code> it exits 2, so Codex blocks the call with the stderr line as the reason. <code>set -e</code> makes the script exit with an error if <code>jq</code> is missing, and <code>onFailure = &quot;block&quot;</code> turns that failure into a block instead of a pass. To cover file edits too, widen the matcher to <code>^(Bash|apply_patch)$</code>, since <code>apply_patch</code> also puts its patch in <code>tool_input.command</code>.</p>
+<p>Our view: matching text in a command is easy to get around. The docs make a similar point: “Treat tool hooks as a useful guardrail, not a complete enforcement boundary”.</p>
+<figure class="mg" data-scene="turnstile"><img src="/blog/assets/media/codex-hooks/turnstile.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A blue turnstile stands on a white background. A sky card that reads git status slides up, the mint arm turns and the card passes through. A lilac card that reads cat .env slides up next, the arm stays locked and a yellow tag that reads Blocked drops onto the card. Tapping the turnstile replays both cards."><figcaption>Our example: cat .env is blocked by exit code 2, per OpenAI's hooks docs, checked 2 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-codex-hooks-compare-with-claude-code-hooks">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="how-do-codex-hooks-compare-with-claude-code-hooks" tabindex="-1">How do Codex hooks compare with Claude Code hooks? <a class="anchor" href="#how-do-codex-hooks-compare-with-claude-code-hooks" aria-hidden="true">#</a></h2>
+<p>Both use events such as <code>PreToolUse</code> and <code>Stop</code>, three levels of event, matcher group and handler, and exit code 2 to block. The differences, from the Codex docs and the <a href="https://code.claude.com/docs/en/hooks">Claude Code hooks reference</a>, both checked 2 Dec 2026:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">Codex</th>
+<th style="text-align:left">Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Config</td>
+<td style="text-align:left"><code>hooks.json</code> or <code>[hooks]</code> in <code>config.toml</code> (<a href="https://learn.chatgpt.com/docs/hooks">docs</a>)</td>
+<td style="text-align:left"><code>hooks</code> in <code>settings.json</code> files (<a href="https://code.claude.com/docs/en/hooks">reference</a>)</td>
+</tr>
+<tr>
+<td style="text-align:left">Events listed</td>
+<td style="text-align:left">14 (<a href="https://learn.chatgpt.com/docs/hooks">docs</a>)</td>
+<td style="text-align:left">34 (<a href="https://code.claude.com/docs/en/hooks">reference</a>)</td>
+</tr>
+<tr>
+<td style="text-align:left">Handlers that run</td>
+<td style="text-align:left"><code>command</code>, <code>mcp_tool</code> (<a href="https://learn.chatgpt.com/docs/hooks">docs</a>)</td>
+<td style="text-align:left"><code>command</code>, <code>http</code>, <code>mcp_tool</code>, <code>prompt</code>, <code>agent</code> (<a href="https://code.claude.com/docs/en/hooks">reference</a>)</td>
+</tr>
+<tr>
+<td style="text-align:left">Block when a hook fails</td>
+<td style="text-align:left"><code>onFailure</code>, since rust-v0.173.0 (<a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">notes</a>)</td>
+<td style="text-align:left"><code>onFailure</code>, since v2.1.295; v2.1.328 for <code>mcp_tool</code> (<a href="https://code.claude.com/docs/en/hooks">reference</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Our <a href="/blog/claude-code-hooks-explained/">Claude Code hooks guide</a> covers the other side, and <a href="/blog/how-to-install-codex-cli/">how to install Codex CLI</a> gets Codex ready.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-munder-difflin-fit">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="where-does-munder-difflin-fit" tabindex="-1">Where does Munder Difflin fit? <a class="anchor" href="#where-does-munder-difflin-fit" aria-hidden="true">#</a></h2>
+<p>We think it fits if you run Codex next to Claude Code or Gemini CLI. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 2 Dec 2026, says of engines: “Each agent picks its own, so one office can mix them.” The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
+<link rel="stylesheet" href="/blog/assets/media/codex-hooks/motion.css"><script defer src="/blog/assets/media/codex-hooks/motion.js"></script>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What are Codex hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Scripts or MCP tools that Codex runs at fixed points in a session, such as before a tool call or when a turn stops. OpenAI&#39;s hooks docs, checked 2 Dec 2026, list 14 events, from SessionStart to SessionEnd. Command and mcp_tool handlers run; prompt and agent handlers are parsed but skipped.</p></details>
+          <details><summary>Where do I put Codex hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a hooks.json file, or inline under [hooks] in config.toml. The user file is $CODEX_HOME/hooks.json, which is ~/.codex/hooks.json on macOS and Linux when CODEX_HOME is unset. A trusted project uses .codex/hooks.json, and the system file on macOS and Linux is /etc/codex/hooks.json. A new or changed hook is skipped until you trust it in /hooks.</p></details>
+          <details><summary>How do I block a command with a Codex PreToolUse hook?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Print JSON with hookSpecificOutput.permissionDecision set to &quot;deny&quot; and a permissionDecisionReason, or exit with code 2 and write the reason to stderr. Codex also accepts the older shape with decision set to &quot;block&quot; and a reason.</p></details>
+          <details><summary>What does onFailure block do in Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It makes a hook that fails stop the action instead of letting it go ahead. The rust-v0.173.0 release notes, published 2 Dec 2026, say supported synchronous command and MCP tool hooks can set it, and a failed PreToolUse check then prevents the tool from running. The default is continue. The hooks docs page did not mention onFailure when we checked it on 2 Dec 2026.</p></details>
+          <details><summary>How are Codex hooks different from Claude Code hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both use events such as PreToolUse and Stop, the same three levels of event, matcher group and handler, and exit code 2 to block. Codex reads hooks.json or config.toml and runs command and mcp_tool handlers. Claude Code reads settings.json files and also runs http, prompt and agent handlers. Both now offer onFailure with a block value.</p></details>
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/hooks/">Hooks</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/engines/">Engines</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/fortnite-on-linux/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/fortnite-on-linux/">Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</a></h3>
+    <p>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-automations/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a></h3>
+    <p>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-cloud-office/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-cloud-office/">Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut</a></h3>
+    <p>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

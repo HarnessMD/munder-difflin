@@ -56,8 +56,9 @@
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog-press.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
 
 <script type="application/ld+json">
 {
@@ -142,54 +143,104 @@
   })();
 </script>
 </head>
-<body class="theme-press">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav id="nav">
-  <a class="brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-    <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-  </a>
-  <span class="spacer"></span>
-  <div class="links">
-    <a href="/blog/">Latest</a>
-    <a href="/blog/topics/">Topics</a>
-    <a href="/blog/about/">About</a>
-    <a href="https://munderdiffl.in">↗ Product</a>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
-  <div class="nav-actions">
-    <a class="btn sm" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed">⤵ RSS</a>
-    <a class="btn sm primary" href="https://munderdiffl.in/#install">⤓ Download</a>
-  </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
 
 <main id="main">
 
-<article class="t-comparisons">
-  <header class="post-head wrap">
+
+<article class="post t-comparisons" aria-labelledby="post-title">
+  <header class="wrap post-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/blog/">Blog</a>
-      <span>/</span>
-      <a href="/blog/topics/comparisons/">Comparisons</a>
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/comparisons/">Comparisons</a></li>
+        <li aria-current="page">OmniAgent Alternatives</li>
+      </ol>
     </nav>
-    <h1>OmniAgent Alternatives: What to Use Instead of Databricks Omnigent</h1>
+    <h1 id="post-title">OmniAgent Alternatives: What to Use Instead of Databricks Omnigent</h1>
     <p class="dek">OmniAgent is really Omnigent, the open source meta harness from Databricks. Alternatives checked on 14 Sep 2026, and who each one fits.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
-      <strong>Chaitanya Giri</strong>
-      <span class="dot" aria-hidden="true">·</span>
-      <time datetime="2026-09-14">Sep 14, 2026</time>
-      <span class="dot" aria-hidden="true">·</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
-      <span class="tag kind">Comparisons</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/tools/">Tools</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
     </div>
   </header>
 
-  <div class="hero-wrap wrap"><figure class="fig fig-hero"><img src="/blog/assets/media/omniagent-alternatives/hero.png" alt="Hand drawn sketch: two agents at their desks and a yellow character handing work to a todo, doing, done board, labelled one harness, many agents" loading="lazy" decoding="async" /></figure></div>
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#is-it-called-omniagent-or-omnigent">Is it called OmniAgent or Omnigent?</a></li>
+          <li><a href="#why-look-for-an-omnigent-alternative">Why look for an Omnigent alternative?</a></li>
+          <li><a href="#which-omnigent-alternatives-are-worth-trying">Which Omnigent alternatives are worth trying?</a></li>
+          <li><a href="#when-is-omnigent-the-better-choice">When is Omnigent the better choice?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
 
-  <div class="post-wrap wrap">
-    <div class="prose">
-      <p>The OmniAgent harness people search for is Omnigent, an Apache 2.0 meta harness from Databricks. Good alternatives: Claude Code agent teams for a lighter setup, Munder Difflin or Orca for a local desktop app, Paperclip for company style governance, and LangGraph or the OpenAI Agents SDK if you’d rather write the orchestration yourself.</p>
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>5 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#is-it-called-omniagent-or-omnigent">Is it called OmniAgent or Omnigent?</a></li>
+            <li><a href="#why-look-for-an-omnigent-alternative">Why look for an Omnigent alternative?</a></li>
+            <li><a href="#which-omnigent-alternatives-are-worth-trying">Which Omnigent alternatives are worth trying?</a></li>
+            <li><a href="#when-is-omnigent-the-better-choice">When is Omnigent the better choice?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/omniagent-alternatives/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Hand drawn sketch: two agents at their desks and a yellow character handing work to a todo, doing, done board, labelled one harness, many agents">
+          </figure>
+        </div>
+
+        <p>The OmniAgent harness people search for is Omnigent, an Apache 2.0 meta harness from Databricks. Good alternatives: Claude Code agent teams for a lighter setup, Munder Difflin or Orca for a local desktop app, Paperclip for company style governance, and LangGraph or the OpenAI Agents SDK if you’d rather write the orchestration yourself.</p>
+<p>If Paperclip is the tool you are weighing, our <a href="/blog/paperclip-alternatives/">Paperclip alternatives</a> page compares six tools like it.</p>
 <p>The name is crowded. On GitHub, plexusone/omniagent is a personal assistant that replies for you across chat apps, and sbyoun/OmniAgent is a terminal for running CLI agents across servers. CallMiner also sells an unrelated customer service OmniAgent. If “harness” is a new word here, start with <a href="/blog/what-is-a-multi-agent-harness/">what a multi-agent harness is</a>. Everything below was checked on 14 Sep 2026.</p>
-<h2 id="is-it-called-omniagent-or-omnigent" tabindex="-1">Is it called OmniAgent or Omnigent? <a class="anchor" href="#is-it-called-omniagent-or-omnigent" aria-hidden="true">#</a></h2>
+
+        <section class="sec" aria-labelledby="is-it-called-omniagent-or-omnigent">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="is-it-called-omniagent-or-omnigent" tabindex="-1">Is it called OmniAgent or Omnigent? <a class="anchor" href="#is-it-called-omniagent-or-omnigent" aria-hidden="true">#</a></h2>
 <p>It is called Omnigent. Databricks announced it on 13 Jun 2026 in a <a href="https://www.databricks.com/blog/introducing-omnigent-meta-harness-combine-control-and-share-your-agents">post by Matei Zaharia, Kasey Uhlenhuth and Corey Zumar</a> and released it under Apache 2.0; the repo’s <code>NOTICE</code> file reads “Copyright (2026) Databricks, Inc.” A couple of explainers spell it OmniAgent, and Google autocomplete for “omniagent” suggests “omnigent databrick”, so both spellings lead to the same project. We pulled the basics from GitHub:</p>
 <pre><code>$ gh api repos/omnigent-ai/omnigent --jq '.license.spdx_id, .language, .created_at'
 Apache-2.0
@@ -201,14 +252,37 @@ v0.13.0
 </code></pre>
 <p>Omnigent does not replace Claude Code or Codex; it runs them under one server. Per its <a href="https://github.com/omnigent-ai/omnigent">README</a>, it puts Claude Code, Codex, Cursor, OpenCode, Hermes, Pi and your own YAML defined agents behind one layer: mix them in a single session, ask one to review another’s work, or swap the harness by changing one line. A server stores every session and serves a web UI (<code>http://localhost:6767</code> when it runs locally), so the same session opens in your terminal, a browser, the desktop app or a phone. Teammates can watch it live, co-drive it on your machine or fork it.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/omniagent-alternatives/note-1.png" alt="Hand drawn sketch: two agents working at their own desks" loading="lazy" decoding="async" /></figure>
-<h2 id="why-look-for-an-omnigent-alternative" tabindex="-1">Why look for an Omnigent alternative? <a class="anchor" href="#why-look-for-an-omnigent-alternative" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="why-look-for-an-omnigent-alternative">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="why-look-for-an-omnigent-alternative" tabindex="-1">Why look for an Omnigent alternative? <a class="anchor" href="#why-look-for-an-omnigent-alternative" aria-hidden="true">#</a></h2>
 <p>Four things can push you elsewhere: the setup, the server at the centre, the style of governance, or a wish to write the orchestration themselves. None of them makes Omnigent a bad tool.</p>
 <p>The setup is more than one download. The README lists Python 3.12 or newer, <code>uv</code>, <code>git</code>, Node 22 with <code>npm</code> and <code>pnpm</code>, <code>tmux</code> for the native Claude and Codex wrappers, and <code>bubblewrap</code> on Linux, though the one line installer offers uv, tmux and bubblewrap. On Windows it runs “in a degraded mode”, without the native terminal wrappers or the filesystem and network sandbox. The project still wears an alpha badge, and releases went from v0.9.0 on 11 Aug to v0.13.0 on 9 Sep 2026, so expect things to move under you.</p>
 <p>Everything goes through a server. Even solo, you run one on your laptop and every client attaches to it. That is what makes shared sessions possible, and it is more moving parts than one person at one desk needs. Our piece on <a href="/blog/local-first-vs-cloud-agent-sdks/">local first vs cloud agent SDKs</a> covers that trade in general.</p>
-<p>If a server is more than you need, <a href="https://harnessmd.com/download">Munder Difflin</a> is the local version of the idea: a free and open source desktop app for macOS, Windows and Linux where every agent is a real CLI in its own terminal, across twelve providers including Claude Code, Codex, Gemini CLI, Copilot and Cursor. Michael, your clone, takes your brief and hands out the work, agents share memory, and per agent token caps plus a circuit breaker keep spend in check. It has no server wide policy layer like Omnigent’s, and the agents run only while your computer is on.</p>
+<p>If a server is more than you need, <a href="https://harnessmd.com/download">Munder Difflin</a> is the local version of the idea: a free and open source desktop app for macOS, Windows and Linux where every agent is a real CLI in its own terminal, across twelve providers including Claude Code, Codex, Gemini CLI, Copilot and Cursor. Michael, your clone, takes your brief and hands out the work, agents share memory, and per agent token caps plus a circuit breaker keep spend in check. It has no server wide policy layer like Omnigent’s. Its agents run on your computer, or in its Cloud Office with your computer off.</p>
 <p>Governance is written as code. Omnigent policies return allow, deny or ask, and they stack at three levels: server wide for admins, per agent in the YAML, and per session in the UI, with session rules checked first. Built-in handlers ask before file and shell tool calls, cap tool calls per session and block expensive models past a spend limit, with optional warnings before that. You can toggle the built-ins in the UI, but a rule beyond them means writing a Python handler, which is either a relief or a chore depending on who owns Python on your team. On the managed service, <a href="https://docs.databricks.com/aws/en/omnigent/">Databricks’ docs</a> (updated 11 Sep 2026) say only the built-in contextual policies are supported.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/omniagent-alternatives/note-2.png" alt="Hand drawn sketch: a todo, doing, done board with task cards" loading="lazy" decoding="async" /></figure>
-<h2 id="which-omnigent-alternatives-are-worth-trying" tabindex="-1">Which Omnigent alternatives are worth trying? <a class="anchor" href="#which-omnigent-alternatives-are-worth-trying" aria-hidden="true">#</a></h2>
+
+          <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Subscriptions</span></p>
+    <p class="uc-h" id="ucH">Bring the subscriptions you already pay for.</p>
+    <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Engines</span></div><div class="mk-body"><p class="mk-ex">Example: three plans, one office</p><div class="mk-agent"><div><b>Claude Code</b><small>Pam, Product designer</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Codex</b><small>Angela, Bookkeeper</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div><div class="mk-agent"><div><b>Grok</b><small>Oscar, Research analyst</small></div><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Signed in</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="which-omnigent-alternatives-are-worth-trying">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="which-omnigent-alternatives-are-worth-trying" tabindex="-1">Which Omnigent alternatives are worth trying? <a class="anchor" href="#which-omnigent-alternatives-are-worth-trying" aria-hidden="true">#</a></h2>
 <p>Five are worth a look, each checked on its own repo or docs on 14 Sep 2026.</p>
 <div class="table-scroll">
 <table>
@@ -248,141 +322,73 @@ v0.13.0
 </tbody>
 </table>
 </div>
-<h2 id="when-is-omnigent-the-better-choice" tabindex="-1">When is Omnigent the better choice? <a class="anchor" href="#when-is-omnigent-the-better-choice" aria-hidden="true">#</a></h2>
+
+        </section>
+        <section class="sec" aria-labelledby="when-is-omnigent-the-better-choice">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="when-is-omnigent-the-better-choice" tabindex="-1">When is Omnigent the better choice? <a class="anchor" href="#when-is-omnigent-the-better-choice" aria-hidden="true">#</a></h2>
 <p>Omnigent is the better pick when a team needs one policy layer and one audit story across agents from several vendors. That case is strongest inside Databricks. The managed service runs the server for you, tied to your workspace’s identity provider, with model access through Foundation Model APIs and AI Gateway. The repo’s <code>docs/databricks.md</code> guide for self managed installs adds audit logs and per key cost tracking at the gateway, with traces kept in MLflow Tracing in Unity Catalog.</p>
 <p>It also wins when people need to share, co-drive or fork a live session, or run agents in cloud sandboxes such as Modal or E2B with no laptop left open. A desktop app on one machine cannot stand in for that.</p>
 
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is OmniAgent the same as Omnigent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>If you mean the Databricks agent harness, yes: the project is called Omnigent and lives in the omnigent-ai/omnigent repository on GitHub. OmniAgent is also the name of unrelated projects, such as a personal assistant that answers across chat apps (plexusone/omniagent) and a terminal for CLI agents on remote servers (sbyoun/OmniAgent).</p></details>
+          <details><summary>Is Omnigent open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Omnigent is licensed under Apache 2.0, and its NOTICE file carries a Databricks copyright, checked on 14 Sep 2026. Databricks also runs a managed version called Omnigent on Databricks, which its docs listed as Beta on 11 Sep 2026.</p></details>
+          <details><summary>Do you need Databricks to use Omnigent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The open source release runs on your own machine or any server, and its README lists four kinds of model credentials: a vendor API key, a Claude or ChatGPT subscription through the official CLIs, a compatible gateway such as OpenRouter or Ollama, or a Databricks workspace. Databricks is one option, not a requirement.</p></details>
+          <details><summary>Does Omnigent work on Windows?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Partly. The README says Omnigent runs natively on Windows in a degraded mode: the server, the web UI and the SDK based harnesses work, but the native Claude, Codex and Cursor terminal wrappers and the filesystem and network sandbox do not. For those it points you to Linux, macOS or WSL.</p></details>
+        </section>
 
-      
-      <section class="faq" aria-label="Frequently asked questions">
-        <h2 id="faq">FAQ</h2>
-        
-        <div class="qa">
-          <p class="q">Is OmniAgent the same as Omnigent?</p>
-          <p class="a">If you mean the Databricks agent harness, yes: the project is called Omnigent and lives in the omnigent-ai/omnigent repository on GitHub. OmniAgent is also the name of unrelated projects, such as a personal assistant that answers across chat apps (plexusone/omniagent) and a terminal for CLI agents on remote servers (sbyoun/OmniAgent).</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Is Omnigent open source?</p>
-          <p class="a">Yes. Omnigent is licensed under Apache 2.0, and its NOTICE file carries a Databricks copyright, checked on 14 Sep 2026. Databricks also runs a managed version called Omnigent on Databricks, which its docs listed as Beta on 11 Sep 2026.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Do you need Databricks to use Omnigent?</p>
-          <p class="a">No. The open source release runs on your own machine or any server, and its README lists four kinds of model credentials: a vendor API key, a Claude or ChatGPT subscription through the official CLIs, a compatible gateway such as OpenRouter or Ollama, or a Databricks workspace. Databricks is one option, not a requirement.</p>
-        </div>
-        
-        <div class="qa">
-          <p class="q">Does Omnigent work on Windows?</p>
-          <p class="a">Partly. The README says Omnigent runs natively on Windows in a degraded mode: the server, the web UI and the SDK based harnesses work, but the native Claude, Codex and Cursor terminal wrappers and the filesystem and network sandbox do not. For those it points you to Linux, macOS or WSL.</p>
-        </div>
-        
-      </section>
-      
-
-      
-      <hr />
-      <div class="share">
-        <span class="lbl">Tags</span>
-        <a class="tag" href="/blog/tags/comparisons/">Comparisons</a><a class="tag" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="tag" href="/blog/tags/claude-code/">Claude Code</a><a class="tag" href="/blog/tags/tools/">Tools</a><a class="tag" href="/blog/tags/open-source/">Open Source</a>
+        <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/tools/">Tools</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
       </div>
-      
     </div>
-
-    
-    <aside class="toc-rail" aria-label="Table of contents">
-      <div class="tt">On this page</div>
-      <ol>
-        <li class="lvl-2"><a href="#is-it-called-omniagent-or-omnigent">Is it called OmniAgent or Omnigent?</a></li><li class="lvl-2"><a href="#why-look-for-an-omnigent-alternative">Why look for an Omnigent alternative?</a></li><li class="lvl-2"><a href="#which-omnigent-alternatives-are-worth-trying">Which Omnigent alternatives are worth trying?</a></li><li class="lvl-2"><a href="#when-is-omnigent-the-better-choice">When is Omnigent the better choice?</a></li>
-      </ol>
-    </aside>
-    
   </div>
-
-  <footer class="post-foot wrap"><div class="prevnext">
-      <a class="pn prev" href="/blog/what-is-vibe-coding/"><span class="k">← Older</span><span class="t">What Is Vibe Coding? Meaning, Risks and Safer Habits</span></a>
-      <a class="pn next" href="/blog/is-claude-code-open-source/"><span class="k">Newer →</span><span class="t">Is Claude Code Open Source?</span></a>
-    </div>
-    <section class="related">
-      <h2>Related in Comparisons</h2>
-      <div class="post-grid">
-        <article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/codex-vs-gemini-cli/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/codex-vs-gemini-cli/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Comparisons</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/codex-vs-gemini-cli/">Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?</a></h3>
-    <p class="dek">Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/codex-vs-gemini-cli/" aria-label="Read: Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
+    <h3><a href="/blog/aws-quick-alternatives/">AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</a></h3>
+    <p>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/hermes-agent-alternatives/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/hermes-agent-alternatives/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opusclip-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>5 min</span>
-    </div>
-    <h3><a href="/blog/hermes-agent-alternatives/">Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud</a></h3>
-    <p class="dek">Seven Hermes Agent alternatives sorted by job: OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 19 Oct 2026.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/hermes-agent-alternatives/" aria-label="Read: Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
+    <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
+    <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
   </div>
-</article>
-<article class="card t-comparisons">
-  <a class="thumb t-comparisons" href="/blog/kilo-code-vs-cline/" aria-hidden="true" tabindex="-1"><img src="/blog/assets/media/kilo-code-vs-cline/hero.png" alt="" loading="lazy" decoding="async" /></a>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <div class="meta">
-      <time datetime="2026-10-19">Oct 19, 2026</time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>4 min</span>
-    </div>
-    <h3><a href="/blog/kilo-code-vs-cline/">Kilo Code vs Cline: Two Open Source Coding Agents Compared</a></h3>
-    <p class="dek">Kilo Code vs Cline, checked 19 Oct 2026: licences, where each runs, how you pay for models, team prices and which one to pick.</p>
-    <div class="foot">
-      <span class="tag kind">Comparisons</span>
-      <a class="more" href="/blog/kilo-code-vs-cline/" aria-label="Read: Kilo Code vs Cline: Two Open Source Coding Agents Compared">Read →</a>
-    </div>
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
+    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
+    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
-</article>
+</div>
 
-      </div>
-    </section>
-    
-  </footer>
-</article>
+  </div>
+</section>
+
+
 
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand brand" href="https://munderdiffl.in" aria-label="Munder Difflin home">
-        <img class="brand-logo" src="https://munderdiffl.in/logo.png" width="1318" height="840" alt="Munder Difflin, Inc. — Multi-Agent Harness" />
-      </a>
-      <div class="foot-links">
-        <a href="/blog/">Latest</a>
-        <a href="/blog/topics/">Topics</a>
-        <a href="/blog/about/">About</a>
-        <a href="https://munderdiffl.in/blog/feed.xml">RSS</a>
-        <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a>
-        <a href="https://munderdiffl.in">munderdiffl.in ↗</a>
-      </div>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
     </div>
-    <div class="foot-meta">
-      © 2026 Munder Difflin · Local-first · MIT-licensed ·
-      Built on <a href="https://munderdiffl.in">Electron, React, Pixi.js, xterm.js &amp; node-pty</a>.
-      Run an office of agents while you sleep.
-    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
 </footer>
 
 <script>
@@ -411,6 +417,81 @@ v0.13.0
     });
   })();
 </script>
+
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
 
 </body>
 </html>

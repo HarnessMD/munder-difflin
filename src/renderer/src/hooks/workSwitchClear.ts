@@ -1,4 +1,5 @@
 import { useStore, type Agent } from '@/store/store';
+import { openQuestions } from '@/store/openQuestions';
 import { inferAgentProvider } from '@/store/config';
 import { clearCommandForProvider } from '../../../shared/providerAutomation';
 import { canDeliverToAgent } from './queueDelivery';
@@ -110,7 +111,13 @@ export async function runWorkSwitchClear(opts: {
       opts.stretches[agent.id] = { since: now, taskKey: key };
       continue;
     }
-    if (!canDeliverToAgent(agent.status, opts.quietMs(agent.ptyId, now), opts.quiesceMs)) continue;
+    if (!canDeliverToAgent(
+      agent.status,
+      opts.quietMs(agent.ptyId, now),
+      opts.quiesceMs,
+      openQuestions.isOpen(agent.id),
+      !!agent.exit
+    )) continue;
 
     const leaving = prev.taskKey.split(',').filter(Boolean).map((id) => {
       const found = tasks.find((t) => t.id === id);

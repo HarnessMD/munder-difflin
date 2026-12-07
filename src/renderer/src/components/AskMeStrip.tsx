@@ -4,7 +4,8 @@ import { PixelButton } from './PixelButton';
 import { useStore, type Agent } from '@/store/store';
 import { type HiveTask, openQuestion, waitsOnHuman } from './TasksKanban';
 import { compareByNewestAsk } from './askMeOrder';
-import { answerOpenQuestion, dismissOpenQuestion } from './askMeActions';
+import { saveAnswer, saveDismissal, sendAnswerNotice } from './askMeActions';
+import { AskOptions, AskText, askButtonLabel, useAskAnswer } from './AskChoices';
 import { isComposingKey } from '@shared/imeGuard';
 
 const POLL_MS = 5000;
@@ -18,13 +19,15 @@ function parse(raw: unknown): HiveTask[] {
 
 /**
  * The open human questions for this desk, sitting on the composer instead of
- * only inside the Command Center Ask Me tab. Michael sees every unanswered
+ * only inside the Command Center Ask Me tab. The god sees every unanswered
  * card. Anyone else sees the cards assigned to them.
+ *
+ * Writes go through the same one-entry path as Ask Me (saveAnswer /
+ * saveDismissal). A full humanQA patch from this strip's snapshot would
+ * overwrite an entry the god added since the last poll.
  */
 export function AskMeStrip({ agent }: { agent: Agent }) {
   const { t } = useTranslation();
-  const drafts = useStore((s) => s.answerDrafts);
-  const setAnswerDraft = useStore((s) => s.setAnswerDraft);
   const openTaskDetail = useStore((s) => s.openTaskDetail);
   const [tasks, setTasks] = useState<HiveTask[]>([]);
   const [sending, setSending] = useState<string | null>(null);
@@ -46,26 +49,6 @@ export function AskMeStrip({ agent }: { agent: Agent }) {
 
   if (waiting.length === 0) return null;
 
-  const send = async (task: HiveTask) => {
-    const text = (drafts[task.id] ?? '').trim();
-    if (!text || sending) return;
-    setSending(task.id);
-    const result = await answerOpenQuestion(task.id, text);
-    if (result.ok) {
-      setAnswerDraft(task.id, '');
-      await refresh();
-    }
-    setSending(null);
-  };
-
-  const dismiss = async (task: HiveTask) => {
-    if (sending) return;
-    setSending(task.id);
-    const result = await dismissOpenQuestion(task.id);
-    if (result.ok) await refresh();
-    setSending(null);
-  };
-
   return (
     <div style={{
       flexShrink: 0,
@@ -84,71 +67,124 @@ export function AskMeStrip({ agent }: { agent: Agent }) {
         color: 'var(--cth-ink-900)'
       }}>{t('askMe.inboxTitle', { count: waiting.length })}</div>
       <div style={{ overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8, minHeight: 0 }}>
-        {waiting.map((task) => {
-          const open = openQuestion(task);
-          if (!open) return null;
-          const draft = drafts[task.id] ?? '';
-          const busy = sending === task.id;
-          return (
-            <div key={task.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <button
-                type="button"
-                onClick={() => openTaskDetail(task.id)}
-                style={{
-                  alignSelf: 'flex-start',
-                  border: 'none',
-                  background: 'transparent',
-                  padding: 0,
-                  cursor: 'pointer',
-                  fontFamily: 'var(--cth-font-mono)',
-                  fontSize: 11,
-                  color: 'var(--cth-ink-900)',
-                  textAlign: 'start'
-                }}
-              >{task.title || task.id}</button>
-              <div style={{
-                fontFamily: 'var(--cth-font-mono)',
-                fontSize: 12,
-                lineHeight: 1.35,
-                color: 'var(--cth-ink-700)',
-                whiteSpace: 'pre-wrap'
-              }}>{open.q}</div>
-              <textarea
-                value={draft}
-                aria-label={t('askMe.answerPlaceholder')}
-                placeholder={t('askMe.answerPlaceholder')}
-                onChange={(e) => setAnswerDraft(task.id, e.target.value)}
-                onKeyDown={(e) => {
-                  if (isComposingKey(e)) return;
-                  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                    e.preventDefault();
-                    void send(task);
-                  }
-                }}
-                rows={2}
-                style={{
-                  resize: 'vertical',
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  fontFamily: 'var(--cth-font-mono)',
-                  fontSize: 12,
-                  color: 'var(--cth-ink-900)',
-                  background: 'var(--cth-paper-100)',
-                  border: '1px solid var(--cth-ink-300)',
-                  padding: '4px 6px'
-                }}
-              />
-              <div style={{ display: 'flex', gap: 6 }}>
-                <PixelButton size="sm" disabled={busy || !draft.trim()} onClick={() => { void send(task); }}>
-                  {busy ? t('askMe.sending') : t('askMe.respond')}
-                </PixelButton>
-                <PixelButton size="sm" variant="ghost" disabled={busy} title={t('askMe.dismissTitle')} onClick={() => { void dismiss(task); }}>
-                  {t('askMe.dismissAria')}
-                </PixelButton>
-              </div>
-            </div>
-          );
-        })}
+        {waiting.map((task) => (
+          <AskStripCard
+            key={task.id}
+            task={task}
+            busy={sending === task.id}
+            locked={sending !== null}
+            onOpen={() => openTaskDetail(task.id)}
+            onBusy={(id) => setSending(id)}
+            onDone={refresh}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AskStripCard({ task, busy, locked, onOpen, onBusy, onDone }: {
+  task: HiveTask;
+  busy: boolean;
+  locked: boolean;
+  onOpen: () => void;
+  onBusy: (id: string | null) => void;
+  onDone: () => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const open = openQuestion(task);
+  const answer = useAskAnswer(task.id, open);
+  if (!open) return null;
+  const label = askButtonLabel(t, answer, answer.note);
+
+  const send = async () => {
+    const text = answer.text.trim();
+    if (!text || locked) return;
+    onBusy(task.id);
+    const chosen = answer.picked.length ? answer.picked : undefined;
+    const result = await saveAnswer(task, open, text, chosen);
+    if (result.ok) {
+      answer.clear();
+      await sendAnswerNotice(task, open, text, chosen);
+      await onDone();
+    }
+    onBusy(null);
+  };
+
+  const dismiss = async () => {
+    if (locked) return;
+    onBusy(task.id);
+    const result = await saveDismissal(task, open);
+    if (result.ok) {
+      answer.clear();
+      await onDone();
+    }
+    onBusy(null);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <button
+        type="button"
+        onClick={onOpen}
+        style={{
+          alignSelf: 'flex-start',
+          border: 'none',
+          background: 'transparent',
+          padding: 0,
+          cursor: 'pointer',
+          fontFamily: 'var(--cth-font-mono)',
+          fontSize: 11,
+          color: 'var(--cth-ink-900)',
+          textAlign: 'start'
+        }}
+      >{task.title || task.id}</button>
+      <div style={{
+        fontFamily: 'var(--cth-font-mono)',
+        fontSize: 12,
+        lineHeight: 1.35,
+        color: 'var(--cth-ink-700)'
+      }}><AskText q={open.q} size={12} /></div>
+      {answer.shown && answer.hasOptions && (
+        <AskOptions
+          entry={answer.shown}
+          picked={answer.picked}
+          disabled={busy}
+          onToggle={answer.toggle}
+        />
+      )}
+      <textarea
+        value={answer.note}
+        aria-label={t(answer.hasOptions ? 'askMe.notePlaceholder' : 'askMe.answerPlaceholder')}
+        placeholder={t(answer.hasOptions ? 'askMe.notePlaceholder' : 'askMe.answerPlaceholder')}
+        onChange={(e) => answer.setNote(e.target.value)}
+        onKeyDown={(e) => {
+          if (isComposingKey(e)) return;
+          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            void send();
+          }
+        }}
+        rows={2}
+        style={{
+          resize: 'vertical',
+          width: '100%',
+          boxSizing: 'border-box',
+          fontFamily: 'var(--cth-font-mono)',
+          fontSize: 12,
+          color: 'var(--cth-ink-900)',
+          background: 'var(--cth-paper-100)',
+          border: '1px solid var(--cth-ink-300)',
+          padding: '4px 6px'
+        }}
+      />
+      <div style={{ display: 'flex', gap: 6 }}>
+        <PixelButton size="sm" disabled={busy || !answer.text.trim()} onClick={() => { void send(); }}>
+          {busy ? t('askMe.sending') : (label ?? t('askMe.respond'))}
+        </PixelButton>
+        <PixelButton size="sm" variant="ghost" disabled={busy} title={t('askMe.dismissTitle')} onClick={() => { void dismiss(); }}>
+          {t('askMe.dismissAria')}
+        </PixelButton>
       </div>
     </div>
   );
