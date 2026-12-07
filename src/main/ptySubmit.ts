@@ -22,6 +22,7 @@ import {
   inputBoxText,
   PTY_FINAL_WAIT_MS,
   PTY_PROOF_POLL_MS,
+  PROMPT_TAKEN_EVENTS,
   promptOnScreen,
   promptTail,
   submitEncodingFor,
@@ -31,6 +32,7 @@ import {
   type SubmitIo,
   type SubmitResult
 } from '../shared/providerAutomation';
+import { decideUnprovedEarlier, providerExpectsPromptProof } from '../shared/earlierSend';
 import type { HookProofRecord } from './hookProof';
 import { codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
 import { wakeIds } from '../shared/hiveNudge';
@@ -498,6 +500,34 @@ export class PtySubmitter {
     const left = this.unproved.get(req.ptyId);
     if (!left) return true;
     if (left.pid !== info.pid) { this.unproved.delete(req.ptyId); return true; }
+    // Hookless engines never fire prompt-taken proof; after the timeout release
+    // so the queue is not held forever (#981). Crossed-out text and hook-backed
+    // CLIs keep the hold.
+    const releaseTimedOut = (): boolean => {
+      const decision = decideUnprovedEarlier({
+        withdrawn: !!left.withdrawn,
+        typedAt: left.typedAt,
+        now: this.now(),
+        expectsPromptProof: providerExpectsPromptProof(req.provider),
+        promptTakenSeen: this.deps.proof.eventSeen(req.agentId, info.startedAt, PROMPT_TAKEN_EVENTS)
+      });
+      if (decision !== 'release-timeout') return false;
+      this.unproved.delete(req.ptyId);
+      this.deps.log({
+        kind: 'pty-submit',
+        agentId: req.agentId ?? null,
+        ptyId: req.ptyId,
+        provider: req.provider,
+        source: req.source,
+        earlier: true,
+        presses: left.pressed ? 1 : 0,
+        proof: 'none',
+        outcome: 'stuck',
+        reason: 'unproved-timeout',
+        ms: this.now() - left.typedAt
+      });
+      return true;
+    };
     const inBox = async (): Promise<boolean | null> => {
       const lines = (await this.deps.probe(req.ptyId, grid).catch(() => null))?.lines;
       return lines ? submitStillPending(lines, left.text) : null;
@@ -510,13 +540,16 @@ export class PtySubmitter {
     const raw = seen?.lines ? inputBoxText(seen.lines) : null;
     if (raw !== null && inputBoxEmpty(raw)) { this.unproved.delete(req.ptyId); return true; }
     // Something else in the box, or a box that cannot be read: held. Ours gets its one Enter below.
-    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return false;
+    // Hookless + unread/stale screen: after the timeout, let the queue continue (#981).
+    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return releaseTimedOut();
     // Crossed out: never pressed; the next send waits until the person clears it or the CLI takes it.
-    if (left.pressed || left.withdrawn || this.deps.inputHeld?.(req.agentId)) return false;
+    if (left.withdrawn || this.deps.inputHeld?.(req.agentId)) return false;
+    // Already gave the earlier text its one Enter with no proof: only the hookless timeout frees the queue.
+    if (left.pressed) return releaseTimedOut();
     const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
-    if (p && !p.safe) return false;
+    if (p && !p.safe) return releaseTimedOut();
     const res = this.deps.write(req.ptyId, left.key);
-    if (!res.ok) return false;
+    if (!res.ok) return releaseTimedOut();
     left.pressed = true;
     const pressedAt = this.now();
     const tail = promptTail(left.text);
@@ -530,7 +563,7 @@ export class PtySubmitter {
       }
     }
     this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, pressOnly: true, presses: 1, proof: 'none', outcome: 'stuck', ms: this.now() - pressedAt });
-    return false;
+    return releaseTimedOut();
   }
 
   /**
