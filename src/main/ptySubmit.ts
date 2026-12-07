@@ -36,6 +36,14 @@ import {
   type SubmitResult
 } from '../shared/providerAutomation';
 import { faultKind, NO_KEY_REPLACEMENTS, submitKeyPolicyLogEntry, type SubmitKeyPolicy } from '../shared/consoleInput';
+import {
+  NOTHING_LEARNED,
+  observeSubmitKey,
+  submitKeyHostPrint,
+  SubmitKeyMemory,
+  type LearnedReplacements,
+  type SubmitKeyMemoryChange
+} from '../shared/submitKeyMemory';
 import type { HookProofRecord } from './hookProof';
 import { codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
 import { wakeIds } from '../shared/hiveNudge';
@@ -97,6 +105,8 @@ export interface PtySubmitDeps {
   /** The submit key policy (shared/consoleInput.ts), read and logged once at the first delivery. Unset or throwing:
    *  no key is replaced. */
   submitKeyPolicy?: () => SubmitKeyPolicy;
+  /** Learned submit keys (shared/submitKeyMemory.ts). Unset: a fresh one in memory. */
+  submitKeyMemory?: SubmitKeyMemory;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -187,12 +197,49 @@ export class PtySubmitter {
   private policyError: string | null = null;
   /** The policy's one log line is written. */
   private policyLogged = false;
+  /** Submit keys learned on this computer since the app started: a cache, never a reason a delivery fails. */
+  private keyMemory: SubmitKeyMemory;
+  /** Faults reading the key memory already logged, by kind: each is logged once. */
+  private keyMemoryFaults = new Set<string>();
   private now: () => number;
   private sleep: (ms: number) => Promise<void>;
 
   constructor(private deps: PtySubmitDeps) {
     this.now = deps.now ?? Date.now;
     this.sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+    this.keyMemory = deps.submitKeyMemory ?? new SubmitKeyMemory(undefined, undefined, this.now);
+  }
+
+  /**
+   * Forgets every learned submit key, the one way back to the policy's keys: the next send presses as the policy says, a send
+   * already typing keeps its keys. Called when the submitKeyFallback setting changes. Never throws.
+   */
+  forgetSubmitKeys(reason: string): { ok: true } | { ok: false; error: string } {
+    const done = this.keyMemory.clear();
+    this.logKeyMemory(null, { change: 'cleared', layer: 'all', reason, ...(done.ok ? {} : { error: done.error }) });
+    return done;
+  }
+
+  /** One `submit-key-memory` line: key names only. A log that throws loses the line, never the delivery. */
+  private logKeyMemory(req: PtySubmitRequest | null, change: SubmitKeyMemoryChange): void {
+    try {
+      this.deps.log({ kind: 'submit-key-memory', ...(req ? { agentId: req.agentId ?? null, ptyId: req.ptyId } : {}), ...change });
+    } catch { /* the hive cannot take a line yet */ }
+  }
+
+  /** The learned keys for this send. Only where the policy learns and the encoding has a retry key; never throws. */
+  private learnedKeys(req: PtySubmitRequest, policy: SubmitKeyPolicy | null, encoding: SubmitEncoding, pid: number | undefined, version: readonly number[] | null): LearnedReplacements {
+    if (!policy?.learn || encoding.retryKey === undefined) return NOTHING_LEARNED;
+    const learned = this.keyMemory.replacementsFor(this.keyProcess(req, pid), submitKeyHostPrint(req.provider, version, policy.profile));
+    if (learned.error !== undefined && !this.keyMemoryFaults.has(learned.error)) {
+      this.keyMemoryFaults.add(learned.error);
+      this.logKeyMemory(req, { change: 'failed', layer: 'all', reason: 'read', error: learned.error });
+    }
+    return learned;
+  }
+
+  private keyProcess(req: PtySubmitRequest, pid: number | undefined): { ptyId: string; pid: number } | null {
+    return typeof pid === 'number' && Number.isInteger(pid) && pid > 0 ? { ptyId: req.ptyId, pid } : null;
   }
 
   /**
@@ -328,11 +375,16 @@ export class PtySubmitter {
     if (!info) throw new Error(`pty gone: ${req.ptyId}`);
     const grid = { cols: info.cols, rows: info.rows };
     const version = req.provider === 'claude' ? await this.deps.claudeVersion(req.ptyId).catch(() => null) : null;
-    const encoding = withSubmitKeyPolicy(
+    const policyEncoding = withSubmitKeyPolicy(
       submitEncodingFor(req.provider, req.text, version),
       keyPolicy?.replaceDropped ?? NO_KEY_REPLACEMENTS,
       keyPolicy?.retryWith ?? NO_KEY_REPLACEMENTS
     );
+    // A key this host was seen to drop is replaced from the first press, as on Windows 10 (submitKeyMemory.ts).
+    const learned = this.learnedKeys(req, keyPolicy, policyEncoding, info.pid, version);
+    const encoding = learned.layer === null
+      ? policyEncoding
+      : withSubmitKeyPolicy(submitEncodingFor(req.provider, req.text, version), learned.replacements);
     // The key a later press on this text uses (R7's one Enter before the next send): never the first press, so the
     // retry key where the encoding has one.
     const laterKey = encoding.retryKey ?? encoding.key;
@@ -464,6 +516,20 @@ export class PtySubmitter {
       if (left) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: laterKey, retry: laterRetry, typedAt: this.now() - result.ms, pressed: false, withdrawn: true });
       return this.withdrawnEnd(req, { presses: result.presses, ms: result.ms, left });
     }
+    // What this send showed about its first key. Only where the policy learns: macOS, Linux, Windows 10's rule, off and
+    // on never reach the memory.
+    if (keyPolicy?.learn && (learned.layer !== null || policyEncoding.retryKey !== undefined)) {
+      try {
+        const seen = observeSubmitKey(encoding, result, learned.layer !== null);
+        if (seen) {
+          const changes = this.keyMemory.record(this.keyProcess(req, info.pid), submitKeyHostPrint(req.provider, version, keyPolicy.profile), seen);
+          for (const change of changes) this.logKeyMemory(req, change);
+        }
+      } catch (e) {
+        // The memory is a cache: this send's outcome stands, and the fault is logged by its kind.
+        this.logKeyMemory(req, { change: 'failed', layer: 'all', reason: 'record', error: faultKind(e) });
+      }
+    }
     if (!req.pressOnly && result.outcome !== 'held') {
       if (req.ref) this.lastTyped.set(req.ptyId, { ref: req.ref, pid: info.pid, text: req.text, key: laterKey, typedAt: this.now() - result.ms, outcome: result.outcome });
       else this.lastTyped.delete(req.ptyId);
@@ -491,6 +557,8 @@ export class PtySubmitter {
       bracketed: encoding.bracketed,
       pastes: encoding.pastes,
       ...submitKeyLogFields(encoding, result),
+      // Keys from the memory, not the policy: which layer chose them.
+      ...(learned.layer !== null ? { keySource: learned.layer } : {}),
       slash: encoding.slash,
       pressOnly: req.pressOnly === true,
       idle,

@@ -122,6 +122,9 @@ export interface SubmitKeyPolicy {
   replaceDropped: ReadonlyMap<string, string>;
   /** Keys this host may drop: the first press as always, every later press with the mapped key. Empty: none. */
   retryWith: ReadonlyMap<string, string>;
+  /** Sends here may learn that the host drops a retried key, and replace it from the first press after that
+   *  (submitKeyMemory.ts). Only where `retryWith` applies; the log line's `retries` already says where that is. */
+  learn: boolean;
   mode: SubmitKeyFallbackMode;
   modeSource: SubmitKeyFallbackSource;
   /** A set value that is not a mode: ignored, and logged by its type only. */
@@ -172,6 +175,7 @@ export function submitKeyPolicyFor(profile: ConsoleInputProfile, envValue: strin
   return {
     replaceDropped: replace ? DROPPED_KEY_REPLACEMENTS : NO_KEY_REPLACEMENTS,
     retryWith: retry ? RETRY_KEY_REPLACEMENTS : NO_KEY_REPLACEMENTS,
+    learn: retry,
     mode,
     modeSource,
     ...(invalidSetting ? { invalidSetting } : {}),

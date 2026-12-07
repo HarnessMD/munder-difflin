@@ -15,6 +15,7 @@ import { homedir, release as readOsReleaseString } from 'node:os';
 import { fileBackedMessage } from './submitMessageFile';
 import { PtyManager, PTY_USE_CONPTY_DLL, type SpawnOptions } from './pty';
 import { consoleInputProfileFor, faultKind, submitKeyPolicyFor, SUBMIT_KEY_FALLBACK_ENV, type SubmitKeyPolicy } from '../shared/consoleInput';
+import { forgetOnSubmitKeySettingChange } from '../shared/submitKeyMemory';
 import { createSpawnAgent, type AgentRun, type AgentSpawnOptions, type SpawnResult } from '../core/spawnAgent';
 import { draftForTest } from '../core/integrationTest';
 import { setGitPrivateRoot } from '../core/gitSafe';
@@ -4955,6 +4956,21 @@ const ptySubmitter = new PtySubmitter({
   submitKeyPolicy: readSubmitKeyPolicy,
   log: (e) => { try { hive.appendLog(e); } catch { /* hive not bootstrapped yet */ } }
 });
+// Learned submit keys belong to the setting they were learned under: a change of it, a reset included, forgets them.
+// The policy itself still applies from the next start (config.ts submitKeyFallback).
+{
+  let initial: unknown;
+  try { initial = readConfig().submitKeyFallback; } catch { initial = undefined; }
+  const submitKeySettingSaved = forgetOnSubmitKeySettingChange(
+    initial,
+    () => ptySubmitter.forgetSubmitKeys('setting-changed'),
+    (error) => {
+      try { hive.appendLog({ kind: 'submit-key-memory', change: 'failed', layer: 'all', reason: 'setting-changed', error }); }
+      catch { /* hive not bootstrapped yet */ }
+    }
+  );
+  onConfigWritten((config) => submitKeySettingSaved(config.submitKeyFallback));
+}
 /** The sources a window may submit under (ptySubmit.ts SubmitSource). */
 const SUBMIT_SOURCES: ReadonlySet<string> = new Set<SubmitSource>(['queue', 'seed', 'god-boot', 'nudge', 'remote-control']);
 ipcMain.handle('pty:submit', async (_evt, req: unknown) => {

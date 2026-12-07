@@ -408,6 +408,8 @@ test('#980 fixed: a Windows 11 host that drops CSI u submits on the second press
   assert.equal(result.proof, 'hook');
   assert.equal(result.presses, 2);
   assert.equal(result.provedBy, 'cr');
+  // The Return went on our text still in the box after CSI u: the one signal the key memory learns from.
+  assert.equal(result.retryOnText, true);
   assert.equal(result.firstPressGate, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u', 'cr']);
   const [first, second] = keyWrites(cli.writes);
@@ -425,6 +427,7 @@ test('a host that takes CSI u submits on the first press and never presses a Ret
   assert.equal(result.outcome, 'submitted');
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'csi-u');
+  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u']);
   assert.equal(keyWrites(cli.writes)[0].at - cli.startedAt, PTY_SUBMIT_DELAY_MS);
 });
@@ -436,6 +439,7 @@ test('a late hook on a CSI u that went in: the box is empty at 4 s, so no Return
   assert.equal(result.outcome, 'submitted');
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'csi-u');
+  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u']);
 });
 
@@ -461,6 +465,15 @@ test('a press only pass on an unread screen presses the key itself, never the re
   assert.equal(keyNames(cli.writes)[0], 'csi-u');
   assert.equal(keyNames(cli.writes).includes('cr'), false);
   assert.equal(cli.boxText(), MESSAGE);
+});
+
+test('a Return on a box that showed our text only after CSI u went out still counts: the read before the press decides', async () => {
+  // The text shows late (a slow reader): CSI u lands on nothing, the box shows the text at the retry, the Return sends it.
+  const cli = simulatedClaude({ readAfterMs: PTY_SUBMIT_DELAY_MS + 1_000, droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  const result = await typeAndSubmit(cli.io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.provedBy, 'cr');
+  assert.equal(result.retryOnText, true);
 });
 
 test('no key works: CSI u once, then a Return at each retry, and the text is stuck', async () => {
@@ -521,7 +534,22 @@ test('a press only pass with a retry key starts on the Return: its text already 
   assert.equal(result.outcome, 'submitted');
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'cr');
+  // No CSI u went out in this pass, so this Return says nothing about it.
+  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(cli.writes.map((entry) => [entry.at - cli.startedAt, submitKeyName(entry.data)]), [[0, 'cr']]);
+});
+
+test('a press only pass whose first Return a person refused: the next Return is on our text, still not retryOnText', async () => {
+  // The text is seen in the box before the Return, but no CSI u went out in this pass: nothing about it to learn.
+  const cli = simulatedClaude({ initialBox: MESSAGE, droppedKeys: [CLAUDE_SUBMIT_KEY] });
+  let asked = 0;
+  const io = { ...cli.io, safeToPress: async () => (asked += 1) > 1 };
+  const result = await typeAndSubmit(io, { text: MESSAGE, encoding: retryEncoding(MESSAGE), idle: true, pressOnly: true });
+  assert.equal(result.outcome, 'submitted');
+  assert.equal(result.presses, 1);
+  assert.equal(result.provedBy, 'cr');
+  assert.equal(result.retryOnText, undefined);
+  assert.deepEqual(keyNames(cli.writes), ['cr']);
 });
 
 test('a press only pass with a retry key reads the box first: text after ours (a CSI u turned into [13u) gets no Return', async () => {

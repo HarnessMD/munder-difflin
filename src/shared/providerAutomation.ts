@@ -494,6 +494,9 @@ export interface SubmitResult {
   /** Submitted with an encoding that has a retryKey: the key pressed last before proof was seen, by name ('csi-u',
    *  'cr'). Correlation only: a late hook for an earlier press can come after a later one. Unset with no press of ours. */
   provedBy?: string;
+  /** A press of the retry key, after one of the key, found our text still in the box: the key had not sent it by then
+   *  (submitKeyMemory.ts learns from this). Unset when no such press was written. */
+  retryOnText?: true;
 }
 
 /**
@@ -625,10 +628,14 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
   let gateMs = 0;
   // The key written last, for provedBy (only an encoding with a retry key has two keys to tell apart).
   let lastKey: string | null = null;
+  // A press of the key went out, and then one of the retry key on our text still in the box (retryOnText).
+  let keyPressed = false;
+  let retryOnText = false;
   const result = (outcome: SubmitOutcome, proof: SubmitProof): SubmitResult => ({
     outcome, proof, presses, ms: io.now() - started,
     ...(gate === 'not-gated' ? {} : { firstPressGate: gate, gateMs }),
-    ...(outcome === 'submitted' && enc.retryKey !== undefined && lastKey !== null ? { provedBy: submitKeyName(lastKey) } : {})
+    ...(outcome === 'submitted' && enc.retryKey !== undefined && lastKey !== null ? { provedBy: submitKeyName(lastKey) } : {}),
+    ...(retryOnText ? { retryOnText: true as const } : {})
   });
 
   if (!plan.pressOnly) {
@@ -680,9 +687,13 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
       io.log?.('the box could not be read: the key itself, not the retry key');
       key = enc.key;
     }
+    // Read before the write: lastPending is what the screen showed just before this press.
+    const onText = keyPressed && enc.retryKey !== undefined && key === enc.retryKey && lastPending === true;
     await io.write(key);
     lastKey = key;
     presses += 1;
+    if (key === enc.key) keyPressed = true;
+    if (onText) retryOnText = true;
   };
 
   // First press gate: after the usual delay, wait until the screen shows the text (read through proof(), so the loop
