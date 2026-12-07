@@ -22,6 +22,7 @@ import { isInboxNudge } from '@shared/hiveNudge';
 import type { SendStatus, SentEntry } from '@shared/inboxThread';
 import { refocusAfterRemoval, focusOnLoad, restoreFocus } from './focusMode';
 import { chooseRosterSource } from './rosterSource';
+import { endedInThisRun, keptOnReconcile } from './reconcileKeep';
 import { ownerOfPath } from '@/ide/ownerOfPath';
 
 
@@ -1329,10 +1330,11 @@ export const useStore = create<State>((set, get) => ({
       // did before the reload, until a person restarts or stops it. Main saw the exit; this window's memory
       // of it did not survive the reload. Not restorable: the reload must not start it again.
       const endedBy = new Map((ended ?? []).map((e) => [e.agentId, e]));
-      const endedHere = (a: Agent): boolean => !!a.ptyId && !live.has(a.ptyId) && !a.isGod && !a.isAssistant && endedBy.has(a.id);
+      const endedIds = new Set(endedBy.keys());
+      const endedHere = (a: Agent): boolean => endedInThisRun(a, live, endedIds);
       // Keep agents with no PTY (synthetic) or whose PTY is still alive.
       // Kept means back: this answer is the reattach, and an idle agent sends nothing else that would clear the marker.
-      const agents = s.agents.filter((a) => !a.ptyId || live.has(a.ptyId) || endedHere(a))
+      const agents = s.agents.filter((a) => keptOnReconcile(a, live, endedIds))
         .map((a) => {
           const e = endedHere(a) ? endedBy.get(a.id) : undefined;
           if (e) {
