@@ -763,6 +763,7 @@
       "graph": "グラフ",
       "activity": "アクティビティ",
       "skills": "スキル",
+      "pdrrmo": "PDRRMO",
       "workers": "臨時エージェント"
     },
     "terminalFullscreen": "ターミナルが全画面で開いています。戻すには Esc を押してください。",

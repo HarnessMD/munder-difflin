@@ -763,6 +763,7 @@
       "graph": "graph",
       "activity": "aktivität",
       "skills": "skills",
+      "pdrrmo": "PDRRMO",
       "workers": "aushilfen"
     },
     "terminalFullscreen": "Das Terminal ist im Vollbild geöffnet. Drücke Esc, um es zurückzuholen.",

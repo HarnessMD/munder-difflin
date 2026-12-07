@@ -763,6 +763,7 @@
       "graph": "图谱",
       "activity": "动态",
       "skills": "技能",
+      "pdrrmo": "PDRRMO",
       "workers": "临时工"
     },
     "terminalFullscreen": "终端已全屏打开。按 Esc 返回。",

@@ -763,6 +763,7 @@
       "graph": "grafo",
       "activity": "eventi",
       "skills": "skill",
+      "pdrrmo": "PDRRMO",
       "workers": "temporanei"
     },
     "terminalFullscreen": "Il terminale è aperto a schermo intero. Premi Esc per riportarlo qui.",

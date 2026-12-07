@@ -12,6 +12,7 @@ import { TriggersTab } from './triggers/TriggersTab';
 import { TriggerHistoryTab } from './triggers/TriggerHistoryTab';
 import { WorkersTab } from './WorkersTab';
 import { SkillsTab } from './SkillsTab';
+import { PdrrmoDesk } from './PdrrmoDesk';
 import { acquireTerminal, disposeTerminal, resetTerminal } from './terminalPool';
 import { terminalInstanceKey } from './terminalRecovery';
 import { Icon } from './Icon';
@@ -40,7 +41,7 @@ import { applyFloorDelivery } from './floorDelivery';
 // the old Schedules tab: schedules are now one of four trigger types, and the
 // whole surface lives in ./triggers (see src/shared/triggers.ts for the contract).
 type CCTab = 'terminal' | 'floor' | 'tasks' | 'human' | 'triggers' | 'trigger-history'
-  | 'memory' | 'graph' | 'activity' | 'skills' | 'workers';
+  | 'memory' | 'graph' | 'activity' | 'skills' | 'workers' | 'pdrrmo';
 
 /** A GitHub issue as returned by `window.cth.githubIssues` (labels/assignees flattened). */
 interface GHIssue {
@@ -64,6 +65,7 @@ const TABS: { key: CCTab; labelKey: string; icon: Parameters<typeof Icon>[0]['na
   { key: 'graph', labelKey: 'commandCenter.tabs.graph', icon: 'web' },
   { key: 'activity', labelKey: 'commandCenter.tabs.activity', icon: 'bell' },
   { key: 'skills', labelKey: 'commandCenter.tabs.skills', icon: 'sparkle' },
+  { key: 'pdrrmo', labelKey: 'commandCenter.tabs.pdrrmo', icon: 'sparkle' },
   { key: 'workers', labelKey: 'commandCenter.tabs.workers', icon: 'gear' }
 ];
 
@@ -326,6 +328,12 @@ export function CommandCenterPanel({ agent, fullscreen = false }: { agent: Agent
         )}
         {tab === 'activity' && <ActivityTab />}
         {tab === 'skills' && <SkillsTab agentCwd={agent.cwd} />}
+        <div
+          style={{ display: tab === 'pdrrmo' ? 'flex' : 'none', flex: 1, minHeight: 0 }}
+          aria-hidden={tab !== 'pdrrmo'}
+        >
+          <PdrrmoDesk />
+        </div>
         {tab === 'workers' && <WorkersTab />}
       </div>
     </PixelPanel>

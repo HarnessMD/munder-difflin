@@ -763,6 +763,7 @@
       "graph": "그래프",
       "activity": "활동",
       "skills": "스킬",
+      "pdrrmo": "PDRRMO",
       "workers": "임시 에이전트"
     },
     "terminalFullscreen": "터미널이 전체 화면으로 열려 있습니다. 되돌리려면 Esc를 누르세요.",
