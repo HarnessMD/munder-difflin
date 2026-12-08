@@ -10,6 +10,7 @@ const loadTs = require('./load-ts.cjs');
 const {
   CLAUDE_SUBMIT_KEY,
   PLAIN_RETURN_KEY,
+  PTY_INGEST_WAIT_MS,
   PTY_RETRY_AFTER_MS,
   PTY_SUBMIT_DELAY_MS,
   promptTail,
@@ -81,11 +82,32 @@ test('observeSubmitKey: the key that sent on its first press is a key taken', ()
   assert.equal(observeSubmitKey(enc, { outcome: 'submitted', proof: 'hook', presses: 1, ms: 150, provedBy: 'cr' }, false), null);
 });
 
-test('observeSubmitKey: with learned keys only a stuck send speaks, and it is a failed learned key', () => {
+test('observeSubmitKey: with learned keys a stuck send speaks, and it is a failed learned key', () => {
   const enc = learnedEncoding('hello');
   assert.deepEqual(observeSubmitKey(enc, { outcome: 'stuck', proof: 'none', presses: 4, ms: 32000 }, true), FAILED);
+  // Every press refused (a person typing, a prompt on screen): stuck with no press, and the learned key never went out.
+  assert.equal(observeSubmitKey(enc, { outcome: 'stuck', proof: 'none', presses: 0, ms: 32000 }, true), null);
   assert.equal(observeSubmitKey(enc, { outcome: 'submitted', proof: 'hook', presses: 1, ms: 300 }, true), null);
   assert.equal(observeSubmitKey(enc, { outcome: 'unconfirmed', proof: 'none', presses: 4, ms: 32000 }, true), null);
+});
+
+test('observeSubmitKey: with learned keys a send whose gate timed out and whose later press found the text still in the box is a failed learned key', () => {
+  const enc = learnedEncoding('hello');
+  const sent = (presses, firstPressGate, againOnText) => ({
+    outcome: 'submitted', proof: 'hook', presses, ms: 8300,
+    ...(firstPressGate ? { firstPressGate, gateMs: 3700 } : {}),
+    ...(againOnText ? { againOnText: true } : {})
+  });
+  // The first Return went out before the screen showed the text read, and the text was still there after it.
+  assert.deepEqual(observeSubmitKey(enc, sent(2, 'timeout', true), true), FAILED);
+  // Sent on that one Return, the key did its job.
+  assert.equal(observeSubmitKey(enc, sent(1, 'timeout'), true), null);
+  // A later press on an unread screen: a late hook looks the same as a Return that did not send.
+  assert.equal(observeSubmitKey(enc, sent(2, 'timeout'), true), null);
+  // The gate saw the text read (a slow hook took the second press), or there was no gate (a press only pass).
+  assert.equal(observeSubmitKey(enc, sent(2, 'ingested', true), true), null);
+  assert.equal(observeSubmitKey(enc, sent(2, undefined, true), true), null);
+  assert.equal(observeSubmitKey(enc, { ...sent(2, 'timeout', true), outcome: 'unconfirmed', proof: 'none' }, true), null);
 });
 
 test('observeSubmitKey: an encoding with no retry key says nothing (macOS, Windows 10, off, on)', () => {
@@ -323,6 +345,9 @@ function console_(policy, options = {}) {
     return terms.get(ptyId);
   };
   const t = { versionNow: version };
+  const frozen = () => clock < (t.frozenUntil ?? -Infinity);
+  // A hook of this terminal's, come by now and no older than `since`.
+  const heard = (hook, agentId, since) => hook.ptyId === agentId && hook.at >= since && hook.at <= clock;
   const submitter = new PtySubmitter({
     write: (ptyId, data) => {
       const box = term(ptyId);
@@ -330,18 +355,24 @@ function console_(policy, options = {}) {
       if (data === CLAUDE_SUBMIT_KEY && literalCsiU) { box.box += '[13u'; return { ok: true }; }
       if (data === CLAUDE_SUBMIT_KEY || data === PLAIN_RETURN_KEY) {
         if (drops.includes(data)) return { ok: true };
-        if (box.box) { hooks.push({ at: clock, ptyId, event: 'UserPromptSubmit', tail: promptTail(box.box), text: box.box }); box.box = ''; }
+        // `t.frozenUntil`: Claude reads nothing until then, and a plain Return read with the text is a newline in it.
+        if (data === PLAIN_RETURN_KEY && frozen()) { box.box += '\n'; return { ok: true }; }
+        // `t.dropNextReturn`: the next plain Return is lost once, the text left as it was.
+        if (data === PLAIN_RETURN_KEY && t.dropNextReturn) { t.dropNextReturn = false; return { ok: true }; }
+        // `t.hookDelayMs`: the prompt's hook comes that long after the Return that sent it.
+        if (box.box) { hooks.push({ at: clock + (t.hookDelayMs ?? 0), ptyId, event: 'UserPromptSubmit', tail: promptTail(box.box), text: box.box }); box.box = ''; }
         return { ok: true };
       }
       box.box += data.split('\x1b[200~').join('').split('\x1b[201~').join('');
       return { ok: true };
     },
     info: (ptyId) => ({ pid: term(ptyId).pid, cols: 120, rows: 40, hasOutput: true, startedAt: 0 }),
-    probe: async (ptyId) => ({ lines: ['● Done.', '', BOX_RULE, `❯ ${term(ptyId).box}`, BOX_RULE, '  ? for shortcuts'], safe: true, pooled: false }),
+    // `t.unreadable`: the screen cannot be read.
+    probe: async (ptyId) => ({ lines: t.unreadable === true ? null : ['● Done.', '', BOX_RULE, ...`❯ ${frozen() ? '' : term(ptyId).box}`.split('\n'), BOX_RULE, '  ? for shortcuts'], safe: true, pooled: false }),
     proof: {
-      promptSeen: (agentId, since, tail) => hooks.some((h) => h.ptyId === agentId && h.at >= since && tailMatches(h.tail, tail)),
-      activitySeen: (agentId, since) => hooks.some((h) => h.ptyId === agentId && h.at >= since),
-      eventSeen: (agentId, since, events) => hooks.some((h) => h.ptyId === agentId && h.at >= since && events.includes(h.event)),
+      promptSeen: (agentId, since, tail) => hooks.some((h) => heard(h, agentId, since) && tailMatches(h.tail, tail)),
+      activitySeen: (agentId, since) => hooks.some((h) => heard(h, agentId, since)),
+      eventSeen: (agentId, since, events) => hooks.some((h) => heard(h, agentId, since) && events.includes(h.event)),
       lastEventAt: () => -Infinity,
       askOpen: () => false,
       compactRunningSince: () => 0
@@ -350,11 +381,14 @@ function console_(policy, options = {}) {
     log: (entry) => logs.push(entry),
     submitKeyPolicy: () => policy,
     ...(memory ? { submitKeyMemory: memory } : {}),
+    // `t.refusePresses`: a person holds the input once our text is in the box, so every press is refused.
+    inputHeld: (agentId) => t.refusePresses === true && term(agentId).box !== '',
     now: () => clock,
     sleep: async (ms) => { clock += ms; }
   });
   Object.assign(t, {
     submitter, writes, hooks, logs,
+    now: () => clock,
     restart: (ptyId) => { term(ptyId).pid += 1000; term(ptyId).box = ''; },
     // The agent id is the pty id here, so each terminal's hooks are its own.
     // A beat between messages, as there always is: a hook from the last send is never as new as the next one's start.
@@ -430,6 +464,24 @@ test('a restart under the same id uses the host hint; a Claude upgrade misses it
   assert.equal('keySource' in t.sendLines().pop(), false);
 });
 
+test('a learned key is kept when every press of a send was refused: it never went out', async () => {
+  const memory = new SubmitKeyMemory();
+  const t = console_(WINDOWS_11_POLICY, { memory });
+  await t.send('pty-1', msg(1));
+  await t.send('pty-7', msg(7));
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+  const linesBefore = t.memoryLines().length;
+  t.refusePresses = true;
+  const refused = await t.send('pty-1', msg(2));
+  assert.equal(refused.outcome, 'stuck');
+  assert.equal(refused.presses, 0);
+  assert.equal(t.sendLines().pop().keySource, 'process');
+  // Nothing forgotten, on either layer, and no memory line for it.
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-2', pid: 9999 }, HOST).layer, 'host');
+  assert.equal(t.memoryLines().length, linesBefore);
+});
+
 test('a learned key that ends stuck is forgotten, and the next send starts on CSI u again', async () => {
   const memory = new SubmitKeyMemory();
   // Learned on a console that drops CSI u (the same terminal and pid in both consoles below).
@@ -450,6 +502,58 @@ test('a learned key that ends stuck is forgotten, and the next send starts on CS
   // The text is still in the box (R7 holds it); a fresh terminal on that console starts on CSI u again.
   await failing.send('pty-3', msg(3));
   assert.deepEqual(failing.keysOf('pty-3').slice(0, 2), ['csi-u', 'cr']);
+});
+
+test('a learned Return that needed a second press after its gate timed out is forgotten, and the next send starts on CSI u again', async () => {
+  const memory = new SubmitKeyMemory();
+  const t = console_(WINDOWS_11_POLICY, { memory });
+  await t.send('pty-1', msg(1));
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+  // Claude reads nothing for 5 s from the next send: its gate times out, and that Return lands in the text.
+  t.frozenUntil = t.now() + 1000 + PTY_INGEST_WAIT_MS + 1000;
+  const blind = await t.send('pty-1', msg(2));
+  assert.equal(blind.outcome, 'submitted');
+  assert.equal(blind.firstPressGate, 'timeout');
+  assert.equal(blind.presses, 2);
+  assert.equal(blind.againOnText, true);
+  assert.deepEqual(t.memoryLines().slice(1).map((e) => [e.change, e.layer, e.reason]), [['cleared', 'process', 'learned-key-failed']]);
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, null);
+  const keysBefore = t.keysOf('pty-1').length;
+  await t.send('pty-1', msg(3));
+  assert.deepEqual(t.keysOf('pty-1').slice(keysBefore), ['csi-u', 'cr']);
+});
+
+test('a learned Return whose gate saw the text read is kept, however many presses its send took', async () => {
+  const memory = new SubmitKeyMemory();
+  const t = console_(WINDOWS_11_POLICY, { memory });
+  await t.send('pty-1', msg(1));
+  const linesBefore = t.memoryLines().length;
+  // The first Return is lost after the gate saw the text read; the next one sends it.
+  t.dropNextReturn = true;
+  const slow = await t.send('pty-1', msg(2));
+  assert.equal(slow.outcome, 'submitted');
+  assert.equal(slow.firstPressGate, 'ingested');
+  assert.equal(slow.presses, 2);
+  assert.equal(t.memoryLines().length, linesBefore);
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+});
+
+test('a learned Return is kept when the screen cannot be read and the hook comes late: nothing shows the text was left', async () => {
+  const memory = new SubmitKeyMemory();
+  const t = console_(WINDOWS_11_POLICY, { memory });
+  await t.send('pty-1', msg(1));
+  const linesBefore = t.memoryLines().length;
+  // The gate times out on the unread screen; the Return sends, and its hook comes after the next press.
+  t.unreadable = true;
+  t.hookDelayMs = PTY_RETRY_AFTER_MS + 2000;
+  const late = await t.send('pty-1', msg(2));
+  assert.equal(late.outcome, 'submitted');
+  assert.equal(late.firstPressGate, 'timeout');
+  assert.equal(late.presses, 2);
+  assert.equal('againOnText' in late, false);
+  assert.equal(t.memoryLines().length, linesBefore);
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+  assert.deepEqual(t.hooks.map((h) => h.text), [msg(1), msg(2)]);
 });
 
 test('a console that takes CSI u: every send goes on its first CSI u, and the memory never says a word', async () => {
