@@ -73,21 +73,23 @@ let archivedAtBoot: Promise<string[]> | null = null;
  * still restore. main keeps the two apart in src/main/restoreGateStore.ts.
  *
  * Failure is non-fatal on purpose. If main cannot answer we restore exactly as
- * before rather than refusing to bring a team back.
+ * before rather than refusing to bring a team back. Temps retire either way
+ * (restoreGate.ts says why).
  */
 async function applyRestoreGate(): Promise<void> {
+  let ids: string[] = [];
   try {
     if (!archivedAtBoot) archivedAtBoot = Promise.resolve(window.cth?.hiveArchivedAtBoot?.() ?? []);
-    const ids = await archivedAtBoot;
-    if (!ids.length) return;
-    const { retire } = splitRestorable(useStore.getState().restorableAgents, ids);
-    if (!retire.length) return;
-    console.warn('[restore] not starting agents whose terminal ended last session:', retire.map((a) => a.id).join(', '));
-    useStore.getState().retireRestorable(retire.map((a) => a.id));
+    ids = await archivedAtBoot;
   } catch (e) {
     archivedAtBoot = null;
     console.error('[restore] archived-at-boot gate failed; restoring ungated', e);
   }
+  // Split even with no ids: temps retire whatever main answered.
+  const { retire } = splitRestorable(useStore.getState().restorableAgents, ids);
+  if (!retire.length) return;
+  console.warn('[restore] not starting temps or agents whose terminal ended last session:', retire.map((a) => a.id).join(', '));
+  useStore.getState().retireRestorable(retire.map((a) => a.id));
 }
 
 /** Stopped agents the AUTOMATIC restore leaves alone (0.5.8,
