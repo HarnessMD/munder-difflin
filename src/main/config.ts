@@ -1291,8 +1291,63 @@ const faultKind = (error: unknown): string => {
   return typeof code === 'string' ? code : error instanceof Error ? error.name : 'error';
 };
 
-type ClaudeProjectConfig = Record<string, unknown> & { hasTrustDialogAccepted?: boolean };
+type ClaudeProjectConfig = Record<string, unknown> & {
+  hasTrustDialogAccepted?: boolean;
+  hasClaudeMdExternalIncludesApproved?: boolean;
+  hasClaudeMdExternalIncludesWarningShown?: boolean;
+};
 type ClaudeConfig = Record<string, unknown> & { projects?: Record<string, ClaudeProjectConfig> };
+
+/** Every spelling Claude Code may look a folder up under: forward slashes
+ *  ("C:/Users/…" on Windows) and the raw path. One key on macOS and Linux. */
+const claudeKeys = (folder: string): string[] => Array.from(new Set([folder.replace(/\\/g, '/'), folder]));
+
+/** Claude Code skips its "Allow external CLAUDE.md file imports?" dialog once
+ *  either flag is set (2.1.337: `Approved || WarningShown`). */
+const includesAnswered = (entry: ClaudeProjectConfig | undefined): boolean =>
+  entry?.hasClaudeMdExternalIncludesApproved === true || entry?.hasClaudeMdExternalIncludesWarningShown === true;
+
+/** The nearest folder at or above `dir` holding a `.git` entry (a repository or
+ *  a worktree): Claude Code keeps a project's settings under that folder. */
+function gitRootOf(dir: string): string | null {
+  for (let d = dir; ; d = dirname(d)) {
+    try { if (existsSync(join(d, '.git'))) return d; } catch { return null; }
+    if (dirname(d) === d) return null;
+  }
+}
+
+/** The person's own answer to the external-imports dialog for the nearest
+ *  folder above `folder` that has one: true only when they allowed it there. */
+function inheritedIncludesApproval(projects: Record<string, ClaudeProjectConfig>, folder: string): boolean {
+  for (let d = dirname(folder); ; d = dirname(d)) {
+    const answered = claudeKeys(d).map((k) => projects[k]).find(includesAnswered);
+    if (answered) return answered.hasClaudeMdExternalIncludesApproved === true;
+    if (dirname(d) === d) return false;
+  }
+}
+
+/** Settle the "Allow external CLAUDE.md file imports?" dialog for `folder`.
+ *  Claude Code shows it before its first prompt (and before any hook runs) in
+ *  a folder whose CLAUDE.md, or a parent's, imports a file outside it, when the
+ *  folder's entry holds no answer yet. A spawned agent's terminal cannot answer
+ *  it, so the brief is never typed and the agent idles until it is reaped
+ *  (public #920). The answer is copied from the nearest parent folder the
+ *  person answered for; with none, it is the dialog's own default (imports off).
+ *  An answer already in place is never changed. Returns whether it wrote. */
+function settleExternalIncludes(projects: Record<string, ClaudeProjectConfig>, folder: string): boolean {
+  const keys = claudeKeys(folder);
+  if (keys.every((k) => includesAnswered(projects[k]))) return false;
+  const approved = inheritedIncludesApproval(projects, folder);
+  for (const k of keys) {
+    if (includesAnswered(projects[k])) continue;
+    projects[k] = {
+      ...(projects[k] ?? {}),
+      hasClaudeMdExternalIncludesWarningShown: true,
+      ...(approved ? { hasClaudeMdExternalIncludesApproved: true } : {})
+    };
+  }
+  return true;
+}
 
 function ensureClaudeProjectTrust(home: string, cwd: string): void {
   const p = join(home, '.claude.json');
@@ -1308,10 +1363,21 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
     // so the agent hits the trust dialog it cannot answer and exits (public
     // #607, himeshram). Both spellings are written; on macOS and Linux they are
     // the same string and this is one key.
-    const keys = Array.from(new Set([cwd.replace(/\\/g, '/'), cwd]));
-    if (keys.some((k) => c.projects?.[k]?.hasTrustDialogAccepted !== true)) {
-      c.projects = c.projects ?? {};
-      for (const k of keys) c.projects[k] = { ...(c.projects[k] ?? {}), hasTrustDialogAccepted: true };
+    const keys = claudeKeys(cwd);
+    const projects: Record<string, ClaudeProjectConfig> = { ...(c.projects ?? {}) };
+    let changed = false;
+    if (keys.some((k) => projects[k]?.hasTrustDialogAccepted !== true)) {
+      for (const k of keys) projects[k] = { ...(projects[k] ?? {}), hasTrustDialogAccepted: true };
+      changed = true;
+    }
+    // The external-imports answer is read from the folder's own entry, or from
+    // its repository's (or worktree's) top folder when it sits inside one.
+    const root = gitRootOf(cwd);
+    for (const folder of root && root !== cwd ? [cwd, root] : [cwd]) {
+      if (settleExternalIncludes(projects, folder)) changed = true;
+    }
+    if (changed) {
+      c.projects = projects;
       writeFileSync(p, JSON.stringify(c, null, 2), 'utf8');
     }
   } catch (error) {
@@ -1331,6 +1397,10 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
  *      `skipAutoPermissionPrompt` — these gate the bypass-mode warning (global).
  *   2. `~/.claude.json` → `projects[cwd].hasTrustDialogAccepted` — the per-folder
  *      "do you trust the files in this folder?" dialog.
+ *   3. `~/.claude.json` → `projects[cwd]` (and its repository top folder's)
+ *      `hasClaudeMdExternalIncludesWarningShown` — the "Allow external CLAUDE.md
+ *      file imports?" dialog, answered as the person answered it for the
+ *      nearest parent folder (see settleExternalIncludes).
  *
  *  Each file is an independent best-effort boundary: unsafe existing contents
  *  are preserved without preventing the other file from being handled safely. */

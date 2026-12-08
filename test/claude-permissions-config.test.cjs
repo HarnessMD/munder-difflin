@@ -37,8 +37,11 @@ const cwd = path.join(home, 'workspace', 'project');
 // that is two keys; on macOS and Linux the two are the same string and this
 // collapses to the single key these tests have always asserted.
 const cwdKeys = Array.from(new Set([cwd.replace(/\\/g, '/'), cwd]));
+// Every seeded folder also carries an answer to Claude Code's "Allow external
+// CLAUDE.md file imports?" dialog (public #920): shown, imports off by default.
+const SHOWN = { hasClaudeMdExternalIncludesWarningShown: true };
 const trustedCwd = (entry = { hasTrustDialogAccepted: true }) =>
-  Object.fromEntries(cwdKeys.map((k) => [k, k === cwd ? entry : { hasTrustDialogAccepted: true }]));
+  Object.fromEntries(cwdKeys.map((k) => [k, { ...(k === cwd ? entry : { hasTrustDialogAccepted: true }), ...SHOWN }]));
 
 function writeSettings(contents) {
   fs.mkdirSync(settingsDir, { recursive: true });
@@ -179,4 +182,73 @@ test('repairs a config trusted only under the raw path spelling', () => {
   const projects = JSON.parse(fs.readFileSync(projectConfigPath, 'utf8')).projects;
   assert.equal(projects[cwd.replace(/\\/g, '/')]?.hasTrustDialogAccepted, true);
   assert.equal(projects[cwd]?.hasTrustDialogAccepted, true);
+});
+
+// Public #920: Claude Code 2.1.337 stops a new folder at "Allow external
+// CLAUDE.md file imports?" before its first prompt when a parent's CLAUDE.md
+// imports a file outside it (a hive project below a repo whose CLAUDE.md says
+// "@AGENTS.md"). The folder's entry must hold an answer so no dialog waits.
+const keysOf = (folder) => Array.from(new Set([folder.replace(/\\/g, '/'), folder]));
+const readProjects = () => JSON.parse(fs.readFileSync(projectConfigPath, 'utf8')).projects;
+const parent = path.dirname(cwd);
+
+test('a new folder takes the external-imports answer the person gave its parent', () => {
+  fs.writeFileSync(projectConfigPath, JSON.stringify({
+    projects: { [parent.replace(/\\/g, '/')]: { hasTrustDialogAccepted: true, hasClaudeMdExternalIncludesApproved: true, hasClaudeMdExternalIncludesWarningShown: true } }
+  }), 'utf8');
+
+  ensureClaudePermissionsAccepted(cwd);
+
+  const projects = readProjects();
+  for (const k of cwdKeys) {
+    assert.deepEqual(projects[k], { hasTrustDialogAccepted: true, hasClaudeMdExternalIncludesWarningShown: true, hasClaudeMdExternalIncludesApproved: true });
+  }
+});
+
+test('a parent that turned external imports down passes that on, not an approval', () => {
+  fs.writeFileSync(projectConfigPath, JSON.stringify({
+    projects: { [parent]: { hasClaudeMdExternalIncludesApproved: false, hasClaudeMdExternalIncludesWarningShown: true } }
+  }), 'utf8');
+
+  ensureClaudePermissionsAccepted(cwd);
+
+  const projects = readProjects();
+  for (const k of cwdKeys) {
+    assert.equal(projects[k].hasClaudeMdExternalIncludesWarningShown, true);
+    assert.equal(projects[k].hasClaudeMdExternalIncludesApproved, undefined);
+  }
+});
+
+test('an answer already given for the folder is never changed', () => {
+  const own = { hasTrustDialogAccepted: true, hasClaudeMdExternalIncludesApproved: false, hasClaudeMdExternalIncludesWarningShown: true };
+  fs.writeFileSync(projectConfigPath, JSON.stringify({
+    projects: {
+      ...Object.fromEntries(cwdKeys.map((k) => [k, own])),
+      [parent]: { hasClaudeMdExternalIncludesApproved: true, hasClaudeMdExternalIncludesWarningShown: true }
+    }
+  }), 'utf8');
+  const before = fs.readFileSync(projectConfigPath, 'utf8');
+
+  ensureClaudePermissionsAccepted(cwd);
+
+  assert.equal(fs.readFileSync(projectConfigPath, 'utf8'), before);
+});
+
+test('a folder inside a repository also settles the repository top folder, which Claude Code reads', () => {
+  const repo = path.join(home, 'repo');
+  const inner = path.join(repo, 'projects', 'new');
+  fs.mkdirSync(path.join(repo, '.git'), { recursive: true });
+  fs.mkdirSync(inner, { recursive: true });
+  try {
+    ensureClaudePermissionsAccepted(inner);
+
+    const projects = readProjects();
+    for (const k of keysOf(inner)) {
+      assert.deepEqual(projects[k], { hasTrustDialogAccepted: true, hasClaudeMdExternalIncludesWarningShown: true });
+    }
+    // The top folder gets the answer, not a trust it was never given.
+    for (const k of keysOf(repo)) assert.deepEqual(projects[k], { hasClaudeMdExternalIncludesWarningShown: true });
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
 });
