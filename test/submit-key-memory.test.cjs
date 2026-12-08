@@ -93,6 +93,21 @@ test('observeSubmitKey: an encoding with no retry key says nothing (macOS, Windo
   assert.equal(observeSubmitKey(plain, { outcome: 'submitted', proof: 'hook', presses: 2, ms: 4300, provedBy: 'cr', retryOnText: true }, false), null);
 });
 
+test('observeSubmitKey: keys with no log name of their own are never learned from (both would name as other)', () => {
+  // A future agent's submit key, not yet in SUBMIT_KEY_NAMES: provedBy 'other' cannot tell which key sent.
+  const unnamedFirst = { ...retryEncoding('hello'), key: '\x1b[13;1u' };
+  const unnamedRetry = { ...retryEncoding('hello'), retryKey: '\x1b\r' };
+  const bothUnnamed = { ...retryEncoding('hello'), key: '\x1b[13;1u', retryKey: '\x1b\r' };
+  assert.equal(submitKeyName(bothUnnamed.key), submitKeyName(bothUnnamed.retryKey));
+  for (const enc of [unnamedFirst, unnamedRetry, bothUnnamed]) {
+    assert.equal(observeSubmitKey(enc, { outcome: 'submitted', proof: 'hook', presses: 2, ms: 4300, provedBy: 'other', retryOnText: true }, false), null);
+    assert.equal(observeSubmitKey(enc, { outcome: 'submitted', proof: 'hook', presses: 1, ms: 900, provedBy: 'other' }, false), null);
+  }
+  // A learned key that ends stuck is still forgotten: forgetting is always safe.
+  const learnedUnnamed = withSubmitKeyPolicy({ ...submitEncodingFor('claude', 'hello', CLAUDE_VERSION), key: '\x1b[13;1u' }, new Map([['\x1b[13;1u', PLAIN_RETURN_KEY]]));
+  assert.deepEqual(observeSubmitKey(learnedUnnamed, { outcome: 'stuck', proof: 'none', presses: 4, ms: 32000 }, true), { kind: 'learned-key-failed', key: '\x1b[13;1u' });
+});
+
 test('submitKeyHostPrint: unknown version or profile gives no print; equal prints give equal ids', () => {
   for (const version of [null, undefined, [], [2, 'x'], [2, -1], [2.5]]) assert.equal(submitKeyHostPrint('claude', version, WINDOWS_11), null);
   assert.equal(submitKeyHostPrint('claude', CLAUDE_VERSION, null), null);

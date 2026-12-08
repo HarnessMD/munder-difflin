@@ -5,7 +5,12 @@
  */
 import type { AgentProvider } from './agentProvider';
 import { faultKind, NO_KEY_REPLACEMENTS, type ConsoleHostKind, type ConsoleInputProfile } from './consoleInput';
-import { submitKeyName, type SubmitEncoding, type SubmitResult } from './providerAutomation';
+import { SUBMIT_KEY_NAMES, submitKeyName, type SubmitEncoding, type SubmitResult } from './providerAutomation';
+
+/** A key with its own log name in SUBMIT_KEY_NAMES. A new submit key is learned from only once it has one. */
+function namedSubmitKey(key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(SUBMIT_KEY_NAMES, key);
+}
 
 /** What one send showed about the first key it pressed. */
 export type SubmitKeyObservation =
@@ -143,6 +148,8 @@ export function observeSubmitKey(encoding: SubmitEncoding, result: SubmitResult,
     return result.outcome === 'stuck' && encoding.replacedKey !== undefined ? { kind: 'learned-key-failed', key: encoding.replacedKey } : null;
   }
   if (encoding.retryKey === undefined || result.outcome !== 'submitted') return null;
+  // provedBy is a key's name: two keys without one both name as 'other', and which of them sent cannot be told.
+  if (!namedSubmitKey(encoding.key) || !namedSubmitKey(encoding.retryKey)) return null;
   if (result.retryOnText === true && result.provedBy === submitKeyName(encoding.retryKey)) {
     return { kind: 'first-key-dropped', key: encoding.key, retryKey: encoding.retryKey };
   }
