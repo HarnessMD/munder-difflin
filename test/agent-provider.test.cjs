@@ -5,7 +5,7 @@
  * registry lives in TypeScript (src/shared/agentProvider.ts), so we transpile it
  * and its two dependency-free command-group siblings with the bundled `typescript`
  * compiler into a temp dir and require the result. Exercises the copilot preset
- * (GitHub Copilot CLI) end to end: registration, command inference, the print-mode
+ * (GitHub Copilot CLI) end to end: registration, command inference, the interactive
  * flag shape, and the model/resume passthrough — alongside the pre-existing codex
  * preset as a guard against regressions.
  */
