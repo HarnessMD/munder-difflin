@@ -32,6 +32,7 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
+require('./office-paths.cjs')(userData);
 const { ensureHarnessHome, writeConfig, readConfig } = loadTs('src/main/config.ts');
 
 const HOME = os.homedir();
