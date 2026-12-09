@@ -111,6 +111,13 @@ export interface TerminalEntry {
   /** Output held until the grid is known, so no byte is drawn at a wrong size.
    *  Null once flushed. */
   held: string[] | null;
+  /** A saved screen (sleep-screen.ansi) is being painted. It is old raw output,
+   *  full of the CLI's own questions to the terminal (Claude Code asks for the
+   *  cursor position, `ESC[?6n`, on every frame). xterm answers each one, and
+   *  those answers must not reach the process: nobody asked them this time.
+   *  A starting Claude Code kept the ends of them as typed text, so the next
+   *  queued message went in as `3R3R3R<message>`. */
+  paintingSaved: boolean;
   /** The grid is being asked for now (sizeToProcessGrid). */
   sizing?: boolean;
   webgl?: WebglAddon;
@@ -226,7 +233,8 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
     lineBuf: '',
     generation: 0,
     gridSized: false,
-    held: []
+    held: [],
+    paintingSaved: false
   };
 
   const mouseLinkGate = createTerminalMouseLinkGate();
@@ -241,7 +249,14 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   // Subscribe to the pty stream ONCE for the terminal's whole lifetime, so the
   // buffer keeps filling even while this terminal isn't mounted in any view.
   let livePainted = false;
-  void window.cth.sleepScreen?.(ptyId).then((screen) => { if (screen && !livePainted) term.write(screen); }).catch(() => {});
+  // xterm parses a write asynchronously and calls back once it is done, so the
+  // flag covers every answer the saved screen provokes. Live output written
+  // after it is parsed after the callback, so a live question is answered.
+  void window.cth.sleepScreen?.(ptyId).then((screen) => {
+    if (!screen || livePainted) return;
+    entry.paintingSaved = true;
+    term.write(screen, () => { entry.paintingSaved = false; });
+  }).catch(() => { entry.paintingSaved = false; });
   entry.unsub.push(window.cth.onPtyData(ptyId, (rawChunk) => {
     livePainted = true;
     const chunk = normalizePtyChunk(rawChunk);
@@ -462,6 +477,7 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   term.onData((data) => {
     if (!mouseLinkGate.forward(data)) return;
     if (entry.exited && isTerminalReport(data)) return;
+    if (entry.paintingSaved && isTerminalReport(data)) return;
     window.cth.writePty(ptyId, data, !isTerminalReport(data));
     // A lone Escape or Ctrl-C closes interactive pickers. Arrow-key escape
     // sequences must NOT clear the block while the user navigates a picker.
