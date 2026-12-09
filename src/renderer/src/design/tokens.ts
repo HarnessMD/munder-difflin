@@ -49,6 +49,16 @@ export const colors = {
     woodDark: 0xc9a66b,
     path: 0xe8d8b0,
     wall: 0x8b6f47
+  },
+  camp: {
+    ground: 0x0a1915,
+    panel: 0x17352b,
+    raised: 0x1d4033,
+    edge: 0x466c58,
+    text: 0xe6f1dc,
+    muted: 0xaec8b0,
+    green: 0x8ce0bb,
+    warm: 0xffc274
   }
 } as const;
 

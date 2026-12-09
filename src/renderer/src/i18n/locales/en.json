@@ -763,6 +763,7 @@
       "graph": "graph",
       "activity": "activity",
       "skills": "skills",
+      "pdrrmo": "PDRRMO",
       "workers": "temps"
     },
     "terminalFullscreen": "Terminal is open in fullscreen. Press Esc to bring it back.",

@@ -30,6 +30,11 @@ This was not always true. The cast was once recoloured from LimeZu's `Adam/Alex/
 sheets; those sheets were deleted on 2026-08-20 once nothing referenced them any more. If you are
 reading old commits or an old copy of this file, that is the change you are looking at.
 
+## PDRRMO Desk pixel motifs
+
+The campfire and foliage shapes in `components/pdrrmoDesk.css` are original CSS-generated motifs
+authored for the PDRRMO desk. No third-party sprites or artwork are used.
+
 ## Tiled map
 
 `maps/office.tmj` and `maps/brooklyn99.tmj` are Tiled JSON maps built on the LimeZu tilesets

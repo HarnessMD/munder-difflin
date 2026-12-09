@@ -763,6 +763,7 @@
       "graph": "grafo",
       "activity": "atividade",
       "skills": "habilidades",
+      "pdrrmo": "PDRRMO",
       "workers": "temporários"
     },
     "terminalFullscreen": "O terminal está aberto em tela cheia. Pressione Esc para voltar.",

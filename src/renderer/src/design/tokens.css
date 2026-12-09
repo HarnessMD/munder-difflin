@@ -8,6 +8,16 @@
   --cth-paper-100: #FCFAF0;
   --cth-paper-200: #F0EAD2;
 
+  /* PDRRMO night-camp surface — an eight-color, feature-scoped palette. */
+  --cth-camp-ground: #0A1915;
+  --cth-camp-panel:  #17352B;
+  --cth-camp-raised: #1D4033;
+  --cth-camp-edge:   #466C58;
+  --cth-camp-text:   #E6F1DC;
+  --cth-camp-muted:  #AEC8B0;
+  --cth-camp-green:  #8CE0BB;
+  --cth-camp-warm:   #FFC274;
+
   /* Ink */
   --cth-ink-900: #1A1320;
   --cth-ink-700: #3D2E4A;
