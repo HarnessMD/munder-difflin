@@ -86,7 +86,7 @@ Yes for local models, by Jan's own account, and no for the two online paths. The
 
 Our view: for private notes, use a local model, switch web search off and add no provider key.
 
-Also on this blog, about privacy: [How to ask AI a private question with Duck.ai, free, no account](/blog/duck-ai-private-chat/).
+Also on this blog, about privacy: [How to ask AI a private question with Duck.ai, free, no account](/blog/duck-ai-private-chat/). For a document of your own, see [How to ask questions about a PDF on your own computer with LM Studio](/blog/lm-studio-chat-with-pdf/).
 
 ## What if it does not work?
 
