@@ -21,14 +21,23 @@ export interface SidebarTabsProps {
   onChange: (tab: SidebarTab) => void;
 }
 
+/**
+ * The same tab strip as the Command Center's (CommandCenterPanel.tsx): boxed
+ * buttons that WRAP onto a second row when the docked panel is narrow, and sit
+ * on one row when it is wide. The old single row of equal-width tabs could not
+ * shrink below its labels, so with six tabs the last ones were cut off
+ * ("ME…" for messages, traces gone) in the narrow sidebar.
+ */
 export function SidebarTabs({ current, accent, onChange }: SidebarTabsProps) {
   const { t } = useTranslation();
   return (
     <div style={{
       display: 'flex',
-      gap: 0,
-      background: 'var(--cth-cream-200)',
-      boxShadow: 'inset 0 -2px 0 var(--cth-ink-900)',
+      flexWrap: 'wrap',
+      gap: 4,
+      padding: '6px 8px',
+      background: 'var(--cth-cream-100)',
+      borderBottom: '1px solid var(--cth-ink-700)',
       flexShrink: 0
     }}>
       {TABS.map(tab => {
@@ -38,26 +47,29 @@ export function SidebarTabs({ current, accent, onChange }: SidebarTabsProps) {
             key={tab.key}
             onClick={() => onChange(tab.key)}
             style={{
-              flex: 1,
-              height: 36,
-              padding: '0 10px',
-              border: 'none',
-              cursor: 'pointer',
-              background: active ? 'var(--cth-cream-100)' : 'transparent',
-              boxShadow: active
-                ? `inset 0 -3px 0 var(--cth-${accent}), inset 1px 0 0 var(--cth-ink-900), inset -1px 0 0 var(--cth-ink-900)`
-                : 'inset 0 0 0 0',
-              fontFamily: 'var(--cth-font-display)',
-              fontSize: 10,
-              lineHeight: '14px',
-              color: active ? 'var(--cth-ink-900)' : 'var(--cth-ink-500)',
-              display: 'inline-flex',
+              whiteSpace: 'nowrap',
+              // Share spare width so each row spans the panel; never shrink
+              // below the label (wrap instead).
+              flex: '1 0 auto',
+              display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 6
+              gap: 4,
+              padding: '4px 8px 3px',
+              border: 'none',
+              cursor: 'pointer',
+              background: active ? `var(--cth-${accent})` : 'var(--cth-cream-200)',
+              // The accent is light in both themes, so the selected label uses
+              // on-accent (dark in both), as the Command Center does.
+              color: active ? 'var(--cth-on-accent)' : 'var(--cth-ink-900)',
+              boxShadow: active
+                ? 'inset 0 0 0 1px var(--cth-ink-300)'
+                : 'inset 0 0 0 1px var(--cth-ink-100)',
+              fontFamily: 'var(--cth-font-ui)',
+              fontSize: 13
             }}
           >
-            <Icon name={tab.icon} /> {t(tab.labelKey).toUpperCase()}
+            <Icon name={tab.icon} /> {t(tab.labelKey)}
           </button>
         );
       })}
