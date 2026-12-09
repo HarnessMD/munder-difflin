@@ -11,6 +11,42 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   ts: number;
+  /** Set when the turn carries a question card (Claude Code's AskUserQuestion).
+   * `text` may then be empty: the card IS the turn. */
+  choices?: ChatChoices;
+}
+
+/** One option of a question: what the terminal's picker lists. */
+export interface ChatChoiceOption {
+  label: string;
+  description?: string;
+}
+
+export interface ChatQuestion {
+  header?: string;
+  question: string;
+  multiSelect: boolean;
+  options: ChatChoiceOption[];
+}
+
+/** A question card Claude asked, and what became of it. Claude Code records the
+ * question as a tool call and the reply as a LATER record, so `answers` and
+ * `declined` are filled in when that record is read (foldChoiceResult). */
+export interface ChatChoices {
+  /** The tool call's id: how the later answer finds this card. */
+  id: string;
+  questions: ChatQuestion[];
+  /** question text → the answer: an option label, several joined by ", " for a
+   * multi-select, or the words typed under "Other". Absent until answered. */
+  answers?: Record<string, string>;
+  /** The question was dismissed without an answer. */
+  declined?: boolean;
+}
+
+/** What an answer record says about an earlier question card. Never shown as a
+ * turn of its own: it is folded into the card. */
+export interface ChatChoiceResult {
+  choiceResult: { id: string; answers?: Record<string, string>; declined?: boolean };
 }
 
 /** Bounds how many turns a single tab keeps in memory/render — a long-running
@@ -37,7 +73,7 @@ export function isAppGeneratedPrompt(text: string): boolean {
 
 /** Turn one parsed JSONL record into a chat turn, or null to skip it. Each
  * provider's transcript has its own record shape; the tailer below is shared. */
-export type ChatRecordParser = (rec: unknown) => ChatMessage | null;
+export type ChatRecordParser = (rec: unknown) => ChatMessage | ChatChoiceResult | null;
 
 interface TailEntry {
   size: number;
@@ -97,17 +133,92 @@ function withoutSystemReminders(text: string): string {
  * a compaction writes as a user turn) and `isSidechain` (a subagent's turns). */
 export const parseClaudeRecord: ChatRecordParser = (rec) => {
   const r = rec as {
-    type?: unknown; message?: { content?: unknown }; timestamp?: unknown;
+    type?: unknown; message?: { content?: unknown }; timestamp?: unknown; toolUseResult?: unknown;
     isMeta?: unknown; isCompactSummary?: unknown; isSidechain?: unknown;
   };
   if (r.type !== 'user' && r.type !== 'assistant') return null;
   if (r.isMeta === true || r.isCompactSummary === true || r.isSidechain === true) return null;
-  let body = textOfBlocks(r.message?.content);
+  const content = r.message?.content;
+  let body = textOfBlocks(content);
   if (r.type === 'user') body = withoutSystemReminders(body);
+  if (r.type === 'assistant') {
+    // A question card is a tool call, so it carries no text. It is the one kind
+    // of tool traffic that is the conversation: the person has to answer it.
+    const choices = choicesOfBlocks(content);
+    if (choices) return { role: 'assistant', text: body, ts: tsOf(r.timestamp), choices };
+  } else if (!body) {
+    // The reply to a question card (or its dismissal): folded into the card.
+    return choiceResultOf(content, r.toolUseResult);
+  }
   if (!body) return null;
   if (r.type === 'user' && (isClaudeHarnessText(body) || isAppGeneratedPrompt(body))) return null;
   return { role: r.type, text: body, ts: tsOf(r.timestamp) };
 };
+
+/** Question cards are capped so one odd record cannot bloat every poll. */
+const MAX_QUESTIONS = 8;
+const MAX_OPTIONS = 12;
+const MAX_FIELD_CHARS = 2000;
+
+const str = (v: unknown): string | undefined =>
+  typeof v === 'string' && v.trim() ? v.trim().slice(0, MAX_FIELD_CHARS) : undefined;
+
+/** The AskUserQuestion tool call in an assistant record's content, or null.
+ * Input shape: `{questions:[{question, header, multiSelect, options:[{label, description}]}]}`. */
+export function choicesOfBlocks(content: unknown): ChatChoices | null {
+  if (!Array.isArray(content)) return null;
+  for (const block of content) {
+    const b = block as { type?: unknown; name?: unknown; id?: unknown; input?: { questions?: unknown } };
+    if (!b || b.type !== 'tool_use' || b.name !== 'AskUserQuestion' || typeof b.id !== 'string') continue;
+    if (!Array.isArray(b.input?.questions)) continue;
+    const questions: ChatQuestion[] = [];
+    for (const q of b.input.questions.slice(0, MAX_QUESTIONS)) {
+      const o = q as { question?: unknown; header?: unknown; multiSelect?: unknown; options?: unknown };
+      const question = str(o?.question);
+      if (!question || !Array.isArray(o.options)) continue;
+      const options: ChatChoiceOption[] = [];
+      for (const opt of o.options.slice(0, MAX_OPTIONS)) {
+        const label = str((opt as { label?: unknown })?.label);
+        if (label) options.push({ label, description: str((opt as { description?: unknown }).description) });
+      }
+      if (options.length) questions.push({ header: str(o.header), question, multiSelect: o.multiSelect === true, options });
+    }
+    if (questions.length) return { id: b.id, questions };
+  }
+  return null;
+}
+
+/** A user record that answers (`toolUseResult.answers`) or dismisses (an error
+ * result) a tool call, as the id of that call plus what it said. Null for any
+ * other tool result: those are tool traffic and stay hidden. */
+function choiceResultOf(content: unknown, toolUseResult: unknown): ChatChoiceResult | null {
+  if (!Array.isArray(content)) return null;
+  const block = content.find((x) => (x as { type?: unknown })?.type === 'tool_result') as
+    { tool_use_id?: unknown; is_error?: unknown } | undefined;
+  if (!block || typeof block.tool_use_id !== 'string') return null;
+  const answers = (toolUseResult as { answers?: unknown } | null)?.answers;
+  if (answers && typeof answers === 'object' && !Array.isArray(answers)) {
+    const clean: Record<string, string> = {};
+    for (const [q, a] of Object.entries(answers as Record<string, unknown>)) {
+      if (typeof a === 'string') clean[q.slice(0, MAX_FIELD_CHARS)] = a.slice(0, MAX_FIELD_CHARS);
+    }
+    return { choiceResult: { id: block.tool_use_id, answers: clean } };
+  }
+  return block.is_error === true ? { choiceResult: { id: block.tool_use_id, declined: true } } : null;
+}
+
+/** Attach an answer record to the card it answers. The card is almost always
+ * the latest, so search back a short way only; an answer whose card is out of
+ * the window is dropped. */
+function foldChoiceResult(result: ChatChoiceResult['choiceResult'], out: ChatMessage[]): void {
+  for (let i = out.length - 1; i >= 0 && i >= out.length - 40; i -= 1) {
+    const c = out[i].choices;
+    if (c?.id !== result.id) continue;
+    if (result.answers) c.answers = result.answers;
+    else if (result.declined) c.declined = true;
+    return;
+  }
+}
 
 /** Parse complete JSONL lines into chat turns, appending to `out`. */
 function parseChatLines(text: string, parse: ChatRecordParser, out: ChatMessage[]): void {
@@ -121,7 +232,9 @@ function parseChatLines(text: string, parse: ChatRecordParser, out: ChatMessage[
       continue;
     }
     const msg = parse(rec);
-    if (msg) out.push(msg);
+    if (!msg) continue;
+    if ('choiceResult' in msg) foldChoiceResult(msg.choiceResult, out);
+    else out.push(msg);
   }
 }
 

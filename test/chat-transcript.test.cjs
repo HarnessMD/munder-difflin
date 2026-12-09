@@ -148,6 +148,95 @@ test("Claude Code's own records are not shown as the person talking", () => {
   ]);
 });
 
+// — questions Claude asks (AskUserQuestion): a tool call, but the conversation —
+
+const QUESTION = {
+  questions: [{
+    question: 'Which branch should this go to?',
+    header: 'Branch',
+    multiSelect: false,
+    options: [
+      { label: 'All FFT work, cleaned up (Recommended)', description: 'Branch off staging.' },
+      { label: 'Full restructure', description: 'Multi-day job.' }
+    ]
+  }]
+};
+const askRecord = (id, input, ts) => JSON.stringify({
+  type: 'assistant', timestamp: new Date(ts).toISOString(),
+  message: { content: [{ type: 'tool_use', id, name: 'AskUserQuestion', input }] }
+}) + '\n';
+const answerRecord = (id, answers, ts) => JSON.stringify({
+  type: 'user', timestamp: new Date(ts).toISOString(),
+  message: { content: [{ type: 'tool_result', tool_use_id: id, content: 'Your questions have been answered: …' }] },
+  toolUseResult: { questions: QUESTION.questions, answers, annotations: {} }
+}) + '\n';
+const declineRecord = (id, ts) => JSON.stringify({
+  type: 'user', timestamp: new Date(ts).toISOString(),
+  message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: true, content: "The user doesn't want to proceed with this tool use." }] },
+  toolUseResult: 'User rejected tool use'
+}) + '\n';
+
+test('a question card shows in the chat, with its options', () => {
+  const p = fixture('ask.jsonl', [
+    line('user', [{ type: 'text', text: 'push it' }], 1),
+    askRecord('toolu_1', QUESTION, 2)
+  ].join(''));
+  const msgs = readChatTranscript(p);
+  assert.equal(msgs.length, 2);
+  assert.equal(msgs[1].role, 'assistant');
+  assert.equal(msgs[1].text, '');
+  assert.equal(msgs[1].choices.id, 'toolu_1');
+  assert.deepEqual(msgs[1].choices.questions[0].options.map((o) => o.label),
+    ['All FFT work, cleaned up (Recommended)', 'Full restructure']);
+  assert.equal(msgs[1].choices.questions[0].options[0].description, 'Branch off staging.');
+  assert.equal(msgs[1].choices.answers, undefined, 'unanswered so far');
+});
+
+test('the answer is folded into its card, not shown as a message of its own', () => {
+  const p = fixture('ask-answered.jsonl', [
+    askRecord('toolu_1', QUESTION, 1),
+    answerRecord('toolu_1', { 'Which branch should this go to?': 'Full restructure' }, 2),
+    line('assistant', [{ type: 'text', text: 'On it.' }], 3)
+  ].join(''));
+  const msgs = readChatTranscript(p);
+  assert.deepEqual(msgs.map((m) => m.text), ['', 'On it.']);
+  assert.deepEqual(msgs[0].choices.answers, { 'Which branch should this go to?': 'Full restructure' });
+});
+
+test('an answer that arrives in a later read still finds its card', () => {
+  // The reader is incremental: the card is cached, then the answer is appended.
+  const p = fixture('ask-later.jsonl', askRecord('toolu_9', QUESTION, 1));
+  assert.equal(readChatTranscript(p)[0].choices.answers, undefined);
+  fs.appendFileSync(p, answerRecord('toolu_9', { 'Which branch should this go to?': 'typed words' }, 2));
+  const after = readChatTranscript(p);
+  assert.equal(after.length, 1);
+  assert.equal(after[0].choices.answers['Which branch should this go to?'], 'typed words');
+});
+
+test('a dismissed question is marked, and other tool results stay hidden', () => {
+  const p = fixture('ask-declined.jsonl', [
+    askRecord('toolu_1', QUESTION, 1),
+    declineRecord('toolu_1', 2),
+    // An ordinary tool result and an ordinary error: still tool traffic.
+    line('user', [{ type: 'tool_result', tool_use_id: 'toolu_x', content: 'file contents' }], 3),
+    JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'toolu_y', is_error: true, content: 'boom' }] } }) + '\n'
+  ].join(''));
+  const msgs = readChatTranscript(p);
+  assert.equal(msgs.length, 1);
+  assert.equal(msgs[0].choices.declined, true);
+});
+
+test('a malformed question is skipped, not a crash', () => {
+  const p = fixture('ask-bad.jsonl', [
+    askRecord('toolu_1', { questions: 'nope' }, 1),
+    askRecord('toolu_2', { questions: [{ question: 'No options?', options: [] }] }, 2),
+    askRecord('toolu_3', { questions: [{ question: 'Ok?', options: [{ label: 'Yes' }, { nolabel: 1 }] }] }, 3)
+  ].join(''));
+  const msgs = readChatTranscript(p);
+  assert.equal(msgs.length, 1);
+  assert.deepEqual(msgs[0].choices.questions[0].options, [{ label: 'Yes', description: undefined }]);
+});
+
 test('a prompt that merely mentions those markers is still shown', () => {
   const { isClaudeHarnessText } = loadTs('src/main/chatTranscript.ts');
   for (const human of [

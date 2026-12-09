@@ -24,7 +24,7 @@ import { useRtl } from '@/i18n/useDirection';
 import { MessageQueueComposer } from './MessageQueueComposer';
 import { PixelButton } from './PixelButton';
 import { visibleRange } from './historyModel';
-import { chatRowIds, isLongMessage, previewOf, sameChat, sizeLabel, type ChatMessage } from './chatModel';
+import { chatRowIds, isLongMessage, pickedOptions, previewOf, sameChat, sizeLabel, type ChatChoices, type ChatMessage } from './chatModel';
 import type { Agent } from '@/store/store';
 
 const POLL_MS = 1500;
@@ -170,6 +170,7 @@ function ChatList({ agent }: { agent: Agent }) {
             accent={agent.accent}
             rtl={rtl}
             expanded={expanded.has(id)}
+            latest={range.first + k === list.length - 1}
             onToggle={toggle}
           />
         );
@@ -185,10 +186,12 @@ interface ChatRowProps {
   accent: Agent['accent'];
   rtl: boolean;
   expanded: boolean;
+  /** The newest turn: an unanswered question card there is still waiting. */
+  latest: boolean;
   onToggle: (id: string) => void;
 }
 
-const ChatRow = memo(function ChatRow({ id, message: m, accent, rtl, expanded, onToggle }: ChatRowProps) {
+const ChatRow = memo(function ChatRow({ id, message: m, accent, rtl, expanded, latest, onToggle }: ChatRowProps) {
   const { t } = useTranslation();
   const mine = m.role === 'assistant';
   const long = isLongMessage(m.text);
@@ -219,10 +222,79 @@ const ChatRow = memo(function ChatRow({ id, message: m, accent, rtl, expanded, o
               </PixelButton>
             </div>
           </>
-        ) : (
+        ) : m.text ? (
           <MarkdownPreview source={m.text} variant="card" />
+        ) : null}
+        {m.choices && (
+          <div style={{ marginTop: m.text ? 8 : 0 }}>
+            <ChoiceCards choices={m.choices} accent={accent} waiting={latest} />
+          </div>
         )}
       </div>
     </div>
   );
 });
+
+/**
+ * The question cards Claude asked (its AskUserQuestion tool). The terminal draws
+ * them as a picker; in the transcript they are a tool call, which Chat otherwise
+ * hides, so without this the person never sees the question here. Read only:
+ * the answer is still given in the Terminal tab, and shows up here once given.
+ */
+function ChoiceCards({ choices, accent, waiting }: { choices: ChatChoices; accent: Agent['accent']; waiting: boolean }) {
+  const { t } = useTranslation();
+  const muted = { color: 'var(--cth-ink-500)' } as const;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {choices.questions.map((q, qi) => {
+        const answer = choices.answers?.[q.question];
+        const { picked, other } = pickedOptions(q, answer);
+        return (
+          <div key={qi} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {q.header && (
+              <div style={{ ...muted, fontSize: 11, lineHeight: '14px', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                {q.header}{q.multiSelect ? ` · ${t('commandCenter.chatChoicesMulti')}` : ''}
+              </div>
+            )}
+            <div style={{ fontWeight: 700, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{q.question}</div>
+            {q.options.map((opt, oi) => {
+              const chosen = picked.has(opt.label);
+              return (
+                <div
+                  key={oi}
+                  data-chosen={chosen ? 'true' : undefined}
+                  style={{
+                    display: 'flex', gap: 8, padding: '4px 8px',
+                    background: chosen ? `var(--cth-${accent})` : 'transparent',
+                    color: chosen ? 'var(--cth-on-accent)' : 'var(--cth-ink-900)',
+                    boxShadow: `inset 0 0 0 1px var(--cth-ink-${chosen ? '300' : '100'})`
+                  }}
+                >
+                  <span style={{ flexShrink: 0, fontFamily: 'var(--cth-font-mono)' }}>{chosen ? '✓' : `${oi + 1}.`}</span>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{opt.label}</span>
+                    {opt.description && (
+                      <span style={{ display: 'block', fontSize: 12, lineHeight: '16px', overflowWrap: 'anywhere', color: chosen ? 'inherit' : 'var(--cth-ink-500)' }}>
+                        {opt.description}
+                      </span>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+            {other && (
+              <div style={{ padding: '4px 8px', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)', background: `var(--cth-${accent})`, color: 'var(--cth-on-accent)', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>
+                ✓ {other}
+              </div>
+            )}
+          </div>
+        );
+      })}
+      {choices.declined ? (
+        <div style={{ ...muted, fontSize: 12 }}>{t('commandCenter.chatChoicesDeclined')}</div>
+      ) : !choices.answers && waiting ? (
+        <div style={{ ...muted, fontSize: 12 }}>{t('commandCenter.chatChoicesWaiting')}</div>
+      ) : null}
+    </div>
+  );
+}

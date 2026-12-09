@@ -541,6 +541,18 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   ts: number;
+  /** A question card Claude asked (and the answer, once there is one). */
+  choices?: {
+    id: string;
+    questions: Array<{
+      header?: string;
+      question: string;
+      multiSelect: boolean;
+      options: Array<{ label: string; description?: string }>;
+    }>;
+    answers?: Record<string, string>;
+    declined?: boolean;
+  };
 }
 
 /** Live cumulative cost/token snapshot from the OTel collector (the locked

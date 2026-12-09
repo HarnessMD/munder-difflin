@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
 const {
-  LONG_MESSAGE_CHARS, PREVIEW_CHARS, isLongMessage, previewOf, sizeLabel, chatRowIds, sameChat
+  LONG_MESSAGE_CHARS, PREVIEW_CHARS, isLongMessage, previewOf, sizeLabel, chatRowIds, sameChat, pickedOptions
 } = loadTs('src/renderer/src/components/chatModel.ts');
 
 const msg = (role, text, ts) => ({ role, text, ts });
@@ -60,4 +60,38 @@ test('a poll that found nothing new is recognised, anything else is not', () => 
   assert.equal(sameChat(null, null), true);
   assert.equal(sameChat([], null), false);
   assert.equal(sameChat([], []), true);
+});
+
+// — question cards —
+
+const single = { question: 'Which?', multiSelect: false, options: [{ label: 'A, with a comma' }, { label: 'B' }, { label: 'C' }] };
+const multi = { ...single, multiSelect: true };
+
+test('the picked option is found, or what was typed under Other', () => {
+  assert.deepEqual([...pickedOptions(single, 'B').picked], ['B']);
+  assert.equal(pickedOptions(single, 'B').other, '');
+  assert.deepEqual([...pickedOptions(single, 'A, with a comma').picked], ['A, with a comma']);
+  const typed = pickedOptions(single, 'something else entirely');
+  assert.equal(typed.picked.size, 0);
+  assert.equal(typed.other, 'something else entirely');
+  assert.equal(pickedOptions(single, undefined).picked.size, 0, 'unanswered');
+});
+
+test('a multi-select answer matches whole labels, including ones with commas', () => {
+  const r = pickedOptions(multi, 'A, with a comma, C');
+  assert.deepEqual([...r.picked].sort(), ['A, with a comma', 'C']);
+  assert.equal(r.other, '');
+  const mixed = pickedOptions(multi, 'B, my own idea');
+  assert.deepEqual([...mixed.picked], ['B']);
+  assert.equal(mixed.other, 'my own idea');
+});
+
+test('a card getting its answer is a change, wherever it sits in the list', () => {
+  const card = (answers) => ({ role: 'assistant', text: '', ts: 2, choices: { id: 't1', questions: [], ...(answers ? { answers } : {}) } });
+  const mk = (c) => [msg('user', 'first', 1), c, msg('assistant', 'last', 3)];
+  assert.equal(sameChat(mk(card()), mk(card())), true);
+  assert.equal(sameChat(mk(card()), mk(card({ Q: 'A' }))), false, 'ends match but the card in the middle was answered');
+  // Two cards with the same time and size still get different ids.
+  const ids = chatRowIds([card(), { ...card(), choices: { id: 't2', questions: [] } }]);
+  assert.equal(new Set(ids).size, 2);
 });
