@@ -4,9 +4,17 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-10T00:00:00.000Z</updated>
+  <updated>2026-12-11T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>How to copy text from a photo on iPhone with Live Text</title>
+    <link href="https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/" />
+    <id>https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Live Text on iPhone turns the words in a photo into text you can copy and paste. The steps, the setting that turns it on, and Apple&#39;s limits.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-10/" />
@@ -478,13 +486,5 @@
     <published>2026-11-29T00:00:00.000Z</published>
     <updated>2026-11-29T00:00:00.000Z</updated><category term="News" />
     <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>How to remove a photo background free with BgSub, in your browser</title>
-    <link href="https://munderdiffl.in/blog/bgsub-remove-background/" />
-    <id>https://munderdiffl.in/blog/bgsub-remove-background/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</summary>
   </entry>
 </feed>

@@ -7735,5 +7735,16 @@
       "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-10/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "live-text-iphone-copy-text-from-photo": {
+    "inline": {},
+    "title": "How to copy text from a photo on iPhone with Live Text",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/live-text-iphone-copy-text-from-photo/hero.png",
+      "alt": "Title card on a soft white background: the title Copy text from a photo on iPhone, the line Live Text, in Photos and Camera, two chips reading iPhone XS, iPhone XR, or later and iOS 15 or later, and a small yellow highlighter.",
+      "prompt": "Title card: the hero scene in assets/media/live-text-iphone-copy-text-from-photo/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
