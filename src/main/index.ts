@@ -4704,7 +4704,18 @@ function startAgent(opts: AgentSpawnOptions, owner: Electron.WebContents | null)
         }
       }, QUICK_EXIT_MS).unref?.();
     },
-    startedWithSkillsOff: (agentId, folders) => { skillsOffAtLaunch.set(agentId, folders); }
+    startedWithSkillsOff: (agentId, folders) => { skillsOffAtLaunch.set(agentId, folders); },
+    // #920 (owner 12-10): a folder whose CLAUDE.md imports files from outside its repository starts with imports
+    // off; the person gets one line naming the folder, so they can allow them in Claude Code there. Once per
+    // folder: the answer is written once (config.ts settleExternalIncludes).
+    importsLeftOff: (agentId, left) => {
+      informGod(
+        `External CLAUDE.md imports off for ${left.folder}`,
+        `${agentId} started in ${left.folder} with these imports off, as they point outside its repository: ${left.imports.join(', ')}. To load them, open Claude Code there and allow external imports.`,
+        undefined,
+        'note'
+      );
+    }
   });
   return boundSpawnAgent(opts, owner);
 }
