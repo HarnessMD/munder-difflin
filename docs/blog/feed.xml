@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>How to blur a photo background on Windows with Microsoft Photos</title>
+    <link href="https://munderdiffl.in/blog/blur-photo-background-windows/" />
+    <id>https://munderdiffl.in/blog/blur-photo-background-windows/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Microsoft Photos on Windows can blur the background of a photo on your own PC. The steps, the fix for a bad edge, and Microsoft&#39;s limits.</summary>
+  </entry>
+  <entry>
     <title>How to copy text from a photo on iPhone with Live Text</title>
     <link href="https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/" />
     <id>https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/</id>
@@ -478,13 +486,5 @@
     <published>2026-11-29T00:00:00.000Z</published>
     <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-29/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-29/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</summary>
   </entry>
 </feed>

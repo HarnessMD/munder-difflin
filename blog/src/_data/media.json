@@ -7746,5 +7746,16 @@
       "prompt": "Title card: the hero scene in assets/media/live-text-iphone-copy-text-from-photo/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "blur-photo-background-windows": {
+    "inline": {},
+    "title": "How to blur a photo background on Windows with Microsoft Photos",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/blur-photo-background-windows/hero.png",
+      "alt": "Title card on a soft white background: the title How to blur a photo background on Windows with Microsoft Photos, the line Blur, remove, or replace a photo background, two chips reading AI models that run on your device and no usage limit, and a small yellow picture frame.",
+      "prompt": "Title card: the hero scene in assets/media/blur-photo-background-windows/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
