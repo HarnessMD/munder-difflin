@@ -4,9 +4,41 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-05T00:00:00.000Z</updated>
+  <updated>2026-12-10T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-10/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-10/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 8 to 10 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>What Is Google Anneal? Rust Formal Verification in Lean 4</title>
+    <link href="https://munderdiffl.in/blog/google-anneal/" />
+    <id>https://munderdiffl.in/blog/google-anneal/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Google Anneal explained: an alpha Lean 4 verifier for Rust, unsafe code included. What it checks, what it needs, how mature it is and how to try it.</summary>
+  </entry>
+  <entry>
+    <title>Nano Banana 3: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/nano-banana-3/" />
+    <id>https://munderdiffl.in/blog/nano-banana-3/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Nano Banana 3 is Google&#39;s new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark.</summary>
+  </entry>
+  <entry>
+    <title>OpenRouter State of AI 2026: Key Numbers and Top Models</title>
+    <link href="https://munderdiffl.in/blog/openrouter-state-of-ai-2026/" />
+    <id>https://munderdiffl.in/blog/openrouter-state-of-ai-2026/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenRouter&#39;s State of AI 2026 report in numbers: 3.13 quadrillion tokens, agents at 79% of tokens, and which models lead on tokens and on spend.</summary>
+  </entry>
   <entry>
     <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
     <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
@@ -454,37 +486,5 @@
     <published>2026-11-29T00:00:00.000Z</published>
     <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
     <summary>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</summary>
-  </entry>
-  <entry>
-    <title>How to run a free AI chat offline on your laptop with Jan</title>
-    <link href="https://munderdiffl.in/blog/jan-ai-offline-chat/" />
-    <id>https://munderdiffl.in/blog/jan-ai-offline-chat/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 28 Nov 2026: Convex Skills Issue, DeepCrossAttention and Kimi for Science</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-28/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-28/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 27 to 28 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Agent Skill Security: How to Check a Skill Before You Install It</title>
-    <link href="https://munderdiffl.in/blog/check-agent-skill-before-install/" />
-    <id>https://munderdiffl.in/blog/check-agent-skill-before-install/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</summary>
-  </entry>
-  <entry>
-    <title>GGUF Malware: How to Check a Model Before You Run It</title>
-    <link href="https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/" />
-    <id>https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</summary>
   </entry>
 </feed>
