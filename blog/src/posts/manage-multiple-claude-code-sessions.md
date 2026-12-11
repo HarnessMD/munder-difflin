@@ -128,6 +128,8 @@ the same progression with the orchestration layer in view.
 
 ---
 
+To read every agent in one place instead of checking each app, see [AI Agent Manager: Run Every Agent From One Office](/blog/ai-agent-manager/).
+
 When the checklist starts feeling like a second job, that's what a [multi-agent harness](https://munderdiffl.in/#what) like Munder Difflin automates: roles,
 isolated agents, shared memory, and a single committer, all on your own machine.
 [Download Munder Difflin](https://munderdiffl.in/#install) — it's free and open source.

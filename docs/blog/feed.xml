@@ -4,9 +4,129 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-05T00:00:00.000Z</updated>
+  <updated>2026-12-11T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
+    <link href="https://munderdiffl.in/blog/a2a-protocol/" />
+    <id>https://munderdiffl.in/blog/a2a-protocol/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Harness: Build One Reliable Agent With a Checker</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-harness/" />
+    <id>https://munderdiffl.in/blog/ai-agent-harness/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI agent harness is everything around the model. The parts it needs, where each lives in Munder Difflin, and one daily job set up with a checker agent.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Manager: Run Every Agent From One Office</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-manager/" />
+    <id>https://munderdiffl.in/blog/ai-agent-manager/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI agent manager puts every agent&#39;s updates in one place. Set up two agents, brief one project, and read one daily status file instead of five apps.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Memory: Teach an Agent a Client&#39;s Style Once</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-memory/" />
+    <id>https://munderdiffl.in/blog/ai-agent-memory/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI agent memory on your own computer: the kinds of memory an agent needs, and two Munder Difflin agents that keep a client&#39;s style rules week to week.</summary>
+  </entry>
+  <entry>
+    <title>AI Agents for Business: A Weekly Loop for a One Person Studio</title>
+    <link href="https://munderdiffl.in/blog/ai-agents-for-business/" />
+    <id>https://munderdiffl.in/blog/ai-agents-for-business/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
+  </entry>
+  <entry>
+    <title>AI for HR: Turn a New Hire Sheet Into an Onboarding Plan</title>
+    <link href="https://munderdiffl.in/blog/ai-for-hr/" />
+    <id>https://munderdiffl.in/blog/ai-for-hr/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for HR, shown with one task: two AI agents turn a new hire sheet into a two week onboarding plan, a welcome email and a manager checklist.</summary>
+  </entry>
+  <entry>
+    <title>AI for Social Media: Plan Two Weeks of Posts With Two Agents</title>
+    <link href="https://munderdiffl.in/blog/ai-for-social-media/" />
+    <id>https://munderdiffl.in/blog/ai-for-social-media/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
+  </entry>
+  <entry>
+    <title>AI for Teachers: Turn a Unit Outline Into a Week of Lessons</title>
+    <link href="https://munderdiffl.in/blog/ai-for-teachers/" />
+    <id>https://munderdiffl.in/blog/ai-for-teachers/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for teachers, step by step: turn a unit outline into five lesson plans, a quiz with an answer key and a family note, with a second agent checking.</summary>
+  </entry>
+  <entry>
+    <title>How to Automate Newsletter Drafts With Two AI Agents</title>
+    <link href="https://munderdiffl.in/blog/automate-newsletter/" />
+    <id>https://munderdiffl.in/blog/automate-newsletter/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Automate newsletter drafts: save links in a folder all week, one AI agent drafts the issue on Thursday, a second checks it, and you edit and send it.</summary>
+  </entry>
+  <entry>
+    <title>Best AI Agent: How to Pick One for Your Own Weekly Jobs</title>
+    <link href="https://munderdiffl.in/blog/best-ai-agent/" />
+    <id>https://munderdiffl.in/blog/best-ai-agent/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>The best AI agent depends on the jobs you repeat. Turn five weekly jobs into a pick sheet with two agents, then see what a person checks.</summary>
+  </entry>
+  <entry>
+    <title>LM Studio vs Ollama: Which to Install, and the First Commands</title>
+    <link href="https://munderdiffl.in/blog/lm-studio-vs-ollama/" />
+    <id>https://munderdiffl.in/blog/lm-studio-vs-ollama/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>LM Studio vs Ollama from their own docs: interface, model formats, server port, free terms and platforms, then two agents write a decision note for your laptop.</summary>
+  </entry>
+  <entry>
+    <title>Local LLM: Run a Two Agent Research Team on Your Own Computer</title>
+    <link href="https://munderdiffl.in/blog/local-llm-agent-team/" />
+    <id>https://munderdiffl.in/blog/local-llm-agent-team/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run a local LLM with Ollama and gpt-oss:20b, then point two Munder Difflin agents at it to turn three saved notes into a sourced one page brief.</summary>
+  </entry>
+  <entry>
+    <title>Physical AI: What It Is, and a Weekly Watch Two Agents Keep</title>
+    <link href="https://munderdiffl.in/blog/physical-ai/" />
+    <id>https://munderdiffl.in/blog/physical-ai/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What physical AI is, from NVIDIA, Hugging Face and Google DeepMind pages, and how two agents turn five first party pages into a dated digest every Monday.</summary>
+  </entry>
+  <entry>
+    <title>Playwright MCP: Have an AI Agent Test Your Sign Up Form</title>
+    <link href="https://munderdiffl.in/blog/playwright-mcp/" />
+    <id>https://munderdiffl.in/blog/playwright-mcp/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Playwright MCP gives an AI agent a real browser. Add it to Claude Code, let an agent walk a sign up form, and get a bug report and a Playwright test.</summary>
+  </entry>
+  <entry>
+    <title>Weekly Report Template: Copy It, Then Let Two AI Agents Fill It</title>
+    <link href="https://munderdiffl.in/blog/weekly-report-template/" />
+    <id>https://munderdiffl.in/blog/weekly-report-template/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>A weekly report template to copy, a sample team sheet, and two AI agents that fill it every Friday and check every number against the sheet.</summary>
+  </entry>
   <entry>
     <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
     <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
@@ -366,125 +486,5 @@
     <published>2026-12-01T00:00:00.000Z</published>
     <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</summary>
-  </entry>
-  <entry>
-    <title>How to clean up a noisy recording free with Adobe Enhance Speech</title>
-    <link href="https://munderdiffl.in/blog/adobe-enhance-speech-free/" />
-    <id>https://munderdiffl.in/blog/adobe-enhance-speech-free/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Enhance Speech in Adobe Podcast cleans up a noisy voice recording for free. The steps, the free limits, the file types and what each message means.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 30 Nov 2026: Antigravity Quota and Vibe Kanban</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-30/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-30/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 29 to 30 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>AWS Quick Alternatives: 5 AI Workspaces for Work (2026)</title>
-    <link href="https://munderdiffl.in/blog/aws-quick-alternatives/" />
-    <id>https://munderdiffl.in/blog/aws-quick-alternatives/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>The best AWS Quick alternatives are Microsoft 365 Copilot, Munder Difflin, Gemini in Google Workspace, ChatGPT Business and Notion AI. Checked 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>AWS re:Invent 2026: Keep Up All Week With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/" />
-    <id>https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AWS re:Invent 2026 runs 30 Nov to 4 Dec in Las Vegas, with free keynote streams. Keynote times in PT, UTC and IST, plus a daily digest prompt.</summary>
-  </entry>
-  <entry>
-    <title>How to remove a person from a photo with Magic Eraser, free</title>
-    <link href="https://munderdiffl.in/blog/magic-eraser-google-photos/" />
-    <id>https://munderdiffl.in/blog/magic-eraser-google-photos/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</summary>
-  </entry>
-  <entry>
-    <title>What Is Gemini CLI? Google&#39;s Open Source Terminal Agent, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-gemini-cli/" />
-    <id>https://munderdiffl.in/blog/what-is-gemini-cli/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini CLI is Google&#39;s open source AI agent for the terminal, under Apache 2.0. Access now needs a Code Assist licence or a paid key. Checked 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Is Google Antigravity? The Agent App, IDE and CLI, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-google-antigravity/" />
-    <id>https://munderdiffl.in/blog/what-is-google-antigravity/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Google Antigravity is Google&#39;s agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Is Kiro? AWS&#39;s Agentic IDE, CLI and Plans, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-kiro/" />
-    <id>https://munderdiffl.in/blog/what-is-kiro/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Kiro is AWS&#39;s agentic engineering system: an IDE, CLI, web and mobile apps. Kiro Free is $0 a month with 50 credits. Plans checked 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
-    <id>https://munderdiffl.in/blog/advent-of-code-2026-prep/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-29/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-29/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>How to remove a photo background free with BgSub, in your browser</title>
-    <link href="https://munderdiffl.in/blog/bgsub-remove-background/" />
-    <id>https://munderdiffl.in/blog/bgsub-remove-background/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</summary>
-  </entry>
-  <entry>
-    <title>How to run a free AI chat offline on your laptop with Jan</title>
-    <link href="https://munderdiffl.in/blog/jan-ai-offline-chat/" />
-    <id>https://munderdiffl.in/blog/jan-ai-offline-chat/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 28 Nov 2026: Convex Skills Issue, DeepCrossAttention and Kimi for Science</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-28/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-28/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 27 to 28 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Agent Skill Security: How to Check a Skill Before You Install It</title>
-    <link href="https://munderdiffl.in/blog/check-agent-skill-before-install/" />
-    <id>https://munderdiffl.in/blog/check-agent-skill-before-install/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</summary>
-  </entry>
-  <entry>
-    <title>GGUF Malware: How to Check a Model Before You Run It</title>
-    <link href="https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/" />
-    <id>https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</summary>
   </entry>
 </feed>

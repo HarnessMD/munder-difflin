@@ -7691,5 +7691,170 @@
       "prompt": "Title card: the hero scene in assets/media/lm-studio-chat-with-pdf/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "local-llm-agent-team": {
+    "inline": {},
+    "title": "Local LLM: Run a Two Agent Research Team on Your Own Computer",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/local-llm-agent-team/hero.png",
+      "alt": "Title card on white. Ink text reads Local LLM and Point the Crush engine at Ollama with two small chips reading gpt-oss:20b and Crush engine, beside a sky sheet marked question.txt and a yellow arrow pointing to three cards in mint, lilac and yellow marked brief.md, check.md and weekly notes brief.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "playwright-mcp": {
+    "inline": {},
+    "title": "Playwright MCP: Have an AI Agent Test Your Sign Up Form",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/playwright-mcp/hero.png",
+      "alt": "Title card on white. Ink text reads Playwright MCP and Five steps, each with the result you expect with two small chips reading Playwright MCP and Claude Code, beside a sky sheet marked test-plan.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked report.md, signup.spec.ts and review.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "physical-ai": {
+    "inline": {},
+    "title": "Physical AI: What It Is, and a Weekly Watch Two Agents Keep",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/physical-ai/hero.png",
+      "alt": "Title card on white. Ink text reads Physical AI and A dated digest comes out every Monday with two small chips reading Watcher and Checker, beside a sky sheet marked sources.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked digest.md, check.md and Physical AI watch.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "lm-studio-vs-ollama": {
+    "inline": {},
+    "title": "LM Studio vs Ollama: Which to Install, and the First Commands",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/lm-studio-vs-ollama/hero.png",
+      "alt": "Title card on white. Ink text reads LM Studio vs Ollama and Each row comes from the vendor's pages with two small chips reading port 11434 and port 1234, beside a sky sheet marked machine.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked compare.md, decision.md and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "a2a-protocol": {
+    "inline": {},
+    "title": "A2A Protocol: Draft and Check an Agent Card With Two AI Agents",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/a2a-protocol/hero.png",
+      "alt": "Title card on white. Ink text reads A2A Protocol and Two agents, one folder, one checked card with two small chips reading Card Drafter and Card Checker, beside a sky sheet marked agent-brief.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked agent-card.json, review.md and open-questions.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "weekly-report-template": {
+    "inline": {},
+    "title": "Weekly Report Template: Copy It, Then Let Two AI Agents Fill It",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/weekly-report-template/hero.png",
+      "alt": "Title card on white. Ink text reads Weekly report template and One agent writes, a second checks it with two small chips reading Report Writer and Number Checker, beside a sky sheet marked team-week.csv and a yellow arrow pointing to three cards in mint, lilac and yellow marked report-template.md, weekly-report.md and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "automate-newsletter": {
+    "inline": {},
+    "title": "How to Automate Newsletter Drafts With Two AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/automate-newsletter/hero.png",
+      "alt": "Title card on white. Ink text reads Automate a newsletter and The agents only write files with two small chips reading Saved links and OK or FIX, beside a sky sheet marked links.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked issue.md, check.md and Subject options.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-social-media": {
+    "inline": {},
+    "title": "AI for Social Media: Plan Two Weeks of Posts With Two Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-social-media/hero.png",
+      "alt": "Title card on white. Ink text reads AI for social media and A person approves every post with two small chips reading Social Planner and Claim Checker, beside a sky sheet marked product-sheet.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked calendar.csv, posts.md and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-teachers": {
+    "inline": {},
+    "title": "AI for Teachers: Turn a Unit Outline Into a Week of Lessons",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-teachers/hero.png",
+      "alt": "Title card on white. Ink text reads AI for teachers and Read check.md first, then every file with two small chips reading Lesson Planner and Quiz Checker, beside a sky sheet marked unit-outline.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked lessons.md, quiz.md and family-note.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-hr": {
+    "inline": {},
+    "title": "AI for HR: Turn a New Hire Sheet Into an Onboarding Plan",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-hr/hero.png",
+      "alt": "Title card on white. Ink text reads AI for HR and People keep the decisions with two small chips reading Onboarding Writer and Date Checker, beside a sky sheet marked new-hire.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked onboarding-plan.md, welcome-email.md and manager-checklist.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agents-for-business": {
+    "inline": {},
+    "title": "AI Agents for Business: A Weekly Loop for a One Person Studio",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-agents-for-business/hero.png",
+      "alt": "Title card on white. Ink text reads AI agents for business and Three agents sharing one folder with two small chips reading Friday loop and Marked not sent, beside a sky sheet marked leads.csv and a yellow arrow pointing to three cards in mint, lilac and yellow marked leads.md, drafts.md and friday-note.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-manager": {
+    "inline": {},
+    "title": "AI Agent Manager: Run Every Agent From One Office",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-agent-manager/hero.png",
+      "alt": "Title card on white. Ink text reads AI agent manager and One place instead of five with two small chips reading Claude Code and Codex, beside a sky sheet marked brief.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked status.md, review.md and copy.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-harness": {
+    "inline": {},
+    "title": "AI Agent Harness: Build One Reliable Agent With a Checker",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-agent-harness/hero.png",
+      "alt": "Title card on white. Ink text reads AI agent harness and Two agents share one folder with two small chips reading A second reader and A person's gate, beside a sky sheet marked job.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked summary.md, check.md and Bramblewick support.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-memory": {
+    "inline": {},
+    "title": "AI Agent Memory: Teach an Agent a Client's Style Once",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-agent-memory/hero.png",
+      "alt": "Title card on white. Ink text reads AI agent memory and Style rules belong in durable notes with two small chips reading Durable notes and Search by meaning, beside a sky sheet marked week1-feedback.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked memory.md, draft.md and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "best-ai-agent": {
+    "inline": {},
+    "title": "Best AI Agent: How to Pick One for Your Own Weekly Jobs",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/best-ai-agent/hero.png",
+      "alt": "Title card on white. Ink text reads Best AI agent and Start from your jobs, not from a ranking with two small chips reading Five weekly jobs and Pick sheet, beside a sky sheet marked jobs.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked pick-sheet.md, check-notes.md and changes.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 2), shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
