@@ -7691,5 +7691,115 @@
       "prompt": "Title card: the hero scene in assets/media/lm-studio-chat-with-pdf/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "ai-for-small-business": {
+    "inline": {},
+    "title": "AI for small business: turn a client email into a quote",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-small-business/hero.png",
+      "alt": "Title card on white. Ink text reads AI for small business and Hand over the retyping, keep the judgement. with two small chips reading Client email thread and Dated to do list, beside a sky sheet marked thread.txt and a yellow arrow pointing to three cards in mint, lilac and yellow marked quote.md, tasks.md and review.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-startups": {
+    "inline": {},
+    "title": "AI for Startups: Turn Your Deal Sheet Into a Monday Memo",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-startups/hero.png",
+      "alt": "Title card on white. Ink text reads AI for startups and The agent drafts; a person decides. with two small chips reading Pipeline by stage and Deals at risk, beside a sky sheet marked deals.csv and a yellow arrow pointing to three cards in mint, lilac and yellow marked Monday memo, Next actions and Questions.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-virtual-assistant": {
+    "inline": {},
+    "title": "AI Virtual Assistant: A Morning Email Brief for Solo Owners",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-virtual-assistant/hero.png",
+      "alt": "Title card on white. Ink text reads AI virtual assistant and So it drafts, and you send. with two small chips reading Brief Writer and Brief Checker, beside a sky sheet marked saved emails and a yellow arrow pointing to three cards in mint, lilac and yellow marked Reply today, drafts.md and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-sdr": {
+    "inline": {},
+    "title": "AI SDR for Founders: Account Notes and First Emails From a List",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-sdr/hero.png",
+      "alt": "Title card on white. Ink text reads AI SDR and A person decides what gets sent. with two small chips reading Account notes and Email drafts, beside a sky sheet marked accounts.csv and a yellow arrow pointing to three cards in mint, lilac and yellow marked accounts.md, emails.md and review.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-bookkeeper": {
+    "inline": {},
+    "title": "AI Bookkeeper for Founders: Bank Export to Accountant Questions",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-bookkeeper/hero.png",
+      "alt": "Title card on white. Ink text reads AI bookkeeper and Every row categorized or flagged. with two small chips reading Bank export and Confidence on every row, beside a sky sheet marked bank export and a yellow arrow pointing to three cards in mint, lilac and yellow marked categorized.csv, Month summary and check.md.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-market-research": {
+    "inline": {},
+    "title": "AI Market Research: A Sourced Competitor Brief, Checked by Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-market-research/hero.png",
+      "alt": "Title card on white. Ink text reads AI market research and No link, no claim. with two small chips reading Every claim links and NOT BACKED, beside a sky sheet marked brief.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked sources.md, Open questions and Competitor table.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-chief-of-staff": {
+    "inline": {},
+    "title": "AI Chief of Staff: Draft Your Monthly Investor Update",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-chief-of-staff/hero.png",
+      "alt": "Title card on white. Ink text reads AI chief of staff and Monthly investor update and decisions log. with two small chips reading Investor update and Decisions log, beside a sky sheet marked weekly notes and a yellow arrow pointing to three cards in mint, lilac and yellow marked decisions.md, review.md and Investor update.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-consultants": {
+    "inline": {},
+    "title": "AI for Consultants: Turn Discovery Notes Into a Proposal",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-consultants/hero.png",
+      "alt": "Title card on white. Ink text reads AI for consultants and Discovery call notes into a proposal. with two small chips reading Proposal writer and Proposal checker, beside a sky sheet marked notes.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked proposal.md, questions.md and Open questions.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-real-estate-agents": {
+    "inline": {},
+    "title": "AI for Real Estate Agents: Listing, Open House and Follow Ups",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-real-estate-agents/hero.png",
+      "alt": "Title card on white. Ink text reads AI for real estate agents and Describe the house, not the buyer. with two small chips reading Listing Writer and Listing Reviewer, beside a sky sheet marked notes.md and a yellow arrow pointing to three cards in mint, lilac and yellow marked listing.md, review.md and Fair housing.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-for-ecommerce": {
+    "inline": {},
+    "title": "AI for Ecommerce: Product Pages and Replies for a Small Shop",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-for-ecommerce/hero.png",
+      "alt": "Title card on white. Ink text reads AI for ecommerce and You decide what goes live. with two small chips reading Shop Writer and Claims Checker, beside a sky sheet marked products.csv and a yellow arrow pointing to three cards in mint, lilac and yellow marked replies.csv, check.md and Product pages.",
+      "prompt": "Title card: code drawn by run/hero.py (ICP batch 1), shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

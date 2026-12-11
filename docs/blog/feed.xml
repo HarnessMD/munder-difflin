@@ -4,9 +4,89 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-05T00:00:00.000Z</updated>
+  <updated>2026-12-11T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
+    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
+    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
+  </entry>
+  <entry>
+    <title>AI Chief of Staff: Draft Your Monthly Investor Update</title>
+    <link href="https://munderdiffl.in/blog/ai-chief-of-staff/" />
+    <id>https://munderdiffl.in/blog/ai-chief-of-staff/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI chief of staff for founders: turn a month of notes, metrics and decisions into an investor update draft and a decisions log, with samples.</summary>
+  </entry>
+  <entry>
+    <title>AI for Consultants: Turn Discovery Notes Into a Proposal</title>
+    <link href="https://munderdiffl.in/blog/ai-for-consultants/" />
+    <id>https://munderdiffl.in/blog/ai-for-consultants/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for consultants, shown on one real task: turn messy discovery call notes into a proposal draft with scope, phases, fee placeholders and open questions.</summary>
+  </entry>
+  <entry>
+    <title>AI for Ecommerce: Product Pages and Replies for a Small Shop</title>
+    <link href="https://munderdiffl.in/blog/ai-for-ecommerce/" />
+    <id>https://munderdiffl.in/blog/ai-for-ecommerce/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for ecommerce on one real task: turn a product spreadsheet into product page copy and a reply sheet for buyer questions, then check every claim.</summary>
+  </entry>
+  <entry>
+    <title>AI for Real Estate Agents: Listing, Open House and Follow Ups</title>
+    <link href="https://munderdiffl.in/blog/ai-for-real-estate-agents/" />
+    <id>https://munderdiffl.in/blog/ai-for-real-estate-agents/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for real estate agents, shown on one real task: turn your listing and visitor notes into a listing, an open house email and follow ups you check.</summary>
+  </entry>
+  <entry>
+    <title>AI for small business: turn a client email into a quote</title>
+    <link href="https://munderdiffl.in/blog/ai-for-small-business/" />
+    <id>https://munderdiffl.in/blog/ai-for-small-business/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for small business, taught with one weekly task: turn a client email thread into a quote, a follow up email and a dated to do list.</summary>
+  </entry>
+  <entry>
+    <title>AI for Startups: Turn Your Deal Sheet Into a Monday Memo</title>
+    <link href="https://munderdiffl.in/blog/ai-for-startups/" />
+    <id>https://munderdiffl.in/blog/ai-for-startups/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
+  </entry>
+  <entry>
+    <title>AI Market Research: A Sourced Competitor Brief, Checked by Agents</title>
+    <link href="https://munderdiffl.in/blog/ai-market-research/" />
+    <id>https://munderdiffl.in/blog/ai-market-research/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI market research for founders: one agent writes a competitor brief with a link for every claim, and a second agent checks each link before you use it.</summary>
+  </entry>
+  <entry>
+    <title>AI SDR for Founders: Account Notes and First Emails From a List</title>
+    <link href="https://munderdiffl.in/blog/ai-sdr/" />
+    <id>https://munderdiffl.in/blog/ai-sdr/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI SDR for founders who still sell: turn a list of target accounts into account notes and first touch email drafts that you check and send.</summary>
+  </entry>
+  <entry>
+    <title>AI Virtual Assistant: A Morning Email Brief for Solo Owners</title>
+    <link href="https://munderdiffl.in/blog/ai-virtual-assistant/" />
+    <id>https://munderdiffl.in/blog/ai-virtual-assistant/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI virtual assistant that reads the emails you saved overnight and writes a morning brief and three draft replies. Sample files included.</summary>
+  </entry>
   <entry>
     <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
     <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
@@ -406,85 +486,5 @@
     <published>2026-11-30T00:00:00.000Z</published>
     <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Magic Eraser in Google Photos removes a person or object from a photo with no subscription. The steps, the selection fixes and what your phone needs.</summary>
-  </entry>
-  <entry>
-    <title>What Is Gemini CLI? Google&#39;s Open Source Terminal Agent, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-gemini-cli/" />
-    <id>https://munderdiffl.in/blog/what-is-gemini-cli/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini CLI is Google&#39;s open source AI agent for the terminal, under Apache 2.0. Access now needs a Code Assist licence or a paid key. Checked 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Is Google Antigravity? The Agent App, IDE and CLI, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-google-antigravity/" />
-    <id>https://munderdiffl.in/blog/what-is-google-antigravity/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Google Antigravity is Google&#39;s agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Is Kiro? AWS&#39;s Agentic IDE, CLI and Plans, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-kiro/" />
-    <id>https://munderdiffl.in/blog/what-is-kiro/</id>
-    <published>2026-11-30T00:00:00.000Z</published>
-    <updated>2026-11-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Kiro is AWS&#39;s agentic engineering system: an IDE, CLI, web and mobile apps. Kiro Free is $0 a month with 50 credits. Plans checked 30 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Advent of Code 2026: Get Ready for Day 1 With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/advent-of-code-2026-prep/" />
-    <id>https://munderdiffl.in/blog/advent-of-code-2026-prep/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Advent of Code 2026 is live: it started Tuesday, 1 Dec at midnight EST (05:00 UTC). The AI rule, the copy rule, a .gitignore and a setup checklist to copy.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 29 Nov 2026: Claude Code Task Framing, GGUF Malware and Knuth&#39;s Moratorium</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-29/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-29/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 28 to 29 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>How to remove a photo background free with BgSub, in your browser</title>
-    <link href="https://munderdiffl.in/blog/bgsub-remove-background/" />
-    <id>https://munderdiffl.in/blog/bgsub-remove-background/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>BgSub is a website that removes a photo&#39;s background in your browser, free by its own FAQ. The steps, the edge fixes, the limits and what to decline.</summary>
-  </entry>
-  <entry>
-    <title>How to run a free AI chat offline on your laptop with Jan</title>
-    <link href="https://munderdiffl.in/blog/jan-ai-offline-chat/" />
-    <id>https://munderdiffl.in/blog/jan-ai-offline-chat/</id>
-    <published>2026-11-29T00:00:00.000Z</published>
-    <updated>2026-11-29T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Jan is a free, open source app that runs an AI chat on your own computer. What you need, the steps, how to pick a model, the limits and the fixes.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 28 Nov 2026: Convex Skills Issue, DeepCrossAttention and Kimi for Science</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-11-28/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-11-28/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 27 to 28 Nov 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Agent Skill Security: How to Check a Skill Before You Install It</title>
-    <link href="https://munderdiffl.in/blog/check-agent-skill-before-install/" />
-    <id>https://munderdiffl.in/blog/check-agent-skill-before-install/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.</summary>
-  </entry>
-  <entry>
-    <title>GGUF Malware: How to Check a Model Before You Run It</title>
-    <link href="https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/" />
-    <id>https://munderdiffl.in/blog/check-gguf-model-before-you-run-it/</id>
-    <published>2026-11-28T00:00:00.000Z</published>
-    <updated>2026-11-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Spot GGUF malware before it runs: read the chat template, scan for bytes after the last tensor, use the original publisher, run no command it prints.</summary>
   </entry>
 </feed>
