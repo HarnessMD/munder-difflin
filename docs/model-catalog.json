@@ -138,6 +138,7 @@
       { "id": "xai/grok-4.7", "label": "Grok 4.7 (xAI)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "xai/grok-4.6", "label": "Grok 4.6 (xAI)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "xai/grok-4.5", "label": "Grok 4.5 (xAI)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "minimax/MiniMax-M4", "label": "MiniMax M4 (MiniMax)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "local/llama3", "label": "Local · OpenAI-compatible (set base-URL)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "github-copilot/claude-fable-5.2", "label": "Claude Fable 5.2 (GitHub Copilot)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "github-copilot/claude-fable-5.1", "label": "Claude Fable 5.1 (GitHub Copilot)", "minAppVersion": null, "maxAppVersion": null },
