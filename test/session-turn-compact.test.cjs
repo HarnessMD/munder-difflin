@@ -66,7 +66,30 @@ test('sessionTurnRead returns open for a real prompt sent after compaction compl
   assert.equal(sessionTurnRead(file, since), 'open');
 });
 
-test('turnMark classes compact_boundary as end', () => {
-  const mark = turnMark(JSON.stringify({ type: 'system', subtype: 'compact_boundary' }));
+test('turnMark classes a manual compact_boundary as end', () => {
+  const mark = turnMark(JSON.stringify({ type: 'system', subtype: 'compact_boundary', compactMetadata: { trigger: 'manual' } }));
   assert.deepEqual(mark, { kind: 'end' });
+});
+
+// Claude Code also writes compact_boundary when it auto-compacts in the middle of a turn, and the agent then goes
+// on calling tools. That boundary must not read as the turn's end, or a queued send is typed into a busy seat.
+test('sessionTurnRead stays open after an auto-compact in the middle of a running turn', (t) => {
+  const since = Date.parse('2026-12-12T00:00:00.000Z');
+  const { dir, file } = writeTranscript([
+    { type: 'user', message: { role: 'user', content: 'Refactor the queue module' }, timestamp: '2026-12-12T00:01:00.000Z' },
+    { type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 't1', name: 'Read', input: {} }], stop_reason: 'tool_use' }, timestamp: '2026-12-12T00:01:05.000Z' },
+    { type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't1', content: '...' }] }, timestamp: '2026-12-12T00:01:06.000Z' },
+    { type: 'system', subtype: 'compact_boundary', compactMetadata: { trigger: 'auto', preTokens: 180000 }, timestamp: '2026-12-12T00:01:30.000Z' },
+    { type: 'user', isCompactSummary: true, message: { role: 'user', content: 'Summary of conversation...' }, timestamp: '2026-12-12T00:01:30.100Z' },
+    { type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 't2', name: 'Edit', input: {} }], stop_reason: 'tool_use' }, timestamp: '2026-12-12T00:01:40.000Z' },
+    { type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't2', content: 'ok' }] }, timestamp: '2026-12-12T00:01:41.000Z' },
+  ]);
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  assert.equal(sessionTurnRead(file, since), 'open');
+});
+
+test('turnMark classes an auto compact_boundary as neither prompt nor end', () => {
+  assert.equal(turnMark(JSON.stringify({ type: 'system', subtype: 'compact_boundary', compactMetadata: { trigger: 'auto' } })), null);
+  assert.equal(turnMark(JSON.stringify({ type: 'system', subtype: 'compact_boundary' })), null);
 });
