@@ -25,12 +25,17 @@ import {
   promptOnScreen,
   promptTail,
   submitEncodingFor,
+  submitKeyName,
   submitStillPending,
+  submitTextEndsBox,
   terminalReadyToReceive,
   typeAndSubmit,
+  withSubmitKeyPolicy,
+  type SubmitEncoding,
   type SubmitIo,
   type SubmitResult
 } from '../shared/providerAutomation';
+import { faultKind, NO_KEY_REPLACEMENTS, submitKeyPolicyLogEntry, type SubmitKeyPolicy } from '../shared/consoleInput';
 import type { HookProofRecord } from './hookProof';
 import { codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
 import { wakeIds } from '../shared/hiveNudge';
@@ -89,6 +94,9 @@ export interface PtySubmitDeps {
   /** Codex agents here run a launch prompt as their first turn (hive.ts gives each one) and fire SessionStart only
    *  with it: a queued send or a wake waits for that turn's Stop (codexLaunchOpen). Unset, Codex is typed into as before. */
   codexLaunchTurn?: boolean;
+  /** The submit key policy (shared/consoleInput.ts), read and logged once at the first delivery. Unset or throwing:
+   *  no key is replaced. */
+  submitKeyPolicy?: () => SubmitKeyPolicy;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -129,6 +137,17 @@ export const CODEX_HOLD_ALERT_MS = 5 * 60_000;
  *  start, then it is typed as before: a Codex with no launch prompt, or whose hooks do not reach us, would wait for good. */
 export const CODEX_LAUNCH_WAIT_MS = 120_000;
 
+/** The submit key fields of a `pty-submit` line, by key name, never bytes. Without a replacement or a retry key, `key` only. */
+export function submitKeyLogFields(encoding: SubmitEncoding, result: SubmitResult): Record<string, unknown> {
+  return {
+    key: submitKeyName(encoding.key),
+    ...(encoding.replacedKey !== undefined ? { replaced: submitKeyName(encoding.replacedKey) } : {}),
+    ...(encoding.retryKey !== undefined ? { retryKey: submitKeyName(encoding.retryKey) } : {}),
+    ...(result.firstPressGate !== undefined ? { firstPressGate: result.firstPressGate, gateMs: result.gateMs ?? null } : {}),
+    ...(result.provedBy !== undefined ? { provedBy: result.provedBy } : {})
+  };
+}
+
 export class PtySubmitter {
   private chains = new Map<string, Promise<unknown>>();
   private readyPids = new Map<string, number>();
@@ -138,7 +157,8 @@ export class PtySubmitter {
   private typedAts = new Map<string, number>();
   /** Per terminal, the last text that ended with no proof, while it may still sit in the box (R7). `withdrawn`: its
    *  row was crossed out, so it never gets an Enter; the next send still waits while it is in the box. */
-  private unproved = new Map<string, { pid: number; text: string; key: string; typedAt: number; pressed: boolean; withdrawn?: boolean }>();
+  /** `retry`: its key is the retry key, pressed only on a box that ends with the text. */
+  private unproved = new Map<string, { pid: number; text: string; key: string; retry?: boolean; typedAt: number; pressed: boolean; withdrawn?: boolean }>();
   /** The queued messages main has been handed and has not finished, by QueuedMessage.id. */
   private flying = new Map<string, PtySubmitRequest>();
   /** Those whose row was crossed out while main had them: never typed from then on, and never pressed. */
@@ -161,6 +181,12 @@ export class PtySubmitter {
   /** Codex terminals whose screen is not the prompt: why, since when, and in
    *  which process (a restart under the same id starts afresh). */
   private codexHeld = new Map<string, { reason: string; since: number; alerted: boolean; pid: number | null }>();
+  /** The submit key policy, read at the first delivery: undefined until then, null when there is none. */
+  private keyPolicy: SubmitKeyPolicy | null | undefined;
+  /** Why reading the policy threw, by kind only; null when it did not. */
+  private policyError: string | null = null;
+  /** The policy's one log line is written. */
+  private policyLogged = false;
   private now: () => number;
   private sleep: (ms: number) => Promise<void>;
 
@@ -256,7 +282,23 @@ export class PtySubmitter {
     return repeat;
   }
 
+  /** The policy, read once and logged once. A read that throws replaces nothing; a log that throws is retried. */
+  private submitKeyPolicy(): SubmitKeyPolicy | null {
+    if (this.keyPolicy === undefined) {
+      try { this.keyPolicy = this.deps.submitKeyPolicy?.() ?? null; }
+      catch (e) { this.keyPolicy = null; this.policyError = faultKind(e); }
+    }
+    if (!this.policyLogged && (this.keyPolicy || this.policyError !== null)) {
+      try {
+        this.deps.log(this.keyPolicy ? submitKeyPolicyLogEntry(this.keyPolicy) : { kind: 'submit-key-policy', replaces: [], error: this.policyError });
+        this.policyLogged = true;
+      } catch { /* the hive cannot take a line yet */ }
+    }
+    return this.keyPolicy;
+  }
+
   private async run(req: PtySubmitRequest): Promise<SubmitResult> {
+    const keyPolicy = this.submitKeyPolicy();
     // Crossed out while it waited on this terminal's chain.
     if (this.isWithdrawn(req)) return this.withdrawnEnd(req);
     const originalText = req.text;
@@ -286,7 +328,15 @@ export class PtySubmitter {
     if (!info) throw new Error(`pty gone: ${req.ptyId}`);
     const grid = { cols: info.cols, rows: info.rows };
     const version = req.provider === 'claude' ? await this.deps.claudeVersion(req.ptyId).catch(() => null) : null;
-    const encoding = submitEncodingFor(req.provider, req.text, version);
+    const encoding = withSubmitKeyPolicy(
+      submitEncodingFor(req.provider, req.text, version),
+      keyPolicy?.replaceDropped ?? NO_KEY_REPLACEMENTS,
+      keyPolicy?.retryWith ?? NO_KEY_REPLACEMENTS
+    );
+    // The key a later press on this text uses (R7's one Enter before the next send): never the first press, so the
+    // retry key where the encoding has one.
+    const laterKey = encoding.retryKey ?? encoding.key;
+    const laterRetry = encoding.retryKey !== undefined;
     const idle = req.idle !== false;
     const proof = this.deps.proof;
     const agentId = req.agentId;
@@ -411,11 +461,11 @@ export class PtySubmitter {
     // the box. Unless the CLI took it before the cross reached here: then it went, and the outcome says so.
     if (this.isWithdrawn(req) && result.outcome !== 'submitted') {
       const left = began || req.pressOnly === true;
-      if (left) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: encoding.key, typedAt: this.now() - result.ms, pressed: false, withdrawn: true });
+      if (left) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: laterKey, retry: laterRetry, typedAt: this.now() - result.ms, pressed: false, withdrawn: true });
       return this.withdrawnEnd(req, { presses: result.presses, ms: result.ms, left });
     }
     if (!req.pressOnly && result.outcome !== 'held') {
-      if (req.ref) this.lastTyped.set(req.ptyId, { ref: req.ref, pid: info.pid, text: req.text, key: encoding.key, typedAt: this.now() - result.ms, outcome: result.outcome });
+      if (req.ref) this.lastTyped.set(req.ptyId, { ref: req.ref, pid: info.pid, text: req.text, key: laterKey, typedAt: this.now() - result.ms, outcome: result.outcome });
       else this.lastTyped.delete(req.ptyId);
     } else if (req.pressOnly && req.ref && this.lastTyped.get(req.ptyId)?.ref === req.ref) {
       this.lastTyped.get(req.ptyId)!.outcome = result.outcome;
@@ -423,7 +473,7 @@ export class PtySubmitter {
     if (!req.pressOnly && result.outcome !== 'held') {
       this.typedPids.set(req.ptyId, info.pid);
       this.typedAts.set(req.ptyId, this.now() - result.ms);
-      if (result.outcome === 'unconfirmed' && !encoding.slash) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: encoding.key, typedAt: this.now() - result.ms, pressed: false });
+      if (result.outcome === 'unconfirmed' && !encoding.slash) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: laterKey, retry: laterRetry, typedAt: this.now() - result.ms, pressed: false });
       else this.unproved.delete(req.ptyId);
     }
     // Never the text, never the tail. A draft or a hold is retried on every
@@ -440,7 +490,7 @@ export class PtySubmitter {
       chars: req.text.length,
       bracketed: encoding.bracketed,
       pastes: encoding.pastes,
-      key: encoding.key === '\r' ? 'cr' : 'csi-u',
+      ...submitKeyLogFields(encoding, result),
       slash: encoding.slash,
       pressOnly: req.pressOnly === true,
       idle,
@@ -511,6 +561,8 @@ export class PtySubmitter {
     if (raw !== null && inputBoxEmpty(raw)) { this.unproved.delete(req.ptyId); return true; }
     // Something else in the box, or a box that cannot be read: held. Ours gets its one Enter below.
     if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return false;
+    // A retry key only on a box that ends with the text: more after it (a dropped key turned into `[13u`) would go too.
+    if (left.retry && seen?.lines && submitTextEndsBox(seen.lines, left.text) !== true) return false;
     // Crossed out: never pressed; the next send waits until the person clears it or the CLI takes it.
     if (left.pressed || left.withdrawn || this.deps.inputHeld?.(req.agentId)) return false;
     const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
