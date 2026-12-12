@@ -20,7 +20,11 @@ export function turnMark(line: string): TurnMark | null {
   let e: Record<string, unknown> & { message?: { content?: unknown; stop_reason?: unknown } };
   try { e = JSON.parse(line); } catch { return null; }
   if (!e || typeof e !== 'object' || e.isSidechain === true) return null;
-  if (e.type === 'system') return e.subtype === 'turn_duration' || e.subtype === 'stop_hook_summary' ? { kind: 'end' } : null;
+  if (e.type === 'system') {
+    return e.subtype === 'turn_duration' || e.subtype === 'stop_hook_summary' || e.subtype === 'compact_boundary'
+      ? { kind: 'end' }
+      : null;
+  }
   if (e.type === 'assistant') {
     // The last reply of a turn carries its stop reason; one that calls a tool goes on.
     if (e.isApiErrorMessage === true) return { kind: 'end' };
