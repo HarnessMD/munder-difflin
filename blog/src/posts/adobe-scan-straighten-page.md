@@ -108,7 +108,7 @@ Most poor scans come from light, distance or a page the camera could not see.
 * A dark patch covers the text. Move the lamp or your hand. Shadow removal is the paid Magic eraser.
 * The words look soft. Use the brightness and contrast controls before saving.
 
-Also on this blog: [Translate a menu offline with the Google Translate camera](/blog/google-translate-camera-offline/) and [How to clean up a noisy recording free with Adobe Enhance Speech](/blog/adobe-enhance-speech-free/). There is also [How to turn a rough sketch into a picture with Image Wand in Notes](/blog/image-wand-apple-notes/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
+Also on this blog: [Translate a menu offline with the Google Translate camera](/blog/google-translate-camera-offline/) and [How to clean up a noisy recording free with Adobe Enhance Speech](/blog/adobe-enhance-speech-free/). There is also [How to turn a rough sketch into a picture with Image Wand in Notes](/blog/image-wand-apple-notes/). For photos on a PC, see [How to blur a photo background on Windows with Microsoft Photos](/blog/blur-photo-background-windows/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
 
 ## Sources
 
