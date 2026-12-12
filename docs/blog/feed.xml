@@ -16,6 +16,30 @@
     <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
   </entry>
   <entry>
+    <title>Crush 1.0: Real Terminals, New Compaction and Upgrade Notes</title>
+    <link href="https://munderdiffl.in/blog/crush-1-0/" />
+    <id>https://munderdiffl.in/blog/crush-1-0/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Gemini Transcribe 1: Google&#39;s New Speech to Text Model (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gemini-transcribe-1/" />
+    <id>https://munderdiffl.in/blog/gemini-transcribe-1/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gpt-6-3-astra/" />
+    <id>https://munderdiffl.in/blog/gpt-6-3-astra/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
     <link href="https://munderdiffl.in/blog/a2a-protocol/" />
     <id>https://munderdiffl.in/blog/a2a-protocol/</id>
@@ -462,29 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>Munder Difflin webhooks give any app one permanent address that starts work in your office. Set one up, connect GitHub or Zapier, and test it.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 2 Dec 2026: Amazon Ergo and Claude Managed Agents</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-02/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-02/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 1 to 2 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Connect Your AI to Your Munder Difflin Office With MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Claude, ChatGPT, Grok or Gemini to your Munder Difflin office with one MCP address: where to add it, which plan you need, and who answers.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Munder Difflin to ChatGPT With MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</summary>
   </entry>
 </feed>
