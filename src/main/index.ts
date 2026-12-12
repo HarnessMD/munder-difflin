@@ -942,7 +942,7 @@ hive.setUsageLimits(() => usageLimits.read());
  *  itself prints no word the outcome reads). Any other hook only ends the reading, as before. */
 function loginPastOnHook(agentId: string | undefined, event?: string): true {
   const working = typeof event === 'string' && WORK_EVENTS.has(event);
-  if (agentId) for (const [pty, a] of ptyToAgent) if (a === agentId) { if (working) loginWatcher.agentWorking(pty); else loginWatcher.pastLogin(pty); }
+  if (agentId) for (const [pty, a] of ptyToAgent) if (a === agentId) { if (working) loginWatcher.agentWorking(pty, event); else loginWatcher.pastLogin(pty); }
   return true;
 }
 // 0.5.6: a Codex agent's conversation file past 100 MB is cleared at its next

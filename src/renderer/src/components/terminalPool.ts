@@ -46,7 +46,7 @@ import { sanitizeTerminalSelection } from './terminalSelection';
 import { terminalKeySequence } from './terminalKeys';
 import type { CliMissingState } from '@shared/cliMissing';
 import type { CliSetupState } from '@shared/cliSetup';
-import type { LoginPrompt } from '@shared/cliLogin';
+import { RESUME_INPUT, type LoginPrompt } from '@shared/cliLogin';
 import i18n from '@/i18n';
 import { showToast } from './toast';
 import { coveredAboveIde, ideChordOpens } from '../ide/ideShortcutRules';
@@ -314,10 +314,19 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   // I2 part 2: the CLI printed its sign in prompt, or the sign in ended. The
   // modal is drawn by the view; a success says so in a toast and the terminal
   // is the CLI's again.
+  // A sign in that expired mid session asks for a new one through the queue
+  // (its single writer, docs/message-queue.md); once signed in, the queue
+  // types the resume input, so the agent goes on where it stopped.
   entry.unsub.push(window.cth.onPtyLogin(ptyId, (e) => {
     if ('prompt' in e) { setLogin(entry, e.prompt); return; }
+    if ('expired' in e) {
+      showToast(i18n.t('terminal.cliLogin.expired'), { tone: 'bad' });
+      if (e.expired.relogin) enqueueForPty(ptyId, e.expired.relogin);
+      return;
+    }
     setLogin(entry, null);
     if (e.done.outcome === 'success') showToast(i18n.t('terminal.cliLogin.signedIn'));
+    if (e.done.outcome === 'success' && e.done.resume) enqueueForPty(ptyId, RESUME_INPUT);
   }));
 
   // ── Copy / paste ──────────────────────────────────────────────────────────
@@ -1303,16 +1312,24 @@ async function existsWhole(abs: string): Promise<boolean> {
 // pure automation helpers that share this file's import graph.
 interface MdStoreShape {
   getState: () => {
-    agents: Array<{ ptyId?: string; cwd: string }>;
+    agents: Array<{ id: string; ptyId?: string; cwd: string }>;
     ideOpen: boolean;
     ideProjectRoot?: string | null;
     openFileInIde: (absPath: string, location?: { line: number; column: number }, root?: string) => void;
+    enqueueMessage: (agentId: string, text: string, meta?: { front?: boolean }) => void;
   };
 }
 let storeApi: MdStoreShape | null = null;
 void import('@/store/store')
   .then((m) => { storeApi = (m as unknown as { useStore: MdStoreShape }).useStore; })
   .catch(() => { /* store unavailable (tests) — link provider stays inert */ });
+/** Queue input for the agent on this pty, ahead of anything waiting: the sign
+ *  in (and the resume after it) unblocks every later message. */
+function enqueueForPty(ptyId: string, text: string): void {
+  const s = storeApi?.getState();
+  const agentId = s?.agents.find((a) => a.ptyId === ptyId)?.id;
+  if (s && agentId) s.enqueueMessage(agentId, text, { front: true });
+}
 /** Failure is visible, but never falls back to launching a file or remote URI. */
 function pathLinkFailed(): void { showToast(i18n.t('terminal.pathLinkFailed'), { tone: 'bad' }); }
 
