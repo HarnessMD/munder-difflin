@@ -38,12 +38,35 @@ export interface LoginPrompt {
   recipe: 'provider' | 'generic';
 }
 
-export interface LoginOutcome { outcome: 'success' | 'failure'; line: string }
+export interface LoginOutcome {
+  outcome: 'success' | 'failure';
+  line: string;
+  /** A sign in that followed an expired one mid session: the agent was stopped at its prompt, so the terminal
+   *  queues the resume input for it once it is signed in again. */
+  resume?: boolean;
+}
+
+/** A CLI said mid session that its sign in ran out, and then waited. `relogin` is what to type at its prompt to
+ *  sign in again (RELOGIN_COMMAND), when the CLI has such a command. */
+export interface LoginExpired { line: string; relogin?: string }
 
 /** What main sends the terminal over `pty:login:<id>`. */
 export type LoginEvent =
   | { prompt: LoginPrompt }
-  | { done: LoginOutcome };
+  | { done: LoginOutcome }
+  | { expired: LoginExpired };
+
+/** What a CLI takes at its own prompt to sign in again without a restart, where it has one. Claude Code and
+ *  Copilot CLI both take `/login` in session. A provider not listed gets no input typed for it: the sign in reading
+ *  is armed again and the person is told, and the CLI's own words in its terminal say what to do. */
+export const RELOGIN_COMMAND: Partial<Record<AgentProvider, string>> = {
+  claude: '/login',
+  copilot: '/login'
+};
+
+/** What the terminal queues once a sign in after an expired one succeeds, so the agent carries on with the work it
+ *  was stopped in. Plain words every engine reads as a prompt. */
+export const RESUME_INPUT = 'continue';
 
 const ESC = String.fromCharCode(27);
 const BEL = String.fromCharCode(7);

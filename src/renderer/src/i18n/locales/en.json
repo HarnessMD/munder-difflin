@@ -2393,6 +2393,7 @@
       "useTerminal": "Use the terminal instead",
       "refused": "Nothing happened: {{error}}.",
       "signedIn": "Signed in. The agent is running.",
+      "expired": "The agent's sign in expired. Sign in again; it goes on where it stopped.",
       "copyLink": "Copy link",
       "linkCopied": "Link copied",
       "linkFromTerminal": "This link came from the terminal, not from the app. Open it only if you know it.",

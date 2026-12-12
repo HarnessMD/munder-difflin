@@ -2393,6 +2393,7 @@
       "useTerminal": "Utiliser plutôt le terminal",
       "refused": "Rien ne s'est passé : {{error}}.",
       "signedIn": "Connecté. L'agent tourne.",
+      "expired": "La connexion de l'agent a expiré. Reconnecte-toi ; il reprendra là où il s'est arrêté.",
       "copyLink": "Copier le lien",
       "linkCopied": "Lien copié",
       "linkFromTerminal": "Ce lien vient du terminal, pas de l'application. Ouvrez-le seulement si vous le connaissez.",

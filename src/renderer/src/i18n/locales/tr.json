@@ -2393,6 +2393,7 @@
       "useTerminal": "Bunun yerine terminali kullan",
       "refused": "Hiçbir şey olmadı: {{error}}.",
       "signedIn": "Giriş yapıldı. Ajan çalışıyor.",
+      "expired": "Ajanın oturumu sona erdi. Yeniden giriş yap; kaldığı yerden devam eder.",
       "copyLink": "Bağlantıyı kopyala",
       "linkCopied": "Bağlantı kopyalandı",
       "linkFromTerminal": "Bu bağlantı uygulamadan değil, terminalden geldi. Yalnızca tanıyorsanız açın.",

@@ -2393,6 +2393,7 @@
       "useTerminal": "改用终端",
       "refused": "什么都没有发生：{{error}}。",
       "signedIn": "已登录。代理正在运行。",
+      "expired": "代理的登录已过期。请重新登录，它会从停下的地方继续。",
       "copyLink": "复制链接",
       "linkCopied": "链接已复制",
       "linkFromTerminal": "此链接来自终端，而非本应用。只有在确认无误时才打开它。",
