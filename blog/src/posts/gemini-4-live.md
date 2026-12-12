@@ -91,6 +91,8 @@ Developers can build voice agents, live translators and assistants that watch a 
 
 Our view: 0.39 seconds is Google's own figure, so time your own calls before you promise it to users.
 
+For Google's new image model, see [Nano Banana 3: Price, API and Where to Use It (Dec 2026)](/blog/nano-banana-3/).
+
 Related: [Gemini 4 Neon](/blog/gemini-4-neon/), the [Munder Difflin install guide](/blog/how-to-install-and-use-munder-difflin/), [what is Gemini CLI](/blog/what-is-gemini-cli/) and the [blog](/blog/).
 
 <link rel="stylesheet" href="/blog/assets/media/gemini-4-live/motion.css"><script defer src="/blog/assets/media/gemini-4-live/motion.js"></script>

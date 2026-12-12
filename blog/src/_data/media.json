@@ -7691,5 +7691,71 @@
       "prompt": "Title card: the hero scene in assets/media/lm-studio-chat-with-pdf/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "nano-banana-3": {
+    "inline": {},
+    "title": "Nano Banana 3: Price, API and Where to Use It (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/nano-banana-3/hero.png",
+      "alt": "Title card on a soft white background: the title Nano Banana 3: Price, API and Where to Use It (Dec 2026), the line Google's new image model for precise edits, two chips reading $0.0336 per 1K image and Up to 8K output, and a small yellow paintbox.",
+      "prompt": "Title card: the hero scene in assets/media/nano-banana-3/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "google-anneal": {
+    "inline": {},
+    "title": "What Is Google Anneal? Rust Formal Verification in Lean 4",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/google-anneal/hero.png",
+      "alt": "Title card on a soft white background: the title What Is Google Anneal? Rust Formal Verification in Lean 4, the line Alpha, Stage 0, a chip reading Bundled Lean v4.35.0, and a small yellow keyring.",
+      "prompt": "Title card: the hero scene in assets/media/google-anneal/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "openrouter-state-of-ai-2026": {
+    "inline": {},
+    "title": "OpenRouter State of AI 2026: Key Numbers and Top Models",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/openrouter-state-of-ai-2026/hero.png",
+      "alt": "Title card on a soft white background: the title OpenRouter State of AI 2026: Key Numbers and Top Models, the line Tokens rose 25 times to 3.13 quadrillion, a chip reading agents 79% of tokens, and a small yellow abacus.",
+      "prompt": "Title card: the hero scene in assets/media/openrouter-state-of-ai-2026/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "agent-tools-today-2026-12-10": {
+    "inline": {},
+    "title": "Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-10/hero.png",
+      "alt": "Title card on a soft white background: the words Agent Tools Today, 10 Dec 2026 on two lines, the line Nano Banana 3, Anneal, State of AI, and a small yellow compass.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-10/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "live-text-iphone-copy-text-from-photo": {
+    "inline": {},
+    "title": "How to copy text from a photo on iPhone with Live Text",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/live-text-iphone-copy-text-from-photo/hero.png",
+      "alt": "Title card on a soft white background: the title Copy text from a photo on iPhone, the line Live Text, in Photos and Camera, two chips reading iPhone XS, iPhone XR, or later and iOS 15 or later, and a small yellow highlighter.",
+      "prompt": "Title card: the hero scene in assets/media/live-text-iphone-copy-text-from-photo/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "blur-photo-background-windows": {
+    "inline": {},
+    "title": "How to blur a photo background on Windows with Microsoft Photos",
+    "category": "ai-tools",
+    "hero": {
+      "file": "assets/media/blur-photo-background-windows/hero.png",
+      "alt": "Title card on a soft white background: the title How to blur a photo background on Windows with Microsoft Photos, the line Blur, remove, or replace a photo background, two chips reading AI models that run on your device and no usage limit, and a small yellow picture frame.",
+      "prompt": "Title card: the hero scene in assets/media/blur-photo-background-windows/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
