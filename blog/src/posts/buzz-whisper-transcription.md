@@ -105,7 +105,7 @@ Start with a smaller model, then check the model download.
 * The computer has no internet. Download the models on another computer, then copy the models folder across. The "Show file location" button opens that folder.
 * It still crashes on a very old computer. "Buzz needs AVX2 support in your CPU, very old computers are not supported."
 
-Also on this blog: [How to talk instead of typing with Handy, free speech to text](/blog/handy-speech-to-text/) and [How to ask AI a private question with Duck.ai, free, no account](/blog/duck-ai-private-chat/). More guides are under [AI tools](/blog/topics/ai-tools/).
+Also on this blog: [How to talk instead of typing with Handy, free speech to text](/blog/handy-speech-to-text/) and [How to ask AI a private question with Duck.ai, free, no account](/blog/duck-ai-private-chat/). More guides are under [AI tools](/blog/topics/ai-tools/). For a cloud model, see [Gemini Transcribe 1: Google's New Speech to Text Model (Dec 2026)](/blog/gemini-transcribe-1/).
 
 ## Sources
 

@@ -104,6 +104,8 @@ Codex gives Astra a default context of 272,000 tokens and Sol 500,000. To go fur
 
 The page names a minimum CLI version only for GPT-6.1 Terra (0.159.0), and the newest stable [Codex release](https://github.com/openai/codex/releases) on 18 Nov 2026, 0.169.0 from 13 Nov, does not mention GPT-6.2. Our view: if `/model` does not list them, update the CLI first.
 
+OpenAI has since released a successor: see [GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)](/blog/gpt-6-3-astra/).
+
 ## Which one should you pick?
 
 Use Sol by default and Astra for the hardest jobs, which is how OpenAI's Codex models page splits them on 18 Nov 2026:

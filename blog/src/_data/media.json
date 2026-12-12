@@ -8032,5 +8032,38 @@
       "prompt": "Title card: the hero scene in assets/media/blur-photo-background-windows/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "gpt-6-3-astra": {
+    "inline": {},
+    "title": "GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gpt-6-3-astra/hero.png",
+      "alt": "Title card on a soft white card: GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026), the line OpenAI's new flagship model, a yellow chip reading $8 input and a sky blue chip reading $40 output, with a small yellow radio.",
+      "prompt": "Title card: the hero scene in assets/media/gpt-6-3-astra/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gemini-transcribe-1": {
+    "inline": {},
+    "title": "Gemini Transcribe 1: Google's New Speech to Text Model (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gemini-transcribe-1/hero.png",
+      "alt": "Title card on a soft white card: Gemini Transcribe 1: Google's New Speech to Text Model (Dec 2026), the line Google's new speech to text model for recordings, a yellow chip reading Up to 8 hours and a sky blue chip reading 1,000 custom terms, with a small sky blue cassette.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-transcribe-1/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "crush-1-0": {
+    "inline": {},
+    "title": "Crush 1.0: Real Terminals, New Compaction and Upgrade Notes",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/crush-1-0/hero.png",
+      "alt": "Title card on a soft white card: Crush 1.0: Real Terminals, New Compaction and Upgrade Notes, the line Charm's terminal coding agent, a yellow chip reading v1.0.0 and a sky blue chip reading 10 Dec 2026, with a small yellow toolbox.",
+      "prompt": "Title card: the hero scene in assets/media/crush-1-0/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
