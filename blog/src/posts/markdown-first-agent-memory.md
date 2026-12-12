@@ -137,6 +137,8 @@ and the next mining pass picks up the change. Try that with a vector store.
 
 ---
 
+To teach an agent a client's style rules once and see them followed the next week, read [AI Agent Memory: Teach an Agent a Client's Style Once](/blog/ai-agent-memory/).
+
 Munder Difflin gives every agent a plain `memory.md` plus
 [a shared semantic palace mined from it](https://munderdiffl.in/#how) — readable, diffable, and
 graceful when the index is gone. [Download Munder Difflin](https://munderdiffl.in/#install)
