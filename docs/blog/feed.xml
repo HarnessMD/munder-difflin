@@ -4,9 +4,17 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-11T00:00:00.000Z</updated>
+  <updated>2026-12-12T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Do 10x work with your current AI subscriptions.</title>
+    <link href="https://munderdiffl.in/blog/10x/" />
+    <id>https://munderdiffl.in/blog/10x/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
+  </entry>
   <entry>
     <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
     <link href="https://munderdiffl.in/blog/a2a-protocol/" />
@@ -478,13 +486,5 @@
     <published>2026-12-02T00:00:00.000Z</published>
     <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
     <summary>Connect Munder Difflin to ChatGPT on the web: add a custom MCP server under Plugins, sign in with your Munder Difflin account, and check which plans allow it.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Munder Difflin to Claude With MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-claude/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-claude/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</summary>
   </entry>
 </feed>
