@@ -494,12 +494,19 @@ export interface SubmitResult {
   /** Submitted with an encoding that has a retryKey: the key pressed last before proof was seen, by name ('csi-u',
    *  'cr'). Correlation only: a late hook for an earlier press can come after a later one. Unset with no press of ours. */
   provedBy?: string;
-  /** A press of the retry key, after one of the key, found our text still in the box: the key had not sent it by then
-   *  (submitKeyMemory.ts learns from this). Unset when no such press was written. */
+  /** A press of the retry key, after one of the key, found our text still in the box: the key had not sent it by then.
+   *  Unset when no such press was written. */
   retryOnText?: true;
-  /** A replaced key (replacedKey): a later press found our text still in the box, so the press before had not sent it
-   *  (submitKeyMemory.ts). Unset on an unread screen. */
+  /** A replaced key (replacedKey): a later press found our text still in the box, so the press before had not sent it.
+   *  Unset on an unread screen. */
   againOnText?: true;
+}
+
+/** A key press written, for SubmitPlan.onPress: which key, and whether the box last showed our text. */
+export interface PressFact {
+  slot: 'key' | 'retryKey';
+  /** null: the box was not read. */
+  pending: boolean | null;
 }
 
 /**
@@ -548,6 +555,8 @@ export interface SubmitPlan {
    *  typed again ('gone'). Any other text is not: it may be an instruction a
    *  person already sent, or cleared on purpose. */
   wake?: boolean;
+  /** Told of each press written (the key memory). Changes nothing in the send; a throw from it is dropped. */
+  onPress?: (fact: PressFact) => void;
 }
 
 /**
@@ -614,7 +623,7 @@ export const PROMPT_TAKEN_EVENTS: readonly string[] = ['UserPromptSubmit', 'PreI
 
 
 export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<SubmitResult> {
-  const { encoding: enc, text } = plan;
+  const { encoding: enc, text, onPress } = plan;
   const started = io.now();
   const tail = promptTail(text);
   const events = enc.slash ? commandProofEvents(text) : [];
@@ -696,12 +705,16 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     // Read before the write: lastPending is what the screen showed just before this press.
     const onText = keyPressed && enc.retryKey !== undefined && key === enc.retryKey && lastPending === true;
     const againOn = enc.replacedKey !== undefined && presses > 0 && lastPending === true;
+    const fact: PressFact = { slot: key === enc.key ? 'key' : 'retryKey', pending: lastPending };
     await io.write(key);
     lastKey = key;
     presses += 1;
     if (key === enc.key) keyPressed = true;
     if (onText) retryOnText = true;
     if (againOn) againOnText = true;
+    if (onPress) {
+      try { onPress(fact); } catch { /* the send goes on */ }
+    }
   };
 
   // First press gate: after the usual delay, wait until the screen shows the text (read through proof(), so the loop

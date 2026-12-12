@@ -31,6 +31,7 @@ import {
   terminalReadyToReceive,
   typeAndSubmit,
   withSubmitKeyPolicy,
+  type PressFact,
   type SubmitEncoding,
   type SubmitIo,
   type SubmitResult
@@ -38,9 +39,12 @@ import {
 import { faultKind, NO_KEY_REPLACEMENTS, submitKeyPolicyLogEntry, type SubmitKeyPolicy } from '../shared/consoleInput';
 import {
   NOTHING_LEARNED,
-  observeSubmitKey,
+  classifyKeyTrial,
+  keyTrialFor,
+  pressFactsComplete,
   submitKeyHostPrint,
   SubmitKeyMemory,
+  type KeyTrial,
   type LearnedReplacements,
   type SubmitKeyMemoryChange
 } from '../shared/submitKeyMemory';
@@ -507,7 +511,19 @@ export class PtySubmitter {
     // any text that ends as one (the renderer's idle nudge goes as 'queue').
     const ids = wakeIds(originalText);
     const wake = req.source === 'nudge' || ids.filed.length > 0 || ids.yours.length > 0;
-    const result = await typeAndSubmit(io, { text: req.text, encoding, idle, pressOnly: req.pressOnly, wake });
+    // What this send can teach the memory.
+    let trial: KeyTrial | null = null;
+    try {
+      trial = keyTrialFor(keyPolicy, encoding, learned.layer);
+    } catch (e) {
+      // The memory is a cache: the send goes on.
+      this.logKeyMemory(req, { change: 'failed', layer: 'all', reason: 'trial', error: faultKind(e) });
+    }
+    const facts: PressFact[] = [];
+    const result = await typeAndSubmit(io, {
+      text: req.text, encoding, idle, pressOnly: req.pressOnly, wake,
+      ...(trial ? { onPress: (fact: PressFact) => { facts.push(fact); } } : {})
+    });
     // Crossed out while main had it. Not typed (safeToType said so): it ends here. Typed before the cross, or
     // a press only pass on words already there: no Enter from here again, and the next send waits while they are in
     // the box. Unless the CLI took it before the cross reached here: then it went, and the outcome says so.
@@ -516,11 +532,12 @@ export class PtySubmitter {
       if (left) this.unproved.set(req.ptyId, { pid: info.pid, text: req.text, key: laterKey, retry: laterRetry, typedAt: this.now() - result.ms, pressed: false, withdrawn: true });
       return this.withdrawnEnd(req, { presses: result.presses, ms: result.ms, left });
     }
-    // What this send showed about its first key. Only where the policy learns: macOS, Linux, Windows 10's rule, off and
-    // on never reach the memory.
-    if (keyPolicy?.learn && (learned.layer !== null || policyEncoding.retryKey !== undefined)) {
+    // Learn only from a trial with a whole record of its presses.
+    if (trial && keyPolicy && !pressFactsComplete(facts, result.presses)) {
+      this.logKeyMemory(req, { change: 'failed', layer: 'all', reason: 'facts' });
+    } else if (trial && keyPolicy) {
       try {
-        const seen = observeSubmitKey(encoding, result, learned.layer !== null);
+        const seen = classifyKeyTrial(trial, facts, result);
         if (seen) {
           const changes = this.keyMemory.record(this.keyProcess(req, info.pid), submitKeyHostPrint(req.provider, version, keyPolicy.profile), seen);
           for (const change of changes) this.logKeyMemory(req, change);

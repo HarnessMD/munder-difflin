@@ -4,8 +4,8 @@
  * change forgets it.
  */
 import type { AgentProvider } from './agentProvider';
-import { faultKind, NO_KEY_REPLACEMENTS, type ConsoleHostKind, type ConsoleInputProfile } from './consoleInput';
-import { SUBMIT_KEY_NAMES, submitKeyName, type SubmitEncoding, type SubmitResult } from './providerAutomation';
+import { faultKind, NO_KEY_REPLACEMENTS, type ConsoleHostKind, type ConsoleInputProfile, type SubmitKeyPolicy } from './consoleInput';
+import { SUBMIT_KEY_NAMES, submitKeyName, type PressFact, type SubmitEncoding, type SubmitResult } from './providerAutomation';
 
 /** A key with its own log name in SUBMIT_KEY_NAMES. A new submit key is learned from only once it has one. */
 function namedSubmitKey(key: string): boolean {
@@ -137,30 +137,63 @@ export function submitKeyHostId(print: SubmitKeyHostPrint): string {
 }
 
 /**
- * What a finished send says about its first key, or null when it says nothing:
- *  - with learned keys (`learned`): a stuck send with a press written (every press refused says nothing: the key never
- *    went out), or a send whose gate timed out and whose later press found our text still in the box (againOnText):
- *    that Return may have become a newline in it. A gate that saw the text read, or an unread screen, says nothing;
- *  - with a retry key: dropped when a retry key press found our text still in the box after the first key, and the
- *    retry key is what proved it; taken when the first press of the key proved it. A press only pass, an unconfirmed
- *    or held send: nothing.
+ * What a send can teach, decided before it goes:
+ *  - probe: a send with a retry key;
+ *  - verify: a send with a learned key.
+ * Null where the policy does not learn, there is no retry key, or a key has no log name.
  */
-export function observeSubmitKey(encoding: SubmitEncoding, result: SubmitResult, learned: boolean): SubmitKeyObservation | null {
-  if (learned) {
-    if (encoding.replacedKey === undefined) return null;
-    const stuck = result.outcome === 'stuck' && result.presses > 0;
-    const pressedBlind = result.outcome === 'submitted' && result.presses > 1 && result.firstPressGate === 'timeout'
-      && result.againOnText === true;
-    return stuck || pressedBlind ? { kind: 'learned-key-failed', key: encoding.replacedKey } : null;
-  }
-  if (encoding.retryKey === undefined || result.outcome !== 'submitted') return null;
-  // provedBy is a key's name: two keys without one both name as 'other', and which of them sent cannot be told.
+export type KeyTrial =
+  | { kind: 'probe'; key: string; retryKey: string }
+  | { kind: 'verify'; replacedKey: string };
+
+export function keyTrialFor(
+  policy: Pick<SubmitKeyPolicy, 'learn'> | null | undefined, encoding: SubmitEncoding, learned: SubmitKeyLayer | null
+): KeyTrial | null {
+  if (!policy?.learn) return null;
+  if (learned !== null) return encoding.replacedKey === undefined ? null : { kind: 'verify', replacedKey: encoding.replacedKey };
+  if (encoding.retryKey === undefined) return null;
   if (!namedSubmitKey(encoding.key) || !namedSubmitKey(encoding.retryKey)) return null;
-  if (result.retryOnText === true && result.provedBy === submitKeyName(encoding.retryKey)) {
-    return { kind: 'first-key-dropped', key: encoding.key, retryKey: encoding.retryKey };
+  return { kind: 'probe', key: encoding.key, retryKey: encoding.retryKey };
+}
+
+/** One fact for each press written: a listener that threw leaves one out. */
+export function pressFactsComplete(facts: readonly PressFact[], presses: number): boolean {
+  return facts.length === presses;
+}
+
+/**
+ * What a trial's presses and result showed; null for anything not listed:
+ *  - verify: failed when stuck after a press, or when a press after a timed-out gate still found our text;
+ *  - probe: dropped when a retry key press after the key found our text and the retry key went last; took when
+ *    its one press, the key, was proved.
+ */
+export function classifyKeyTrial(
+  trial: KeyTrial, facts: readonly PressFact[], result: Pick<SubmitResult, 'outcome' | 'firstPressGate'>
+): SubmitKeyObservation | null {
+  switch (trial.kind) {
+    case 'verify': {
+      const failed = { kind: 'learned-key-failed', key: trial.replacedKey } as const;
+      if (result.outcome === 'stuck' && facts.length > 0) return failed;
+      if (result.outcome === 'submitted' && result.firstPressGate === 'timeout' && facts.slice(1).some((p) => p.pending === true)) return failed;
+      return null;
+    }
+    case 'probe': {
+      if (result.outcome !== 'submitted' || facts.length === 0) return null;
+      const firstKey = facts.findIndex((p) => p.slot === 'key');
+      const retryOnText = firstKey >= 0 && facts.slice(firstKey + 1).some((p) => p.slot === 'retryKey' && p.pending === true);
+      if (retryOnText && facts[facts.length - 1].slot === 'retryKey') {
+        return { kind: 'first-key-dropped', key: trial.key, retryKey: trial.retryKey };
+      }
+      if (facts.length === 1 && facts[0].slot === 'key') return { kind: 'first-key-took', key: trial.key };
+      return null;
+    }
+    default: {
+      // No rules for this kind: learn nothing.
+      const unruled: never = trial;
+      void unruled;
+      return null;
+    }
   }
-  if (result.presses === 1 && result.provedBy === submitKeyName(encoding.key)) return { kind: 'first-key-took', key: encoding.key };
-  return null;
 }
 
 interface LearnCount {
