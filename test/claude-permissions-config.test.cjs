@@ -26,7 +26,7 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
-const { ensureClaudePermissionsAccepted } = loadTs('src/main/config.ts');
+const { ensureClaudePermissionsAccepted, writeJsonAtomically } = loadTs('src/main/config.ts');
 const settingsDir = path.join(home, '.claude');
 const settingsPath = path.join(settingsDir, 'settings.json');
 const projectConfigPath = path.join(home, '.claude.json');
@@ -179,4 +179,41 @@ test('repairs a config trusted only under the raw path spelling', () => {
   const projects = JSON.parse(fs.readFileSync(projectConfigPath, 'utf8')).projects;
   assert.equal(projects[cwd.replace(/\\/g, '/')]?.hasTrustDialogAccepted, true);
   assert.equal(projects[cwd]?.hasTrustDialogAccepted, true);
+});
+
+// The Claude config files we pre-accept are shared with another tool, and
+// ~/.claude.json holds every project the user has opened. A crash mid-write
+// must leave the previous file intact, not a truncated one that JSON.parse
+// (and Claude Code) rejects. Temp file then rename, the same contract
+// config.json already uses.
+test('writeJsonAtomically replaces a file and leaves no temp file behind', () => {
+  const p = path.join(home, 'atomic-write.json');
+  fs.writeFileSync(p, '{"old":true}', 'utf8');
+
+  writeJsonAtomically(p, { version: 2, nested: { ok: true } });
+
+  assert.deepEqual(JSON.parse(fs.readFileSync(p, 'utf8')), { version: 2, nested: { ok: true } });
+  assert.deepEqual(fs.readdirSync(home).filter((n) => n.startsWith('atomic-write.json.tmp-')), []);
+});
+
+test('writeJsonAtomically keeps the previous file when the value cannot be serialised', () => {
+  const p = path.join(home, 'atomic-keep.json');
+  fs.writeFileSync(p, '{"keep":true}\n', 'utf8');
+  const circular = {};
+  circular.self = circular;
+
+  assert.throws(() => writeJsonAtomically(p, circular));
+
+  assert.equal(fs.readFileSync(p, 'utf8'), '{"keep":true}\n');
+  assert.deepEqual(fs.readdirSync(home).filter((n) => n.startsWith('atomic-keep.json.tmp-')), []);
+});
+
+test('writeJsonAtomically removes its temp file when the rename fails', () => {
+  const target = path.join(home, 'atomic-dir.json');
+  fs.mkdirSync(target);
+
+  assert.throws(() => writeJsonAtomically(target, { a: 1 }));
+
+  assert.ok(fs.statSync(target).isDirectory(), 'the existing directory must survive');
+  assert.deepEqual(fs.readdirSync(home).filter((n) => n.startsWith('atomic-dir.json.tmp-')), []);
 });
