@@ -134,6 +134,7 @@ test('after an expiry: a sign in done in the terminal itself still resumes; a la
   s.w.observe('p1', CLAUDE_401);
   s.advance(EXPIRY_QUIET_MS);
   s.w.poll();
+  s.w.lineSubmitted('p1'); // /login typed at the CLI's own prompt
   s.w.observe('p1', 'Logged in as someone@example.com\r\n');
   const done = s.events.filter((x) => 'done' in x.e);
   assert.equal(done.length, 1);
@@ -150,7 +151,9 @@ test('after an expiry: a real work hook ends the resume', () => {
   s.w.poll();
   s.w.agentWorking('p1', 'PreToolUse');
   s.w.observe('p1', 'logged in\r\n');
-  assert.equal(s.events.filter((x) => 'done' in x.e).length, 0);
+  const done = s.events.filter((x) => 'done' in x.e);
+  assert.equal(done.length, 1, 'told once, so a queued /login is taken back');
+  assert.deepEqual(done[0].e.done, { outcome: 'failure', line: '' });
 });
 
 test('after an expiry: the re-armed reading is bounded like the first', () => {
@@ -163,6 +166,52 @@ test('after an expiry: the re-armed reading is bounded like the first', () => {
   s.w.observe('p1', 'idle\r\n');
   s.w.observe('p1', 'Login successful\r\n');
   assert.equal(s.events.filter((x) => 'done' in x.e).length, 0);
+});
+
+/** A claude pty whose expiry the poll has just read. */
+function expired() {
+  const s = setup('claude');
+  pastWindow(s);
+  s.w.observe('p1', CLAUDE_401);
+  s.advance(EXPIRY_QUIET_MS);
+  s.w.poll();
+  return s;
+}
+
+test('readAuthExpired: an agent talking about 401s and expiry is no expiry', () => {
+  for (const reply of [
+    '⏺ Done. The middleware now returns 401 Unauthorized when the session has expired,\n',
+    'The API error path now tells the user their token has expired. Please log in again.\n',
+    '  - returns `401 Unauthorized` if the token is expired\n'
+  ]) assert.equal(readAuthExpired(reply), null, reply);
+});
+
+test('readAuthExpired: the CLI error behind its glyph, or wrapped onto more rows', () => {
+  assert.match(readAuthExpired('  ⎿  ' + CLAUDE_401), /OAuth token has expired/);
+  assert.ok(readAuthExpired('⏺ API Error: 401 {"type":"error","error":{"type":"authentication_error","message":"OAuth token has\r\nexpired. Please obtain a new token."}} · Please\r\nrun /login\r\n'));
+});
+
+test('after an expiry: a banner redraw is no sign in, before or after /login', () => {
+  const s = expired();
+  s.w.observe('p1', '│ ✻ Welcome back Sam! │\r\n');
+  s.w.observe('p1', 'Logged in as someone@example.com\r\n'); // nothing was typed yet
+  s.w.lineSubmitted('p1');
+  s.w.observe('p1', '│ ✻ Welcome back Sam! │\r\n');
+  assert.equal(s.events.filter((x) => 'done' in x.e).length, 0);
+  s.w.observe('p1', 'Login successful\r\n');
+  assert.equal(s.events.filter((x) => 'done' in x.e)[0].e.done.resume, true);
+});
+
+test('lineSubmitted: outside an expiry it ends the first reading', () => {
+  const s = setup('claude');
+  s.w.lineSubmitted('p1');
+  assert.equal(s.w.watching('p1'), false);
+});
+
+test('dismiss during a resume drops the resume', () => {
+  const s = expired();
+  s.w.dismiss('p1');
+  assert.equal(s.w.ptys.get('p1').resume, false);
 });
 
 test('timer: started by track, cleared when the last pty is forgotten', () => {

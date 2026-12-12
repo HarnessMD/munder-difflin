@@ -4862,7 +4862,7 @@ ipcMain.handle('pty:write', async (_evt, id: string, data: string, wake = true) 
   // I2 part 2: a line the person submits to the CLI means they are at its
   // prompt, past any sign in; the watcher stops reading this pty (unless its
   // ask is still open: they may be typing the code in the terminal).
-  if (/[\r\n]/.test(data)) loginWatcher.pastLogin(id);
+  if (/[\r\n]/.test(data)) loginWatcher.lineSubmitted(id);
   const agentId = ptyToAgent.get(id) ?? Object.values(hive.registry().agents).find((a) => a.id === id)?.id
     ?? (roster.read()?.agents as Array<{ id: string; ptyId?: string }> | undefined)?.find((a) => a.ptyId === id)?.id;
   if (agentId && data && wake) { await agentDemand.wake(agentId); agentDemand.touch(agentId); }
@@ -4912,7 +4912,7 @@ const ptySubmitter = new PtySubmitter({
   messageText: (req) => fileBackedMessage(hive.root(), req.agentId, req.provider, req.text),
   write: (id, data) => {
     // As pty:write: a submitted line means the person is past any sign in.
-    if (/[\r\n]|\x1b\[13u/.test(data)) loginWatcher.pastLogin(id);
+    if (/[\r\n]|\x1b\[13u/.test(data)) loginWatcher.lineSubmitted(id);
     return ptyManager.write(id, data);
   },
   info: (id) => ptyManager.info(id),
