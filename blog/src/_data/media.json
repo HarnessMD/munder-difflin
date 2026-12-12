@@ -8065,5 +8065,16 @@
       "prompt": "Title card: the hero scene in assets/media/crush-1-0/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "openai-abc-conjecture": {
+    "inline": {},
+    "title": "OpenAI's abc Conjecture Paper: What It Claims (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/openai-abc-conjecture/hero.png",
+      "alt": "Title card on white. A lilac pill reading Concepts, the title OpenAI's abc conjecture paper and the line A claimed explicit bound, posted 12 Dec 2026. Two mint chips read Lean files posted and Awaiting expert review, beside a small yellow tower of three blocks labelled 2.",
+      "prompt": "Title card: the hero scene in assets/media/openai-abc-conjecture/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
