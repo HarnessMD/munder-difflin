@@ -92,6 +92,7 @@
     "noteAria": "{{name}} 的笔记"
   },
   "askMe": {
+    "inboxTitle": "需要你 · {{count}}",
     "emptyTitle": "现在没有需要你的事。🌿",
     "emptySub": "当团队把任务卡在你的输入上——要回答的问题，或只有你能完成的待办——就会出现在这里（也会出现在楼层的「问我」看板上）。",
     "openDetail": "打开完整任务详情",
@@ -1560,7 +1561,19 @@
     "uncapped": "无上限",
     "preserved": "保留的工作树（{{count}}）",
     "preservedIntro": "已结束但工作树中仍有未合并工作的临时工。会被保留，不会自动丢弃，工作合入基础分支后自动回收。",
-    "keptAgo": "{{age}} 前保留"
+    "keptAgo": "{{age}} 前保留",
+    "startTempTitle": "启动临时工",
+    "startTemp": "从 {{name}} 启动临时工",
+    "tempFor": "给 {{name}} 的一项工作",
+    "tempObjective": "这个工人要做什么？",
+    "tempStart": "启动临时工",
+    "tempStarting": "启动中…",
+    "tempCancel": "取消",
+    "tempHint": "做完一项工作就关闭。",
+    "tempStarted": "临时工已启动。",
+    "tempQueued": "临时工已排队——等待空位。",
+    "tempFailed": "无法启动临时工。",
+    "tempNeedAgent": "请先选择一名常驻代理。"
   },
   "memoryGraph": {
     "topics": "主题",
