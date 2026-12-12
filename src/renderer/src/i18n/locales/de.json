@@ -2437,5 +2437,13 @@
   "usageNotice": {
     "telemetryOff": "Er wurde gestoppt, weil seine Token Zählung ausgeschaltet ist. Entferne CLAUDE_CODE_ENABLE_TELEMETRY und alle OTEL_ Einstellungen aus dem env Block von ~/.claude/settings.json und aus dem Befehl, der ihn startet, und starte ihn dann neu. Wenn deine Organisation deine Claude Code Einstellungen verwaltet, frag deine Administration.",
     "engineNotCounted": "Im kostenlosen Plan kann diese Engine noch nicht starten, weil die App ihre Tokens nicht zählen kann. Claude, Codex, Antigravity, Grok, Qwen und Crush funktionieren, und Pro oder Max schaltet jede Engine frei."
+  },
+  "markdownImage": {
+    "untitled": "Bild",
+    "notImage": "kein unterstütztes Bildformat",
+    "malformedEncoding": "der Pfad enthält eine ungültige %-Kodierung",
+    "unsafeSegment": "der Pfad kodiert ein Trennzeichen oder ..",
+    "loading": "wird geladen",
+    "decodeFailed": "konnte nicht dekodiert werden"
   }
 }
