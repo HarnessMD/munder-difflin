@@ -239,16 +239,16 @@ export function SubHeader({ open, onToggle, title, sub, right }: {
 
 /* ──────────────────────────── trigger mode ───────────────────────────────── */
 
-/** The shared `strict / allow-all / communication-only` gate. Labels and blurbs
- *  come from `TRIGGER_MODES` so webhooks and org can never drift apart. */
+/** The shared `strict / allow-all / communication-only` gate. */
 export function ModePicker({ value, onChange }: { value: TriggerMode; onChange: (m: TriggerMode) => void }) {
+  const { t } = useTranslation();
   const current = TRIGGER_MODES.find((m) => m.value === value) ?? TRIGGER_MODES[0];
   return (
     <>
       <Select value={value} onChange={(v) => onChange(v as TriggerMode)} style={{ width: '100%' }}>
-        {TRIGGER_MODES.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+        {TRIGGER_MODES.map((m) => <option key={m.value} value={m.value}>{t(`triggerModes.${m.value}.label`)}</option>)}
       </Select>
-      <Hint>{current.blurb}</Hint>
+      <Hint>{t(`triggerModes.${current.value}.blurb`)}</Hint>
     </>
   );
 }
@@ -312,7 +312,7 @@ export function IntervalPicker({ value, onChange, minMs = MINUTE, maxMs = Number
         }}
       >
         {!preset && <option value={CUSTOM}>{fmtInterval(value)} ({t('triggersUi.custom')})</option>}
-        {opts.map((o) => <option key={o.ms} value={String(o.ms)}>{o.label}</option>)}
+        {opts.map((o) => <option key={o.ms} value={String(o.ms)}>{o.ms === WEEK ? t('triggersUi.weekly') : o.label}</option>)}
         {preset && <option value={CUSTOM}>{t('triggersUi.customEllipsis')}</option>}
       </Select>
       {showCustom && (

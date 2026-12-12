@@ -1,5 +1,6 @@
 import { DiffEditor } from '@monaco-editor/react';
 import { setupMonaco, useMonacoTheme, languageForPath } from './monaco';
+import { useTranslation } from 'react-i18next';
 
 setupMonaco();
 
@@ -16,6 +17,7 @@ export interface MonacoDiffProps {
  *  built-in DiffEditor — the same dependency as the editor, no extra view layer. */
 export function MonacoDiff({ path, original, modified }: MonacoDiffProps) {
   const monacoTheme = useMonacoTheme();
+  const { t } = useTranslation();
   return (
     <DiffEditor
       theme={monacoTheme}
@@ -24,7 +26,7 @@ export function MonacoDiff({ path, original, modified }: MonacoDiffProps) {
       modified={modified}
       // Left to right in every language, as the editor (MonacoEditor.tsx).
       wrapperProps={{ dir: 'ltr' }}
-      loading={<div style={{ padding: 12, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-ui)' }}>loading diff…</div>}
+      loading={<div style={{ padding: 12, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-ui)' }}>{t('idePanel.loadingDiff')}</div>}
       options={{
         readOnly: true,
         renderSideBySide: true,

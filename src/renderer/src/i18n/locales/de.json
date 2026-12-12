@@ -18,6 +18,42 @@
     "restarting": "startet neu…",
     "add": "hinzufügen"
   },
+  "missions": {
+    "heartbeat": "Etagen-Heartbeat",
+    "compact-maintenance": "Automatische Kompaktierung (Wartung)"
+  },
+  "hivePicker": {
+    "title": "HARNESS-KONFIGURATION WÄHLEN",
+    "current": "AKTUELL",
+    "description": "Eine <strong>Harness-Konfiguration</strong> ist der Ordner, in dem die App alles für einen Workspace aufbewahrt — seine Einstellungen, deine Agents und ihr Memory, Aufgaben, Trigger und Verlauf. Jede Konfiguration ist getrennt und eigenständig, damit verschiedene Setups nebeneinander laufen können. Öffne die zuletzt verwendete, wechsle zu einer anderen oder erstelle eine neue.",
+    "switchTitle": "Zu {{path}} wechseln (App wird neu geladen)",
+    "openingConfig": "{{name}} wird geöffnet — die App wird neu geladen…",
+    "openExisting": "vorhandene Konfiguration öffnen…",
+    "createNew": "neue Konfiguration erstellen…"
+  },
+  "agentNameEditor": {
+    "rename": "{{name}} umbenennen",
+    "doubleClick": "{{name}} — zum Umbenennen doppelklicken"
+  },
+  "completionToast": {
+    "completed": "· abgeschlossen",
+    "dismiss": "Schließen"
+  },
+  "app": {
+    "autoModeOn": "Auto-Modus an",
+    "autoModeOff": "Auto-Modus aus",
+    "lightTheme": "Heller Modus",
+    "darkTheme": "Dunkelmodus",
+    "settings": "Einstellungen",
+    "focusMode": "Fokus-Modus",
+    "toggleFocusMode": "Fokus-Modus umschalten",
+    "emptyFloorTitle": "LEERE ETAGE",
+    "emptyFloorBody": "Noch keine Agents auf der Etage. Starte einen, um hier echte Ausgaben von claude zu sehen.",
+    "wakingFloor": "ETAGE WIRD GEWECKT",
+    "bootingSidebar": "{{name}} stempelt ein.<br/>Das Terminal erscheint hier, sobald alles bereit ist.",
+    "noAgentSelected": "KEIN AGENT AUSGEWÄHLT",
+    "noAgentBody": "Starte einen Agent über die Leiste unten.<br/>Das Terminal und die Befehlsleiste erscheinen hier."
+  },
   "commandBar": {
     "free": "frei",
     "skill": "/skill",
@@ -165,7 +201,8 @@
     "history": "Verlauf",
     "git": "Git",
     "messages": "Nachrichten",
-    "traces": "Traces"
+    "traces": "Traces",
+    "resizeTitle": "Zum Ändern der Größe ziehen · zum Zurücksetzen doppelklicken"
   },
   "toolWaterfall": {
     "fresh": "frisch {{tokens}}t",
@@ -190,7 +227,30 @@
     "terminalTip": "Öffnet dein System-Terminal in {{cwd}}: eine normale Shell im Ordner dieses Agenten, getrennt vom Terminal des Agenten selbst.",
     "openIde": "IDE öffnen",
     "ide": "IDE",
-    "openTerminalAria": "System-Terminal im Ordner dieses Agenten öffnen"
+    "openTerminalAria": "System-Terminal im Ordner dieses Agenten öffnen",
+    "editTip": "{{name}} bearbeiten: Name und Aussehen, die Engine, auf der der Agent läuft, und das Briefing, das festlegt, wofür er da ist.",
+    "edit": "bearbeiten"
+  },
+  "officeCast": {
+    "michael": "World's best boss",
+    "jim": "Verkäufer, Scherzkeks",
+    "pam": "Rezeptionistin, Künstlerin",
+    "dwight": "Assistant (to the) RM",
+    "kevin": "Buchhaltung",
+    "angela": "Leiterin der Buchhaltung",
+    "oscar": "Buchhalter",
+    "stanley": "Vertrieb, Kreuzworträtsel",
+    "phyllis": "Vertrieb",
+    "andy": "Cornell, A-cappella",
+    "kelly": "Kundenservice",
+    "ryan": "Die Aushilfe",
+    "toby": "Personalwesen",
+    "creed": "Qualitätssicherung",
+    "meredith": "Lieferantenbeziehungen"
+  },
+  "officeTheme": {
+    "orchestrator": "der Orchestrator",
+    "current": "aktuell"
   },
   "settings": {
     "codexFolders": {
@@ -289,6 +349,11 @@
       "hardStopDesc": "Beim Auslösen den Agenten BEENDEN, statt ihn nur einzuschränken. Aus = erst lenken (empfohlen).",
       "killOnTrip": "beim Auslösen beenden",
       "steerFirst": "erst lenken",
+      "whoCanAddAgents": "Wer Agents hinzufügen kann",
+      "godCanHire": "{{godName}} kann selbstständig einstellen. Jeder Agent, den er startet, verbraucht Tokens, die du nicht freigegeben hast.",
+      "onlyYouDesc": "Nur du. {{godName}} kann weiterhin fragen, und seine Anfrage wird eingereiht, statt fehlzuschlagen.",
+      "meAndGod": "ich und {{godName}}",
+      "onlyMe": "nur ich",
       "hygiene": "Archivierung",
       "hygieneDesc": "Alte Karten wandern in ein Archiv neben dem Ledger und bleiben unter Archiviert auf dem Aufgaben-Bildschirm durchsuchbar. Eine Frage, die zu lange wartet, wird markiert, nie archiviert. Über dem Token-Limit wird {{godName}} einmal gebeten, das Board zu verdichten; der vollständige Text wird vorher in board-archive.md gesichert.",
       "ticketPrefix": "Präfix für Ticket-Schlüssel",
@@ -933,7 +998,21 @@
     "errFolder": "Wähle zuerst einen Ordner",
     "errCommand": "Befehl ist erforderlich",
     "hireProgress": "Neueinstellung {{current}} von {{total}}",
-    "skipHire": "Neueinstellung überspringen"
+    "skipHire": "Neueinstellung überspringen",
+    "removeProjectTitle": "{{name}} aus dieser Liste entfernen. Der Ordner selbst bleibt unberührt.",
+    "removeProjectAria": "{{name}} aus der Projektliste entfernen"
+  },
+  "editAgent": {
+    "title": "AGENT BEARBEITEN",
+    "engineHint": "Anbieter · Modell · nächster Neustart",
+    "engineChanges": "Engine-Änderungen werden für den nächsten Neustart gespeichert. Verwende Command Center → Monitor, um eine laufende Sitzung jetzt mit neuem Anbieter/Modell neu zu starten.",
+    "descriptionPlaceholder": "wofür ist dieser Agent da",
+    "saveChanges": "Änderungen speichern",
+    "editAria": "Agent bearbeiten"
+  },
+  "michaelBooting": {
+    "title": "STEMPELT EIN",
+    "body": "{{godName}} richtet sich im Eckbüro ein und bereitet die Etage vor. Einen Moment noch…"
   },
   "onboarding": {
     "homeHoldsWorkspace": "{{path}} enthält bereits einen Arbeitsbereich. Mach weiter, um ihn so zu öffnen, wie er ist, oder wähle einen anderen Ordner.",
@@ -1023,7 +1102,14 @@
       "workersOnly": "NUR AUSHILFEN",
       "workersOnlyHint": "Kann die hive-Post noch nicht abarbeiten und deshalb deinen Klon nicht betreiben. Beim Einstellen von Aushilfen weiterhin verfügbar.",
       "model": "Modell",
-      "modelNote": "Das legt nur die Engine von {{godName}} fest. Andere Anbieter kannst du später pro Agent nutzen."
+      "modelNote": "Das legt nur die Engine von {{godName}} fest. Andere Anbieter kannst du später pro Agent nutzen.",
+      "installed": "INSTALLIERT",
+      "installsOnFirstRun": "INSTALLIERT BEIM ERSTEN START",
+      "notInstalled": "NICHT INSTALLIERT",
+      "notInstalledMessage": "{{label}} ist auf diesem Computer nicht installiert und die App hat keinen Installer dafür, daher konnte {{godName}} nicht starten. Installiere es zuerst und klicke dann auf „Erneut prüfen“. Oder wähle Claude Code, das sich beim ersten Start selbst installiert.",
+      "checking": "wird geprüft...",
+      "checkAgain": "erneut prüfen",
+      "installInstructions": "Installationsanleitung"
     },
     "repos": {
       "descPlain": "Füge deine Projekte hinzu. Ein Projekt ist einfach ein Ordner: Er kann Code, Dokumente, Notizen oder beliebige Dateien enthalten, mit denen deine Agenten arbeiten sollen. Du kannst einen ganz neuen Ordner anlegen oder einen bestehenden wählen und jederzeit weitere hinzufügen.",
@@ -1227,6 +1313,7 @@
   },
   "aiEngines": {
     "providers": "KI-ENGINE-ANBIETER (BYOK)",
+    "localAvailable": "lokal verfügbar",
     "providersDesc": "Lokale Endpunkte und Standardmodelle für die Engines OpenCode, Crush, pi.dev und Qwen. Ihre API-Schlüssel findest du unter Integrationen, Schlüssel und Secrets. Claude Code und Codex nutzen ihre eigene Anmeldung.",
     "keyPlaceholder": "{{label}}-Schlüssel einfügen",
     "localEndpoint": "LOKALER ENDPUNKT · STANDARDMODELL (JE ENGINE)",
@@ -1263,6 +1350,7 @@
     "title": "Updates",
     "onVersion": "Du hast v{{v}}",
     "checkingDetail": "Suche nach einer neueren Version…",
+    "freshlyUpdatedDetail": "Gerade aktualisiert. Das ist das neueste Release.",
     "availableHeadline": "v{{version}} ist verfügbar",
     "openReleaseBtn": "Release-Seite öffnen",
     "errorHeadline": "Update-Prüfung fehlgeschlagen",
@@ -1273,6 +1361,26 @@
     "checkAgainBtn": "Erneut prüfen",
     "idleDetail": "Updates werden automatisch alle 6 Stunden gesucht. Prüf jetzt, wenn du sichergehen willst.",
     "checkBtn": "Nach Updates suchen"
+  },
+  "updates": {
+    "latestVersion": "Du nutzt die neueste Version.",
+    "newestRelease": "v{{version}} ist das neueste Release. Gerade geprüft.",
+    "whatsNew": "Neuigkeiten",
+    "readMore": "Mehr erfahren",
+    "starGitHub": "⭐ Gib uns einen Stern auf GitHub",
+    "whatsNewInProduct": "Neuigkeiten in Munder Difflin {{version}}",
+    "closeReleaseNotes": "Release-Notes schließen",
+    "whatsNewInVersion": "Neuigkeiten in {{version}}",
+    "loading": "Wird geladen",
+    "state": {
+      "checkingLabel": "Prüfung läuft…",
+      "checkingTitle": "Updates werden gesucht (du nutzt v{{version}})",
+      "checkFailedLabel": "Update-Prüfung fehlgeschlagen",
+      "checkFailedTitle": "{{message}} — klicke, um es erneut zu versuchen",
+      "latestLabel": "neueste Version",
+      "latestTitle": "v{{version}} ist die neueste Version — klicke, um erneut zu prüfen",
+      "idleTitle": "v{{version}} — klicke, um nach Updates zu suchen"
+    }
   },
   "triggersTab": {
     "intro": "Alles, was Arbeit starten kann, ohne dass du etwas tippst.",
@@ -1382,7 +1490,22 @@
     "at": "um",
     "weekdays": "werktags",
     "everyDay": "täglich",
-    "pickDayHint": "Wähle mindestens einen Tag, sonst läuft das nie."
+    "pickDayHint": "Wähle mindestens einen Tag, sonst läuft das nie.",
+    "weekly": "wöchentlich"
+  },
+  "triggerModes": {
+    "strict": {
+      "label": "streng",
+      "blurb": "Frag mich, bevor irgendetwas den Hive erreicht."
+    },
+    "allow-all": {
+      "label": "alles erlauben",
+      "blurb": "Nachrichten, Direktiven und Kommunikation fließen alle durch."
+    },
+    "communication-only": {
+      "label": "nur Kommunikation",
+      "blurb": "Plauderei fließt durch; Direktiven brauchen meine Freigabe."
+    }
   },
   "triggerHistory": {
     "justNow": "gerade eben",
@@ -1439,6 +1562,14 @@
     "copyPath": "Pfad kopieren",
     "moveToBin": "In den Papierkorb"
   },
+  "fileEditor": {
+    "closeTitle": "Schließen (Esc)",
+    "noFileOpen": "Keine Datei geöffnet",
+    "pickFile": "Wähle eine Datei im Baum aus, um sie hier anzuzeigen.",
+    "copyAbsolutePath": "Absoluten Pfad kopieren",
+    "saveShortcut": "Speichern (Cmd-S)",
+    "openInTheIde": "In der IDE öffnen"
+  },
   "gitTab": {
     "notARepo": "Kein Git-Repo.",
     "notARepoHint": "Führe git init im Terminal des Agenten aus.",
@@ -1460,6 +1591,7 @@
     "copyPath": "Pfad kopieren"
   },
   "fullscreenTerminal": {
+    "title": "MUNDER DIFFLIN · FOKUS-MODUS",
     "showAgentList": "Agentenliste anzeigen",
     "hideAgentList": "Agentenliste ausblenden, Terminal in voller Breite",
     "lightTheme": "Zum hellen Theme wechseln",
@@ -1474,7 +1606,9 @@
     "ideTip": "IDE öffnen: Dateien im Arbeitsbereich von {{name}} durchsuchen und bearbeiten und nicht committete Änderungen als Diff sehen.",
     "openIdeAria": "IDE öffnen",
     "openTerminalTip": "Öffnet dein System-Terminal in {{cwd}}: eine normale Shell im Ordner dieses Agenten, getrennt vom eigenen Terminal des Agenten.",
-    "openTerminalAria": "Ein System-Terminal im Ordner dieses Agenten öffnen"
+    "openTerminalAria": "Ein System-Terminal im Ordner dieses Agenten öffnen",
+    "privateNote": "PRIVATE NOTIZ",
+    "editAria": "{{name}} bearbeiten"
   },
   "memoryPanel": {
     "pill": "🧠 Gedächtnis",
@@ -1572,6 +1706,10 @@
     "knowsAbout": "{{a}} weiß über „{{b}}“ Bescheid",
     "messagesLast": "{{count}} Nachrichten · zuletzt: {{act}}",
     "noMemory": "Noch nichts im Gedächtnis.",
+    "broadcast": "Rundruf",
+    "human": "Mensch",
+    "quiet": "Noch keine Nachrichten protokolliert — der Hive ist ruhig. Agents werden als Besetzung angezeigt.",
+    "sharedBy": "von {{count}} Agents geteilt",
     "legendRequest": "Anfrage",
     "legendQuery": "Frage",
     "legendPropose": "Vorschlag",
@@ -1580,6 +1718,34 @@
     "legendInformTopic": "Info/Thema"
   },
   "integrations": {
+    "templates": {
+      "github": {
+        "secretHelp": "Erstelle unter github.com/settings/tokens einen feingranularen oder klassischen PAT mit den Scopes, die deine Workers benötigen."
+      },
+      "linear": {
+        "secretHelp": "Linear → Settings → Security & access → Personal API keys. Wird unverändert in Authorization gesendet (ohne „Bearer“). Jeder Aufruf sendet eine POST-Anfrage an /graphql."
+      },
+      "jira": {
+        "secretLabel": "Authorization-Header (Basic …)",
+        "secretHelp": "Basic-Authentifizierung: Füge \"Basic \" + base64(\"<email>:<api-token>\") ein. Token unter id.atlassian.com → Security → API tokens. Ersetze your-domain durch deine Atlassian-Site."
+      },
+      "notion": {
+        "secretHelp": "notion.so/my-integrations → Internal Integration Secret; teile die Zielseiten/-DBs damit. Jede Anfrage benötigt außerdem den Header „Notion-Version: 2022-06-28“ (der Worker sendet ihn bei jeder Anfrage)."
+      },
+      "stripe": {
+        "secretHelp": "dashboard.stripe.com → Developers → API keys → Secret key (sk_live_/sk_test_). Eingeschränkte Schlüssel empfohlen. Bodies sind formularcodiert, nicht JSON."
+      },
+      "confluence": {
+        "secretLabel": "Authorization-Header (Basic …)",
+        "secretHelp": "Basic-Authentifizierung: Füge \"Basic \" + base64(\"<email>:<api-token>\") ein (derselbe Atlassian-Token wie bei Jira). Ersetze your-domain durch deine Site."
+      },
+      "sentry": {
+        "secretHelp": "sentry.io → Settings → Auth Tokens. Org-bezogene Routen enthalten deinen Org-Slug im Pfad, z. B. /organizations/<org>/issues/."
+      },
+      "hubspot": {
+        "secretHelp": "HubSpot → Settings → Integrations → Private Apps → App erstellen → Access token (Scopes crm.objects.*)."
+      }
+    },
     "where": {
       "slack": {
         "postLine": "Agenten dürfen in Slack eine Nachricht beginnen, nicht nur antworten."
@@ -1887,6 +2053,8 @@
     "viewImage": "Bild ansehen",
     "copyPath": "Pfad kopieren",
     "saved": "gespeichert",
+    "diffFailed": "Diff fehlgeschlagen",
+    "loadingEditor": "Editor wird geladen…",
     "switchWorkspace": "wechseln",
     "switchBlocked": "Speichere deine Änderungen, bevor du den Arbeitsbereich wechselst",
     "unsaved": {
@@ -1930,7 +2098,14 @@
     "literalDifference": "direkter Unterschied",
     "switchToTitle": "„{{head}}“ auschecken",
     "switchTo": "zu {{branch}} wechseln",
-    "noDifferences": "keine Unterschiede"
+    "noDifferences": "keine Unterschiede",
+    "relative": {
+      "seconds": "{{count}} Sek.",
+      "minutes": "{{count}} Min.",
+      "hours": "{{count}} Std.",
+      "days": "{{count}} T",
+      "months": "{{count}} Mon."
+    }
   },
   "imagePreview": {
     "fitTitle": "Bild verkleinern, damit es in den Bereich passt",
@@ -1940,6 +2115,21 @@
     "viewSource": "Quelltext ansehen",
     "loading": "Bild wird geladen…",
     "decodeFailed": "Bild konnte nicht dekodiert werden: Die Datei ist eventuell beschädigt oder falsch benannt"
+  },
+  "ptyTerminalView": {
+    "live": "live · pty {{ptyId}}",
+    "zoomOut": "Herauszoomen (Cmd -)",
+    "resetZoom": "Zoom zurücksetzen (Cmd 0)",
+    "zoomIn": "Hineinzoomen (Cmd +)"
+  },
+  "terminalView": {
+    "live": "live · pipe-pane"
+  },
+  "usePtyParser": {
+    "waitingForReply": "Wartet auf deine Antwort",
+    "waitingDetail": "Claude wartet auf eine Eingabe. Den genauen Prompt findest du im Terminal.",
+    "approve": "Freigeben",
+    "deny": "Ablehnen"
   },
   "pro": {
     "agentSleep": {

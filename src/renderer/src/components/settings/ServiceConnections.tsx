@@ -295,11 +295,13 @@ export function ConnectionSetup({ c }: { c: ConnectionDraft }) {
     </Field>
   );
   const ownWord = keepsTokenWord(draft.templateId);
-  const tokenWord = ownWord && tpl?.secretLabel ? tpl.secretLabel : t('integrations.hub.use.token');
+  const secretLabel = tpl?.secretLabel ? t(`integrations.templates.${tpl.idSuggestion}.secretLabel`, { defaultValue: tpl.secretLabel }) : undefined;
+  const secretHelp = tpl?.secretHelp ? t(`integrations.templates.${tpl.idSuggestion}.secretHelp`, { defaultValue: tpl.secretHelp }) : undefined;
+  const tokenWord = ownWord && secretLabel ? secretLabel : t('integrations.hub.use.token');
   const tokenHint = [
     !draft.isNew && draft.hasSecret ? t('pro.conn.secretKeep') : '',
     t('integrations.hub.use.tokenSave'),
-    ownWord ? tpl?.secretHelp : ''
+    ownWord ? secretHelp : ''
   ].filter(Boolean).join(' ');
   const actions = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -361,7 +363,7 @@ export function ConnectionSetup({ c }: { c: ConnectionDraft }) {
           <details data-connection-more>
             <summary style={{ fontSize: 13, color: 'var(--cth-ink-900)', cursor: 'pointer' }}>{t('integrations.hub.use.moreFields')}</summary>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 10 }}>
-              {!keepsTokenWord(draft.templateId) && tpl?.secretHelp && <span style={quietLine}>{blankCustom(tpl) ? t('integrations.hub.use.customHelp') : tpl.secretHelp}</span>}
+              {!keepsTokenWord(draft.templateId) && tpl?.secretHelp && <span style={quietLine}>{blankCustom(tpl) ? t('integrations.hub.use.customHelp') : secretHelp}</span>}
               {labelField}
               {!needs.baseUrl && urlField}
               {/* Every connection's auth is a choice, a preset's included; the

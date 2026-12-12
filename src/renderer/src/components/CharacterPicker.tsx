@@ -42,7 +42,7 @@ export function CharacterPicker({ value, onPick, accent, scale = 2, avatars: ava
             active={value === c.name}
             character={c.name}
             label={c.displayName}
-            title={c.blurb}
+            title={t(`officeCast.${c.name}`)}
             onClick={() => onPick(c.name, c.displayName)}
           />
         ))}

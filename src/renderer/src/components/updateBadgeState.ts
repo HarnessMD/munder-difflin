@@ -8,6 +8,7 @@
  * lifted it here so the facts live apart from the pixels.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { describeUpdate, reduceStatus, type UpdateBadgeView, type UpdateStatus } from '@shared/updateState';
 
 declare const __APP_VERSION__: string;
@@ -28,6 +29,7 @@ export interface UpdateBadgeState {
 }
 
 export function useUpdateBadge(): UpdateBadgeState {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<UpdateStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [checkedOk, setCheckedOk] = useState(false);
@@ -45,11 +47,11 @@ export function useUpdateBadge(): UpdateBadgeState {
   // The acknowledgement is a flash, not a mode: clear it after a few seconds.
   useEffect(() => {
     if (!checkedOk) return;
-    const t = setTimeout(() => setCheckedOk(false), 3500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setCheckedOk(false), 3500);
+    return () => clearTimeout(timer);
   }, [checkedOk]);
 
-  const view = describeUpdate(status, __APP_VERSION__);
+  const view = describeUpdate(status, __APP_VERSION__, t);
 
   const click = useCallback(async () => {
     if (view.action === 'none' || busy) return;

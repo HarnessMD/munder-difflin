@@ -18,6 +18,42 @@
     "restarting": "다시 시작하는 중…",
     "add": "추가"
   },
+  "missions": {
+    "heartbeat": "오피스 하트비트",
+    "compact-maintenance": "자동 압축(유지 관리)"
+  },
+  "hivePicker": {
+    "title": "하네스 설정 선택",
+    "current": "현재 사용 중",
+    "description": "<strong>하네스 설정</strong>은 앱이 하나의 작업 공간에 필요한 설정, 에이전트와 메모리, 작업, 트리거, 기록 등을 보관하는 폴더입니다. 각 설정은 독립적이므로 서로 다른 구성을 나란히 실행할 수 있습니다. 이전에 사용하던 설정을 열거나, 다른 설정으로 전환하거나, 새로 시작하세요.",
+    "switchTitle": "{{path}}(으)로 전환(앱을 다시 불러옵니다)",
+    "openingConfig": "{{name}} 여는 중 — 앱을 다시 불러옵니다…",
+    "openExisting": "기존 설정 열기…",
+    "createNew": "새 설정 만들기…"
+  },
+  "agentNameEditor": {
+    "rename": "{{name}} 이름 변경",
+    "doubleClick": "{{name}} — 두 번 클릭하여 이름 변경"
+  },
+  "completionToast": {
+    "completed": "· 완료",
+    "dismiss": "닫기"
+  },
+  "app": {
+    "autoModeOn": "자동 모드 켬",
+    "autoModeOff": "자동 모드 끔",
+    "lightTheme": "라이트 테마",
+    "darkTheme": "다크 테마",
+    "settings": "설정",
+    "focusMode": "집중 모드",
+    "toggleFocusMode": "집중 모드 전환",
+    "emptyFloorTitle": "빈 오피스",
+    "emptyFloorBody": "아직 오피스에 에이전트가 없습니다. 에이전트를 생성하면 실제 Claude 출력이 여기에 실시간으로 표시됩니다.",
+    "wakingFloor": "오피스를 깨우는 중",
+    "bootingSidebar": "{{name}}이(가) 출근하는 중입니다.<br/>자리에 앉으면 여기에 터미널이 표시됩니다.",
+    "noAgentSelected": "선택한 에이전트 없음",
+    "noAgentBody": "아래 막대에서 에이전트를 생성하세요.<br/>여기에 터미널과 명령 모음이 표시됩니다."
+  },
   "commandBar": {
     "free": "자유",
     "skill": "/skill",
@@ -165,7 +201,8 @@
     "history": "기록",
     "git": "git",
     "messages": "메시지",
-    "traces": "추적"
+    "traces": "추적",
+    "resizeTitle": "드래그하여 크기 조절 · 두 번 클릭하여 초기화"
   },
   "toolWaterfall": {
     "fresh": "신규 {{tokens}}t",
@@ -190,7 +227,30 @@
     "terminalTip": "{{cwd}}에서 시스템 터미널 앱을 엽니다. 이 에이전트 폴더에서 여는 일반 셸이며, 에이전트 자체 터미널과는 별개입니다.",
     "openIde": "IDE 열기",
     "ide": "IDE",
-    "openTerminalAria": "이 에이전트 폴더에서 시스템 터미널 열기"
+    "openTerminalAria": "이 에이전트 폴더에서 시스템 터미널 열기",
+    "editTip": "{{name}} 편집: 이름과 외모, 사용하는 엔진, 역할을 알려 주는 브리핑을 변경합니다.",
+    "edit": "편집"
+  },
+  "officeCast": {
+    "michael": "세계 최고의 보스",
+    "jim": "영업 사원, 장난꾸러기",
+    "pam": "안내 담당, 예술가",
+    "dwight": "지역 매니저(의) 보조",
+    "kevin": "회계",
+    "angela": "회계 책임자",
+    "oscar": "회계 담당자",
+    "stanley": "영업, 십자말풀이",
+    "phyllis": "영업",
+    "andy": "코넬대, 아카펠라",
+    "kelly": "고객 서비스",
+    "ryan": "임시 직원",
+    "toby": "인사",
+    "creed": "품질 보증",
+    "meredith": "공급업체 관계 관리"
+  },
+  "officeTheme": {
+    "orchestrator": "오케스트레이터",
+    "current": "현재 사용 중"
   },
   "settings": {
     "codexFolders": {
@@ -289,6 +349,11 @@
       "hardStopDesc": "작동하면 제한만 하지 않고 에이전트를 강제 종료합니다. 끔 = 먼저 방향 조정(권장).",
       "killOnTrip": "작동 시 강제 종료",
       "steerFirst": "먼저 방향 조정",
+      "whoCanAddAgents": "에이전트를 추가할 수 있는 사람",
+      "godCanHire": "{{godName}}이(가) 스스로 에이전트를 고용할 수 있습니다. 시작한 에이전트마다 승인하지 않은 토큰을 소비합니다.",
+      "onlyYouDesc": "나만 추가합니다. {{godName}}은(는) 여전히 요청할 수 있으며, 요청은 실패하지 않고 대기열에서 기다립니다.",
+      "meAndGod": "나와 {{godName}}",
+      "onlyMe": "나만",
       "hygiene": "보관",
       "hygieneDesc": "오래된 카드는 원장 옆의 보관함으로 옮겨지며, 작업 화면의 보관됨에서 계속 검색할 수 있습니다. 너무 오래 기다린 질문은 표시만 되고 보관되지 않습니다. 토큰 상한을 넘으면 {{godName}}에게 보드를 한 번 요약하도록 요청하며, 그 전에 전체 텍스트를 board-archive.md에 보관합니다.",
       "ticketPrefix": "티켓 키 접두사",
@@ -933,7 +998,21 @@
     "errFolder": "먼저 폴더를 선택하세요",
     "errCommand": "명령은 필수입니다",
     "hireProgress": "채용 {{current}}/{{total}}",
-    "skipHire": "채용 건너뛰기"
+    "skipHire": "채용 건너뛰기",
+    "removeProjectTitle": "이 목록에서 {{name}}을(를) 제거합니다. 폴더 자체는 그대로 둡니다.",
+    "removeProjectAria": "프로젝트 목록에서 {{name}} 제거"
+  },
+  "editAgent": {
+    "title": "에이전트 편집",
+    "engineHint": "제공자 · 모델 · 다음 다시 시작",
+    "engineChanges": "엔진 변경 사항은 다음에 다시 시작할 때 적용됩니다. 실행 중인 세션을 지금 새 제공자나 모델로 다시 시작하려면 커맨드 센터 → 모니터를 사용하세요.",
+    "descriptionPlaceholder": "이 에이전트의 역할",
+    "saveChanges": "변경 사항 저장",
+    "editAria": "이 에이전트 편집"
+  },
+  "michaelBooting": {
+    "title": "출근 중",
+    "body": "{{godName}}이(가) 모퉁이 사무실에 자리를 잡고 오피스를 준비하고 있습니다. 잠시만 기다려 주세요…"
   },
   "onboarding": {
     "homeHoldsWorkspace": "{{path}}에 이미 작업 공간이 있습니다. 그대로 열려면 계속하고, 아니면 다른 폴더를 선택하세요.",
@@ -1023,7 +1102,14 @@
       "workersOnly": "임시 에이전트 전용",
       "workersOnlyHint": "아직 하이브 메일을 처리할 수 없어 클론을 실행할 수 없습니다. 임시 에이전트를 채용할 때는 계속 사용할 수 있습니다.",
       "model": "모델",
-      "modelNote": "{{godName}}의 엔진만 설정합니다. 다른 제공자는 나중에 에이전트별로 실행할 수 있습니다."
+      "modelNote": "{{godName}}의 엔진만 설정합니다. 다른 제공자는 나중에 에이전트별로 실행할 수 있습니다.",
+      "installed": "설치됨",
+      "installsOnFirstRun": "첫 실행 시 설치",
+      "notInstalled": "설치되지 않음",
+      "notInstalledMessage": "이 컴퓨터에 {{label}}이(가) 설치되어 있지 않고 앱에도 설치 프로그램이 없어 {{godName}}을(를) 시작할 수 없습니다. 먼저 설치한 다음 \"다시 확인\"을 누르세요. 또는 첫 실행 시 자동으로 설치되는 Claude Code를 선택하세요.",
+      "checking": "확인 중...",
+      "checkAgain": "다시 확인",
+      "installInstructions": "설치 안내"
     },
     "repos": {
       "descPlain": "프로젝트를 추가하세요. 프로젝트는 단순히 폴더입니다. 코드, 문서, 메모 등 에이전트가 다룰 어떤 파일이든 담을 수 있습니다. 새 폴더를 만들거나 기존 폴더를 선택할 수 있으며, 언제든 더 추가할 수 있습니다.",
@@ -1227,6 +1313,7 @@
   },
   "aiEngines": {
     "providers": "AI 엔진 제공자 (BYOK)",
+    "localAvailable": "로컬 사용 가능",
     "providersDesc": "OpenCode, Crush, pi.dev, Qwen 엔진의 로컬 엔드포인트와 기본 모델입니다. API 키는 연동의 키 및 시크릿에 있습니다. Claude Code와 Codex는 자체 로그인을 사용합니다.",
     "keyPlaceholder": "{{label}} 키 붙여넣기",
     "localEndpoint": "로컬 엔드포인트 · 기본 모델 (엔진별)",
@@ -1263,6 +1350,7 @@
     "title": "업데이트",
     "onVersion": "현재 버전 v{{v}}",
     "checkingDetail": "새 릴리스 확인 중…",
+    "freshlyUpdatedDetail": "업데이트를 마쳤습니다. 최신 릴리스입니다.",
     "availableHeadline": "v{{version}} 사용 가능",
     "openReleaseBtn": "릴리스 페이지 열기",
     "errorHeadline": "업데이트 확인 실패",
@@ -1273,6 +1361,26 @@
     "checkAgainBtn": "다시 확인",
     "idleDetail": "업데이트는 6시간마다 자동으로 확인됩니다. 확실히 하려면 지금 확인하세요.",
     "checkBtn": "업데이트 확인"
+  },
+  "updates": {
+    "latestVersion": "최신 버전을 사용 중입니다.",
+    "newestRelease": "v{{version}}이(가) 최신 릴리스입니다. 방금 확인했습니다.",
+    "whatsNew": "새로운 기능",
+    "readMore": "자세히 보기",
+    "starGitHub": "⭐ GitHub에서 스타 주기",
+    "whatsNewInProduct": "Munder Difflin {{version}}의 새로운 기능",
+    "closeReleaseNotes": "릴리스 노트 닫기",
+    "whatsNewInVersion": "{{version}}의 새로운 기능",
+    "loading": "불러오는 중",
+    "state": {
+      "checkingLabel": "확인 중…",
+      "checkingTitle": "업데이트 확인 중(현재 v{{version}})",
+      "checkFailedLabel": "업데이트 확인 실패",
+      "checkFailedTitle": "{{message}} — 클릭하여 다시 시도",
+      "latestLabel": "최신",
+      "latestTitle": "v{{version}}이(가) 최신 버전입니다 — 클릭하여 다시 확인",
+      "idleTitle": "v{{version}} — 클릭하여 업데이트 확인"
+    }
   },
   "triggersTab": {
     "intro": "직접 입력하지 않아도 작업을 시작할 수 있는 모든 것입니다.",
@@ -1382,7 +1490,22 @@
     "at": "시각",
     "weekdays": "평일",
     "everyDay": "매일",
-    "pickDayHint": "요일을 하나 이상 선택하세요. 그렇지 않으면 실행되지 않습니다."
+    "pickDayHint": "요일을 하나 이상 선택하세요. 그렇지 않으면 실행되지 않습니다.",
+    "weekly": "매주"
+  },
+  "triggerModes": {
+    "strict": {
+      "label": "엄격",
+      "blurb": "무엇이든 하이브에 도착하기 전에 먼저 확인을 요청합니다."
+    },
+    "allow-all": {
+      "label": "모두 허용",
+      "blurb": "메시지, 지시, 소통을 모두 통과시킵니다."
+    },
+    "communication-only": {
+      "label": "소통만 허용",
+      "blurb": "대화는 통과시키고, 지시에는 내 승인이 필요합니다."
+    }
   },
   "triggerHistory": {
     "justNow": "방금",
@@ -1439,6 +1562,14 @@
     "copyPath": "경로 복사",
     "moveToBin": "휴지통으로 이동"
   },
+  "fileEditor": {
+    "closeTitle": "닫기(Esc)",
+    "noFileOpen": "열린 파일 없음",
+    "pickFile": "트리에서 파일을 선택하면 여기에 표시됩니다.",
+    "copyAbsolutePath": "절대 경로 복사",
+    "saveShortcut": "저장(Cmd-S)",
+    "openInTheIde": "IDE에서 열기"
+  },
   "gitTab": {
     "notARepo": "git 저장소가 아닙니다.",
     "notARepoHint": "에이전트의 터미널에서 git init을 실행하세요.",
@@ -1460,6 +1591,7 @@
     "copyPath": "경로 복사"
   },
   "fullscreenTerminal": {
+    "title": "MUNDER DIFFLIN · 집중 모드",
     "showAgentList": "에이전트 목록 표시",
     "hideAgentList": "에이전트 목록 숨기기 (터미널 전체 너비)",
     "lightTheme": "라이트 테마로 전환",
@@ -1474,7 +1606,9 @@
     "ideTip": "IDE 열기: {{name}}의 작업 공간에서 파일을 탐색하고 편집하며, 커밋되지 않은 변경 사항을 확인합니다.",
     "openIdeAria": "IDE 열기",
     "openTerminalTip": "{{cwd}}에서 시스템 터미널 앱을 엽니다. 에이전트 자체 터미널과 별개인, 이 에이전트 폴더의 일반 셸입니다.",
-    "openTerminalAria": "이 에이전트 폴더에서 시스템 터미널 열기"
+    "openTerminalAria": "이 에이전트 폴더에서 시스템 터미널 열기",
+    "privateNote": "개인 메모",
+    "editAria": "{{name}} 편집"
   },
   "memoryPanel": {
     "pill": "🧠 메모리",
@@ -1572,6 +1706,10 @@
     "knowsAbout": "{{a}}이(가) “{{b}}”에 대해 알고 있음",
     "messagesLast": "메시지 {{count}}개 · 마지막: {{act}}",
     "noMemory": "아직 기록된 메모리가 없습니다.",
+    "broadcast": "전체 전송",
+    "human": "사람",
+    "quiet": "아직 기록된 메시지가 없습니다 — 하이브가 조용합니다. 에이전트 목록을 표시합니다.",
+    "sharedBy": "에이전트 {{count}}개가 공유",
     "legendRequest": "요청",
     "legendQuery": "질의",
     "legendPropose": "제안",
@@ -1580,6 +1718,34 @@
     "legendInformTopic": "알림/주제"
   },
   "integrations": {
+    "templates": {
+      "github": {
+        "secretHelp": "github.com/settings/tokens에서 작업자에게 필요한 범위로 세분화된 PAT 또는 클래식 PAT를 만드세요."
+      },
+      "linear": {
+        "secretHelp": "Linear → 설정 → 보안 및 액세스 → 개인 API 키. Authorization에 그대로 전송됩니다(\"Bearer\" 없음). 모든 호출은 /graphql로 POST합니다."
+      },
+      "jira": {
+        "secretLabel": "Authorization 헤더(Basic …)",
+        "secretHelp": "Basic 인증: \"Basic \" + base64(\"<email>:<api-token>\")를 붙여 넣으세요. 토큰은 id.atlassian.com → 보안 → API 토큰에서 만듭니다. your-domain을 Atlassian 사이트 주소로 바꾸세요."
+      },
+      "notion": {
+        "secretHelp": "notion.so/my-integrations → 내부 연동 시크릿. 대상 페이지와 DB를 해당 연동에 공유하세요. 모든 요청에는 \"Notion-Version: 2022-06-28\" 헤더도 필요합니다(작업자가 요청마다 전송합니다)."
+      },
+      "stripe": {
+        "secretHelp": "dashboard.stripe.com → 개발자 → API 키 → 시크릿 키(sk_live_/sk_test_). 제한된 키를 권장합니다. 본문은 JSON이 아닌 폼 인코딩 형식입니다."
+      },
+      "confluence": {
+        "secretLabel": "Authorization 헤더(Basic …)",
+        "secretHelp": "Basic 인증: \"Basic \" + base64(\"<email>:<api-token>\")를 붙여 넣으세요(Jira와 같은 Atlassian 토큰). your-domain을 사이트 주소로 바꾸세요."
+      },
+      "sentry": {
+        "secretHelp": "sentry.io → 설정 → 인증 토큰. 조직 범위 경로에는 /organizations/<org>/issues/와 같이 경로에 조직 슬러그가 들어갑니다."
+      },
+      "hubspot": {
+        "secretHelp": "HubSpot → 설정 → 연동 → 비공개 앱 → 앱 만들기 → 액세스 토큰(범위 crm.objects.*)."
+      }
+    },
     "where": {
       "slack": {
         "postLine": "에이전트는 답장뿐 아니라 Slack에서 메시지를 시작할 수 있습니다."
@@ -1887,6 +2053,8 @@
     "viewImage": "이미지 보기",
     "copyPath": "경로 복사",
     "saved": "저장됨",
+    "diffFailed": "변경 사항을 가져오지 못했습니다",
+    "loadingEditor": "편집기 불러오는 중…",
     "switchWorkspace": "전환",
     "switchBlocked": "작업 공간을 전환하기 전에 변경 사항을 저장하세요",
     "unsaved": {
@@ -1930,7 +2098,14 @@
     "literalDifference": "있는 그대로의 차이",
     "switchToTitle": "'{{head}}' 체크아웃",
     "switchTo": "{{branch}}(으)로 전환",
-    "noDifferences": "차이 없음"
+    "noDifferences": "차이 없음",
+    "relative": {
+      "seconds": "{{count}}초",
+      "minutes": "{{count}}분",
+      "hours": "{{count}}시간",
+      "days": "{{count}}일",
+      "months": "{{count}}개월"
+    }
   },
   "imagePreview": {
     "fitTitle": "이미지를 창에 맞게 축소",
@@ -1940,6 +2115,21 @@
     "viewSource": "소스 보기",
     "loading": "이미지 불러오는 중…",
     "decodeFailed": "이미지를 디코딩할 수 없음: 파일이 손상되었거나 이름이 잘못되었을 수 있음"
+  },
+  "ptyTerminalView": {
+    "live": "실시간 · pty {{ptyId}}",
+    "zoomOut": "축소(Cmd -)",
+    "resetZoom": "배율 초기화(Cmd 0)",
+    "zoomIn": "확대(Cmd +)"
+  },
+  "terminalView": {
+    "live": "실시간 · pipe-pane"
+  },
+  "usePtyParser": {
+    "waitingForReply": "응답을 기다리는 중",
+    "waitingDetail": "Claude가 입력을 기다리고 있습니다. 정확한 질문은 터미널에서 확인하세요.",
+    "approve": "승인",
+    "deny": "거부"
   },
   "pro": {
     "agentSleep": {

@@ -13,11 +13,13 @@
  * subscription, the click and the "you are current" flash live in
  * updateBadgeState.ts; this file is the pixels.
  */
+import { useTranslation } from 'react-i18next';
 import { useUpdateBadge } from './updateBadgeState';
 
 declare const __APP_VERSION__: string;
 
 export function UpdateBadge() {
+  const { t } = useTranslation();
   const { view, busy, checkedOk, click: onClick, interactive } = useUpdateBadge();
 
   // The chip only earns colour when it wants something: ready = mint (act on
@@ -86,10 +88,10 @@ export function UpdateBadge() {
             width: 18, height: 18, borderRadius: 'var(--cth-radius-pill, 999px)',
             background: 'var(--cth-mint-light, #d0f0e0)', color: 'var(--cth-ink-900)', fontSize: 12
           }}>&#10003;</span>
-          You are on the latest version.
+          {t('updates.latestVersion')}
         </div>
         <div style={{ marginTop: 4, color: 'var(--cth-ink-700)' }}>
-          v{__APP_VERSION__} is the newest release. Checked just now.
+          {t('updates.newestRelease', { version: __APP_VERSION__ })}
         </div>
       </div>
     )}
