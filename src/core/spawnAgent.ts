@@ -145,9 +145,9 @@ export interface SpawnDeps<O extends PtyOwner> {
   /** 0.5.6: the skill folders an agent was started with turned off, told at its start (the app keeps them
    *  for the capabilities sheet). */
   startedWithSkillsOff?: (agentId: string, folders: string[]) => void;
-  /** #920: a folder whose CLAUDE.md imports from outside its repository was answered «imports off» for a new agent; the
-   *  host tells the person once (config.ts settleExternalIncludes). Absent: nothing told. */
-  importsLeftOff?: (agentId: string, left: ConfigModule.ImportsLeftOff) => void;
+  /** #920: the app answered Claude Code's external CLAUDE.md imports dialog for a new agent's folder, allowed or off;
+   *  the host tells the person once (config.ts settleExternalIncludes). Absent: nothing told. */
+  importsAnswered?: (agentId: string, answered: ConfigModule.ImportsAnswered) => void;
 }
 
 /** The spawn path bound to its host. Returns the 0.5.5 `spawnAgentCore`. */
@@ -703,8 +703,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // Claude-only — other CLIs handle their own permission UX.
     if (claudeProvider) {
       try {
-        const left = ensureClaudePermissionsAccepted(opts.cwd);
-        if (left) d.importsLeftOff?.(opts.hive?.id ?? opts.id, left);
+        const answered = ensureClaudePermissionsAccepted(opts.cwd);
+        if (answered) d.importsAnswered?.(opts.hive?.id ?? opts.id, answered);
       } catch { /* never block spawn */ }
     }
     // Suppress first-run interactive prompts for providers that need it (e.g. Codex

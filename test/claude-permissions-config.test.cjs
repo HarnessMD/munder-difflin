@@ -190,7 +190,7 @@ test('repairs a config trusted only under the raw path spelling', () => {
 
 // Public #920: Claude Code 2.1.337 stops at "Allow external CLAUDE.md file
 // imports?" before its first prompt when a loaded CLAUDE.md imports a file
-// outside the project (a hive project with its own repository below a
+// outside the cwd (a hive project with its own repository below a
 // repository whose CLAUDE.md says "@AGENTS.md"). The answer is read from the
 // project's entry: the repository's top folder, the MAIN repository's for a
 // worktree, the folder itself outside any repository.
@@ -212,29 +212,38 @@ function lay(tree) {
 const at = (rel) => path.join(home, rel);
 function cleanTree(...tops) { for (const t of tops) fs.rmSync(at(t), { recursive: true, force: true }); fs.rmSync(recordPath, { force: true }); }
 
-test('no imports answer is written where the dialog would not show (point 2)', () => {
-  // An import that stays inside the project is not external: Claude Code asks nothing, so nothing is written,
-  // and the repository's top folder (often the person's own repository) is left alone.
+test('no imports answer is written where the dialog would not show', () => {
+  // A session in the repository's own top folder: AGENTS.md is inside the cwd, so Claude Code asks nothing
+  // (checked against 2.1.346), nothing is written, and the record stays empty.
+  lay({ 'r0/.git/': null, 'r0/CLAUDE.md': '@AGENTS.md\n', 'r0/AGENTS.md': 'rules' });
+  try {
+    assert.equal(ensureClaudePermissionsAccepted(at('r0'), recordPath), null);
+    assert.equal(readProjects()[fwd(at('r0'))].hasClaudeMdExternalIncludesWarningShown, undefined);
+    assert.equal(fs.existsSync(recordPath), false);
+  } finally { cleanTree('r0'); }
+});
+
+test('an import outside the cwd counts though it is inside the repository, and its approval is told (review 2 points 1 and 2)', () => {
+  // The CLI's own case: repo/CLAUDE.md names @AGENTS.md, the session runs in repo/projects/new. Claude Code
+  // 2.1.346 shows the dialog there, so it is answered under the repository's key; by the owner's rule it is allowed,
+  // and the approval comes back for the Inbox line.
   lay({ 'r2/.git/': null, 'r2/CLAUDE.md': '@AGENTS.md\n', 'r2/AGENTS.md': 'rules', 'r2/projects/new/': null });
   try {
-    assert.equal(ensureClaudePermissionsAccepted(at('r2/projects/new'), recordPath), null);
-    const projects = readProjects();
-    assert.equal(projects[fwd(at('r2'))], undefined);
-    for (const k of Array.from(new Set([fwd(at('r2/projects/new')), at('r2/projects/new')]))) {
-      assert.deepEqual(projects[k], { hasTrustDialogAccepted: true });
-    }
-    assert.equal(fs.existsSync(recordPath), false);
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('r2/projects/new'), recordPath),
+      { folder: fwd(at('r2')), imports: [at('r2/AGENTS.md')], approved: true, from: null });
+    assert.deepEqual(readProjects()[fwd(at('r2'))], ANSWERED_ON);
+    assert.deepEqual(Object.keys(readRecord()), [fwd(at('r2'))]);
   } finally { cleanTree('r2'); }
 });
 
-test('imports that stay in the repository of the file naming them are allowed, under the key Claude Code reads (point 1, the #920 shape)', () => {
+test('imports that stay in the repository of the file naming them are allowed, under the key Claude Code reads (the #920 shape)', () => {
   lay({
     'outer/.git/': null, 'outer/CLAUDE.md': 'See @AGENTS.md for the rules.\n', 'outer/AGENTS.md': 'rules',
     'outer/hive/.git/': null, 'outer/hive/projects/new/': null
   });
   try {
-    const left = ensureClaudePermissionsAccepted(at('outer/hive/projects/new'), recordPath);
-    assert.equal(left, null);
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('outer/hive/projects/new'), recordPath),
+      { folder: fwd(at('outer/hive')), imports: [at('outer/AGENTS.md')], approved: true, from: null });
     const projects = readProjects();
     assert.deepEqual(projects[fwd(at('outer/hive'))], ANSWERED_ON);
     // Only that key: not the folder's own, not the outer repository's.
@@ -244,18 +253,47 @@ test('imports that stay in the repository of the file naming them are allowed, u
   } finally { cleanTree('outer'); }
 });
 
-test('imports from outside any repository stay off and are told once (point 1)', () => {
+test('imports from outside any repository stay off and are told once', () => {
   lay({ 'plain/CLAUDE.md': '@RULES.md\n', 'plain/RULES.md': 'rules', 'plain/proj/.git/': null, 'plain/proj/new/': null });
   try {
-    const left = ensureClaudePermissionsAccepted(at('plain/proj/new'), recordPath);
-    assert.deepEqual(left, { folder: fwd(at('plain/proj')), imports: [at('plain/RULES.md')] });
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('plain/proj/new'), recordPath),
+      { folder: fwd(at('plain/proj')), imports: [at('plain/RULES.md')], approved: false, from: null });
     assert.deepEqual(readProjects()[fwd(at('plain/proj'))], ANSWERED_OFF);
     // A second start finds the answer in place: nothing written, nothing told.
     assert.equal(ensureClaudePermissionsAccepted(at('plain/proj/new'), recordPath), null);
   } finally { cleanTree('plain'); }
 });
 
-test('a worktree is answered under its main repository, the key Claude Code reads for it (point 5)', () => {
+test('a hidden file or a file in a hidden folder is never allowed by the rule (review 2 point 2)', () => {
+  lay({
+    'hid/.git/': null, 'hid/CLAUDE.md': 'Keys: @.aws/credentials and @.env\n',
+    'hid/.aws/credentials': 'secret', 'hid/.env': 'secret', 'hid/sub/': null
+  });
+  try {
+    const answered = ensureClaudePermissionsAccepted(at('hid/sub'), recordPath);
+    assert.equal(answered.approved, false);
+    assert.deepEqual(answered.imports.sort(), [at('hid/.aws/credentials'), at('hid/.env')].sort());
+    assert.deepEqual(readProjects()[fwd(at('hid'))], ANSWERED_OFF);
+  } finally { cleanTree('hid'); }
+});
+
+test('a home folder that is a repository: never allowed by the rule, and its answer is never copied below (review 2 points 2 and 3)', () => {
+  // A dotfiles setup: ~ is a repository and ~/CLAUDE.md names a file in it.
+  lay({ '.git/': null, 'CLAUDE.md': '@NOTES.md\n', 'NOTES.md': 'notes', 'work/new/': null, 'clones/x/.git/': null, 'clones/x/new/': null });
+  try {
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('work/new'), recordPath),
+      { folder: fwd(home), imports: [at('NOTES.md')], approved: false, from: null });
+    // The person then allows imports for ~ itself. A repository cloned below gets nothing from that answer.
+    const projects = readProjects();
+    projects[fwd(home)] = ANSWERED_ON;
+    fs.writeFileSync(projectConfigPath, JSON.stringify({ projects }), 'utf8');
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('clones/x/new'), recordPath),
+      { folder: fwd(at('clones/x')), imports: [at('NOTES.md')], approved: false, from: null });
+    assert.deepEqual(readProjects()[fwd(at('clones/x'))], ANSWERED_OFF);
+  } finally { cleanTree('.git', 'CLAUDE.md', 'NOTES.md', 'work', 'clones'); }
+});
+
+test('a worktree is answered under its main repository, the key Claude Code reads for it', () => {
   lay({
     'wtcase/CLAUDE.md': '@RULES.md\n', 'wtcase/RULES.md': 'rules',
     'wtcase/main/.git/worktrees/wt/commondir': '../..\n',
@@ -263,30 +301,40 @@ test('a worktree is answered under its main repository, the key Claude Code read
   });
   try {
     assert.equal(claudeProjectFolder(at('wtcase/wt/sub')), fwd(at('wtcase/main')));
-    const left = ensureClaudePermissionsAccepted(at('wtcase/wt/sub'), recordPath);
-    assert.equal(left.folder, fwd(at('wtcase/main')));
+    const answered = ensureClaudePermissionsAccepted(at('wtcase/wt/sub'), recordPath);
+    assert.equal(answered.folder, fwd(at('wtcase/main')));
     const projects = readProjects();
     assert.deepEqual(projects[fwd(at('wtcase/main'))], ANSWERED_OFF);
     assert.equal(projects[fwd(at('wtcase/wt'))], undefined);
   } finally { cleanTree('wtcase'); }
 });
 
-test("the person's own answer above wins; an answer the app wrote is never read as theirs (point 3)", () => {
-  lay({
-    'p3/CLAUDE.md': '@RULES.md\n', 'p3/RULES.md': 'rules',
-    'p3/a/.git/': null, 'p3/a/x/': null, 'p3/a/b/.git/': null, 'p3/a/b/new/': null
-  });
+test("an answer for a folder above the repository is never copied into it (review 2 point 3)", () => {
+  lay({ 'p3/CLAUDE.md': '@RULES.md\n', 'p3/RULES.md': 'rules', 'p3/a/b/.git/': null, 'p3/a/b/new/': null });
   try {
-    // Nobody answered yet: the app answers p3/a «off» by the owner's rule (RULES.md is in no repository).
-    assert.equal(ensureClaudePermissionsAccepted(at('p3/a/x'), recordPath).folder, fwd(at('p3/a')));
-    assert.deepEqual(readProjects()[fwd(at('p3/a'))], ANSWERED_OFF);
-    // The person then allows imports on p3. Below p3/a, the app's own «off» there is skipped: p3's approval is read.
-    const projects = readProjects();
-    projects[fwd(at('p3'))] = ANSWERED_ON;
-    fs.writeFileSync(projectConfigPath, JSON.stringify({ projects }), 'utf8');
-    assert.equal(ensureClaudePermissionsAccepted(at('p3/a/b/new'), recordPath), null);
-    assert.deepEqual(readProjects()[fwd(at('p3/a/b'))], ANSWERED_ON);
+    // The person allowed imports for p3 (or ~, or a drive). The repository p3/a/b below it is its own project:
+    // the owner's rule answers it (RULES.md is in no repository: off).
+    fs.writeFileSync(projectConfigPath, JSON.stringify({ projects: { [fwd(at('p3'))]: ANSWERED_ON, [fwd(at('p3/a'))]: ANSWERED_ON } }), 'utf8');
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('p3/a/b/new'), recordPath),
+      { folder: fwd(at('p3/a/b')), imports: [at('p3/RULES.md')], approved: false, from: null });
+    assert.deepEqual(readProjects()[fwd(at('p3/a/b'))], ANSWERED_OFF);
   } finally { cleanTree('p3'); }
+});
+
+test("the person's own answer inside the repository wins; an answer the app wrote is never read as theirs", () => {
+  lay({ 'p4/.git/': null, 'p4/CLAUDE.md': '@AGENTS.md\n', 'p4/AGENTS.md': 'rules', 'p4/sub/new/': null, 'p4/app/new/': null });
+  try {
+    // The person refused imports for p4/sub (an older Claude Code keyed the folder itself): copied, though the
+    // owner's rule would allow AGENTS.md.
+    fs.writeFileSync(projectConfigPath, JSON.stringify({ projects: { [fwd(at('p4/sub'))]: ANSWERED_OFF } }), 'utf8');
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('p4/sub/new'), recordPath),
+      { folder: fwd(at('p4')), imports: [at('p4/AGENTS.md')], approved: false, from: fwd(at('p4/sub')) });
+    // The same «off» under p4/app, but written by the app (its record says so): skipped, the rule answers.
+    fs.writeFileSync(projectConfigPath, JSON.stringify({ projects: { [fwd(at('p4/app'))]: ANSWERED_OFF } }), 'utf8');
+    fs.writeFileSync(recordPath, JSON.stringify({ [fwd(at('p4/app'))]: { approved: false, at: 'x' } }), 'utf8');
+    assert.deepEqual(ensureClaudePermissionsAccepted(at('p4/app/new'), recordPath),
+      { folder: fwd(at('p4')), imports: [at('p4/AGENTS.md')], approved: true, from: null });
+  } finally { cleanTree('p4'); }
 });
 
 test('an answer already given for the project is never changed', () => {
@@ -303,4 +351,58 @@ test('an answer already given for the project is never changed', () => {
     assert.equal(ensureClaudePermissionsAccepted(at('kept/proj/new'), recordPath), null);
     assert.equal(fs.readFileSync(projectConfigPath, 'utf8'), before);
   } finally { cleanTree('kept'); }
+});
+
+// Review 2 point 4: the record says only what ~/.claude.json holds, and keeps every writer's entry.
+const quietly = (fn) => {
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (...args) => { warnings.push(args.map(String).join(' ')); };
+  try { return { value: fn(), warnings }; } finally { console.warn = originalWarn; }
+};
+const r4Tree = { 'r4/.git/': null, 'r4/CLAUDE.md': '@AGENTS.md\n', 'r4/AGENTS.md': 'rules', 'r4/new/': null };
+const r4Trusted = () => JSON.stringify({
+  projects: Object.fromEntries(Array.from(new Set([fwd(at('r4/new')), at('r4/new')])).map((k) => [k, { hasTrustDialogAccepted: true }]))
+});
+
+test('nothing is recorded when ~/.claude.json could not be saved (review 2 point 4)', { skip: process.getuid?.() === 0 && 'root writes read-only files' }, () => {
+  lay(r4Tree);
+  fs.writeFileSync(projectConfigPath, r4Trusted(), 'utf8');
+  fs.chmodSync(projectConfigPath, 0o444);
+  try {
+    const { value, warnings } = quietly(() => ensureClaudePermissionsAccepted(at('r4/new'), recordPath));
+    assert.equal(value, null);
+    assert.ok(warnings.some((line) => line.includes(projectConfigPath)));
+    assert.equal(fs.existsSync(recordPath), false);
+  } finally { fs.chmodSync(projectConfigPath, 0o644); cleanTree('r4'); }
+});
+
+test("the record keeps another writer's entry and takes over a crashed writer's lock (review 2 point 4)", () => {
+  lay(r4Tree);
+  fs.mkdirSync(userData, { recursive: true });
+  const other = { 'C:/elsewhere': { approved: false, at: 'earlier' } };
+  fs.writeFileSync(recordPath, JSON.stringify(other), 'utf8');
+  fs.mkdirSync(`${recordPath}.lock`);
+  const old = new Date(Date.now() - 60_000);
+  fs.utimesSync(`${recordPath}.lock`, old, old);
+  try {
+    assert.equal(ensureClaudePermissionsAccepted(at('r4/new'), recordPath).approved, true);
+    const record = readRecord();
+    assert.deepEqual(record['C:/elsewhere'], other['C:/elsewhere']);
+    assert.equal(record[fwd(at('r4'))].approved, true);
+    assert.equal(fs.existsSync(`${recordPath}.lock`), false);
+    assert.deepEqual(fs.readdirSync(userData).filter((f) => f.endsWith('.tmp')), []);
+  } finally { fs.rmSync(`${recordPath}.lock`, { recursive: true, force: true }); cleanTree('r4'); }
+});
+
+test("a live writer's lock is never broken: the answer is saved, the record left alone (review 2 point 4)", () => {
+  lay(r4Tree);
+  fs.mkdirSync(`${recordPath}.lock`, { recursive: true });
+  try {
+    const { value, warnings } = quietly(() => ensureClaudePermissionsAccepted(at('r4/new'), recordPath));
+    assert.equal(value.approved, true);
+    assert.deepEqual(readProjects()[fwd(at('r4'))], ANSWERED_ON);
+    assert.ok(warnings.some((line) => line.includes(recordPath)));
+    assert.equal(fs.existsSync(recordPath), false);
+  } finally { fs.rmSync(`${recordPath}.lock`, { recursive: true, force: true }); cleanTree('r4'); }
 });

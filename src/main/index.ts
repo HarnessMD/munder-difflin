@@ -4705,13 +4705,20 @@ function startAgent(opts: AgentSpawnOptions, owner: Electron.WebContents | null)
       }, QUICK_EXIT_MS).unref?.();
     },
     startedWithSkillsOff: (agentId, folders) => { skillsOffAtLaunch.set(agentId, folders); },
-    // #920 (owner 12-10): a folder whose CLAUDE.md imports files from outside its repository starts with imports
-    // off; the person gets one line naming the folder, so they can allow them in Claude Code there. Once per
-    // folder: the answer is written once (config.ts settleExternalIncludes).
-    importsLeftOff: (agentId, left) => {
+    // #920 (owner 12-10): the app answered Claude Code's external CLAUDE.md imports dialog for a new agent's
+    // folder. Every answer it gives, allowed or off, gets one line naming the folder and the files, so an approval
+    // is never silent (#1004 review 2). Once per folder: the answer is written once (config.ts settleExternalIncludes).
+    importsAnswered: (agentId, a) => {
+      const files = a.imports.join(', ');
+      const why = a.from !== null
+        ? `as you answered for ${a.from}`
+        : a.approved ? 'as they stay inside its repository' : 'as the app allows only files of the same repository, never hidden ones, and never in a repository that holds your home folder';
+      const change = a.approved
+        ? `To turn them off, set hasClaudeMdExternalIncludesApproved to false for ${a.folder} in ~/.claude.json.`
+        : `To load them, set hasClaudeMdExternalIncludesApproved to true for ${a.folder} in ~/.claude.json.`;
       informGod(
-        `External CLAUDE.md imports off for ${left.folder}`,
-        `${agentId} started in ${left.folder} with these imports off, as they point outside its repository: ${left.imports.join(', ')}. To load them, open Claude Code there and allow external imports.`,
+        `External CLAUDE.md imports ${a.approved ? 'allowed' : 'off'} for ${a.folder}`,
+        `${agentId} started in ${a.folder} with these imports ${a.approved ? 'allowed' : 'off'}, ${why}: ${files}. ${change}`,
         undefined,
         'note'
       );
