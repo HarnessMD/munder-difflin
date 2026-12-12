@@ -48,12 +48,60 @@
     <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
   </entry>
   <entry>
+    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
+    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
+    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
+  </entry>
+  <entry>
+    <title>AI Chief of Staff: Draft Your Monthly Investor Update</title>
+    <link href="https://munderdiffl.in/blog/ai-chief-of-staff/" />
+    <id>https://munderdiffl.in/blog/ai-chief-of-staff/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI chief of staff for founders: turn a month of notes, metrics and decisions into an investor update draft and a decisions log, with samples.</summary>
+  </entry>
+  <entry>
+    <title>AI for Consultants: Turn Discovery Notes Into a Proposal</title>
+    <link href="https://munderdiffl.in/blog/ai-for-consultants/" />
+    <id>https://munderdiffl.in/blog/ai-for-consultants/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for consultants, shown on one real task: turn messy discovery call notes into a proposal draft with scope, phases, fee placeholders and open questions.</summary>
+  </entry>
+  <entry>
+    <title>AI for Ecommerce: Product Pages and Replies for a Small Shop</title>
+    <link href="https://munderdiffl.in/blog/ai-for-ecommerce/" />
+    <id>https://munderdiffl.in/blog/ai-for-ecommerce/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for ecommerce on one real task: turn a product spreadsheet into product page copy and a reply sheet for buyer questions, then check every claim.</summary>
+  </entry>
+  <entry>
     <title>AI for HR: Turn a New Hire Sheet Into an Onboarding Plan</title>
     <link href="https://munderdiffl.in/blog/ai-for-hr/" />
     <id>https://munderdiffl.in/blog/ai-for-hr/</id>
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI for HR, shown with one task: two AI agents turn a new hire sheet into a two week onboarding plan, a welcome email and a manager checklist.</summary>
+  </entry>
+  <entry>
+    <title>AI for Real Estate Agents: Listing, Open House and Follow Ups</title>
+    <link href="https://munderdiffl.in/blog/ai-for-real-estate-agents/" />
+    <id>https://munderdiffl.in/blog/ai-for-real-estate-agents/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for real estate agents, shown on one real task: turn your listing and visitor notes into a listing, an open house email and follow ups you check.</summary>
+  </entry>
+  <entry>
+    <title>AI for small business: turn a client email into a quote</title>
+    <link href="https://munderdiffl.in/blog/ai-for-small-business/" />
+    <id>https://munderdiffl.in/blog/ai-for-small-business/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for small business, taught with one weekly task: turn a client email thread into a quote, a follow up email and a dated to do list.</summary>
   </entry>
   <entry>
     <title>AI for Social Media: Plan Two Weeks of Posts With Two Agents</title>
@@ -64,12 +112,44 @@
     <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
   </entry>
   <entry>
+    <title>AI for Startups: Turn Your Deal Sheet Into a Monday Memo</title>
+    <link href="https://munderdiffl.in/blog/ai-for-startups/" />
+    <id>https://munderdiffl.in/blog/ai-for-startups/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
+  </entry>
+  <entry>
     <title>AI for Teachers: Turn a Unit Outline Into a Week of Lessons</title>
     <link href="https://munderdiffl.in/blog/ai-for-teachers/" />
     <id>https://munderdiffl.in/blog/ai-for-teachers/</id>
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI for teachers, step by step: turn a unit outline into five lesson plans, a quiz with an answer key and a family note, with a second agent checking.</summary>
+  </entry>
+  <entry>
+    <title>AI Market Research: A Sourced Competitor Brief, Checked by Agents</title>
+    <link href="https://munderdiffl.in/blog/ai-market-research/" />
+    <id>https://munderdiffl.in/blog/ai-market-research/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI market research for founders: one agent writes a competitor brief with a link for every claim, and a second agent checks each link before you use it.</summary>
+  </entry>
+  <entry>
+    <title>AI SDR for Founders: Account Notes and First Emails From a List</title>
+    <link href="https://munderdiffl.in/blog/ai-sdr/" />
+    <id>https://munderdiffl.in/blog/ai-sdr/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI SDR for founders who still sell: turn a list of target accounts into account notes and first touch email drafts that you check and send.</summary>
+  </entry>
+  <entry>
+    <title>AI Virtual Assistant: A Morning Email Brief for Solo Owners</title>
+    <link href="https://munderdiffl.in/blog/ai-virtual-assistant/" />
+    <id>https://munderdiffl.in/blog/ai-virtual-assistant/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI virtual assistant that reads the emails you saved overnight and writes a morning brief and three draft replies. Sample files included.</summary>
   </entry>
   <entry>
     <title>How to Automate Newsletter Drafts With Two AI Agents</title>
@@ -86,6 +166,22 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>The best AI agent depends on the jobs you repeat. Turn five weekly jobs into a pick sheet with two agents, then see what a person checks.</summary>
+  </entry>
+  <entry>
+    <title>How to blur a photo background on Windows with Microsoft Photos</title>
+    <link href="https://munderdiffl.in/blog/blur-photo-background-windows/" />
+    <id>https://munderdiffl.in/blog/blur-photo-background-windows/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Microsoft Photos on Windows can blur the background of a photo on your own PC. The steps, the fix for a bad edge, and Microsoft&#39;s limits.</summary>
+  </entry>
+  <entry>
+    <title>How to copy text from a photo on iPhone with Live Text</title>
+    <link href="https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/" />
+    <id>https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Live Text on iPhone turns the words in a photo into text you can copy and paste. The steps, the setting that turns it on, and Apple&#39;s limits.</summary>
   </entry>
   <entry>
     <title>LM Studio vs Ollama: Which to Install, and the First Commands</title>
@@ -126,6 +222,38 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>A weekly report template to copy, a sample team sheet, and two AI agents that fill it every Friday and check every number against the sheet.</summary>
+  </entry>
+  <entry>
+    <title>Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-10/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-10/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 8 to 10 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>What Is Google Anneal? Rust Formal Verification in Lean 4</title>
+    <link href="https://munderdiffl.in/blog/google-anneal/" />
+    <id>https://munderdiffl.in/blog/google-anneal/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Google Anneal explained: an alpha Lean 4 verifier for Rust, unsafe code included. What it checks, what it needs, how mature it is and how to try it.</summary>
+  </entry>
+  <entry>
+    <title>Nano Banana 3: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/nano-banana-3/" />
+    <id>https://munderdiffl.in/blog/nano-banana-3/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Nano Banana 3 is Google&#39;s new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark.</summary>
+  </entry>
+  <entry>
+    <title>OpenRouter State of AI 2026: Key Numbers and Top Models</title>
+    <link href="https://munderdiffl.in/blog/openrouter-state-of-ai-2026/" />
+    <id>https://munderdiffl.in/blog/openrouter-state-of-ai-2026/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenRouter&#39;s State of AI 2026 report in numbers: 3.13 quadrillion tokens, agents at 79% of tokens, and which models lead on tokens and on spend.</summary>
   </entry>
   <entry>
     <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
@@ -358,133 +486,5 @@
     <published>2026-12-02T00:00:00.000Z</published>
     <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
     <summary>Connect Munder Difflin to Claude as a custom connector: paste the MCP address, sign in with your Munder Difflin account, then ask for your office status.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Munder Difflin to Gemini With MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Munder Difflin to Gemini as a custom app with the MCP address, or use Gemini CLI if Google&#39;s US, age or account rules leave you out.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Munder Difflin to Grok With MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-grok/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-grok/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Munder Difflin to Grok: add a custom connector at grok.com/connectors with the MCP address, then sign in with your Munder Difflin account.</summary>
-  </entry>
-  <entry>
-    <title>Cursor Is Now Grok Build: What Changes and What Stays the Same</title>
-    <link href="https://munderdiffl.in/blog/cursor-is-now-grok-build/" />
-    <id>https://munderdiffl.in/blog/cursor-is-now-grok-build/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Grok Build now includes Cursor: on 30 Nov 2026 grok.com said Cursor became the Grok Build desktop app, with the IDE, sessions and models as before.</summary>
-  </entry>
-  <entry>
-    <title>Ask AI about a photo with no signal: Google AI Edge Gallery</title>
-    <link href="https://munderdiffl.in/blog/google-ai-edge-gallery-offline/" />
-    <id>https://munderdiffl.in/blog/google-ai-edge-gallery-offline/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Google AI Edge Gallery, listed as &quot;Free&quot; on the App Store, answers questions about your photos offline. What you need, the steps, the models and the limits.</summary>
-  </entry>
-  <entry>
-    <title>How to blur faces in a photo before you send it, with Signal</title>
-    <link href="https://munderdiffl.in/blog/signal-blur-faces/" />
-    <id>https://munderdiffl.in/blog/signal-blur-faces/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Signal, a messaging app, has a blur tool that finds and covers faces on your phone. The steps, what it misses, and what to check besides faces.</summary>
-  </entry>
-  <entry>
-    <title>The Game Awards 2026: Predictions, Clips and Recaps With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/the-game-awards-2026-content-plan/" />
-    <id>https://munderdiffl.in/blog/the-game-awards-2026-content-plan/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>The Game Awards 2026 is Thursday 10 December at the Peacock Theater, Los Angeles. The nominees, a predictions template and a clip and recap plan.</summary>
-  </entry>
-  <entry>
-    <title>What Is Amazon Ergo? Amazon&#39;s Open Weights Coding Model</title>
-    <link href="https://munderdiffl.in/blog/what-is-amazon-ergo/" />
-    <id>https://munderdiffl.in/blog/what-is-amazon-ergo/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Amazon Ergo is Amazon&#39;s open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits.</summary>
-  </entry>
-  <entry>
-    <title>Why Anthropic Delayed Its Next Model: We Must Pace the Frontier</title>
-    <link href="https://munderdiffl.in/blog/why-anthropic-delayed-its-next-model/" />
-    <id>https://munderdiffl.in/blog/why-anthropic-delayed-its-next-model/</id>
-    <published>2026-12-02T00:00:00.000Z</published>
-    <updated>2026-12-02T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Anthropic delayed pretraining its next model by at least six weeks, from November to January, mainly to improve weight security and alignment, Amodei writes.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 1 Dec 2026: Lattice Papers and Pacing the Frontier</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-01/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-01/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 30 Nov to 1 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>Anthropic&#39;s Lattice Cryptography Papers: Is ML-KEM Still Safe?</title>
-    <link href="https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/" />
-    <id>https://munderdiffl.in/blog/anthropic-lattice-cryptography-ml-kem/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Yes, for now. Anthropic&#39;s lattice papers give a quantum attack on some Module-LWE problems that cryptographers call galactic in scale. Checked 1 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to Edit Video With Claude Code Using an FFmpeg Skill</title>
-    <link href="https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/" />
-    <id>https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini API File Slicing: Read Only the Part of a File You Need</title>
-    <link href="https://munderdiffl.in/blog/gemini-api-file-slicing/" />
-    <id>https://munderdiffl.in/blog/gemini-api-file-slicing/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Add a processing object to a Gemini API document block to send only chosen pages, sheets or layers, and Gemini bills just that slice. Checked 1 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Hanukkah 2026 Planner: Eight Nights of Gifts and Food With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/hanukkah-2026-planner/" />
-    <id>https://munderdiffl.in/blog/hanukkah-2026-planner/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Hanukkah 2026 runs from sundown Friday 4 Dec to nightfall Saturday 12 Dec. An eight night planner for gifts, food and guests, plus a budget template.</summary>
-  </entry>
-  <entry>
-    <title>How to Run llama.cpp on AMD GPUs: ROCm or Vulkan</title>
-    <link href="https://munderdiffl.in/blog/llama-cpp-amd-gpu/" />
-    <id>https://munderdiffl.in/blog/llama-cpp-amd-gpu/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Run llama.cpp on an AMD GPU with a prebuilt Vulkan or ROCm binary, or build it with -DGGML_VULKAN=ON or -DGGML_HIP=ON. Checked 1 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to have a printed letter read aloud with Seeing AI, free</title>
-    <link href="https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/" />
-    <id>https://munderdiffl.in/blog/seeing-ai-read-letter-aloud/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Seeing AI from Microsoft reads a printed page aloud and answers questions about it. The steps, questions to ask, the limits and what Microsoft does not say.</summary>
-  </entry>
-  <entry>
-    <title>How to identify a plant with Seek by iNaturalist, free</title>
-    <link href="https://munderdiffl.in/blog/seek-inaturalist-identify-plant/" />
-    <id>https://munderdiffl.in/blog/seek-inaturalist-identify-plant/</id>
-    <published>2026-12-01T00:00:00.000Z</published>
-    <updated>2026-12-01T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Seek by iNaturalist names a plant while you point your phone at it, with no account. The steps, the camera settings for garden plants and the limits.</summary>
   </entry>
 </feed>

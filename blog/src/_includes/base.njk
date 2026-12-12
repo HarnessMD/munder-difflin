@@ -136,6 +136,8 @@
   })();
 </script>
 {% block scripts %}{% endblock %}
+{#- Download attribution: sends the data-event clicks and adds src/cta to links to harnessmd.com/download. -#}
+<script defer src="{{ '/assets/track.js' | u }}"></script>
 {% if theme.corkboard %}
 <script defer src="{{ '/assets/corkboard/blog.js' | u }}"></script>
 {%- if layout == "post.njk" or page.url == "/" %}
