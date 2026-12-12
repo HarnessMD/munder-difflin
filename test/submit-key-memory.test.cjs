@@ -72,22 +72,28 @@ const VERIFY = { kind: 'verify', replacedKey: CLAUDE_SUBMIT_KEY };
 const SENT = { outcome: 'submitted' };
 
 test('keyTrialFor: a send with a retry key is a probe of its key; one with a learned key verifies it', () => {
-  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, retryEncoding('hello'), null), PROBE);
-  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, learnedEncoding('hello'), 'process'), VERIFY);
-  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, learnedEncoding('hello'), 'host'), VERIFY);
+  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, retryEncoding('hello'), null, false), PROBE);
+  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, learnedEncoding('hello'), 'process', false), VERIFY);
+  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, learnedEncoding('hello'), 'host', false), VERIFY);
+  // A learned key that fails in a press only pass is still forgotten.
+  assert.deepEqual(keyTrialFor(WINDOWS_11_POLICY, learnedEncoding('hello'), 'process', true), VERIFY);
+});
+
+test('keyTrialFor: a press only pass is no probe: its first press is a retry, or the key only because the box was unread', () => {
+  assert.equal(keyTrialFor(WINDOWS_11_POLICY, retryEncoding('hello'), null, true), null);
 });
 
 test('keyTrialFor: no trial where the policy does not learn, or with no retry key (macOS, Linux, Windows 10, off, on)', () => {
   for (const policy of [WINDOWS_10_POLICY, MAC_POLICY, LINUX_POLICY, OFF_POLICY, ON_POLICY]) {
     const enc = withSubmitKeyPolicy(submitEncodingFor('claude', 'hello', CLAUDE_VERSION), policy.replaceDropped, policy.retryWith);
-    assert.equal(keyTrialFor(policy, enc, null), null);
+    for (const pressOnly of [false, true]) assert.equal(keyTrialFor(policy, enc, null, pressOnly), null);
   }
   // Windows 10's rule and on replace the key from the first press, as a learned key does: still no trial.
-  assert.equal(keyTrialFor(ON_POLICY, learnedEncoding('hello'), null), null);
+  assert.equal(keyTrialFor(ON_POLICY, learnedEncoding('hello'), null, false), null);
   // A policy that does not learn: no trial, whatever the keys.
-  assert.equal(keyTrialFor(OFF_POLICY, retryEncoding('hello'), null), null);
-  assert.equal(keyTrialFor(OFF_POLICY, learnedEncoding('hello'), 'process'), null);
-  assert.equal(keyTrialFor(WINDOWS_11_POLICY, submitEncodingFor('claude', 'hello', CLAUDE_VERSION), null), null);
+  assert.equal(keyTrialFor(OFF_POLICY, retryEncoding('hello'), null, false), null);
+  assert.equal(keyTrialFor(OFF_POLICY, learnedEncoding('hello'), 'process', false), null);
+  assert.equal(keyTrialFor(WINDOWS_11_POLICY, submitEncodingFor('claude', 'hello', CLAUDE_VERSION), null, false), null);
 });
 
 test('keyTrialFor: keys with no log name of their own are never probed (both would name as other); a learned one is still verified', () => {
@@ -95,10 +101,10 @@ test('keyTrialFor: keys with no log name of their own are never probed (both wou
   const unnamedRetry = { ...retryEncoding('hello'), retryKey: '\x1b\r' };
   const bothUnnamed = { ...retryEncoding('hello'), key: '\x1b[13;1u', retryKey: '\x1b\r' };
   assert.equal(submitKeyName(bothUnnamed.key), submitKeyName(bothUnnamed.retryKey));
-  for (const enc of [unnamedFirst, unnamedRetry, bothUnnamed]) assert.equal(keyTrialFor(WINDOWS_11_POLICY, enc, null), null);
+  for (const enc of [unnamedFirst, unnamedRetry, bothUnnamed]) assert.equal(keyTrialFor(WINDOWS_11_POLICY, enc, null, false), null);
   // A learned key that ends stuck is still forgotten: forgetting is always safe.
   const learnedUnnamed = withSubmitKeyPolicy({ ...submitEncodingFor('claude', 'hello', CLAUDE_VERSION), key: '\x1b[13;1u' }, new Map([['\x1b[13;1u', PLAIN_RETURN_KEY]]));
-  const trial = keyTrialFor(WINDOWS_11_POLICY, learnedUnnamed, 'process');
+  const trial = keyTrialFor(WINDOWS_11_POLICY, learnedUnnamed, 'process', false);
   assert.deepEqual(trial, { kind: 'verify', replacedKey: '\x1b[13;1u' });
   assert.deepEqual(classifyKeyTrial(trial, [keyPress(), keyPress(true)], { outcome: 'stuck' }), { kind: 'learned-key-failed', key: '\x1b[13;1u' });
 });
@@ -123,7 +129,8 @@ test('classifyKeyTrial probe: anything not listed says nothing', () => {
   assert.equal(classifyKeyTrial(PROBE, [keyPress(), retryPress(), keyPress()], SENT), null);
   // The key pressed last on our text at the end of the box: no retry key proved anything.
   assert.equal(classifyKeyTrial(PROBE, [keyPress(), keyPress(true)], SENT), null);
-  // A press of the retry key with no press of the key before it, or on a box not seen to hold our text.
+  // Shapes no send of a probe writes, kept out all the same: a first press of the retry key, a retry key press on a
+  // box not seen to hold our text.
   assert.equal(classifyKeyTrial(PROBE, [retryPress()], SENT), null);
   assert.equal(classifyKeyTrial(PROBE, [keyPress(), retryPress(null)], SENT), null);
 });
@@ -589,6 +596,70 @@ test('a learned Return is kept when the screen cannot be read and the hook comes
   assert.equal(t.memoryLines().length, linesBefore);
   assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
   assert.deepEqual(t.hooks.map((h) => h.text), [msg(1), msg(2)]);
+});
+
+test('a press only pass on an unread screen whose CSI u meets a late hook of the earlier send: the host hint stays', async () => {
+  // Copilot on #1012: the pass falls back to CSI u on the unread box, and the hook that comes is the earlier send's.
+  const drops = [];
+  const t = console_(WINDOWS_11_POLICY, { drops });
+  await t.send('target', msg(1));
+  drops.push(CLAUDE_SUBMIT_KEY);
+  await t.send('pty-1', msg(2));
+  await t.send('pty-2', msg(3));
+  assert.deepEqual(t.memoryLines().map((e) => e.layer), ['process', 'process', 'host']);
+  drops.length = 0;
+  t.unreadable = true;
+  t.hookDelayMs = 6000;
+  const earlier = await t.send('target', '/model');
+  assert.equal(earlier.outcome, 'unconfirmed');
+  const hooksBefore = t.hooks.length;
+  const pass = await t.send('target', '/model', { pressOnly: true });
+  assert.equal(pass.outcome, 'submitted');
+  assert.equal(pass.provedBy, 'csi-u');
+  // No hook of its own: the earlier send's proved it. The memory heard nothing, and a new terminal keeps the hint.
+  assert.equal(t.hooks.length, hooksBefore);
+  assert.equal(t.memoryLines().length, 3);
+  t.unreadable = false;
+  t.hookDelayMs = 0;
+  await t.send('pty-3', msg(4));
+  assert.deepEqual(t.keysOf('pty-3'), ['cr']);
+  assert.equal(t.sendLines().pop().keySource, 'host');
+});
+
+test('a press only pass that falls back to CSI u, then sends on a Return: nothing learned from it', async () => {
+  const t = console_(WINDOWS_11_POLICY);
+  // Its first send held by a person: the text sits in the box, no press written.
+  t.refusePresses = true;
+  await t.send('pty-1', msg(1));
+  t.refusePresses = false;
+  // Unread until the pass's first press is written; then the box shows our text at its end.
+  Object.defineProperty(t, 'unreadable', { get: () => t.keysOf('pty-1').length === 0 });
+  const pass = await t.send('pty-1', msg(1), { pressOnly: true });
+  assert.equal(pass.outcome, 'submitted');
+  assert.deepEqual(t.keysOf('pty-1'), ['csi-u', 'cr']);
+  assert.deepEqual(t.memoryLines(), []);
+  // The next send still starts on CSI u: no key was learned.
+  const next = await t.send('pty-1', msg(2));
+  assert.deepEqual(t.keysOf('pty-1').slice(2, 3), ['csi-u']);
+  assert.equal('keySource' in t.sendLines().pop(), false);
+  assert.equal(next.outcome, 'submitted');
+});
+
+test('a learned key that ends stuck in a press only pass is still forgotten', async () => {
+  const memory = new SubmitKeyMemory();
+  const learning = console_(WINDOWS_11_POLICY, { memory });
+  await learning.send('pty-1', msg(1));
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
+  // The console now drops the plain Return too, and the text was left in the box.
+  const failing = console_(WINDOWS_11_POLICY, { drops: [CLAUDE_SUBMIT_KEY, PLAIN_RETURN_KEY], memory });
+  failing.refusePresses = true;
+  await failing.send('pty-1', msg(2));
+  failing.refusePresses = false;
+  const stuck = await failing.send('pty-1', msg(2), { pressOnly: true });
+  assert.equal(stuck.outcome, 'stuck');
+  assert.ok(stuck.presses > 0);
+  assert.deepEqual(failing.memoryLines().map((e) => [e.change, e.layer, e.reason]), [['cleared', 'process', 'learned-key-failed']]);
+  assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, null);
 });
 
 test('a trial that cannot be settled: the send goes as without memory, and one failed line says so by kind', async () => {

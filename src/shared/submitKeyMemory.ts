@@ -138,8 +138,8 @@ export function submitKeyHostId(print: SubmitKeyHostPrint): string {
 
 /**
  * What a send can teach, decided before it goes:
- *  - probe: a send with a retry key;
- *  - verify: a send with a learned key.
+ *  - probe: a send with a retry key, not press only (its first press is never the key's own);
+ *  - verify: a send with a learned key, press only too.
  * Null where the policy does not learn, there is no retry key, or a key has no log name.
  */
 export type KeyTrial =
@@ -147,11 +147,12 @@ export type KeyTrial =
   | { kind: 'verify'; replacedKey: string };
 
 export function keyTrialFor(
-  policy: Pick<SubmitKeyPolicy, 'learn'> | null | undefined, encoding: SubmitEncoding, learned: SubmitKeyLayer | null
+  policy: Pick<SubmitKeyPolicy, 'learn'> | null | undefined, encoding: SubmitEncoding, learned: SubmitKeyLayer | null,
+  pressOnly: boolean
 ): KeyTrial | null {
   if (!policy?.learn) return null;
   if (learned !== null) return encoding.replacedKey === undefined ? null : { kind: 'verify', replacedKey: encoding.replacedKey };
-  if (encoding.retryKey === undefined) return null;
+  if (encoding.retryKey === undefined || pressOnly) return null;
   if (!namedSubmitKey(encoding.key) || !namedSubmitKey(encoding.retryKey)) return null;
   return { kind: 'probe', key: encoding.key, retryKey: encoding.retryKey };
 }
@@ -164,8 +165,7 @@ export function pressFactsComplete(facts: readonly PressFact[], presses: number)
 /**
  * What a trial's presses and result showed; null for anything not listed:
  *  - verify: failed when stuck after a press, or when a press after a timed-out gate still found our text;
- *  - probe: dropped when a retry key press after the key found our text and the retry key went last; took when
- *    its one press, the key, was proved.
+ *  - probe: dropped when the last press, the retry key, went on our text; took when its one press, the key, did.
  */
 export function classifyKeyTrial(
   trial: KeyTrial, facts: readonly PressFact[], result: Pick<SubmitResult, 'outcome' | 'firstPressGate'>
@@ -178,13 +178,12 @@ export function classifyKeyTrial(
       return null;
     }
     case 'probe': {
-      if (result.outcome !== 'submitted' || facts.length === 0) return null;
-      const firstKey = facts.findIndex((p) => p.slot === 'key');
-      const retryOnText = firstKey >= 0 && facts.slice(firstKey + 1).some((p) => p.slot === 'retryKey' && p.pending === true);
-      if (retryOnText && facts[facts.length - 1].slot === 'retryKey') {
+      if (result.outcome !== 'submitted' || facts.length === 0 || facts[0].slot !== 'key') return null;
+      const last = facts[facts.length - 1];
+      if (last.slot === 'retryKey' && last.pending === true) {
         return { kind: 'first-key-dropped', key: trial.key, retryKey: trial.retryKey };
       }
-      if (facts.length === 1 && facts[0].slot === 'key') return { kind: 'first-key-took', key: trial.key };
+      if (facts.length === 1) return { kind: 'first-key-took', key: trial.key };
       return null;
     }
     default: {

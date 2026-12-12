@@ -511,10 +511,10 @@ export class PtySubmitter {
     // any text that ends as one (the renderer's idle nudge goes as 'queue').
     const ids = wakeIds(originalText);
     const wake = req.source === 'nudge' || ids.filed.length > 0 || ids.yours.length > 0;
-    // What this send can teach the memory.
+    // What this send can teach the memory, now that the Codex check settled whether it is press only.
     let trial: KeyTrial | null = null;
     try {
-      trial = keyTrialFor(keyPolicy, encoding, learned.layer);
+      trial = keyTrialFor(keyPolicy, encoding, learned.layer, req.pressOnly === true);
     } catch (e) {
       // The memory is a cache: the send goes on.
       this.logKeyMemory(req, { change: 'failed', layer: 'all', reason: 'trial', error: faultKind(e) });
