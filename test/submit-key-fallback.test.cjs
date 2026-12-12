@@ -418,7 +418,6 @@ test('#980 fixed: a Windows 11 host that drops CSI u submits on the second press
   assert.equal(result.provedBy, 'cr');
   // CSI u before any read of the box; the Return on our text at its end: what the key memory learns from.
   assert.deepEqual(heard.facts, [KEY_UNREAD, RETRY_ON_TEXT]);
-  assert.equal(result.retryOnText, true);
   assert.equal(result.firstPressGate, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u', 'cr']);
   const [first, second] = keyWrites(cli.writes);
@@ -438,7 +437,6 @@ test('a host that takes CSI u submits on the first press and never presses a Ret
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'csi-u');
   assert.deepEqual(heard.facts, [KEY_UNREAD]);
-  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u']);
   assert.equal(keyWrites(cli.writes)[0].at - cli.startedAt, PTY_SUBMIT_DELAY_MS);
 });
@@ -452,7 +450,6 @@ test('a late hook on a CSI u that went in: the box is empty at 4 s, so no Return
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'csi-u');
   assert.deepEqual(heard.facts, [KEY_UNREAD]);
-  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(keyNames(cli.writes), ['csi-u']);
 });
 
@@ -488,7 +485,6 @@ test('a Return on a box that showed our text only after CSI u went out still cou
   assert.equal(result.outcome, 'submitted');
   assert.equal(result.provedBy, 'cr');
   assert.deepEqual(heard.facts, [KEY_UNREAD, RETRY_ON_TEXT]);
-  assert.equal(result.retryOnText, true);
 });
 
 test('no key works: CSI u once, then a Return at each retry, and the text is stuck', async () => {
@@ -558,7 +554,6 @@ test('a press only pass with a retry key starts on the Return: its text already 
   assert.equal(result.provedBy, 'cr');
   // Its first press is the retry key, read first: no press of the key went out in this pass.
   assert.deepEqual(heard.facts, [RETRY_ON_TEXT]);
-  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(cli.writes.map((entry) => [entry.at - cli.startedAt, submitKeyName(entry.data)]), [[0, 'cr']]);
 });
 
@@ -572,7 +567,6 @@ test('a press only pass whose first Return a person refused: the Return written 
   assert.equal(result.presses, 1);
   assert.equal(result.provedBy, 'cr');
   assert.deepEqual(heard.facts, [RETRY_ON_TEXT]);
-  assert.equal(result.retryOnText, undefined);
   assert.deepEqual(keyNames(cli.writes), ['cr']);
 });
 
@@ -697,7 +691,6 @@ test('a box with text after ours (a CSI u turned into [13u) gets no Return: the 
   assert.equal(result.outcome, 'stuck');
   assert.equal(result.presses, 1);
   assert.deepEqual(keyNames(cli.writes), ['csi-u']);
-  assert.equal(result.retryOnText, undefined);
   const slash = simulatedClaude({ droppedKeys: [CLAUDE_SUBMIT_KEY], render: (boxText) => `${boxText}[13u` });
   const command = await typeAndSubmit(slash.io, { text: '/remote-control', encoding: retryEncoding('/remote-control'), idle: true });
   assert.equal(command.presses, 1);

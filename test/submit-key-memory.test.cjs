@@ -450,7 +450,6 @@ test('#980 with memory: the first send waits for the Return retry; every later o
   assert.equal(first.outcome, 'submitted');
   assert.equal(first.presses, 2);
   assert.equal(first.provedBy, 'cr');
-  assert.equal(first.retryOnText, true);
   assert.ok(first.ms >= PTY_SUBMIT_DELAY_MS + PTY_RETRY_AFTER_MS, String(first.ms));
   // The process learns at once; one send is not yet a host.
   assert.deepEqual(t.memoryLines().map((e) => [e.change, e.layer, e.from, e.to, e.ptyId]), [
@@ -557,7 +556,6 @@ test('a learned Return that needed a second press after its gate timed out is fo
   assert.equal(blind.outcome, 'submitted');
   assert.equal(blind.firstPressGate, 'timeout');
   assert.equal(blind.presses, 2);
-  assert.equal(blind.againOnText, true);
   assert.deepEqual(t.memoryLines().slice(1).map((e) => [e.change, e.layer, e.reason]), [['cleared', 'process', 'learned-key-failed']]);
   assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, null);
   const keysBefore = t.keysOf('pty-1').length;
@@ -592,7 +590,6 @@ test('a learned Return is kept when the screen cannot be read and the hook comes
   assert.equal(late.outcome, 'submitted');
   assert.equal(late.firstPressGate, 'timeout');
   assert.equal(late.presses, 2);
-  assert.equal('againOnText' in late, false);
   assert.equal(t.memoryLines().length, linesBefore);
   assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, 'process');
   assert.deepEqual(t.hooks.map((h) => h.text), [msg(1), msg(2)]);
@@ -660,6 +657,19 @@ test('a learned key that ends stuck in a press only pass is still forgotten', as
   assert.ok(stuck.presses > 0);
   assert.deepEqual(failing.memoryLines().map((e) => [e.change, e.layer, e.reason]), [['cleared', 'process', 'learned-key-failed']]);
   assert.equal(memory.replacementsFor({ ptyId: 'pty-1', pid: 4242 }, HOST).layer, null);
+});
+
+test('Windows 10 and on: a send whose first Return is lost touches no memory, and its result has no field the memory added', async () => {
+  for (const policy of [WINDOWS_10_POLICY, ON_POLICY]) {
+    // A store that throws on any use: a read or a write of it would show as a `failed` memory line.
+    const t = console_(policy, { drops: [], memory: new SubmitKeyMemory(brokenStore(), brokenStore()) });
+    t.dropNextReturn = true;
+    const r = await t.send('pty-1', msg(1));
+    assert.equal(r.outcome, 'submitted');
+    assert.deepEqual(t.keysOf('pty-1'), ['cr', 'cr']);
+    assert.equal('retryOnText' in r || 'againOnText' in r, false);
+    assert.deepEqual(t.memoryLines(), []);
+  }
 });
 
 test('a trial that cannot be settled: the send goes as without memory, and one failed line says so by kind', async () => {

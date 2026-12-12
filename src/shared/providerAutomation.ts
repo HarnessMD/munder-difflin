@@ -494,12 +494,6 @@ export interface SubmitResult {
   /** Submitted with an encoding that has a retryKey: the key pressed last before proof was seen, by name ('csi-u',
    *  'cr'). Correlation only: a late hook for an earlier press can come after a later one. Unset with no press of ours. */
   provedBy?: string;
-  /** A press of the retry key, after one of the key, found our text still in the box: the key had not sent it by then.
-   *  Unset when no such press was written. */
-  retryOnText?: true;
-  /** A replaced key (replacedKey): a later press found our text still in the box, so the press before had not sent it.
-   *  Unset on an unread screen. */
-  againOnText?: true;
 }
 
 /** A key press written, for SubmitPlan.onPress: which key, and whether the box last showed our text. */
@@ -640,17 +634,10 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
   let gateMs = 0;
   // The key written last, for provedBy (only an encoding with a retry key has two keys to tell apart).
   let lastKey: string | null = null;
-  // A press of the key went out, and then one of the retry key on our text still in the box (retryOnText).
-  let keyPressed = false;
-  let retryOnText = false;
-  // A replaced key: a press after the first on our text still in the box (againOnText).
-  let againOnText = false;
   const result = (outcome: SubmitOutcome, proof: SubmitProof): SubmitResult => ({
     outcome, proof, presses, ms: io.now() - started,
     ...(gate === 'not-gated' ? {} : { firstPressGate: gate, gateMs }),
-    ...(outcome === 'submitted' && enc.retryKey !== undefined && lastKey !== null ? { provedBy: submitKeyName(lastKey) } : {}),
-    ...(retryOnText ? { retryOnText: true as const } : {}),
-    ...(againOnText ? { againOnText: true as const } : {})
+    ...(outcome === 'submitted' && enc.retryKey !== undefined && lastKey !== null ? { provedBy: submitKeyName(lastKey) } : {})
   });
 
   if (!plan.pressOnly) {
@@ -702,16 +689,11 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
       io.log?.('the box could not be read: the key itself, not the retry key');
       key = enc.key;
     }
-    // Read before the write: lastPending is what the screen showed just before this press.
-    const onText = keyPressed && enc.retryKey !== undefined && key === enc.retryKey && lastPending === true;
-    const againOn = enc.replacedKey !== undefined && presses > 0 && lastPending === true;
+    // The box as last read before this press.
     const fact: PressFact = { slot: key === enc.key ? 'key' : 'retryKey', pending: lastPending };
     await io.write(key);
     lastKey = key;
     presses += 1;
-    if (key === enc.key) keyPressed = true;
-    if (onText) retryOnText = true;
-    if (againOn) againOnText = true;
     if (onPress) {
       try { onPress(fact); } catch { /* the send goes on */ }
     }
