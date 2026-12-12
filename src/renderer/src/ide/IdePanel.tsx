@@ -305,7 +305,7 @@ export function IdePanel() {
     setDiffData((p) => ({ ...p, [rel]: { status: 'loading', head: '', working: '' } }));
     window.cth.gitDiff(root, rel).then((res) => {
       if (!('ok' in res) || res.ok !== true) {
-        const error = 'error' in res && typeof res.error === 'string' ? res.error : 'diff failed';
+        const error = 'error' in res && typeof res.error === 'string' ? res.error : t('idePanel.diffFailed');
         setDiffData((p) => ({ ...p, [rel]: { status: 'error', head: '', working: '', error } }));
         return;
       }
@@ -316,7 +316,7 @@ export function IdePanel() {
           : { status: 'ready', head: res.head, working: res.working }
       }));
     });
-  }, [root]);
+  }, [root, t]);
 
   // ─── Tab actions ──────────────────────────────────────────────────────────
   /** Insert after the active tab, the way a browser does, unless it exists. */
@@ -367,7 +367,7 @@ export function IdePanel() {
       window.cth.gitShowFile(repo, revB, rel)
     ]).then(([a, b]) => {
       if (!a.ok || !b.ok) {
-        const error = (!a.ok ? a.error : !b.ok ? (b as { error: string }).error : 'diff failed');
+        const error = (!a.ok ? a.error : !b.ok ? (b as { error: string }).error : t('idePanel.diffFailed'));
         setDiffData((p) => ({ ...p, [key]: { status: 'error', head: '', working: '', error } }));
         return;
       }
@@ -377,7 +377,7 @@ export function IdePanel() {
       }
       setDiffData((p) => ({ ...p, [key]: { status: 'ready', head: a.content, working: b.content } }));
     });
-  }, [gitRoot, root, openTab]);
+  }, [gitRoot, root, openTab, t]);
 
   /** A project compare (round 2 item 5): the file as it was where the agent's
    *  branch left its base, beside the file in the agent's folder now, what is

@@ -16,6 +16,8 @@
  * trailing slash, so the chip and the message line both say it is a folder.
  */
 
+import { enT } from './enFallback';
+
 export type AttachWant = 'any' | 'files' | 'folders';
 
 export interface AttachDialogOptions {
@@ -31,6 +33,14 @@ export const ATTACH_FILTERS: { name: string; extensions: string[] }[] = [
   { name: 'Videos', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv', 'avi', 'mpg', 'mpeg'] }
 ];
 
+/** Locale key for each filter's shown name, by the filter's own name, so a new filter shows its English name instead of a wrong label. */
+const ATTACH_FILTER_KEYS: Record<string, string> = {
+  'All Files': 'main.dialog.allFilesFilter',
+  Images: 'main.dialog.imagesFilter',
+  PDF: 'main.dialog.pdfFilter',
+  Videos: 'main.dialog.videosFilter'
+};
+
 /** One picker takes files and folders together only on the Mac. */
 export function mixesFilesAndFolders(platform: string): boolean {
   return platform === 'darwin';
@@ -43,11 +53,15 @@ export function attachWants(platform: string): AttachWant[] {
 
 /** The picker for one button. 'any' on a platform that cannot mix falls back
  *  to files, the old behaviour, rather than a folder picker nobody expected. */
-export function attachDialogOptions(platform: string, want: AttachWant = 'any'): AttachDialogOptions {
+export function attachDialogOptions(platform: string, want: AttachWant = 'any', tr: typeof enT = enT): AttachDialogOptions {
   const kind: AttachWant = want === 'any' && !mixesFilesAndFolders(platform) ? 'files' : want;
-  if (kind === 'folders') return { title: 'Attach folders', properties: ['openDirectory', 'multiSelections'] };
-  if (kind === 'files') return { title: 'Attach files', properties: ['openFile', 'multiSelections'], filters: ATTACH_FILTERS };
-  return { title: 'Attach files or folders', properties: ['openFile', 'openDirectory', 'multiSelections'], filters: ATTACH_FILTERS };
+  const filters = ATTACH_FILTERS.map((filter) => {
+    const key = ATTACH_FILTER_KEYS[filter.name];
+    return { ...filter, name: key ? tr(key) : filter.name };
+  });
+  if (kind === 'folders') return { title: tr('main.dialog.attachFolders'), properties: ['openDirectory', 'multiSelections'] };
+  if (kind === 'files') return { title: tr('main.dialog.attachFiles'), properties: ['openFile', 'multiSelections'], filters };
+  return { title: tr('main.dialog.attachFilesOrFolders'), properties: ['openFile', 'openDirectory', 'multiSelections'], filters };
 }
 
 /** A chosen path's name for the chip and the message: a folder ends in "/". */

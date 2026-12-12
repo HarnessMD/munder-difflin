@@ -10,6 +10,7 @@
  * as a packaged app without building one.
  * No electron import.
  */
+import { enT } from '../shared/enFallback';
 import { basename, dirname, join } from 'node:path';
 import { FLOORS_DIR, type FloorArgs } from './floorArgs';
 
@@ -78,5 +79,4 @@ export function floorFoldersAllowed(args: FloorArgs, mainUserData: string, realp
 }
 
 /** What the person is told when a floor is refused. */
-export const FLOOR_REFUSED_TITLE = 'This floor cannot be opened';
-export const floorRefusedWords = (why: string): string => `${why}\n\nOpen the floor from the app instead: File, New Floor, and choose its folder.`;
+export const floorRefusedWords = (why: string, tr: typeof enT = enT): string => tr('main.dialog.floorRefused', { why });

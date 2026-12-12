@@ -1,3 +1,4 @@
+import { enT } from '../shared/enFallback';
 import { app, dialog, type BrowserWindow, type WebContents } from 'electron';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -190,6 +191,7 @@ export function logHealthEvent(event: string, detail: Record<string, unknown> = 
 const HANG_PROMPT_AFTER_MS = 20_000;
 
 interface WindowHealthOptions {
+  getT?: () => typeof enT;
   /** Label for the record — the primary window and floors are worth telling
    *  apart when reading the log back. */
   label: string;
@@ -238,16 +240,14 @@ export function installWindowHealth(win: BrowserWindow, opts: WindowHealthOption
     // Budget spent: the renderer is dying faster than it can load. Stop the
     // loop and hand the decision over, WITHOUT taking the hive down.
     logHealthEvent('reload-budget-exhausted', { label, reason, exitCode });
+    const tr = opts.getT?.() ?? enT;
     void dialog.showMessageBox(win, {
       type: 'error',
-      buttons: ['Reload window', 'Leave it'],
+      buttons: [tr('main.dialog.reloadWindowButton'), tr('main.dialog.leaveItButton')],
       defaultId: 0,
       cancelId: 1,
-      message: 'The Munder Difflin window keeps crashing.',
-      detail:
-        `The interface crashed ${BUDGET_LIMIT} times in a row (${reason}). Your agents are ` +
-        'still running — this window is the only thing affected.\n\n' +
-        `Diagnostics: ${healthLogPath()}`
+      message: tr('main.dialog.windowCrashing'),
+      detail: tr('main.dialog.windowCrashingDetail', { count: BUDGET_LIMIT, reason, path: healthLogPath() })
     }).then(({ response }) => { if (response === 0) reload('user:after-budget'); });
   });
 
@@ -261,17 +261,14 @@ export function installWindowHealth(win: BrowserWindow, opts: WindowHealthOption
       if (win.isDestroyed() || hangPromptOpen) return;
       hangPromptOpen = true;
       logHealthEvent('unresponsive-prompt', { label, afterMs: HANG_PROMPT_AFTER_MS });
+      const tr = opts.getT?.() ?? enT;
       void dialog.showMessageBox(win, {
         type: 'warning',
-        buttons: ['Reload window', 'Keep waiting'],
+        buttons: [tr('main.dialog.reloadWindowButton'), tr('main.dialog.keepWaitingButton')],
         defaultId: 1,
         cancelId: 1,
-        message: 'The Munder Difflin window has stopped responding.',
-        detail:
-          'Your agents keep running either way — reloading only rebuilds the ' +
-          'interface. Closing the window from the desktop instead would stop ' +
-          'every running agent.\n\n' +
-          `Diagnostics: ${healthLogPath()}`
+        message: tr('main.dialog.windowUnresponsive'),
+        detail: tr('main.dialog.windowUnresponsiveDetail', { path: healthLogPath() })
       }).then(({ response }) => {
         hangPromptOpen = false;
         if (response === 0) reload('user:unresponsive');

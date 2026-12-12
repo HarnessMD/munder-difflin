@@ -16,6 +16,7 @@
  *      spawner is registered (setFloorSpawner, Kevin's process per floor) the
  *      answer is a plain "not in this build yet", never a second window.
  */
+import { enT } from '../shared/enFallback';
 import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import {
   acquireFloorLock, releaseFloorLock, describeFloorLock, validateFloorRequest, probeFloor,
@@ -23,6 +24,7 @@ import {
 } from './floorLock';
 
 export interface FloorGateDeps {
+  getT?: () => typeof enT;
   /** HiveManager.root(): `<harnessHome>/hive`, or null before onboarding. */
   hiveRoot: () => string | null;
   currentHome: () => string | null;
@@ -56,6 +58,7 @@ function ctxOf(deps: FloorGateDeps): FloorContext {
  * another folder, or quitting) and the caller must start nothing.
  */
 export function acquireFloorAtBoot(deps: FloorGateDeps): boolean {
+  const tr = deps.getT?.() ?? enT;
   const root = deps.hiveRoot();
   if (!root) return true;
   const log = deps.log ?? ((l: string) => console.log(l));
@@ -74,26 +77,26 @@ export function acquireFloorAtBoot(deps: FloorGateDeps): boolean {
   log(`[floor] REFUSED: ${root} is open in another floor (${describeFloorLock(r.lock)})`);
   const choice = dialog.showMessageBoxSync({
     type: 'warning',
-    title: 'This hive is open in another floor',
-    message: `The folder ${deps.currentHome() ?? root} is already open in another floor of Munder Difflin (${describeFloorLock(r.lock)}).`,
-    detail: 'A hive can be open in one floor at a time, or the two floors would take each other\'s agents. Close that floor and start again, or choose a different folder for this one.',
-    buttons: ['Choose another folder…', 'Quit'],
+    title: tr('main.dialog.hiveOpenTitle'),
+    message: tr('main.dialog.hiveOpen', { folder: deps.currentHome() ?? root, lock: describeFloorLock(r.lock) }),
+    detail: tr('main.dialog.hiveOpenDetail'),
+    buttons: [tr('main.dialog.chooseAnotherFolderButton'), tr('main.menu.quitLinux')],
     defaultId: 0,
     cancelId: 1
   });
   if (choice === 0) {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const picked = dialog.showOpenDialogSync({ properties: ['openDirectory', 'createDirectory'], title: 'Choose a folder for this floor' });
+      const picked = dialog.showOpenDialogSync({ properties: ['openDirectory', 'createDirectory'], title: tr('main.dialog.chooseFloorFolder') });
       const home = picked?.[0];
       if (!home) break;
       const v = validateFloorRequest({ harnessHome: home }, { ...ctxOf(deps), currentHome: null });
       if (!v.ok) {
-        dialog.showMessageBoxSync({ type: 'warning', title: 'That folder is open too', message: refusalText(v.refusal, v.lock), buttons: ['Choose again'] });
+        dialog.showMessageBoxSync({ type: 'warning', title: tr('main.dialog.folderOpenTitle'), message: refusalText(v.refusal, v.lock, tr), buttons: [tr('main.dialog.chooseAgainButton')] });
         continue;
       }
       const made = deps.ensureHome(v.harnessHome);
       if (!made.ok) {
-        dialog.showMessageBoxSync({ type: 'error', title: 'Could not use that folder', message: made.error ?? 'unknown error', buttons: ['Choose again'] });
+        dialog.showMessageBoxSync({ type: 'error', title: tr('main.dialog.folderFailedTitle'), message: made.error ?? tr('main.dialog.unknownError'), buttons: [tr('main.dialog.chooseAgainButton')] });
         continue;
       }
       deps.writeHome(v.harnessHome);
@@ -106,12 +109,12 @@ export function acquireFloorAtBoot(deps: FloorGateDeps): boolean {
   return false;
 }
 
-function refusalText(refusal: FloorRefusal, lock?: FloorLock): string {
+function refusalText(refusal: FloorRefusal, lock: FloorLock | undefined, tr: typeof enT): string {
   switch (refusal) {
-    case 'current': return 'That folder is the hive this floor is already on.';
-    case 'held': return `That folder is open in another floor${lock ? ` (${describeFloorLock(lock)})` : ''}.`;
-    case 'same-data-dir': return 'A floor cannot use this floor\'s own data folder.';
-    default: return 'That is not a folder this app can open.';
+    case 'current': return tr('main.dialog.folderCurrent');
+    case 'held': return tr(lock ? 'main.dialog.folderHeldWithLock' : 'main.dialog.folderHeld', { lock: lock ? describeFloorLock(lock) : '' });
+    case 'same-data-dir': return tr('main.dialog.folderSameData');
+    default: return tr('main.dialog.folderInvalid');
   }
 }
 
