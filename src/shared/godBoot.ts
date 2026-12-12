@@ -25,3 +25,21 @@ export function godRunning(listing: { answered: boolean; ids: readonly string[] 
 export function refusedBecauseAlive(error: string | undefined): boolean {
   return /\balready exists\b/i.test(error ?? '');
 }
+
+/**
+ * A floor card for the registry god id is always the orchestrator, however it
+ * was created. Main's demand-wake broadcast used to be carded with a hard-coded
+ * `isGod: false` (issue #994); the window then persisted that to roster.json.
+ */
+export function cardIsGod(id: string, godId = 'god'): boolean {
+  return id === godId;
+}
+
+/** Patch that restores `isGod` on a wrong god card; null when nothing to fix. */
+export function repairGodCardFlag(
+  agent: { id: string; isGod?: boolean } | undefined,
+  godId = 'god'
+): { isGod: true } | null {
+  if (!agent || !cardIsGod(agent.id, godId) || agent.isGod) return null;
+  return { isGod: true };
+}
