@@ -1,9 +1,9 @@
 'use strict';
 /**
  * Circuit-breaker policy tests. Self-contained, no test framework — run with
- * `node test/breaker.test.cjs` (mirrors test/agent-provider.test.cjs). breaker.ts
- * imports only node builtins (node:crypto), so it transpiles standalone with the
- * bundled `typescript` compiler and runs under plain node.
+ * `node test/breaker.test.cjs`. breaker.ts imports node:crypto and ./tokenUsage,
+ * so it loads through test/load-ts.cjs, which transpiles each relative import
+ * with the bundled `typescript` compiler and runs under plain node.
  *
  * Focus: the no-progress false-positive fixes (upstream issue #109 + fleet
  * evidence — compaction / inbox-ack bursts and background work tripping
@@ -18,18 +18,9 @@
  */
 
 const assert = require('node:assert');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const ts = require('typescript');
+const loadTs = require('./load-ts.cjs');
 
-const SRC = path.join(__dirname, '..', 'src', 'main', 'breaker.ts');
-const out = fs.mkdtempSync(path.join(os.tmpdir(), 'breaker-'));
-const js = ts.transpileModule(fs.readFileSync(SRC, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
-}).outputText;
-fs.writeFileSync(path.join(out, 'breaker.js'), js, 'utf8');
-const { CircuitBreaker } = require(path.join(out, 'breaker.js'));
+const { CircuitBreaker } = loadTs('src/main/breaker.ts');
 
 let failures = 0;
 function test(name, fn) {
@@ -184,9 +175,9 @@ test('per-agent cap still trips on work tokens, and the reason names the metric'
   const s = { ...sample('a', T0, 1_500_000, 2_000_000), cacheCreation: 600_000, cacheRead: 9_000_000 };
   const d = beat(b, 'a', s, true, T0);
   assert.equal(d.state.level, 'steering', `reason: ${d.state.reason}`);
-  const work = (4_100_000).toLocaleString(), cap = (4_000_000).toLocaleString(), total = (13_100_000).toLocaleString();
+  const work = (4_100_000).toLocaleString(), cap = (4_000_000).toLocaleString();
   assert.ok(d.state.reason.startsWith(`token limit: ${work} work tokens over the agent cap of ${cap}`), d.state.reason);
-  assert.ok(d.state.reason.includes(`${total} total`), d.state.reason); // the display figure is still reported
+  assert.ok(!d.state.reason.includes((13_100_000).toLocaleString()), d.state.reason); // cache reads are not counted or reported
 });
 
 test('cache writes count toward the agent cap; cache reads do not', () => {
@@ -196,14 +187,6 @@ test('cache writes count toward the agent cap; cache reads do not', () => {
   assert.equal(beat(b1, 'a', reads, true, T0).state.level, 'healthy');
   const b2 = makeBreaker({ agentTokenCaps: { a: 1_000 } });
   assert.equal(beat(b2, 'a', writes, true, T0).state.level, 'steering');
-});
-
-test('the floor-wide token budget still counts all kinds (only the per-agent arm changed)', () => {
-  const b = makeBreaker({ costCapTokens: 4_000_000 });
-  const s = { ...sample('a', T0, 50_000, 6_884), cacheRead: 4_102_505 };
-  const d = beat(b, 'a', s, true, T0);
-  assert.equal(d.state.level, 'steering', `reason: ${d.state.reason}`);
-  assert.ok(d.state.reason.startsWith('token cap: floor total'), d.state.reason);
 });
 
 // ── fix 2: recent distinct tool activity counts as progress ─────────────────
