@@ -130,7 +130,7 @@ Install it with [how to install and use Munder Difflin](/blog/how-to-install-and
 
 Its [README](https://github.com/HarnessMD/munder-difflin), read 4 Dec 2026, says "Schedules run a prompt on a clock." One morning schedule can have the Release Watcher check the date pages until Fri 18 Dec. [harnessmd.com](https://harnessmd.com), read 4 Dec 2026, says of its Cloud Office: "Close your laptop. Your office keeps working." It adds "The free plan lets you use Pro features up to a monthly allowance of work tokens."
 
-More teams like this: [every agent on our floor](/blog/ai-agent-use-cases-our-office/), our [Game Awards 2026 content plan](/blog/the-game-awards-2026-content-plan/) for Thu 10 Dec and the [Hanukkah 2026 planner](/blog/hanukkah-2026-planner/) for the same weeks.
+More teams like this: [every agent on our floor](/blog/ai-agent-use-cases-our-office/), our [Game Awards 2026 content plan](/blog/the-game-awards-2026-content-plan/) for Thu 10 Dec and the [Hanukkah 2026 planner](/blog/hanukkah-2026-planner/) for the same weeks. Seeing Dune too? Try our [Dune catch up plan](/blog/dune-part-three-catch-up-plan/).
 
 Get [Munder Difflin](https://harnessmd.com/download) today and have the Rewatch Planner fill in your evenings up to Fri 18 Dec.
 

@@ -8076,5 +8076,16 @@
       "prompt": "Title card: the hero scene in assets/media/openai-abc-conjecture/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "dune-part-three-catch-up-plan": {
+    "inline": {},
+    "title": "What to Watch Before Dune: Part Three, Planned With AI Agents",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/dune-part-three-catch-up-plan/hero.png",
+      "alt": "Title card on white. Ink text reads What to Watch Before Dune: Part Three and A five evening catch up plan: rewatch, read, pick a format, with two small chips reading In US cinemas Fri 18 Dec and Rewatch: 320 min, beside a lilac calendar with five mint ticks and a yellow star on Fri 18 Dec.",
+      "prompt": "Title card: the hero scene in assets/media/dune-part-three-catch-up-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
