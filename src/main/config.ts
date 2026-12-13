@@ -1,6 +1,7 @@
 import { officePaths } from '../core/paths';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { delimiter, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, delimiter, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { createHash, randomBytes } from 'node:crypto';
 import { homedir } from 'node:os';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
@@ -1311,7 +1312,8 @@ const includesAnswered = (entry: ClaudeProjectConfig | undefined): boolean =>
  *  never looked into for a `.git`, nor anything above it. */
 function gitCeilings(): Set<string> {
   const raw = process.env.GIT_CEILING_DIRECTORIES ?? '';
-  return new Set(raw.split(delimiter).filter((d) => d && isAbsolute(d)).map((d) => resolve(d)));
+  // Each folder as written and as its real path: the rule's checks walk real paths (review 3 point 3).
+  return new Set(raw.split(delimiter).filter((d) => d && isAbsolute(d)).flatMap((d) => [resolve(d), realPath(d)]));
 }
 
 /** The nearest folder at or above `dir` holding a `.git` entry (a repository
@@ -1355,34 +1357,52 @@ export function claudeProjectFolder(cwd: string): string {
   return folder.replace(/\\/g, '/');
 }
 
+/** A path with every symlink and junction followed (#1004 review 3 point 3):
+ *  `docs/notes.md -> ~/.ssh/id_rsa` is checked where it really points, as
+ *  Claude Code reads it. A path that does not exist (yet) keeps its missing
+ *  tail on its nearest existing parent's real path. */
+function realPath(path: string): string {
+  const abs = resolve(path);
+  try { return realpathSync.native(abs); } catch { /* missing, or unreadable */ }
+  const parent = dirname(abs);
+  return parent === abs ? abs : join(realPath(parent), basename(abs));
+}
+
 const within = (child: string, parent: string): boolean => {
-  const r = relative(resolve(parent), resolve(child));
+  const r = relative(realPath(parent), realPath(child));
   return r === '' || (!r.startsWith('..') && !isAbsolute(r));
 };
 
-/** The `@path` imports a CLAUDE.md file names, outside code. */
+/** The `@path` imports a CLAUDE.md file names, outside code. Any name counts,
+ *  `@AGENTS` or `@README` too (#1004 review 3 point 6): Claude Code resolves
+ *  each, and a name with no such file is dropped by the caller. An e-mail
+ *  address (`me@host`) is no import, as no space comes before its `@`. */
 function importsIn(text: string): string[] {
   const out: string[] = [];
   const prose = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
   for (const m of prose.matchAll(/(?:^|\s)@((?:[^\s\\]|\\ )+)/g)) {
     const p = m[1].replace(/\\ /g, ' ').replace(/[),.;:!?]+$/, '');
-    if (p.includes('/') || p.includes('\\') || p.includes('.')) out.push(p);
+    if (p) out.push(p);
   }
   return out;
 }
 
-/** The memory files Claude Code loads for `cwd`: each folder's CLAUDE.md,
- *  CLAUDE.local.md, .claude/CLAUDE.md and .claude/rules/*.md, from `cwd` up. */
-function memoryFiles(cwd: string): string[] {
+/** The project memory files Claude Code loads for `cwd`: each folder's
+ *  CLAUDE.md, CLAUDE.local.md, .claude/CLAUDE.md and .claude/rules/*.md, from
+ *  `cwd` up. The person's own user memory (`~/.claude/CLAUDE.md` and anything
+ *  else under `~/.claude`) is left out (#1004 review 3 point 1): Claude Code
+ *  never shows the imports dialog for it, so its imports never decide the
+ *  answer. */
+function memoryFiles(cwd: string, home: string): string[] {
+  const userMemory = join(home, '.claude');
   const files: string[] = [];
   for (let d = resolve(cwd); ; d = dirname(d)) {
-    for (const f of [join(d, 'CLAUDE.md'), join(d, 'CLAUDE.local.md'), join(d, '.claude', 'CLAUDE.md')]) {
-      if (existsSync(f)) files.push(f);
-    }
+    const found = [join(d, 'CLAUDE.md'), join(d, 'CLAUDE.local.md'), join(d, '.claude', 'CLAUDE.md')].filter((f) => existsSync(f));
     try {
       const rules = join(d, '.claude', 'rules');
-      for (const f of readdirSync(rules)) if (f.endsWith('.md')) files.push(join(rules, f));
+      for (const f of readdirSync(rules)) if (f.endsWith('.md')) found.push(join(rules, f));
     } catch { /* no rules folder */ }
+    for (const f of found) if (!within(f, userMemory)) files.push(f);
     if (dirname(d) === d) return files;
   }
 }
@@ -1408,40 +1428,71 @@ export function externalImports(cwd: string, home: string): Array<{ from: string
       walk(target, depth + 1);
     }
   };
-  for (const f of memoryFiles(cwd)) walk(f, 0);
+  for (const f of memoryFiles(cwd, home)) walk(f, 0);
   return out;
 }
 
+/** The imports an answer was given for: each resolved path once, sorted. */
+const importsSeen = (imports: Array<{ path: string }>): string[] => Array.from(new Set(imports.map((i) => i.path))).sort();
+
 /** A path that goes through a hidden folder or is a hidden file below `top`
- *  (`.aws/credentials`, `.ssh/id_rsa`, `.env`). */
+ *  (`.aws/credentials`, `.ssh/id_rsa`, `.env`), as written or where its
+ *  symlinks really lead. */
 const hiddenBelow = (path: string, top: string): boolean =>
-  relative(resolve(top), resolve(path)).split(/[\\/]/).some((part) => part.startsWith('.') && part !== '.' && part !== '..');
+  [relative(resolve(top), resolve(path)), relative(realPath(top), realPath(path))]
+    .some((r) => r.split(/[\\/]/).some((part) => part.startsWith('.') && part !== '.' && part !== '..'));
 
 /** The owner's rule for a folder nobody answered for (12-10): imports that
  *  stay inside the repository of the file naming them load, when that
  *  repository holds the folder (a project's AGENTS.md, imported by its
  *  CLAUDE.md); anything else stays off. Never for a repository that holds the
  *  home folder (a dotfiles repository in `~`, or above it), and never for a
- *  hidden file or one in a hidden folder (#1004 review 2 point 2). */
+ *  hidden file or one in a hidden folder (#1004 review 2 point 2). Each path
+ *  is judged where its symlinks really lead (review 3 point 3). */
 function importsStayInRepo(imports: Array<{ from: string; path: string }>, cwd: string, home: string): boolean {
   return imports.every(({ from, path }) => {
-    const repo = gitRootOf(dirname(from));
-    return repo !== null && !within(home, repo) && gitRootOf(dirname(path)) === repo &&
+    const repo = gitRootOf(dirname(realPath(from)));
+    return repo !== null && !within(home, repo) && gitRootOf(dirname(realPath(path))) === repo &&
       within(cwd, repo) && !hiddenBelow(path, repo);
   });
 }
 
 /** What the app itself wrote into ~/.claude.json for the imports dialog, kept
  *  in the app's own data: an entry the app wrote is never read back as the
- *  person's answer. Claude Code rewrites ~/.claude.json whole, so a mark
- *  inside the entry could not be relied on. */
-type WrittenAnswers = Record<string, { approved: boolean; at: string }>;
-function readWritten(path: string | null): WrittenAnswers {
-  if (!path) return {};
-  try {
-    const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as WrittenAnswers : {};
-  } catch { return {}; }
+ *  person's answer, and `imports` holds the imports it was given for (review 3
+ *  point 2). Claude Code rewrites ~/.claude.json whole, so a mark inside the
+ *  entry could not be relied on. */
+type WrittenAnswer = { approved: boolean; at: string; imports?: string[] };
+type WrittenAnswers = Record<string, WrittenAnswer>;
+
+/** The record is a folder with one file per project key, each written whole
+ *  to a unique side file and renamed into place, and merged when read (#1004
+ *  review 3 points 4 and 5): no lock, so nothing waits on the main process and
+ *  no crashed writer's lock is ever taken over; two writers for different
+ *  projects never touch the same file, and two for the same project each
+ *  leave a whole answer. */
+const recordFile = (recordDir: string, key: string): string =>
+  join(recordDir, `${createHash('sha256').update(key).digest('hex').slice(0, 32)}.json`);
+
+function readWritten(recordDir: string | null): WrittenAnswers {
+  if (!recordDir) return {};
+  const out: WrittenAnswers = {};
+  let names: string[];
+  try { names = readdirSync(recordDir); } catch { return out; }
+  for (const name of names) {
+    if (!name.endsWith('.json')) continue;
+    try {
+      const e: unknown = JSON.parse(readFileSync(join(recordDir, name), 'utf8'));
+      if (!e || typeof e !== 'object') continue;
+      const { key, approved, at, imports } = e as Record<string, unknown>;
+      if (typeof key !== 'string' || typeof approved !== 'boolean') continue;
+      out[key] = {
+        approved, at: typeof at === 'string' ? at : '',
+        ...(Array.isArray(imports) ? { imports: imports.filter((i): i is string => typeof i === 'string') } : {})
+      };
+    } catch { /* a half-read or damaged entry counts as none */ }
+  }
+  return out;
 }
 function appWrote(written: WrittenAnswers, key: string, entry: ClaudeProjectConfig | undefined): boolean {
   const w = written[key];
@@ -1449,36 +1500,32 @@ function appWrote(written: WrittenAnswers, key: string, entry: ClaudeProjectConf
     (entry.hasClaudeMdExternalIncludesApproved === true) === w.approved;
 }
 
-const RECORD_LOCK_WAIT_MS = 1000;
-const RECORD_LOCK_STALE_MS = 10_000;
-const pause = (ms: number): void => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
+const RECORD_RETRIES = 3;
+const RECORD_RETRY_MS = 50;
 
-/** Add one answer to the app's record, after ~/.claude.json holds it (#1004
- *  review 2 point 4): under a lock folder (mkdir is atomic), re-read and merged
- *  there, so an entry another app process wrote meanwhile is kept, then
- *  written to a side file and renamed over the record. A lock older than
- *  RECORD_LOCK_STALE_MS is a crashed writer's and is taken over. */
-function recordAnswer(recordPath: string, key: string, approved: boolean): void {
-  const lock = `${recordPath}.lock`;
+/** Put one answer into the app's record (null: take the project's out), after
+ *  ~/.claude.json holds it (#1004 review 2 point 4). A rename Windows refuses
+ *  for a moment (a reader holds the file) is tried again a little later, off
+ *  the spawn path, never by waiting. */
+function recordAnswer(recordDir: string, key: string, answer: { approved: boolean; imports: string[] } | null, attempt = 0): void {
+  const file = recordFile(recordDir, key);
   try {
-    mkdirSync(dirname(recordPath), { recursive: true });
-    for (const until = Date.now() + RECORD_LOCK_WAIT_MS; ;) {
-      try { mkdirSync(lock); break; } catch (error) {
-        if ((error as { code?: unknown }).code !== 'EEXIST') throw error;
-        try { if (Date.now() - statSync(lock).mtimeMs > RECORD_LOCK_STALE_MS) { rmSync(lock, { recursive: true, force: true }); continue; } } catch { continue; }
-        if (Date.now() > until) throw Object.assign(new Error('record locked'), { code: 'ELOCKED' });
-        pause(20);
-      }
-    }
+    if (answer === null) { rmSync(file, { force: true }); return; }
+    mkdirSync(recordDir, { recursive: true });
+    const side = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
     try {
-      const side = `${recordPath}.${process.pid}.tmp`;
-      writeFileSync(side, JSON.stringify({ ...readWritten(recordPath), [key]: { approved, at: new Date().toISOString() } }, null, 2), 'utf8');
-      renameSync(side, recordPath);
-    } finally {
-      rmSync(lock, { recursive: true, force: true });
+      writeFileSync(side, JSON.stringify({ key, approved: answer.approved, at: new Date().toISOString(), imports: answer.imports }, null, 2), 'utf8');
+      renameSync(side, file);
+    } catch (error) {
+      rmSync(side, { force: true });
+      throw error;
     }
   } catch (error) {
-    console.warn(`[config] Could not record the imports answer at ${recordPath}: ${faultKind(error)}`);
+    if (attempt + 1 < RECORD_RETRIES) {
+      setTimeout(() => recordAnswer(recordDir, key, answer, attempt + 1), RECORD_RETRY_MS).unref?.();
+      return;
+    }
+    console.warn(`[config] Could not record the imports answer at ${recordDir}: ${faultKind(error)}`);
   }
 }
 
@@ -1508,28 +1555,53 @@ function personsAnswerInRepo(projects: Record<string, ClaudeProjectConfig>, cwd:
  *  the person answered for; null: the owner's rule). */
 export interface ImportsAnswered { folder: string; imports: string[]; approved: boolean; from: string | null }
 
+/** What settleExternalIncludes changed: the answer to tell (none when the app
+ *  only took its own answer back), and what the record must now say. */
+interface Settled { told: ImportsAnswered | null; key: string; record: { approved: boolean; imports: string[] } | null }
+
 /** Settle the "Allow external CLAUDE.md file imports?" dialog for a session in
  *  `cwd`. Claude Code shows it before its first prompt (and before any hook
  *  runs) when a loaded CLAUDE.md imports a file outside the cwd and the
  *  project's entry holds no answer; a spawned agent's terminal cannot answer
  *  it, so the agent idles until it is reaped (public #920).
  *  Written only when the dialog would show, only under the key Claude Code
- *  reads, and never over an answer in place. The answer: the person's own for
+ *  reads, and never over the person's answer. The answer: the person's own for
  *  a folder of the same repository, else the owner's rule (importsStayInRepo).
+ *  An answer the app wrote holds only for the imports it was given for
+ *  (#1004 review 3 point 2): Claude Code keeps one flag per project and never
+ *  asks again once it is set, whatever the project's CLAUDE.md imports later,
+ *  so at every spawn the app compares today's imports with the ones it
+ *  answered for and, when they differ, answers again by the same rule (or
+ *  takes its answer back when nothing is imported any more, so the dialog is
+ *  Claude Code's again). A person's own answer is left as Claude Code keeps it.
  *  `projects` is changed in place; the caller saves it, then records it. */
-function settleExternalIncludes(projects: Record<string, ClaudeProjectConfig>, cwd: string, home: string, recordPath: string | null): ImportsAnswered | undefined {
+function settleExternalIncludes(projects: Record<string, ClaudeProjectConfig>, cwd: string, home: string, recordPath: string | null): Settled | undefined {
   const key = claudeProjectFolder(cwd);
-  if (includesAnswered(projects[key])) return undefined;
+  const written = readWritten(recordPath);
+  const answered = includesAnswered(projects[key]);
+  if (answered && !appWrote(written, key, projects[key])) return undefined;
   const imports = externalImports(cwd, home);
-  if (imports.length === 0) return undefined;
-  const persons = personsAnswerInRepo(projects, cwd, home, readWritten(recordPath));
+  const seen = importsSeen(imports);
+  if (answered) {
+    const before = written[key]?.imports;
+    if (before && before.length === seen.length && before.every((p, i) => p === seen[i])) return undefined;
+  }
+  const rest: ClaudeProjectConfig = { ...(projects[key] ?? {}) };
+  delete rest.hasClaudeMdExternalIncludesApproved;
+  delete rest.hasClaudeMdExternalIncludesWarningShown;
+  if (seen.length === 0) {
+    if (!answered) return undefined;
+    projects[key] = rest;
+    return { told: null, key, record: null };
+  }
+  const persons = personsAnswerInRepo(projects, cwd, home, written);
   const approved = persons ? persons.approved : importsStayInRepo(imports, cwd, home);
   projects[key] = {
-    ...(projects[key] ?? {}),
+    ...rest,
     hasClaudeMdExternalIncludesWarningShown: true,
     ...(approved ? { hasClaudeMdExternalIncludesApproved: true } : {})
   };
-  return { folder: key, imports: Array.from(new Set(imports.map((i) => i.path))), approved, from: persons?.folder ?? null };
+  return { told: { folder: key, imports: seen, approved, from: persons?.folder ?? null }, key, record: { approved, imports: seen } };
 }
 
 function ensureClaudeProjectTrust(home: string, cwd: string, recordPath: string | null): ImportsAnswered | null {
@@ -1561,17 +1633,18 @@ function ensureClaudeProjectTrust(home: string, cwd: string, recordPath: string 
     }
     // Recorded only once ~/.claude.json holds the answer: a record of an answer
     // that was never saved would later hide the person's own (#1004 review 2 point 4).
-    if (settled && recordPath) recordAnswer(recordPath, settled.folder, settled.approved);
-    return settled ?? null;
+    if (settled && recordPath) recordAnswer(recordPath, settled.key, settled.record);
+    return settled?.told ?? null;
   } catch (error) {
     console.warn(`[config] Could not safely update Claude config at ${p}: ${faultKind(error)}`);
     return null;
   }
 }
 
-/** Where the app keeps what it wrote for the imports dialog (its own data). */
+/** Where the app keeps what it wrote for the imports dialog (its own data): a
+ *  folder, one file per project (see recordFile). */
 function importsRecordPath(): string | null {
-  try { return join(officePaths().userData(), 'claude-imports-answers.json'); } catch { return null; }
+  try { return join(officePaths().userData(), 'claude-imports-answers'); } catch { return null; }
 }
 
 /** Idempotently pre-accept Claude Code's first-run prompts so agents spawned with
