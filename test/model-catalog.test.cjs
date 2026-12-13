@@ -70,6 +70,7 @@ const SHIPPED = {
     ["openai/gpt-5-mini", "GPT-5 mini (OpenAI)"],
     ["openrouter/anthropic/claude-sonnet-4.5", "Claude Sonnet 4.5 (OpenRouter)"],
     ["google/gemini-2.5-pro", "Gemini 2.5 Pro (Google)"],
+    ["minimax/MiniMax-M4", "MiniMax M4 (MiniMax)"],
     ["local/llama3", "Local · OpenAI-compatible (set base-URL)"]
   ],
   crush: [
