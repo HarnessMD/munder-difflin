@@ -60,6 +60,13 @@
     "antigravity": [
       { "label": "CLI default", "minAppVersion": null, "maxAppVersion": null },
       { "id": "Gemini 4 Argon (High)", "label": "Gemini 4 Argon · High (ultra plan)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Carbon (High)", "label": "Gemini 4 Carbon · High (Ultra plan only)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Carbon (Medium)", "label": "Gemini 4 Carbon · Med (Ultra plan only)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Carbon (Low)", "label": "Gemini 4 Carbon · Low (Ultra plan only)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Neon (High)", "label": "Gemini 4 Neon · High", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Neon (XHigh)", "label": "Gemini 4 Neon · XHigh", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Neon (Medium)", "label": "Gemini 4 Neon · Med", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "Gemini 4 Neon (Low)", "label": "Gemini 4 Neon · Low", "minAppVersion": null, "maxAppVersion": null },
       { "id": "Gemini 4 Hydrogen (High)", "label": "Gemini 4 Hydrogen · High", "minAppVersion": null, "maxAppVersion": null },
       { "id": "Gemini 4 Hydrogen (XHigh)", "label": "Gemini 4 Hydrogen · XHigh", "minAppVersion": null, "maxAppVersion": null },
       { "id": "Gemini 4 Hydrogen (Medium)", "label": "Gemini 4 Hydrogen · Med", "minAppVersion": null, "maxAppVersion": null },
