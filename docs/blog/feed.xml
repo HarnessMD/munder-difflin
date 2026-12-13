@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 13 Dec 2026: GPT-6.3 Astra, Transcribe and Crush</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-13/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-13/</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 10 to 13 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
     <title>What to Watch Before Dune: Part Three, Planned With AI Agents</title>
     <link href="https://munderdiffl.in/blog/dune-part-three-catch-up-plan/" />
     <id>https://munderdiffl.in/blog/dune-part-three-catch-up-plan/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>The Munder Difflin orchestrator hands each request to the agent that fits. Set it up on Pro, hire agents for it, and point webhooks and schedules at it.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Stapler: Capture, Record or Dictate From Any App</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-stapler/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-stapler/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The Munder Difflin Stapler floats above every app. Take a screenshot, record a meeting or dictate, and send it to an agent. How to set it up on Pro.</summary>
   </entry>
 </feed>
