@@ -8098,5 +8098,16 @@
       "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-13/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "openai-extended-riemann-hypothesis-lean": {
+    "inline": {},
+    "title": "OpenAI's Extended Riemann Hypothesis Proof Passes Lean Checks",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/openai-extended-riemann-hypothesis-lean/hero.png",
+      "alt": "Title card on white. A lilac category pill, the title OpenAI's ERH proof passes Lean checks and the line Two checks outside OpenAI, 12 Dec 2026. A mint chip reads Lean proof compiles and a yellow chip reads read by experts: open, beside a lilac strip with a yellow dashed line and three blue dots on it.",
+      "prompt": "Title card: the hero scene in assets/media/openai-extended-riemann-hypothesis-lean/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

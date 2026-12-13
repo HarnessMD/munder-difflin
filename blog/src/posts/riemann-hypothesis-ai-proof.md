@@ -83,6 +83,6 @@ About 8 hours later Vakil added that people had reported problems, "identified w
 
 ## What does the Riemann Hypothesis proof mean for AI agents?
 
-Our view: this is long running AI work checked largely by machines. Three of the Lean community's four criteria rest on programs that ran, and the MIT page lists "checks run with Claude Code". We think that pairing, a long job plus an independent automatic check, is worth copying in everyday agent work. For long Claude Code jobs, see [how to use Claude Code](/blog/how-to-use-claude-code/) and [Claude Code automation while you sleep](/blog/claude-code-automation-while-you-sleep/). Next: [OpenAI's abc conjecture paper](/blog/openai-abc-conjecture/).
+Our view: this is long running AI work checked largely by machines. Three of the Lean community's four criteria rest on programs that ran, and the MIT page lists "checks run with Claude Code". We think that pairing, a long job plus an independent automatic check, is worth copying in everyday agent work. For long Claude Code jobs, see [how to use Claude Code](/blog/how-to-use-claude-code/) and [Claude Code automation while you sleep](/blog/claude-code-automation-while-you-sleep/). Next: [OpenAI's abc conjecture paper](/blog/openai-abc-conjecture/). OpenAI's [extended Riemann hypothesis proof](/blog/openai-extended-riemann-hypothesis-lean/) has also passed Lean checks.
 
 <link rel="stylesheet" href="/blog/assets/media/riemann-hypothesis-ai-proof/motion.css"><script defer src="/blog/assets/media/riemann-hypothesis-ai-proof/motion.js"></script>
