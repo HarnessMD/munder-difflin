@@ -28,7 +28,7 @@ This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=
 
 ## What did OpenAI post on 12 Dec 2026?
 
-Twelve new manuscripts. The repository's [history page](https://github.com/openai/math/blob/main/history.md), in its December 12, 2026 entry, says "We have added a total of twelve new manuscripts." They include Schanuel's conjecture, the Mumford Tate conjecture for abelian varieties, the extended Riemann hypothesis for Dedekind zeta functions, and three Diophantine papers that "give an explicit bound for integer triples in the abc conjecture" and related results. The commit that added them is timed 16:59 UTC on 12 Dec 2026.
+Twelve new manuscripts. The repository's [history page](https://github.com/openai/math/blob/main/history.md), in its December 12, 2026 entry, says "We have added a total of twelve new manuscripts." They include Schanuel's conjecture, the Mumford Tate conjecture for abelian varieties, the extended Riemann hypothesis for Dedekind zeta functions (its Lean proof has since [passed outside checks](/blog/openai-extended-riemann-hypothesis-lean/)), and three Diophantine papers that "give an explicit bound for integer triples in the abc conjecture" and related results. The commit that added them is timed 16:59 UTC on 12 Dec 2026.
 
 The [README](https://github.com/openai/math#readme) says the repository "contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model." It now lists "748 manuscripts organized into 379 families" and says "This collection includes results at different stages of verification." On average, each result "used three hours of ChatGPT Pro thinking compute", out of "approximately 4,000 problems" posed.
 
