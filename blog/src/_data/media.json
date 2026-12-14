@@ -8153,5 +8153,16 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "what-is-sculta": {
+    "inline": {},
+    "title": "What Is Sculta? The Text to 3D Tool AI Agents Use, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-sculta/hero.png",
+      "alt": "Title card on white. A yellow pill reading Explainer, the title What is Sculta?, the line The text to 3D tool AI agents use, and a Checked 15 Dec 2026 line. On the right, a lilac plate with a round centre hole and four corner holes sits on a sky disc in three quarter view, with chips reading GLB and PNG under it.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-sculta/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
