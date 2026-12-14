@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>What Is OpenAI Skydive? ChatGPT&#39;s Fast Computer Use, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-openai-skydive/" />
+    <id>https://munderdiffl.in/blog/what-is-openai-skydive/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI Skydive drives your Mac by voice or text in the ChatGPT desktop app. Who gets it, hours per plan, speed claims and limits, checked 15 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>What Is Sculta? The Text to 3D Tool AI Agents Use, Explained</title>
     <link href="https://munderdiffl.in/blog/what-is-sculta/" />
     <id>https://munderdiffl.in/blog/what-is-sculta/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</summary>
-  </entry>
-  <entry>
-    <title>Translate a menu offline with the Google Translate camera</title>
-    <link href="https://munderdiffl.in/blog/google-translate-camera-offline/" />
-    <id>https://munderdiffl.in/blog/google-translate-camera-offline/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>The Google Translate camera can translate printed text with no internet once a language is downloaded. The steps, the limits and how to upgrade a pack.</summary>
   </entry>
 </feed>
