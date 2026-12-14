@@ -3,6 +3,7 @@ title: "Hermes Agent Alternatives: 7 Picks for Chat, Code and Cloud"
 seoTitle: "7 Hermes Agent Alternatives in 2026: Free, Open Source and Hosted"
 description: "Seven Hermes Agent alternatives sorted by job: OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 19 Oct 2026."
 date: 2026-10-19
+updated: 2026-12-14
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -18,13 +19,15 @@ faq:
   - q: "Is there a Hermes Agent alternative for coding?"
     a: "Goose handles code as one general agent with a desktop app and a CLI. Munder Difflin puts a team on it: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer."
   - q: "Is there a hosted Hermes Agent alternative?"
-    a: "Claude is the hosted pick. Anthropic's help page says Cowork runs tasks in the cloud (in beta on Team and Enterprise plans) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly."
+    a: "Claude is the hosted pick. Anthropic's help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly."
   - q: "Can I move from OpenClaw to Hermes Agent?"
-    a: "Yes. The Hermes Agent README lists `hermes claw migrate` for people coming from OpenClaw. The move it documents goes from OpenClaw to Hermes Agent, not the other way."
+    a: "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". The move goes from OpenClaw to Hermes Agent, not the other way."
 thumb: "/blog/assets/media/hermes-agent-alternatives/hero.png"
 ---
 
-The best Hermes Agent alternative is OpenClaw if you want the same job done, a personal assistant in your chat apps, and [Munder Difflin](https://harnessmd.com/download) if you want a team of agents on one job. NanoClaw, ZeroClaw, nanobot, Goose and Claude cover containers, one Rust binary, a Python core, a desktop app and a hosted option. Checked 19 Oct 2026.
+The best Hermes Agent alternative is OpenClaw if you want the same job done, a personal assistant in your chat apps, and [Munder Difflin](https://harnessmd.com/download) if you want a team of agents on one job.
+
+Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. NanoClaw, ZeroClaw, nanobot, Goose and Claude cover containers, one Rust binary, a Python core, a desktop app and a hosted option. Checked 19 Oct 2026.
 
 <figure class="mg" data-scene="bento"><img src="/blog/assets/media/hermes-agent-alternatives/bento.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A bento box with seven compartments fills one name at a time. Six names sit in the larger part of the box marked free and open source, and Claude sits alone in a compartment marked hosted."><figcaption>Seven alternatives. Six are free and open source, one is hosted.</figcaption></figure>
 
@@ -32,19 +35,19 @@ This guide sits in our [Comparisons hub](/blog/topics/comparisons/), next to [Op
 
 ## What is Hermes Agent, and why would you look elsewhere?
 
-Hermes Agent is Nous Research's MIT licensed personal agent. Its README says it creates skills from experience and improves them during use; it also keeps memory between sessions, runs a cron scheduler, and answers on "Telegram, Discord, Slack, WhatsApp, Signal, and CLI" from one gateway process. GitHub showed 254,983 stars and release v0.22.2 (15 Oct 2026) on 19 Oct 2026. Our [Hermes Agent explainer](/blog/what-is-hermes-agent/) covers the install.
+Hermes Agent is Nous Research's MIT licensed personal agent. Its README says it creates skills from experience and improves them during use; it also keeps memory between sessions, runs a cron scheduler, and answers on "Telegram, Discord, Slack, WhatsApp, Signal, and CLI" from one gateway process. Version [1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) shipped on 8 Dec 2026; the latest release, [v1.0.4](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4), came on 14 Dec 2026. Our [Hermes Agent explainer](/blog/what-is-hermes-agent/) covers the install.
 
-It costs nothing, so price is rarely the reason to switch. The reasons are about the job:
+The software costs nothing, so the reasons to switch are about the job:
 
-- **It is one personal agent, not a team.** If one agent is not enough, you may want a team of agents working side by side.
-- **You run it.** It installs on your computer or a server, with seven terminal backends from local and Docker to Modal and Daytona.
+- **It is built around one personal agent.** Its 1.0 group chats can "seat bots from other machines", but we think it is still one agent at heart, not a team of agents with set roles.
+- **You run it.** It installs on your computer or a server, with six terminal backends from local and Docker to Modal and Daytona. Since 1.0, Hermes Cloud machines appear in the Desktop app and Webapp once you sign in to Nous.
 - **You may want harder walls.** Some picks below run each agent in its own container or ask before medium risk actions by default.
 
 ## Seven Hermes Agent alternatives, by job
 
 **1. OpenClaw.** [OpenClaw](https://github.com/openclaw/openclaw) is the closest swap and the biggest project here: 392,413 stars on 19 Oct 2026, MIT licensed. Its README names Discord, iMessage, Slack, Teams, Telegram and WhatsApp "and 20+ more", with native apps for macOS, iOS, Android, Windows and Linux. Release v2026.10.5 (18 Oct) resumes interrupted turns "after a Gateway restart". The README also warns that "Tools run on the host for the main session unless you configure sandboxing". Best for: the same job, with more channels.
 
-**2. Munder Difflin.** This is what we make, and it is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The limit: it does not answer you in Telegram today. Agents work on your computer, or in the Cloud Office, always on, with your computer off. The [install guide](/blog/how-to-install-and-use-munder-difflin/) takes you from download to a first agent. Best for: a team of agents with different roles, for research, writing, ops or code.
+**2. Munder Difflin.** This is what we make. Agents work on your computer, or in the Cloud Office, always on, with your computer off. The [install guide](/blog/how-to-install-and-use-munder-difflin/) takes you from download to a first agent. Best for: a team of agents with different roles, for research, writing, ops or code.
 
 **3. NanoClaw.** [NanoClaw](https://github.com/nanocoai/nanoclaw) (MIT) says agents "run in their own Linux containers with filesystem isolation, not merely behind permission checks". Its setup script installs Node, pnpm and Docker if they are missing and registers your Anthropic credential with a credential gateway. Chat channels such as Discord, Slack, Telegram and WhatsApp live on a separate branch. Our [NanoClaw explainer](/blog/what-is-nanoclaw/) covers setup. Best for: isolation first.
 
@@ -54,15 +57,15 @@ It costs nothing, so price is rarely the reason to switch. The reasons are about
 
 **6. Goose.** [Goose](https://github.com/aaif-goose/goose) (Apache 2.0) is a general agent with "A native desktop app for macOS, Linux, and Windows", a CLI and an API. It works with 15+ providers and can use an existing Claude, ChatGPT or Gemini subscription. It is part of the Agentic AI Foundation at the Linux Foundation. Best for: a desktop app first.
 
-**7. Claude.** The one hosted pick. Anthropic's [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) says Cowork runs your tasks in the cloud (in beta on Team and Enterprise plans) and that scheduled tasks "don't need your computer to be awake". The page also notes that "Claude Cowork is now just Claude", rolling out gradually to Pro and Max plans. Best for: no server to run.
+**7. Claude.** The one hosted pick. Anthropic's [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) (updated 11 Dec 2026) says Cowork runs your tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks "don't need your computer to be awake". Best for: no server to run.
 
 ## Hermes Agent alternatives compared, checked 19 Oct 2026
 
 | Tool | What it is | Licence | Price | Runs where |
 | --- | --- | --- | --- | --- |
 | Hermes Agent | Personal agent that learns | MIT | Free. | Your computer, a server, Docker or serverless backends |
+| Munder Difflin | Team of AI agents for all knowledge work | MIT | Free and open source. | Your own computer, or the Cloud Office |
 | OpenClaw | Personal assistant in your chats | MIT | Free. | Your own devices |
-| Munder Difflin | Team of AI agents for all knowledge work | MIT | Free and open source. | Your own computer |
 | NanoClaw | Assistant in containers | MIT | Free. | Docker on your machine |
 | ZeroClaw | Agent runtime, one Rust binary | MIT or Apache 2.0 | Free. | Your machine, or boards such as a Raspberry Pi |
 | nanobot | Python agent framework | MIT | Free. | Your computer or a server |
@@ -73,7 +76,7 @@ Licences come from each repo and the Claude price from [claude.com/pricing](http
 
 ## What is the best Hermes Agent alternative?
 
-OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from `~/.openclaw` through `hermes claw migrate`. That command moves people toward Hermes Agent, not away from it.
+OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from OpenClaw through `hermes import-agent openclaw`.
 
 <figure class="mg" data-scene="lift"><img src="/blog/assets/media/hermes-agent-alternatives/lift.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A lift panel with three buttons: your computer, a server and Anthropic's servers. Each press lights a button and a card slides out with the picks for that floor."><figcaption>Pick by whose computer does the work. Tap a button to change floors.</figcaption></figure>
 
@@ -89,7 +92,7 @@ Claude is the one pick here where the agent work starts on a paid plan: on 19 Oc
 
 ## Who should pick what?
 
-Pick by the job first, then by whose computer does the work.
+Pick by the job first.
 
 - **OpenClaw** if you want Hermes Agent's job with more channels and native phone apps.
 - **Munder Difflin** if you want several agents with different roles on one job.
