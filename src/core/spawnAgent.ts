@@ -27,7 +27,7 @@ import { withCodexFolder } from '../shared/codexRemote';
 import { pickResumableSession } from '../shared/resumeKey';
 import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
-import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
+import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider, semanticMemoryAllowed } from '../shared/agentProvider';
 import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from '../main/cliInstall';
 import { isPrintModeRun, type CliSetupState } from '../shared/cliSetup';
 import { checkSignedIn, hasSignInCheck } from '../main/cliReadiness';
@@ -201,6 +201,19 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // record and downstream provider-aware steps agree on one value.
     const provider = inferAgentProvider(opts.command, opts.provider ?? opts.hive?.provider);
     const claudeProvider = isClaudeProvider(provider);
+    const memoryAllowed = semanticMemoryAllowed(
+      memory.active(),
+      readConfig().semanticMemoryProviders,
+      provider
+    );
+    if (!memoryAllowed) {
+      opts.envKeysToRemove = [
+        ...(opts.envKeysToRemove ?? []),
+        'MEMPALACE_PALACE_PATH',
+        'MEMPALACE_EMBEDDING_MODEL',
+        'MEMPALACE_EMBEDDING_DEVICE'
+      ];
+    }
     opts.provider = provider;
     if (opts.hive) opts.hive = { ...opts.hive, provider };
     // Activation-funnel entry (v0.4.6): every spawn REQUEST, so (attempted − spawned)
@@ -260,7 +273,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         // rung has nothing to run, so it is the same spawn failure it always was.
         if (!opts.installNow) {
           const state = describeMissingCli(provider, bin, npmAvailable, process.platform, nodeInstaller);
-          pendingCliMissing.set(opts.id, { opts, owner, state });
+          pendingCliMissing.set(opts.id, { opts: { ...asGiven, provider }, owner, state });
           sendCliMissing(opts.id, owner, state);
           if (rung.kind === 'manual') analytics.track('agent_spawn_failed', { provider, reason: 'cli_missing' });
           return { ok: true, cwd: opts.cwd, cliMissing: state };
@@ -272,6 +285,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             command: bin,
             cols: opts.cols,
             rows: opts.rows,
+            envKeysToRemove: opts.envKeysToRemove,
             shellScript: buildMissingCliScript(bin, provider, npmAvailable, process.platform, nodeInstaller)
           },
           owner
@@ -286,12 +300,12 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         // binary and die with the bare "process exited (code 1)" this whole path exists
         // to replace.
         if (res.ok && rung.command) {
-          pendingInstallRelaunch.set(opts.id, { opts, owner, bin, rung: rung.kind });
+          pendingInstallRelaunch.set(opts.id, { opts: { ...asGiven, provider }, owner, bin, rung: rung.kind });
           // Batch 2: the terminal is the installer's until it ends; the composer
           // and the queue hold, and the panel says so.
           if (opts.guidedSetup) {
             const setup: CliSetupState = { phase: 'installing', provider, label: installInfoForProvider(provider).label, loginCommand: null };
-            pendingCliSetup.set(opts.id, { opts, owner, state: setup });
+            pendingCliSetup.set(opts.id, { opts: { ...asGiven, provider }, owner, state: setup });
             sendCliSetup(opts.id, owner, setup);
           }
           // The auto-installer PTY is running; agent_install_finished on its exit says
@@ -432,10 +446,11 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     if (opts.hive && hive.enabled()) {
       try {
         const hookTransport = claudeProvider ? await claudeHookTransport(opts.command, opts.cwd) : undefined;
+        const memoryEnv = memoryAllowed ? memory.env() : {};
         const inj = await hive.ensureAgent(
           { ...opts.hive, cwd: opts.cwd, provider },
           {
-            semanticMemory: memory.active(),
+            semanticMemory: memoryAllowed,
             mempalaceBin: memory.bin(),
             knowledgeGraph: knowledge.active(),
             // Bake the ABSOLUTE KG CLI path into the agent's prompt. The prompt used
@@ -457,7 +472,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             skillsDir: skillsResourceDir(),
             // The shared palace is mutated by the agent's own `mempalace` calls, so
             // the OS sandbox must let it through (empty when memory is off).
-            extraWritableDirs: [memory.env().MEMPALACE_PALACE_PATH].filter((p): p is string => !!p),
+            extraWritableDirs: [memoryEnv.MEMPALACE_PALACE_PATH].filter((p): p is string => !!p),
             hookTransport
           }
         );
@@ -469,7 +484,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         if (inj.degraded) breakerToast('An agent needs a fix', inj.degraded);
         // Point the agent's mempalace CLI at the shared palace + the `kg` CLI at the
         // enterprise knowledge store (both no-ops / empty when their flags are off).
-        opts.env = { ...(opts.env ?? {}), ...inj.env, ...memory.env(), ...knowledge.env() };
+        opts.env = { ...(opts.env ?? {}), ...inj.env, ...memoryEnv, ...knowledge.env() };
       } catch (e) {
         // Hive provisioning is best-effort; never block a spawn on it.
         console.error('[hive] ensureAgent failed:', e);
@@ -483,7 +498,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     if (opts.loginScript !== undefined) {
       const bin = opts.command.trim().split(/\s+/)[0] || opts.command;
       const binPath = ptyManager.commandPath(bin) ?? bin;
-      const checkEnv = ptyManager.childEnv(opts.env);
+      const checkEnv = ptyManager.childEnv(opts.env, opts.envKeysToRemove);
       // (e): a CLI that says it is signed in (with this agent's own home) needs
       // no sign in step; the caller starts the agent. Anything else, including
       // a check that failed or ran over, is "cannot tell": the step is shown.
@@ -491,7 +506,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         return { ok: true, cwd: opts.cwd, signedIn: true };
       }
       if (!opts.loginScript) return { ok: true, cwd: opts.cwd };
-      const res = ptyManager.spawn({ id: opts.id, cwd: opts.cwd, command: bin, cols: opts.cols, rows: opts.rows, env: opts.env, shellScript: opts.loginScript }, owner);
+      const res = ptyManager.spawn({ id: opts.id, cwd: opts.cwd, command: bin, cols: opts.cols, rows: opts.rows, env: opts.env, envKeysToRemove: opts.envKeysToRemove, shellScript: opts.loginScript }, owner);
       if (res.ok && opts.manualSetup) ptyOwners.set(opts.id, owner);
       else if (res.ok) {
         loginWatcher.track(opts.id, provider);

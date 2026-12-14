@@ -364,6 +364,18 @@ function runCodexDaemonCommand(
  *  and, for an earlier run's, at launch (codexDaemons.ts). */
 const codexDaemons = new CodexDaemons({ run: runCodexDaemonCommand, log: (m, d) => console.log(m, d ?? '') });
 
+/** Apply spawn exclusions after the daemon's inherited and per-agent env merge. */
+function removeCodexDaemonEnvKeys(env: NodeJS.ProcessEnv, removeKeys?: readonly string[]): void {
+  if (process.platform === 'win32') {
+    const normalizedRemoveKeys = new Set((removeKeys ?? []).map((key) => key.toUpperCase()));
+    for (const key of Object.keys(env)) {
+      if (normalizedRemoveKeys.has(key.toUpperCase())) delete env[key];
+    }
+  } else {
+    for (const key of removeKeys ?? []) delete env[key];
+  }
+}
+
 /** Start/enable one managed remote-control daemon for this isolated Codex home,
  * then point the TUI at its app-server socket. Failure is non-fatal: the worker
  * still starts as a normal local Codex session. */
@@ -456,6 +468,7 @@ async function enableCodexRemoteForSpawn(
       ...(opts.env ?? {}),
       CODEX_HOME: alias
     };
+    removeCodexDaemonEnvKeys(env, opts.envKeysToRemove);
     // shellEnv's resolver mirrors PtyManager's (which is private + returns
     // {path, found}); the daemon just needs the best executable path.
     const executable = resolveCliCommand(opts.command);
