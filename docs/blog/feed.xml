@@ -4,9 +4,17 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-13T00:00:00.000Z</updated>
+  <updated>2026-12-14T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>CES 2027: Follow Every Launch With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/ces-2027-agent-team/" />
+    <id>https://munderdiffl.in/blog/ces-2027-agent-team/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>CES 2027 runs 6 to 9 Jan in Las Vegas, trade only. Show hours, keynote times in PT, UTC and IST, and a daily digest prompt for the launches you care about.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 13 Dec 2026: GPT-6.3 Astra, Transcribe and Crush</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-13/" />
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>Munder Difflin integrations let agents use Gmail, Google Calendar, Drive and any REST API, while the app keeps your keys and sign ins away from them.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Office Memory: Shared Memory, Searched by Meaning</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-office-memory/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-office-memory/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Munder Difflin Office Memory lets your agents share notes searched by meaning, with a private cloud copy your AI can search while your computer is off.</summary>
   </entry>
 </feed>

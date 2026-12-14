@@ -132,6 +132,8 @@ What stays with you: registration, your AWS account, any purchase, trying a new 
 
 Same split as our [Advent of Code 2026 team](/blog/advent-of-code-2026-prep/): agents take the chores, you keep the judgment.
 
+Next big week: [CES 2027](/blog/ces-2027-agent-team/), with keynote times and the same digest.
+
 <figure class="mg" data-scene="postbox"><img src="/blog/assets/media/aws-reinvent-2026-agent-team/postbox.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A blue postbox stands on a white background. Five soft white letters labelled Agenda, News, Stack, Cost and Digest slide into its slot one by one, then a single yellow envelope that reads your digest comes out of the front and a mint tick appears beside it. Tapping the postbox sends the five letters in again."><figcaption>Five agents read public AWS pages and hand you one digest to send. AWS pages read 30 Nov 2026.</figcaption></figure>
 
 ## How do you set this up in Munder Difflin?

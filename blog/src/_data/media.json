@@ -8109,5 +8109,16 @@
       "prompt": "Title card: the hero scene in assets/media/openai-extended-riemann-hypothesis-lean/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "ces-2027-agent-team": {
+    "inline": {},
+    "title": "CES 2027: Follow Every Launch With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ces-2027-agent-team/hero.png",
+      "alt": "Title card on white. Ink text reads CES 2027: Follow Every Launch With an AI Agent Team and Read CES and company news once a day and keep only the launches you care about, with two chips reading Wed 6 Jan to Sat 9 Jan, Las Vegas and Media Days: Mon 4 and Tue 5 Jan, beside a blue postbox, a yellow envelope and a mint tick.",
+      "prompt": "Title card: the hero scene in assets/media/ces-2027-agent-team/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
