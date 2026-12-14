@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 14 Dec 2026: AI Hulud, Qwen Code, Resolve MCP</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-14/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-14/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 13 to 14 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
     <title>CES 2027: Follow Every Launch With an AI Agent Team</title>
     <link href="https://munderdiffl.in/blog/ces-2027-agent-team/" />
     <id>https://munderdiffl.in/blog/ces-2027-agent-team/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Integrations: Agents Use Your Apps, Not Your Passwords</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-integrations/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-integrations/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Munder Difflin integrations let agents use Gmail, Google Calendar, Drive and any REST API, while the app keeps your keys and sign ins away from them.</summary>
   </entry>
 </feed>
