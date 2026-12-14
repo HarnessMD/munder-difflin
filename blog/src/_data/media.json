@@ -8131,5 +8131,16 @@
       "prompt": "Title card: the hero scene in assets/media/ces-2027-agent-team/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "what-is-claude-tag": {
+    "inline": {},
+    "title": "What is Claude Tag? Claude in Slack, explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-claude-tag/hero.png",
+      "alt": "Title card on a white background: the words What is Claude Tag? with Claude in Slack, explained beneath in muted text, beside a soft white notepad with a yellow clip and three lines, each with a mint tick.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-claude-tag/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
