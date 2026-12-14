@@ -97,8 +97,8 @@
       const tokens = (labels, fill, fs, pad) => labels.map((s) => pill(svg, s, fill, fs, pad));
       // first listed token leads, so it ends up nearest the right
       const right = (ts, edge, gap) => { let x = edge; return ts.map((k) => { x -= k.w; const at = x; x -= gap; return at; }); };
-      const top = tokens(["Save a draft", "Add an event"], MINT), topAt = right(top, 748, 12);
-      const mid = tokens(["Send an email", "Make a payment", "Delete anything"], SKY), GAP = 10;
+      const top = tokens(["Read", "Draft", "Prepare"], MINT), topAt = right(top, 748, 10);
+      const mid = tokens(["Send a message", "Make a payment", "Sign a document", "Delete anything"], SKY, 14, 12), GAP = 7;
       const midAt = right(mid, GX - 20, GAP);
       const bot = tokens(["Move money", "Trade securities"], "#fff"), botAt = right(bot, GX - 18, 8);
       const gate = el("g", {}, svg);
@@ -198,7 +198,7 @@
       txt(svg, 60, 200, "Claude Duet", { "font-size": 84, "font-weight": 700 });
       el("path", { d: "M66 228 H340", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       txt(svg, 64, 286, "Anthropic's proactive agent app", { "font-size": 28, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 476, "Checked 14 Dec 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 476, "Checked 22 Oct 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
       const defs = el("defs", {}, svg), cp = el("clipPath", { id: "mg-duet-sky" }, defs);
       el("rect", { x: 0, y: 0, width: 960, height: 452 }, cp);
       const sky = el("g", { "clip-path": "url(#mg-duet-sky)" }, svg), sun = el("g", {}, sky), rays = el("g", {}, sun);
