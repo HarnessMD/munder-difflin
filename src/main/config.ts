@@ -4,7 +4,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 import { homedir } from 'node:os';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
-import { providerPreset, type AgentProvider } from '../shared/agentProvider';
+import { isAgentProvider, providerPreset, type AgentProvider } from '../shared/agentProvider';
 import { MCP_CATALOG, defaultMcpDefaults } from '../shared/mcpCatalog';
 import { sanitizeAgentCustomMcp, sanitizeAgentMcp, withAgentCustomMcp, withAgentMcp, type AgentCustomMcpMap } from '../shared/agentMcp';
 import { withAgentSkillOff, type AgentSkillsOffMap } from '../shared/agentSkills';
@@ -246,6 +246,9 @@ export interface HarnessConfig {
   mcpDefaults?: { [id: string]: { enabled: boolean } };
   /** Enable semantic memory (MemPalace CLI). No-op if mempalace isn't installed. */
   semanticMemory: boolean;
+  /** Providers allowed to use semantic memory. Undefined = all providers (legacy
+   *  behavior); [] = none; otherwise only the listed providers. */
+  semanticMemoryProviders?: AgentProvider[];
   /** Embedding model for the palace: lightweight 'minilm' or multilingual 'embeddinggemma'. */
   embeddingModel: 'minilm' | 'embeddinggemma';
   /** Recurring auto-dispatch missions handled by the scheduler. */
@@ -901,7 +904,7 @@ function readWhole(): HarnessConfig {
   try {
     const parsed = read.value as Partial<HarnessConfig>;
     const cfg = withResponseStyleDefault(
-      normalizeStoredHomes(migrateOpus55Default(migrateTempsOnV053(migrateTriggersV1(migrateCompactBarV056(withTriggerDefaults({ ...DEFAULTS, ...parsed }))))))
+      normalizeStoredConfig(migrateOpus55Default(migrateTempsOnV053(migrateTriggersV1(migrateCompactBarV056(withTriggerDefaults({ ...DEFAULTS, ...parsed }))))))
     );
     // A migration above may have saved the file, which changes its identity:
     // keep the result against the identity AFTER, or the next read misses once.
@@ -927,7 +930,7 @@ const saved = (next: HarnessConfig): HarnessConfig => persistConfig(next);
  *  this cleans them on the way OUT, so no consumer can see a `~` path
  *  regardless of the file's vintage. Expanded duplicates collapse (a stale
  *  "~/X" next to its absolute twin becomes one entry). */
-function normalizeStoredHomes(cfg: HarnessConfig): HarnessConfig {
+function normalizeStoredConfig(cfg: HarnessConfig): HarnessConfig {
   if (typeof cfg.harnessHome === 'string' && cfg.harnessHome.trim()) {
     cfg.harnessHome = expandTilde(cfg.harnessHome);
   }
@@ -937,6 +940,11 @@ function normalizeStoredHomes(cfg: HarnessConfig): HarnessConfig {
       .filter((h): h is string => typeof h === 'string' && !!h.trim())
       .map((h) => expandTilde(h))
       .filter((h) => (seen.has(h) ? false : (seen.add(h), true)));
+  }
+  if (!Array.isArray(cfg.semanticMemoryProviders)) {
+    delete cfg.semanticMemoryProviders;
+  } else {
+    cfg.semanticMemoryProviders = [...new Set(cfg.semanticMemoryProviders.filter(isAgentProvider))];
   }
   return cfg;
 }
@@ -1007,7 +1015,7 @@ function persistConfig(next: HarnessConfig, opts: { overDamaged?: boolean } = {}
   // subscribers must see the same complete config a read gives them, never a
   // half-filled one. Skip the migration — it saves in its own right, and has
   // already run against what this change was built on.
-  const view = withResponseStyleDefault(normalizeStoredHomes(withTriggerDefaults({ ...DEFAULTS, ...next })));
+  const view = withResponseStyleDefault(normalizeStoredConfig(withTriggerDefaults({ ...DEFAULTS, ...next })));
   // The change is already saved, so one failed subscriber must not fail the save
   // for its caller, nor stop the subscribers after it.
   for (const listener of configWriteListeners) {
