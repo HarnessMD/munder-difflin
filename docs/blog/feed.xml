@@ -24,6 +24,14 @@
     <summary>CES 2027 runs 6 to 9 Jan in Las Vegas, trade only. Show hours, keynote times in PT, UTC and IST, and a daily digest prompt for the launches you care about.</summary>
   </entry>
   <entry>
+    <title>What is Claude Tag? Claude in Slack, explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-claude-tag/" />
+    <id>https://munderdiffl.in/blog/what-is-claude-tag/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Tag is Claude in Slack: tag @Claude in a channel and hand it work. Plans, setup steps, billing and limits, from Anthropic&#39;s own pages.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today, 13 Dec 2026: GPT-6.3 Astra, Transcribe and Crush</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-13/" />
     <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-13/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
     <summary>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Cloud Office: Agents That Keep Working With the Lid Shut</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-cloud-office/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-cloud-office/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The Munder Difflin Cloud Office runs your agents on our servers, on Max. How to start it, move agents there, add schedules and webhooks, and watch it.</summary>
   </entry>
 </feed>
