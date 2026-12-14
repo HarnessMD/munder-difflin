@@ -8,21 +8,18 @@ const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 const { MAX_AGENT_TOKEN_CAP } = loadTs('src/shared/tokenCaps.ts');
 
-// config.ts resolves its file through Electron's app.getPath(). Point that one
-// dependency at a throwaway userData root so this test never touches the real
-// application config.
+// config.ts resolves its file through the host's office paths. Register a
+// throwaway userData root so this test never touches the real application config.
 const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'md-agent-cap-'));
-const electron = require.resolve('electron');
-require.cache[electron] = {
-  id: electron,
-  filename: electron,
-  loaded: true,
-  exports: { app: { getPath: () => userData } }
-};
+const { setOfficePaths } = loadTs('src/core/paths.ts');
+setOfficePaths({ userData: () => userData, bundled: (name) => path.join(__dirname, '..', 'resources', name) });
 
 const { readConfig, setAgentTokenCap, writeConfig } = loadTs('src/main/config.ts');
 
-test.after(() => fs.rmSync(userData, { recursive: true, force: true }));
+test.after(() => {
+  setOfficePaths(null);
+  fs.rmSync(userData, { recursive: true, force: true });
+});
 
 test('consecutive agent caps survive an interleaved config update', () => {
   writeConfig({ agentTokenCaps: { existing: 50 } });
@@ -37,7 +34,7 @@ test('consecutive agent caps survive an interleaved config update', () => {
     jim: 100,
     pam: 200
   });
-  assert.deepEqual(config.registeredRepos, ['/workspace/project']);
+  assert.deepEqual(config.registeredRepos, [path.resolve('/workspace/project')]);
 });
 
 test('setting and clearing caps use the latest persisted map', () => {
