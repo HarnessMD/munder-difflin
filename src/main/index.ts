@@ -184,7 +184,8 @@ import {
   isCodexResumeArgs,
   splitCodexAddDirs,
   withCodexRemoteArgs,
-  withoutCodexDaemon
+  withoutCodexDaemon,
+  withoutCodexRemote
 } from '../shared/codexRemote';
 
 // A packaged app does not start with a debug switch. One line, and out, before anything else runs.
@@ -355,18 +356,6 @@ function runCodexDaemonCommand(
  *  and, for an earlier run's, at launch (codexDaemons.ts). */
 const codexDaemons = new CodexDaemons({ run: runCodexDaemonCommand, log: (m, d) => console.log(m, d ?? '') });
 
-/** Apply spawn exclusions after the daemon's inherited and per-agent env merge. */
-function removeCodexDaemonEnvKeys(env: NodeJS.ProcessEnv, removeKeys?: readonly string[]): void {
-  if (process.platform === 'win32') {
-    const normalizedRemoveKeys = new Set((removeKeys ?? []).map((key) => key.toUpperCase()));
-    for (const key of Object.keys(env)) {
-      if (normalizedRemoveKeys.has(key.toUpperCase())) delete env[key];
-    }
-  } else {
-    for (const key of removeKeys ?? []) delete env[key];
-  }
-}
-
 /** Start/enable one managed remote-control daemon for this isolated Codex home,
  * then point the TUI at its app-server socket. Failure is non-fatal: the worker
  * still starts as a normal local Codex session. */
@@ -374,6 +363,8 @@ async function enableCodexRemoteForSpawn(
   opts: SpawnOptions & { hive?: AgentMeta },
   agentId: string
 ): Promise<boolean> {
+  const memoryExcluded = opts.envKeysToRemove?.some((k) => k.startsWith('MEMPALACE_')) === true;
+  if (memoryExcluded) opts.args = withoutCodexRemote(opts.args ?? []);
   if (process.platform === 'win32') return false;
   const realHome = opts.env?.CODEX_HOME;
   if (!realHome) return false;
@@ -384,8 +375,13 @@ async function enableCodexRemoteForSpawn(
   // takes all of them, so the restart comes back with the hooks and permissions
   // of its first start. The cost is named, not silent: a resumed session is not
   // visible in ChatGPT mobile until it is started fresh.
-  if (isCodexResumeArgs(opts.args ?? [])) {
-    console.log('[codex-remote] a resume cannot carry the permission flags on a remote app-server; starting the local TUI for', agentId);
+  // Memory-excluded agents must also avoid adopting an existing daemon, whose
+  // environment can still contain MEMPALACE_* from an earlier allowed start.
+  if (isCodexResumeArgs(opts.args ?? []) || memoryExcluded) {
+    const reason = memoryExcluded ? 'the memory-excluded agent' : 'the resume';
+    console.log(memoryExcluded
+      ? '[codex-remote] semantic memory is not allowed for this agent; starting the local TUI for'
+      : '[codex-remote] a resume cannot carry the permission flags on a remote app-server; starting the local TUI for', agentId);
     // Taking --remote off the command line is not the whole job. A restart KEEPS
     // this agent's daemon alive on purpose, so the agent coming straight back
     // reuses it (teardownPty), and `codex resume` joins "the shared
@@ -399,19 +395,19 @@ async function enableCodexRemoteForSpawn(
     // CODEX_HOME, so nothing is lost and the next fresh start brings one back.
     try {
       // The launch sweep may be stopping an earlier run's daemon right now; a
-      // resume must read the socket after it, not through it.
+      // local invocation must read the socket after it, not through it.
       await codexDaemons.settled(15_000);
       // The socket lives in the real home; the alias is only a short name for it
       // and can be gone (a cleared /tmp) while a daemon or its socket file stays.
-      // The real home is also the one the resume runs with, an owner home included.
+      // The real home is also the one the local TUI runs with, an owner home included.
       const alias = codexRemoteAliasPath(realHome, agentId);
       if (existsSync(join(realHome, CODEX_REMOTE_SOCKET_RELATIVE)) || existsSync(join(alias, CODEX_REMOTE_SOCKET_RELATIVE))) {
         await codexDaemons.stop(agentId);
         opts.args = withoutCodexDaemon(opts.args ?? []);
-        console.log('[codex-remote] the resume runs off the shared app-server (--no-daemon) for', agentId);
+        console.log(`[codex-remote] ${reason} runs off the shared app-server (--no-daemon) for`, agentId);
       }
     } catch (e) {
-      console.warn('[codex-remote] could not take the resume off the shared app-server:',
+      console.warn(`[codex-remote] could not take ${reason} off the shared app-server:`,
         e instanceof Error ? e.message : e);
     }
     return false;
@@ -459,7 +455,6 @@ async function enableCodexRemoteForSpawn(
       ...(opts.env ?? {}),
       CODEX_HOME: alias
     };
-    removeCodexDaemonEnvKeys(env, opts.envKeysToRemove);
     // shellEnv's resolver mirrors PtyManager's (which is private + returns
     // {path, found}); the daemon just needs the best executable path.
     const executable = resolveCliCommand(opts.command);
