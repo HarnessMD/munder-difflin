@@ -8164,5 +8164,16 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-sculta/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "what-is-openai-skydive": {
+    "inline": {},
+    "title": "What Is OpenAI Skydive? ChatGPT's Fast Computer Use, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-openai-skydive/hero.png",
+      "alt": "Title card on white. A yellow Explainer pill sits above the title What is OpenAI Skydive? in large ink type, with the line ChatGPT's fast computer use, explained, a Checked 15 Dec 2026 pill, and a laptop dropping through clouds.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-openai-skydive/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
