@@ -10,7 +10,7 @@ import {
   type AgentProvider,
   type HarnessConfig,
   AGENT_PROVIDER_PRESETS,
-  buildSpawnCommand,
+  rebuiltSpawnCommand,
   modelsForProvider,
   inferAgentProvider,
   providerPreset,
@@ -76,8 +76,9 @@ export function EditAgentModal({ agent, onClose }: EditAgentModalProps) {
     const trimmedName = name.trim() || agent.name;
     const trimmedDescription = description.trim() || 'a fresh harness';
     const trimmedGoal = goal.trim();
+    const previousProvider = inferAgentProvider(agent.command, agent.provider);
     const command = config
-      ? buildSpawnCommand(config, model, provider)
+      ? rebuiltSpawnCommand(agent.command, previousProvider, config, model ?? '', provider)
       : agent.command;
 
     updateAgent(agent.id, {
