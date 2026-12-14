@@ -334,12 +334,12 @@ test('memory environment failures remain best-effort provisioning failures', asy
 });
 
 // Run the actual main-process function without booting Electron. Only its
-// filesystem and daemon-command boundaries are replaced; the merge, removal,
+// filesystem and daemon-command boundaries are replaced; the policy guard,
 // command arguments and remote setup control flow all come from index.ts.
-function remoteHarness(platform, parentEnv) {
+function remoteHarness(platform, parentEnv, aliasExists = false, socketLocation = 'alias') {
   const ts = require('typescript');
   const source = ts.createSourceFile('index.ts', fs.readFileSync(path.join(__dirname, '../src/main/index.ts'), 'utf8'), ts.ScriptTarget.Latest, true);
-  const functions = ['removeCodexDaemonEnvKeys', 'enableCodexRemoteForSpawn'].map((name) => {
+  const functions = ['enableCodexRemoteForSpawn'].map((name) => {
     const fn = source.statements.find((node) => ts.isFunctionDeclaration(node) && node.name?.text === name);
     assert.ok(fn, `main owns ${name}`);
     return fn.getText(source);
@@ -349,73 +349,162 @@ function remoteHarness(platform, parentEnv) {
   }).outputText;
   const commands = [];
   const remembered = [];
+  const filesystemWrites = [];
   const alias = '/remote-alias';
   const remote = loadTs('src/shared/codexRemote.ts');
   const context = {
     ...remote, ...path.posix,
     process: { platform, env: parentEnv },
     codexRemoteAliasPath: () => alias,
-    mkdirSync: () => {},
-    existsSync: (file) => file === alias || file === path.posix.join(alias, remote.CODEX_REMOTE_SOCKET_RELATIVE),
+    mkdirSync: (...args) => filesystemWrites.push(['mkdir', ...args]),
+    symlinkSync: (...args) => filesystemWrites.push(['symlink', ...args]),
+    writeFileSync: (...args) => filesystemWrites.push(['write', ...args]),
+    existsSync: (file) => (aliasExists && file === alias) || (socketLocation !== null
+      && file === path.posix.join(socketLocation === 'real' ? '/agent/.codex' : alias, remote.CODEX_REMOTE_SOCKET_RELATIVE)),
     lstatSync: () => ({ isSymbolicLink: () => true }),
     readlinkSync: () => '/agent/.codex',
     resolveCliCommand: () => '/bin/codex',
-    codexDaemons: { settled: async () => {}, remember: (id, info) => remembered.push({ id, ...info }) },
+    codexDaemons: {
+      settled: async () => {},
+      stop: async (id) => commands.push({ agentId: id, args: ['app-server', 'daemon', 'stop'] }),
+      remember: (id, info) => remembered.push({ id, ...info })
+    },
     runCodexDaemonCommand: async (executable, args, env) => {
       commands.push({ executable, args, env: { ...env } });
       return { ok: true };
     }
   };
-  const functionsUnderTest = new Function(...Object.keys(context), `${js}\nreturn { enable: enableCodexRemoteForSpawn, remove: removeCodexDaemonEnvKeys };`)(...Object.values(context));
-  return { ...functionsUnderTest, commands, remembered };
+  const functionsUnderTest = new Function(...Object.keys(context), `${js}\nreturn { enable: enableCodexRemoteForSpawn };`)(...Object.values(context));
+  return { ...functionsUnderTest, commands, remembered, filesystemWrites };
 }
 
-test('daemon exclusions remove every Windows spelling after the environment merge', () => {
-  // Remote startup remains disabled on Windows; exercise its sanitizer directly.
-  const { remove } = remoteHarness('win32', {});
-  const env = {
-    MEMPALACE_PALACE_PATH: '/inherited', MemPalace_Palace_Path: '/override',
-    mempalace_embedding_model: 'minilm', Mempalace_Embedding_Device: 'cpu',
-    remove_me: 'remove', KEEP_ME: 'yes'
-  };
-  remove(env, [...MEMORY_KEYS, 'REMOVE_ME']);
-  assert.deepEqual(env, { KEEP_ME: 'yes' });
+test('Codex remote remains a Windows no-op', async () => {
+  const { enable, commands, filesystemWrites } = remoteHarness('win32', {});
+  assert.equal(await enable({ command: 'codex', env: { CODEX_HOME: '/agent/.codex' } }, 'agent-scope'), false);
+  assert.deepEqual(commands, []);
+  assert.deepEqual(filesystemWrites, []);
 });
 
-test('Codex remote removes denied memory after merging inherited and per-agent values', async (t) => {
+test('Codex excluded by memory policy without a socket starts locally without daemon commands', async (t) => {
   for (const platform of ['linux', 'darwin']) {
-    const parentEnv = { ...Object.fromEntries(MEMORY_KEYS.map((key) => [key, 'inherited'])), KEEP_PARENT: 'yes' };
-    const { enable, commands, remembered } = remoteHarness(platform, parentEnv);
-    const { run } = spawnHarness(t, ['claude'], true, false, enable);
-    assert.equal((await run({
-      env: { CODEX_HOME: '/agent/.codex', MEMPALACE_PALACE_PATH: '/override', REMOVE_ME: 'remove', KEEP_AGENT: 'yes', mempalace_palace_path: '/posix-lower' },
-      envKeysToRemove: ['REMOVE_ME']
-    })).ok, true);
-    assert.deepEqual(commands.map(({ args }) => args), [
-      ['app-server', 'daemon', 'start'], ['app-server', 'daemon', 'enable-remote-control']
-    ]);
-    for (const { env } of [...commands, ...remembered]) {
-      assert.deepEqual(MEMORY_KEYS.filter((key) => key in env), []);
-      assert.ok(!('REMOVE_ME' in env));
-      assert.equal(env.KEEP_PARENT, 'yes');
-      assert.equal(env.KEEP_AGENT, 'yes');
-      assert.equal(env.mempalace_palace_path, '/posix-lower');
-      assert.equal(env.CODEX_HOME, '/remote-alias');
+    for (const aliasExists of [false, true]) {
+      const parentEnv = { ...Object.fromEntries(MEMORY_KEYS.map((key) => [key, 'inherited'])), KEEP_PARENT: 'yes' };
+      const { enable, commands, remembered, filesystemWrites } = remoteHarness(platform, parentEnv, aliasExists, null);
+      const remoteResults = [];
+      const { run, state } = spawnHarness(t, ['claude'], true, false, async (opts, agentId) => {
+        const result = await enable(opts, agentId);
+        remoteResults.push(result);
+        return result;
+      });
+      assert.equal((await run({
+        args: ['--add-dir', '/extra-root'],
+        env: { CODEX_HOME: '/agent/.codex', MEMPALACE_PALACE_PATH: '/override', KEEP_AGENT: 'yes' }
+      })).ok, true);
+      assert.deepEqual(remoteResults, [false], platform);
+      assert.deepEqual(commands, [], 'no daemon command, including start');
+      assert.deepEqual(remembered, []);
+      assert.deepEqual(filesystemWrites, [], 'no alias directory, symlink or config write');
+      const child = state.spawns[0];
+      assert.equal(child.args.includes('--remote'), false);
+      assert.ok(child.args.includes('--add-dir'), 'local writable roots remain on argv');
+      assert.equal(child.env.CODEX_HOME, '/agent/.codex');
+      assert.deepEqual(MEMORY_KEYS.filter((key) => key in child.childEnv), []);
+      assert.equal(child.childEnv.KEEP_AGENT, 'yes');
+      assert.equal(parentEnv.MEMPALACE_PALACE_PATH, 'inherited');
     }
-    assert.equal(parentEnv.MEMPALACE_PALACE_PATH, 'inherited');
   }
 });
 
-test('Codex remote retains allowed memory while honoring caller removals', async (t) => {
-  const { enable, commands } = remoteHarness('linux', { REMOVE_ME: 'inherited' });
-  const { run, palace } = spawnHarness(t, ['codex'], true, false, enable);
-  assert.equal((await run({ env: { CODEX_HOME: '/agent/.codex' }, envKeysToRemove: ['REMOVE_ME'] })).ok, true);
-  assert.equal(commands.length, 2);
-  for (const { env } of commands) {
-    assert.equal(env.MEMPALACE_PALACE_PATH, palace);
-    assert.equal(env.MEMPALACE_EMBEDDING_MODEL, 'minilm');
-    assert.equal(env.MEMPALACE_EMBEDDING_DEVICE, 'cpu');
-    assert.ok(!('REMOVE_ME' in env));
+for (const resume of [false, true]) {
+  for (const remoteArgs of [['--remote', 'ws://x'], ['--remote=ws://x']]) {
+    test(`memory-excluded Codex strips ${remoteArgs[0]} on ${resume ? 'resume' : 'fresh start'} and isolates from an existing daemon`, async (t) => {
+      for (const platform of ['linux', 'darwin']) {
+        for (const aliasExists of [false, true]) {
+          for (const socketLocation of [null, 'real', 'alias']) {
+            const { enable, commands, remembered, filesystemWrites } = remoteHarness(platform, {}, aliasExists, socketLocation);
+            const remoteResults = [];
+            const { run, state } = spawnHarness(t, ['claude'], true, false, async (opts, agentId) => {
+              const result = await enable(opts, agentId);
+              remoteResults.push(result);
+              return result;
+            });
+            assert.equal((await run({
+              args: [...(resume ? ['resume', 'session-id'] : []), ...remoteArgs, '--add-dir', '/extra-root'],
+              env: { CODEX_HOME: '/agent/.codex' }
+            })).ok, true);
+            assert.deepEqual(remoteResults, [false], platform);
+            const child = state.spawns[0];
+            assert.equal(child.args.some((arg) => arg === '--remote' || arg.startsWith('--remote=')), false, 'no remote option reaches the PTY');
+            assert.equal(child.args.includes('ws://x'), false, 'no remote endpoint remains');
+            assert.deepEqual(commands, socketLocation === null ? [] : [
+              { agentId: 'agent-scope', args: ['app-server', 'daemon', 'stop'] }
+            ], 'stop only with a socket; never start or enable a daemon');
+            assert.equal(child.args.includes('--no-daemon'), socketLocation !== null, 'existing daemon cannot be adopted');
+            assert.deepEqual(remembered, []);
+            assert.deepEqual(filesystemWrites, []);
+            assert.ok(child.args.includes('--add-dir'), 'local writable roots remain');
+            if (resume) {
+              assert.ok(child.args.includes('resume'));
+              assert.ok(child.args.includes('session-id'));
+            }
+            assert.equal(child.env.CODEX_HOME, '/agent/.codex');
+            assert.deepEqual(MEMORY_KEYS.filter((key) => key in child.childEnv), []);
+          }
+        }
+      }
+    });
+  }
+}
+
+test('Codex allowed by memory policy still starts the remote daemon', async (t) => {
+  for (const platform of ['linux', 'darwin']) {
+    const { enable, commands, filesystemWrites } = remoteHarness(platform, {});
+    const remoteResults = [];
+    const { run, palace, state } = spawnHarness(t, ['codex'], true, false, async (opts, agentId) => {
+      const result = await enable(opts, agentId);
+      remoteResults.push(result);
+      return result;
+    });
+    assert.equal((await run({ args: ['--add-dir', '/extra-root'], env: { CODEX_HOME: '/agent/.codex' } })).ok, true);
+    assert.deepEqual(remoteResults, [true], platform);
+    assert.deepEqual(commands.map(({ args }) => args), [
+      ['app-server', 'daemon', 'start'], ['app-server', 'daemon', 'enable-remote-control']
+    ]);
+    assert.deepEqual(filesystemWrites.map(([operation]) => operation), ['mkdir', 'symlink', 'write']);
+    assert.equal(state.spawns[0].args.includes('--remote'), true);
+    for (const { env } of commands) {
+      assert.equal(env.MEMPALACE_PALACE_PATH, palace);
+      assert.equal(env.MEMPALACE_EMBEDDING_MODEL, 'minilm');
+      assert.equal(env.MEMPALACE_EMBEDDING_DEVICE, 'cpu');
+    }
+  }
+});
+
+test('memory-excluded Codex strips remote options before Windows and missing-home returns', async () => {
+  for (const [platform, env] of [['win32', { CODEX_HOME: '/agent/.codex' }], ['linux', {}]]) {
+    const { enable, commands, filesystemWrites } = remoteHarness(platform, {});
+    const opts = { command: 'codex', args: ['--remote=ws://x', 'resume', 'session-id'], env, envKeysToRemove: MEMORY_KEYS };
+    assert.equal(await enable(opts, 'agent-scope'), false);
+    assert.deepEqual(opts.args, ['resume', 'session-id']);
+    assert.deepEqual(commands, []);
+    assert.deepEqual(filesystemWrites, []);
+  }
+});
+
+test('Codex allowed by memory policy retains the local resume socket protection', async (t) => {
+  for (const platform of ['linux', 'darwin']) {
+    for (const socketLocation of [null, 'real', 'alias']) {
+      const { enable, commands, remembered, filesystemWrites } = remoteHarness(platform, {}, false, socketLocation);
+      const { run, state } = spawnHarness(t, ['codex'], true, false, enable);
+      assert.equal((await run({ args: ['resume', 'session-id'], env: { CODEX_HOME: '/agent/.codex' } })).ok, true);
+      assert.deepEqual(commands, socketLocation === null ? [] : [
+        { agentId: 'agent-scope', args: ['app-server', 'daemon', 'stop'] }
+      ]);
+      assert.equal(state.spawns[0].args.includes('--no-daemon'), socketLocation !== null);
+      assert.equal(state.spawns[0].args.includes('--remote'), false);
+      assert.deepEqual(remembered, []);
+      assert.deepEqual(filesystemWrites, []);
+    }
   }
 });
 

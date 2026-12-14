@@ -189,7 +189,7 @@ export function withCodexRemoteArgs(args: string[], endpoint: string): string[] 
   return ['--remote', endpoint, ...rest];
 }
 
-/** Keep a resume off Codex's shared background app-server.
+/** Keep a local invocation off Codex's shared background app-server.
  *
  *  Dropping `--remote` (withCodexRemoteArgs) is not enough on its own. A restart
  *  deliberately KEEPS the agent's daemon alive so the agent coming straight back
@@ -201,9 +201,11 @@ export function withCodexRemoteArgs(args: string[], endpoint: string): string[] 
  *  quiet part out loud: this one invocation runs on its own.
  *
  *  Placed straight after `resume <id>`, as the folder flag is, so the positional
- *  session id and prompt keep their order. */
+ *  session id and prompt keep their order. Fresh invocations put the flag first;
+ *  memory-excluded agents need the same isolation from an earlier daemon. */
 export function withoutCodexDaemon(args: string[]): string[] {
-  if (!isCodexResumeArgs(args) || args.includes('--no-daemon')) return args;
+  if (args.includes('--no-daemon')) return args;
+  if (!isCodexResumeArgs(args)) return ['--no-daemon', ...args];
   // After `resume` and its session id wherever the subcommand stands (a typed
   // line may put global options in front of it).
   const at = args.indexOf(codexSubcommand(args) as string);
