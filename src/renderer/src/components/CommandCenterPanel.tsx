@@ -22,7 +22,7 @@ import { roleForHiveSpawn } from '@shared/agentRole';
 import { useStore, triggerHistoryVisible, type Agent } from '@/store/store';
 import { usePtyParser } from '@/hooks/usePtyParser';
 import { useReopenAgent } from '@/hooks/useReopenAgent';
-import { AGENT_PROVIDER_PRESETS, type AgentProvider, buildSpawnCommand, type HarnessConfig, decodeProviderModel, encodeProviderModel, inferAgentProvider, isClaudeProvider, modelProvidersForAgent, modelsForProvider, modelWord, providerPreset, tokenizeCommand } from '@/store/config';
+import { AGENT_PROVIDER_PRESETS, type AgentProvider, buildSpawnCommand, rebuiltSpawnCommand, type HarnessConfig, decodeProviderModel, encodeProviderModel, inferAgentProvider, isClaudeProvider, modelProvidersForAgent, modelsForProvider, modelWord, providerPreset, tokenizeCommand } from '@/store/config';
 import { orchestratorEngineOptions } from '../../../shared/engineOptions';
 import { canReceiveInbox } from '@shared/agentProvider';
 import { isComposingKey } from '@shared/imeGuard';
@@ -485,7 +485,7 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
       // The box, not a rebuild from the picks: a rebuild threw a hand edit away
       // (founder, 24 Sep). Stored BEFORE the spawn, so an app restart starts on
       // the same line even if this one fails half way.
-      const command = opts.command ?? buildSpawnCommand(cfg, model, provider);
+      const command = opts.command ?? rebuiltSpawnCommand(a.command, previousProvider, cfg, model ?? '', provider);
       if (opts.command) updateAgent(a.id, { command: command.trim(), model });
       const [exe, ...args] = tokenizeCommand(command.trim());
       const hive = {
