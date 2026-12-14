@@ -24,6 +24,14 @@
     <summary>CES 2027 runs 6 to 9 Jan in Las Vegas, trade only. Show hours, keynote times in PT, UTC and IST, and a daily digest prompt for the launches you care about.</summary>
   </entry>
   <entry>
+    <title>DeepSeek V4.1 Flash 1214: What Changed, the Price and Agent Setup</title>
+    <link href="https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/" />
+    <id>https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>DeepSeek V4.1 Flash 1214, released 14 Dec 2026: parallel tool calls, computer use, DeepSeek&#39;s benchmarks, the unchanged API price and agent setup.</summary>
+  </entry>
+  <entry>
     <title>What is Claude Tag? Claude in Slack, explained</title>
     <link href="https://munderdiffl.in/blog/what-is-claude-tag/" />
     <id>https://munderdiffl.in/blog/what-is-claude-tag/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Story" />
     <summary>Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Automations: Run Your Agents on a Schedule</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-automations/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-automations/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Munder Difflin automations send work to your agents on a schedule, on Pro. Set one up, pick who gets it, and see where each run lands.</summary>
   </entry>
 </feed>

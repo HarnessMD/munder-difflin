@@ -5644,11 +5644,11 @@
     "inline": {}
   },
   "what-is-claude-duet": {
-    "title": "What Is Claude Duet? Anthropic's Proactive Agent App, Explained",
+    "title": "What Is Claude Duet? Anthropic's Proactive Agent App, Now Out of Preview",
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-claude-duet/hero.png",
-      "alt": "Title card on white. A pill reading Launch, the title Claude Duet in large ink type, the line Anthropic's proactive agent app, a Checked 22 Oct 2026 line, and a yellow sun rising behind a small fanned stack of white cards with a sky blue bell beside them.",
+      "alt": "Title card on white. A pill reading Launch, the title Claude Duet in large ink type, the line Anthropic's proactive agent app, a Checked 14 Dec 2026 line, and a yellow sun rising behind a small fanned stack of white cards with a sky blue bell beside them.",
       "prompt": "Title card: the hero scene in assets/media/what-is-claude-duet/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -5678,11 +5678,11 @@
     "inline": {}
   },
   "claude-duet-alternatives": {
-    "title": "Claude Duet Alternatives: 4 AI Agents You Can Use Today, No Waitlist",
+    "title": "Claude Duet Alternatives: 4 AI Agents for What Duet Does Not Do",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/claude-duet-alternatives/hero.png",
-      "alt": "Title card on white. A pill reading Alternatives, the title Claude Duet alternatives, the line Proactive agents with no waitlist and a Checked 22 Oct 2026 line. Beside them a queue of numbered tickets under a Waitlist sign, and four lanes that light up one by one, each tagged Open now.",
+      "alt": "Title card on white. A pill reading Alternatives, the title Claude Duet alternatives, the line For what Duet does not do and a Checked 14 Dec 2026 line. Beside them a queue of numbered tickets under a Your pick sign, and four lanes that light up one by one, each tagged Open now.",
       "prompt": "Title card: the hero scene in assets/media/claude-duet-alternatives/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -5722,11 +5722,11 @@
     "inline": {}
   },
   "claude-duet-waitlist": {
-    "title": "Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile",
+    "title": "Claude Duet Waitlist Is Over: How to Get Claude Duet Now",
     "category": "guides",
     "hero": {
       "file": "assets/media/claude-duet-waitlist/hero.png",
-      "alt": "Title card on white. A pill reading Access, the title Claude Duet waitlist, the line Who gets in first, and what to use meanwhile and a Checked 22 Oct 2026 line. Envelopes move along a rail; one lifts out and opens to a card reading You're in.",
+      "alt": "Title card on white. A pill reading Access, the title Claude Duet waitlist, the line The waitlist is over: how to get it now and a Checked 14 Dec 2026 line. Envelopes move along a rail; one lifts out and opens to a card reading You're in.",
       "prompt": "Title card: the hero scene in assets/media/claude-duet-waitlist/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -5745,11 +5745,11 @@
     "youtube": []
   },
   "claude-duet-app": {
-    "title": "Claude Duet App: iPhone, Android and Web, and How to Get It",
+    "title": "Claude Duet App: Out Now on iPhone, Android, Mac and Web, How to Get It",
     "category": "guides",
     "hero": {
       "file": "assets/media/claude-duet-app/hero.png",
-      "alt": "Title card on white. A pill reading App, the title Claude Duet app, the line iPhone, Android and web and a Checked 23 Oct 2026 line. A phone outline, a second phone outline and a browser window light up in turn, joined by a dotted line to a small card reading Claude Duet.",
+      "alt": "Title card on white. A pill reading App, the title Claude Duet app, the line iPhone, Android, Mac and web and a Checked 14 Dec 2026 line. A phone outline, a second phone outline and a browser window light up in turn, joined by a dotted line to a small card reading Claude Duet.",
       "prompt": "Title card: the hero scene in assets/media/claude-duet-app/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -8142,5 +8142,16 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-claude-tag/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "deepseek-v4-1-flash-1214": {
+    "title": "DeepSeek V4.1 Flash 1214: What Changed, the Price and Agent Setup",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/deepseek-v4-1-flash-1214/hero.png",
+      "alt": "Title image: DeepSeek V4.1 Flash 1214, what changed, the price and agent setup, beside three blue envelopes flying out of a lilac outbox together.",
+      "prompt": "Still of the hero scene in assets/media/deepseek-v4-1-flash-1214/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

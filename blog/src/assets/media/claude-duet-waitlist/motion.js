@@ -59,12 +59,12 @@
       const UL = Math.round(l2.getComputedTextLength() - 6), UY = Y2 + 22;
       const under = el("path", { d: `M66 ${UY} H${66 + UL}`, stroke: YEL, "stroke-width": 13, "stroke-linecap": "round", fill: "none" }, svg);
       const s1g = el("g", {}, svg), s2g = el("g", {}, svg);
-      const s1 = txt(s1g, 63, UY + 56, "Who gets in first,", { "font-size": 26, "font-weight": 500, fill: MUTE });
-      const s2 = txt(s2g, 63, UY + 90, "and what to use meanwhile", { "font-size": 26, "font-weight": 500, fill: MUTE });
+      const s1 = txt(s1g, 63, UY + 56, "The waitlist is over:", { "font-size": 26, "font-weight": 500, fill: MUTE });
+      const s2 = txt(s2g, 63, UY + 90, "how to get it now", { "font-size": 26, "font-weight": 500, fill: MUTE });
       const smax = Math.max(s1.getComputedTextLength(), s2.getComputedTextLength());
       if (smax > 440) [s1, s2].forEach((n) => n.setAttribute("font-size", (26 * 440) / smax));
       const chkG = el("g", {}, svg);
-      txt(chkG, 64, 478, "Checked 22 Oct 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
+      txt(chkG, 64, 478, "Checked 14 Dec 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
 
       /* the rail: a rounded bar on little wheels */
       const RX0 = 572, RX1 = 900, RY = 430, S = 84, EW = 66, EH = 43, BW = 190, BH = 124, K = EW / BW, LX = 740, LY = 296;
