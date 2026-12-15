@@ -139,6 +139,8 @@ What stays with you: registration, travel, any purchase, and what you post or se
 
 Same split as our [AWS re:Invent 2026 team](/blog/aws-reinvent-2026-agent-team/): agents take the reading, you keep the judgment.
 
+Following a congress from home instead? Our [40C3 schedule and watch plan](/blog/40c3-schedule-watch-plan/) uses the same five agent split.
+
 <figure class="mg" data-scene="postbox"><img src="/blog/assets/media/ces-2027-agent-team/postbox.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A blue postbox stands on a white background. Five soft white letters labelled Agenda, News, Topic, Claim and Digest slide into its slot one by one, then a single yellow envelope that reads your digest comes out of the front and a mint tick appears beside it. Tapping the postbox sends the five letters in again."><figcaption>Five agents read public pages and hand you one digest to send. CES pages read 14 Dec 2026.</figcaption></figure>
 
 ## How do you set this up in Munder Difflin?
