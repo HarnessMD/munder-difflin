@@ -8230,5 +8230,27 @@
       "prompt": "Title card: the hero scene in assets/media/openai-beal-conjecture/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "chatgpt-usage-limits": {
+    "inline": {},
+    "title": "ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/chatgpt-usage-limits/hero.png",
+      "alt": "Title card with a sky Launch pill, the title ChatGPT usage limits, the line Chat, Work and Codex share one allowance, 14 Dec 2026, and a small jar fed by three coloured spouts.",
+      "prompt": "Title card: the hero scene in assets/media/chatgpt-usage-limits/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-widgets": {
+    "inline": {},
+    "title": "Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-widgets/hero.png",
+      "alt": "Title card. A soft white panel with a sky Launch pill, the title Claude widgets, the line Home Screen widgets from a chat, beta, 14 Dec 2026, and chips for iOS 26.4 or later and Android 12 or later. A generic phone on the right shows a water tracker widget at 5 of 8 and a Launch in 12 days widget.",
+      "prompt": "Title card: the hero scene in assets/media/claude-widgets/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

@@ -38,7 +38,7 @@ It is a separate app from the main Claude app. The product page says "Claude Due
 
 ## Which devices does it run on?
 
-iPhone, Android and Mac, plus any browser. Those are the platforms Anthropic names.
+iPhone, Android and Mac, plus any browser. Those are the platforms Anthropic names. The Claude app on the same phones can now also build [Home Screen widgets](/blog/claude-widgets/), a separate beta from 14 Dec 2026.
 
 | Platform, checked 14 Dec 2026 | What Anthropic says |
 | --- | --- |
