@@ -8176,6 +8176,39 @@
       "status": "ready"
     }
   },
+  "what-is-gemini-agent": {
+    "inline": {},
+    "title": "Gemini Agent: What Google's New Agent Does, Who Gets It and the Price",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-gemini-agent/hero.png",
+      "alt": "Title card on white. A yellow Explainer pill sits above \"What is the Gemini agent?\" in large ink type, with \"Google's free agent in one ongoing chat\", a \"Checked 15 Dec 2026\" pill, and a sky blue toaster popping two slices, one toasted with a speech bubble.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-gemini-agent/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-context-mode": {
+    "inline": {},
+    "title": "What Is Context Mode? A Plugin That Keeps Tool Output Out of Context",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-context-mode/hero.png",
+      "alt": "Title card on white. A yellow Explainer pill sits above \"What is Context Mode?\" in large ink type, with \"A plugin that keeps tool output out of context\" in muted text and a soft white \"Checked 15 Dec 2026\" pill, beside a sky funnel with yellow strips above it and a mint card below it.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-context-mode/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "agent-tools-today-2026-12-15": {
+    "inline": {},
+    "title": "Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-15/hero.png",
+      "alt": "Title card on white. A soft white card with a lilac shadow shows Agent Tools Today, 15 Dec 2026 on two lines in large ink type over a yellow underline, the line Skydive, DeepSeek Flash, Gemini Agent in muted text, and a small windmill with a blue tower and yellow sails on a mint hill.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-15/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "40c3-schedule-watch-plan": {
     "inline": {},
     "title": "40C3 Schedule: Plan Your Congress Talks With an AI Agent Team",
