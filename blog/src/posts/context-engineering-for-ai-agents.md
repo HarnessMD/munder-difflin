@@ -162,6 +162,8 @@ better sentence; it's a cleaner window.
 
 The same care applies to what comes back out: [ASD-STE100 prompting](/blog/asd-ste100-prompting/) is a one line way to make an agent's answers shorter and easier to check.
 
+For a free plugin that keeps tool output out of the window, read [What Is Context Mode? A Plugin That Keeps Tool Output Out of Context](/blog/what-is-context-mode/).
+
 ## Why this is the durable skill
 
 Models will keep getting bigger windows, and every jump tempts people to stop curating. Don't. A bigger

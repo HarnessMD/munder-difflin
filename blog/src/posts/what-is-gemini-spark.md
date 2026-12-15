@@ -107,7 +107,9 @@ Turning Spark off stops schedules and deletes the remote browser and remote code
 Spark is better if your work lives in Google apps, and Grok Bot is better if you want several agents with a computer of their own. Spark is one personal agent tied to your Google account. Grok Bot gives you several Bots on a persistent cloud computer and comes bundled with SuperGrok and paid Cursor plans, as our [Grok Bot pricing](/blog/grok-bot-pricing/) breakdown shows.
 
 * **Pick Gemini Spark** for inbox, calendar and document chores, if you are 18 or over and outside the excluded regions.
-* **Pick [Munder Difflin](https://harnessmd.com/download)** if the work is code. It is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+* **Pick [Munder Difflin](https://harnessmd.com/download?src=what-is-gemini-spark&cta=intro)** for a team of agents. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. See the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 * **Pick Grok Bot** for always on work agents that sign into your apps from the cloud.
 
 If Europe rules Spark out for you, [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/) lists the options that still work there.
+
+Google's [about page](https://gemini.google/us/about/?hl=en) now says "Gemini Spark is now Tasks in Gemini" (checked 15 Dec 2026), and the new Gemini agent, which needs Tasks in Gemini turned on, is covered in [Gemini Agent: What Google's New Agent Does, Who Gets It and the Price](/blog/what-is-gemini-agent/).

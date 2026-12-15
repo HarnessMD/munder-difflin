@@ -8,6 +8,30 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-15/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-15/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>What Is Context Mode? A Plugin That Keeps Tool Output Out of Context</title>
+    <link href="https://munderdiffl.in/blog/what-is-context-mode/" />
+    <id>https://munderdiffl.in/blog/what-is-context-mode/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Context Mode is a free plugin that keeps tool output out of a coding agent&#39;s context window. How it works, a pinned install and its limits, 15 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Gemini Agent: What Google&#39;s New Agent Does, Who Gets It and the Price</title>
+    <link href="https://munderdiffl.in/blog/what-is-gemini-agent/" />
+    <id>https://munderdiffl.in/blog/what-is-gemini-agent/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini agent is Google&#39;s free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026).</summary>
+  </entry>
+  <entry>
     <title>What Is OpenAI Skydive? ChatGPT&#39;s Fast Computer Use, Explained</title>
     <link href="https://munderdiffl.in/blog/what-is-openai-skydive/" />
     <id>https://munderdiffl.in/blog/what-is-openai-skydive/</id>
@@ -462,29 +486,5 @@
     <published>2026-12-03T00:00:00.000Z</published>
     <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Claude Managed Agents is in preview on Amazon Bedrock since 1 Dec 2026, in 14 AWS Regions. AWS says there is no additional charge for the service itself.</summary>
-  </entry>
-  <entry>
-    <title>Codex Hooks: How to Block a Tool Call Before It Runs</title>
-    <link href="https://munderdiffl.in/blog/codex-hooks/" />
-    <id>https://munderdiffl.in/blog/codex-hooks/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Codex hooks run your scripts or MCP tools at 14 events. Since rust-v0.173.0, onFailure block stops a tool when its PreToolUse check fails.</summary>
-  </entry>
-  <entry>
-    <title>Fortnite on Linux: How to Play the Beta, and Why Not Steam Deck</title>
-    <link href="https://munderdiffl.in/blog/fortnite-on-linux/" />
-    <id>https://munderdiffl.in/blog/fortnite-on-linux/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Fortnite came to Linux in beta on 2 Dec 2026, through Proton and the Epic Games Launcher, with Secure Boot required. Steam Deck is not supported yet.</summary>
-  </entry>
-  <entry>
-    <title>Gemini 4 Live: Price, API and Where to Use It (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-4-live/" />
-    <id>https://munderdiffl.in/blog/gemini-4-live/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini 4 Live is Google&#39;s real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it.</summary>
   </entry>
 </feed>
