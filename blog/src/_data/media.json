@@ -8208,5 +8208,16 @@
       "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-15/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "40c3-schedule-watch-plan": {
+    "inline": {},
+    "title": "40C3 Schedule: Plan Your Congress Talks With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/40c3-schedule-watch-plan/hero.png",
+      "alt": "Title card on white. On the left, ink text reads 40C3 Schedule: Plan Your Congress Talks With an AI Agent Team over a yellow underline, then a smaller line Five stages, four days, one watchlist in your time zone, then two soft white chips: one with a yellow calendar icon reading Sun 27 to Wed 30 Dec, Hamburg, and one with a sky play icon reading Live streams at streaming.media.ccc.de. On the right, a yellow tray reading your watchlist holds three lilac cards, with a mint tick beside it.",
+      "prompt": "Title card: the hero scene in assets/media/40c3-schedule-watch-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
