@@ -8219,5 +8219,16 @@
       "prompt": "Title card: the hero scene in assets/media/40c3-schedule-watch-plan/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "openai-beal-conjecture": {
+    "inline": {},
+    "title": "OpenAI's Beal Conjecture Preprint: What It Claims (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/openai-beal-conjecture/hero.png",
+      "alt": "Title card on a soft white panel: a lilac Concepts pill, the title OpenAI's Beal conjecture preprint, the line A claimed proof, posted 14 Dec 2026, a mint chip that reads Lean proof posted, a sky chip that reads Awaiting expert review, and three small cards stacked as A to the x plus B to the y equals C to the z.",
+      "prompt": "Title card: the hero scene in assets/media/openai-beal-conjecture/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

@@ -98,7 +98,7 @@
       // first listed token leads, so it ends up nearest the right
       const right = (ts, edge, gap) => { let x = edge; return ts.map((k) => { x -= k.w; const at = x; x -= gap; return at; }); };
       const top = tokens(["Read", "Draft", "Prepare"], MINT), topAt = right(top, 748, 10);
-      const mid = tokens(["Send a message", "Make a payment", "Sign a document", "Delete anything"], SKY, 14, 12), GAP = 7;
+      const mid = tokens(["Send a message", "Make a payment", "Delete anything"], SKY, 14, 12), GAP = 7;
       const midAt = right(mid, GX - 20, GAP);
       const bot = tokens(["Move money", "Trade securities"], "#fff"), botAt = right(bot, GX - 18, 8);
       const gate = el("g", {}, svg);
