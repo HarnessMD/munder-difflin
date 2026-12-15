@@ -117,6 +117,8 @@ analysis paralysis.
 
 ---
 
+To match agents to your own weekly jobs, read [Best AI Agent: How to Pick One for Your Own Weekly Jobs](/blog/best-ai-agent/).
+
 If your scores point at memory + messaging + orchestration, Munder Difflin is built squarely for that
 profile — and it's free to test the thesis. [Download Munder Difflin](/#install); it's open source and
 local-first.

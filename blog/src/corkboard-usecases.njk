@@ -1,0 +1,12 @@
+---
+permalink: /assets/corkboard/usecases.json
+eleventyExcludeFromCollections: true
+---
+{#- The four use case variants, for the #feature= review switch on posts
+    (assets/corkboard/blog.js fetches this only when the hash asks for it). -#}
+{%- from "corkboard/usecase-mock.njk" import mock -%}
+{
+{%- for k, f in corkboard.features %}
+  {{ k | dump | safe }}: { "key": {{ f.key | dump | safe }}, "h": {{ f.h | dump | safe }}, "p": {{ f.p | dump | safe }}, "mock": {% set m %}{{ mock(f, corkboard.tints) }}{% endset %}{{ m | trim | dump | safe }} }{% if not loop.last %},{% endif %}
+{%- endfor %}
+}

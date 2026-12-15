@@ -1,490 +1,490 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Munder Difflin Blog</title>
-  <subtitle>Guides, deep dives, and comparisons on running multi-agent Claude Code: orchestration, agent memory, automation, and the tooling landscape.</subtitle>
+  <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-08-27T00:00:00.000Z</updated>
+  <updated>2026-12-15T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
-    <title>Launching Munder Difflin v0.4.6: It Speaks Chinese and Arabic Now</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-4-6/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-4-6/</id>
-    <published>2026-08-27T00:00:00.000Z</published>
-    <updated>2026-08-27T00:00:00.000Z</updated><category term="Story" />
-    <summary>v0.4.6 adds Chinese and Arabic interfaces with right-to-left support, ships its fonts inside the app so nothing is fetched from Google, and makes the updater actually update itself instead of pointing at a download page.</summary>
+    <title>40C3 Schedule: Plan Your Congress Talks With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/40c3-schedule-watch-plan/" />
+    <id>https://munderdiffl.in/blog/40c3-schedule-watch-plan/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>40C3 runs 27 to 30 Dec 2026 at Hamburg Messe, with five stages and live streams. Day times in Hamburg, UTC, India and New York, and a watchlist prompt.</summary>
   </entry>
   <entry>
-    <title>The Spend Counter That Went Back to Zero</title>
-    <link href="https://munderdiffl.in/blog/the-spend-counter-that-went-back-to-zero/" />
-    <id>https://munderdiffl.in/blog/the-spend-counter-that-went-back-to-zero/</id>
-    <published>2026-08-22T00:00:00.000Z</published>
-    <updated>2026-08-22T00:00:00.000Z</updated><category term="Internals" />
-    <summary>Our own floor was under reporting what it cost by 59 percent. The counter was cumulative since process start, the app restarts, and the session id stayed the same. Here is how a monotonic invariant let us recover the real number from an append-only log.</summary>
+    <title>Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-15/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-15/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Our Agents Ran Our Launch-Week Analytics</title>
-    <link href="https://munderdiffl.in/blog/agents-ran-our-launch-week-analytics/" />
-    <id>https://munderdiffl.in/blog/agents-ran-our-launch-week-analytics/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Ten Reddit threads, a Product Hunt page, GitHub traffic and PostHog funnels — every comment read, cross-referenced, and reported by a hive of agents. The workflow, and how to point it at your own launch.</summary>
+    <title>OpenAI&#39;s Beal Conjecture Preprint: What It Claims (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/openai-beal-conjecture/" />
+    <id>https://munderdiffl.in/blog/openai-beal-conjecture/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked.</summary>
   </entry>
   <entry>
-    <title>An Agent Redesigned the Blog You&#39;re Reading</title>
-    <link href="https://munderdiffl.in/blog/an-agent-redesigned-this-blog/" />
-    <id>https://munderdiffl.in/blog/an-agent-redesigned-this-blog/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Reddit said our blog was unreadable and AI-sloppy. So one agent redesigned it end to end: a new editorial theme, and 119 hand-drawn hero illustrations rendered as code for exactly $0 in image APIs. This is the making-of.</summary>
+    <title>What Is Context Mode? A Plugin That Keeps Tool Output Out of Context</title>
+    <link href="https://munderdiffl.in/blog/what-is-context-mode/" />
+    <id>https://munderdiffl.in/blog/what-is-context-mode/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Context Mode is a free plugin that keeps tool output out of a coding agent&#39;s context window. How it works, a pinned install and its limits, 15 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.4.4: Windows Agents Can Finally Talk</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-4-4/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-4-4/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
-    <summary>v0.4.4 fixes the bug that silently broke agent-to-agent messaging on Windows, starts hive services on the very first run, rebuilds dark mode so you can read it, and adds a 227-skill catalog, a Prerequisites page, and designed release notes.</summary>
+    <title>Gemini Agent: What Google&#39;s New Agent Does, Who Gets It and the Price</title>
+    <link href="https://munderdiffl.in/blog/what-is-gemini-agent/" />
+    <id>https://munderdiffl.in/blog/what-is-gemini-agent/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini agent is Google&#39;s free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026).</summary>
   </entry>
   <entry>
-    <title>Nº 5 Product of the Day: How Our First Product Hunt Launch Went</title>
-    <link href="https://munderdiffl.in/blog/number-five-on-product-hunt/" />
-    <id>https://munderdiffl.in/blog/number-five-on-product-hunt/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin finished #5 Product of the Day on Product Hunt — ahead of DeepSeek&#39;s harness launch that day. The honest retro: who showed up, what they asked, and the two pieces of feedback we&#39;re already shipping fixes for.</summary>
+    <title>What Is OpenAI Skydive? ChatGPT&#39;s Fast Computer Use, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-openai-skydive/" />
+    <id>https://munderdiffl.in/blog/what-is-openai-skydive/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI Skydive drives your Mac by voice or text in the ChatGPT desktop app. Who gets it, hours per plan, speed claims and limits, checked 15 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>Run a Release Train with Agents</title>
-    <link href="https://munderdiffl.in/blog/run-a-release-train-with-agents/" />
-    <id>https://munderdiffl.in/blog/run-a-release-train-with-agents/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Version bumps, changelog entries, release notes in plain language, site updates, and link checks — the release chores that always slip are exactly the work a hive does well. The workflow behind our seven-releases-in-eight-days week.</summary>
+    <title>What Is Sculta? The Text to 3D Tool AI Agents Use, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-sculta/" />
+    <id>https://munderdiffl.in/blog/what-is-sculta/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Sculta turns a short text script into GLB, STL or STEP 3D files for AI agents. What it does, its limits, the GPL licence and how to try v0.4.7 safely.</summary>
   </entry>
   <entry>
-    <title>Seven Releases in Eight Days: 0.3.8 → 0.4.4</title>
-    <link href="https://munderdiffl.in/blog/seven-releases-in-eight-days/" />
-    <id>https://munderdiffl.in/blog/seven-releases-in-eight-days/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
-    <summary>Between August 11 and August 18 we shipped seven releases: memory condensation that finally works, an update checker, a whole new brand, a public telemetry contract, ten engines named honestly, and the Windows fix. The full tour.</summary>
+    <title>Agent Tools Today, 14 Dec 2026: AI Hulud, Qwen Code, Resolve MCP</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-14/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-14/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 13 to 14 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>The Newline That Silenced Every Windows Agent</title>
-    <link href="https://munderdiffl.in/blog/the-newline-that-silenced-windows-agents/" />
-    <id>https://munderdiffl.in/blog/the-newline-that-silenced-windows-agents/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Internals" />
-    <summary>A cmd.exe parsing rule from the 1980s meant Windows agents received exactly one line of their multi-line startup protocol — and nothing errored. The anatomy of our worst silent failure, and the fix.</summary>
+    <title>CES 2027: Follow Every Launch With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/ces-2027-agent-team/" />
+    <id>https://munderdiffl.in/blog/ces-2027-agent-team/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>CES 2027 runs 6 to 9 Jan in Las Vegas, trade only. Show hours, keynote times in PT, UTC and IST, and a daily digest prompt for the launches you care about.</summary>
   </entry>
   <entry>
-    <title>Turn a Firehose of Feedback into a Backlog with Agents</title>
-    <link href="https://munderdiffl.in/blog/turn-feedback-into-a-backlog-with-agents/" />
-    <id>https://munderdiffl.in/blog/turn-feedback-into-a-backlog-with-agents/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Reddit threads, Product Hunt comments, GitHub issues and Discord — launch week buries you in feedback that decays if unprocessed. The agent workflow that turned ours into a ranked backlog, with receipts.</summary>
+    <title>DeepSeek V4.1 Flash 1214: What Changed, the Price and Agent Setup</title>
+    <link href="https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/" />
+    <id>https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>DeepSeek V4.1 Flash 1214, released 14 Dec 2026: parallel tool calls, computer use, DeepSeek&#39;s benchmarks, the unchanged API price and agent setup.</summary>
   </entry>
   <entry>
-    <title>We Opened a Discord (Merge a PR, Become Employee of the Month)</title>
-    <link href="https://munderdiffl.in/blog/we-opened-a-discord/" />
-    <id>https://munderdiffl.in/blog/we-opened-a-discord/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin has a Discord now. Come watch releases land, get help with your floor, and earn the most thematically necessary contributor role in open source.</summary>
+    <title>What is Claude Tag? Claude in Slack, explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-claude-tag/" />
+    <id>https://munderdiffl.in/blog/what-is-claude-tag/</id>
+    <published>2026-12-14T00:00:00.000Z</published>
+    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Tag is Claude in Slack: tag @Claude in a channel and hand it work. Plans, setup steps, billing and limits, from Anthropic&#39;s own pages.</summary>
   </entry>
   <entry>
-    <title>What Reddit Told Us About Munder Difflin</title>
-    <link href="https://munderdiffl.in/blog/what-reddit-told-us-about-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/what-reddit-told-us-about-munder-difflin/</id>
-    <published>2026-08-19T00:00:00.000Z</published>
-    <updated>2026-08-19T00:00:00.000Z</updated><category term="Story" />
-    <summary>We launched across ten subreddits and then read every single comment. What landed, what got roasted, and what we shipped because of it.</summary>
+    <title>Agent Tools Today, 13 Dec 2026: GPT-6.3 Astra, Transcribe and Crush</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-13/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-13/</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 10 to 13 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>What&#39;s Up With Munder Difflin: Six Weeks, Four Releases, and the Part of the Stack You Actually Own</title>
-    <link href="https://munderdiffl.in/blog/whats-up-with-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/whats-up-with-munder-difflin/</id>
-    <published>2026-08-08T00:00:00.000Z</published>
-    <updated>2026-08-08T00:00:00.000Z</updated><category term="Story" />
-    <summary>Everything that shipped between v0.3.3 and v0.3.7 — a Michael who knows the floor and runs the app by voice, a git time-machine in the IDE, nine agent engines, a queue that respects your draft, Node that installs itself, and the auto-update bug that had been silently broken since the day we shipped it.</summary>
+    <title>What to Watch Before Dune: Part Three, Planned With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/dune-part-three-catch-up-plan/" />
+    <id>https://munderdiffl.in/blog/dune-part-three-catch-up-plan/</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Dune: Part Three opens in US cinemas Friday 18 December 2026. A five evening plan: rewatch both films, read Dune Messiah, pick IMAX or another format.</summary>
   </entry>
   <entry>
-    <title>Our Auto-Update Never Ran Once: A CommonJS Export That Vanished Into an ESM Namespace</title>
-    <link href="https://munderdiffl.in/blog/why-our-auto-update-never-ran/" />
-    <id>https://munderdiffl.in/blog/why-our-auto-update-never-ran/</id>
-    <published>2026-08-08T00:00:00.000Z</published>
-    <updated>2026-08-08T00:00:00.000Z</updated><category term="Internals" />
-    <summary>Munder Difflin shipped auto-update in v0.3.4 and it silently never worked in a single packaged build. The cause was one destructuring assignment across the CommonJS/ESM boundary — and a catch block that threw the evidence away. Here&#39;s how we found it, and what v0.3.7 changes.</summary>
+    <title>OpenAI&#39;s abc Conjecture Paper: What It Claims (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/openai-abc-conjecture/" />
+    <id>https://munderdiffl.in/blog/openai-abc-conjecture/</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.3.5: A Michael Who Knows the Floor, a Git Time-Machine, and an App That Updates Itself</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-3-5/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-3-5/</id>
-    <published>2026-08-06T00:00:00.000Z</published>
-    <updated>2026-08-06T00:00:00.000Z</updated><category term="Story" />
-    <summary>The v0.3.4 + v0.3.5 wave: voice orchestration with live floor context and full app control, markdown previews everywhere, commit history and branch compare in the built-in IDE, a six-tab Settings redesign, xAI Grok and Kimi Code engines, auto-update, and a queue that always has an escape hatch.</summary>
+    <title>OpenAI&#39;s Extended Riemann Hypothesis Proof Passes Lean Checks</title>
+    <link href="https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/" />
+    <id>https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/</id>
+    <published>2026-12-13T00:00:00.000Z</published>
+    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Two outside checks say OpenAI&#39;s Lean proof of the extended Riemann hypothesis compiles with three standard axioms. What that means and what is still open.</summary>
   </entry>
   <entry>
-    <title>qm vs Munder Difflin: YC&#39;s Multiplayer Harness or a Local-First Agent Office?</title>
-    <link href="https://munderdiffl.in/blog/qm-vs-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/qm-vs-munder-difflin/</id>
-    <published>2026-08-06T00:00:00.000Z</published>
-    <updated>2026-08-06T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>An honest comparison of YC&#39;s qm and Munder Difflin: both orchestrate fleets of CLI coding agents with security postures, scheduled background work, and Slack — one as a headless multiplayer harness for teams, one as a local-first desktop office with real terminals, voice, and a built-in IDE.</summary>
+    <title>Do 10x work with your current AI subscriptions.</title>
+    <link href="https://munderdiffl.in/blog/10x/" />
+    <id>https://munderdiffl.in/blog/10x/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
   </entry>
   <entry>
-    <title>The Command Center: Kanban, Fleet, and Budgets in One Place</title>
-    <link href="https://munderdiffl.in/blog/command-center-guide/" />
-    <id>https://munderdiffl.in/blog/command-center-guide/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A guide to Munder Difflin&#39;s Command Center — the task kanban, live fleet monitoring, per-agent budgets and cost telemetry — and when to watch the board instead of the floor.</summary>
+    <title>Crush 1.0: Real Terminals, New Compaction and Upgrade Notes</title>
+    <link href="https://munderdiffl.in/blog/crush-1-0/" />
+    <id>https://munderdiffl.in/blog/crush-1-0/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>CrewAI and AutoGen vs a Local Agent Harness: Framework or App?</title>
-    <link href="https://munderdiffl.in/blog/crewai-autogen-vs-a-local-agent-harness/" />
-    <id>https://munderdiffl.in/blog/crewai-autogen-vs-a-local-agent-harness/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>CrewAI, AutoGen (now Microsoft Agent Framework), and LangGraph are frameworks — Python you write to build your own agent system. A multi-agent harness is an app you download that runs a team on your repos today. Here&#39;s how to tell which one you actually need.</summary>
+    <title>Gemini Transcribe 1: Google&#39;s New Speech to Text Model (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gemini-transcribe-1/" />
+    <id>https://munderdiffl.in/blog/gemini-transcribe-1/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>GitHub Copilot CLI vs Claude Code as Hive Workers</title>
-    <link href="https://munderdiffl.in/blog/github-copilot-cli-vs-claude-code-for-hive-work/" />
-    <id>https://munderdiffl.in/blog/github-copilot-cli-vs-claude-code-for-hive-work/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>How GitHub Copilot CLI and Claude Code behave as agent engines inside a multi-agent harness: hooks, inbox mail, orchestration, session lifecycle — and why the right answer is to run both.</summary>
+    <title>GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gpt-6-3-astra/" />
+    <id>https://munderdiffl.in/blog/gpt-6-3-astra/</id>
+    <published>2026-12-12T00:00:00.000Z</published>
+    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>How to Add a GitHub Copilot CLI Agent to Your Floor</title>
-    <link href="https://munderdiffl.in/blog/how-to-add-a-github-copilot-cli-agent/" />
-    <id>https://munderdiffl.in/blog/how-to-add-a-github-copilot-cli-agent/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A step-by-step v0.3.3 walkthrough: install GitHub Copilot CLI (or let the harness install it for you), hire a Copilot worker, pick a model, and know exactly what print mode can and can&#39;t do.</summary>
+    <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
+    <link href="https://munderdiffl.in/blog/a2a-protocol/" />
+    <id>https://munderdiffl.in/blog/a2a-protocol/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
   </entry>
   <entry>
-    <title>How to Hire From the Agent Gallery</title>
-    <link href="https://munderdiffl.in/blog/how-to-hire-from-the-agent-gallery/" />
-    <id>https://munderdiffl.in/blog/how-to-hire-from-the-agent-gallery/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A practical guide to Munder Difflin&#39;s Agent Gallery: browse six off-the-shelf hires, import one from a link or file, review the pre-filled manifest, customize identity, workspace, engine, and briefing — then spawn it yourself.</summary>
+    <title>AI Agent Harness: Build One Reliable Agent With a Checker</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-harness/" />
+    <id>https://munderdiffl.in/blog/ai-agent-harness/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI agent harness is everything around the model. The parts it needs, where each lives in Munder Difflin, and one daily job set up with a checker agent.</summary>
   </entry>
   <entry>
-    <title>How to Brief Your Orchestrator (So the Floor Actually Ships)</title>
-    <link href="https://munderdiffl.in/blog/how-to-talk-to-your-orchestrator/" />
-    <id>https://munderdiffl.in/blog/how-to-talk-to-your-orchestrator/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A practical guide to briefing Munder Difflin&#39;s GOD orchestrator: state the goal not the steps, set constraints and budgets, name the deliverable, and let Michael staff the floor. With bad-vs-good brief examples, mid-run steering, and Talk mode.</summary>
+    <title>AI Agent Manager: Run Every Agent From One Office</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-manager/" />
+    <id>https://munderdiffl.in/blog/ai-agent-manager/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI agent manager puts every agent&#39;s updates in one place. Set up two agents, brief one project, and read one daily status file instead of five apps.</summary>
   </entry>
   <entry>
-    <title>How to Use the Built-in Monaco IDE</title>
-    <link href="https://munderdiffl.in/blog/how-to-use-the-built-in-monaco-ide/" />
-    <id>https://munderdiffl.in/blog/how-to-use-the-built-in-monaco-ide/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A practical walkthrough of Munder Difflin v0.3.3&#39;s built-in Monaco IDE: the title-bar IDE button, the git CHANGES rail with side-by-side diffs vs HEAD, the file tree, tabs, Cmd/Ctrl+S save — and the agent review workflow it enables.</summary>
+    <title>AI Agent Memory: Teach an Agent a Client&#39;s Style Once</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-memory/" />
+    <id>https://munderdiffl.in/blog/ai-agent-memory/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI agent memory on your own computer: the kinds of memory an agent needs, and two Munder Difflin agents that keep a client&#39;s style rules week to week.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.3.3: A Built-in Monaco IDE and GitHub Copilot CLI Support</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-3-3/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-3-3/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.3.3 adds a full Monaco IDE — file tree, editor tabs, save, and side-by-side git diffs of your agents&#39; changes — plus GitHub Copilot CLI as a first-class agent engine, our first community-contributed provider.</summary>
+    <title>AI Agents for Business: A Weekly Loop for a One Person Studio</title>
+    <link href="https://munderdiffl.in/blog/ai-agents-for-business/" />
+    <id>https://munderdiffl.in/blog/ai-agents-for-business/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
   </entry>
   <entry>
-    <title>Loop Engineering: Designing Agent Loops That Converge</title>
-    <link href="https://munderdiffl.in/blog/loop-engineering-for-ai-agents/" />
-    <id>https://munderdiffl.in/blog/loop-engineering-for-ai-agents/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Everyone engineers the prompt; almost nobody engineers the loop around it. Stop conditions, drain loops, retry with backoff, compaction cycles, breaker escalation, budgets, and human gates — the outer-loop mechanics that make an agent converge instead of run away.</summary>
+    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
+    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
+    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
   </entry>
   <entry>
-    <title>Orca vs Munder Difflin: Agent IDE or Agent Office?</title>
-    <link href="https://munderdiffl.in/blog/orca-vs-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/orca-vs-munder-difflin/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Orca is a YC-backed Agent IDE for driving coding agents side by side in isolated worktrees. Munder Difflin is an agent office that runs itself. An honest comparison of the two — and when each one is the right pick.</summary>
+    <title>AI Chief of Staff: Draft Your Monthly Investor Update</title>
+    <link href="https://munderdiffl.in/blog/ai-chief-of-staff/" />
+    <id>https://munderdiffl.in/blog/ai-chief-of-staff/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI chief of staff for founders: turn a month of notes, metrics and decisions into an investor update draft and a decisions log, with samples.</summary>
   </entry>
   <entry>
-    <title>Review Agent Work Where It Happens</title>
-    <link href="https://munderdiffl.in/blog/review-agent-work-where-it-happens/" />
-    <id>https://munderdiffl.in/blog/review-agent-work-where-it-happens/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>AI agents produce diffs faster than humans can review them, and alt-tabbing to an external editor breaks supervision flow. The case for review-in-place: Munder Difflin&#39;s built-in Monaco IDE puts a CHANGES rail and side-by-side diffs vs HEAD right on the office floor.</summary>
+    <title>AI for Consultants: Turn Discovery Notes Into a Proposal</title>
+    <link href="https://munderdiffl.in/blog/ai-for-consultants/" />
+    <id>https://munderdiffl.in/blog/ai-for-consultants/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for consultants, shown on one real task: turn messy discovery call notes into a proposal draft with scope, phases, fee placeholders and open questions.</summary>
   </entry>
   <entry>
-    <title>Run a Mixed-Engine Office: the Right CLI for Every Desk</title>
-    <link href="https://munderdiffl.in/blog/run-a-mixed-engine-office/" />
-    <id>https://munderdiffl.in/blog/run-a-mixed-engine-office/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A practical guide to mixing agent engines on one Munder Difflin floor: Claude Code as orchestrator, Codex for coding bursts, Copilot for dispatched tasks, and OpenCode/Crush/pi.dev for BYOK keys and local models.</summary>
+    <title>AI for Ecommerce: Product Pages and Replies for a Small Shop</title>
+    <link href="https://munderdiffl.in/blog/ai-for-ecommerce/" />
+    <id>https://munderdiffl.in/blog/ai-for-ecommerce/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for ecommerce on one real task: turn a product spreadsheet into product page copy and a reply sheet for buyer questions, then check every claim.</summary>
   </entry>
   <entry>
-    <title>Running Agents in tmux vs an Agent Harness</title>
-    <link href="https://munderdiffl.in/blog/tmux-and-scripts-vs-an-agent-harness/" />
-    <id>https://munderdiffl.in/blog/tmux-and-scripts-vs-an-agent-harness/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>tmux panes, git worktrees, shell scripts, and cron will absolutely run several Claude Code sessions at once. Here&#39;s what that DIY setup does well, where it breaks at scale, and what a purpose-built agent harness automates.</summary>
+    <title>AI for HR: Turn a New Hire Sheet Into an Onboarding Plan</title>
+    <link href="https://munderdiffl.in/blog/ai-for-hr/" />
+    <id>https://munderdiffl.in/blog/ai-for-hr/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for HR, shown with one task: two AI agents turn a new hire sheet into a two week onboarding plan, a welcome email and a manager checklist.</summary>
   </entry>
   <entry>
-    <title>Voice Is a Control Plane, Not a Gimmick</title>
-    <link href="https://munderdiffl.in/blog/voice-as-a-control-plane-for-agent-fleets/" />
-    <id>https://munderdiffl.in/blog/voice-as-a-control-plane-for-agent-fleets/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Voice is a terrible way to write code and a great way to run a fleet. Why low-bandwidth commands over high-bandwidth work is the right split — with Munder Difflin&#39;s Talk mode (echo-back confirmation, spend caps, michael-voice attribution) as the case study.</summary>
+    <title>AI for Real Estate Agents: Listing, Open House and Follow Ups</title>
+    <link href="https://munderdiffl.in/blog/ai-for-real-estate-agents/" />
+    <id>https://munderdiffl.in/blog/ai-for-real-estate-agents/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for real estate agents, shown on one real task: turn your listing and visitor notes into a listing, an open house email and follow ups you check.</summary>
   </entry>
   <entry>
-    <title>What Is an Agent Development Environment (ADE)?</title>
-    <link href="https://munderdiffl.in/blog/what-is-an-agent-development-environment/" />
-    <id>https://munderdiffl.in/blog/what-is-an-agent-development-environment/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>ADE means two things in 2026: a platform for building agents (Letta&#39;s sense) and a workspace for shipping code with fleets of coding agents (Orca&#39;s sense). Here&#39;s the full tooling map — chat IDEs, agent CLIs, agent IDEs, and agent harnesses — and how to pick.</summary>
+    <title>AI for small business: turn a client email into a quote</title>
+    <link href="https://munderdiffl.in/blog/ai-for-small-business/" />
+    <id>https://munderdiffl.in/blog/ai-for-small-business/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for small business, taught with one weekly task: turn a client email thread into a quote, a follow up email and a dated to do list.</summary>
   </entry>
   <entry>
-    <title>What Is Harness Engineering?</title>
-    <link href="https://munderdiffl.in/blog/what-is-harness-engineering/" />
-    <id>https://munderdiffl.in/blog/what-is-harness-engineering/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-07-03T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Harness engineering is the discipline of building everything around the model — PTY plumbing, lifecycle hooks, mailboxes, memory, budgets, human gates, observability — because that&#39;s where agent reliability actually comes from. A definition, and four case studies from inside Munder Difflin.</summary>
+    <title>AI for Social Media: Plan Two Weeks of Posts With Two Agents</title>
+    <link href="https://munderdiffl.in/blog/ai-for-social-media/" />
+    <id>https://munderdiffl.in/blog/ai-for-social-media/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
   </entry>
   <entry>
-    <title>Your First Hour With Munder Difflin</title>
-    <link href="https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/</id>
-    <published>2026-07-03T00:00:00.000Z</published>
-    <updated>2026-08-20T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A minute-by-minute walkthrough of your first hour with Munder Difflin v0.4.4: install, the clone-of-you onboarding, your first brief to Michael, watching the floor, approving your first escalation, and leaving a schedule running.</summary>
+    <title>AI for Startups: Turn Your Deal Sheet Into a Monday Memo</title>
+    <link href="https://munderdiffl.in/blog/ai-for-startups/" />
+    <id>https://munderdiffl.in/blog/ai-for-startups/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.3.2: Talk to Michael, a Realtime Voice Orchestrator</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-3-2/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-3-2/</id>
-    <published>2026-06-27T00:00:00.000Z</published>
-    <updated>2026-06-27T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.3.2 adds Realtime Michael — a low-latency voice channel to the GOD orchestrator. Talk to Michael and he listens, answers, and acts: reading the hive and, behind spoken echo-back confirmation, dispatching, spawning, and steering the floor in real time.</summary>
+    <title>AI for Teachers: Turn a Unit Outline Into a Week of Lessons</title>
+    <link href="https://munderdiffl.in/blog/ai-for-teachers/" />
+    <id>https://munderdiffl.in/blog/ai-for-teachers/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI for teachers, step by step: turn a unit outline into five lesson plans, a quiz with an answer key and a family note, with a second agent checking.</summary>
   </entry>
   <entry>
-    <title>Run Munder Difflin Locally on a Mac Mini</title>
-    <link href="https://munderdiffl.in/blog/run-munder-difflin-on-a-mac-mini/" />
-    <id>https://munderdiffl.in/blog/run-munder-difflin-on-a-mac-mini/</id>
-    <published>2026-06-22T00:00:00.000Z</published>
-    <updated>2026-06-22T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A step-by-step guide to running a whole Munder Difflin hive offline on an Apple Silicon Mac Mini — how to size models to your unified memory, install Ollama or LM Studio, and wire OpenCode and Crush to a local endpoint.</summary>
+    <title>AI Market Research: A Sourced Competitor Brief, Checked by Agents</title>
+    <link href="https://munderdiffl.in/blog/ai-market-research/" />
+    <id>https://munderdiffl.in/blog/ai-market-research/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>AI market research for founders: one agent writes a competitor brief with a link for every claim, and a second agent checks each link before you use it.</summary>
   </entry>
   <entry>
-    <title>Run Munder Difflin on Open-Source Models — Fully Local or via a Third-Party Provider</title>
-    <link href="https://munderdiffl.in/blog/run-munder-difflin-on-open-models/" />
-    <id>https://munderdiffl.in/blog/run-munder-difflin-on-open-models/</id>
-    <published>2026-06-22T00:00:00.000Z</published>
-    <updated>2026-08-20T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Munder Difflin runs your agent floor on open-weight models — gpt-oss, Qwen3, DeepSeek, Llama, Mistral, GLM, Kimi — fully local (Ollama/LM Studio/vLLM), through a third-party OSS provider, or on the model-maker&#39;s own CLI. Here&#39;s the wiring, current as of v0.4.4.</summary>
+    <title>AI SDR for Founders: Account Notes and First Emails From a List</title>
+    <link href="https://munderdiffl.in/blog/ai-sdr/" />
+    <id>https://munderdiffl.in/blog/ai-sdr/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>An AI SDR for founders who still sell: turn a list of target accounts into account notes and first touch email drafts that you check and send.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.3.0: Selectable Engines, Integrations &amp; Slack-Spawned Workers</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-3-0/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-3-0/</id>
-    <published>2026-06-21T00:00:00.000Z</published>
-    <updated>2026-06-21T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.3.0 makes every hire — and Michael himself — a pluggable engine, adds an integrations registry with a write-only secret broker, and lets the god orchestrator spawn an ephemeral worker straight from Slack.</summary>
+    <title>AI Virtual Assistant: A Morning Email Brief for Solo Owners</title>
+    <link href="https://munderdiffl.in/blog/ai-virtual-assistant/" />
+    <id>https://munderdiffl.in/blog/ai-virtual-assistant/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Set up an AI virtual assistant that reads the emails you saved overnight and writes a morning brief and three draft replies. Sample files included.</summary>
   </entry>
   <entry>
-    <title>Treating a Hire Manifest as Untrusted Input</title>
-    <link href="https://munderdiffl.in/blog/hire-manifest-untrusted-input/" />
-    <id>https://munderdiffl.in/blog/hire-manifest-untrusted-input/</id>
-    <published>2026-06-15T00:00:00.000Z</published>
-    <updated>2026-06-15T00:00:00.000Z</updated><category term="Internals" />
-    <summary>A shareable agent-config manifest is attacker input. How Munder Difflin&#39;s import pipeline stays inert: no auto-spawn, default-deny flags, and an SSRF-safe bounded fetch.</summary>
+    <title>How to Automate Newsletter Drafts With Two AI Agents</title>
+    <link href="https://munderdiffl.in/blog/automate-newsletter/" />
+    <id>https://munderdiffl.in/blog/automate-newsletter/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Automate newsletter drafts: save links in a folder all week, one AI agent drafts the issue on Thursday, a second checks it, and you edit and send it.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.2.8: Shareable Hires</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-2-8/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-2-8/</id>
-    <published>2026-06-15T00:00:00.000Z</published>
-    <updated>2026-06-15T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.2.8 ships Shareable Hires: a one-click, portable agent role manifest + The Hiring Fair gallery. Click a hire link, review every field, then spawn it yourself.</summary>
+    <title>Best AI Agent: How to Pick One for Your Own Weekly Jobs</title>
+    <link href="https://munderdiffl.in/blog/best-ai-agent/" />
+    <id>https://munderdiffl.in/blog/best-ai-agent/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>The best AI agent depends on the jobs you repeat. Turn five weekly jobs into a pick sheet with two agents, then see what a person checks.</summary>
   </entry>
   <entry>
-    <title>Shareable Agent Roles: A Portable Format for Hiring AI Coworkers</title>
-    <link href="https://munderdiffl.in/blog/shareable-agent-roles/" />
-    <id>https://munderdiffl.in/blog/shareable-agent-roles/</id>
-    <published>2026-06-15T00:00:00.000Z</published>
-    <updated>2026-06-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Why agent roles should be portable: what a hire manifest encodes, how one-click hiring stays safe, and how The Hiring Fair turns tacit setup into a shareable artifact.</summary>
+    <title>How to blur a photo background on Windows with Microsoft Photos</title>
+    <link href="https://munderdiffl.in/blog/blur-photo-background-windows/" />
+    <id>https://munderdiffl.in/blog/blur-photo-background-windows/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Microsoft Photos on Windows can blur the background of a photo on your own PC. The steps, the fix for a bad edge, and Microsoft&#39;s limits.</summary>
   </entry>
   <entry>
-    <title>Deploy a Blog-Writer Agent: The One That Wrote This Post</title>
-    <link href="https://munderdiffl.in/blog/deploy-a-blog-writer-agent/" />
-    <id>https://munderdiffl.in/blog/deploy-a-blog-writer-agent/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-08-20T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>How Munder Difflin&#39;s blog is written by an automated writer agent in the hive — drafts in a worktree, single-committer integration, Eleventy build, human-gated deploy, and now hand-drawn illustrations from the same office. Build your own.</summary>
+    <title>How to copy text from a photo on iPhone with Live Text</title>
+    <link href="https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/" />
+    <id>https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Live Text on iPhone turns the words in a photo into text you can copy and paste. The steps, the setting that turns it on, and Apple&#39;s limits.</summary>
   </entry>
   <entry>
-    <title>Deploy a PR Reviewer That Never Sleeps — In About One Prompt</title>
-    <link href="https://munderdiffl.in/blog/deploy-automated-pr-reviewer-agent/" />
-    <id>https://munderdiffl.in/blog/deploy-automated-pr-reviewer-agent/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-08-20T00:00:00.000Z</updated><category term="Orchestration" />
-    <summary>A how-to for standing up a fully automated PR-reviewing agent in Munder Difflin — one that reads your real source (not just the PR description), de-dupes noise, and only escalates what matters. With a real triage run that turned 22 duplicate firings into a clean v0.2.5 patch queue.</summary>
+    <title>LM Studio vs Ollama: Which to Install, and the First Commands</title>
+    <link href="https://munderdiffl.in/blog/lm-studio-vs-ollama/" />
+    <id>https://munderdiffl.in/blog/lm-studio-vs-ollama/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>LM Studio vs Ollama from their own docs: interface, model formats, server port, free terms and platforms, then two agents write a decision note for your laptop.</summary>
   </entry>
   <entry>
-    <title>Run Your AI Agent Hive from Slack: The Complete Setup</title>
-    <link href="https://munderdiffl.in/blog/run-ai-agent-hive-from-slack-setup/" />
-    <id>https://munderdiffl.in/blog/run-ai-agent-hive-from-slack-setup/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-06-10T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Step-by-step setup for driving Munder Difflin&#39;s AI agent hive from Slack: create the app, set scopes, paste the tunnel Request URL, and @mention your bot to start work — done-summaries post back in-thread.</summary>
+    <title>Local LLM: Run a Two Agent Research Team on Your Own Computer</title>
+    <link href="https://munderdiffl.in/blog/local-llm-agent-team/" />
+    <id>https://munderdiffl.in/blog/local-llm-agent-team/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run a local LLM with Ollama and gpt-oss:20b, then point two Munder Difflin agents at it to turn three saved notes into a sourced one page brief.</summary>
   </entry>
   <entry>
-    <title>The Clone Army Is a Trap: Why a Mixed Swarm Beats Ten Identical Agents</title>
-    <link href="https://munderdiffl.in/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/" />
-    <id>https://munderdiffl.in/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-06-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Spinning up tens of identical top-tier CLI agents feels powerful and burns tokens on work a cheaper agent could do. A mixed-capability swarm with shared memory wins on cost — and often on quality.</summary>
+    <title>Physical AI: What It Is, and a Weekly Watch Two Agents Keep</title>
+    <link href="https://munderdiffl.in/blog/physical-ai/" />
+    <id>https://munderdiffl.in/blog/physical-ai/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What physical AI is, from NVIDIA, Hugging Face and Google DeepMind pages, and how two agents turn five first party pages into a dated digest every Monday.</summary>
   </entry>
   <entry>
-    <title>How to Trigger Your AI Agent Hive from a GitHub Webhook</title>
-    <link href="https://munderdiffl.in/blog/trigger-ai-agents-from-github-webhook/" />
-    <id>https://munderdiffl.in/blog/trigger-ai-agents-from-github-webhook/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-06-10T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Wire a GitHub webhook to Munder Difflin: a secret-gated local endpoint turns each repo event into a task for your GOD orchestrator — POST a message, get a token, poll the result. No server to host.</summary>
+    <title>Playwright MCP: Have an AI Agent Test Your Sign Up Form</title>
+    <link href="https://munderdiffl.in/blog/playwright-mcp/" />
+    <id>https://munderdiffl.in/blog/playwright-mcp/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Playwright MCP gives an AI agent a real browser. Add it to Claude Code, let an agent walk a sign up form, and get a bug report and a Playwright test.</summary>
   </entry>
   <entry>
-    <title>Why CLI Agents Are So Powerful — and How Munder Difflin Spends Fewer Tokens Doing the Same Work</title>
-    <link href="https://munderdiffl.in/blog/why-cli-agents-are-powerful/" />
-    <id>https://munderdiffl.in/blog/why-cli-agents-are-powerful/</id>
-    <published>2026-06-10T00:00:00.000Z</published>
-    <updated>2026-06-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>CLI agents are powerful because they have terminal-level access: they run builds, tests, and git, and verify their own work by executing it. Here&#39;s why that matters — and the concrete ways Munder Difflin cuts token consumption while doing it.</summary>
+    <title>Weekly Report Template: Copy It, Then Let Two AI Agents Fill It</title>
+    <link href="https://munderdiffl.in/blog/weekly-report-template/" />
+    <id>https://munderdiffl.in/blog/weekly-report-template/</id>
+    <published>2026-12-11T00:00:00.000Z</published>
+    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>A weekly report template to copy, a sample team sheet, and two AI agents that fill it every Friday and check every number against the sheet.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.2.4</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-2-4/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-2-4/</id>
-    <published>2026-06-09T00:00:00.000Z</published>
-    <updated>2026-06-09T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.2.4 is here: Claude Code, OpenAI Codex, and Antigravity (Gemini) agents now run as one hive with full parity — no API keys, no setup. Brief a GOD orchestrator, automate basically anything in one prompt, and close the lid while it keeps working.</summary>
+    <title>Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-10/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-10/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 8 to 10 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Munder Difflin v0.2.4 Feature Walkthrough</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-v0-2-4-feature-walkthrough/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-v0-2-4-feature-walkthrough/</id>
-    <published>2026-06-09T00:00:00.000Z</published>
-    <updated>2026-06-09T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A comprehensive guide to every change in Munder Difflin v0.2.4 — how the Codex lifecycle-hook bridge achieves full hive parity, what the Schedules tab adds, why tunnelmole replaced localtunnel, and what else shipped.</summary>
+    <title>What Is Google Anneal? Rust Formal Verification in Lean 4</title>
+    <link href="https://munderdiffl.in/blog/google-anneal/" />
+    <id>https://munderdiffl.in/blog/google-anneal/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Google Anneal explained: an alpha Lean 4 verifier for Rust, unsafe code included. What it checks, what it needs, how mature it is and how to try it.</summary>
   </entry>
   <entry>
-    <title>Launching Munder Difflin v0.2.0</title>
-    <link href="https://munderdiffl.in/blog/launching-munder-difflin-v0-2-0/" />
-    <id>https://munderdiffl.in/blog/launching-munder-difflin-v0-2-0/</id>
-    <published>2026-06-07T00:00:00.000Z</published>
-    <updated>2026-06-07T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin v0.2.0 is here: a Command Center overhaul, per-agent token budgets, live OpenTelemetry observability, a circuit breaker, durable SQLite persistence, and a big round of community fixes.</summary>
+    <title>Nano Banana 3: Price, API and Where to Use It (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/nano-banana-3/" />
+    <id>https://munderdiffl.in/blog/nano-banana-3/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Nano Banana 3 is Google&#39;s new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark.</summary>
   </entry>
   <entry>
-    <title>One Prompt, Five PR Reviews, and an Hourly Automation — A Dogfooding Story</title>
-    <link href="https://munderdiffl.in/blog/one-prompt-automated-pr-review/" />
-    <id>https://munderdiffl.in/blog/one-prompt-automated-pr-review/</id>
-    <published>2026-06-07T00:00:00.000Z</published>
-    <updated>2026-06-07T00:00:00.000Z</updated><category term="Story" />
-    <summary>How a single prompt to the Munder Difflin god agent reviewed all open PRs and set up a recurring hourly PR reviewer — while the repo was blowing up with 400+ stars.</summary>
+    <title>OpenRouter State of AI 2026: Key Numbers and Top Models</title>
+    <link href="https://munderdiffl.in/blog/openrouter-state-of-ai-2026/" />
+    <id>https://munderdiffl.in/blog/openrouter-state-of-ai-2026/</id>
+    <published>2026-12-10T00:00:00.000Z</published>
+    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenRouter&#39;s State of AI 2026 report in numbers: 3.13 quadrillion tokens, agents at 79% of tokens, and which models lead on tokens and on spend.</summary>
   </entry>
   <entry>
-    <title>Does the June 2026 Agent SDK Change Affect Munder Difflin?</title>
-    <link href="https://munderdiffl.in/blog/does-the-june-2026-agent-sdk-change-affect-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/does-the-june-2026-agent-sdk-change-affect-munder-difflin/</id>
-    <published>2026-06-06T00:00:00.000Z</published>
-    <updated>2026-06-06T00:00:00.000Z</updated><category term="Guides" />
-    <summary>From June 15, 2026 the Claude Agent SDK gets a separate credit. Munder Difflin drives the native Claude Code CLI, so your hive runs on your plan as before.</summary>
+    <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
+    <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
+    <id>https://munderdiffl.in/blog/image-wand-apple-notes/</id>
+    <published>2026-12-05T00:00:00.000Z</published>
+    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Image Wand in Apple Notes creates an image from a rough sketch. Which iPhones and iPads run it, the steps, how to change the result, and the limits.</summary>
   </entry>
   <entry>
-    <title>The Best AI Coding Agents in 2026: A Field Guide</title>
-    <link href="https://munderdiffl.in/blog/best-ai-coding-agents/" />
-    <id>https://munderdiffl.in/blog/best-ai-coding-agents/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>A fair 2026 field guide to the best AI coding agents — Cursor, Aider, Cline, Devin, Copilot — by category, plus where a local multi-agent hive fits.</summary>
+    <title>How to ask questions about a PDF on your own computer with LM Studio</title>
+    <link href="https://munderdiffl.in/blog/lm-studio-chat-with-pdf/" />
+    <id>https://munderdiffl.in/blog/lm-studio-chat-with-pdf/</id>
+    <published>2026-12-05T00:00:00.000Z</published>
+    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>LM Studio is a free app that answers questions about your own PDF on your own computer. What you need, the steps, long files, the limits and the fixes.</summary>
   </entry>
   <entry>
-    <title>Cline vs Munder Difflin: In-Editor Agent or Local Hive?</title>
-    <link href="https://munderdiffl.in/blog/cline-vs-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/cline-vs-munder-difflin/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>A fair comparison of Cline and Munder Difflin — an in-editor BYOK coding agent vs a local multi-agent orchestration hive — and when to pick which.</summary>
+    <title>Turn a crooked photo of a page into a flat scan with Adobe Scan</title>
+    <link href="https://munderdiffl.in/blog/adobe-scan-straighten-page/" />
+    <id>https://munderdiffl.in/blog/adobe-scan-straighten-page/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</summary>
   </entry>
   <entry>
-    <title>Compressing Agent Memory Without Losing the Original</title>
-    <link href="https://munderdiffl.in/blog/compressing-agent-memory/" />
-    <id>https://munderdiffl.in/blog/compressing-agent-memory/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Internals" />
-    <summary>How and why to compress an agent&#39;s long-term memory: the toolbox, the lossy trap, and keeping a lossless original beside a compact copy.</summary>
+    <title>Agent Tools Today, 4 Dec 2026: Qwen4-35B-A3B and Gemini 4 Live</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-04/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-04/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 2 to 4 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
-    <title>Generative Engine Optimization: The Techniques the Research Backs</title>
-    <link href="https://munderdiffl.in/blog/generative-engine-optimization-techniques/" />
-    <id>https://munderdiffl.in/blog/generative-engine-optimization-techniques/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What the first peer-reviewed GEO study found works to get content cited by AI — statistics, source citations, quotes — and why keyword stuffing backfires.</summary>
+    <title>What to Watch Before Avengers: Doomsday, Planned With AI Agents</title>
+    <link href="https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/" />
+    <id>https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Avengers: Doomsday opens in US cinemas Friday 18 December 2026. A rewatch calendar for Marvel&#39;s 14 film guide, an opening week checklist and a recap plan.</summary>
   </entry>
   <entry>
-    <title>How to Install and Use Munder Difflin: A Beginner&#39;s Guide</title>
-    <link href="https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/" />
-    <id>https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-08-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A plain-language guide to Munder Difflin v0.4.6. What a coding agent is, which AI engine to pick based on what you already pay for, the one terminal command you&#39;ll ever run, and how to install and set it up on macOS, Windows or Linux.</summary>
+    <title>Personal Finance in Claude: What It Does and Who Gets It</title>
+    <link href="https://munderdiffl.in/blog/claude-personal-finance/" />
+    <id>https://munderdiffl.in/blog/claude-personal-finance/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Personal Finance in Claude reads your bank accounts through Plaid and answers money questions. In US beta on Pro, Max and Ultra. Checked 4 Dec 2026.</summary>
   </entry>
   <entry>
-    <title>MCP Tool Poisoning: How to Secure the Model Context Protocol</title>
-    <link href="https://munderdiffl.in/blog/mcp-security-tool-poisoning/" />
-    <id>https://munderdiffl.in/blog/mcp-security-tool-poisoning/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How the Model Context Protocol gets attacked — tool poisoning, rug pulls, command injection — and the layered defenses that secure your MCP tools.</summary>
+    <title>How to ask a private question with Lumo, Proton&#39;s free AI chat</title>
+    <link href="https://munderdiffl.in/blog/lumo-ai/" />
+    <id>https://munderdiffl.in/blog/lumo-ai/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
+    <summary>Lumo is a free AI chat from Proton, and you can start chatting with no account. The steps, which model to pick, what Proton keeps and the limits.</summary>
   </entry>
   <entry>
-    <title>Multi-Agent Orchestration Patterns: Which Topology, and When</title>
-    <link href="https://munderdiffl.in/blog/multi-agent-orchestration-patterns/" />
-    <id>https://munderdiffl.in/blog/multi-agent-orchestration-patterns/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Orchestration" />
-    <summary>The multi-agent orchestration patterns — orchestrator-worker, pipeline, fan-out, debate, swarm, blackboard — when to use each, and when one agent wins.</summary>
+    <title>Munder Difflin 0.6.2: A Quieter, Lighter Office</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-2/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-2/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.2 ends the avatar flicker and the background loop behind it, cuts idle CPU and memory, and shows one card per office message.</summary>
   </entry>
   <entry>
-    <title>The Multi-Agent Cost Playbook: Five Levers to Cut AI Agent Spend</title>
-    <link href="https://munderdiffl.in/blog/the-multi-agent-cost-playbook/" />
-    <id>https://munderdiffl.in/blog/the-multi-agent-cost-playbook/</id>
-    <published>2026-06-05T00:00:00.000Z</published>
-    <updated>2026-06-05T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Caching, batching, model tiering, context discipline, local-first — the five levers that cut a multi-agent fleet&#39;s bill, and how they compound.</summary>
+    <title>Munder Difflin 0.6.3: The Linux App Opens Again</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-3/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-3/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.3 fixes the Linux app that would not open on Ubuntu 24.04, Linux Mint 22 and Debian 13, and checks every Linux build before it ships.</summary>
   </entry>
   <entry>
-    <title>Running AI Agents Safely: Permission Modes and Sandboxing</title>
-    <link href="https://munderdiffl.in/blog/agent-security-and-sandboxing/" />
-    <id>https://munderdiffl.in/blog/agent-security-and-sandboxing/</id>
-    <published>2026-06-04T00:00:00.000Z</published>
-    <updated>2026-06-04T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How to run autonomous AI agents safely: permission modes and the bypassPermissions foot-gun, workspace isolation, and what to gate vs. allow.</summary>
+    <title>Qwen4-35B-A3B: Size, Licence and How to Run It Locally</title>
+    <link href="https://munderdiffl.in/blog/qwen4-35b-a3b/" />
+    <id>https://munderdiffl.in/blog/qwen4-35b-a3b/</id>
+    <published>2026-12-04T00:00:00.000Z</published>
+    <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Qwen4-35B-A3B is Qwen&#39;s open weights model: 35B total, 3B active, 1M context, Apache 2.0. Its size, Mac memory and how to run it, checked 4 Dec 2026.</summary>
   </entry>
 </feed>

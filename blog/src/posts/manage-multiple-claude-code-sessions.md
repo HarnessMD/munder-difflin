@@ -30,6 +30,7 @@ is what keeps it calm.</p></div>
 Running one Claude Code session is easy. The trouble starts around session three, when "what is each
 of these doing right now?" stops having an obvious answer. Here's how to keep multiple sessions
 legible — first by hand, then with tooling once the hand-management stops scaling.
+Claude Code also has experimental [agent teams](/blog/claude-code-agent-teams/).
 
 ## The three failure modes
 
@@ -126,6 +127,8 @@ the same progression with the orchestration layer in view.
 - [ ] When you can't say what every session is doing, you have too many — consolidate or coordinate.
 
 ---
+
+To read every agent in one place instead of checking each app, see [AI Agent Manager: Run Every Agent From One Office](/blog/ai-agent-manager/).
 
 When the checklist starts feeling like a second job, that's what a [multi-agent harness](https://munderdiffl.in/#what) like Munder Difflin automates: roles,
 isolated agents, shared memory, and a single committer, all on your own machine.

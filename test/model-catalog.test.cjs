@@ -12,26 +12,43 @@ const {
   runningAppVersion
 } = loadTs('src/renderer/src/store/config.ts');
 
-/** Every model the pickers offered while the lists were hardcoded TypeScript
- *  arrays, as `[id, label]` pairs — the providers whose full list no other test
- *  pins (provider-config.test.cjs pins codex/grok/kimi/gemini/custom). Moving
- *  the lists into JSON must not change one byte of what a user sees, and these
- *  literals are the only record of what shipped before the move. */
+/** Exactly what each picker offers, as `[id, label]` pairs — the providers
+ *  whose full list no other test pins (provider-config.test.cjs pins
+ *  codex/grok/kimi/gemini/custom).
+ *
+ *  This started as the record of what the hardcoded TypeScript arrays offered
+ *  before they moved into JSON, and it keeps that job: the ids here are the
+ *  exact `--model` values the CLIs are invoked with, so a typo in the catalog is
+ *  a model that silently fails to spawn. Adding a model means adding it here
+ *  too, ON PURPOSE — that is the point of the list, not friction to route
+ *  around. It pins the BAKED catalog; the remote overlay is tested separately in
+ *  model-catalog-remote.test.cjs. */
 const SHIPPED = {
   claude: [
+    ["claude-fable-5-1", "Fable 5.1"],
     ["claude-fable-5", "Fable 5"],
+    ["claude-opus-5-5", "Opus 5.5"],
     ["claude-opus-5", "Opus 5 · 1M"],
     ["claude-opus-4-8", "Opus 4.8"],
     ["claude-opus-4-8[1m]", "Opus 4.8 · 1M"],
+    ["claude-sonnet-5-5", "Sonnet 5.5"],
     ["claude-sonnet-5", "Sonnet 5"],
     ["claude-sonnet-4-6", "Sonnet 4.6"],
     ["claude-sonnet-4-6[1m]", "Sonnet 4.6 · 1M"],
+    ["claude-haiku-5-5", "Haiku 5.5"],
     ["claude-haiku-4-5-20251001", "Haiku 4.5"]
   ],
   antigravity: [
     [undefined, "CLI default"],
+    ["Gemini 4 Argon (High)", "Gemini 4 Argon · High (ultra plan)"],
     ["Gemini 3.1 Pro (High)", "Gemini 3.1 Pro · High"],
     ["Gemini 3.1 Pro (Low)", "Gemini 3.1 Pro · Low"],
+    ["Gemini 3.8 Flash (High)", "Gemini 3.8 Flash · High"],
+    ["Gemini 3.8 Flash (Medium)", "Gemini 3.8 Flash · Med"],
+    ["Gemini 3.8 Flash (Low)", "Gemini 3.8 Flash · Low"],
+    ["Gemini 3.7 Flash (High)", "Gemini 3.7 Flash · High"],
+    ["Gemini 3.7 Flash (Medium)", "Gemini 3.7 Flash · Med"],
+    ["Gemini 3.7 Flash (Low)", "Gemini 3.7 Flash · Low"],
     ["Gemini 3.5 Flash (High)", "Gemini 3.5 Flash · High"],
     ["Gemini 3.5 Flash (Medium)", "Gemini 3.5 Flash · Med"],
     ["Gemini 3.5 Flash (Low)", "Gemini 3.5 Flash · Low"],
@@ -75,7 +92,7 @@ const SHIPPED = {
     ["local/llama3", "Local · OpenAI-compatible (set base-URL)"]
   ],
   copilot: [
-    [undefined, "default (Claude Sonnet 4.5)"],
+    [undefined, "Copilot default"],
     ["auto", "Auto (Copilot picks)"],
     ["claude-sonnet-4.5", "Claude Sonnet 4.5"],
     ["claude-sonnet-4", "Claude Sonnet 4"],
@@ -88,6 +105,10 @@ const SHIPPED = {
     ["gpt-5.6-luna-high", "GPT-5.6 Luna 1M High (cheap)"],
     ["gpt-5.6-sol-medium", "GPT-5.6 Sol 1M"],
     ["gpt-5.6-sol-high", "GPT-5.6 Sol 1M High"],
+    ["gemini-4-argon-high", "Gemini 4 Argon High"],
+    ["gemini-3.8-flash-high", "Gemini 3.8 Flash"],
+    ["gemini-3.7-flash-high", "Gemini 3.7 Flash"],
+    ["claude-fable-5-1-thinking-high", "Fable 5.1 1M Thinking (no ZDR)"],
     ["composer-2.5", "Composer 2.5"],
     ["composer-2.5-fast", "Composer 2.5 Fast"],
     ["gpt-5.2", "GPT-5.2"],
@@ -115,7 +136,7 @@ const BOUNDED = {
 
 const ids = (models) => models.map((model) => model.id);
 
-test('the pickers offer exactly the models that shipped before the catalog', () => {
+test('the pickers offer exactly the models the catalog names', () => {
   for (const [provider, expected] of Object.entries(SHIPPED)) {
     assert.deepEqual(
       modelsForProvider(provider).map((model) => [model.id, model.label]),
