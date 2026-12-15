@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenAI Beal Conjecture Preprint: What It Claims</title>
+<meta name="description" content="On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked." />
+<link rel="canonical" href="https://munderdiffl.in/blog/openai-beal-conjecture/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="OpenAI Beal Conjecture Preprint: What It Claims" />
+<meta property="og:description" content="On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked." />
+<meta property="og:url" content="https://munderdiffl.in/blog/openai-beal-conjecture/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/openai-beal-conjecture/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on a soft white panel: a lilac Concepts pill, the title OpenAI&#39;s Beal conjecture preprint, the line A claimed proof, posted 14 Dec 2026, a mint chip that reads Lean proof posted, a sky chip that reads Awaiting expert review, and three small cards stacked as A to the x plus B to the y equals C to the z." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-15T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="AI Agents" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OpenAI Beal Conjecture Preprint: What It Claims" />
+<meta name="twitter:description" content="On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/openai-beal-conjecture/hero.png" />
+<meta name="twitter:image:alt" content="Title card on a soft white panel: a lilac Concepts pill, the title OpenAI&#39;s Beal conjecture preprint, the line A claimed proof, posted 14 Dec 2026, a mint chip that reads Lean proof posted, a sky chip that reads Awaiting expert review, and three small cards stacked as A to the x plus B to the y equals C to the z." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "OpenAI's Beal Conjecture Preprint: What It Claims (Dec 2026)",
+  "description": "On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal's conjecture, plus a Lean proof. What it says and what is still unchecked.",
+  "image": ["https://munderdiffl.in/blog/assets/media/openai-beal-conjecture/hero.png"],
+  "datePublished": "2026-12-15T00:00:00.000Z",
+  "dateModified": "2026-12-15T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/openai-beal-conjecture/" },
+  "keywords": "beal conjecture, beal's conjecture, openai beal conjecture, beal conjecture proof, beal conjecture solved, openai math",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/openai-beal-conjecture/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "OpenAI's Beal Conjecture Preprint: What It Claims (Dec 2026)", "item": "https://munderdiffl.in/blog/openai-beal-conjecture/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Has Beal's conjecture been proved?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI claims so in a preprint dated 14 Dec 2026, and its Lean guide says \"Lean proves Beal's conjecture\". It is a preprint, not a published paper, and OpenAI's Lean catalogue as a whole lists its review status as \"unchecked\". The prize Andrew Beal offers is for a proof that passes peer review, Wikipedia says." } },
+    { "@type": "Question", "name": "What is Beal's conjecture?", "acceptedAnswer": { "@type": "Answer", "text": "If A^x + B^y = C^z with positive whole numbers and every exponent x, y and z at least 3, then A, B and C share a prime factor. Wikipedia, read 15 Dec 2026, says Andrew Beal formulated it in 1993 while looking at generalizations of Fermat's Last Theorem." } },
+    { "@type": "Question", "name": "Who wrote OpenAI's Beal conjecture paper?", "acceptedAnswer": { "@type": "Answer", "text": "The paper and its citation list the author as OpenAI. The openai/math README says the manuscripts were \"produced by an unnamed internal OpenAI model\". The commit that added the paper was made by Dan Roberts on 15 Dec 2026." } },
+    { "@type": "Question", "name": "Does the Beal paper prove Fermat's Last Theorem?", "acceptedAnswer": { "@type": "Answer", "text": "It says it gives a new proof. The abstract reads: \"The case of equal exponents gives a new proof of Fermat's Last Theorem.\" Fermat's Last Theorem already had a proof; the preprint cites Andrew Wiles and a paper by Richard Taylor and Wiles, both from 1995." } },
+    { "@type": "Question", "name": "Is the Beal proof checked in Lean?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI posted a Lean proof and a Comparator challenge that allows only three standard axioms. Its Lean guide says the Lean proof \"differs from the proof in the first paper\", so the Lean files check the statement, not the paper's own argument. The catalogue's review status reads \"unchecked\"." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">OpenAI&#39;s Beal Conjecture Preprint</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">OpenAI&#39;s Beal Conjecture Preprint: What It Claims (Dec 2026)</h1>
+    <p class="dek">On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-15">15 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-beals-conjecture">What is Beal’s conjecture?</a></li>
+          <li><a href="#what-does-openais-preprint-claim">What does OpenAI’s preprint claim?</a></li>
+          <li><a href="#is-the-beal-proof-checked-in-lean">Is the Beal proof checked in Lean?</a></li>
+          <li><a href="#how-does-it-fit-the-earlier-openaimath-preprints">How does it fit the earlier openai/math preprints?</a></li>
+          <li><a href="#what-does-it-mean-for-people-who-use-ai-agents-for-research">What does it mean for people who use AI agents for research?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>7 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-beals-conjecture">What is Beal’s conjecture?</a></li>
+            <li><a href="#what-does-openais-preprint-claim">What does OpenAI’s preprint claim?</a></li>
+            <li><a href="#is-the-beal-proof-checked-in-lean">Is the Beal proof checked in Lean?</a></li>
+            <li><a href="#how-does-it-fit-the-earlier-openaimath-preprints">How does it fit the earlier openai/math preprints?</a></li>
+            <li><a href="#what-does-it-mean-for-people-who-use-ai-agents-for-research">What does it mean for people who use AI agents for research?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/openai-beal-conjecture/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on a soft white panel: a lilac Concepts pill, the title OpenAI&#39;s Beal conjecture preprint, the line A claimed proof, posted 14 Dec 2026, a mint chip that reads Lean proof posted, a sky chip that reads Awaiting expert review, and three small cards stacked as A to the x plus B to the y equals C to the z.">
+          </figure>
+        </div>
+
+        <p>OpenAI says it has proved Beal’s conjecture, in a 45 page preprint dated 14 Dec 2026 and posted to its <a href="https://github.com/openai/math">openai/math</a> repository with a Lean proof. It is a preprint: OpenAI’s Lean catalogue, as a whole, lists its review status as “unchecked”, and the sources we read report no outside check of it yet. Checked 15 Dec 2026, 16:00 UTC.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=openai-beal-conjecture&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You do not need it to follow this page; its <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. Our <a href="/blog/openai-abc-conjecture/">abc conjecture page</a> covers the paper from two days earlier.</p>
+
+        <section class="sec" aria-labelledby="what-is-beals-conjecture">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-beals-conjecture" tabindex="-1">What is Beal’s conjecture? <a class="anchor" href="#what-is-beals-conjecture" aria-hidden="true">#</a></h2>
+<p>A rule about sums of powers. <a href="https://en.wikipedia.org/wiki/Beal_conjecture">Wikipedia</a>, read 15 Dec 2026, states it like this:</p>
+<blockquote>
+<p>If A^x + B^y = C^z, where A, B, C, x, y, and z are positive integers with x, y, z &gt; 2, then A, B, and C have a common prime factor.</p>
+</blockquote>
+<p>Take 3^3 + 6^3 = 3^5, which is 27 + 216 = 243. It works, and every base is divisible by 3. The conjecture says that is no accident: any such equation with all exponents at least 3 has bases that share a prime. When x, y and z are equal, the preprint notes, the conjecture is equivalent to Fermat’s Last Theorem, which it cites to Andrew Wiles and to Richard Taylor and Wiles, both 1995.</p>
+<p>Wikipedia says Andrew Beal, a banker and amateur mathematician, formulated it in 1993, and has offered a prize since 1997 for a proof that passes peer review or a counterexample. As of 15 Dec 2026 the article gives the prize as “currently $1 million”, held in trust by the American Mathematical Society. The same article now adds: “In December 2026, a manuscript by OpenAI claimed a proof of the conjecture.”</p>
+<figure class="mg" data-scene="powers"><img src="/blog/assets/media/openai-beal-conjecture/powers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three soft white cards labelled A to the x, B to the y and C to the z fall in and join into the line A to the x plus B to the y equals C to the z, with a yellow tag that reads x, y, z all 3 or more. Below, an example fills in: 3 cubed plus 6 cubed equals 3 to the fifth, or 27 plus 216 equals 243. Yellow threads tie the bases 3, 6 and 3 to one yellow tag that reads common prime 3. Tap the scene to play the example again."><figcaption>Beal's conjecture: if A^x + B^y = C^z with every exponent above 2, the bases share a prime, per Wikipedia, read 15 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-openais-preprint-claim">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-does-openais-preprint-claim" tabindex="-1">What does OpenAI’s preprint claim? <a class="anchor" href="#what-does-openais-preprint-claim" aria-hidden="true">#</a></h2>
+<p>A full proof, plus three side results. The <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">paper</a>, titled “Beal’s conjecture and primes of order three”, opens its abstract with “We prove Beal’s conjecture.” It adds that “The case of equal exponents gives a new proof of Fermat’s Last Theorem”, and that it solves the Nagell Ljunggren equation in positive integers and the signed Catalan equation over the rationals.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What the repository shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>Paper dated December 14, 2026; commit “Add December 14 mathematics manuscripts and Lean formalizations” at 07:37 UTC on 15 Dec 2026, by Dan Roberts</td>
+</tr>
+<tr>
+<td>Credit line</td>
+<td>Author: OpenAI. The README says the manuscripts were “produced by an unnamed internal OpenAI model”</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>45 pages, nine sections, 43 references</td>
+</tr>
+<tr>
+<td>What it proves</td>
+<td>Theorem 1.1, Beal’s conjecture; a new proof of Fermat’s Last Theorem; the Nagell Ljunggren and signed Catalan equations</td>
+</tr>
+<tr>
+<td>Companions</td>
+<td>Three more manuscripts posted the same day, in a family called “Beal’s conjecture and powerful progressions”</td>
+</tr>
+<tr>
+<td>Lean</td>
+<td>A Comparator challenge, <code>Beal.lean</code>, that allows three standard axioms; catalogue review status “unchecked”</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>How does it get there? The paper splits the problem in two, as we read its outline. If at most one exponent equals 3, its bounds force any counterexample below 2^57, “within reach of a short exhaustive computation”. The hard case is two cubes, which the paper handles by factoring over the Eisenstein integers, a number system built on a complex cube root of 1. A <a href="https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/verification">computational supplement</a> reproduces the finite searches.</p>
+<figure class="mg" data-scene="split"><img src="/blog/assets/media/openai-beal-conjecture/split.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow ball under a sign that reads a counterexample rolls to a fork. The blue lane, at most one exponent is 3, ends at a box that reads bound M less than 2 to the 57, then a finite search. The lilac lane, two cubes, ends at a hexagon that reads Eisenstein integers. Each lane ends with a mint tick that reads ruled out, the paper says. Tap the scene to send the ball down the other lane."><figcaption>The paper's two routes, as we read its outline: a bound and a finite search, or the Eisenstein integers for two cubes.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="is-the-beal-proof-checked-in-lean">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="is-the-beal-proof-checked-in-lean" tabindex="-1">Is the Beal proof checked in Lean? <a class="anchor" href="#is-the-beal-proof-checked-in-lean" aria-hidden="true">#</a></h2>
+<p>There is a Lean proof, and OpenAI’s Lean catalogue as a whole lists its review status as “unchecked”. OpenAI’s <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">Lean guide for this family</a> says “Lean proves Beal’s conjecture” and that, for equal exponents, it gives Fermat’s Last Theorem. The <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Beal.lean">Comparator challenge</a> states the target with a <code>sorry</code> placeholder, and its config allows only propext, Quot.sound and Classical.choice. The statement file carries a copyright line for “The Formal Conjectures Authors” and the note “This file was modified.”</p>
+<p>One detail matters. The guide says “The Lean proof of Beal’s conjecture differs from the proof in the first paper”. So a passing Lean check would confirm the statement, not the 45 page argument. The <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formalization catalogue</a> gives the whole repository the scope “Partial progress.” and the review status “unchecked”.</p>
+<figure class="mg" data-scene="comparator"><img src="/blog/assets/media/openai-beal-conjecture/comparator.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a card that reads Beal.lean, the statement, and a card that reads GCD.lean, the proof, slide into a yellow arch labelled Comparator. A yellow bar scans them, then three beads light mint: propext, Quot.sound and Classical.choice, the allowed axioms. Beside the arch, a sky badge stays and reads catalogue review: unchecked. Tap the scene to run the check again."><figcaption>OpenAI's Comparator target for Beal allows three standard axioms; the catalogue's review status reads "unchecked", 15 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-does-it-fit-the-earlier-openaimath-preprints">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-does-it-fit-the-earlier-openaimath-preprints" tabindex="-1">How does it fit the earlier openai/math preprints? <a class="anchor" href="#how-does-it-fit-the-earlier-openaimath-preprints" aria-hidden="true">#</a></h2>
+<p>It is the latest in a run of big claims. The repository’s <a href="https://github.com/openai/math/blob/main/history.md">history page</a> lists 24 Nov 2026 (tensor geometry, with a matrix multiplication result), 4 Dec (exotic four spheres) and 12 Dec, when twelve manuscripts arrived, among them an <a href="/blog/openai-abc-conjecture/">explicit abc bound</a> and the <a href="/blog/openai-extended-riemann-hypothesis-lean/">extended Riemann hypothesis</a>, whose Lean proof has since passed outside checks. The 14 Dec entry says the four new manuscripts “prove Beal’s conjecture, giving a new proof of Fermat’s Last Theorem”.</p>
+<p>The two newest papers touch. The Beal paper notes that the abc paper’s bound would give a limit “far beyond the range of exhaustive search”, then says: “Our proof is independent of this estimate.”</p>
+<figure class="mg" data-scene="timeline"><img src="/blog/assets/media/openai-beal-conjecture/timeline.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, four pins drop in order onto a line under the heading openai/math preprints: 24 Nov, tensors and matrix multiplication; 4 Dec, exotic four spheres; 12 Dec, abc, Riemann for number fields; and 14 Dec, Beal conjecture, the last pin yellow and larger. Tap the scene or press Enter to step through the pins one by one."><figcaption>Four openai/math releases from 24 Nov to 14 Dec 2026, per the repository's history page.</figcaption></figure>
+<p>The README asks for caution. It calls the manuscripts “raw research data, rather than polished academic papers”, warns that “Some of the unformalized results could have issues”, and, read on 15 Dec 2026, says about 42% of top line results are formalized. The history page records that on 7 Oct 2026 OpenAI withdrew three manuscripts after “a sign error”. On <a href="https://news.ycombinator.com/item?id=50902382">Hacker News</a> the paper sat at 114 points at 16:06 UTC on 15 Dec.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-it-mean-for-people-who-use-ai-agents-for-research">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="what-does-it-mean-for-people-who-use-ai-agents-for-research" tabindex="-1">What does it mean for people who use AI agents for research? <a class="anchor" href="#what-does-it-mean-for-people-who-use-ai-agents-for-research" aria-hidden="true">#</a></h2>
+<p>Our view: ask for work that something else can check. Here a model wrote the argument, a separate Lean proof can be run by anyone, and experts still have to read the paper. The Lean guide’s note that the two proofs differ is the useful lesson: a passing check tells you the statement holds, so read the statement before you trust the check.</p>
+<p>The same split works in everyday agent work. Have one agent produce the result and another, or a test, verify it, the way our <a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis page</a> describes for the proof made with Claude. To run agents like that on your own machine, <a href="https://harnessmd.com/download?src=openai-beal-conjecture&amp;cta=end">download Munder Difflin</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Has Beal&#39;s conjecture been proved?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI claims so in a preprint dated 14 Dec 2026, and its Lean guide says &quot;Lean proves Beal&#39;s conjecture&quot;. It is a preprint, not a published paper, and OpenAI&#39;s Lean catalogue as a whole lists its review status as &quot;unchecked&quot;. The prize Andrew Beal offers is for a proof that passes peer review, Wikipedia says.</p></details>
+          <details><summary>What is Beal&#39;s conjecture?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>If A^x + B^y = C^z with positive whole numbers and every exponent x, y and z at least 3, then A, B and C share a prime factor. Wikipedia, read 15 Dec 2026, says Andrew Beal formulated it in 1993 while looking at generalizations of Fermat&#39;s Last Theorem.</p></details>
+          <details><summary>Who wrote OpenAI&#39;s Beal conjecture paper?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The paper and its citation list the author as OpenAI. The openai/math README says the manuscripts were &quot;produced by an unnamed internal OpenAI model&quot;. The commit that added the paper was made by Dan Roberts on 15 Dec 2026.</p></details>
+          <details><summary>Does the Beal paper prove Fermat&#39;s Last Theorem?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It says it gives a new proof. The abstract reads: &quot;The case of equal exponents gives a new proof of Fermat&#39;s Last Theorem.&quot; Fermat&#39;s Last Theorem already had a proof; the preprint cites Andrew Wiles and a paper by Richard Taylor and Wiles, both from 1995.</p></details>
+          <details><summary>Is the Beal proof checked in Lean?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI posted a Lean proof and a Comparator challenge that allows only three standard axioms. Its Lean guide says the Lean proof &quot;differs from the proof in the first paper&quot;, so the Lean files check the statement, not the paper&#39;s own argument. The catalogue&#39;s review status reads &quot;unchecked&quot;.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Opened 15 Dec 2026, 16:00 UTC: the <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal paper</a>, <a href="https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026">its page</a> and LaTeX source, the <a href="https://github.com/openai/math#readme">openai/math README</a>, its <a href="https://github.com/openai/math/blob/main/history.md">history page</a>, the <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">Lean guide</a>, the <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Beal.lean">Comparator challenge</a>, the <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formalization catalogue</a>, <a href="https://en.wikipedia.org/wiki/Beal_conjecture">Wikipedia</a> and <a href="https://news.ycombinator.com/item?id=50902382">Hacker News</a>.</p>
+<link rel="stylesheet" href="/blog/assets/media/openai-beal-conjecture/motion.css"><script defer src="/blog/assets/media/openai-beal-conjecture/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-context-mode/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-15">15 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-context-mode/">What Is Context Mode? A Plugin That Keeps Tool Output Out of Context</a></h3>
+    <p>Context Mode is a free plugin that keeps tool output out of a coding agent&#39;s context window. How it works, a pinned install and its limits, 15 Dec 2026.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-gemini-agent/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-15">15 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-gemini-agent/">Gemini Agent: What Google&#39;s New Agent Does, Who Gets It and the Price</a></h3>
+    <p>Gemini agent is Google&#39;s free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026).</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-openai-skydive/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-15">15 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-openai-skydive/">What Is OpenAI Skydive? ChatGPT&#39;s Fast Computer Use, Explained</a></h3>
+    <p>OpenAI Skydive drives your Mac by voice or text in the ChatGPT desktop app. Who gets it, hours per plan, speed claims and limits, checked 15 Dec 2026.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

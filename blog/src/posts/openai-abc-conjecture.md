@@ -73,7 +73,7 @@ Our view: caution is earned. The history page's 7 Oct 2026 entry says OpenAI wit
 
 <figure class="mg" data-scene="clipboard"><img src="/blog/assets/media/openai-abc-conjecture/clipboard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white clipboard with a lilac clip shows three rows. The first row, Lean files posted, gets a mint tick. The second row, statement checked, and the third row, read by mathematicians, each get a sky circle and a yellow tag that reads open. Tap the clipboard to run the rows again."><figcaption>Lean files posted on 12 Dec 2026; statement checked and read by mathematicians still open.</figcaption></figure>
 
-So the status of OpenAI's abc conjecture paper today: a claimed explicit bound, posted 12 Dec 2026. Lean files posted; statement checked by outsiders, still open; read by mathematicians, still open. The paper is awaiting expert review.
+So the status of OpenAI's abc conjecture paper today: a claimed explicit bound, posted 12 Dec 2026. Lean files posted; statement checked by outsiders, still open; read by mathematicians, still open. The paper is awaiting expert review. On 14 Dec 2026 OpenAI followed with a [Beal's conjecture preprint](/blog/openai-beal-conjecture/) that cites this bound and says its own proof does not depend on it.
 
 ## What does it mean for AI agents?
 

@@ -24,6 +24,14 @@
     <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.</summary>
   </entry>
   <entry>
+    <title>OpenAI&#39;s Beal Conjecture Preprint: What It Claims (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/openai-beal-conjecture/" />
+    <id>https://munderdiffl.in/blog/openai-beal-conjecture/</id>
+    <published>2026-12-15T00:00:00.000Z</published>
+    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked.</summary>
+  </entry>
+  <entry>
     <title>What Is Context Mode? A Plugin That Keeps Tool Output Out of Context</title>
     <link href="https://munderdiffl.in/blog/what-is-context-mode/" />
     <id>https://munderdiffl.in/blog/what-is-context-mode/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-04T00:00:00.000Z</published>
     <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Qwen4-35B-A3B is Qwen&#39;s open weights model: 35B total, 3B active, 1M context, Apache 2.0. Its size, Mac memory and how to run it, checked 4 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Ask AI about a web page with Brave Leo, no account needed</title>
-    <link href="https://munderdiffl.in/blog/brave-leo-ai/" />
-    <id>https://munderdiffl.in/blog/brave-leo-ai/</id>
-    <published>2026-12-03T00:00:00.000Z</published>
-    <updated>2026-12-03T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Leo is the free AI helper built into the Brave browser. What you need, the steps, what Brave keeps, how to turn chat history off, and the limits.</summary>
   </entry>
 </feed>
