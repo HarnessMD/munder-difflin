@@ -8253,6 +8253,17 @@
       "status": "ready"
     }
   },
+  "yc-application-spring-2027": {
+    "inline": {},
+    "title": "YC Spring 2027 Application: Get Ready With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/yc-application-spring-2027/hero.png",
+      "alt": "Title card on white. On the left, ink text reads YC Spring 2027 Application, with a smaller muted line under it reading Deadline 15 Feb, 8pm PT. On the right, a short blue road with a dashed white line holds one flag on an ink pole, a yellow flag reading 15 Feb.",
+      "prompt": "Title card: the hero scene in assets/media/yc-application-spring-2027/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "agent-tools-today-2026-12-16": {
     "inline": {},
     "title": "Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index",
