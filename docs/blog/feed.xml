@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-16/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-16/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-16T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
     <title>ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</title>
     <link href="https://munderdiffl.in/blog/chatgpt-usage-limits/" />
     <id>https://munderdiffl.in/blog/chatgpt-usage-limits/</id>
@@ -16,12 +24,28 @@
     <summary>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</summary>
   </entry>
   <entry>
+    <title>ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-work/" />
+    <id>https://munderdiffl.in/blog/chatgpt-work/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-16T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</summary>
+  </entry>
+  <entry>
     <title>Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</title>
     <link href="https://munderdiffl.in/blog/claude-widgets/" />
     <id>https://munderdiffl.in/blog/claude-widgets/</id>
     <published>2026-12-16T00:00:00.000Z</published>
     <updated>2026-12-16T00:00:00.000Z</updated><category term="Guides" />
     <summary>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</summary>
+  </entry>
+  <entry>
+    <title>What Is the Anthropic Economic Index? The Dec 2026 Report</title>
+    <link href="https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" />
+    <id>https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/</id>
+    <published>2026-12-16T00:00:00.000Z</published>
+    <updated>2026-12-16T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</summary>
   </entry>
   <entry>
     <title>YC Spring 2027 Application: Get Ready With an AI Agent Team</title>
@@ -462,29 +486,5 @@
     <published>2026-12-04T00:00:00.000Z</published>
     <updated>2026-12-04T00:00:00.000Z</updated><category term="News" />
     <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 2 to 4 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>What to Watch Before Avengers: Doomsday, Planned With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/" />
-    <id>https://munderdiffl.in/blog/avengers-doomsday-rewatch-plan/</id>
-    <published>2026-12-04T00:00:00.000Z</published>
-    <updated>2026-12-04T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Avengers: Doomsday opens in US cinemas Friday 18 December 2026. A rewatch calendar for Marvel&#39;s 14 film guide, an opening week checklist and a recap plan.</summary>
-  </entry>
-  <entry>
-    <title>Personal Finance in Claude: What It Does and Who Gets It</title>
-    <link href="https://munderdiffl.in/blog/claude-personal-finance/" />
-    <id>https://munderdiffl.in/blog/claude-personal-finance/</id>
-    <published>2026-12-04T00:00:00.000Z</published>
-    <updated>2026-12-04T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Personal Finance in Claude reads your bank accounts through Plaid and answers money questions. In US beta on Pro, Max and Ultra. Checked 4 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to ask a private question with Lumo, Proton&#39;s free AI chat</title>
-    <link href="https://munderdiffl.in/blog/lumo-ai/" />
-    <id>https://munderdiffl.in/blog/lumo-ai/</id>
-    <published>2026-12-04T00:00:00.000Z</published>
-    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Lumo is a free AI chat from Proton, and you can start chatting with no account. The steps, which model to pick, what Proton keeps and the limits.</summary>
   </entry>
 </feed>
