@@ -28,7 +28,7 @@ This page is one of our [Concepts](/blog/topics/concepts/) posts. If you run lon
 
 ## What changed on 14 Dec 2026?
 
-Two things, both in [OpenAI's ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) for 14 Dec. First, Chat and Work are now one conversation, and the separate tabs are being removed. Second, the notes say: "ChatGPT and Codex now share one usage allowance. Text chats on Instant remain unlimited, even if you reach your limit." The change drew a [Hacker News thread](https://news.ycombinator.com/item?id=50906936) the next day.
+Two things, both in [OpenAI's ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) for 14 Dec. First, Chat and Work are now one conversation, and the separate tabs are being removed. Second, the notes say: "ChatGPT and Codex now share one usage allowance. Text chats on Instant remain unlimited, even if you reach your limit." The change drew a [Hacker News thread](https://news.ycombinator.com/item?id=50906936) the next day. What Work itself does is in [ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)](/blog/chatgpt-work/).
 
 OpenAI's [help article on the merge](https://help.openai.com/en/articles/20001733) says usage is measured in tokens, and "more advanced models and more complex tasks generally use more of your allowance." What counts: higher reasoning or advanced models, Voice, image generation, and activity in Codex. What does not: text chats on Instant, even when they search the web, read an uploaded file or run Python.
 

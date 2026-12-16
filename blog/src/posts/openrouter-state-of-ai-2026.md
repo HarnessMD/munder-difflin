@@ -68,6 +68,8 @@ OpenRouter also says it rebuilt its default router in late October to rank provi
 
 Our view: pick models by the cost of a finished task, not the list price. Caching and an input heavy agent loop moved prices more than any price cut did, so a model that caches well can beat a cheaper one. We think most teams should keep a strong closed model for hard work and route routine steps to a cheap open weight one, as our [Do More With Less: Smart Model Routing Across Agents](/blog/do-more-with-less-model-routing/) describes. With leaders lasting weeks rather than years, we would recheck the choice every month.
 
+For one lab's own usage data, see our [What Is the Anthropic Economic Index? The Dec 2026 Report](/blog/what-is-the-anthropic-economic-index/).
+
 ## Sources
 
 - [OpenRouter, State of AI 2026](https://openrouter.ai/state-of-ai/2026), read 9 Dec 2026
