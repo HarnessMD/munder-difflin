@@ -2,6 +2,7 @@ import { officePaths } from '../core/paths';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { homedir } from 'node:os';
+import { claudeConfigDir, claudeJsonPath } from '../shared/claudeConfigDir';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
 import { providerPreset, type AgentProvider } from '../shared/agentProvider';
@@ -1263,8 +1264,8 @@ export function ensureHarnessHome(path: string): { ok: boolean; error?: string }
   }
 }
 
-function ensureClaudeGlobalPermissions(home: string): void {
-  const dir = join(home, '.claude');
+function ensureClaudeGlobalPermissions(home: string, env: NodeJS.ProcessEnv): void {
+  const dir = claudeConfigDir(env, home);
   const p = join(dir, 'settings.json');
   try {
     let s: Record<string, unknown> = {};
@@ -1294,8 +1295,8 @@ const faultKind = (error: unknown): string => {
 type ClaudeProjectConfig = Record<string, unknown> & { hasTrustDialogAccepted?: boolean };
 type ClaudeConfig = Record<string, unknown> & { projects?: Record<string, ClaudeProjectConfig> };
 
-function ensureClaudeProjectTrust(home: string, cwd: string): void {
-  const p = join(home, '.claude.json');
+function ensureClaudeProjectTrust(home: string, cwd: string, env: NodeJS.ProcessEnv): void {
+  const p = claudeJsonPath(env, home);
   try {
     let c: ClaudeConfig = {};
     if (existsSync(p)) {
@@ -1311,6 +1312,7 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
     const keys = Array.from(new Set([cwd.replace(/\\/g, '/'), cwd]));
     if (keys.some((k) => c.projects?.[k]?.hasTrustDialogAccepted !== true)) {
       c.projects = c.projects ?? {};
+      mkdirSync(dirname(p), { recursive: true });
       for (const k of keys) c.projects[k] = { ...(c.projects[k] ?? {}), hasTrustDialogAccepted: true };
       writeFileSync(p, JSON.stringify(c, null, 2), 'utf8');
     }
@@ -1327,20 +1329,20 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
  *
  *  Two separate gates, written only when they aren't already satisfied (so we
  *  rarely touch files a running `claude` also writes):
- *   1. `~/.claude/settings.json` → `skipDangerousModePermissionPrompt` +
+ *   1. `<config dir>/settings.json` (~/.claude, or CLAUDE_CONFIG_DIR) → `skipDangerousModePermissionPrompt` +
  *      `skipAutoPermissionPrompt` — these gate the bypass-mode warning (global).
- *   2. `~/.claude.json` → `projects[cwd].hasTrustDialogAccepted` — the per-folder
+ *   2. `.claude.json` (in HOME, or inside CLAUDE_CONFIG_DIR when it is set) → `projects[cwd].hasTrustDialogAccepted` — the per-folder
  *      "do you trust the files in this folder?" dialog.
  *
  *  Each file is an independent best-effort boundary: unsafe existing contents
  *  are preserved without preventing the other file from being handled safely. */
-export function ensureClaudePermissionsAccepted(cwd?: string): void {
+export function ensureClaudePermissionsAccepted(cwd?: string, env: NodeJS.ProcessEnv = process.env): void {
   let home: string;
   try { home = homedir(); } catch { return; }
   if (!home) return;
 
-  ensureClaudeGlobalPermissions(home);
+  ensureClaudeGlobalPermissions(home, env);
   if (cwd) {
-    ensureClaudeProjectTrust(home, cwd);
+    ensureClaudeProjectTrust(home, cwd, env);
   }
 }
