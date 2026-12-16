@@ -290,6 +290,12 @@ export interface HarnessConfig {
    *  that agent's own settings file (shared/agentSkills.ts). Written only
    *  through `setAgentSkillOff` (read-modify-write in main). */
   agentSkillsOff?: AgentSkillsOffMap;
+  /** The Claude account each agent runs as (agent id to account id). An agent
+   *  with no row runs as whoever the `claude` CLI is signed in as on this
+   *  machine. An account is the config directory
+   *  `<userData>/claude-accounts/<id>` (shared/claudeAccounts.ts). Checked at
+   *  spawn; a clone reads its source agent's row, as MCP and skills do. */
+  agentClaudeAccount?: Record<string, string>;
   /** The Codex agents whose own memories are copied into search
    *  (codex-memory.md, shared/codexMemory.ts). Off for every agent until its
    *  switch is turned on. Written only through `setAgentCodexMemory`. */
