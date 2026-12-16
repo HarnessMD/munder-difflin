@@ -152,6 +152,7 @@ The same pattern fits other founder jobs.
 * [Turn a month of bank export into a categorized list](/blog/ai-bookkeeper/), a month summary and questions for your accountant.
 * [Answer one market question with a sourced brief](/blog/ai-market-research/), every claim linked and checked.
 * [Turn a month of notes and metrics into an investor update draft](/blog/ai-chief-of-staff/) and a decisions log.
+* [Prepare a YC Spring 2027 application](/blog/yc-application-spring-2027/) by the 15 Feb deadline, with every answer in your own words.
 
 ## Where do you start?
 
