@@ -8297,6 +8297,17 @@
       "status": "ready"
     }
   },
+  "nvidia-gtc-2027": {
+    "inline": {},
+    "title": "NVIDIA GTC 2027: Go or Watch Free, Planned With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/nvidia-gtc-2027/hero.png",
+      "alt": "Title card on white. On the left, ink text reads NVIDIA GTC 2027, with a smaller muted line under it reading 15 to 18 Mar, San Jose. On the right, a tilted yellow paper ticket reads Conference pass, $2,172, with a sky stub on its right end reading until 15 Jan.",
+      "prompt": "Title card: the hero scene in assets/media/nvidia-gtc-2027/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "agent-tools-today-2026-12-17": {
     "inline": {},
     "title": "Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1",
