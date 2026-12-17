@@ -443,7 +443,7 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
         resumeSessionId = registry.agents[a.id]?.sessionId;
         if (!resumeSessionId) {
           giveUpOnResume('No recorded session ID; current process was left running.');
-        } else if (provider === 'claude' && !(await window.cth.resolveSessionCwd(resumeSessionId))) {
+        } else if (provider === 'claude' && !(await window.cth.resolveSessionCwd(resumeSessionId, a.id))) {
           giveUpOnResume('Session transcript not found; current process was left running.');
         }
       }

@@ -6,6 +6,8 @@ import { localDemandAllowed } from '../shared/localDemand';
 import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
 import { commandWithModel } from '../shared/liveModel';
 import { officePaths } from '../core/paths';
+import { accountDirForAgent, claudeEnvForNextStart } from '../core/boundAccounts';
+import { withoutAccountKeys } from '../shared/claudeAccounts';
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, powerMonitor, powerSaveBlocker, screen, shell, Notification } from 'electron';
 import { spawn } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
@@ -934,7 +936,8 @@ hookServer.setUsageObserver(({ agentId, transcriptPath, sessionId, model }) => {
   codexUsage.schedule(agentId, transcriptPath, sessionId, model);
   agyUsage.schedule(agentId, sessionId, model);
 });
-hookServer.setRateLimitsObserver((agentId, raw) => usageLimits.noteClaudeStatus(agentId, raw));
+// A bound agent's limits are its account's, not the default account's: its tick must not replace the one reading kept.
+hookServer.setRateLimitsObserver((agentId, raw) => { if (!accountDirForAgent(agentId)) usageLimits.noteClaudeStatus(agentId, raw); });
 // God's live roster carries them in one line; `md-limits` reads them through the broker (below).
 hive.setUsageLimits(() => usageLimits.read());
 /** 0.5.10 (founder on RC13): a hook that says the agent is at work (WORK_EVENTS) also closes a sign in sheet still
@@ -5036,8 +5039,9 @@ ipcMain.handle('hive:takeDegraded', () => hive.takeDegraded());
 // Resolve a pasted Claude session id to the cwd it originally ran in, so the Add
 // Agent dialog can auto-fill the folder for a resume (#2 zero-step resume). Reads
 // the cwd from a transcript record; null when the id is invalid/unknown.
-ipcMain.handle('session:resolveCwd', (_evt, sessionId: unknown) =>
-  (typeof sessionId === 'string' ? resolveSessionCwd(sessionId) : null));
+// With an agent id it looks in the folder of the account that agent's next start will use (a bound agent's sessions are not in ~/.claude).
+ipcMain.handle('session:resolveCwd', (_evt, sessionId: unknown, agentId?: unknown) =>
+  (typeof sessionId === 'string' ? resolveSessionCwd(sessionId, claudeEnvForNextStart(typeof agentId === 'string' ? agentId : undefined)) : null));
 
 // ─── IPC: clipboard ─────────────────────────────────────────────────────────
 ipcMain.handle('app:copyToClipboard', (_evt, text: unknown) => {
@@ -5305,7 +5309,9 @@ if (DEV_NO_GOD) console.log('[dev] --no-god: the orchestrator will not be spawne
 ipcMain.handle('dev:noGod', (): boolean => DEV_NO_GOD);
 ipcMain.handle('config:update', (_evt, patch: Partial<HarnessConfig>) => updateLocalConfig(patch));
 
-function updateLocalConfig(patch: Partial<HarnessConfig>): HarnessConfig {
+function updateLocalConfig(given: Partial<HarnessConfig>): HarnessConfig {
+  // The account keys are written by their own setters only (shared/claudeAccounts.ts).
+  const patch = withoutAccountKeys(given);
   // The cap on a context rule's message holds for this call too, not only for
   // the trigger form's own (`triggers:setContext`).
   if (patch && 'contextTrigger' in patch && contextMessageOverCap(patch.contextTrigger, readConfig().contextTrigger)) throw new Error(CONTEXT_MESSAGE_TOO_LONG);
