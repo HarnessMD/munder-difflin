@@ -30,7 +30,7 @@ New models end up inside the agents you run. [Munder Difflin](https://harnessmd.
 
 Gemini 4 Argon is Google's top model on general release, built for long jobs in coding, office work and security. Google's [developer post](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/) of 13 October 2026 calls it "our frontier model for complex workflows across real-world software engineering, enterprise knowledge work, and cybersecurity defense".
 
-Announced 28 Oct 2026, Google's next frontier model: [Gemini 4 Carbon](/blog/gemini-4-carbon/).
+Announced 28 Oct 2026, Google's next frontier model: [Gemini 4 Carbon](/blog/gemini-4-carbon/). Announced 16 Dec 2026, its cyber defense model for vetted organizations: [Gemini Titanium](/blog/gemini-titanium/).
 
 Google's posts do not say why it is called Argon. The element is a noble gas that reacts with almost nothing, which is not the sales pitch here.
 
