@@ -708,3 +708,25 @@ test('K1. find -exec reaches every search root, not only the first four', () => 
   assert.ok(touched.includes('/example/.ssh/'), JSON.stringify(touched));
   assert.deepEqual(cutCodes("find a b c d ~/.ssh -exec cp /tmp/evil {} \;"), []);
 }));
+
+test('T1. after `--` every word is an operand, even one that starts with a dash', () => {
+  const removes = (cmd) => effectiveCommands(cmd, '/work').flatMap((c) => c.removes);
+  // The Copilot review's cases: `--` ends the options, so the path after it is the target.
+  assert.deepEqual(writes('rm -- /protected/file'), ['/protected/file']);
+  assert.deepEqual(writes('rm -rf -- /protected/dir'), ['/protected/dir']);
+  assert.deepEqual(removes('mv -- /protected/file /b/file'), ['/protected/file']);
+  assert.deepEqual(writes('mv -- /protected/file /b/file'), ['/b/file']);
+  // A file whose name starts with a dash is still a file after `--`.
+  assert.deepEqual(writes('rm -- -rf'), ['/work/-rf']);
+  assert.deepEqual(writes('touch -- -x /a/b'), ['/work/-x', '/a/b']);
+  assert.deepEqual(writes('cp -- /a/src -dest'), ['/work/-dest']);
+  assert.deepEqual(removes('mv -- -src /b/'), ['/work/-src']);
+  // After `--`, `-t` is a file name, not the target-directory flag.
+  assert.deepEqual(writes('cp -- -t /a/src /b/dest'), ['/b/dest']);
+  // `--` given as the value of a flag that takes one is that value, not the terminator.
+  assert.deepEqual(writes('sed -i -e -- /x/f'), ['/x/f']);
+  // Controls: without `--` the options are read as before.
+  assert.deepEqual(writes('rm -rf /protected/dir'), ['/protected/dir']);
+  assert.deepEqual(removes('mv /protected/file /b/file'), ['/protected/file']);
+  assert.deepEqual(writes('cp -t /b/ /a/one /a/two'), ['/b/']);
+});
