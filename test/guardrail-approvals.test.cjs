@@ -19,7 +19,7 @@ const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
   exports: { Notification: class { show() {} static isSupported() { return false; } } } };
 
-const { Approvals, approvalKey, callText, APPROVALS_FILE, REQUEST_TTL_MS, GRANT_TTL_MS, DENY_HOLD_MS, MAX_PENDING_PER_AGENT } = loadTs('src/main/approvals.ts');
+const { Approvals, approvalKey, callText, writeApprovalsFile, APPROVALS_FILE, REQUEST_TTL_MS, GRANT_TTL_MS, DENY_HOLD_MS, MAX_PENDING_PER_AGENT } = loadTs('src/main/approvals.ts');
 const { HiveManager } = loadTs('src/main/hive.ts');
 const { HookServer, APPROVALS_SENDER } = loadTs('src/core/hookServer.ts');
 const { approvalsToShow } = loadTs('src/shared/approvalView.ts');
@@ -190,6 +190,63 @@ test('open requests survive a restart, grants do not; a damaged file fails close
   assert.equal(three.damaged.length, 1);
   assert.equal(three.a.pending().length, 0);
   assert.equal(three.a.check(call()).kind, 'pending', 'no grant comes out of a damaged file');
+});
+
+test('a save never writes through a link an agent planted in the policy folder', (t) => {
+  // HsienW's case: while the guardrail is off an agent links the old, predictable temp
+  // name to the app's config.json; the next save must not overwrite that file.
+  const dir = tmpDir(t);
+  const victims = ['hard', 'soft'].map((kind) => {
+    const v = path.join(tmpDir(t), `config-${kind}.json`);
+    fs.writeFileSync(v, '{"guardrail":true}');
+    return v;
+  });
+  const f = path.join(dir, APPROVALS_FILE);
+  fs.linkSync(victims[0], `${f}.${process.pid}.tmp`);
+  fs.symlinkSync(victims[1], `${f}.${process.pid}.1.tmp`);
+  const { a } = desk(t, { dir });
+  const waiting = a.check(call()).entry;
+  for (const v of victims) assert.equal(fs.readFileSync(v, 'utf8'), '{"guardrail":true}', 'the link target is untouched');
+  assert.equal(fs.lstatSync(f).isFile(), true);
+  assert.equal(fs.lstatSync(f).nlink, 1, 'a file of its own, not a link to another');
+  assert.deepEqual(JSON.parse(fs.readFileSync(f, 'utf8')).entries.map((e) => e.id), [waiting.id]);
+  const stray = fs.readdirSync(dir).filter((n) => n.endsWith('.tmp') && !n.startsWith(`${APPROVALS_FILE}.${process.pid}.`));
+  assert.deepEqual(stray, [], 'no temp file left behind');
+
+  // Even at the exact temp name it picks, a planted link of either kind is refused,
+  // not written through, and nothing lands in the approvals file.
+  for (const [i, plant] of [fs.linkSync, fs.symlinkSync].entries()) {
+    const d = tmpDir(t);
+    const target = path.join(d, `target-${i}`);
+    fs.writeFileSync(target, 'keep me');
+    const out = path.join(d, APPROVALS_FILE);
+    const tmp = `${out}.planted.tmp`;
+    plant(target, tmp);
+    assert.throws(() => writeApprovalsFile(out, '{}', tmp), /EEXIST/);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'keep me');
+    assert.equal(fs.existsSync(out), false);
+  }
+
+  // Two saves use two different temp names, so none can be planted in advance.
+  const names = new Set();
+  const realWrite = fs.writeFileSync;
+  t.mock.method(fs, 'writeFileSync', (p, ...rest) => { if (String(p).endsWith('.tmp')) names.add(path.basename(String(p))); return realWrite(p, ...rest); });
+  writeApprovalsFile(path.join(dir, 'x.json'), '{}');
+  writeApprovalsFile(path.join(dir, 'x.json'), '{}');
+  t.mock.restoreAll();
+  assert.equal(names.size, 2);
+  for (const n of names) assert.match(n, /^x\.json\.[0-9a-f]{24}\.tmp$/);
+});
+
+test('a linked policy folder is never written through; requests still work in memory', (t) => {
+  const outside = tmpDir(t);
+  const linked = path.join(tmpDir(t), 'policy');
+  fs.symlinkSync(outside, linked);
+  const { a } = desk(t, { dir: linked });
+  const first = a.check(call());
+  assert.equal(first.kind, 'pending');
+  assert.equal(a.check(call()).entry.id, first.entry.id);
+  assert.deepEqual(fs.readdirSync(outside), [], 'nothing written through the link');
 });
 
 test('a malformed row in the file is dropped, never read as a grant', (t) => {

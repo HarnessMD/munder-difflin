@@ -21,10 +21,30 @@
  * No electron import, so tests drive it directly with their own clock.
  */
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, lstatSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 export const APPROVALS_FILE = 'approvals.json';
+
+/**
+ * Write the approvals file without writing through a link. While the guardrail is off,
+ * agents can write the policy folder, so one could plant a symbolic or hard link at a
+ * predictable temp name and have the app's save land in another file (config.json).
+ * So: refuse a linked policy folder, create the temp file exclusively ('wx' fails on
+ * anything already at that name, a link included) under an unguessable name, then
+ * rename it into place (a rename replaces a link at the destination, it does not write
+ * through it). `tmp` is a parameter only so a test can plant a link at it.
+ */
+export function writeApprovalsFile(path: string, text: string, tmp = `${path}.${randomBytes(12).toString('hex')}.tmp`): void {
+  if (lstatSync(dirname(path)).isSymbolicLink()) throw new Error('the policy folder is a symbolic link');
+  writeFileSync(tmp, text, { flag: 'wx', mode: 0o600 });
+  try {
+    renameSync(tmp, path);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    throw e;
+  }
+}
 /** How long a request waits for the operator before it is dropped. */
 export const REQUEST_TTL_MS = 60 * 60 * 1000;
 /** How long an approved call stays runnable. */
@@ -188,9 +208,7 @@ export class Approvals {
     const f = this.file();
     if (!f) return;
     try {
-      const tmp = `${f}.${process.pid}.tmp`;
-      writeFileSync(tmp, JSON.stringify({ version: 1, entries: this.entries }, null, 2) + '\n', { mode: 0o600 });
-      renameSync(tmp, f);
+      writeApprovalsFile(f, JSON.stringify({ version: 1, entries: this.entries }, null, 2) + '\n');
     } catch { /* memory still holds the truth for this run */ }
   }
 
