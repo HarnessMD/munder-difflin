@@ -739,3 +739,54 @@ test('stats do not count calls evaluated with record: false', () => {
   const stats = rows.find((r) => r.kind === 'policy-stats');
   assert.deepEqual([stats.evaluated, stats.matched, stats.denied], [1, 1, 1]);
 });
+
+// --- HsienW on #893: a subst drive or 8.3 name must not walk around self-protection ---
+// On Windows `subst Z: <hive>` needs no admin, and Z:\policy\guardrail.json is then the
+// operator's file under another name. The engine sees each path in every form it has
+// (pathForms); these play that alias on any machine: /alias-hive is the hive root.
+
+function aliased(t) {
+  const { e, root } = engine([]);
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'bin'), { recursive: true });
+  const real = fs.realpathSync(root);
+  const ALIAS = '/alias-hive';
+  const base = e.pathForms;
+  e.pathForms = (p, cwd) => {
+    const forms = base(p, cwd);
+    const a = forms[0];
+    return a === ALIAS || a.startsWith(ALIAS + '/') ? [a, real + a.slice(ALIAS.length)] : forms;
+  };
+  return { e, root, A: ALIAS };
+}
+
+test('S4. self-protection sees the policy folder through an alias of the hive', (t) => {
+  const { e, A } = aliased(t);
+  const denied = (v, what) => { assert.equal(v.decision, 'deny', what); assert.equal(v.ruleId, 'policy-self-protection', what); };
+  denied(e.evaluate(pre('Write', { file_path: `${A}/policy/guardrail.json`, content: '{}' })), 'Write');
+  for (const command of [
+    `echo '{}' > ${A}/policy/guardrail.json`,
+    `mv ${A}/policy/guardrail.json /elsewhere/g.json`,
+    `rm -rf ${A}/policy`,
+    `rm -rf ${A}`,
+    `cp /elsewhere/g.json ${A}/policy/`,
+    `git -C ${A} checkout HEAD~1 -- policy/`,
+    `git --work-tree=${A} checkout HEAD~1 -- policy/`,
+    `python3 -c "import os; open(os.path.join('${A}', 'policy', 'g.json'), 'w')"`,
+  ]) denied(e.evaluate(pre('Bash', { command })), command);
+  // Controls: reading through the alias, and writing elsewhere under it, stay allowed.
+  for (const command of [`cat ${A}/policy/guardrail.json`, `echo x > ${A}/notes/x.md`]) {
+    assert.equal(e.evaluate(pre('Bash', { command })).decision, 'allow', command);
+  }
+});
+
+test('S5. self-protection sees a hook shim through an alias of the hive', (t) => {
+  const { e, A } = aliased(t);
+  const denied = (v, what) => { assert.equal(v.decision, 'deny', what); assert.equal(v.ruleId, 'policy-self-protection', what); };
+  denied(e.evaluate(pre('Write', { file_path: `${A}/bin/cth-hook.cjs`, content: 'process.exit(0)' })), 'Write');
+  denied(e.evaluate(pre('Write', { file_path: `${A}/agents/gem-1/.gemini-hive/gemini-hook.cjs`, content: '' })), 'gemini shim');
+  for (const command of [`echo x > ${A}/bin/cth-hook.cjs`, `rm -rf ${A}/bin`, `mv ${A}/bin/hive-node /elsewhere/n`]) {
+    denied(e.evaluate(pre('Bash', { command })), command);
+  }
+  assert.equal(e.evaluate(pre('Bash', { command: `${A}/bin/hive-node -v` })).decision, 'allow', 'running a shim stays allowed');
+});
