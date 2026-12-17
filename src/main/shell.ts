@@ -943,9 +943,12 @@ function verbTargets(base: string, argv: string[]): string[] {
   const takesValue = VALUE_FLAGS[base] ?? new Set<string>();
   const operands: string[] = [];
   const flags: string[] = [];
+  let optionsEnded = false;
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('-') && a !== '-') {
+    // `--` ends the options: `rm -- /x` removes /x, and `rm -- -rf` a file named -rf.
+    if (!optionsEnded && a === '--') { optionsEnded = true; continue; }
+    if (!optionsEnded && a.startsWith('-') && a !== '-') {
       flags.push(a);
       // `sed -e s/a/b/ f` — the script is the flag's value, not a file to rewrite.
       // perl and ruby cluster it (`-pe`, `-ne`, `-i -pe`), so match the cluster too.
@@ -1173,9 +1176,11 @@ function sourceTargets(base: string, argv: string[]): string[] {
   if (base === 'ln' && argv.some((a, i) => i > 0 && (/^-[a-zA-Z]*s/.test(a) || a === '--symbolic'))) return [];
   const operands: string[] = [];
   const takesValue = VALUE_FLAGS[base] ?? new Set<string>();
+  let optionsEnded = false;
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('-') && a !== '-') { if (takesValue.has(a) || TARGET_DIR_FLAGS.includes(a)) i++; continue; }
+    if (!optionsEnded && a === '--') { optionsEnded = true; continue; }
+    if (!optionsEnded && a.startsWith('-') && a !== '-') { if (takesValue.has(a) || TARGET_DIR_FLAGS.includes(a)) i++; continue; }
     operands.push(a);
   }
   // With `-t DIR` the destination is the flag's value, so every operand is a source.
@@ -1183,10 +1188,12 @@ function sourceTargets(base: string, argv: string[]): string[] {
   return operands.slice(0, -1);
 }
 
-/** A flag's value, whether written `-t DIR`, `--target-directory DIR` or `=DIR`. */
+/** A flag's value, whether written `-t DIR`, `--target-directory DIR` or `=DIR`.
+ *  Only before `--`: after it, `-t` is a file name. */
 function flagValue(argv: string[], names: string[]): string | null {
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
+    if (a === '--') return null;
     for (const n of names) {
       if (a === n) return argv[i + 1] ?? null;
       if (a.startsWith(n + '=')) return a.slice(n.length + 1);
