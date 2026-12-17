@@ -25,6 +25,7 @@ import { claudeConfigDir } from '../shared/claudeConfigDir';
 import { claudeAccountDir, claudeAccountEnv, identityMismatch, parseIdentityStatus } from '../shared/claudeAccounts';
 import { askClaudeAuthStatus } from '../main/usageLimits';
 import { officePaths } from './paths';
+import { noteBoundAccount } from './boundAccounts';
 import { analytics } from '../main/analytics';
 import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
@@ -566,6 +567,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       }
       if (!status) console.warn(`[account] ${opts.hive.id}: the identity check gave no answer; starting`);
     }
+    // What this agent's CLI really runs as (a clone reads its source's row), for the readers of its files.
+    if (opts.hive) noteBoundAccount(opts.hive.id, claudeProvider ? accountDir : null);
     // Long-run guardrails + tiering (Lane A #6.4/#6.6). All additive to the args
     // already assembled (incl. the hive injection); an explicit choice always wins.
     // Set when an explicit Add Agent "resume session" id couldn't be located and we

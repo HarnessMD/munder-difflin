@@ -138,3 +138,23 @@ export function identityMismatch(s: IdentityStatus | null, dir: string, platform
   if (s.apiProvider && s.apiProvider !== 'firstParty') return 'the CLI is routed through another provider instead of the account\'s login';
   return null;
 }
+
+/** Config keys only the account setters write. A general config patch from the
+ *  window never carries them: it would skip the setters' checks, and a whole
+ *  config sent back from a stale copy would undo a binding. */
+export const ACCOUNT_SETTER_KEYS = ['agentClaudeAccount', 'claudeAccounts'] as const;
+
+/** `patch` without the keys only the account setters write. */
+export function withoutAccountKeys<T extends object>(patch: T): T {
+  if (!patch || typeof patch !== 'object') return patch;
+  const out: Record<string, unknown> = { ...(patch as Record<string, unknown>) };
+  for (const k of ACCOUNT_SETTER_KEYS) delete out[k];
+  return out as T;
+}
+
+/** The account id in an agent's own row (never one inherited through the prototype), or null. */
+export function accountIdFromRows(rows: Record<string, string> | undefined, agentId: string): string | null {
+  if (!rows || !Object.hasOwn(rows, agentId)) return null;
+  const id = rows[agentId];
+  return isAccountId(id) ? id : null;
+}

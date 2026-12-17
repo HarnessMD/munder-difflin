@@ -190,6 +190,8 @@ export interface ReadUsageOptions {
    *  every `.jsonl` under the shared project dir. When unset, all are summed
    *  (the legacy behavior, used when the agent's session id isn't yet known). */
   sessionId?: string;
+  /** The environment of the agent whose transcripts these are (its account's CLAUDE_CONFIG_DIR). */
+  env?: NodeJS.ProcessEnv;
 }
 
 /** Per-file incremental parse state for the usage cache. Transcripts are
@@ -463,7 +465,7 @@ function readFileUsage(dir: string, file: string): FileUsageEntry | typeof PENDI
 export function readAgentUsage(cwd: string, opts: ReadUsageOptions = {}): AgentUsage | null {
   const usage = zero();
   try {
-    const dir = projectDir(cwd);
+    const dir = projectDir(cwd, opts.env);
     if (!existsSync(dir)) return usage;
     // A known session reads only its own transcript: Claude Code writes one
     // file per session, named for it, holding only that session's records (see

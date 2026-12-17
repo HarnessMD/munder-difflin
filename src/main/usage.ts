@@ -27,6 +27,7 @@
  * in exactly one place — his provider); it is NOT recomputed downstream.
  */
 import { readAgentUsage } from './transcript';
+import { claudeEnvForAgent } from '../core/boundAccounts';
 
 /** One cumulative usage snapshot for an agent. The identical row that Oscar
  *  emits, Jim (this lane) persists to cost-ledger.jsonl, and Kevin (#4) stores
@@ -90,7 +91,7 @@ export class StubUsageProvider implements UsageProvider {
   getAgentUsage(agentId: string): AgentUsageSample | null {
     const info = this.resolve(agentId);
     if (!info) return null;
-    const u = readAgentUsage(info.cwd); // cumulative running totals across transcripts
+    const u = readAgentUsage(info.cwd, { env: claudeEnvForAgent(agentId) }); // cumulative running totals across transcripts
     if (!u) return null; // first read still in the background
     return {
       agentId,
