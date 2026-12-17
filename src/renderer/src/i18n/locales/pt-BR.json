@@ -2463,6 +2463,23 @@
     "other": "conectado de outra forma",
     "note": "Cada conta mantém o próprio login em uma pasta gerenciada pelo app. Agentes de contas diferentes são separados em identidade e cobrança, não no que podem acessar neste computador. Um agente em uma conta não vê suas próprias skills do Claude, o CLAUDE.md nem as configurações da conta padrão.",
     "signedOutNote": "Esta conta ainda não está conectada. O agente mostra o login próprio do Claude ao iniciar.",
-    "otherNote": "A CLI informa um login que não é desta conta (uma chave exportada ou outra pasta de configuração). O agente não iniciará até que isso seja removido."
+    "otherNote": "A CLI informa um login que não é desta conta (uma chave exportada ou outra pasta de configuração). O agente não iniciará até que isso seja removido.",
+    "unknown": "desconhecido",
+    "removed": "(conta removida)",
+    "heading": "Contas do Claude",
+    "settingsIntro": "Cada conta é uma pasta do app onde a CLI claude guarda o próprio login. Agentes de contas diferentes são separados em identidade e cobrança, não no que podem acessar neste computador. Um agente sem conta roda como quem estiver conectado à CLI claude aqui.",
+    "none": "Nenhuma conta ainda. Adicione uma e escolha-a para um agente.",
+    "usedBy": "usada por {{agents}}",
+    "rename": "Renomear",
+    "remove": "Remover",
+    "save": "Salvar",
+    "add": "Adicionar conta",
+    "refresh": "Verificar login",
+    "removeConfirm": "Remover a conta “{{name}}”? O login e as sessões que o Claude guardou na pasta dela são apagados e não podem ser recuperados. (No macOS, a entrada do Keychain da CLI permanece.)",
+    "switchConfirm": "Mudar a conta de {{name}}? Ele reinicia em uma nova sessão: as sessões anteriores ficam com a conta que ele tem agora.",
+    "switchNote": "Reinicia em uma nova sessão.",
+    "limitsTitle": "Limites do plano, como os agentes desta conta relataram por último",
+    "unbind": "Usar a conta padrão",
+    "unbindTitle": "Tira este agente da conta. Vale a partir da próxima inicialização do agente."
   }
 }

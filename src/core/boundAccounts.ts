@@ -5,7 +5,8 @@
  * the spawn records what it really used and a reader asks that first.
  */
 import { readConfig } from '../main/config';
-import { accountIdFromRows, claudeAccountDir } from '../shared/claudeAccounts';
+import { basename } from 'node:path';
+import { accountIdFromRows, claudeAccountDir, isAccountId } from '../shared/claudeAccounts';
 import { officePaths } from './paths';
 
 /** agent id to the account folder its CLI was started with, set at spawn. */
@@ -36,6 +37,14 @@ export function claudeEnvForNextStart(agentId: string | undefined, base: NodeJS.
     const dir = id ? claudeAccountDir(officePaths().userData(), id) : null;
     return dir ? { ...base, CLAUDE_CONFIG_DIR: dir } : base;
   } catch { return base; }
+}
+
+/** The account id an agent runs as (the folder's name), or null for the default account. */
+export function accountIdForAgent(agentId: string | undefined): string | null {
+  const dir = accountDirForAgent(agentId);
+  if (!dir) return null;
+  const id = basename(dir);
+  return isAccountId(id) ? id : null;
 }
 
 /** `base` with the agent's account folder as CLAUDE_CONFIG_DIR, for a reader of the CLI's files. */
