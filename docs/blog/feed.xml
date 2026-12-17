@@ -8,12 +8,36 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-17/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-17/</id>
+    <published>2026-12-17T00:00:00.000Z</published>
+    <updated>2026-12-17T00:00:00.000Z</updated><category term="News" />
+    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 16 to 17 Dec 2026, each with its source and date.</summary>
+  </entry>
+  <entry>
+    <title>Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</title>
+    <link href="https://munderdiffl.in/blog/gemini-titanium/" />
+    <id>https://munderdiffl.in/blog/gemini-titanium/</id>
+    <published>2026-12-17T00:00:00.000Z</published>
+    <updated>2026-12-17T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>NVIDIA GTC 2027: Go or Watch Free, Planned With an AI Agent Team</title>
     <link href="https://munderdiffl.in/blog/nvidia-gtc-2027/" />
     <id>https://munderdiffl.in/blog/nvidia-gtc-2027/</id>
     <published>2026-12-17T00:00:00.000Z</published>
     <updated>2026-12-17T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>NVIDIA GTC 2027 runs 15 to 18 Mar in San Jose. Early bird passes end 15 Jan. Pass prices, a sample trip budget, the free keynote and an agent team.</summary>
+  </entry>
+  <entry>
+    <title>OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</title>
+    <link href="https://munderdiffl.in/blog/openai-skydive-alternatives/" />
+    <id>https://munderdiffl.in/blog/openai-skydive-alternatives/</id>
+    <published>2026-12-17T00:00:00.000Z</published>
+    <updated>2026-12-17T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</summary>
   </entry>
   <entry>
     <title>Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index</title>
@@ -462,29 +486,5 @@
     <published>2026-12-10T00:00:00.000Z</published>
     <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
     <summary>OpenRouter&#39;s State of AI 2026 report in numbers: 3.13 quadrillion tokens, agents at 79% of tokens, and which models lead on tokens and on spend.</summary>
-  </entry>
-  <entry>
-    <title>How to turn a rough sketch into a picture with Image Wand in Notes</title>
-    <link href="https://munderdiffl.in/blog/image-wand-apple-notes/" />
-    <id>https://munderdiffl.in/blog/image-wand-apple-notes/</id>
-    <published>2026-12-05T00:00:00.000Z</published>
-    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Image Wand in Apple Notes creates an image from a rough sketch. Which iPhones and iPads run it, the steps, how to change the result, and the limits.</summary>
-  </entry>
-  <entry>
-    <title>How to ask questions about a PDF on your own computer with LM Studio</title>
-    <link href="https://munderdiffl.in/blog/lm-studio-chat-with-pdf/" />
-    <id>https://munderdiffl.in/blog/lm-studio-chat-with-pdf/</id>
-    <published>2026-12-05T00:00:00.000Z</published>
-    <updated>2026-12-05T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>LM Studio is a free app that answers questions about your own PDF on your own computer. What you need, the steps, long files, the limits and the fixes.</summary>
-  </entry>
-  <entry>
-    <title>Turn a crooked photo of a page into a flat scan with Adobe Scan</title>
-    <link href="https://munderdiffl.in/blog/adobe-scan-straighten-page/" />
-    <id>https://munderdiffl.in/blog/adobe-scan-straighten-page/</id>
-    <published>2026-12-04T00:00:00.000Z</published>
-    <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</summary>
   </entry>
 </feed>

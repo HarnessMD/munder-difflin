@@ -8307,5 +8307,38 @@
       "prompt": "Title card: the hero scene in assets/media/nvidia-gtc-2027/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "agent-tools-today-2026-12-17": {
+    "inline": {},
+    "title": "Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today-2026-12-17/hero.png",
+      "alt": "Title card on white. A soft white card with a sky shadow shows Agent Tools Today, 17 Dec 2026 on two lines in large ink type over a yellow underline, the line Gemini Titanium, Gemini Live 1, Muse Ember 1.1 in muted text, and a yellow cable car hanging from an ink cable.",
+      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-17/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gemini-titanium": {
+    "inline": {},
+    "title": "Gemini Titanium: Who Gets Access, What It Costs, What It Is Not",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gemini-titanium/hero.png",
+      "alt": "Title card on white. A soft white card with a lilac shadow shows Gemini Titanium in large ink type over a yellow underline, the line Who gets access, what it costs, what it is not in muted text, a sky chip reading $6 and $30 per million tokens, and a small mint tree with a lilac trunk and a yellow flag.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-titanium/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "openai-skydive-alternatives": {
+    "inline": {},
+    "title": "OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/openai-skydive-alternatives/hero.png",
+      "alt": "Title card on white. A soft white card shows OpenAI Skydive Alternatives on two lines in large ink type, the line 7 picks for Mac, Windows and Linux in muted text, and a small yellow parachute carrying a white crate.",
+      "prompt": "Title card: the hero scene in assets/media/openai-skydive-alternatives/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

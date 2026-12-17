@@ -42,7 +42,7 @@ To open it the first time, click the new icon in the bottom left corner of the C
 
 **OpenAI says Skydive reacts 17 times faster than ChatGPT's existing computer use at Default speed, and 26 times faster at Fastest**. Both numbers compare against the same model, GPT-6.1 Terra, in the existing feature on its Fast tier. The page's headline figure is "over 10× faster".
 
-On [OSWorld 2.1](https://osworld-v2.xlang.ai/), a benchmark of desktop tasks (OpenAI's name for it), OpenAI reports about 2 minutes per task with Skydive against 11 minutes before, with similar accuracy. The reported human average is 1.6 hours per task. These are OpenAI's own figures, not ours.
+On [OSWorld 2.1](https://osworld-v2.xlang.ai/), a benchmark of desktop tasks (OpenAI's name for it), OpenAI reports about 2 minutes per task with Skydive against 11 minutes before, with similar accuracy. The reported median human time is 1.6 hours per task. These are OpenAI's own figures, not ours.
 
 The speed comes from a rebuild. Older computer use ran a loop: take a screenshot, send it, act, take another. Skydive sends a live video feed of the whole desktop, and your voice goes in as a stream of audio tokens.
 
@@ -84,6 +84,6 @@ One limit OpenAI names: Skydive still waits for slow pages and apps, like you do
 * **Pick [Munder Difflin](https://harnessmd.com/download)** for a team of agents on research, writing, analysis, ops and code, running on your own computer with engines such as Claude Code, Codex and Gemini CLI. Its Cloud Office keeps agents working in the cloud with your computer off.
 * **Pick [ChatGPT dots](/blog/what-is-chatgpt-dots/)** for an always on OpenAI agent with its own cloud computer.
 
-For the older feature Skydive is measured against, see our [Codex computer use guide](/blog/codex-computer-use/).
+For the older feature Skydive is measured against, see our [Codex computer use guide](/blog/codex-computer-use/). No Mac, or no Pro plan? Compare the [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-openai-skydive/motion.css"><script defer src="/blog/assets/media/what-is-openai-skydive/motion.js"></script>
