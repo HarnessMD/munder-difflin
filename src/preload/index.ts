@@ -4,6 +4,7 @@ import type { AttachWant } from '../shared/attachDialog';
 import type { AgentProvider } from '../shared/agentProvider';
 import type { SubmitResult } from '../shared/providerAutomation';
 import type { CliMissingState } from '../shared/cliMissing';
+import type { AccountStatus, ClaudeAccountRegistry } from '../shared/claudeAccounts';
 import type { CliSetupState } from '../shared/cliSetup';
 import type { LoginEvent } from '../shared/cliLogin';
 import type { HireManifest } from '../shared/hire';
@@ -247,6 +248,8 @@ export interface SpawnPtyOptions {
    *  Claude the main process looks up the session id from the hive registry and
    *  seeds its transcript into the cwd's project dir (#1 — restore on restart). */
   resume?: boolean;
+  /** A new Claude agent that should run as this account (an id from `claudeAccounts`). Main writes the agent's row; a start that fails takes it back. */
+  claudeAccount?: string;
   /** Fail before spawning when a requested resume cannot be attached. */
   requireResume?: boolean;
   /** Explicit Claude session id to resume (#2 — Add Agent "resume session"). The
@@ -378,6 +381,10 @@ export interface HarnessConfig {
   agentMcp?: Record<string, Record<string, { enabled: boolean }>>;
   /** Skills turned off per agent, agent id → skill folder names (shared/agentSkills.ts). */
   agentSkillsOff?: Record<string, string[]>;
+  /** The Claude accounts made in the app, account id to label (shared/claudeAccounts.ts). Written only by the account calls. */
+  claudeAccounts?: Record<string, { label: string }>;
+  /** The account each agent runs as, agent id to account id. Written only by the account calls. */
+  agentClaudeAccount?: Record<string, string>;
   /** The Codex agents whose own memories are copied into search (shared/codexMemory.ts). */
   agentCodexMemoryOn?: string[];
   autoDeliveryPausedAgents?: string[];
@@ -936,6 +943,17 @@ const api = {
    *  next time that agent starts; the skill folder is never touched. */
   setAgentSkillOff: (agentId: string, skill: string, off: boolean): Promise<HarnessConfig> =>
     ipcRenderer.invoke('config:setAgentSkillOff', agentId, skill, off),
+  /** Make a Claude account (its folder and a registry entry). The id is the folder name; `label` is shown to people. */
+  createClaudeAccount: (label: string): Promise<{ config: HarnessConfig; id: string }> =>
+    ipcRenderer.invoke('claude:accounts:create', label),
+  renameClaudeAccount: (id: string, label: string): Promise<HarnessConfig> =>
+    ipcRenderer.invoke('claude:accounts:rename', id, label),
+  /** Forget an account and delete its folder (its login and the sessions kept there). Refused while an agent uses it. */
+  removeClaudeAccount: (id: string): Promise<{ config: HarnessConfig }> =>
+    ipcRenderer.invoke('claude:accounts:remove', id),
+  /** Whether an account is signed in: a state and a plan name, never a name or an address. `fresh` asks again after a sign in. */
+  claudeAccountStatus: (id: string, fresh?: boolean): Promise<AccountStatus> =>
+    ipcRenderer.invoke('claude:accounts:status', id, fresh === true),
   /** Copy one Codex agent's own memories into search, or stop and remove the copy. Codex agents only. */
   setAgentCodexMemory: (agentId: string, on: boolean): Promise<HarnessConfig> =>
     ipcRenderer.invoke('config:setAgentCodexMemory', agentId, on),

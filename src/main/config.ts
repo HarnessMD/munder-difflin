@@ -14,6 +14,7 @@ import { withCodexMemory } from '../shared/codexMemory';
 import { type TokenLimits } from '../shared/tokenLimits';
 import { MAX_AGENT_TOKEN_CAP } from '../shared/tokenCaps';
 import { expandTilde, normalizeHiveHome } from './fs';
+import { agentsUsingAccount, isAccountId, newAccountId, sanitizeAccountRegistry, withAccountAdded, withAccountRemoved, withAccountRenamed, withAgentAccount, type ClaudeAccountRegistry } from '../shared/claudeAccounts';
 import { pruneDeletedHives, type HiveProbe } from '../shared/hivePaths';
 import type { TaskHygieneConfig } from '../shared/taskHygiene';
 import type { IntegrationRecord } from '../shared/integrations';
@@ -296,6 +297,10 @@ export interface HarnessConfig {
    *  `<userData>/claude-accounts/<id>` (shared/claudeAccounts.ts). Checked at
    *  spawn; a clone reads its source agent's row, as MCP and skills do. */
   agentClaudeAccount?: Record<string, string>;
+  /** The Claude accounts made in the app (account id to its label). The id is the
+   *  folder name; the label is for people. Written only through the account
+   *  setters below (shared/claudeAccounts.ts). */
+  claudeAccounts?: ClaudeAccountRegistry;
   /** The Codex agents whose own memories are copied into search
    *  (codex-memory.md, shared/codexMemory.ts). Off for every agent until its
    *  switch is turned on. Written only through `setAgentCodexMemory`. */
@@ -1133,6 +1138,48 @@ export function setAgentSkillOff(agentId: unknown, skill: unknown, off: unknown)
   const next = withAgentSkillOff(current.agentSkillsOff, agentId, skill, off);
   const out: HarnessConfig = { ...current, agentSkillsOff: next };
   if (Object.keys(next).length === 0) delete out.agentSkillsOff;
+  return saved(out);
+}
+
+/** Make a Claude account: a registry entry and its folder id. The folder is made by the caller (main/claudeAccountFiles.ts).
+ *  `onDisk` is the ids already folders under claude-accounts, so an orphan folder's id is not given again. */
+export function createClaudeAccount(label: unknown, onDisk: ReadonlySet<string> = new Set()): { config: HarnessConfig; id: string } {
+  const current = readWhole();
+  const reg = sanitizeAccountRegistry(current.claudeAccounts);
+  const id = newAccountId(new Set([...Object.keys(reg), ...onDisk]));
+  return { id, config: saved({ ...current, claudeAccounts: withAccountAdded(reg, id, label) }) };
+}
+
+export function renameClaudeAccount(id: unknown, label: unknown): HarnessConfig {
+  const current = readWhole();
+  return saved({ ...current, claudeAccounts: withAccountRenamed(current.claudeAccounts, id, label) });
+}
+
+/** Throws unless the account can be removed now: it exists, no agent's row names it (an archived agent keeps its row)
+ *  and none of `running` is running on it. The caller removes the folder, then calls removeClaudeAccount. */
+export function assertAccountRemovable(id: unknown, running: readonly string[] = []): void {
+  const current = readWhole();
+  if (!isAccountId(id) || !Object.hasOwn(sanitizeAccountRegistry(current.claudeAccounts), id)) throw new Error('No such account.');
+  const users = new Set([...agentsUsingAccount(current.agentClaudeAccount, id), ...running]);
+  if (users.size) throw new Error(`${users.size} agent${users.size === 1 ? ' uses' : 's use'} this account (or ${users.size === 1 ? 'is' : 'are'} running on it). Move ${users.size === 1 ? 'it' : 'them'} to another account and restart ${users.size === 1 ? 'it' : 'them'} first.`);
+}
+
+/** Forget an account, with the same refusals as assertAccountRemovable. The folder is the caller's to remove. */
+export function removeClaudeAccount(id: unknown, running: readonly string[] = []): HarnessConfig {
+  assertAccountRemovable(id, running);
+  const current = readWhole();
+  const next: HarnessConfig = { ...current, claudeAccounts: withAccountRemoved(current.claudeAccounts, id) };
+  if (Object.keys(next.claudeAccounts ?? {}).length === 0) delete next.claudeAccounts;
+  return saved(next);
+}
+
+/** Bind an agent to an account, or back to the default account (null). The account has to be one made in the app. */
+export function setAgentClaudeAccount(agentId: unknown, id: unknown): HarnessConfig {
+  const current = readWhole();
+  if (id !== null && (!isAccountId(id) || !Object.hasOwn(sanitizeAccountRegistry(current.claudeAccounts), id))) throw new Error('No such account.');
+  const next = withAgentAccount(current.agentClaudeAccount, agentId, id);
+  const out: HarnessConfig = { ...current, agentClaudeAccount: next };
+  if (Object.keys(next).length === 0) delete out.agentClaudeAccount;
   return saved(out);
 }
 

@@ -2447,5 +2447,22 @@
     "unsafeSegment": "o caminho codifica um separador ou ..",
     "loading": "carregando",
     "decodeFailed": "não foi possível decodificar"
+  },
+  "claudeAccounts": {
+    "label": "Conta do Claude",
+    "default": "Conta padrão",
+    "defaultTitle": "A conta com a qual a CLI claude está conectada neste computador",
+    "new": "+ Nova conta",
+    "namePlaceholder": "Nome, por exemplo Trabalho",
+    "create": "Criar",
+    "cancel": "Cancelar",
+    "createFailed": "Não foi possível criar a conta.",
+    "signedIn": "conectado",
+    "signedInPlan": "conectado, {{plan}}",
+    "signedOut": "desconectado",
+    "other": "conectado de outra forma",
+    "note": "Cada conta mantém o próprio login em uma pasta gerenciada pelo app. Agentes de contas diferentes são separados em identidade e cobrança, não no que podem acessar neste computador. Um agente em uma conta não vê suas próprias skills do Claude, o CLAUDE.md nem as configurações da conta padrão.",
+    "signedOutNote": "Esta conta ainda não está conectada. O agente mostra o login próprio do Claude ao iniciar.",
+    "otherNote": "A CLI informa um login que não é desta conta (uma chave exportada ou outra pasta de configuração). O agente não iniciará até que isso seja removido."
   }
 }
