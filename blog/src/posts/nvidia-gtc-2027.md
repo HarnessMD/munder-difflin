@@ -25,7 +25,7 @@ faq:
     a: "No. In this post the agents read public pages and draft. Registration, payment, flights, hotels and sending the email to your manager stay with you."
 ---
 
-NVIDIA GTC 2027 runs Monday 15 to Thursday 18 March in San Jose. The early bird price ends 15 January, 29 days from today. If you only want the news, the keynote stream is free and needs no registration. Checked 17 Dec 2026.
+NVIDIA GTC 2027 runs Monday 15 to Thursday 18 March in San Jose. The early bird price ends on Friday 15 January 2027. If you only want the news, the keynote stream is free and needs no registration. Checked 17 Dec 2026.
 
 Use the budget below, or hand the legwork to [Munder Difflin](https://harnessmd.com/download?src=nvidia-gtc-2027&cta=intro), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.
 
