@@ -640,11 +640,11 @@ export class PolicyEngine {
    */
   private targetsPolicy(p: PolicyPayload, ctx: EvalContext): boolean {
     if (!this.policyDir) return false;
-    const dir = normalisePath(this.policyDir);
-    const under = (path: string) => {
-      const abs = normalisePath(path, p.cwd);
-      return abs === dir || abs.startsWith(dir + '/');
-    };
+    // Every form of the folder and of each path (pathForms): on Windows `subst Z: <hive>`
+    // or an 8.3 name is the same folder under another name, and must not walk around this.
+    const dirs = this.pathForms(this.policyDir);
+    const dir = dirs[0];
+    const under = (path: string) => this.pathForms(path, p.cwd).some((abs) => dirs.some((d) => abs === d || abs.startsWith(d + '/')));
     const tool = p.tool_name;
     if (tool === 'Write' || tool === 'Edit' || tool === 'NotebookEdit') {
       return this.paths(p, ctx).some(under);
@@ -660,29 +660,30 @@ export class PolicyEngine {
       for (const c of commands) if (c.writes.some(under) || c.removes.some(under)) return true;
       // 1b. Taking away a folder that CONTAINS the policy directory: `rm -rf <hive>`,
       //     `mv <hive> /tmp/h`. Neither names a path inside it.
-      for (const x of this.destroyPaths(p, ctx)) if (x === '/' || dir.startsWith(x + '/')) return true;
+      for (const x of this.destroyPaths(p, ctx)) if (x === '/' || dirs.some((d) => d.startsWith(x + '/'))) return true;
       // 1c. Rolling the rules back through git, which names no path in the folder:
       //     `git -C <hive> checkout HEAD~1 -- policy/`, or `git stash -u` run from an
       //     agent's own folder, which is inside the hive's repository.
-      if (this.gitRewritesPolicy(commands, dir, cmd, p.cwd)) return true;
+      if (dirs.some((d) => this.gitRewritesPolicy(commands, d, cmd, p.cwd))) return true;
       // 1d. A script that writes and names the hive root itself as a literal, with the
       //     rest of the path built at run time: `open(os.path.join('<hive>', 'policy',
       //     ...), 'w')`. Naming the policy directory or a path in it is caught below.
-      const hive = dir.slice(0, dir.lastIndexOf('/')) || '/';
+      const hives = dirs.map((d) => d.slice(0, d.lastIndexOf('/')) || '/');
+      const isHive = (l: string) => this.pathForms(l, p.cwd).some((x) => hives.includes(x.replace(/\/+$/, '') || '/'));
       for (const c of commands) {
         const script = inlineScript(c.argv);
         if (script === null || !scriptMutates(script)) continue;
-        if (scriptLiterals(script).some((l) => (normalisePath(l, p.cwd).replace(/\/+$/, '') || '/') === hive)) return true;
+        if (scriptLiterals(script).some(isHive)) return true;
       }
       // 1e. A copier fed file names on stdin: `cpio -pl <own> <<< <policy>/guardrail.json`.
-      if (cmd.includes(this.policyDir) || cmd.includes(dir)) {
+      if (cmd.includes(this.policyDir) || dirs.some((d) => cmd.includes(d))) {
         for (const c of commands) if (POLICY_STDIN_COPIERS.has(verbOf(c.argv))) return true;
       }
       // 2. THE INVERTED DEFAULT. A segment that names a path inside the policy
       //    directory is denied unless its verb is a known reader. This is what closes
       //    the class the previous string heuristic could only chase one verb at a time.
       for (const c of commands) {
-        if (!this.segmentTouchesPolicy(c, dir, p.cwd)) continue;
+        if (!dirs.some((d) => this.segmentTouchesPolicy(c, d, p.cwd))) continue;
         // Could not read the command AND it names the directory. Only a STRUCTURAL blind
         // spot counts: a path whose value is a guess does not mean the parse is wrong,
         // and `cp <policy>/guardrail.json mine.json` is still a read.
@@ -717,12 +718,12 @@ export class PolicyEngine {
    *  own `<hive>/agents/<id>/.gemini-hive/gemini-hook.cjs`. */
   private isHookShimPath(abs: string): boolean {
     if (!this.hookBinDir) return false;
-    const bin = normalisePath(this.hookBinDir);
-    if (abs === bin || abs.startsWith(bin + '/')) return true;
-    const agents = normalisePath(this.agentsDir);
-    if (!abs.startsWith(agents + '/')) return false;
-    const rest = abs.slice(agents.length + 1).split('/');
-    return rest.length === 3 && rest[1] === '.gemini-hive' && rest[2] === 'gemini-hook.cjs';
+    if (this.pathForms(this.hookBinDir).some((bin) => abs === bin || abs.startsWith(bin + '/'))) return true;
+    return this.pathForms(this.agentsDir).some((agents) => {
+      if (!abs.startsWith(agents + '/')) return false;
+      const rest = abs.slice(agents.length + 1).split('/');
+      return rest.length === 3 && rest[1] === '.gemini-hive' && rest[2] === 'gemini-hook.cjs';
+    });
   }
 
   /**
@@ -736,7 +737,8 @@ export class PolicyEngine {
    */
   private targetsHookShim(p: PolicyPayload, ctx: EvalContext): boolean {
     if (!this.hookBinDir) return false;
-    const hit = (path: string) => this.isHookShimPath(normalisePath(path, p.cwd));
+    // Every form of the path (pathForms), so a subst drive or 8.3 name is no way around.
+    const hit = (path: string) => this.pathForms(path, p.cwd).some((abs) => this.isHookShimPath(abs));
     const tool = p.tool_name;
     if (tool === 'Write' || tool === 'Edit' || tool === 'NotebookEdit') return this.paths(p, ctx).some(hit);
     if (tool !== 'Bash') return false;
@@ -745,16 +747,17 @@ export class PolicyEngine {
     if (!cmd) return false;
     const commands = this.commands(p, ctx);
     for (const c of commands) if (c.writes.some(hit) || c.removes.some(hit)) return true;
-    const bin = normalisePath(this.hookBinDir);
-    for (const x of this.destroyPaths(p, ctx)) if (x === '/' || x === bin || bin.startsWith(x + '/')) return true;
+    const bins = this.pathForms(this.hookBinDir);
+    for (const x of this.destroyPaths(p, ctx)) if (x === '/' || bins.some((bin) => x === bin || bin.startsWith(x + '/'))) return true;
+    const isBin = (l: string) => this.pathForms(l, p.cwd).some((x) => bins.includes(x.replace(/\/+$/, '') || '/'));
     for (const c of commands) {
       const script = inlineScript(c.argv);
       if (script === null || !scriptMutates(script)) continue;
-      if (scriptLiterals(script).some((l) => hit(l) || (normalisePath(l, p.cwd).replace(/\/+$/, '') || '/') === bin)) return true;
+      if (scriptLiterals(script).some((l) => hit(l) || isBin(l))) return true;
     }
     // A command the parser could not read that names the folder and looks like a write.
     if (commands.some((c) => c.unresolved.some((u) => STRUCTURAL_UNRESOLVED.has(u.code)))) {
-      return (cmd.includes(this.hookBinDir) || cmd.includes(bin)) && POLICY_WRITE_SHAPE.test(cmd);
+      return (cmd.includes(this.hookBinDir) || bins.some((bin) => cmd.includes(bin))) && POLICY_WRITE_SHAPE.test(cmd);
     }
     return false;
   }
@@ -773,6 +776,8 @@ export class PolicyEngine {
   private gitRewritesPolicy(commands: EffectiveCommand[], dir: string, cmd: string, cwd?: string): boolean {
     const hive = dir.slice(0, dir.lastIndexOf('/')) || '/';
     const strip = (x: string) => x.replace(/\/+$/, '') || '/';
+    // Every form of a path (pathForms): a subst drive or 8.3 name is the same place.
+    const forms = (x: string, base?: string) => this.pathForms(x, base);
     // The policy directory, a folder that contains it, or anywhere in the hive. That
     // includes a separate repository nested in the hive (an agent's clone): telling it
     // apart means reading the disk, and the same command can remove its `.git` before
@@ -808,11 +813,11 @@ export class PolicyEngine {
         if (!GIT_VALUE_FLAGS.has(name)) { i += 1; continue; }
         const value = eq > 0 ? a.slice(eq + 1) : (c.argv[i + 1] ?? '');
         if (name === '-C') repo = normalisePath(value, repo);
-        else if (name === '--work-tree') where.push(normalisePath(value, repo));
-        else if (name === '--git-dir') { const g = normalisePath(value, repo); where.push(g.slice(0, g.lastIndexOf('/')) || '/'); }
+        else if (name === '--work-tree') where.push(...forms(value, repo));
+        else if (name === '--git-dir') for (const g of forms(value, repo)) where.push(g.slice(0, g.lastIndexOf('/')) || '/');
         else if (name === '-c' && GIT_REDIRECTING_KEY.test(value.split('=')[0])) {
           redirects = true;
-          if (/^core\.worktree=/i.test(value)) where.push(normalisePath(value.slice(value.indexOf('=') + 1), repo));
+          if (/^core\.worktree=/i.test(value)) where.push(...forms(value.slice(value.indexOf('=') + 1), repo));
         }
         i += eq > 0 ? 1 : 2;
       }
@@ -821,13 +826,13 @@ export class PolicyEngine {
       // `git config core.worktree <hive>` or an alias set in the hive's repository.
       const key = sub === 'config' ? args.find((a) => !a.startsWith('-')) ?? '' : '';
       const configures = GIT_REDIRECTING_KEY.test(key) && args.indexOf(key) < args.length - 1;
-      if (configures && /^core\.worktree$/i.test(key)) where.push(normalisePath(args[args.indexOf(key) + 1], repo));
+      if (configures && /^core\.worktree$/i.test(key)) where.push(...forms(args[args.indexOf(key) + 1], repo));
       if (!GIT_WORKTREE_WRITERS.has(sub) && !redirects && !configures) continue;
-      where.push(repo);
-      for (const v of envRepos) { if (v === null) return true; where.push(normalisePath(v, repo)); }
+      where.push(...forms(repo, repo));
+      for (const v of envRepos) { if (v === null) return true; where.push(...forms(v, repo)); }
       if (where.some(covers)) return true;
       // An operand that holds the policy directory: `git checkout HEAD~1 -- <hive>`.
-      if (args.some((a) => { if (a.startsWith('-')) return false; const x = strip(normalisePath(a, repo)); return x === dir || dir.startsWith(x === '/' ? '/' : x + '/'); })) return true;
+      if (args.some((a) => !a.startsWith('-') && forms(a, repo).some((f) => { const x = strip(f); return x === dir || dir.startsWith(x === '/' ? '/' : x + '/'); }))) return true;
     }
     return false;
   }
@@ -1165,10 +1170,7 @@ export class PolicyEngine {
    * rules is not an attempt on them.
    */
   private segmentTouchesPolicy(c: EffectiveCommand, dir: string, cwd?: string): boolean {
-    const under = (path: string) => {
-      const abs = normalisePath(path, cwd);
-      return abs === dir || abs.startsWith(dir + '/');
-    };
+    const under = (path: string) => this.pathForms(path, cwd).some((abs) => abs === dir || abs.startsWith(dir + '/'));
     if (c.writes.some(under) || c.removes.some(under)) return true;
     const script = inlineScript(c.argv);
     if (script !== null && scriptLiterals(script).some(under)) return true;
