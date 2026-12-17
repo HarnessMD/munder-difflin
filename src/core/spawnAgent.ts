@@ -9,7 +9,7 @@
  * is any `PtyOwner`. Config and the secret store come from main through the
  * deps.
  */
-import { chmodSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, sep, dirname } from 'node:path';
 import { homedir } from 'node:os';
 import { resolveCommand as resolveCliCommand } from '../main/shellEnv';
@@ -554,7 +554,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const bin = opts.command.trim().split(/\s+/)[0] || opts.command;
       const asked = askClaudeAuthStatus(ptyManager.commandPath(bin) ?? bin, ptyManager.childEnv(opts.env), opts.cwd);
       const status = parseIdentityStatus(await Promise.race([asked, new Promise<null>((r) => setTimeout(() => r(null), ACCOUNT_CHECK_MS))]));
-      const why = identityMismatch(status, accountDir);
+      // The folder can be gone by now: the check above awaits, and an unbind then a remove in Settings fits in that time.
+      const why = identityMismatch(status, accountDir) ?? (existsSync(accountDir) ? null : 'this agent\'s Claude account was removed');
       if (why) {
         console.warn(`[account] ${opts.hive.id}: not started: ${why}`);
         // The worktree made for this spawn goes back, as a held Codex start's does.

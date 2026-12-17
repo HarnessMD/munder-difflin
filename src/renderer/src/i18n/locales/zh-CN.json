@@ -2437,5 +2437,22 @@
   "usageNotice": {
     "telemetryOff": "它已被停止，因为它的 token 计数已关闭。请从 ~/.claude/settings.json 的 env 部分以及启动它的命令中删除 CLAUDE_CODE_ENABLE_TELEMETRY 和所有 OTEL_ 设置，然后重新启动它。如果你的组织管理你的 Claude Code 设置，请联系管理员。",
     "engineNotCounted": "在免费计划中，此引擎暂时无法启动，因为应用无法统计它的 token。Claude、Codex、Antigravity、Grok、Qwen 和 Crush 可以使用，Pro 或 Max 可解锁所有引擎。"
+  },
+  "claudeAccounts": {
+    "label": "Claude 账户",
+    "default": "默认账户",
+    "defaultTitle": "claude CLI 在这台电脑上登录的账户",
+    "new": "+ 新账户",
+    "namePlaceholder": "名称，例如工作",
+    "create": "创建",
+    "cancel": "取消",
+    "createFailed": "无法创建该账户。",
+    "signedIn": "已登录",
+    "signedInPlan": "已登录，{{plan}}",
+    "signedOut": "已退出登录",
+    "other": "以其他方式登录",
+    "note": "每个账户在应用管理的文件夹中保存自己的登录。使用不同账户的智能体在身份和计费上相互独立，但在这台电脑上能访问的内容并不独立。使用账户的智能体看不到默认账户中你自己的 Claude 技能、CLAUDE.md 或设置。",
+    "signedOutNote": "该账户尚未登录。智能体启动时会显示 Claude 自己的登录界面。",
+    "otherNote": "CLI 报告了不属于该账户的登录（导出的密钥或另一个配置文件夹）。在移除之前，智能体不会启动。"
   }
 }

@@ -11,6 +11,7 @@
  * account id). The id is checked here, at spawn, and never used as path text
  * otherwise. An invalid id refuses the spawn; it is never dropped silently.
  */
+import { randomBytes } from 'node:crypto';
 import { join, resolve, sep } from 'node:path';
 
 /** True where the disk ignores case, so two spellings of a folder are one folder. */
@@ -157,4 +158,101 @@ export function accountIdFromRows(rows: Record<string, string> | undefined, agen
   if (!rows || !Object.hasOwn(rows, agentId)) return null;
   const id = rows[agentId];
   return isAccountId(id) ? id : null;
+}
+
+/* ─── the account registry and an agent's row (config.claudeAccounts, agentClaudeAccount) ─────
+ * The registry names the accounts the person made (id to a label). The id is the
+ * folder name and is the only thing used as path text. The label is free text for
+ * people: it is cleaned here, never logged, and never sent to an agent. Every
+ * function returns a new object and reads keys with Object.hasOwn, so an agent or
+ * account called `constructor` or `__proto__` is a name like any other.
+ */
+export interface ClaudeAccountEntry { label: string }
+export type ClaudeAccountRegistry = Record<string, ClaudeAccountEntry>;
+
+export const ACCOUNT_LABEL_MAX = 64;
+/** An agent id as the hive makes them (and the history reader accepts them). */
+export const AGENT_ID_RE = /^[A-Za-z0-9_.-]{1,128}$/;
+/** Control characters, zero width and direction marks: nothing a person types as a name, all of them a way to spoof one. */
+const LABEL_INVISIBLE_RE = /[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g;
+
+/** One line of at most 64 characters, or null when nothing is left. */
+export function cleanAccountLabel(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const one = raw.replace(LABEL_INVISIBLE_RE, ' ').replace(/\s+/g, ' ').trim();
+  const cut = Array.from(one).slice(0, ACCOUNT_LABEL_MAX).join('').trim();
+  return cut || null;
+}
+
+const sameLabel = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+/** The registry as stored: only entries with a valid id and a label that is clean. A damaged file never reaches a path. */
+export function sanitizeAccountRegistry(raw: unknown): ClaudeAccountRegistry {
+  const out: [string, ClaudeAccountEntry][] = [];
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
+      const label = cleanAccountLabel((v as { label?: unknown } | null)?.label);
+      if (isAccountId(id) && label) out.push([id, { label }]);
+    }
+  }
+  return Object.fromEntries(out);
+}
+
+/** A new id: random, never made from the label. The id is the folder name and so is in every path an agent sees; a label is a person's own words (a client, a colleague) and stays out of it. Unique against `taken` (the registry and the folders on disk, lowercase). */
+export function newAccountId(taken: ReadonlySet<string>, random: () => string = () => randomBytes(4).toString('hex')): string {
+  for (let n = 0; n < 100; n++) {
+    const id = `acct-${random()}`;
+    if (isAccountId(id) && !taken.has(id)) return id;
+  }
+  throw new Error('no free account id');
+}
+
+export function withAccountAdded(reg: ClaudeAccountRegistry | undefined, id: string, label: unknown): ClaudeAccountRegistry {
+  const clean = cleanAccountLabel(label);
+  if (!clean) throw new Error('The account needs a name.');
+  if (!isAccountId(id)) throw new Error('invalid account id');
+  const cur = sanitizeAccountRegistry(reg);
+  if (Object.hasOwn(cur, id)) throw new Error('That account already exists.');
+  if (Object.values(cur).some((e) => sameLabel(e.label, clean))) throw new Error('Another account has that name.');
+  return Object.fromEntries([...Object.entries(cur), [id, { label: clean }]]);
+}
+
+export function withAccountRenamed(reg: ClaudeAccountRegistry | undefined, id: unknown, label: unknown): ClaudeAccountRegistry {
+  const clean = cleanAccountLabel(label);
+  if (!clean) throw new Error('The account needs a name.');
+  const cur = sanitizeAccountRegistry(reg);
+  if (!isAccountId(id) || !Object.hasOwn(cur, id)) throw new Error('No such account.');
+  if (Object.entries(cur).some(([k, e]) => k !== id && sameLabel(e.label, clean))) throw new Error('Another account has that name.');
+  return Object.fromEntries(Object.entries(cur).map(([k, e]) => [k, k === id ? { label: clean } : e]));
+}
+
+export function withAccountRemoved(reg: ClaudeAccountRegistry | undefined, id: unknown): ClaudeAccountRegistry {
+  const cur = sanitizeAccountRegistry(reg);
+  if (!isAccountId(id) || !Object.hasOwn(cur, id)) throw new Error('No such account.');
+  return Object.fromEntries(Object.entries(cur).filter(([k]) => k !== id));
+}
+
+/** The agents whose row names `id`. */
+export function agentsUsingAccount(rows: Record<string, string> | undefined, id: string): string[] {
+  return Object.entries(rows ?? {}).filter(([, v]) => v === id).map(([k]) => k);
+}
+
+/** `rows` with `agentId` bound to `id`, or with its row removed for null. */
+export function withAgentAccount(rows: Record<string, string> | undefined, agentId: unknown, id: string | null): Record<string, string> {
+  if (typeof agentId !== 'string' || !AGENT_ID_RE.test(agentId)) throw new Error('invalid agent id');
+  if (id !== null && !isAccountId(id)) throw new Error('invalid account id');
+  const rest = Object.entries(rows ?? {}).filter(([k]) => k !== agentId);
+  return Object.fromEntries(id === null ? rest : [...rest, [agentId, id]]);
+}
+
+/** What the Accounts list shows for an account: signed in with its own login, signed out, signed in some other way (an exported key, another config directory), or not known. Never a name or an address. */
+export type AccountSignIn = 'signed-in' | 'signed-out' | 'other' | 'unknown';
+export interface AccountStatus { state: AccountSignIn; plan: string | null }
+
+/** `claude auth status` asked with the account's own environment, read into what the list shows. */
+export function accountSignIn(s: IdentityStatus | null, dir: string, plan: string | null, platform: NodeJS.Platform = process.platform): AccountStatus {
+  if (!s) return { state: 'unknown', plan: null };
+  if (!s.loggedIn) return { state: 'signed-out', plan: null };
+  if (identityMismatch(s, dir, platform)) return { state: 'other', plan: null };
+  return { state: 'signed-in', plan };
 }

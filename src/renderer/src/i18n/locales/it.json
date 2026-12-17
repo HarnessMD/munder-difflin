@@ -2437,5 +2437,22 @@
   "usageNotice": {
     "telemetryOff": "È stato fermato perché il suo conteggio dei token è disattivato. Rimuovi CLAUDE_CODE_ENABLE_TELEMETRY e ogni impostazione OTEL_ dal blocco env di ~/.claude/settings.json e dal comando che lo avvia, poi avvialo di nuovo. Se la tua organizzazione gestisce le tue impostazioni di Claude Code, chiedi al tuo amministratore.",
     "engineNotCounted": "Con il piano gratuito questo motore non può ancora avviarsi, perché l'app non può contare i suoi token. Claude, Codex, Antigravity, Grok, Qwen e Crush funzionano, e Pro o Max sblocca tutti i motori."
+  },
+  "claudeAccounts": {
+    "label": "Account Claude",
+    "default": "Account predefinito",
+    "defaultTitle": "L'account con cui la CLI claude è connessa su questo computer",
+    "new": "+ Nuovo account",
+    "namePlaceholder": "Nome, per esempio Lavoro",
+    "create": "Crea",
+    "cancel": "Annulla",
+    "createFailed": "Non è stato possibile creare l'account.",
+    "signedIn": "connesso",
+    "signedInPlan": "connesso, {{plan}}",
+    "signedOut": "non connesso",
+    "other": "connesso in altro modo",
+    "note": "Ogni account mantiene il proprio accesso in una cartella gestita dall'app. Gli agenti di account diversi sono separati per identità e fatturazione, non per ciò che possono raggiungere su questo computer. Un agente con un account non vede le tue skill Claude, CLAUDE.md o le impostazioni dell'account predefinito.",
+    "signedOutNote": "Questo account non è ancora connesso. L'agente mostra l'accesso proprio di Claude all'avvio.",
+    "otherNote": "La CLI segnala un accesso che non è di questo account (una chiave esportata o un'altra cartella di configurazione). L'agente non partirà finché non viene rimosso."
   }
 }
