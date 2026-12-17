@@ -47,7 +47,7 @@
 import { existsSync, appendFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { effectiveCommands, realAbsolute, type EffectiveCommand, type Unresolved } from './shell';
+import { effectiveCommands, realAbsolute, realForms, type EffectiveCommand, type Unresolved } from './shell';
 import { GUARDRAIL_FILE, MATCHERS, readGuardrail, toEngineRules } from './guardrail';
 
 /** Where a rule's path matcher reads its subject from, per tool. */
@@ -225,6 +225,14 @@ export function normalisePath(p: string, cwd?: string): string {
 }
 
 /**
+ * normalisePath's form first, then any other form the same file has: on Windows a
+ * subst or mapped drive, or an 8.3 short name, is one file under two names (realForms).
+ */
+export function normalisePathForms(p: string, cwd?: string): string[] {
+  return realForms(p, cwd ?? process.cwd());
+}
+
+/**
  * Substitute the one supported interpolation, `${AGENT_ID}`.
  *
  * Returns null when the glob needs an agent id and the payload has none. That
@@ -258,6 +266,10 @@ export class PolicyEngine {
   private lastStatsFlush = Date.now();
   /** Blind-spot rows written in the current stats interval. */
   private unresolvedLogged = 0;
+
+  /** Every form of a path a rule is judged against. A field only so a test can play
+   *  a Windows disk (a subst drive) on any machine. */
+  pathForms: (p: string, cwd?: string) => string[] = normalisePathForms;
 
   constructor(
     hiveRoot: string | null,
@@ -453,7 +465,7 @@ export class PolicyEngine {
     for (const c of this.commands(p, ctx)) {
       const verb = (c.argv[0] ?? '').split('/').pop() ?? '';
       const targets = [...c.removes, ...(DESTROY_VERBS.has(verb) ? c.verbWrites : [])];
-      for (const t of targets) out.push(normalisePath(t, p.cwd).replace(/\/+$/, '') || '/');
+      for (const t of targets) for (const f of this.pathForms(t, p.cwd)) out.push(f.replace(/\/+$/, '') || '/');
     }
     return out;
   }
@@ -583,7 +595,9 @@ export class PolicyEngine {
     }
 
     if (m.path_glob !== undefined || m.path_not_glob !== undefined) {
-      const paths = this.paths(p, ctx).map((x) => normalisePath(x, p.cwd));
+      // Each path in every form it has (normalisePathForms): a rule matches if any
+      // form does, so `subst Z: C:\secret` cannot write C:/secret as Z:/.
+      const paths = this.paths(p, ctx).map((x) => this.pathForms(x, p.cwd));
       if (!paths.length) return null;
 
       // Judged PER PATH, not per payload. With one path field the two are the
@@ -598,7 +612,8 @@ export class PolicyEngine {
         if (pattern === null) return null;
         negative = globToRegExp(pattern);
       }
-      const eligible = negative ? paths.filter((x) => !negative!.test(x)) : paths;
+      // A path is exempt only when every form of it is: the stricter reading wins.
+      const eligible = negative ? paths.filter((forms) => !forms.every((x) => negative!.test(x))) : paths;
       if (!eligible.length) return null;
 
       if (m.path_glob !== undefined) {
@@ -608,8 +623,8 @@ export class PolicyEngine {
         // A removal of a directory that CONTAINS matching paths counts too: `rm -rf
         // hive/agents` names no path inside any agent folder and empties all of them.
         const destroyed = new Set(this.destroyPaths(p, ctx));
-        const hit = eligible.some((x) => re.test(x)
-          || (destroyed.has(x) && globContains(x, pattern, negative)));
+        const hit = eligible.some((forms) => forms.some((x) => re.test(x)
+          || (destroyed.has(x) && globContains(x, pattern, negative))));
         if (!hit) return null;
         matchedOn = 'path_glob';
       }

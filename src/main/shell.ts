@@ -564,6 +564,15 @@ export function realAbsolute(p: string, cwd: string): string {
 }
 
 /**
+ * Every form a rule has to see this path in: realAbsolute's, and on Windows also the
+ * place it really is when that differs by more than case (a subst or mapped drive,
+ * an 8.3 short name). A rule matches a path when it matches any of its forms.
+ */
+export function realForms(p: string, cwd: string): string[] {
+  return absoluteFormsWith(process.platform === 'win32' ? win32 : posix, p, cwd);
+}
+
+/**
  * realAbsolute under one platform's path rules, named so the Windows forms can be
  * tested on any machine. The part of the path that exists takes the case it has on
  * disk; a part that does not exist yet keeps the case it was written in. On Windows the result is `C:/a/b`: forward slashes, and the
@@ -571,40 +580,72 @@ export function realAbsolute(p: string, cwd: string): string {
  * path `/c/a` is the C: drive there, not a folder called `c` on the current drive.
  */
 export function absoluteWith(api: typeof posix, p: string, cwd: string): string {
+  return absoluteFormsWith(api, p, cwd)[0];
+}
+
+/**
+ * absoluteWith's path first, then, on Windows, where it really is when that differs by
+ * more than case. `disk` is a parameter only so a test can play a Windows disk.
+ */
+export function absoluteFormsWith(api: typeof posix, p: string, cwd: string, disk?: (p: string) => string[]): string[] {
   const windows = api.sep === '\\';
+  const real = disk ?? ((q: string) => onDisk(q, windows));
   if (windows) { p = gitBashDrive(p); cwd = gitBashDrive(cwd); }
   const trailing = /[/\\]$/.test(p);
-  let abs = api.isAbsolute(p) ? api.resolve(p) : api.resolve(cwd, p);
+  const abs = api.isAbsolute(p) ? api.resolve(p) : api.resolve(cwd, p);
   const parts: string[] = [];
   let probe = abs;
+  let found: string[] | null = null;
   for (let i = 0; i < 64; i++) {
     // .native, not the JS walk: on a disk that ignores case (APFS, NTFS by default) it
     // returns the case on disk, so `/USERS/me/.SSH/k` is judged as `/Users/me/.ssh/k`.
-    try { probe = onDisk(probe, windows); break; } catch { /* does not exist yet */ }
+    try { found = real(probe); break; } catch { /* does not exist yet */ }
     const parent = api.dirname(probe);
     if (parent === probe) break;
     parts.unshift(api.basename(probe));
     probe = parent;
   }
-  abs = parts.length ? api.resolve(probe, ...parts) : probe;
-  const fwd = windows ? abs.replace(/\\/g, '/').replace(/^[a-z]:/, (d) => d.toUpperCase()) : abs;
-  return trailing && !fwd.endsWith('/') ? fwd + '/' : fwd;
+  const out: string[] = [];
+  for (const base of found ?? [probe]) {
+    const full = parts.length ? api.resolve(base, ...parts) : base;
+    let fwd = windows ? full.replace(/\\/g, '/').replace(/^[a-z]:/, (d) => d.toUpperCase()) : full;
+    if (trailing && !fwd.endsWith('/')) fwd += '/';
+    if (!out.includes(fwd)) out.push(fwd);
+  }
+  return out;
 }
 
-/** An existing path as the disk spells it. Throws when it does not exist. */
-function onDisk(p: string, windows: boolean): string {
+/** An existing path as the disk spells it, in every form a rule must see (see
+ *  windowsForms). Throws when it does not exist. */
+function onDisk(p: string, windows: boolean): string[] {
   const native = realpathSync.native(p);
-  return windows ? windowsReal(realpathSync(p), native) : native;
+  return windows ? windowsForms(realpathSync(p), native) : [native];
 }
 
 /**
- * On Windows, .native also turns a subst or mapped drive into its target (`Z:\x` into
- * `C:\real\x` or `\\server\share\x`), which a rule written against `Z:/` never matches.
- * So its answer is taken only when it is the JS walk's answer in another case: the case
- * fix, and nothing more. The JS walk leaves drive letters as they are.
+ * On Windows, .native turns a subst or mapped drive into its target (`Z:\x` into
+ * `C:\real\x` or `\\server\share\x`) and an 8.3 short name into the long one
+ * (`C:\PROGRA~1` into `C:\Program Files`). The JS walk does neither. When the two
+ * differ only in case, .native's answer is the one path, in the case on disk. When they
+ * differ by more, both are kept: the path as typed, so a rule written against `Z:/`
+ * matches, and the real target, so a rule on `C:/real/**` or `C:/Program Files/**` is
+ * not walked around through an alias. The typed form takes the case on disk for the
+ * trailing names the two share, so `Z:/.ssh` reads `Z:/.SSH` when that is the folder.
  */
+export function windowsForms(js: string, native: string): string[] {
+  if (js.toLowerCase() === native.toLowerCase()) return [native];
+  const a = js.split('\\');
+  const b = native.split('\\');
+  for (let i = a.length - 1, j = b.length - 1; i > 0 && j >= 0; i--, j--) {
+    if (a[i].toLowerCase() !== b[j].toLowerCase()) break;
+    a[i] = b[j];
+  }
+  return [a.join('\\'), native];
+}
+
+/** The path a rule reads first: windowsForms' typed form. */
 export function windowsReal(js: string, native: string): string {
-  return js.toLowerCase() === native.toLowerCase() ? native : js;
+  return windowsForms(js, native)[0];
 }
 
 /** Git Bash (MSYS) writes the C: drive as `/c/`: `/c/work/x` is `C:/work/x`. */

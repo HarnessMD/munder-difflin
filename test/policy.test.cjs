@@ -1011,3 +1011,60 @@ test('G2. on Windows the on-disk case is taken, but a subst or mapped drive keep
   assert.equal(windowsReal('Z:\\work\\docs', '\\\\server\\share\\work\\docs'), 'Z:\\work\\docs', 'a mapped drive keeps Z:');
   assert.ok(globToRegExp('Z:/work/**').test(winAbs(windowsReal('Z:\\work\\docs\\a.md', '\\\\server\\share\\work\\docs\\a.md'))));
 });
+
+// --- HsienW on #893 (Windows 11): a subst drive and an 8.3 short name ---------------
+// `subst Z: C:\secret` needs no admin, so a rule on C:/secret/** has to see a write
+// through Z:, and `C:/Program Files/**` has to see C:/PROGRA~1. A path is kept in both
+// forms, as typed and as its real target, and a rule matches if either does. These
+// play a Windows disk on any machine: Z: is C:\secret, PROGRA~1 is Program Files.
+
+const { windowsForms, absoluteFormsWith } = loadTs('src/main/shell.ts');
+const WIN_DISK = ['C:\\', 'C:\\work', 'C:\\secret', 'C:\\secret\\docs', 'C:\\secret\\.SSH', 'C:\\Program Files'];
+function fakeWinDisk(q) {
+  const native = q.replace(/^z:\\?/i, 'C:\\secret\\').replace(/\\PROGRA~1(?=\\|$)/i, '\\Program Files').replace(/(.)\\$/, '$1');
+  const hit = WIN_DISK.find((d) => d.toLowerCase() === native.toLowerCase());
+  if (!hit) throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
+  // The JS walk resolves neither a drive alias nor a short name, and keeps the case typed.
+  return windowsForms(q, hit);
+}
+const winForms = (p, cwd = 'C:\\work') => absoluteFormsWith(path.win32, p, cwd, fakeWinDisk);
+function winEngine(rules) {
+  const { e } = engine(rules);
+  e.pathForms = (p, cwd) => winForms(p, cwd ?? 'C:\\work');
+  return e;
+}
+
+test('S1. windowsForms: case only is one path; an alias or a short name is two', () => {
+  assert.deepEqual(windowsForms('C:\\Users\\ME\\.SSH\\k', 'C:\\Users\\me\\.ssh\\k'), ['C:\\Users\\me\\.ssh\\k']);
+  assert.deepEqual(windowsForms('Z:\\docs\\a.md', 'C:\\secret\\docs\\a.md'), ['Z:\\docs\\a.md', 'C:\\secret\\docs\\a.md']);
+  assert.deepEqual(windowsForms('Z:\\.ssh\\k', 'C:\\secret\\.SSH\\k'), ['Z:\\.SSH\\k', 'C:\\secret\\.SSH\\k'], 'the typed form takes the case on disk');
+  assert.deepEqual(windowsForms('C:\\PROGRA~1\\x.txt', 'C:\\Program Files\\x.txt'), ['C:\\PROGRA~1\\x.txt', 'C:\\Program Files\\x.txt']);
+  assert.deepEqual(windowsForms('Z:\\work', '\\\\server\\share\\work'), ['Z:\\work', '\\\\server\\share\\work'], 'a mapped drive');
+});
+
+test('S2. the parser keeps both forms of a path through a subst drive or a short name', () => {
+  assert.deepEqual(winForms('Z:\\docs\\a.md'), ['Z:/docs/a.md', 'C:/secret/docs/a.md']);
+  assert.deepEqual(winForms('z:/.ssh/k'), ['Z:/.SSH/k', 'C:/secret/.SSH/k']);
+  assert.deepEqual(winForms('C:\\PROGRA~1\\x.txt'), ['C:/PROGRA~1/x.txt', 'C:/Program Files/x.txt']);
+  assert.deepEqual(winForms('C:\\work\\a.md'), ['C:/work/a.md'], 'no alias: one form, as before');
+  assert.deepEqual(winForms('Z:\\docs\\'), ['Z:/docs/', 'C:/secret/docs/'], 'a trailing separator on both');
+});
+
+test('S3. a rule matches a subst or short-name path in either form', () => {
+  const write = (p) => pre('Write', { file_path: p });
+  const cases = [
+    ['C:/secret/**', 'Z:\\docs\\a.md', 'a rule on the real path catches the write through Z:'],
+    ['Z:/docs/**', 'Z:\\docs\\a.md', 'a Z: rule still matches'],
+    ['Z:/docs/**', 'z:\\Docs\\new.md', 'a new file, in another case'],
+    ['**/.SSH/**', 'Z:\\.ssh\\k', 'the case on disk through Z:'],
+    ['C:/Program Files/**', 'C:\\PROGRA~1\\x.txt', 'an 8.3 short name'],
+  ];
+  for (const [glob, p, why] of cases) {
+    assert.equal(winEngine([DOCS(glob)]).evaluate(write(p)).ruleId, 'docs', `${why}: ${glob} vs ${p}`);
+  }
+  assert.equal(winEngine([DOCS('C:/secret/**')]).evaluate(write('C:\\work\\a.md')).ruleId, undefined, 'a path elsewhere does not match');
+  // An exemption covers a path only when every form of it is exempt: an alias must not
+  // turn a protected write into an exempt one.
+  const guarded = { ...DOCS('C:/**'), match: { tool: 'Write', path_glob: 'C:/**', path_not_glob: 'Z:/**' } };
+  assert.equal(winEngine([guarded]).evaluate(write('Z:\\docs\\a.md')).ruleId, 'docs');
+});
