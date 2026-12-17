@@ -4,9 +4,17 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-16T00:00:00.000Z</updated>
+  <updated>2026-12-17T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>NVIDIA GTC 2027: Go or Watch Free, Planned With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/nvidia-gtc-2027/" />
+    <id>https://munderdiffl.in/blog/nvidia-gtc-2027/</id>
+    <published>2026-12-17T00:00:00.000Z</published>
+    <updated>2026-12-17T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>NVIDIA GTC 2027 runs 15 to 18 Mar in San Jose. Early bird passes end 15 Jan. Pass prices, a sample trip budget, the free keynote and an agent team.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-16/" />
@@ -478,13 +486,5 @@
     <published>2026-12-04T00:00:00.000Z</published>
     <updated>2026-12-04T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Adobe Scan straightens a tilted or curved page as you scan it. The steps, what Adobe lists as free, what needs Premium and where your scans are saved.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 4 Dec 2026: Qwen4-35B-A3B and Gemini 4 Live</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-04/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-04/</id>
-    <published>2026-12-04T00:00:00.000Z</published>
-    <updated>2026-12-04T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 2 to 4 Dec 2026, each with its source and date.</summary>
   </entry>
 </feed>
