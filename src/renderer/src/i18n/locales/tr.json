@@ -2453,6 +2453,23 @@
     "other": "başka bir yolla oturum açık",
     "note": "Her hesap kendi oturumunu uygulamanın yönettiği bir klasörde tutar. Farklı hesaplardaki ajanlar kimlik ve faturalandırmada ayrıdır; bu bilgisayarda erişebildikleri şeylerde değil. Bir hesaptaki ajan, varsayılan hesabın kendi Claude skills, CLAUDE.md veya ayarlarınızı görmez.",
     "signedOutNote": "Bu hesapta henüz oturum açılmadı. Ajan başlarken Claude'un kendi oturum açma ekranını gösterir.",
-    "otherNote": "CLI, bu hesaba ait olmayan bir oturum bildiriyor (dışa aktarılmış bir anahtar veya başka bir yapılandırma klasörü). Bu kaldırılana kadar ajan başlamaz."
+    "otherNote": "CLI, bu hesaba ait olmayan bir oturum bildiriyor (dışa aktarılmış bir anahtar veya başka bir yapılandırma klasörü). Bu kaldırılana kadar ajan başlamaz.",
+    "unknown": "bilinmiyor",
+    "removed": "(kaldırılmış hesap)",
+    "heading": "Claude hesapları",
+    "settingsIntro": "Her hesap, claude CLI'ın kendi oturumunu tuttuğu, uygulamaya ait bir klasördür. Farklı hesaplardaki ajanlar kimlik ve faturalandırmada ayrıdır; bu bilgisayarda erişebildikleri şeylerde değil. Hesapsız bir ajan, burada claude CLI'a oturum açmış kişi olarak çalışır.",
+    "none": "Henüz hesap yok. Bir tane ekleyin, sonra bir ajan için seçin.",
+    "usedBy": "{{agents}} kullanıyor",
+    "rename": "Yeniden adlandır",
+    "remove": "Kaldır",
+    "save": "Kaydet",
+    "add": "Hesap ekle",
+    "refresh": "Oturumu denetle",
+    "removeConfirm": "“{{name}}” hesabı kaldırılsın mı? Oturumu ve Claude'un klasöründe tuttuğu oturumlar silinir, geri getirilemez. (macOS'ta CLI'ın Keychain kaydı kalır.)",
+    "switchConfirm": "{{name}} ajanının hesabı değiştirilsin mi? Yeni bir oturumda yeniden başlar: önceki oturumları şu anki hesabında kalır.",
+    "switchNote": "Yeni bir oturumda yeniden başlar.",
+    "limitsTitle": "Plan sınırları, bu hesabın ajanlarının en son bildirdiği haliyle",
+    "unbind": "Varsayılan hesabı kullan",
+    "unbindTitle": "Bu ajanı hesaptan çıkarır. Ajanın bir sonraki başlatılışında geçerli olur."
   }
 }

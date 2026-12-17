@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PixelPanel } from './PixelPanel';
 import { PixelBadge } from './PixelBadge';
 import { PixelButton } from './PixelButton';
+import { AgentAccountRow } from './AgentAccountRow';
 import { SpritePortrait } from './SpritePortrait';
 import { PtyTerminalView } from './PtyTerminalView';
 import { MessageQueueComposer } from './MessageQueueComposer';
@@ -900,6 +901,14 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
                 </PixelButton>
               </>}
             </div>
+            )}
+            {!a.isGod && !a.isAssistant && isClaudeProvider(agentProvider) && (
+              <AgentAccountRow
+                agentId={a.id}
+                agentName={a.name}
+                disabled={restarting === a.id}
+                onSwitch={() => restartWithModel(a, plan.model, { resume: false, command: plan.command })}
+              />
             )}
             {!a.isGod && (
             <div data-floor-command={a.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

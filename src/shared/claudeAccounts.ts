@@ -256,3 +256,15 @@ export function accountSignIn(s: IdentityStatus | null, dir: string, plan: strin
   if (identityMismatch(s, dir, platform)) return { state: 'other', plan: null };
   return { state: 'signed-in', plan };
 }
+
+/** Why an existing agent cannot be given an account, or null. The orchestrator and the assistant run as the default account; only a Claude agent has one. */
+export function accountRefusalFor(agent: { isGod?: boolean; isAssistant?: boolean } | null, isClaude: boolean, unbind = false, temp = false): string | null {
+  // Taking an account off is always allowed, even for an agent the hive does not list (a start that did not finish
+  // leaves its row behind, and an account cannot be removed while a row names it).
+  if (unbind) return null;
+  if (!agent) return 'No such agent.';
+  if (temp) return 'A temporary agent runs on the account of the agent it was made for.';
+  if (agent.isGod || agent.isAssistant) return 'The orchestrator and the assistant run as the default account.';
+  if (!isClaude) return 'An account can be chosen for a Claude agent only.';
+  return null;
+}

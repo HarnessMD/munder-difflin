@@ -6,8 +6,9 @@ import { localDemandAllowed } from '../shared/localDemand';
 import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
 import { commandWithModel } from '../shared/liveModel';
 import { officePaths } from '../core/paths';
-import { accountDirForAgent, claudeEnvForNextStart } from '../core/boundAccounts';
-import { claudeAccountDir, claudeAccountEnv, isAccountId, withoutAccountKeys } from '../shared/claudeAccounts';
+import { accountDirForAgent, accountIdForAgent, claudeEnvForNextStart } from '../core/boundAccounts';
+import { isTempAgentId } from '../shared/tempAgent';
+import { accountRefusalFor, claudeAccountDir, claudeAccountEnv, isAccountId, withoutAccountKeys } from '../shared/claudeAccounts';
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, powerMonitor, powerSaveBlocker, screen, shell, Notification } from 'electron';
 import { spawn } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
@@ -939,7 +940,10 @@ hookServer.setUsageObserver(({ agentId, transcriptPath, sessionId, model }) => {
   agyUsage.schedule(agentId, sessionId, model);
 });
 // A bound agent's limits are its account's, not the default account's: its tick must not replace the one reading kept.
-hookServer.setRateLimitsObserver((agentId, raw) => { if (!accountDirForAgent(agentId)) usageLimits.noteClaudeStatus(agentId, raw); });
+hookServer.setRateLimitsObserver((agentId, raw) => {
+  const account = accountIdForAgent(agentId);
+  if (account) usageLimits.noteClaudeAccountStatus(account, raw); else usageLimits.noteClaudeStatus(agentId, raw);
+});
 // God's live roster carries them in one line; `md-limits` reads them through the broker (below).
 hive.setUsageLimits(() => usageLimits.read());
 /** 0.5.10 (founder on RC13): a hook that says the agent is at work (WORK_EVENTS) also closes a sign in sheet still
@@ -5445,6 +5449,23 @@ ipcMain.handle('claude:accounts:create', async (_evt, label: unknown) => {
   }
   return made;
 });
+// An existing agent's account (null: the default account). It applies at the agent's next start, and that
+// start is a new session: the agent's transcripts are in the folder of the account it had. A person's
+// orchestrator and assistant, and any agent that is not Claude, have no account row.
+ipcMain.handle('claude:accounts:setAgent', (_evt, agentId: unknown, accountId: unknown) => {
+  const agents = hive.registry().agents;
+  const a = typeof agentId === 'string' && Object.hasOwn(agents, agentId) ? agents[agentId] : null;
+  // Taking an account off is always allowed (an agent moved to another engine, or archived, still has its row, and
+  // an account cannot be removed while a row names it); giving one needs a Claude agent that is not the orchestrator.
+  const unbind = accountId === null || accountId === '';
+  const refusal = accountRefusalFor(a, !!a && isClaudeProvider(inferAgentProvider(undefined, a.provider)), unbind, typeof agentId === 'string' && isTempAgentId(agentId));
+  if (refusal) throw new Error(refusal);
+  return setAgentClaudeAccount(agentId, unbind ? null : accountId);
+});
+// What each account's agents last reported of their plan limits: percentages and reset times only, for the Accounts list.
+ipcMain.handle('claude:accounts:limits', () => Object.fromEntries(
+  Object.keys(readConfig().claudeAccounts ?? {}).map((id) => [id, usageLimits.readClaudeAccount(id)]).filter(([, v]) => v)
+));
 ipcMain.handle('claude:accounts:rename', (_evt, id: unknown, label: unknown) => renameClaudeAccount(id, label));
 ipcMain.handle('claude:accounts:remove', async (_evt, id: unknown) => {
   const running = agentsRunningOnAccount(String(id));
@@ -5454,6 +5475,7 @@ ipcMain.handle('claude:accounts:remove', async (_evt, id: unknown) => {
   // entry stays). If it cannot be removed the account stays in the list, so the person can try again.
   const gone = removeAccountFolder(officePaths().userData(), id);
   if (!gone.ok) throw new Error(gone.error ?? 'The account folder could not be removed.');
+  usageLimits.forgetClaudeAccount(String(id));
   return { config: removeClaudeAccount(id, running) };
 });
 ipcMain.handle('claude:accounts:status', (_evt, id: unknown, fresh: unknown) => (isAccountId(id) && Object.hasOwn(readConfig().claudeAccounts ?? {}, id) ? claudeAccountStatus.read(id, fresh === true) : { state: 'unknown', plan: null }));

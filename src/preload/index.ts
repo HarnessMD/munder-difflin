@@ -946,6 +946,12 @@ const api = {
   /** Make a Claude account (its folder and a registry entry). The id is the folder name; `label` is shown to people. */
   createClaudeAccount: (label: string): Promise<{ config: HarnessConfig; id: string }> =>
     ipcRenderer.invoke('claude:accounts:create', label),
+  /** Choose an existing Claude agent's account ('' or null: the default). Applies at its next start, which is a new session. */
+  setAgentClaudeAccount: (agentId: string, accountId: string | null): Promise<HarnessConfig> =>
+    ipcRenderer.invoke('claude:accounts:setAgent', agentId, accountId),
+  /** What each account's agents last reported of their plan limits (percent used, reset time), by account id. Accounts with no report yet are left out. */
+  claudeAccountLimits: (): Promise<Record<string, { windows: Array<{ kind: '5h' | 'weekly' | 'other'; usedPercent: number; resetsAt: number | null; name?: string }>; asOf: number }>> =>
+    ipcRenderer.invoke('claude:accounts:limits'),
   renameClaudeAccount: (id: string, label: string): Promise<HarnessConfig> =>
     ipcRenderer.invoke('claude:accounts:rename', id, label),
   /** Forget an account and delete its folder (its login and the sessions kept there). Refused while an agent uses it. */

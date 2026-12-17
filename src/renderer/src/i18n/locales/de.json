@@ -2453,6 +2453,23 @@
     "other": "auf andere Weise angemeldet",
     "note": "Jedes Konto behält seine eigene Anmeldung in einem Ordner, den die App verwaltet. Agents mit verschiedenen Konten sind in Identität und Abrechnung getrennt, nicht in dem, was sie auf diesem Computer erreichen können. Ein Agent mit Konto sieht Ihre eigenen Claude-Skills, CLAUDE.md oder Einstellungen des Standardkontos nicht.",
     "signedOutNote": "Dieses Konto ist noch nicht angemeldet. Der Agent zeigt beim Start die eigene Anmeldung von Claude.",
-    "otherNote": "Die CLI meldet eine Anmeldung, die nicht zu diesem Konto gehört (ein exportierter Schlüssel oder ein anderer Konfigurationsordner). Der Agent startet nicht, bis das entfernt ist."
+    "otherNote": "Die CLI meldet eine Anmeldung, die nicht zu diesem Konto gehört (ein exportierter Schlüssel oder ein anderer Konfigurationsordner). Der Agent startet nicht, bis das entfernt ist.",
+    "unknown": "unbekannt",
+    "removed": "(entferntes Konto)",
+    "heading": "Claude-Konten",
+    "settingsIntro": "Jedes Konto ist ein Ordner der App, in dem die claude-CLI ihre eigene Anmeldung speichert. Agents mit verschiedenen Konten sind in Identität und Abrechnung getrennt, nicht in dem, was sie auf diesem Computer erreichen können. Ein Agent ohne Konto läuft als der, mit dem die claude-CLI hier angemeldet ist.",
+    "none": "Noch keine Konten. Fügen Sie eines hinzu und wählen Sie es für einen Agent.",
+    "usedBy": "verwendet von {{agents}}",
+    "rename": "Umbenennen",
+    "remove": "Entfernen",
+    "save": "Speichern",
+    "add": "Konto hinzufügen",
+    "refresh": "Anmeldung prüfen",
+    "removeConfirm": "Das Konto „{{name}}“ entfernen? Seine Anmeldung und die Sitzungen, die Claude in seinem Ordner gespeichert hat, werden gelöscht und lassen sich nicht wiederherstellen. (Unter macOS bleibt der Keychain-Eintrag der CLI bestehen.)",
+    "switchConfirm": "Konto von {{name}} ändern? Der Agent startet in einer neuen Sitzung neu: seine früheren Sitzungen bleiben beim bisherigen Konto.",
+    "switchNote": "Startet in einer neuen Sitzung neu.",
+    "limitsTitle": "Plan-Limits, wie die Agents dieses Kontos sie zuletzt gemeldet haben",
+    "unbind": "Standardkonto verwenden",
+    "unbindTitle": "Nimmt diesen Agent vom Konto. Gilt ab dem nächsten Start des Agents."
   }
 }

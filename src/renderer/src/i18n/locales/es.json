@@ -2453,6 +2453,23 @@
     "other": "sesión iniciada de otra forma",
     "note": "Cada cuenta conserva su propio inicio de sesión en una carpeta que gestiona la aplicación. Los agentes de cuentas distintas están separados en identidad y facturación, no en lo que pueden alcanzar en este equipo. Un agente con cuenta no ve tus propias skills de Claude, CLAUDE.md ni los ajustes de la cuenta predeterminada.",
     "signedOutNote": "Esta cuenta aún no ha iniciado sesión. El agente muestra el inicio de sesión propio de Claude al arrancar.",
-    "otherNote": "La CLI indica un inicio de sesión que no es el de esta cuenta (una clave exportada u otra carpeta de configuración). El agente no arrancará hasta que se quite."
+    "otherNote": "La CLI indica un inicio de sesión que no es el de esta cuenta (una clave exportada u otra carpeta de configuración). El agente no arrancará hasta que se quite.",
+    "unknown": "desconocido",
+    "removed": "(cuenta eliminada)",
+    "heading": "Cuentas de Claude",
+    "settingsIntro": "Cada cuenta es una carpeta de la aplicación donde la CLI claude guarda su propio inicio de sesión. Los agentes de cuentas distintas están separados en identidad y facturación, no en lo que pueden alcanzar en este equipo. Un agente sin cuenta se ejecuta como quien tenga la CLI claude con sesión iniciada aquí.",
+    "none": "Aún no hay cuentas. Añade una y elígela para un agente.",
+    "usedBy": "usada por {{agents}}",
+    "rename": "Renombrar",
+    "remove": "Eliminar",
+    "save": "Guardar",
+    "add": "Añadir cuenta",
+    "refresh": "Comprobar inicio de sesión",
+    "removeConfirm": "¿Eliminar la cuenta «{{name}}»? Se borran su inicio de sesión y las sesiones que Claude guardó en su carpeta, y no se pueden recuperar. (En macOS la entrada del llavero de la CLI se queda.)",
+    "switchConfirm": "¿Cambiar la cuenta de {{name}}? Se reinicia en una sesión nueva: sus sesiones anteriores se quedan con la cuenta que tiene ahora.",
+    "switchNote": "Se reinicia en una sesión nueva.",
+    "limitsTitle": "Límites del plan, según los informaron por última vez los agentes de esta cuenta",
+    "unbind": "Usar la cuenta predeterminada",
+    "unbindTitle": "Quita este agente de la cuenta. Se aplica en el próximo arranque del agente."
   }
 }

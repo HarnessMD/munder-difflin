@@ -2453,6 +2453,23 @@
     "other": "signed in another way",
     "note": "Each account keeps its own sign in, in a folder the app owns. Agents on different accounts are separate in identity and billing, not in what they can reach on this computer. An agent on an account does not see your own Claude skills, CLAUDE.md or settings from the default account.",
     "signedOutNote": "This account is not signed in yet. The agent shows Claude's own sign in when it starts.",
-    "otherNote": "The CLI reports a sign in that is not this account's own (an exported key or another config folder). The agent will not start until that is removed."
+    "otherNote": "The CLI reports a sign in that is not this account's own (an exported key or another config folder). The agent will not start until that is removed.",
+    "unknown": "not known",
+    "removed": "(removed account)",
+    "heading": "Claude accounts",
+    "settingsIntro": "Each account is a folder the app owns where the claude CLI keeps its own sign in. Agents on different accounts are separate in identity and billing, not in what they can reach on this computer. An agent with no account runs as whoever the claude CLI is signed in as here.",
+    "none": "No accounts yet. Add one, then choose it for an agent.",
+    "usedBy": "used by {{agents}}",
+    "rename": "Rename",
+    "remove": "Remove",
+    "save": "Save",
+    "add": "Add account",
+    "refresh": "Check sign in",
+    "removeConfirm": "Remove the account \"{{name}}\"? Its sign in and the sessions Claude kept in its folder are deleted, and cannot be brought back. (On macOS the CLI's Keychain entry stays.)",
+    "switchConfirm": "Change the account of {{name}}? It restarts in a new session: its earlier sessions stay with the account it has now.",
+    "switchNote": "Restarts in a new session.",
+    "limitsTitle": "Plan limits as this account's agents last reported them",
+    "unbind": "Use default account",
+    "unbindTitle": "Takes this agent off the account. It applies at the agent's next start."
   }
 }

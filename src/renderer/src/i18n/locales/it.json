@@ -2453,6 +2453,23 @@
     "other": "connesso in altro modo",
     "note": "Ogni account mantiene il proprio accesso in una cartella gestita dall'app. Gli agenti di account diversi sono separati per identità e fatturazione, non per ciò che possono raggiungere su questo computer. Un agente con un account non vede le tue skill Claude, CLAUDE.md o le impostazioni dell'account predefinito.",
     "signedOutNote": "Questo account non è ancora connesso. L'agente mostra l'accesso proprio di Claude all'avvio.",
-    "otherNote": "La CLI segnala un accesso che non è di questo account (una chiave esportata o un'altra cartella di configurazione). L'agente non partirà finché non viene rimosso."
+    "otherNote": "La CLI segnala un accesso che non è di questo account (una chiave esportata o un'altra cartella di configurazione). L'agente non partirà finché non viene rimosso.",
+    "unknown": "sconosciuto",
+    "removed": "(account rimosso)",
+    "heading": "Account Claude",
+    "settingsIntro": "Ogni account è una cartella dell'app in cui la CLI claude conserva il proprio accesso. Gli agenti di account diversi sono separati per identità e fatturazione, non per ciò che possono raggiungere su questo computer. Un agente senza account gira come chi è connesso alla CLI claude qui.",
+    "none": "Ancora nessun account. Aggiungine uno, poi sceglilo per un agente.",
+    "usedBy": "usato da {{agents}}",
+    "rename": "Rinomina",
+    "remove": "Rimuovi",
+    "save": "Salva",
+    "add": "Aggiungi account",
+    "refresh": "Controlla accesso",
+    "removeConfirm": "Rimuovere l'account «{{name}}»? Il suo accesso e le sessioni che Claude ha conservato nella sua cartella vengono eliminati e non si possono recuperare. (Su macOS la voce del portachiavi della CLI resta.)",
+    "switchConfirm": "Cambiare l'account di {{name}}? Si riavvia in una nuova sessione: le sue sessioni precedenti restano con l'account che ha ora.",
+    "switchNote": "Si riavvia in una nuova sessione.",
+    "limitsTitle": "Limiti del piano, come li hanno riportati per ultimi gli agenti di questo account",
+    "unbind": "Usa l'account predefinito",
+    "unbindTitle": "Toglie questo agente dall'account. Vale dal prossimo avvio dell'agente."
   }
 }

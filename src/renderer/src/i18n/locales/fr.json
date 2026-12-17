@@ -2453,6 +2453,23 @@
     "other": "connecté autrement",
     "note": "Chaque compte garde sa propre connexion dans un dossier que l'application gère. Les agents de comptes différents sont séparés pour l'identité et la facturation, pas pour ce qu'ils peuvent atteindre sur cet ordinateur. Un agent sur un compte ne voit pas vos propres skills Claude, CLAUDE.md ni les réglages du compte par défaut.",
     "signedOutNote": "Ce compte n'est pas encore connecté. L'agent affiche la connexion propre à Claude au démarrage.",
-    "otherNote": "La CLI signale une connexion qui n'est pas celle de ce compte (une clé exportée ou un autre dossier de configuration). L'agent ne démarrera pas tant que cela n'est pas retiré."
+    "otherNote": "La CLI signale une connexion qui n'est pas celle de ce compte (une clé exportée ou un autre dossier de configuration). L'agent ne démarrera pas tant que cela n'est pas retiré.",
+    "unknown": "inconnu",
+    "removed": "(compte supprimé)",
+    "heading": "Comptes Claude",
+    "settingsIntro": "Chaque compte est un dossier de l'application où la CLI claude garde sa propre connexion. Les agents de comptes différents sont séparés pour l'identité et la facturation, pas pour ce qu'ils peuvent atteindre sur cet ordinateur. Un agent sans compte s'exécute comme la personne connectée à la CLI claude ici.",
+    "none": "Aucun compte pour l'instant. Ajoutez-en un, puis choisissez-le pour un agent.",
+    "usedBy": "utilisé par {{agents}}",
+    "rename": "Renommer",
+    "remove": "Supprimer",
+    "save": "Enregistrer",
+    "add": "Ajouter un compte",
+    "refresh": "Vérifier la connexion",
+    "removeConfirm": "Supprimer le compte « {{name}} » ? Sa connexion et les sessions que Claude a gardées dans son dossier sont supprimées et ne peuvent pas être récupérées. (Sous macOS, l'entrée du trousseau de la CLI reste.)",
+    "switchConfirm": "Changer le compte de {{name}} ? L'agent redémarre dans une nouvelle session : ses sessions précédentes restent avec son compte actuel.",
+    "switchNote": "Redémarre dans une nouvelle session.",
+    "limitsTitle": "Limites du forfait, telles que les agents de ce compte les ont signalées en dernier",
+    "unbind": "Utiliser le compte par défaut",
+    "unbindTitle": "Retire cet agent du compte. S'applique au prochain démarrage de l'agent."
   }
 }
