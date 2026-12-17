@@ -244,17 +244,17 @@ export function findCommandOnPath(command: string, pathValue: string): string | 
   return null;
 }
 
-/** Resolve a bare command (e.g. 'claude') against the user's PATH + common
- *  install locations. Returns the input unchanged if it already looks like a path. */
-/** A plain executable name — the only shape we resolve against the user's PATH.
- *  A resolver may interpolate this token into a shell (`$SHELL -ilc "… which
- *  <it> …"`), so it is constrained to characters that are unambiguously part of
- *  a binary name (`[A-Za-z0-9._+-]`); anything else is not a command name and is
- *  refused rather than resolved. Callers early-return real paths (containing `/`
- *  or `\`) before this, so the only input that reaches a resolver is meant to be
- *  a bare binary name. */
+const COMMAND_NAME_CHARACTERS = /^[A-Za-z0-9._+-]+$/;
+/** The current and parent folder. Joined onto a fallback folder they name that
+ *  folder, so they can never be a command; other names made of dots are
+ *  ordinary file names. */
+const DIRECTORY_REFERENCES: ReadonlySet<string> = new Set(['.', '..']);
+
+/** Whether a bare command name may go to a PATH lookup. Anything else is
+ *  refused rather than resolved. Callers handle real paths (containing `/` or
+ *  `\`) before this. */
 export function isSafeCommandName(command: string): boolean {
-  return /^[A-Za-z0-9._+-]+$/.test(command);
+  return COMMAND_NAME_CHARACTERS.test(command) && !DIRECTORY_REFERENCES.has(command);
 }
 
 interface WindowsFallbackLocation {
@@ -351,6 +351,9 @@ export async function resolveCommands(commands: readonly string[]): Promise<Map<
   return found;
 }
 
+/** Resolve a bare command (e.g. 'claude') against the user's PATH + common
+ *  install locations. Returns the input unchanged if it already looks like a
+ *  path. */
 export function resolveCommand(command: string): string {
   // Already an absolute/relative path (Unix `/` or Windows `\`) — pass through.
   if (command.includes('/') || command.includes('\\')) return command;
