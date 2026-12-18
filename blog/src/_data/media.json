@@ -8341,6 +8341,28 @@
       "status": "ready"
     }
   },
+  "karpathy-claude-md": {
+    "inline": {},
+    "title": "Karpathy CLAUDE.md: The 4 Rules and Who Really Wrote Them",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/karpathy-claude-md/hero.png",
+      "alt": "Title card on white. On the left, ink text reads Karpathy CLAUDE.md, with a smaller muted line under it reading The 4 rules, and who wrote them. On the right, a tilted yellow sticky note reading Karpathy's notes leans on a soft white sheet holding four lilac lines.",
+      "prompt": "Title card: the hero scene in assets/media/karpathy-claude-md/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "make-chatgpt-sound-more-human": {
+    "inline": {},
+    "title": "How to Make ChatGPT Sound More Human: Wikipedia's AI Signs",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/make-chatgpt-sound-more-human/hero.png",
+      "alt": "Title card on white. On the left, ink text reads Make ChatGPT sound more human over a short yellow bar, with a smaller muted line under it reading Wikipedia's AI signs. On the right, a yellow clipboard holds five rows, each with a sky check box and a blue tick.",
+      "prompt": "Title card: the hero scene in assets/media/make-chatgpt-sound-more-human/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "chatgpt-custom-instructions": {
     "inline": {},
     "title": "ChatGPT Custom Instructions: What to Write, With Examples",
