@@ -48,6 +48,14 @@
     <summary>Make ChatGPT sound more human by naming the patterns Wikipedia lists as signs of AI writing. The prompt to copy, a real before and after, and its limits.</summary>
   </entry>
   <entry>
+    <title>Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/mistral-5-nano-vs-flash/" />
+    <id>https://munderdiffl.in/blog/mistral-5-nano-vs-flash/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Compare Mistral 5 Nano and Flash preview prices. Copy a support email test and count editing time to see which model costs less per reply you can send.</summary>
+  </entry>
+  <entry>
     <title>OpenCode 2.6: should you upgrade now, and what breaks?</title>
     <link href="https://munderdiffl.in/blog/opencode-2-6/" />
     <id>https://munderdiffl.in/blog/opencode-2-6/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>Run a local LLM with Ollama and gpt-oss:20b, then point two Munder Difflin agents at it to turn three saved notes into a sourced one page brief.</summary>
-  </entry>
-  <entry>
-    <title>Physical AI: What It Is, and a Weekly Watch Two Agents Keep</title>
-    <link href="https://munderdiffl.in/blog/physical-ai/" />
-    <id>https://munderdiffl.in/blog/physical-ai/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What physical AI is, from NVIDIA, Hugging Face and Google DeepMind pages, and how two agents turn five first party pages into a dated digest every Monday.</summary>
   </entry>
 </feed>

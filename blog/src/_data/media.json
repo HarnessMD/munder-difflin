@@ -8353,6 +8353,17 @@
       "status": "ready"
     }
   },
+  "mistral-5-nano-vs-flash": {
+    "inline": {},
+    "title": "Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/mistral-5-nano-vs-flash/hero.png",
+      "alt": "Mistral 5 Nano vs Flash. Yellow coins in sky and lilac trays compare costs for the same number of tokens.",
+      "prompt": "Title card: the hero scene in assets/media/mistral-5-nano-vs-flash/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "karpathy-claude-md": {
     "inline": {},
     "title": "Karpathy CLAUDE.md: The 4 Rules and Who Really Wrote Them",
