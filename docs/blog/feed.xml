@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agent Tools Today: Claude Quick Write, 18 Dec 2026</title>
+    <link href="https://munderdiffl.in/blog/agent-tools-today/" />
+    <id>https://munderdiffl.in/blog/agent-tools-today/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="News" />
+    <summary>Dictate a reply with Claude Quick Write, compare Mistral 5 Nano and Flash, and catch up on new agent skills and releases for 18 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>ChatGPT Custom Instructions: What to Write, With Examples</title>
     <link href="https://munderdiffl.in/blog/chatgpt-custom-instructions/" />
     <id>https://munderdiffl.in/blog/chatgpt-custom-instructions/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>Playwright MCP gives an AI agent a real browser. Add it to Claude Code, let an agent walk a sign up form, and get a bug report and a Playwright test.</summary>
-  </entry>
-  <entry>
-    <title>Weekly Report Template: Copy It, Then Let Two AI Agents Fill It</title>
-    <link href="https://munderdiffl.in/blog/weekly-report-template/" />
-    <id>https://munderdiffl.in/blog/weekly-report-template/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>A weekly report template to copy, a sample team sheet, and two AI agents that fill it every Friday and check every number against the sheet.</summary>
   </entry>
 </feed>
