@@ -8340,5 +8340,27 @@
       "prompt": "Title card: the hero scene in assets/media/openai-skydive-alternatives/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "chatgpt-custom-instructions": {
+    "inline": {},
+    "title": "ChatGPT Custom Instructions: What to Write, With Examples",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-custom-instructions/hero.png",
+      "alt": "Title card on white. Three stacked cards in yellow, sky and mint with lilac shadows sit beside ChatGPT Custom Instructions in large ink type over a yellow underline, and the line What to write, with examples in muted text.",
+      "prompt": "Title card: the hero scene in assets/media/chatgpt-custom-instructions/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "context-rot": {
+    "inline": {},
+    "title": "Context Rot: Why Long AI Chats Get Worse and the Handoff Fix",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/context-rot/hero.png",
+      "alt": "Title card on white. Context Rot in large ink type over a yellow underline, the line Why long AI chats get worse, and the handoff fix in muted text, beside a glass jar full of sky, mint and lilac chat bubbles with a yellow card at the bottom.",
+      "prompt": "Title card: the hero scene in assets/media/context-rot/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
