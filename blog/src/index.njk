@@ -89,6 +89,7 @@ permalink: /index.html
 {% if collections.startHere.length or latest.length %}
 <section class="wrap pinned" aria-labelledby="pinned-title">
   <h2 class="pinned-title" id="pinned-title">Start here</h2>
+  <p><a href="/blog/agent-tools-today/">Agent Tools Today</a> covers the latest launches, skills and agent releases.</p>
   <div class="post-grid">
     {% for p in collections.startHere %}{% include "card.njk" %}{% endfor %}
     {% for p in latest %}{% include "card.njk" %}{% endfor %}
