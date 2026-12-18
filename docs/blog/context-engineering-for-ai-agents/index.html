@@ -75,7 +75,7 @@
     "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/context-engineering-for-ai-agents/" },
-  "keywords": "context engineering, context engineering for ai agents, context window management, agent context window, context rot",
+  "keywords": "context engineering, context engineering for ai agents, context window management, agent context window",
   "articleSection": "Guides",
   "inLanguage": "en-US",
   "url": "https://munderdiffl.in/blog/context-engineering-for-ai-agents/"
@@ -100,7 +100,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What is context engineering?", "acceptedAnswer": { "@type": "Answer", "text": "Context engineering is the discipline of deciding exactly what tokens occupy a model's finite context window at each step — instructions, tools, retrieved memory, and history — so the model has what it needs and nothing it doesn't. It's the system-level successor to prompt engineering: prompt engineering tunes the wording of one message, context engineering curates the whole window over a long-running, multi-turn agent." } },
     { "@type": "Question", "name": "How is context engineering different from prompt engineering?", "acceptedAnswer": { "@type": "Answer", "text": "Prompt engineering optimizes a single static prompt. Context engineering manages a dynamic, growing window across many turns and often many agents — what to load, what to retrieve just-in-time, what to summarize, and what to keep out of the window entirely. For agents that run for hours and call dozens of tools, the prompt is the smallest part of the problem." } },
-    { "@type": "Question", "name": "What is context rot?", "acceptedAnswer": { "@type": "Answer", "text": "Context rot is the degradation in answer quality as a context window fills up. More tokens isn't strictly better: irrelevant history, stale tool output, and contradictory notes distract the model and crowd out what matters. A large window is a budget to spend carefully, not a bucket to fill." } },
+    { "@type": "Question", "name": "What is context rot?", "acceptedAnswer": { "@type": "Answer", "text": "Context rot is the drop in answer quality as a context window fills up. Our context rot guide covers the signs and the handoff fix for long chats." } },
     { "@type": "Question", "name": "Why does context engineering matter more in a multi-agent system?", "acceptedAnswer": { "@type": "Answer", "text": "Because every agent has its own finite window and they must coordinate. If you pour all shared state into every agent's context, you pay for it in tokens, latency, and confusion. The fix is to give each agent a small, role-scoped window and keep the shared state — mailboxes, logs, the plan — in files the agent reads on demand." } }
     
   ]
@@ -268,7 +268,7 @@ models advertise enormous windows — hundreds of thousands of tokens, sometimes
 intuitive conclusion is “great, I’ll just put everything in.” That intuition is wrong, and it’s the
 single most expensive mistake in agent design.</p>
 <p>Quality does not increase monotonically with tokens. Past a certain fill level, answers get <em>worse</em> —
-a phenomenon now widely called <strong>context rot</strong>. Irrelevant history distracts the model; stale tool
+a phenomenon now widely called <strong><a href="/blog/context-rot/">context rot</a></strong>. Irrelevant history distracts the model; stale tool
 output gets mistaken for current state; two notes that contradict each other pull the model in two
 directions. The window is a budget you spend, and every token you add has a cost in attention even
 when it’s free in dollars. The job of context engineering is to spend that budget on the
@@ -408,7 +408,7 @@ it’s free and open source.</p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is context engineering?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context engineering is the discipline of deciding exactly what tokens occupy a model&#39;s finite context window at each step — instructions, tools, retrieved memory, and history — so the model has what it needs and nothing it doesn&#39;t. It&#39;s the system-level successor to prompt engineering: prompt engineering tunes the wording of one message, context engineering curates the whole window over a long-running, multi-turn agent.</p></details>
           <details><summary>How is context engineering different from prompt engineering?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Prompt engineering optimizes a single static prompt. Context engineering manages a dynamic, growing window across many turns and often many agents — what to load, what to retrieve just-in-time, what to summarize, and what to keep out of the window entirely. For agents that run for hours and call dozens of tools, the prompt is the smallest part of the problem.</p></details>
-          <details><summary>What is context rot?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context rot is the degradation in answer quality as a context window fills up. More tokens isn&#39;t strictly better: irrelevant history, stale tool output, and contradictory notes distract the model and crowd out what matters. A large window is a budget to spend carefully, not a bucket to fill.</p></details>
+          <details><summary>What is context rot?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context rot is the drop in answer quality as a context window fills up. Our context rot guide covers the signs and the handoff fix for long chats.</p></details>
           <details><summary>Why does context engineering matter more in a multi-agent system?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because every agent has its own finite window and they must coordinate. If you pour all shared state into every agent&#39;s context, you pay for it in tokens, latency, and confusion. The fix is to give each agent a small, role-scoped window and keep the shared state — mailboxes, logs, the plan — in files the agent reads on demand.</p></details>
         </section>
 
@@ -420,26 +420,27 @@ it’s free and open source.</p>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-custom-instructions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-18">18 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-custom-instructions/">ChatGPT Custom Instructions: What to Write, With Examples</a></h3>
+    <p>Write ChatGPT custom instructions in three short blocks: who you are, how to answer, what never to do. Copy the template, see a real before and after.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/context-rot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-18">18 Dec 2026</time></p>
+    <h3><a href="/blog/context-rot/">Context Rot: Why Long AI Chats Get Worse and the Handoff Fix</a></h3>
+    <p>Context rot is why a long AI chat starts forgetting your rules. Copy the handoff prompt, carry a short note into a fresh chat, and know when it does not help.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/karpathy-claude-md/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-18">18 Dec 2026</time></p>
+    <h3><a href="/blog/karpathy-claude-md/">Karpathy CLAUDE.md: The 4 Rules and Who Really Wrote Them</a></h3>
+    <p>The Karpathy CLAUDE.md is four rules for coding agents. Karpathy wrote the notes; a repo author wrote the rules. The file, the install line and one real run.</p>
   </div>
 </div>
 
