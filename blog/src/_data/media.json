@@ -1,4 +1,16 @@
 {
+  "agent-tools-today": {
+    "title": "Agent Tools Today: Claude Quick Write, 18 Dec 2026",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/agent-tools-today/today.png",
+      "alt": "Agent Tools Today, 18 Dec 2026. A white card lists Quick Write, Mistral 5 and Claude Conjectures beside yellow, blue and lilac squares.",
+      "prompt": "Title card from the hero scene in motion.js",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
   "_style": "Warm, hand-drawn editorial illustration for a developer blog. Flat colors, visible texture, generous negative space, no text in the image. The recurring world is a cozy pixel-art office of small AI agents at desks (The Office homage): terminals, sticky notes, coffee mugs, a kanban wall. Palette keyed to the post's topic color. 16:9, crisp at 1600x900.",
   "agent-security-and-sandboxing": {
     "title": "Running AI Agents Safely: Permission Modes and Sandboxing",

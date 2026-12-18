@@ -12,6 +12,8 @@ secondaryKeywords: ["gemini titanium", "gemini live duplex 1", "muse ember 1.1",
 tags: ["Daily Brief", "MCP", "Skills"]
 ---
 
+[Read the latest Agent Tools Today](/blog/agent-tools-today/).
+
 Agent tools today, 17 Dec 2026: Google launched Gemini Titanium, a cyber defense model for approved partners, and two live voice models led by Gemini Live 1; Meta released Muse Ember 1.1, a small model for high volume agent work. It covers 16 Dec 04:30 UTC to 17 Dec 13:00 UTC. Checked 17 Dec 2026. Previous edition: [16 Dec](/blog/agent-tools-today-2026-12-16/).
 
 <figure class="mg" data-scene="cablecars"><img src="/blog/assets/media/agent-tools-today-2026-12-17/cablecars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three cable cars glide along an ink cable between two mint hills, past soft sky clouds. The yellow car is labelled Gemini Titanium, the blue one Gemini Live 1 and the lilac one Muse Ember 1.1. A soft white tag then drops under each car: approved partners for Gemini Titanium, 70+ languages for Gemini Live 1 and 1M context for Muse Ember 1.1. Tapping a car makes it sway and turns its tag yellow."><figcaption>The three lead items, from their own pages, read 17 Dec 2026.</figcaption></figure>
