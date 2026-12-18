@@ -4,9 +4,25 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-17T00:00:00.000Z</updated>
+  <updated>2026-12-18T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>ChatGPT Custom Instructions: What to Write, With Examples</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-custom-instructions/" />
+    <id>https://munderdiffl.in/blog/chatgpt-custom-instructions/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Write ChatGPT custom instructions in three short blocks: who you are, how to answer, what never to do. Copy the template, see a real before and after.</summary>
+  </entry>
+  <entry>
+    <title>Context Rot: Why Long AI Chats Get Worse and the Handoff Fix</title>
+    <link href="https://munderdiffl.in/blog/context-rot/" />
+    <id>https://munderdiffl.in/blog/context-rot/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Context rot is why a long AI chat starts forgetting your rules. Copy the handoff prompt, carry a short note into a fresh chat, and know when it does not help.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-17/" />
@@ -470,21 +486,5 @@
     <published>2026-12-10T00:00:00.000Z</published>
     <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Google Anneal explained: an alpha Lean 4 verifier for Rust, unsafe code included. What it checks, what it needs, how mature it is and how to try it.</summary>
-  </entry>
-  <entry>
-    <title>Nano Banana 3: Price, API and Where to Use It (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/nano-banana-3/" />
-    <id>https://munderdiffl.in/blog/nano-banana-3/</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Nano Banana 3 is Google&#39;s new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark.</summary>
-  </entry>
-  <entry>
-    <title>OpenRouter State of AI 2026: Key Numbers and Top Models</title>
-    <link href="https://munderdiffl.in/blog/openrouter-state-of-ai-2026/" />
-    <id>https://munderdiffl.in/blog/openrouter-state-of-ai-2026/</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenRouter&#39;s State of AI 2026 report in numbers: 3.13 quadrillion tokens, agents at 79% of tokens, and which models lead on tokens and on spend.</summary>
   </entry>
 </feed>

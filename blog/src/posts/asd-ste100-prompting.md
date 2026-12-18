@@ -136,6 +136,6 @@ His advice is to push the boundaries and be surprised.
 
 The same holds when agents write code for you: the limit is how fast you can check their work. [Plan mode in Claude Code](/blog/how-to-use-claude-code-plan-mode/) helps before the work starts, and [context engineering](/blog/context-engineering-for-ai-agents/) decides what the agent reads. These four tricks help at the other end, when the answer comes back.
 
-Start with the 80% line today. It costs seven words.
+Start with the 80% line today. It costs seven words. To have ChatGPT apply a line like this in every chat, put it in your [custom instructions](/blog/chatgpt-custom-instructions/).
 
 <link rel="stylesheet" href="/blog/assets/media/asd-ste100-prompting/motion.css"><script defer src="/blog/assets/media/asd-ste100-prompting/motion.js"></script>
