@@ -8,6 +8,38 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>ChatGPT Custom Instructions: What to Write, With Examples</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-custom-instructions/" />
+    <id>https://munderdiffl.in/blog/chatgpt-custom-instructions/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Write ChatGPT custom instructions in three short blocks: who you are, how to answer, what never to do. Copy the template, see a real before and after.</summary>
+  </entry>
+  <entry>
+    <title>Context Rot: Why Long AI Chats Get Worse and the Handoff Fix</title>
+    <link href="https://munderdiffl.in/blog/context-rot/" />
+    <id>https://munderdiffl.in/blog/context-rot/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Context rot is why a long AI chat starts forgetting your rules. Copy the handoff prompt, carry a short note into a fresh chat, and know when it does not help.</summary>
+  </entry>
+  <entry>
+    <title>Karpathy CLAUDE.md: The 4 Rules and Who Really Wrote Them</title>
+    <link href="https://munderdiffl.in/blog/karpathy-claude-md/" />
+    <id>https://munderdiffl.in/blog/karpathy-claude-md/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Karpathy CLAUDE.md is four rules for coding agents. Karpathy wrote the notes; a repo author wrote the rules. The file, the install line and one real run.</summary>
+  </entry>
+  <entry>
+    <title>How to Make ChatGPT Sound More Human: Wikipedia&#39;s AI Signs</title>
+    <link href="https://munderdiffl.in/blog/make-chatgpt-sound-more-human/" />
+    <id>https://munderdiffl.in/blog/make-chatgpt-sound-more-human/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Make ChatGPT sound more human by naming the patterns Wikipedia lists as signs of AI writing. The prompt to copy, a real before and after, and its limits.</summary>
+  </entry>
+  <entry>
     <title>Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team</title>
     <link href="https://munderdiffl.in/blog/mistral-5-nano-vs-flash/" />
     <id>https://munderdiffl.in/blog/mistral-5-nano-vs-flash/</id>
@@ -454,37 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>Playwright MCP gives an AI agent a real browser. Add it to Claude Code, let an agent walk a sign up form, and get a bug report and a Playwright test.</summary>
-  </entry>
-  <entry>
-    <title>Weekly Report Template: Copy It, Then Let Two AI Agents Fill It</title>
-    <link href="https://munderdiffl.in/blog/weekly-report-template/" />
-    <id>https://munderdiffl.in/blog/weekly-report-template/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>A weekly report template to copy, a sample team sheet, and two AI agents that fill it every Friday and check every number against the sheet.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 10 Dec 2026: Nano Banana 3, Anneal and State of AI</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-10/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-10/</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 8 to 10 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>What Is Google Anneal? Rust Formal Verification in Lean 4</title>
-    <link href="https://munderdiffl.in/blog/google-anneal/" />
-    <id>https://munderdiffl.in/blog/google-anneal/</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Google Anneal explained: an alpha Lean 4 verifier for Rust, unsafe code included. What it checks, what it needs, how mature it is and how to try it.</summary>
-  </entry>
-  <entry>
-    <title>Nano Banana 3: Price, API and Where to Use It (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/nano-banana-3/" />
-    <id>https://munderdiffl.in/blog/nano-banana-3/</id>
-    <published>2026-12-10T00:00:00.000Z</published>
-    <updated>2026-12-10T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Nano Banana 3 is Google&#39;s new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark.</summary>
   </entry>
 </feed>
