@@ -48,6 +48,14 @@
     <summary>Make ChatGPT sound more human by naming the patterns Wikipedia lists as signs of AI writing. The prompt to copy, a real before and after, and its limits.</summary>
   </entry>
   <entry>
+    <title>Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team</title>
+    <link href="https://munderdiffl.in/blog/mistral-5-nano-vs-flash/" />
+    <id>https://munderdiffl.in/blog/mistral-5-nano-vs-flash/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Compare Mistral 5 Nano and Flash preview prices. Copy a support email test and count editing time to see which model costs less per reply you can send.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-17/" />
     <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-17/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>What physical AI is, from NVIDIA, Hugging Face and Google DeepMind pages, and how two agents turn five first party pages into a dated digest every Monday.</summary>
-  </entry>
-  <entry>
-    <title>Playwright MCP: Have an AI Agent Test Your Sign Up Form</title>
-    <link href="https://munderdiffl.in/blog/playwright-mcp/" />
-    <id>https://munderdiffl.in/blog/playwright-mcp/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Playwright MCP gives an AI agent a real browser. Add it to Claude Code, let an agent walk a sign up form, and get a bug report and a Playwright test.</summary>
   </entry>
 </feed>
