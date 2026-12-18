@@ -8407,5 +8407,16 @@
       "prompt": "Title card: the hero scene in assets/media/context-rot/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "opencode-2-6": {
+    "inline": {},
+    "title": "OpenCode 2.6: should you upgrade now, and what breaks?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/opencode-2-6/hero.png",
+      "alt": "Title card on white. The title OpenCode 2.6, the line Should you upgrade now? and a muted line reading Checked 18 Dec 2026, beside a yellow parcel tied with string that carries a tag reading 2.6.4.",
+      "prompt": "Title card: the hero scene in assets/media/opencode-2-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

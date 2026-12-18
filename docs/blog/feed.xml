@@ -56,6 +56,14 @@
     <summary>Compare Mistral 5 Nano and Flash preview prices. Copy a support email test and count editing time to see which model costs less per reply you can send.</summary>
   </entry>
   <entry>
+    <title>OpenCode 2.6: should you upgrade now, and what breaks?</title>
+    <link href="https://munderdiffl.in/blog/opencode-2-6/" />
+    <id>https://munderdiffl.in/blog/opencode-2-6/</id>
+    <published>2026-12-18T00:00:00.000Z</published>
+    <updated>2026-12-18T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-17/" />
     <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-17/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>Run a local LLM with Ollama and gpt-oss:20b, then point two Munder Difflin agents at it to turn three saved notes into a sourced one page brief.</summary>
-  </entry>
-  <entry>
-    <title>Physical AI: What It Is, and a Weekly Watch Two Agents Keep</title>
-    <link href="https://munderdiffl.in/blog/physical-ai/" />
-    <id>https://munderdiffl.in/blog/physical-ai/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What physical AI is, from NVIDIA, Hugging Face and Google DeepMind pages, and how two agents turn five first party pages into a dated digest every Monday.</summary>
   </entry>
 </feed>
