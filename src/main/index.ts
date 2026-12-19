@@ -1152,7 +1152,8 @@ function runArchiveRequests(): void {
     try {
       const to = join(dir, refusal ? '.failed' : '.done');
       mkdirSync(to, { recursive: true });
-      writeFileSync(join(to, `${Date.now()}-${name}`), JSON.stringify(body, null, 2));
+      // 'wx' fails when the name exists, a link included, and the request waits for the next beat.
+      writeFileSync(join(to, `${Date.now()}-${name}`), JSON.stringify(body, null, 2), { flag: 'wx' });
       unlinkSync(path);
     } catch { continue; }
     if (refusal || !parsed.ok) {

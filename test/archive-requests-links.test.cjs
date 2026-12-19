@@ -1,7 +1,7 @@
 'use strict';
 
 // runArchiveRequests (src/main/index.ts) files a request by writing a receipt and deleting the original.
-// A link in place of the queue, of .done or .failed, or of one request must not send that elsewhere.
+// A link in place of the queue, of .done or .failed, of one request or of the receipt must not send that elsewhere.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -88,3 +88,32 @@ test('an entry that is not a plain file is skipped', { skip: process.platform ==
   assert.equal(h.agents['worker-a'].archived, undefined);
   assert.deepEqual(fs.readdirSync(h.queue).sort(), ['folder.json', 'worker-a.json']);
 });
+
+for (const sub of ['.done', '.failed']) {
+  for (const kind of ['link', 'file']) {
+    const skip = kind === 'link' && process.platform === 'win32' && 'file links need a right on Windows';
+    test(`a ${kind} already at the receipt's name in ${sub} is not written to, and the request waits`, { skip }, (t) => {
+      const h = floor(t);
+      const request = path.join(h.queue, 'worker-a.json');
+      write(request, sub === '.done' ? undefined : []);
+      const asked = fs.readFileSync(request, 'utf8');
+      let now = Date.now();
+      t.mock.method(Date, 'now', () => now);
+      const receipt = path.join(h.queue, sub, `${now}-worker-a.json`);
+      const held = kind === 'link' ? path.join(h.base, 'outside.txt') : receipt;
+      fs.mkdirSync(path.dirname(receipt));
+      fs.writeFileSync(held, 'mine');
+      if (kind === 'link') fs.symlinkSync(held, receipt);
+
+      h.run();
+      assert.equal(fs.readFileSync(held, 'utf8'), 'mine');
+      assert.equal(fs.readFileSync(request, 'utf8'), asked);
+
+      now += 1;
+      h.run();
+      assert.equal(fs.existsSync(request), false, 'filed on the next beat, under a new name');
+      assert.equal(fs.readdirSync(path.join(h.queue, sub)).length, 2);
+      assert.equal(fs.readFileSync(held, 'utf8'), 'mine');
+    });
+  }
+}
