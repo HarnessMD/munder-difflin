@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const { effectiveCommands, realAbsolute, STRUCTURAL_UNRESOLVED, scriptWrites } = loadTs('src/main/shell.ts');
 
@@ -156,7 +157,7 @@ test('2h. cd moves the cwd for the commands that follow it, but not out of a sub
     ['/elsewhere/a.md', '/work/b.md']);
 });
 
-test('2i. a symlinked parent resolves to the real path, for a file that does not exist yet', () => {
+test('2i. a symlinked parent resolves to the real path, for a file that does not exist yet', { skip: NO_SYMLINKS }, () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'md-shell-'));
   const real = fs.realpathSync(root);
   fs.mkdirSync(path.join(real, 'target'));
@@ -341,7 +342,7 @@ test('the ledger detail is a program name, never an inline assignment or an argu
     'a real script path is still named');
 });
 
-test('a symlink does not mutate what it points at; a hard link does', () => {
+test('a symlink does not mutate what it points at; a hard link does', (t) => {
   const one = (cmd) => effectiveCommands(cmd, '/work')[0];
   assert.deepEqual(one('ln -s /a/f /mine/handle').removes, [],
     'symlinking a file to READ it is not a write to it');
@@ -350,6 +351,7 @@ test('a symlink does not mutate what it points at; a hard link does', () => {
   assert.deepEqual(one('ln /a/f /tmp/h').removes, ['/a/f'], 'a hard link still is');
   // The write-through case is covered at write time instead: realAbsolute resolves the
   // link, so writing through the handle lands on the real path.
+  if (!SYMLINKS) return t.diagnostic(`write-through case skipped: ${NO_SYMLINKS}`);
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-shell-h-')));
   fs.mkdirSync(path.join(root, 'theirs'));
   fs.writeFileSync(path.join(root, 'theirs', 'memory.md'), 'x');
