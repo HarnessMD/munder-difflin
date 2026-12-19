@@ -127,6 +127,65 @@ test('the policy log line names keys, never their bytes', () => {
   assert.equal(/\x1b|\r/.test(JSON.stringify(line)), false);
 });
 
+// #980: every other Windows host presses CSI u first and a plain Return on every later press.
+
+const macProfile = consoleInputProfileFor({ platform: 'darwin', osRelease: '24.1.0', usesBundledConpty: false });
+const linuxProfile = consoleInputProfileFor({ platform: 'linux', osRelease: '6.8.0', usesBundledConpty: false });
+const bundled = consoleInputProfileFor(windowsFacts(WINDOWS_11, true));
+
+test('auto: a Windows 11 inbox conhost retries CSI u with a plain Return, and replaces nothing', () => {
+  const policy = submitKeyPolicyFor(delivering, undefined, undefined);
+  assert.equal(policy.replaceDropped, NO_KEY_REPLACEMENTS);
+  assert.equal(policy.retryWith.get(CLAUDE_SUBMIT_KEY), PLAIN_RETURN_KEY);
+  assert.equal(policy.retryWith.size, 1);
+  // node-pty's own OpenConsole is Windows too: no rule covers it, so it retries the same way.
+  assert.equal(submitKeyPolicyFor(bundled, undefined, undefined).retryWith.get(CLAUDE_SUBMIT_KEY), PLAIN_RETURN_KEY);
+});
+
+test('auto: a Windows 10 inbox conhost replaces from the first press and retries nothing', () => {
+  const policy = submitKeyPolicyFor(dropping, undefined, undefined);
+  assert.equal(policy.replaceDropped.get(CLAUDE_SUBMIT_KEY), PLAIN_RETURN_KEY);
+  assert.equal(policy.retryWith, NO_KEY_REPLACEMENTS);
+});
+
+test('auto: a Windows build that cannot be read retries, as Windows 11 does', () => {
+  for (const profile of [unknown, consoleInputProfileFor(windowsFacts('not a release'))]) {
+    const policy = submitKeyPolicyFor(profile, undefined, undefined);
+    assert.equal(policy.replaceDropped, NO_KEY_REPLACEMENTS);
+    assert.equal(policy.retryWith.get(CLAUDE_SUBMIT_KEY), PLAIN_RETURN_KEY);
+  }
+});
+
+test('auto: macOS and Linux neither replace nor retry', () => {
+  for (const profile of [macProfile, linuxProfile]) {
+    const policy = submitKeyPolicyFor(profile, undefined, undefined);
+    assert.equal(policy.replaceDropped, NO_KEY_REPLACEMENTS);
+    assert.equal(policy.retryWith, NO_KEY_REPLACEMENTS);
+  }
+});
+
+test('off neither replaces nor retries anywhere; on replaces everywhere and retries nowhere', () => {
+  for (const profile of [dropping, delivering, unknown, bundled, macProfile]) {
+    const off = submitKeyPolicyFor(profile, 'off', undefined);
+    assert.equal(off.replaceDropped, NO_KEY_REPLACEMENTS);
+    assert.equal(off.retryWith, NO_KEY_REPLACEMENTS);
+    const on = submitKeyPolicyFor(profile, undefined, 'on');
+    assert.equal(on.replaceDropped.get(CLAUDE_SUBMIT_KEY), PLAIN_RETURN_KEY);
+    assert.equal(on.retryWith, NO_KEY_REPLACEMENTS);
+  }
+});
+
+test('the policy log line names the retries by key, and only where there are some', () => {
+  const line = submitKeyPolicyLogEntry(submitKeyPolicyFor(delivering, undefined, undefined));
+  assert.deepEqual(line, {
+    kind: 'submit-key-policy', mode: 'auto', modeSource: 'default', hostKind: 'inbox-conhost', windowsBuild: 26300,
+    csiUDelivery: 'delivered', basis: 'no-rule', replaces: [], retries: ['csi-u→cr']
+  });
+  assert.equal(/\x1b|\r/.test(JSON.stringify(line)), false);
+  assert.equal('retries' in submitKeyPolicyLogEntry(submitKeyPolicyFor(macProfile, undefined, undefined)), false);
+  assert.equal('retries' in submitKeyPolicyLogEntry(submitKeyPolicyFor(dropping, undefined, undefined)), false);
+});
+
 test('a config.json that cannot be read: the setting counts as unset, and the policy line says why by kind only', () => {
   for (const facts of [windowsFacts(WINDOWS_10), windowsFacts(WINDOWS_11), { platform: 'darwin', osRelease: '24.1.0', usesBundledConpty: false }]) {
     const profile = consoleInputProfileFor(facts);
