@@ -11,9 +11,10 @@ import { spawn } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { join, resolve, sep, basename, dirname, isAbsolute } from 'node:path';
-import { homedir } from 'node:os';
+import { homedir, release as readOsReleaseString } from 'node:os';
 import { fileBackedMessage } from './submitMessageFile';
-import { PtyManager, type SpawnOptions } from './pty';
+import { PtyManager, PTY_USE_CONPTY_DLL, type SpawnOptions } from './pty';
+import { consoleInputProfileFor, faultKind, submitKeyPolicyFor, SUBMIT_KEY_FALLBACK_ENV, type SubmitKeyPolicy } from '../shared/consoleInput';
 import { createSpawnAgent, type AgentRun, type AgentSpawnOptions, type SpawnResult } from '../core/spawnAgent';
 import { draftForTest } from '../core/integrationTest';
 import { setGitPrivateRoot } from '../core/gitSafe';
@@ -4906,6 +4907,19 @@ ipcMain.handle('hive:endedAgents', () => {
 // Autosend (0.5.5): every automated message goes through ONE submitter per
 // terminal, in main (ptySubmit.ts). The renderer answers for the screen and a
 // person's draft (terminal:probe), matched by id, with a 300 ms timeout.
+/** os.release(), or null when it throws. */
+function readOsRelease(): string | null {
+  try { return readOsReleaseString(); } catch { return null; }
+}
+/** The submit key policy for this computer's console. PtySubmitter reads it at the first delivery, not at load. */
+function readSubmitKeyPolicy(): SubmitKeyPolicy {
+  const profile = consoleInputProfileFor({ platform: process.platform, osRelease: readOsRelease(), usesBundledConpty: PTY_USE_CONPTY_DLL });
+  let configValue: unknown;
+  let configError: string | undefined;
+  // A config that cannot be read leaves the setting unset; the policy line says it could not be read.
+  try { configValue = readConfig().submitKeyFallback; } catch (e) { configValue = undefined; configError = faultKind(e); }
+  return submitKeyPolicyFor(profile, process.env[SUBMIT_KEY_FALLBACK_ENV], configValue, configError);
+}
 const terminalProbes = new TerminalProbes();
 ipcMain.on('terminal:probe:reply', (_evt, msg: { id?: unknown } | undefined) => terminalProbes.reply(msg?.id, msg));
 const ptySubmitter = new PtySubmitter({
@@ -4938,6 +4952,7 @@ const ptySubmitter = new PtySubmitter({
   },
   // hive.ts starts every Codex agent with its launch prompt.
   codexLaunchTurn: true,
+  submitKeyPolicy: readSubmitKeyPolicy,
   log: (e) => { try { hive.appendLog(e); } catch { /* hive not bootstrapped yet */ } }
 });
 /** The sources a window may submit under (ptySubmit.ts SubmitSource). */
