@@ -1457,8 +1457,9 @@ export function useHive(config: HarnessConfig | null): void {
       // Already carded: a row that is down takes the terminal main started (startedRow.ts); one that is up is this window's own start.
       const listed = useStore.getState().agents.find((a) => a.id === rec.id);
       if (listed) {
-        const patch = startedRowPatch(listed, rec);
-        if (patch) useStore.getState().updateAgent(rec.id, patch);
+        // The orchestrator's row can still say isGod false here (#994): corrected with the same patch.
+        const patch = { ...startedRowPatch(listed, rec), ...godFlagPatch(listed, GOD_ID) };
+        if (Object.keys(patch).length > 0) useStore.getState().updateAgent(rec.id, patch);
         return;
       }
       const agent = agentFromSpawned(rec, OFFICE_CAST, DEFAULT_CHARACTER, GOD_ID);

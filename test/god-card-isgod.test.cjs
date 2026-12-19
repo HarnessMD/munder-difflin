@@ -80,3 +80,8 @@ test('refusedBecauseAlive corrects an orchestrator card it finds instead of keep
 test('fixGodCard applies godFlagPatch to the orchestrator\'s card', () => {
   assert.match(hive, /const fixGodCard = \(\) => \{[^}]*godFlagPatch\(useStore\.getState\(\)\.agents\.find\(\(a\) => a\.id === GOD_ID\), GOD_ID\)/);
 });
+
+test('the spawned event corrects an orchestrator card that is already listed', () => {
+  const at = hive.indexOf('if (listed) {', hive.indexOf('Already carded: a row that is down'));
+  assert.match(hive.slice(at, at + 500), /\{ \.\.\.startedRowPatch\(listed, rec\), \.\.\.godFlagPatch\(listed, GOD_ID\) \}/);
+});
