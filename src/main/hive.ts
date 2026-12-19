@@ -55,6 +55,8 @@ import {
   canReceiveInbox,
   providerPreset,
   bridgeOf,
+  taskRidesInitialPrompt,
+  withInitialTask,
   type AgentProvider
 } from '../shared/agentProvider';
 import { MCP_CATALOG } from '../shared/mcpCatalog';
@@ -1583,6 +1585,10 @@ export class HiveManager {
        *  decided by the caller (hookTransport.ts chooseHookTransport). Undefined
        *  means nobody decided, so the command hooks are written as before. */
       hookTransport?: HookTransport;
+      /** A temp's whole dispatch, for a provider whose job rides in the initial
+       *  prompt (agentProvider `taskInInitialPrompt`, Antigravity). Ignored for
+       *  every other provider: they get it as a typed wake. */
+      initialTask?: string;
     } = {}
   ): Promise<SpawnInjection> {
     const root = this.root();
@@ -1718,7 +1724,10 @@ export class HiveManager {
     if (!isHiveAwareProvider(meta.provider)) {
       const preset = providerPreset(meta.provider ?? 'claude');
       const flag = preset.initialPromptFlag;
-      const prompt = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      const protocol = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      // A temp whose CLI drops input typed at boot (agy) reads its job here, as
+      // the task, after the protocol; its dispatch is filed as read (index.ts).
+      const prompt = taskRidesInitialPrompt(meta.provider) ? withInitialTask(protocol, opts.initialTask) : protocol;
       // agy, codex, and grok expose a Claude-style lifecycle-hook surface, so each
       // gets the SAME live status + Stop→inbox-drain Claude does — selected by the
       // preset's `hookBridge`. agy needs a translating shim (its hook stdin/stdout

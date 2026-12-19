@@ -70,6 +70,9 @@ export type AgentSpawnOptions = SpawnOptions & { hive?: AgentMeta; isolate?: boo
   /** I2: the person pressed Install on the card, so a missing binary runs its
    *  installer now. Without it a missing binary only draws the card. */
   installNow?: boolean;
+  /** A temp's dispatch, put in the initial prompt for a provider that asks for
+   *  it (agentProvider `taskInInitialPrompt`); hive.ensureAgent ignores it otherwise. */
+  initialTask?: string;
   /** Batch 2: run this login script in the agent's pty, with the agent's own
    *  environment (its per agent CLI home), instead of the agent itself. */
   loginScript?: string;
@@ -458,7 +461,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             // The shared palace is mutated by the agent's own `mempalace` calls, so
             // the OS sandbox must let it through (empty when memory is off).
             extraWritableDirs: [memory.env().MEMPALACE_PALACE_PATH].filter((p): p is string => !!p),
-            hookTransport
+            hookTransport,
+            initialTask: opts.initialTask
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
