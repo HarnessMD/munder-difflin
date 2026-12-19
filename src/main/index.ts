@@ -7,7 +7,7 @@ import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
 import { commandWithModel } from '../shared/liveModel';
 import { officePaths } from '../core/paths';
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, powerMonitor, powerSaveBlocker, screen, shell, Notification } from 'electron';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { join, resolve, sep, basename, dirname, isAbsolute } from 'node:path';
@@ -5065,12 +5065,34 @@ ipcMain.on('app:readClipboardSync', (evt) => {
 // Claude sessions outside the app.
 
 // ─── IPC: folder picker ─────────────────────────────────────────────────────
-ipcMain.handle('dialog:chooseFolder', async (evt) => {
+/** Windows: the distro a "pick from WSL" dialog opens in: the configured one,
+ *  else the default distro (`wsl -l -q` lists it first; output is UTF-16). */
+function defaultWslDistro(): string | null {
+  const configured = readConfig().wslDistro?.trim();
+  if (configured) return configured;
+  try {
+    const out = execFileSync('wsl.exe', ['-l', '-q'], { encoding: 'utf16le', timeout: 5000 });
+    return out.split(/\r?\n/).map((l) => l.replace(/\0/g, '').trim()).find(Boolean) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+ipcMain.handle('dialog:chooseFolder', async (evt, opts?: { wsl?: boolean }) => {
   const win = BrowserWindow.fromWebContents(evt.sender);
   if (!win) return { ok: false as const, error: 'no window' };
+  // "pick from WSL": the Windows dialog hides Explorer's "Linux" shortcut, so open
+  // it straight inside the distro's filesystem (\\wsl.localhost\<distro>\home).
+  let defaultPath: string | undefined;
+  if (opts?.wsl && process.platform === 'win32') {
+    const distro = defaultWslDistro();
+    if (!distro) return { ok: false as const, error: 'no WSL distro found (wsl -l -q)' };
+    defaultPath = `\\\\wsl.localhost\\${distro}\\home`;
+  }
   const res = await dialog.showOpenDialog(win, {
     properties: ['openDirectory', 'createDirectory'],
-    title: 'Pick a folder'
+    title: defaultPath ? 'Pick a folder inside WSL' : 'Pick a folder',
+    defaultPath
   });
   if (res.canceled || res.filePaths.length === 0) return { ok: false as const, error: 'cancelled' };
   return { ok: true as const, path: res.filePaths[0] };
