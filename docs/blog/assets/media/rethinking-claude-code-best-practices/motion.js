@@ -42,7 +42,7 @@
     g.addEventListener("click", fn);
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
   };
-  const ring = (g, x, y, w, h, rx = 14) => el("rect", { x, y, width: w, height: h, rx, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, "stroke-dasharray": "4 6", class: "mg-ring" }, g);
+  const ring = (g, x, y, w, h, rx = 14) => el("rect", { x, y, width: w, height: h, rx, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, "stroke-dasharray": "4 6", "stroke-opacity": 0, class: "mg-ring" }, g);
   /* a pill shaped label; returns { g, bg, t, set(s, fill) } */
   const pill = (p, x, y, s, size, fill = "#fff", anchor = "middle", isMono = true) => {
     const g = el("g", {}, p);
@@ -70,6 +70,8 @@
   /* an in-picture toggle or choice button: rounded box, label, focus ring */
   const chip = (p, x, y, w, h, label, size, fn, aria) => {
     const g = el("g", {}, p); tf(g, x, y);
+    const pad = Math.max(0, (60 - h) / 2);
+    el("rect", { x: -6, y: -pad, width: w + 12, height: h + 2 * pad, fill: "#fff", "fill-opacity": 0 }, g);
     ring(g, -5, -5, w + 10, h + 10, h / 2 + 5);
     const bg = rect(g, 0, 0, w, h, "#fff", h / 2, 2.5);
     const t = txt(g, w / 2, h / 2 + size * 0.36, label, { "font-size": fitSize(label, size, w - 20), "text-anchor": "middle", "font-weight": 700 });
@@ -87,45 +89,43 @@
   SC.hero = {
     w: 960, h: 540, dur: 1, still: 0,
     build(svg) {
-      mono(svg, 64, 112, "RETHINKING CLAUDE CODE BEST PRACTICES", { "font-size": 17, fill: INK3 });
-      txt(svg, 58, 212, "From the prompt", { "font-size": 78, "font-weight": 800 });
-      txt(svg, 58, 300, "to the setup", { "font-size": 78, "font-weight": 800 });
-      el("rect", { x: 62, y: 324, width: 230, height: 14, rx: 7, fill: YEL }, svg);
-      txt(svg, 62, 392, "Long sessions you can leave running,", { "font-size": 25, "font-weight": 500, fill: INK2 });
-      txt(svg, 62, 428, "explained and set up in Munder Difflin.", { "font-size": 25, "font-weight": 500, fill: INK2 });
-      /* an old sticky note in all caps, crossed out */
-      const note = el("g", {}, svg); tf(note, 806, 98, 0.82, -5);
-      rect(note, -112, -52, 224, 104, SOFT, 6);
-      mono(note, 0, -14, "IMPORTANT:", { "font-size": 19, "text-anchor": "middle" });
-      mono(note, 0, 18, "ALWAYS USE...", { "font-size": 19, "text-anchor": "middle" });
-      path(note, "M-96 -40 L96 40", INK, 4);
+      txt(svg, 58, 196, "From the prompt", { "font-size": 72, "font-weight": 800 });
+      txt(svg, 58, 280, "to the setup", { "font-size": 72, "font-weight": 800 });
+      el("rect", { x: 62, y: 306, width: 230, height: 16, rx: 8, fill: YEL }, svg);
+      txt(svg, 62, 392, "Claude Code best practices,", { "font-size": 32, "font-weight": 600, fill: INK2 });
+      txt(svg, 62, 436, "set up in Munder Difflin", { "font-size": 32, "font-weight": 600, fill: INK2 });
+      /* an old all caps note, crossed out */
+      const note = el("g", {}, svg); tf(note, 820, 96, 0.9, -5);
+      rect(note, -112, -50, 224, 100, SOFT, 6);
+      mono(note, 0, -8, "IMPORTANT:", { "font-size": 24, "text-anchor": "middle" });
+      mono(note, 0, 26, "ALWAYS...", { "font-size": 24, "text-anchor": "middle" });
+      path(note, "M-96 -38 L96 38", INK, 5);
       /* the stack that does the work now */
-      const L = [["The model", "#fff"], ["Auto mode", TB], ["Deny rules", TL], ["Sandbox", TG], ["Checks and CI", TO]];
+      const L = [["Model", "#fff"], ["Auto mode", TB], ["Deny rules", TL], ["Sandbox", TG], ["Checks", TO]];
       L.forEach(([s, f], i) => {
-        const y = 238 + i * 52, x = 652 + i * 8;
-        rect(svg, x, y, 250, 44, f, 10);
-        txt(svg, x + 18, y + 29, s, { "font-size": 20, "font-weight": 700 });
-        dot(svg, x + 226, y + 22, 9, i === 4 ? GREEN : YEL, 2);
+        const y = 236 + i * 58, x = 700 + i * 6;
+        rect(svg, x, y, 230, 50, f, 12, 3);
+        txt(svg, x + 20, y + 34, s, { "font-size": 26, "font-weight": 800 });
+        dot(svg, x + 202, y + 25, 11, i === 4 ? GREEN : YEL, 2.5);
       });
-      mono(svg, 664, 524, "WHAT DOES THE JOB NOW", { "font-size": 14, fill: INK3 });
       return () => {};
     },
   };
 
   /* ---------------------------------------------------------------- 1. who does each job */
   SC.loop = {
-    dur: 10, still: 8, wide: [800, 580], tall: [600, 840],
+    dur: 10, still: 8, wide: [800, 580], tall: [600, 870],
     build(svg, api, L) {
       const T = L.tall;
       const top = head(svg, L, "Who does each job now?", T ? "" : "tap before or after");
       const JOBS = ["Steer", "Approve", "Say no", "Check", "Start sessions"];
       const OWN = [["The model"], ["Auto mode"], ["Deny rules and", "the sandbox"], ["Tests, hooks, CI", "and a reviewer"], ["A main session"]];
-      const fs = T ? 22 : 17, ch = T ? 48 : 36;
+      const fs = T ? 22 : 17, ch = T ? 84 : 36, cfs = T ? 30 : 17;
       /* chips */
       let mode = null, from = 0, target = 0, at = -10, kNow = 0;
       const set = (to) => { from = kNow; target = to; at = api.now(); mode = to; chips.forEach((c, i) => c.set(i === to)); api.poke(); };
-      const chips = [["Before", 0], ["After", 1]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 150 : 118), top, T ? 136 : 106, ch, s, fs, () => set(v), s === "Before" ? "Show earlier this year" : "Show today"));
-      const r0 = top + ch + (T ? 40 : 30), step = T ? 104 : 62, rh = T ? 82 : 46;
+      const chips = [["Before", 0], ["After", 1]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 200 : 118), top, T ? 186 : 106, ch, s, cfs, () => set(v), s === "Before" ? "Show earlier this year" : "Show today"));
+      const r0 = top + ch + (T ? 32 : 30), step = T ? 104 : 62, rh = T ? 82 : 46;
       const jx = T ? 30 : 36, jw = T ? 214 : 170, ox = T ? 270 : 430, ow = L.W - ox - (T ? 30 : 36);
       const rows = JOBS.map((s, i) => {
         const y = r0 + i * step;
@@ -149,7 +149,7 @@
       const A = { x: T ? jx : ox, y: yb + (T ? 22 : 18), w: T ? L.W - 2 * jx : ow, h: T ? 60 : 42 };
       return (t, now) => {
         let k = io(seg(t, 4, 5.2)) * (1 - io(seg(t, 9, 9.9)));
-        if (mode !== null) k = lerp(from, target, io(seg(now, at, at + 0.9)));
+        if (mode !== null) k = api.calm ? target : lerp(from, target, io(seg(now, at, at + 0.9)));
         kNow = k;
         if (mode === null) chips.forEach((c, i) => c.set(i === (k > 0.5 ? 1 : 0)));
         const kb = cl(1 - k * 1.6), ka = seg(k, 0.4, 1);
@@ -175,81 +175,81 @@
 
   /* ---------------------------------------------------------------- 2. three layers */
   SC.layers = {
-    dur: 13.5, still: 11.8, wide: [800, 430], tall: [600, 1040],
+    dur: 13.5, still: 11.8, wide: [800, 450], tall: [600, 1000],
     build(svg, api, L) {
       const T = L.tall;
       const top = head(svg, L, "Three commands, three layers", T ? "" : "pick a mode");
-      const fs = T ? 22 : 16, ms = T ? 21 : 13, ch = T ? 48 : 36;
+      const fs = T ? 30 : 16, ms = T ? 21 : 13, ch = T ? 84 : 36;
       let auto = true;
-      const chips = [["Autonomous", false], ["Auto mode", true]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 212 : 162), top, T ? 196 : 150, ch, s, fs, () => { auto = v; chips.forEach((c, j) => c.set(j === i)); api.seek(0); }, s === "Autonomous" ? "Show the Autonomous switch, bypassPermissions" : "Show Claude Code's auto mode"));
-      chips[1].set(true);
-      const lx0 = T ? 30 : 36, lx1 = T ? L.W - 30 : 520;
-      const y0 = top + ch + (T ? 40 : 28);
-      const bandH = T ? 128 : 66, gap = T ? 24 : 22;
+      const chips = [["Autonomous", false], ["Auto mode", true]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 282 : 162), top, T ? 258 : 150, ch, s, fs, () => { auto = v; chips.forEach((c, j) => c.set(j === i)); api.seek(0); }, s === "Autonomous" ? "Show the Autonomous switch, bypassPermissions" : "Show Claude Code's auto mode"));
+      chips.forEach((c, j) => c.set(j === 1));
+      const lx0 = T ? 30 : 36, lx1 = T ? L.W - 30 : 540;
+      const y0 = top + ch + (T ? 28 : 28);
+      const bandH = T ? 112 : 66, gap = T ? 18 : 22;
       const bands = [["DENY RULES", "checked first, in every mode"], ["CLASSIFIER", "a second model"], ["SANDBOX", "the OS limits what it runs"]];
-      const by = bands.map((_, i) => y0 + (T ? 20 : 14) + i * (bandH + gap));
+      const by = bands.map((_, i) => y0 + (T ? 8 : 14) + i * (bandH + gap));
+      const rowY = (i) => (T ? by[i] + bandH - 22 : by[i] + bandH / 2);
       const bandG = bands.map(([a, b], i) => {
         const g = el("g", {}, svg);
         const r = rect(g, lx0, by[i], lx1 - lx0, bandH, [TL, TB, TG][i], 14);
-        mono(g, lx0 + 16, by[i] + (T ? 36 : 26), a, { "font-size": ms });
-        const sub = txt(g, lx0 + 16, by[i] + (T ? 70 : 50), b, { "font-size": T ? 21 : 14, "font-weight": 500, fill: INK2 });
+        mono(g, lx0 + 16, by[i] + (T ? 34 : 26), a, { "font-size": ms });
+        const sub = txt(g, lx0 + 16, by[i] + (T ? 60 : 50), b, { "font-size": T ? 21 : 14, "font-weight": 500, fill: INK2 });
         return { g, r, sub };
       });
       /* a secret file at the right end of the sandbox */
-      const env = el("g", {}, svg); tf(env, lx1 - (T ? 60 : 56), T ? by[2] + bandH - 30 : by[2] + bandH / 2);
-      const envR = rect(env, T ? -38 : -30, -22, T ? 76 : 60, 44, "#fff", 6, 2);
-      mono(env, 0, 6, ".env", { "font-size": T ? 21 : 13, "text-anchor": "middle" });
-      /* the moving command */
-      const cmdP = pill(svg, 0, 0, "", T ? 21 : 14, "#fff");
+      const env = el("g", {}, svg); tf(env, lx1 - (T ? 58 : 50), rowY(2));
+      const envR = rect(env, T ? -40 : -30, T ? -20 : -22, T ? 80 : 60, T ? 40 : 44, "#fff", 6, 2);
+      mono(env, 0, T ? 7 : 6, ".env", { "font-size": T ? 21 : 13, "text-anchor": "middle" });
+      /* the moving command: left aligned on phones, centred right of the labels on wide screens */
+      const ps = T ? 21 : 14;
+      const cmdP = pill(svg, 0, 0, "", ps, "#fff", T ? "start" : "middle");
       const kid = el("g", {}, svg); dot(kid, 0, 0, T ? 11 : 8, PINK, 2);
-      
-      const stamp = pill(svg, 0, 0, "", T ? 21 : 13, ORANGE);
       /* the log */
-      const gx = T ? 30 : 540, gy = T ? by[2] + bandH + 56 : by[0];
+      const gx = T ? 30 : 556, gy = T ? by[2] + bandH + 54 : by[0];
+      const lw = T ? L.W - 60 : 208, lh = T ? 84 : 76, ls = T ? 94 : 88;
       mono(svg, gx, gy - 14, "WHAT HAPPENED", { "font-size": ms, fill: INK3 });
       const logs = [0, 1, 2].map((i) => {
         const g = el("g", {}, svg);
-        const r = rect(g, gx, gy + i * (T ? 104 : 88), (T ? L.W - 60 : 224), T ? 90 : 76, "#fff", 12);
-        const a = mono(g, gx + 14, gy + i * (T ? 104 : 88) + (T ? 34 : 27), "", { "font-size": ms });
-        const b = txt(g, gx + 14, gy + i * (T ? 104 : 88) + (T ? 70 : 55), "", { "font-size": T ? 21 : 14, "font-weight": 600, fill: INK2 });
+        const r = rect(g, gx, gy + i * ls, lw, lh, "#fff", 12);
+        const a = mono(g, gx + 14, gy + i * ls + (T ? 32 : 27), "", { "font-size": ms });
+        const b = txt(g, gx + 14, gy + i * ls + (T ? 66 : 55), "", { "font-size": T ? 21 : 14, "font-weight": 600, fill: INK2 });
         return { g, r, a, b };
       });
       const CMDS = [
         { c: "git reset --hard", stop: () => 0, out: () => ["Blocked by a deny rule", ORANGE] },
-        { c: "git push --force", stop: () => (auto ? 1 : 3), out: () => (auto ? ["Blocked by the classifier", ORANGE] : ["Runs. Nothing checked it", YEL]) },
+        { c: "git push --force", stop: () => (auto ? 1 : 2), out: () => (auto ? ["Blocked by the classifier", ORANGE] : ["Runs. Nothing checked it", YEL]) },
         { c: "npm test", stop: () => 2, out: () => ["Runs. .env stays shut", GREEN] },
       ];
-      const cx = T ? 110 : 300;
-      const rowY = (i) => (T ? by[i] + bandH - 30 : by[i] + bandH / 2);
+      const pw = (s) => tw(s, ps, true, true) + ps * 1.4;
       return (t) => {
         bandG[1].r.setAttribute("stroke-dasharray", auto ? "" : "8 8");
         bandG[1].r.setAttribute("fill", auto ? TB : "#fff");
         bandG[1].sub.textContent = auto ? "a second model" : "skipped in bypassPermissions";
         const i = Math.min(2, Math.floor(t / 4.4)), lt = t - i * 4.4, C = CMDS[i], stop = C.stop();
-        /* travel: from above band 0 down to its stop band (3 = past the sandbox, ran with no check) */
-        const yStart = y0 - 8, yStop = rowY(Math.min(stop, 2));
+        const cx = T ? lx0 + 16 : i === 2 ? 340 : 390;
+        const yStart = y0 - (T ? 4 : 8), yStop = rowY(stop);
         const k = io(seg(lt, 0.2, 1.4));
-        cmdP.set(C.c, "#fff");
+        const [msg, col] = C.out(); void msg;
+        const done = lt > 1.5;
+        cmdP.set(C.c, done && i < 2 ? (col === YEL ? YEL : ORANGE) : "#fff");
         tf(cmdP.g, cx, lerp(yStart, yStop, k));
         op(cmdP.g, seg(lt, 0, 0.2) * (1 - seg(lt, 3.9, 4.3)));
+        /* the band that stopped it lights up */
+        bandG.forEach((b, j) => b.r.setAttribute("stroke-width", i < 2 && col !== YEL && j === stop && done && lt < 4.2 ? 4.5 : 2.5));
         /* the dependency inside npm test runs for .env and bounces off */
-        const kd = seg(lt, 1.6, 2.6), ex = lx1 - (T ? 104 : 100);
-        const kxb = kd < 0.7 ? lerp(cx + (T ? 90 : 62), ex, oc(kd / 0.7)) : lerp(ex, ex - 16, (kd - 0.7) / 0.3);
-        tf(kid, kxb, rowY(2) + (T ? 0 : 10));
+        const kd = seg(lt, 1.6, 2.6);
+        const k0 = (T ? cx + pw(C.c) : cx + pw(C.c) / 2) + 18, ex = lx1 - (T ? 112 : 92);
+        const kxb = kd < 0.7 ? lerp(k0, ex, oc(kd / 0.7)) : lerp(ex, ex - 14, (kd - 0.7) / 0.3);
+        tf(kid, kxb, rowY(2));
         op(kid, i === 2 && lt > 1.5 && lt < 3.9 ? 1 : 0);
         envR.setAttribute("fill", i === 2 && lt > 2.3 && lt < 4.2 ? TO : "#fff");
-        if (i === 2) bandG[2].sub.textContent = lt > 1.5 && lt < 4.2 ? "a dependency tries .env" : "the OS limits what it runs"; else bandG[2].sub.textContent = "the OS limits what it runs";
-        /* stamp */
-        const [msg, col] = C.out();
-        stamp.set(stop === 3 ? "RAN" : "BLOCKED", col === YEL ? YEL : ORANGE);
-        tf(stamp.g, cx + tw(C.c, T ? 21 : 14, true, true) / 2 + (T ? 70 : 56), yStop, pop(seg(lt, 1.5, 1.8)));
-        op(stamp.g, i === 2 ? 0 : 1 - seg(lt, 3.9, 4.3));
+        bandG[2].sub.textContent = i === 2 && lt > 1.5 && lt < 4.2 ? "a dependency tries .env" : "the OS limits what it runs";
         /* log lines fill in and stay */
         logs.forEach((l, j) => {
           const shown = j < i || (j === i && lt > 1.8);
           const [m, c] = CMDS[j].out();
           l.a.textContent = CMDS[j].c; l.b.textContent = m;
-          l.b.setAttribute("font-size", fitSize(m, T ? 21 : 14, (T ? L.W - 90 : 196), false));
+          l.b.setAttribute("font-size", fitSize(m, T ? 21 : 14, lw - 28, false));
           l.r.setAttribute("fill", shown ? (c === GREEN ? TG : c === YEL ? SOFT : TO) : "#fff");
           op(l.a, shown ? 1 : 0.25); op(l.b, shown ? 1 : 0);
         });
@@ -259,15 +259,15 @@
 
   /* ---------------------------------------------------------------- 3. the stop hook */
   SC.stop = {
-    dur: 11, still: 10, wide: [800, 440], tall: [600, 580],
+    dur: 11, still: 10, wide: [800, 440], tall: [600, 600],
     build(svg, api, L) {
       const T = L.tall;
       const top = head(svg, L, "What the exit code does", T ? "" : "pick one");
-      const fs = T ? 22 : 16, ms = T ? 21 : 13, ch = T ? 48 : 36;
+      const fs = T ? 30 : 16, ms = T ? 21 : 13, ch = T ? 84 : 36;
       let two = true;
-      const chips = [["exit 1", false], ["exit 2", true]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 150 : 118), top, T ? 136 : 106, ch, s, fs, () => { two = v; chips.forEach((c, j) => c.set(j === i)); api.seek(0); }, s === "exit 1" ? "Show a hook that exits 1" : "Show a hook that exits 2"));
-      chips[1].set(true);
-      const ly = top + ch + (T ? 230 : 160), x0 = T ? 50 : 70, x1 = L.W - (T ? 50 : 80), gx = T ? 350 : 540;
+      const chips = [["exit 1", false], ["exit 2", true]].map(([s, v], i) => chip(svg, (T ? 30 : 36) + i * (T ? 200 : 118), top, T ? 186 : 106, ch, s, fs, () => { two = v; chips.forEach((c, j) => c.set(j === i)); api.seek(0); }, s === "exit 1" ? "Show a hook that exits 1" : "Show a hook that exits 2"));
+      chips.forEach((c, j) => c.set(j === 1));
+      const ly = top + ch + (T ? 214 : 160), x0 = T ? 50 : 70, x1 = L.W - (T ? 50 : 80), gx = T ? 350 : 540;
       path(svg, `M${x0} ${ly} H${x1}`, LINE, 6);
       const run = path(svg, "", INK, 6);
       mono(svg, x0, ly + (T ? 44 : 34), "START", { "font-size": ms, fill: INK3 });
@@ -287,7 +287,7 @@
       const flagR = el("path", { d: "M0 -62 H40 L30 -50 L40 -38 H0 Z", fill: "#fff", stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, flag);
       const doneT = pill(svg, x1, ly + (T ? 50 : 40), "DONE", T ? 21 : 13, "#fff", "end");
       const agent = el("g", {}, svg); dot(agent, 0, 0, T ? 16 : 13, YEL, 3);
-      const tries = mono(svg, x0, top + ch + (T ? 50 : 40), "", { "font-size": ms, fill: INK2 });
+      const tries = mono(svg, x0, top + ch + (T ? 46 : 40), "", { "font-size": ms, fill: INK2 });
       return (t) => {
         /* exit 2: run, fail, loop back, run again, pass. exit 1: run, fail, finish anyway */
         let x, y = ly, phase;
@@ -333,7 +333,7 @@
       const ms = T ? 21 : 13;
       const ST = [
         ["1  FIND", "A fresh reviewer", "It didn't write the code", TB],
-        ["2  FIX", "The agent that wrote it", "It has the context", TP],
+        ["2  FIX", "The author agent", "It has the context", TP],
         ["3  DECIDE", "Your branch rules", "Written before the PR", SOFT],
       ];
       const pos = ST.map((s, i) => {
@@ -349,18 +349,17 @@
       });
       /* the pull request card */
       const card = el("g", {}, svg);
-      rect(card, -60, -26, 120, 52, "#fff", 10);
-      mono(card, 0, 7, "PR #41", { "font-size": T ? 21 : 14, "text-anchor": "middle" });
-      const find = pill(svg, 0, 0, "auth.ts:42 token not refreshed", T ? 21 : 12, TO, "start");
+      const cardR = rect(card, T ? -70 : -60, -26, T ? 140 : 120, 52, "#fff", 10);
+      const cardT = mono(card, 0, 7, "PR #41", { "font-size": T ? 21 : 14, "text-anchor": "middle" });
+      const find = pill(svg, 0, 0, "auth.ts:42 stale token", T ? 21 : 12, TO, "start");
       const checks = ["CI job passed", "Code owner approved", "Threads resolved"].map((s, i) => {
         const g = el("g", {}, svg);
-        const p = pos[2], x = p.x + 16, y = p.y + (T ? 134 : 128) + i * (T ? 34 : 36);
+        const p = pos[2], x = p.x + 16, y = p.y + (T ? 150 : 128) + i * (T ? 44 : 36);
         dot(g, x + 10, y - 5, T ? 11 : 10, "#fff", 2);
         const tick = path(g, `M${x + 4} ${y - 5} l4 4 8 -9`, INK, 2.5);
         txt(g, x + 30, y + 1, s, { "font-size": T ? 21 : 14, "font-weight": 600 });
         return { g, tick };
       });
-      const merged = pill(svg, 0, 0, "MERGED", T ? 22 : 15, GREEN);
       const second = txt(svg, pos[0].x + 16, pos[0].y + (T ? 150 : 134), "Second look: nothing new", { "font-size": T ? 21 : 14, "font-weight": 600, fill: INK2 });
       const hit = el("g", {}, svg);
       ring(hit, 8, 8, L.W - 16, L.H - 16, 20);
@@ -377,11 +376,13 @@
         const fp = T ? [pos[0].x + 16, pos[0].y + 146] : [pos[0].x + 16, pos[0].y + 130];
         const fx = t < 2.6 ? fp : [lerp(fp[0], pos[1].x + 16, io(seg(t, 2.6, 3.2))), lerp(fp[1], (T ? pos[1].y + 146 : pos[1].y + 130), io(seg(t, 2.6, 3.2)))];
         tf(find.g, fx[0], fx[1], pop(seg(t, 1, 1.4)));
-        find.set(t > 4.4 ? "auth.ts:42 fixed" : "auth.ts:42 token not refreshed", t > 4.4 ? TG : TO);
+        find.set(t > 4.4 ? "auth.ts:42 fixed" : "auth.ts:42 stale token", t > 4.4 ? TG : TO);
         const again = T ? null : null; void again;
         checks.forEach((c, i) => { op(c.tick, seg(t, 7.8 + i * 0.6, 8.1 + i * 0.6)); });
         const mp = at(2);
-        tf(merged.g, mp[0] + (T ? 30 : 34), mp[1] - 26, pop(seg(t, 9.8, 10.2)), -8);
+        const mk = seg(t, 9.8, 10.1), m = mk > 0.5;
+        cardR.setAttribute("fill", m ? GREEN : "#fff"); cardT.textContent = m ? "MERGED" : "PR #41";
+        tf(card, p[0], p[1], 1 + 0.12 * Math.sin(Math.PI * mk)); void mp;
         op(second, seg(t, 5.8, 6.2));
       };
     },
@@ -416,10 +417,12 @@
     const [W, H] = sc.w ? [sc.w, sc.h] : (tall ? sc.tall : sc.wide) || [800, 600];
     return { W, H, tall: !!(tall && sc.tall) };
   };
+  /* scenes on screen now: the site's download pop up waits while any of them is in view (data-ad-hold) */
+  const showing = new Set();
   const mount = (fig) => {
     const sc = SC[fig.dataset.scene], img = fig.querySelector("img"); if (!sc || !img) return;
     const alt = img.alt || "";
-    let svg = img, L = null, draw = () => {}, off = 0, raf = 0, seen = false, held = calm;
+    let svg = img, L = null, draw = () => {}, off = 0, raf = 0, seen = false, held = calm || frozen;
     const base = performance.now(), clock = () => (performance.now() - base) / 1000;
     const box = sc.scroll ? fig.closest(".mg-scrolly") : null;
     let pinned = false, pinBox = null;
@@ -436,10 +439,11 @@
     const frame = () => {
       const now = clock();
       if (sc.scroll) { draw(frozen ? (isNaN(fixed) ? sc.still : fixed) : held || !pinned ? sc.still : progress(), now); holdCheck(); }
-      else draw(held ? sc.still : (((now + off) % sc.dur) + sc.dur) % sc.dur, now);
+      else draw(held ? (frozen && !isNaN(fixed) ? fixed : sc.still) : (((now + off) % sc.dur) + sc.dur) % sc.dur, now);
     };
     const tick = () => { cancelAnimationFrame(raf); frame(); if (seen && !held && !sc.scroll) raf = requestAnimationFrame(tick); };
-    const api = { now: clock, seek: (s) => { off = s - clock(); held = false; tick(); }, poke: () => { if (!sc.scroll) held = false; tick(); } };
+    const still = calm || frozen;
+    const api = { now: clock, calm: still, seek: (s) => { off = s - clock(); if (!still) held = false; tick(); }, poke: () => { if (!sc.scroll && !still) held = false; tick(); } };
     const build = () => {
       L = layoutFor(sc, fig);
       const next = el("svg", { viewBox: `0 0 ${L.W} ${L.H}`, class: "mg-svg" + (L.tall ? " mg-tall" : ""), role: "group", "aria-label": alt });
@@ -477,7 +481,8 @@
     if (window.ResizeObserver) new ResizeObserver(() => { if (L && layoutFor(sc, fig).tall !== L.tall) build(); }).observe(fig);
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting;
-      if (!seen) hold(false);
+      if (!sc.scroll) { if (seen) showing.add(fig); else showing.delete(fig); hold(showing.size > 0); }
+      else if (!seen) hold(false);
       if (seen) { tick(); if (!fig.dataset.sent && window.posthog) { fig.dataset.sent = 1; window.posthog.capture("blog_scene_view", { slug: slug(), scene: fig.dataset.scene }); } }
       else cancelAnimationFrame(raf);
     }, { threshold: sc.scroll ? 0 : 0.25 }).observe(box || fig);
