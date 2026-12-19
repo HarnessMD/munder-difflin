@@ -14,6 +14,7 @@ import { CodexFoldersSection } from './CodexFoldersSection';
 import { CodexMemorySwitches } from './settings/CodexMemorySwitches';
 import { ResponseStyleSection } from './ResponseStyleSection';
 import { AiEnginesSettings } from './AiEnginesSettings';
+import { ClaudeAccountsSettings } from './ClaudeAccountsSettings';
 import { REALTIME_MODEL } from '@shared/realtimePricing';
 import {
   isArabicTerminalEnabled,
@@ -843,6 +844,10 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
                           </div>
                         </div>
                       </div>
+
+                      <div style={{ height: 1, background: 'var(--cth-ink-300)' }} />
+
+                      <ClaudeAccountsSettings />
 
                       <div style={{ height: 1, background: 'var(--cth-ink-300)' }} />
 
