@@ -163,21 +163,59 @@ export function toWslPaths(s: string, distro: string): string {
  * cwd, every arg and every env value get their Windows paths rewritten for the
  * distro (`C:\…` → `/mnt/c/…`, `\\wsl.localhost\<distro>\…` → `/…`), so the CLI
  * finds `--settings`, `--add-dir` and its inbox from inside Linux. Env vars cross
- * the boundary via WSLENV.
+ * the boundary via WSLENV: the agent's own env, plus the inherited credentials
+ * and provider settings `wslForwardedNames` picks (a key exported on Windows
+ * reaches a host agent through the env, so it must reach a WSL agent too).
  * ponytail: hooks socket is a Windows named pipe, unreachable from WSL — agents
  * run and message via the shared /mnt hive dir, but hook telemetry stays off.
  */
+/** Inherited host variables that cross into the distro by name. Credentials and
+ *  provider switches only: their values are never paths. Everything else
+ *  (PATH, TEMP, USERPROFILE, CLAUDE_CONFIG_DIR, proxies on 127.0.0.1) describes
+ *  the Windows side and would break or mislead a Linux CLI. */
+const WSL_FORWARD_RE = /(?:_API_KEY|_AUTH_TOKEN|_OAUTH_TOKEN|_BASE_URL)$/;
+const WSL_FORWARD_NAMES = new Set([
+  'CLAUDE_CODE_USE_BEDROCK',
+  'CLAUDE_CODE_USE_VERTEX',
+  'ANTHROPIC_MODEL',
+  'AWS_REGION',
+  'AWS_PROFILE',
+  'CLOUD_ML_REGION',
+  'ANTHROPIC_VERTEX_PROJECT_ID'
+]);
+
+/** Names of inherited host variables to list in WSLENV: set in `parentEnv`, not
+ *  already carried by the agent's own env, and not already in WSLENV. */
+export function wslForwardedNames(
+  parentEnv: Record<string, string | undefined>,
+  own: Record<string, string>,
+  parentWslEnv?: string
+): string[] {
+  const listed = new Set(
+    [...Object.keys(own), ...(parentWslEnv ?? '').split(':').map((e) => e.split('/')[0])]
+      .filter(Boolean)
+      .map((k) => k.toUpperCase())
+  );
+  return Object.keys(parentEnv)
+    .filter((k) => parentEnv[k] && (WSL_FORWARD_RE.test(k) || WSL_FORWARD_NAMES.has(k)) && !listed.has(k.toUpperCase()))
+    .sort();
+}
+
 export function buildWslSpawn(
   distro: string,
   cwd: string,
   command: string,
   args: string[],
   env: Record<string, string> = {},
-  parentWslEnv?: string
+  parentWslEnv?: string,
+  parentEnv: Record<string, string | undefined> = {}
 ): { file: string; args: string[]; env: Record<string, string> } {
   const wslEnv: Record<string, string> = {};
   for (const [k, v] of Object.entries(env)) wslEnv[k] = toWslPaths(v, distro);
-  const WSLENV = [parentWslEnv, ...Object.keys(env).map((k) => `${k}/u`)].filter(Boolean).join(':');
+  // Inherited values already reach wsl.exe through buildPtyEnv; WSLENV only has
+  // to name them. No /p: a key or a URL is never a path.
+  const inherited = wslForwardedNames(parentEnv, env, parentWslEnv);
+  const WSLENV = [parentWslEnv, ...Object.keys(env).map((k) => `${k}/u`), ...inherited.map((k) => `${k}/u`)].filter(Boolean).join(':');
   return {
     file: 'wsl.exe',
     args: ['-d', distro, '--cd', toWslPath(cwd, distro) ?? cwd, '-e', 'bash', '-lic', 'exec "$0" "$@"', command, ...args.map((a) => toWslPaths(a, distro))],
@@ -897,7 +935,7 @@ export class PtyManager {
       let file: string;
       let spawnArgs: string[] | string;
       if (wslDistro) {
-        const w = buildWslSpawn(wslDistro, opts.cwd, opts.command, opts.args ?? [], opts.env, process.env.WSLENV);
+        const w = buildWslSpawn(wslDistro, opts.cwd, opts.command, opts.args ?? [], opts.env, process.env.WSLENV, process.env);
         file = w.file;
         spawnArgs = w.args;
         opts = { ...opts, env: w.env };

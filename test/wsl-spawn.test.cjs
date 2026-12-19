@@ -16,7 +16,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
-const { buildWslSpawn, parseWslUnc, toWslPath, toWslPaths } = loadTs('src/main/pty.ts');
+const { buildWslSpawn, parseWslUnc, toWslPath, toWslPaths, wslForwardedNames } = loadTs('src/main/pty.ts');
 const { argsToCommandLine } = require('node-pty/lib/windowsPtyAgent.js');
 
 const PROMPT = 'HIVE PROTOCOL\nread inbox/ (then "reply")\nline 3';
@@ -83,4 +83,24 @@ test('buildWslSpawn: WSLENV forwards agent env, values rewritten for the distro'
 
 test('buildWslSpawn: no env → no WSLENV', () => {
   assert.deepEqual(buildWslSpawn('Ubuntu', 'C:\\p', 'claude', []).env, {});
+});
+
+test('buildWslSpawn: inherited host credentials are named in WSLENV, host-only vars are not', () => {
+  const parent = {
+    ANTHROPIC_API_KEY: 'sk-ant-x', OPENAI_API_KEY: 'sk-o', CLAUDE_CODE_OAUTH_TOKEN: 't',
+    ANTHROPIC_BASE_URL: 'https://gw.example', CLAUDE_CODE_USE_BEDROCK: '1',
+    PATH: 'C:\\Windows', TEMP: 'C:\\Temp', USERPROFILE: 'C:\\Users\\T', CLAUDE_CONFIG_DIR: 'C:\\c',
+    HTTPS_PROXY: 'http://127.0.0.1:8080', EMPTY_API_KEY: ''
+  };
+  const w = buildWslSpawn('Ubuntu', 'C:\\p', 'claude', [], { HIVE_AGENT: 'jim' }, undefined, parent);
+  assert.equal(w.env.WSLENV, 'HIVE_AGENT/u:ANTHROPIC_API_KEY/u:ANTHROPIC_BASE_URL/u:CLAUDE_CODE_OAUTH_TOKEN/u:CLAUDE_CODE_USE_BEDROCK/u:OPENAI_API_KEY/u');
+  // The value already reaches wsl.exe through the inherited env; it is not copied or rewritten here.
+  assert.equal(w.env.ANTHROPIC_API_KEY, undefined);
+});
+
+test('wslForwardedNames: a name the agent env or WSLENV already carries is not listed twice', () => {
+  assert.deepEqual(
+    wslForwardedNames({ ANTHROPIC_API_KEY: 'a', OPENAI_API_KEY: 'b', GROK_API_KEY: 'c' }, { ANTHROPIC_API_KEY: 'own' }, 'openai_api_key/u:FOO'),
+    ['GROK_API_KEY']
+  );
 });
