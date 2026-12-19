@@ -1141,6 +1141,12 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 .sec.office-shot{padding:0 0 clamp(8px,2vw,24px)}
 .oshot{margin:0 auto;max-width:1180px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--raise);box-shadow:var(--sh2)}
 .oshot video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;background:var(--raise)}
+.oshot-demo{position:relative;max-width:1040px}
+.oshot-demo iframe{display:block;width:100%;height:auto;aspect-ratio:1280/800;border:0;background:#f4f2ec}
+html[data-theme="dark"] .oshot-demo iframe{background:#17171B}
+.oshot-open{display:none}
+.oshot-hint{margin:12px auto 0;text-align:center;font-size:14px;color:var(--ink3)}
+@media (max-width:700px){.oshot-demo iframe{pointer-events:none}.oshot-open{display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0;padding:0 0 14px;font-weight:600;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}.oshot-hint{display:none}}
 .foot-dev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #34312A}
 .foot-dev p{color:#CFC9BC;font-size:15px;line-height:1.55;max-width:44ch}
 .foot .foot-dev a.foot-gh{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 16px;border:1px solid #4A463D;border-radius:999px;color:#fff}
@@ -1310,14 +1316,12 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 
 </section>
 
-<!-- ===== OFFICE (founder, 2 Dec): the app recorded on our computer, cut to a 15 second loop (work/office-loop/make.sh) ===== -->
+<!-- ===== OFFICE (19 Dec): a clickable demo of the Pro app in docs/demo/. Plain HTML and CSS captured from the running app, no app source. ===== -->
 <section class="sec office-shot" id="office">
   <div class="wrap">
-    <figure class="oshot"><video id="officeShot" muted loop playsinline preload="none" poster="media/hero-sims-poster.webp?v=1796218478" width="1600" height="1000" aria-label="Recorded in the Munder Difflin app: the same team of agents at work in six simulations, the Off-white House, a pirate ship, a starship, a school of magic, a startup house and the original office.">
-      <source src="media/hero-sims-960.mp4?v=1796218478" type='video/mp4; codecs="avc1.64001F"' media="(max-width: 700px)">
-      <source src="media/hero-sims-1600-av1.mp4?v=1796218474" type='video/mp4; codecs="av01.0.08M.08"'>
-      <source src="media/hero-sims-1600.mp4?v=1796218460" type='video/mp4; codecs="avc1.640028"'>
-    </video></figure>
+    <figure class="oshot oshot-demo"><iframe id="officeDemo" src="demo/" loading="lazy" title="A working demo of the Munder Difflin app. Click around: open tasks, read the inbox, add an agent, send Michael a message." width="1280" height="800"></iframe>
+      <a class="oshot-open" href="demo/" target="_blank" rel="noopener">Open the demo full screen</a></figure>
+    <p class="oshot-hint">This is a live demo of the app. Click around, add an agent, or send Michael a message.</p>
 
     <!-- Remote Office strip (founder, 4 Dec, M30-809): phone app, then the MCP (Pro), then the office on the computer.
          Facts: hive/shared/eng/kb-pro-supermemory/MCP-DESIGN.md (Pro: memory search and hand offs to the computer,
@@ -1842,7 +1846,6 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
     document.head.appendChild(s);
   })();
 </script>
-<script>(function(){var v=document.getElementById('officeShot');if(!v)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=navigator.connection;if(c&&c.saveData)return;v.muted=true;var vis=!('IntersectionObserver' in window),go=false;var tick=function(){if(!go)return;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()};if(!vis)new IntersectionObserver(function(e){vis=e[0].isIntersecting;tick()},{threshold:0.15}).observe(v);var start=function(){go=true;tick()};if(document.readyState==='complete')start();else addEventListener('load',start)})();</script>
 <script>
 (function(){
   var still = /[?&]still/.test(location.search);
