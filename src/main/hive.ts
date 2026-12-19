@@ -4125,7 +4125,7 @@ export class HiveManager {
       writeFileSync(legacy, GROK_HOOK_SHIM, 'utf8');
       const shared = this.installSharedShim('grok-hook.cjs');
       const shim = shared?.shim ?? legacy;
-      const command = shared ? [`"${shared.launcher}"`, `"${shim}"`].join(' ') : this.nodeRun(shim);
+      const command = grokHookCommand(shared ? [`"${shared.launcher}"`, `"${shim}"`].join(' ') : this.nodeRun(shim));
       const tool = (matcher?: string) => ({
         ...(matcher ? { matcher } : {}),
         // Let Grok apply its event-aware defaults (5s normally, 600s for Stop).
@@ -5517,6 +5517,16 @@ process.stdin.on('end', () => {
   } catch (_) { process.exit(0); }
 });
 `;
+
+/** Grok runs hook commands through PowerShell on Windows. There a line that
+ *  STARTS with a quoted path (`"<launcher>" "<shim>"`) is a string expression,
+ *  not a command, so the second string is a ParserError ("Unexpected token")
+ *  and every hook exits 1 (#749). The call operator `&` makes PowerShell invoke
+ *  it. Applied to the bare-`node` fallback too: `& node "<shim>"` is equally
+ *  valid, so there is one shape on win32. POSIX output is unchanged. */
+export function grokHookCommand(cmd: string, platform: NodeJS.Platform = process.platform): string {
+  return platform === 'win32' ? `& ${cmd}` : cmd;
+}
 
 // ─── grok-hook shim (written to <hive>/bin/grok-hook.cjs) ───────────────────
 // Grok's lifecycle events and decisions are Claude-compatible, but the wire
