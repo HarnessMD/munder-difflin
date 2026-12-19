@@ -26,6 +26,23 @@ const { approvalsToShow } = loadTs('src/shared/approvalView.ts');
 
 const MIN = 60 * 1000;
 
+// Windows makes a symbolic link only with Developer Mode or admin rights; without them
+// symlinkSync throws EPERM. The symbolic-link cases are skipped there, not failed.
+function canSymlink() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-link-'));
+  try {
+    fs.symlinkSync(path.join(d, 'target'), path.join(d, 'link'));
+    return true;
+  } catch (e) {
+    if (e.code === 'EPERM') return false;
+    throw e;
+  } finally {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+}
+const SYMLINKS = canSymlink();
+const NO_SYMLINKS = SYMLINKS ? false : 'this account cannot make symbolic links (Windows without Developer Mode or admin rights)';
+
 function tmpDir(t) {
   const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-')));
   t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
@@ -196,14 +213,15 @@ test('a save never writes through a link an agent planted in the policy folder',
   // HsienW's case: while the guardrail is off an agent links the old, predictable temp
   // name to the app's config.json; the next save must not overwrite that file.
   const dir = tmpDir(t);
-  const victims = ['hard', 'soft'].map((kind) => {
+  if (!SYMLINKS) t.diagnostic(`symbolic-link cases skipped: ${NO_SYMLINKS}`);
+  const victims = (SYMLINKS ? ['hard', 'soft'] : ['hard']).map((kind) => {
     const v = path.join(tmpDir(t), `config-${kind}.json`);
     fs.writeFileSync(v, '{"guardrail":true}');
     return v;
   });
   const f = path.join(dir, APPROVALS_FILE);
   fs.linkSync(victims[0], `${f}.${process.pid}.tmp`);
-  fs.symlinkSync(victims[1], `${f}.${process.pid}.1.tmp`);
+  if (SYMLINKS) fs.symlinkSync(victims[1], `${f}.${process.pid}.1.tmp`);
   const { a } = desk(t, { dir });
   const waiting = a.check(call()).entry;
   for (const v of victims) assert.equal(fs.readFileSync(v, 'utf8'), '{"guardrail":true}', 'the link target is untouched');
@@ -215,7 +233,7 @@ test('a save never writes through a link an agent planted in the policy folder',
 
   // Even at the exact temp name it picks, a planted link of either kind is refused,
   // not written through, and nothing lands in the approvals file.
-  for (const [i, plant] of [fs.linkSync, fs.symlinkSync].entries()) {
+  for (const [i, plant] of (SYMLINKS ? [fs.linkSync, fs.symlinkSync] : [fs.linkSync]).entries()) {
     const d = tmpDir(t);
     const target = path.join(d, `target-${i}`);
     fs.writeFileSync(target, 'keep me');
@@ -238,7 +256,7 @@ test('a save never writes through a link an agent planted in the policy folder',
   for (const n of names) assert.match(n, /^x\.json\.[0-9a-f]{24}\.tmp$/);
 });
 
-test('a linked policy folder is never written through; requests still work in memory', (t) => {
+test('a linked policy folder is never written through; requests still work in memory', { skip: NO_SYMLINKS }, (t) => {
   const outside = tmpDir(t);
   const linked = path.join(tmpDir(t), 'policy');
   fs.symlinkSync(outside, linked);
