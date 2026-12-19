@@ -6,7 +6,7 @@
  * and its two dependency-free command-group siblings with the bundled `typescript`
  * compiler into a temp dir and require the result. Exercises the copilot preset
  * (GitHub Copilot CLI) end to end: registration, command inference, the interactive
- * prompt flag, and the model/resume passthrough — alongside the pre-existing codex
+ * flag shape, and the model/resume passthrough — alongside the pre-existing codex
  * preset as a guard against regressions.
  */
 
@@ -45,10 +45,10 @@ test('inferAgentProvider maps the copilot binary (with path/flags) to copilot', 
   assert.strictEqual(ap.inferAgentProvider('/usr/local/bin/copilot --model gpt-5.4'), 'copilot');
 });
 
-test('copilot preset builds the documented interactive argv', () => {
+test('copilot preset builds the documented interactive shape', () => {
   const p = ap.providerPreset('copilot');
   assert.strictEqual(p.defaultCommand, 'copilot', 'default command binary');
-  assert.strictEqual(p.initialPromptFlag, '-i', 'prompt rides in via -i');
+  assert.strictEqual(p.initialPromptFlag, '-i', 'prompt rides in via -i (interactive, runs the brief first)');
   assert.strictEqual(ap.autoModeFlagForProvider('copilot'), '--allow-all-tools --no-ask-user');
   assert.strictEqual(p.autoFlag, '--allow-all-tools --no-ask-user', 'autoFlag mirrors autoModeFlag');
 });
@@ -63,7 +63,7 @@ test('copilot passes model + resume through, non-hiveAware, never auto-receives 
   assert.ok(p.supportsModel && p.modelFlag === '--model', 'model picker + --model');
   assert.strictEqual(p.resumeFlag, '--resume', 'session resume flag');
   assert.strictEqual(p.hiveAware, false, 'no Claude-only identity injection');
-  assert.strictEqual(ap.canReceiveInbox('copilot'), false, 'no inbox bridge → bounces');
+  assert.strictEqual(ap.canReceiveInbox('copilot'), false, 'no hook bridge to drain on idle → bounces');
   assert.strictEqual(ap.bridgeOf('copilot'), undefined, 'no hook/proxy bridge');
 });
 
