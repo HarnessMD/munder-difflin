@@ -757,14 +757,21 @@ function aliased(t) {
   const { e, root } = engine([]);
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'bin'), { recursive: true });
-  const real = fs.realpathSync(root);
   const ALIAS = '/alias-hive';
   const base = e.pathForms;
+  // Both sides in the engine's own forms (HsienW, #894: these failed on Windows). There
+  // `/alias-hive` comes out as `C:/alias-hive`, and the hive root as `C:/…` with forward
+  // slashes (and its 8.3 form, if it has one), never as fs.realpathSync's backslashes.
+  const alias = base(ALIAS)[0];
+  const real = base(root);
   e.pathForms = (p, cwd) => {
     const forms = base(p, cwd);
     const a = forms[0];
-    return a === ALIAS || a.startsWith(ALIAS + '/') ? [a, real + a.slice(ALIAS.length)] : forms;
+    if (a !== alias && !a.startsWith(alias + '/')) return forms;
+    return [a, ...real.map((r) => r + a.slice(alias.length))];
   };
+  // The alias must reach the hive, or every deny below would test nothing.
+  assert.ok(e.pathForms(`${ALIAS}/policy`).includes(base(path.join(root, 'policy'))[0]), 'the alias names the hive');
   return { e, root, A: ALIAS };
 }
 
