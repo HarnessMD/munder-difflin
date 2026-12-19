@@ -279,15 +279,15 @@ openclaw mcp login office</code></pre>
           <h2 id="how-do-i-check-for-duplicate-registrations-without-posting-the-guest-list" tabindex="-1">How do I check for duplicate registrations without posting the guest list? <a class="anchor" href="#how-do-i-check-for-duplicate-registrations-without-posting-the-guest-list" aria-hidden="true">#</a></h2>
 <p>Ask Rowan to return ticket numbers alone. Try a small example first. Save this as <code>registrations.csv</code> in the folder you chose.</p>
 <pre class="language-csv"><code class="language-csv"><span class="token value">ticket_id</span><span class="token punctuation">,</span><span class="token value">email</span><span class="token punctuation">,</span><span class="token value">workshop</span>
-<span class="token value">108</span><span class="token punctuation">,</span><span class="token value">guest@example.org</span><span class="token punctuation">,</span><span class="token value">Pottery</span>
-<span class="token value">109</span><span class="token punctuation">,</span><span class="token value">guest@example.org</span><span class="token punctuation">,</span><span class="token value">Printing</span>
-<span class="token value">110</span><span class="token punctuation">,</span><span class="token value">guest@example.org</span><span class="token punctuation">,</span><span class="token value">Pottery</span></code></pre>
+<span class="token value">108</span><span class="token punctuation">,</span><span class="token value">a@example.org</span><span class="token punctuation">,</span><span class="token value">Writing</span>
+<span class="token value">109</span><span class="token punctuation">,</span><span class="token value">a@example.org</span><span class="token punctuation">,</span><span class="token value">Design</span>
+<span class="token value">110</span><span class="token punctuation">,</span><span class="token value">a@example.org</span><span class="token punctuation">,</span><span class="token value">Writing</span></code></pre>
 <p>Send this message in OpenClaw.</p>
 <blockquote>
 <p>Ask Rowan in my Munder Difflin office to review registrations.csv in their folder. Group rows by email and workshop together. Ignore spaces at either end and differences in case. Return only the ticket numbers in each possible duplicate group. Leave the file intact and contact nobody.</p>
 </blockquote>
 <figure class="mg" data-scene="job"><img src="/blog/assets/media/connect-openclaw-to-antigravity/job.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Tickets 108 and 110 match while ticket 109 belongs to another workshop."><figcaption>One person can attend two workshops. Match both columns before flagging a pair.</figcaption></figure>
-<p>Expect one pair, 108 and 110. Ticket 109 gets its owner into Printing. Even a very keen potter deserves a second hobby.</p>
+<p>Expect one pair, 108 and 110. Ticket 109 gets its owner into Design. Even a very keen writer deserves a second hobby.</p>
 <p>For a second check, change the workshop on ticket 110 to Music and save the file. Ask Rowan to read it again. The answer should now be empty. If the old pair comes back, check the folder and file name in the task before you trust a larger export.</p>
 <p>Check the pair against the booking record before cancelling anything. A family might use one email address for two seats. The <a href="/blog/connect-munder-difflin-to-ai-with-mcp/">office relay</a> can read searches and their results in passing. Keep names and addresses out of search requests.</p>
 

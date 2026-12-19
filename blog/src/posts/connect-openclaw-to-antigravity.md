@@ -52,9 +52,9 @@ Ask Rowan to return ticket numbers alone. Try a small example first. Save this a
 
 ```csv
 ticket_id,email,workshop
-108,guest@example.org,Pottery
-109,guest@example.org,Printing
-110,guest@example.org,Pottery
+108,a@example.org,Writing
+109,a@example.org,Design
+110,a@example.org,Writing
 ```
 
 Send this message in OpenClaw.
@@ -63,7 +63,7 @@ Send this message in OpenClaw.
 
 <figure class="mg" data-scene="job"><img src="/blog/assets/media/connect-openclaw-to-antigravity/job.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Tickets 108 and 110 match while ticket 109 belongs to another workshop."><figcaption>One person can attend two workshops. Match both columns before flagging a pair.</figcaption></figure>
 
-Expect one pair, 108 and 110. Ticket 109 gets its owner into Printing. Even a very keen potter deserves a second hobby.
+Expect one pair, 108 and 110. Ticket 109 gets its owner into Design. Even a very keen writer deserves a second hobby.
 
 For a second check, change the workshop on ticket 110 to Music and save the file. Ask Rowan to read it again. The answer should now be empty. If the old pair comes back, check the folder and file name in the task before you trust a larger export.
 
