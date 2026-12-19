@@ -146,4 +146,6 @@ Once the basics feel boring, pick one:
 * [Subagents](/blog/claude-code-subagents-vs-multi-agent-harness/), to keep research out of your main context.
 * [Managing multiple Claude Code sessions](/blog/manage-multiple-claude-code-sessions/), for when one terminal stops being enough.
 
+For a second opinion from a separate agent, [send a review from Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/).
+
 <link rel="stylesheet" href="/blog/assets/media/how-to-use-claude-code/motion.css"><script defer src="/blog/assets/media/how-to-use-claude-code/motion.js"></script>

@@ -8418,5 +8418,38 @@
       "prompt": "Title card: the hero scene in assets/media/opencode-2-6/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-meta-muse-to-claude-code": {
+    "title": "How to Connect Meta Muse to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-claude-code/hero.png",
+      "alt": "Meta Muse to Claude Code. An arrow splits between a running session and a new task for Rowan.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-claude-code/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-meta-muse-to-codex": {
+    "title": "How to Connect Meta Muse to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-codex/hero.png",
+      "alt": "Meta Muse to Codex. Two keys align with the ChatGPT sign in for Codex and the office sign in for the connector.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-codex/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-meta-muse-to-antigravity": {
+    "title": "How to Connect Meta Muse to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-antigravity/hero.png",
+      "alt": "Meta Muse to Antigravity. A folder opens to reveal the old notice and the approved hours.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-antigravity/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }
