@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const { PolicyEngine, globToRegExp, interpolate, digest } = loadTs('src/main/policy.ts');
 const { toEngineRules } = loadTs('src/main/guardrail.ts');
@@ -505,7 +506,7 @@ test('12i. a Bash payload with no write target cannot fire a path rule', () => {
   assert.equal(!!e.evaluate(pre('Bash', { command: 'echo hello' }, 'agent-a')).ruleId, false);
 });
 
-test('12j. a write through a symlink into another agent folder is still a write to it', () => {
+test('12j. a write through a symlink into another agent folder is still a write to it', { skip: NO_SYMLINKS }, () => {
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-policy-link-')));
   fs.mkdirSync(path.join(tmp, 'hive/agents/agent-b'), { recursive: true });
   fs.symlinkSync(path.join(tmp, 'hive/agents/agent-b'), path.join(tmp, 'shortcut'));
