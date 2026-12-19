@@ -10,7 +10,9 @@
  *   same session, higher     the difference
  *   same session, lower      the app restarted and the counter with it: the
  *                            new total is all new
- *   a new session            its total is all new
+ *   a new session            its total is all new (a new runStart under the
+ *                            same session id counts as one: Qwen's reader counts
+ *                            a resumed session again from zero)
  *   never seen before        nothing: the first sample is the baseline, so a
  *                            session already under way when this build first
  *                            runs is not counted as one burst
@@ -69,11 +71,12 @@ export class TokenUsage {
     if (!sample.sessionId) return 0;
     const s = this.load();
     const value = workTokens(sample);
+    const session = sample.runStart ? `${sample.sessionId}@${sample.runStart}` : sample.sessionId;
     const prev = s.last[sample.agentId];
     let add = 0;
-    if (prev) add = prev.session !== sample.sessionId || value < prev.value ? value : value - prev.value;
-    if (!prev || prev.session !== sample.sessionId || prev.value !== value) {
-      s.last[sample.agentId] = { session: sample.sessionId, value };
+    if (prev) add = prev.session !== session || value < prev.value ? value : value - prev.value;
+    if (!prev || prev.session !== session || prev.value !== value) {
+      s.last[sample.agentId] = { session, value };
       this.dirty = true;
     }
     if (add > 0) {
