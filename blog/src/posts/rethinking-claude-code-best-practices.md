@@ -104,7 +104,7 @@ Exit 0 lets Claude stop, and exit 2 sends stderr back. Hooks run outside the san
 
 <figure class="mg" data-scene="review"><img src="/blog/assets/media/rethinking-claude-code-best-practices/review.png" width="1600" height="820" loading="lazy" decoding="async" alt="A pull request moves through three boxes: a fresh reviewer finds a bug in auth.ts, the agent that wrote it fixes it, and branch rules check CI, a code owner and resolved threads before it is stamped merged."><figcaption>Three jobs, three owners. Tap the picture to replay it.</figcaption></figure>
 
-**In Munder Difflin:** hire the PR reviewer, Jim, from the [agent gallery](/blog/how-to-hire-from-the-agent-gallery/), pick a current model, and add "follow `REVIEW.md` on the default branch" to Jim's Goal. On Pro, a GitHub [webhook](/blog/munder-difflin-webhooks/) for new pull requests can start him: pick Jim as the agent who answers it, or it goes to the orchestrator. Jim posts comments, so ask Michael to send the findings back to the agent that wrote the change. GitHub's branch rules decide the merge.
+**In Munder Difflin:** hire the PR reviewer, Jim, from the [agent gallery](/blog/how-to-hire-from-the-agent-gallery/), pick a current model, and add "follow `REVIEW.md` on the default branch" to Jim's Goal. On Pro, a GitHub [webhook](/blog/munder-difflin-webhooks/) for new pull requests can start the review: pick Jim as the agent who answers it, or it goes to the orchestrator. Jim posts comments, so ask Michael to send the findings back to the agent that wrote the change. GitHub's branch rules decide the merge.
 
 ## Can one session start the others?
 
