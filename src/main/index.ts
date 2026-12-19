@@ -155,6 +155,7 @@ import { CodexSizeClear } from '../shared/codexSizeClear';
 import { AskedClear, CLEAR_REQUESTS_DIR, CLEAR_REQUEST_MAX_BYTES, parseClearRequest } from '../shared/askedClear';
 import { AskedCompact, COMPACT_REQUESTS_DIR } from '../shared/askedCompact';
 import { ARCHIVE_REQUESTS_DIR, ARCHIVE_REQUEST_MAX_BYTES, archiveRequestRefusal, parseArchiveRequest } from '../shared/askedArchive';
+import { isPlainFile, isPlainFolder, isPlainFolderOrAbsent } from './requestFiles';
 import { ClearHistory, type PendingSave } from '../shared/lastSession';
 import { handoffPathOf, lastSessionPathOf, saveLastSessionAt } from '../core/lastSessionSave';
 import { stat as statFile } from 'node:fs/promises';
@@ -1113,6 +1114,8 @@ function runArchiveRequests(): void {
   if (!hive.enabled()) return;
   const dir = archiveRequestsDir();
   if (!dir) return;
+  // Filing moves and deletes, so a linked folder would do it to files outside the queue.
+  if (!isPlainFolder(dir) || !isPlainFolderOrAbsent(join(dir, '.done')) || !isPlainFolderOrAbsent(join(dir, '.failed'))) return;
   let names: string[] = [];
   try { names = readdirSync(dir).filter((n) => n.endsWith('.json')); } catch { names = []; }
   if (!names.length) return;
@@ -1120,6 +1123,7 @@ function runArchiveRequests(): void {
   const live = new Set(ptyToAgent.values());
   for (const name of names) {
     const path = join(dir, name);
+    if (!isPlainFile(path)) continue;
     let raw: unknown = null;
     let error: string | null = null;
     try {
