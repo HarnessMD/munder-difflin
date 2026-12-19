@@ -165,6 +165,7 @@ import {
   type AgentProvider
 } from '../shared/agentProvider';
 import { createEngineModels } from '../core/engineModels';
+import { deliverTempDispatch } from './tempDispatch';
 import { defaultHiveProjectFolder, inHiveProjects, makeHiveProjectFolder } from '../core/hiveProjects';
 import { buildLoginScript, buildManualSetupScript } from './cliInstall';
 import { installerTail, type CliMissingState } from '../shared/cliMissing';
@@ -7354,9 +7355,12 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
   // Antigravity reads its job in its first prompt (agentProvider
   // taskInInitialPrompt). Built before the start for that; a failure here
   // leaves the typed dispatch, as before, and never costs the spawn.
+  // The guess the dispatch is built on: a clone in its source's repo runs in a
+  // worktree of its own. Checked against the real result after the start.
+  const guessedOwnWorktree = !!cloneCwd && !cloneFolder;
   let initialTask: string | undefined;
   if (taskRidesInitialPrompt(inferAgentProvider(bin, provider))) {
-    try { initialTask = buildDispatch(!!cloneCwd && !cloneFolder); spawnOpts.initialTask = initialTask; }
+    try { initialTask = buildDispatch(guessedOwnWorktree); spawnOpts.initialTask = initialTask; }
     catch (e) { console.error('[worker] initial task skipped:', e); }
   }
 
@@ -7412,15 +7416,20 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
   // protocol, else the agent that started it. A provider whose job rides in
   // the initial prompt (Antigravity: a dispatch typed after boot was held and
   // never typed) has it filed as read at once, so no wake types it again.
-  // Filed only when the start really carried it (spawnAgentCore writes the final
-  // argv back): a provisioning step that failed leaves the typed dispatch.
-  try {
-    const carried = initialTask !== undefined && (spawnOpts.args ?? []).some((a) => a.includes(initialTask));
-    const body = carried && initialTask !== undefined ? initialTask : buildDispatch(!!res.worktreePath);
-    const msg = hive.send({ to: workerId, conversation: `worker-${reqId}`, act: 'request', subject: meta.name, body }, from);
-    if (carried) hive.settleInbox(workerId, Number.POSITIVE_INFINITY, new Set([msg.id]));
-  } catch (e) {
-    console.error('[worker] dispatch send failed:', e);
+  // Filed only when the start really carried it (tempDispatch.ts): the final
+  // argv holds it and the worktree guess held. Else the typed dispatch, rebuilt
+  // from the real result. A send that fails is logged, never marked carried.
+  const dispatched = deliverTempDispatch({
+    initialTask,
+    guessedOwnWorktree,
+    actualOwnWorktree: !!cloneCwd && !!res.worktreePath,
+    args: spawnOpts.args ?? [],
+    build: buildDispatch,
+    send: (body) => hive.send({ to: workerId, conversation: `worker-${reqId}`, act: 'request', subject: meta.name, body }, from),
+    settle: (id) => { hive.settleInbox(workerId, Number.POSITIVE_INFINITY, new Set([id])); }
+  });
+  if (dispatched === 'failed') {
+    try { hive.appendLog({ kind: 'temp-dispatch-failed', id: workerId, from }); } catch { /* log only */ }
   }
 
   console.log(`[worker] spawned ${workerId} (cwd=${cwd}, base=${baseBranch}, from=${from}${clone ? `, clone of ${clone.id}` : ''}${slack ? ', slack' : ''})`);

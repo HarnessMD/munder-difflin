@@ -692,12 +692,24 @@ export function taskRidesInitialPrompt(provider: AgentProvider | undefined): boo
     && preset.seedDelivery !== 'type-into-tui';
 }
 
+/** The longest first prompt that may carry a temp's job, in characters. The
+ *  prompt is ONE argv entry: Windows caps a whole command line at 32,767
+ *  characters (CreateProcess), and node-pty's quoting adds a character for every
+ *  quote in it, so this leaves room for the binary, the other flags and the
+ *  escapes. (The cmd.exe route, ~8,191, cannot carry a multi-line prompt at all:
+ *  pty.ts buildCmdCommandLine.) Above it the job stays out of the prompt and the
+ *  temp gets the typed dispatch, as before. */
+export const INITIAL_PROMPT_MAX_CHARS = 20_000;
+
 /** The initial prompt with a temp's job after the hive protocol, marked as the
- *  task, so the agent starts on it instead of waiting for a wake. */
+ *  task, so the agent starts on it instead of waiting for a wake. A prompt that
+ *  would pass INITIAL_PROMPT_MAX_CHARS is left as it was. The line claims
+ *  nothing about the inbox: the copy is sent only after the start. */
 export function withInitialTask(prompt: string, task: string | undefined): string {
   const job = (task ?? '').trim();
   if (!job) return prompt;
-  return `${prompt}\n\nYOUR TASK NOW: the dispatch below is your job. Start on it at once; it is already filed in your inbox/.done, and no wake will repeat it.\n\n${job}`;
+  const out = `${prompt}\n\nYOUR TASK NOW: the dispatch below is your job. Start on it at once. It is not typed to you again: a copy that reaches your inbox is this same job, unless it says it replaces it.\n\n${job}`;
+  return out.length > INITIAL_PROMPT_MAX_CHARS ? prompt : out;
 }
 
 /** Whether the router may deliver inbox mail to this provider (else bounce to
