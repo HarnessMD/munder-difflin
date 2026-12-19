@@ -2437,5 +2437,13 @@
   "usageNotice": {
     "telemetryOff": "Se detuvo porque su conteo de tokens está desactivado. Quita CLAUDE_CODE_ENABLE_TELEMETRY y cualquier ajuste OTEL_ del bloque env de ~/.claude/settings.json y del comando que lo inicia, y vuelve a iniciarlo. Si tu organización gestiona tus ajustes de Claude Code, pregunta a tu administrador.",
     "engineNotCounted": "En el plan gratuito este motor todavía no puede iniciarse, porque la app no puede contar sus tokens. Claude, Codex, Antigravity, Grok, Qwen y Crush funcionan, y Pro o Max desbloquea todos los motores."
+  },
+  "markdownImage": {
+    "untitled": "imagen",
+    "notImage": "no es un tipo de imagen compatible",
+    "malformedEncoding": "la ruta tiene un escape % no válido",
+    "unsafeSegment": "la ruta codifica un separador o ..",
+    "loading": "cargando",
+    "decodeFailed": "no se pudo decodificar"
   }
 }

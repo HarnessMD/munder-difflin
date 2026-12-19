@@ -2437,5 +2437,13 @@
   "usageNotice": {
     "telemetryOff": "它已被停止，因为它的 token 计数已关闭。请从 ~/.claude/settings.json 的 env 部分以及启动它的命令中删除 CLAUDE_CODE_ENABLE_TELEMETRY 和所有 OTEL_ 设置，然后重新启动它。如果你的组织管理你的 Claude Code 设置，请联系管理员。",
     "engineNotCounted": "在免费计划中，此引擎暂时无法启动，因为应用无法统计它的 token。Claude、Codex、Antigravity、Grok、Qwen 和 Crush 可以使用，Pro 或 Max 可解锁所有引擎。"
+  },
+  "markdownImage": {
+    "untitled": "图片",
+    "notImage": "不是支持的图片格式",
+    "malformedEncoding": "路径含有无效的 % 编码",
+    "unsafeSegment": "路径中编码了分隔符或 ..",
+    "loading": "加载中",
+    "decodeFailed": "无法解码"
   }
 }
