@@ -1,6 +1,7 @@
 appId: in.munderdiffl.app
 productName: Munder Difflin
 copyright: Copyright © 2026 Chaitanya Giri
+beforePack: build/windows-file-description.cjs
 
 # Notarize + staple after signing, but only when APPLE_* creds are in the env.
 # Public releases are source only and unsigned, so the hook does nothing in a
