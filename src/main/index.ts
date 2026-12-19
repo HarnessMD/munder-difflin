@@ -7538,14 +7538,14 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
     try { stopped = ptyManager.kill(workerId); }
     catch (stopError) { stopped = { ok: false, error: String(stopError) }; }
     if (stopped.ok || !ptyManager.list().some(pty => pty.id === workerId)) {
-      try { teardownPty(workerId); }
+      try { teardownPty(workerId, 'worker'); }
       catch (cleanupError) { console.error('[worker] dispatch teardown failed:', cleanupError); }
       fail(`task dispatch failed for worker "${workerId}"; check for partial delivery or work before retrying`);
     } else {
       // A failed kill must not drop tracking and orphan a live process. The
       // normal stop/reaper can retry; tell god that manual attention is needed.
       console.error('[worker] dispatch cleanup could not stop worker:', workerId, stopped.error);
-      try { integrationBroker.revoke(workerId); }
+      try { brokerGrants.release(workerId); }
       catch (revokeError) { console.error('[worker] dispatch broker revoke failed:', revokeError); }
       fail(`task dispatch failed; worker "${workerId}" could not be stopped`);
     }

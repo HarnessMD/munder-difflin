@@ -8,10 +8,18 @@ const path = require('node:path');
 const ts = require('typescript');
 const loadTs = require('./load-ts.cjs');
 const { HiveManager } = loadTs('src/main/hive.ts');
-const { buildWorkerLaunch } = loadTs('src/main/workerLaunch.ts');
+const workerLaunch = loadTs('src/main/workerLaunch.ts');
+const hiveProjects = loadTs('src/core/hiveProjects.ts');
+const { memoryContextBlock, writeMemoryIndex } = loadTs('src/main/memoryIndex.ts');
+const { spawnedCard, modelFromArgs, effortFromArgs } = loadTs('src/shared/spawnedCard.ts');
+const { PERSON_ENDS, RESPAWNING } = loadTs('src/shared/worktreeFate.ts');
+const { cloneableIdsOf } = loadTs('src/shared/responder.ts');
+const { TEMP_ID_PREFIX } = loadTs('src/shared/tempAgent.ts');
 
 const source = ts.createSourceFile('index.ts', fs.readFileSync(path.join(__dirname, '../src/main/index.ts'), 'utf8'), ts.ScriptTarget.Latest, true);
-const functions = ['spawnRequestsDir', 'archiveRequest', 'informGod', 'teardownPty', 'processSpawnRequest'].map(name => {
+const functions = ['spawnRequestsDir', 'archiveRequest', 'informGod', 'informTempAsker', 'teardownPty',
+  'tempIdFiled', 'spawnRequestId', 'cloneSourceOf', 'slackAboutOf', 'hasInboundFallback', 'sendInboundFallback',
+  'processSpawnRequest'].map(name => {
   const node = source.statements.find(n => ts.isFunctionDeclaration(n) && n.name?.text === name);
   assert.ok(node, `production function ${name} must exist`);
   return node.getText(source);
@@ -30,10 +38,21 @@ async function floor(t, { isolate = false, killResult = { ok: true }, killThrows
   fs.mkdirSync(queue, { recursive: true });
   const liveWorkers = new Map(), sessions = new Set(), ptyToAgent = new Map();
   const worktreePaths = new Map(), worktreeOrigins = new Map();
+  const tracker = { forget: () => {} };
   const deps = {
     ...fs, join: path.join, basename: path.basename, isAbsolute: path.isAbsolute,
     liveWorkers, ptyToAgent, worktreePaths, worktreeOrigins, hive,
-    buildWorkerLaunch,
+    ...workerLaunch, ...hiveProjects, memoryContextBlock, writeMemoryIndex, spawnedCard, modelFromArgs, effortFromArgs,
+    PERSON_ENDS, RESPAWNING, cloneableIdsOf, TEMP_ID_PREFIX, ORCHESTRATOR_ASKER: 'god', INBOUND_SOURCES: ['slack', 'webhook', 'mission'],
+    dirname: path.dirname, resolve: path.resolve, sep: path.sep,
+    launchEnvReady: async () => {}, isRepo: async () => true, onTempFinished: () => {},
+    roster: { read: () => null }, recordWorkerTeardown: () => {}, noteCloneSource: () => {},
+    memory: { active: () => false }, knowledge: { active: () => false, env: () => ({}) },
+    plainCloneFolders: new Map(), inboundTemps: new Set(), worktreeBases: new Map(), worktreeFinalizing: new Map(),
+    ptyOwners: new Map(), endedAgents: new Map(), codexDaemons: { stop: async () => {} },
+    loginWatcher: tracker, wakeFiling: tracker, switchClear: tracker, codexSize: tracker, askedClear: tracker, askedCompact: tracker,
+    clearHistory: tracker, engineUsage: tracker, codexUsage: tracker, agyUsage: tracker, qwenUsage: tracker, liveCount: tracker,
+    ledgerGate: tracker,
     expandTilde: p => p.trim(),
     isSafeCommandName: () => true,
     readConfig: () => ({ defaultCommand: 'claude', autoMode: false }),
@@ -47,11 +66,9 @@ async function floor(t, { isolate = false, killResult = { ok: true }, killThrows
       },
       list: () => [...sessions].map(id => ({ id }))
     },
-    integrationBroker: {
-      running: () => true, grant: () => 'test-capability', url: () => 'http://127.0.0.1',
-      revoke: id => { revoked.push(id); if (revokeThrows) throw new Error('broker unavailable'); }
+    brokerGrants: {
+      release: id => { revoked.push(id); if (revokeThrows) throw new Error('broker unavailable'); }
     },
-    integrations: { enabledIds: () => [] },
     getBranch: async () => ({ current: 'main' }),
     spawnAgentCore: async opts => {
       await hive.ensureAgent(opts.hive);
@@ -69,7 +86,7 @@ async function floor(t, { isolate = false, killResult = { ok: true }, killThrows
     liveWebContents: () => ({ send: (channel, value) => events.push({ channel, value }) }),
     finalizeWorkerWorktree: async (...args) => finalized.push(args),
     removeWorktree: async () => { throw new Error('must use the worker safety gate'); },
-    workerWake: { forget: () => {} }, breaker: { forget: () => {} }, telemetry: { forgetAgent: () => {} }, grokLedgerGate: { forget: () => {} },
+    workerWake: tracker, breaker: tracker, telemetry: { forgetAgent: () => {} },
     syncKeepAwake: () => { if (cleanupThrows) throw new Error('power API unavailable'); },
     buildAutonomousRequestProtocol: () => 'Slack task: ',
     slackReplyScriptPath: () => 'reply.js',
@@ -86,11 +103,11 @@ async function floor(t, { isolate = false, killResult = { ok: true }, killThrows
     }
     return originalRename(...args);
   });
-  async function submit({ failDispatch = false, failNotice = false } = {}) {
+  async function submit({ failDispatch = false, failNotice = false, id = 'demo' } = {}) {
     dispatchFails = failDispatch; allInboxesFail = failNotice;
-    const file = path.join(queue, 'demo.json');
+    const file = path.join(queue, `${id}.json`);
     fs.writeFileSync(file, JSON.stringify({ objective: 'Review this project', cwd: home, isolate, slack: { channel: 'C123', thread_ts: '123.456' } }));
-    await intake(file);
+    await intake(file, 'god');
   }
   return { home, hive, queue, submit, liveWorkers, sessions, kills, revoked, events, finalized };
 }
@@ -122,15 +139,18 @@ test('failed dispatch uses the safety-gated worker worktree cleanup', async t =>
   assert.equal(fs.existsSync(h.finalized[0][0]), true, 'test finalizer models retained work; no direct deletion');
 });
 
-test('a corrected retry can reuse the worker id once failed dispatch is cleaned up', async t => {
+test('a retry runs under a new id, since a filed id names one temp for good', async t => {
   const h = await floor(t);
   await h.submit({ failDispatch: true });
   await h.submit();
-  assert.equal(h.sessions.size, 1);
+  assert.equal(h.sessions.size, 0, 'the same id is refused');
+  assert.match(h.hive.inbox('god-1').at(-1).subject, /id already used/);
+  await h.submit({ id: 'demo-2' });
+  assert.deepEqual([...h.sessions], ['worker-demo-2']);
   assert.equal(h.liveWorkers.size, 1);
-  assert.equal(fs.existsSync(path.join(h.queue, '.done', 'demo.json')), true);
-  assert.equal(h.hive.registry().agents['worker-demo'].archived, false);
-  assert.match(h.hive.inbox('worker-demo')[0].body, /Review this project/);
+  assert.equal(fs.existsSync(path.join(h.queue, '.done', 'demo-2.json')), true);
+  assert.equal(h.hive.registry().agents['worker-demo-2'].archived, false);
+  assert.match(h.hive.inbox('worker-demo-2')[0].body, /Review this project/);
   assert.equal(h.kills.length, 1);
 });
 
