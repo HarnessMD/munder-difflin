@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useStore, type Agent, type QueuedMessage, type StationKind, type ToolKind } from '@/store/store';
 import { startedRowPatch } from './startedRow';
+import { agentFromSpawned, godFlagPatch } from './spawnedAgent';
 import {
   buildSpawnCommand,
   ASSISTANT_MODEL,
@@ -43,10 +44,6 @@ import { OFFICE_CAST, DEFAULT_CHARACTER } from '@/scene/office/castRoster';
 import { terminalWorkOrderPrompt } from '../../../shared/terminalWorkOrder';
 
 const GOD_ID = 'god';
-/** Accent palette for MAIN-spawned (voice-hired) agents — picked deterministically
- *  from the agent id so the same agent always gets the same colour. Mirrors the
- *  AddAgentModal palette. */
-const SPAWN_ACCENTS = ['coral', 'mint', 'sky', 'lemon', 'lilac', 'peach'] as const;
 const GOD_PTY = `pty-${GOD_ID}`;
 
 const REMOTE_CONTROL_SETTLE_MS = 1500;
@@ -495,6 +492,11 @@ export function useHive(config: HarnessConfig | null): void {
   useEffect(() => {
     if (!config?.onboardingComplete || !config.harnessHome) return;
     let cancelled = false;
+    // A kept row that does not say it is the orchestrator's (#994) is corrected.
+    const fixGodCard = () => {
+      const fix = godFlagPatch(useStore.getState().agents.find((a) => a.id === GOD_ID), GOD_ID);
+      if (fix) useStore.getState().updateAgent(GOD_ID, fix);
+    };
     useStore.getState().setGodStatus('booting');
     const t = setTimeout(async () => {
       if (cancelled) return;
@@ -509,7 +511,7 @@ export function useHive(config: HarnessConfig | null): void {
         () => ({ answered: false, ids: [] as string[] })
       );
       if (godRunning(listing, GOD_PTY) === 'yes') { // already running — keep restored entry
-        if (!cancelled) useStore.getState().setGodStatus('ready');
+        if (!cancelled) { fixGodCard(); useStore.getState().setGodStatus('ready'); }
         return;
       }
       // Dev switch (main: `--no-god`): a UI check must not spend money on an
@@ -578,6 +580,7 @@ export function useHive(config: HarnessConfig | null): void {
         // sequence is typed into a session that is already running.
         if (refusedBecauseAlive(res.error)) {
           if (!useStore.getState().agents.some((a) => a.id === GOD_ID)) useStore.getState().addAgent(god, { keepSelection: useStore.getState().selectedId !== null });
+          else fixGodCard();
           useStore.getState().setGodStatus('ready');
           return;
         }
@@ -1469,46 +1472,7 @@ export function useHive(config: HarnessConfig | null): void {
         if (patch) useStore.getState().updateAgent(rec.id, patch);
         return;
       }
-      // An explicit character wins; otherwise infer it from the name, which is
-      // what makes "spawn one called Meredith" land on the Meredith avatar with
-      // nothing else asked for. The explicit field covers what inference cannot
-      // express: an agent named something else that should still look like a
-      // particular character. Unknown values fall through to the inference rather
-      // than breaking the card.
-      const castMember = (q?: string) =>
-        q ? OFFICE_CAST.find((m) => m.name === q || m.displayName.toLowerCase() === q)?.name : undefined;
-      const character =
-        castMember(rec.character?.trim().toLowerCase()) ??
-        castMember((rec.name || rec.id).toLowerCase()) ??
-        DEFAULT_CHARACTER;
-      // Accent is otherwise hashed from the worker id, which is stable but not
-      // choosable. An unrecognised accent keeps the hash.
-      const askedAccent = SPAWN_ACCENTS.find((a) => a === rec.accent?.trim().toLowerCase());
-      let h = 0;
-      for (const ch of rec.id) h = (h + ch.charCodeAt(0)) % SPAWN_ACCENTS.length;
-      const project = (rec.cwd || '').split(/[\\/]/).filter(Boolean).pop() || 'hive';
-      const agent: Agent = {
-        id: rec.id,
-        name: rec.name || rec.id,
-        character,
-        accent: askedAccent ?? SPAWN_ACCENTS[h],
-        description: rec.role || 'a fresh harness',
-        project,
-        tmuxTarget: '',
-        cwd: rec.cwd,
-        status: 'idle',
-        action: 'starting up',
-        progress: 0,
-        currentStation: 'desk',
-        ptyId: rec.ptyId ?? rec.id,
-        command: rec.command,
-        // The model main actually started the worker on (0.5.3 bug 7). Without it
-        // the row reads "CLI default" for a worker running a named model.
-        model: rec.model,
-        provider: rec.provider as Agent['provider'],
-        isGod: false,
-        recentTextTs: Date.now()
-      };
+      const agent = agentFromSpawned(rec, OFFICE_CAST, DEFAULT_CHARACTER, GOD_ID);
       useStore.getState().addAgent(agent, { keepSelection: true });
     });
     const offArchive = window.cth.onHiveAgentArchived?.((e) => {
