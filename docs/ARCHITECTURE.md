@@ -33,9 +33,10 @@ Two data planes feed one renderer:
   process and streams output over per-id IPC (`pty:data:<id>`). The renderer talks only through a
   typed `window.cth` bridge ([`src/preload/index.ts`](../src/preload/index.ts)), which also exposes
   sandboxed filesystem and git helpers.
-- **Hive / event plane.** `hive.ts` is the on-disk multi-agent layer; `hooks.ts` runs the hook
-  server that provider bridges POST lifecycle payloads to (`cth-hook` for Claude Code, `agy-hook`
-  for Antigravity). `memory.ts` wraps the semantic memory CLI. The router delivers messages, drains
+- **Hive / event plane.** `hive.ts` is the on-disk multi-agent layer; `src/core/hookServer.ts` runs
+  the hook server that provider bridges POST lifecycle payloads to, with `hookTransport.ts` picking
+  HTTP hooks or the `cth-hook`/`agy-hook` shims and `hookSink.ts` receiving them. `memory.ts` wraps
+  the semantic memory CLI. The router delivers messages, drains
   provider outboxes, the GOD agent adjudicates, and idle/inbox wakeups keep workers draining mail.
 
 ## Project structure
@@ -46,7 +47,7 @@ src/
     index.ts                 window, IPC handlers, quit guard
     pty.ts                   node-pty manager (spawn/write/resize/kill/stream)
     hive.ts                  on-disk multi-agent layer (memory, mailboxes, router)
-    hooks.ts                 hook server + provider hook shims (`cth-hook`, `agy-hook`)
+    hookSink.ts              receives hook payloads (server: core/hookServer.ts, shims: hookTransport.ts)
     memory.ts                semantic memory layer (CLI wrapper, degrade-to-noop)
     config.ts                harness config persistence + home setup
     transcript.ts            reads ~/.claude/projects/ JSONL transcripts for real token/cost telemetry
