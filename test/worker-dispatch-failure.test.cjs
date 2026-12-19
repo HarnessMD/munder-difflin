@@ -146,7 +146,8 @@ test('a retry runs under a new id, since a filed id names one temp for good', as
   await h.submit({ failDispatch: true });
   await h.submit();
   assert.equal(h.sessions.size, 0, 'the same id is refused');
-  assert.match(h.hive.inbox('god-1').at(-1).subject, /id already used/);
+  // Both notices can fall in one millisecond, and the inbox lists by id: look for it, not for the last.
+  assert.ok(h.hive.inbox('god-1').some((m) => /id already used/.test(m.subject)));
   await h.submit({ id: 'demo-2' });
   assert.deepEqual([...h.sessions], ['worker-demo-2']);
   assert.equal(h.liveWorkers.size, 1);

@@ -70,11 +70,14 @@ test('a god↔hookless-worker relay loop is bounded and hops climbs to the cap',
   });
 
   const hopsSeen = [];
+  const answered = new Set();
   for (let i = 1; i <= RELAYS; i++) {
     hive.routeOnce();
     const bounces = hive.inbox('god-1').filter((m) => m.subject.startsWith('[undeliverable'));
-    const bounce = bounces[bounces.length - 1] ?? null;
     if (bounces.length < i) break; // post-fix: the fuse dropped the relay — loop is bounded
+    // The new one, not the last: two bounces in one millisecond have no order between them.
+    const bounce = bounces.find((m) => !answered.has(m.id));
+    answered.add(bounce.id);
     hopsSeen.push(bounce.hops);
     writeOutbox(outbox('god-1'), `relay-${String(i).padStart(3, '0')}.json`, {
       to: 'hopless-1',
