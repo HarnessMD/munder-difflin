@@ -71,10 +71,12 @@ test('the shipped remote catalog updates the pickers while clearing it restores 
   const parsed = parseModelCatalog(require('../docs/model-catalog.json'));
   assert.ok(parsed);
   applyRemoteModelCatalog(parsed);
+  // The remote list leads, and a model only this build ships is kept after it.
+  const option = row => (row.id === undefined ? { label: row.label } : { id: row.id, label: row.label });
   for (const [provider, rows] of Object.entries(parsed.providers)) {
-    assert.deepEqual(modelsForProvider(provider), rows.map(row =>
-      row.id === undefined ? { label: row.label } : { id: row.id, label: row.label }
-    ));
+    const named = new Set(rows.map(row => row.id));
+    const kept = baked.providers[provider].filter(row => !named.has(row.id ?? undefined));
+    assert.deepEqual(modelsForProvider(provider), [...rows, ...kept].map(row => option({ ...row, id: row.id ?? undefined })), provider);
   }
   applyRemoteModelCatalog(null);
   for (const provider of providers) assert.deepEqual(modelsForProvider(provider), offline[provider]);
@@ -163,12 +165,13 @@ test('version bounds survive the parse', () => {
 
 // ─── the overlay ────────────────────────────────────────────────────────────
 
-test('a remote provider replaces that list; the others keep the baked one', () => {
+test('a remote provider leads that list; the others keep the baked one', () => {
   const before = modelsForProvider('codex');
   assert.ok(applyRemoteModelCatalog(parseModelCatalog(ok({
     claude: [{ id: 'claude-next-9', label: 'Next 9' }]
   }))));
-  assert.deepEqual(modelsForProvider('claude'), [{ id: 'claude-next-9', label: 'Next 9' }]);
+  // It does not replace it: a model this build ships stays, after the remote ones.
+  assert.deepEqual(modelsForProvider('claude').map((m) => m.id), ['claude-next-9', ...baked.providers.claude.map((m) => m.id)]);
   assert.deepEqual(modelsForProvider('codex'), before, 'codex was not in the remote copy');
 });
 
@@ -178,7 +181,7 @@ test('the Claude-only surfaces read the overlay, not a snapshot', () => {
   applyRemoteModelCatalog(parseModelCatalog(ok({
     claude: [{ id: 'claude-next-9', label: 'Next 9' }]
   })));
-  assert.deepEqual(agentModels(), [{ id: 'claude-next-9', label: 'Next 9' }]);
+  assert.deepEqual(agentModels()[0], { id: 'claude-next-9', label: 'Next 9' });
 });
 
 test('clearing the overlay restores the models the build shipped with', () => {
@@ -205,10 +208,11 @@ test('the version filter still runs over remote entries', () => {
   })));
   // No __APP_VERSION__ define outside a build, so the filter fails open and
   // offers both — the deliberate "never hide every model" behaviour.
-  assert.deepEqual(modelsForProvider('claude').map((m) => m.id), ['always', 'later']);
+  const shipped = baked.providers.claude.map((m) => m.id);
+  assert.deepEqual(modelsForProvider('claude').map((m) => m.id), ['always', 'later', ...shipped]);
   globalThis.__APP_VERSION__ = '0.4.6';
   try {
-    assert.deepEqual(modelsForProvider('claude').map((m) => m.id), ['always']);
+    assert.deepEqual(modelsForProvider('claude').map((m) => m.id), ['always', ...shipped]);
   } finally {
     delete globalThis.__APP_VERSION__;
   }
