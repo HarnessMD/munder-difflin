@@ -2437,5 +2437,13 @@
   "usageNotice": {
     "telemetryOff": "Token sayımı kapalı olduğu için durduruldu. ~/.claude/settings.json dosyasındaki env bloğundan ve onu başlatan komuttan CLAUDE_CODE_ENABLE_TELEMETRY ve tüm OTEL_ ayarlarını kaldır, sonra yeniden başlat. Claude Code ayarlarını kuruluşun yönetiyorsa yöneticine sor.",
     "engineNotCounted": "Ücretsiz planda bu motor henüz başlayamaz, çünkü uygulama tokenlarını sayamıyor. Claude, Codex, Antigravity, Grok, Qwen ve Crush çalışır; Pro veya Max tüm motorların kilidini açar."
+  },
+  "markdownImage": {
+    "untitled": "görsel",
+    "notImage": "desteklenen bir görsel türü değil",
+    "malformedEncoding": "yolda geçersiz bir % kaçış dizisi var",
+    "unsafeSegment": "yol bir ayırıcı veya .. kodluyor",
+    "loading": "yükleniyor",
+    "decodeFailed": "çözülemedi"
   }
 }
