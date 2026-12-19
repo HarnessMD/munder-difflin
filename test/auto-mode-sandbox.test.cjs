@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = {
@@ -57,7 +58,7 @@ test('a Claude agent gets a native sandbox that still allows its agent dir and t
 
 test('Copilot grants only existing Hive and optional directories before its interactive prompt', async (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'md copilot '));
-  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  t.after(() => removeHive(tmp));
   const home = path.join(tmp, 'floor');
   const project = path.join(tmp, 'project');
   const palace = path.join(tmp, 'shared memory');
@@ -87,7 +88,7 @@ test('Copilot grants only existing Hive and optional directories before its inte
 
 test('Codex prefers writable roots in config and falls back to separate --add-dir tokens', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   const meta = { id: 'dwight-1', name: 'Dwight', provider: 'codex', cwd: home };
   const root = path.join(home, 'hive');

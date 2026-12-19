@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -41,9 +42,8 @@ function proxyBridgeBound(injection, agentDir) {
 
 test('crush: light theme writes options.tui.transparent and COLORFGBG', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const hive = new HiveManager(() => home);
-  t.after(() => { try { hive.stopAllProxyBridges(); } catch { /* already gone */ } });
+  t.after(() => removeHive(home, hive));
 
   const injection = await hive.ensureAgent(
     { id: 'crush-t', name: 'Crush', provider: 'crush', cwd: home },
@@ -58,9 +58,8 @@ test('crush: light theme writes options.tui.transparent and COLORFGBG', async (t
 
 test('crush: dark theme sends the dark hint and still goes transparent', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const hive = new HiveManager(() => home);
-  t.after(() => { try { hive.stopAllProxyBridges(); } catch { /* already gone */ } });
+  t.after(() => removeHive(home, hive));
 
   const injection = await hive.ensureAgent(
     { id: 'crush-d', name: 'Crush', provider: 'crush', cwd: home },
@@ -74,9 +73,8 @@ test('crush: dark theme sends the dark hint and still goes transparent', async (
 
 test('no theme passed: no hint, no options block (old behaviour)', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const hive = new HiveManager(() => home);
-  t.after(() => { try { hive.stopAllProxyBridges(); } catch { /* already gone */ } });
+  t.after(() => removeHive(home, hive));
 
   const injection = await hive.ensureAgent({ id: 'crush-n', name: 'Crush', provider: 'crush', cwd: home });
   assert.equal(injection.env.COLORFGBG, undefined);
@@ -87,7 +85,7 @@ test('no theme passed: no hint, no options block (old behaviour)', async (t) => 
 
 test('opencode: theme lands in the per agent config dir as the system theme', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
 
   const injection = await hive.ensureAgent(

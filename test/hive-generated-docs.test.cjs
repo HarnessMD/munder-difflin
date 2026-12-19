@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -24,7 +25,7 @@ const GENERATED_DOCS = [
 
 function floor(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-generated-docs-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   hive.ensureHive();
   return { hive, root: path.join(home, 'hive') };

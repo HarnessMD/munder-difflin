@@ -14,12 +14,13 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
 function floor(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-task-mutate-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   return new HiveManager(() => home);
 }
 
@@ -102,7 +103,7 @@ test('patch refuses an unknown card without rewriting the ledger', (t) => {
 
 test('an unreadable ledger refuses the write instead of wiping the board', (t) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-task-torn-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const tasksPath = path.join(home, 'hive', 'tasks.json');
   const hive = new HiveManager(() => home);
 
@@ -134,7 +135,7 @@ test('an unreadable ledger refuses the write instead of wiping the board', (t) =
 
 test('repairing the ledger restores normal mutation', (t) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-task-repair-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const tasksPath = path.join(home, 'hive', 'tasks.json');
   const hive = new HiveManager(() => home);
 

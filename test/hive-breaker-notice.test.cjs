@@ -12,6 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 const ts = require('typescript');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 const { BREAKER_SENDER, sendBreakerNotice } = loadTs('src/main/breakerNotice.ts');
@@ -80,7 +81,7 @@ function breakerBeat(hive, decisions) {
 
 async function floor(testContext, emit) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-breaker-notice-'));
-  testContext.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  testContext.after(() => removeHive(home));
   const hive = new HiveManager(() => home, emit);
   await hive.ensureAgent({ id: 'god-1', name: 'Michael', provider: 'claude', cwd: home, isGod: true });
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
@@ -177,7 +178,8 @@ test('the production beat sends both notices one-way and retains normal constrai
   assert.doesNotThrow(beat.run);
   assert.deepEqual(beat.errorLogs, []);
   const notices = hive.inbox('jim-1');
-  assert.deepEqual(notices.map((notice) => notice.subject), ['Circuit breaker: steer', 'Circuit breaker: constrain']);
+  // Both are sent in one beat, often in one millisecond, and the inbox lists by id: no order between them.
+  assert.deepEqual(notices.map((notice) => notice.subject).sort(), ['Circuit breaker: constrain', 'Circuit breaker: steer']);
   for (const notice of notices) {
     assert.equal(notice.from, BREAKER_SENDER);
     assert.equal(notice.requires_reply, false);

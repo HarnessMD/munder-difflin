@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { QwenUsageReader, QwenUsageScheduler, addQwenUsageLine, usageMonths, qwenTargetOf, parsePidTable, descendsFrom, readPidTable, procStartToken } = loadTs('src/main/qwenUsage.ts');
 
@@ -386,10 +387,9 @@ test('with the proxy live, its proxy- id never becomes a Qwen agent\'s resume ke
   const { HiveManager } = loadTs('src/main/hive.ts');
   const { sessionIdFits } = loadTs('src/shared/resumeStore.ts');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qwen-proxy-key-'));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const hive = new HiveManager(() => dir);
   // A Qwen agent gets its proxy sidecar here: the proxy is live, as in the default setup.
-  t.after(() => hive.stopAllProxyBridges());
+  t.after(() => removeHive(dir, hive));
   await hive.ensureAgent({ id: 'q1', name: 'Q', provider: 'qwen', cwd: dir });
   const PROXY = 'proxy-q1-0123456789ab';
   const sessions = () => fs.readFileSync(path.join(dir, 'hive', 'log.jsonl'), 'utf8').split('\n').filter((l) => l.includes('"kind":"session"')).length;

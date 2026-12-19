@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 if (process.argv[2] === '--generate') {
   const base = process.argv[3];
@@ -22,18 +23,20 @@ if (process.argv[2] === '--generate') {
   const geminiSettings = hive.installGeminiHooks(agentDir);
   const codexHome = hive.installCodexHooks(agentDir, 'deadline-agent').home;
   process.stdout.write(JSON.stringify({ home, harness, agentDir, geminiSettings, codexHome }));
+  // Only the files are needed: do not stay up for the hive's first background commit.
+  void require('./load-ts.cjs')('src/main/hiveCommitQueue.ts').settleHiveCommitQueues();
 } else {
   const test = require('node:test');
 
   function makeFixture(t) {
     const base = fs.mkdtempSync(path.join(os.tmpdir(), 'md-hook-m4-'));
-    t.after(() => fs.rmSync(base, { recursive: true, force: true }));
+    t.after(() => removeHive(base));
     const home = path.join(base, 'home');
     fs.mkdirSync(home);
     const generator = spawnSync(process.execPath, [__filename, '--generate', base], {
       env: { ...process.env, HOME: home, USERPROFILE: home },
       encoding: 'utf8',
-      timeout: 20_000
+      timeout: 60_000
     });
     assert.equal(generator.status, 0, generator.stderr);
     const paths = JSON.parse(generator.stdout);

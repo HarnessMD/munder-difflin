@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const ts = require('typescript');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 const { HiveManager } = loadTs('src/main/hive.ts');
 const workerLaunch = loadTs('src/main/workerLaunch.ts');
 const hiveProjects = loadTs('src/core/hiveProjects.ts');
@@ -30,7 +31,7 @@ const output = ts.transpileModule(functions, { compilerOptions: { target: ts.Scr
 async function floor(t, { isolate = false, killResult = { ok: true }, killThrows = false,
   disappearsOnKill = false, cleanupThrows = false, revokeThrows = false } = {}) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md dispatch failure '));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   t.mock.method(os, 'homedir', () => home);
   const events = [], kills = [], revoked = [], finalized = [];
   const hive = new HiveManager(() => home);
