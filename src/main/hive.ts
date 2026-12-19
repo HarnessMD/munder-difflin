@@ -90,6 +90,7 @@ import { cleanWorkId } from '../shared/workId';
 import { HOOK_TOKEN_ENV, PROMPT_HOOK_TIMEOUT_S, httpHookEntry, httpHookHost, withLoopbackNoProxy, type HookTransport } from './hookTransport';
 import type { OfficeHost } from '../core/host';
 import { holdsRestore, isLive, nextQuickExits, sweptByOldStartup, type RestoreHold } from '../shared/agentLive';
+import { HIVE_PROTOCOL_HEADING } from '../shared/hivePrompt';
 
 /** The subset of HarnessConfig the hive consumes for the default-MCP merge.
  *  Kept as a local shape so hive.ts never imports the foundation-owned config
@@ -2758,7 +2759,7 @@ export class HiveManager {
       `You are "${meta.name}" (${meta.id}), an autonomous agent in a collaborating office of AI agents.`,
       `Your private workspace is ${dir}. The shared hive is ${root}. Full protocol: ${inRoot('PROTOCOL.md')}.`,
       wordsLine,
-      'HIVE PROTOCOL, follow it every task:',
+      HIVE_PROTOCOL_HEADING,
       // 0.5.6: five rules in the space of the old four and the MEMORY SHAPE
       // line (a test holds the length). The start reads the handoff file and
       // Rules, never the whole memory.md; the wake carries the mail; a message
@@ -5211,13 +5212,24 @@ function post(payload) {
 export const HiveBridge = async () => {
   return {
     event: async (input) => {
-      try { if (input && input.event && input.event.type === 'session.idle') post({ hook_event_name: 'Stop' }); } catch (e) {}
+      try {
+        const ev = input && input.event;
+        if (!ev) return;
+        const sid = (ev.properties && ev.properties.sessionID) || null;
+        if (ev.type === 'session.idle') post({ hook_event_name: 'Stop', session_id: sid });
+        // Not a lifecycle boundary — just the earliest carrier of the session id,
+        // so the Chat tab can find this session in OpenCode's store before the
+        // first turn ever ends. Sent as Status: the HookServer's Status arm is
+        // pure telemetry (it returns before the HALT gate and the loop breaker),
+        // and the session id is captured for every payload shape ahead of it.
+        else if (ev.type === 'message.updated' && sid) post({ hook_event_name: 'Status', session_id: sid });
+      } catch (e) {}
     },
     'tool.execute.before': async (input) => {
-      try { post({ hook_event_name: 'PreToolUse', tool_name: input && (input.tool || input.name) }); } catch (e) {}
+      try { post({ hook_event_name: 'PreToolUse', tool_name: input && (input.tool || input.name), session_id: input && input.sessionID }); } catch (e) {}
     },
     'tool.execute.after': async (input) => {
-      try { post({ hook_event_name: 'PostToolUse', tool_name: input && (input.tool || input.name) }); } catch (e) {}
+      try { post({ hook_event_name: 'PostToolUse', tool_name: input && (input.tool || input.name), session_id: input && input.sessionID }); } catch (e) {}
     },
     // The line OpenCode took, said as Claude's UserPromptSubmit says it. Without it nothing proved a line
     // typed into OpenCode was sent: the queue row stayed, and mail typed after it was held. The words typed (its text parts), not what OpenCode adds of its own (synthetic).

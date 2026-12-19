@@ -163,6 +163,7 @@
   "sidebar": {
     "terminal": "terminal",
     "history": "history",
+    "chat": "chat",
     "git": "git",
     "messages": "messages",
     "traces": "traces"
@@ -754,6 +755,7 @@
     "ide": "IDE",
     "tabs": {
       "terminal": "terminal",
+      "chat": "chat",
       "floor": "monitor",
       "tasks": "tasks",
       "human": "ask me",
@@ -767,6 +769,13 @@
     },
     "terminalFullscreen": "Terminal is open in fullscreen. Press Esc to bring it back.",
     "noTerminal": "{{name}} has no live terminal.",
+    "noChat": "No conversation yet.",
+    "noChatSource": "Chat cannot read {{name}}'s CLI yet — the terminal tab has the full record.",
+    "chatShowAll": "show all ({{size}})",
+    "chatShowLess": "show less",
+    "chatChoicesMulti": "pick several",
+    "chatChoicesDeclined": "dismissed without an answer",
+    "chatChoicesWaiting": "waiting for your answer: answer it in the Terminal tab",
     "dispatchViaMichael": "DISPATCH — VIA {{godName}}",
     "suggestedOwner": "SUGGESTED OWNER",
     "michaelDecides": "{{godName}} decides",
