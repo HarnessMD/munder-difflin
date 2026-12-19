@@ -66,6 +66,11 @@ test('the platform menu, a template and the mail link travel too', () => {
   assert.equal(mail.props.link, 'mail');
 });
 
+test('a sign up click sends signup_clicked with its placement', () => {
+  const ev = track.eventFor(el({ 'data-event': 'signup_clicked', 'data-placement': 'inline', href: 'https://harnessmd.com/signup' }), 'agent-swarm-vs-agent-team');
+  assert.deepEqual(plain(ev), { name: 'signup_clicked', props: { surface: 'blog', slug: 'agent-swarm-vs-agent-team', placement: 'inline' } });
+});
+
 test('only the listed events are sent; shown and minimised marks are not clicks', () => {
   assert.equal(track.eventFor(el({ 'data-event': 'blog_ad_shown' }), 's'), null);
   assert.equal(track.eventFor(el({ 'data-event': 'blog_ad_minimised' }), 's'), null);
