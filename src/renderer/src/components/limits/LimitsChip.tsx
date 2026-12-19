@@ -38,8 +38,9 @@ import {
   type LimitsLook, type LimitsPrefs, type WindowMeter
 } from './limitsView';
 
-/** The chip reads what is kept every minute (no engine is asked); its first read, and opening the panel, ask again. */
+/** The chip reads what is kept every minute and asks engines fresh every 15 minutes; its first read, and opening the panel, ask sooner (capped by main's 5-min cooldown). */
 const POLL_MS = 60_000;
+const FRESH_EVERY_MS = 15 * 60_000;
 /** Check now turns at least this long: inside the 5 minute cooldown the answer is instant, and the click must still show. */
 const MIN_TURN_MS = 500;
 const PANEL_WIDTH = 430;
@@ -59,20 +60,26 @@ function useLimits() {
   const [checking, setChecking] = useState(false);
   // The fresh reads still out: the minute's read of what is kept must not end a check that is running.
   const fresh = useRef(0);
+  const lastFresh = useRef(0);
 
   /** `start`: the first read asks the engines too, quietly (no "Checking"), so the panel's first open has them. */
   const read = useCallback(async (isFresh: boolean, start = false) => {
+    const ask = isFresh || start;
+    if (ask) lastFresh.current = Date.now();
     if (isFresh) { fresh.current += 1; setChecking(true); }
     // A failed read keeps the figures already here; with none, it says so.
-    await window.cth.usageLimits({ fresh: isFresh || start }).then((s) => setOwn(s), () => setOwn((was) => was ?? 'not-read'));
+    await window.cth.usageLimits({ fresh: ask }).then((s) => setOwn(s), () => setOwn((was) => was ?? 'not-read'));
     if (isFresh) { fresh.current -= 1; if (fresh.current === 0) setChecking(false); }
   }, []);
 
   // At app start the chip shows what is kept at once, then asks its engines once (main asks each engine at most
-  // once in 5 minutes, however many windows ask). After that the minute reads only what is kept.
+  // once in 5 minutes, however many windows ask). After that the minute poll asks fresh quietly every FRESH_EVERY_MS.
   useEffect(() => {
     void read(false).then(() => read(false, true));
-    const id = window.setInterval(() => { void read(false); }, POLL_MS);
+    const id = window.setInterval(() => {
+      const due = Date.now() - lastFresh.current >= FRESH_EVERY_MS;
+      void read(false, due);
+    }, POLL_MS);
     return () => window.clearInterval(id);
   }, [read]);
 
