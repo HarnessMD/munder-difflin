@@ -1727,6 +1727,25 @@ export class HiveManager {
       // and is isolated to a per-agent CODEX_HOME so the user's global Codex
       // configuration is never mutated. Both share the HIVE_SOCK wiring below.
       const preArgs: string[] = [];
+      if (preset.existingDirectoryFlag) {
+        // Copilot already trusts cwd. Grant only the Hive and extension directories,
+        // without adding the project's Git storage as a trusted directory.
+        const dirs = this.sandboxWritableDirs(undefined, dir, root, opts.extraWritableDirs);
+        const seen = new Set<string>();
+        for (const candidate of dirs) {
+          if (!isAbsolute(candidate)) continue;
+          const path = resolve(candidate);
+          const key = process.platform === 'win32' ? path.toLowerCase() : path;
+          if (seen.has(key)) continue;
+          try {
+            if (!statSync(path).isDirectory()) continue;
+          } catch {
+            continue; // A missing or inaccessible optional path must not block startup.
+          }
+          seen.add(key);
+          preArgs.push(`${preset.existingDirectoryFlag}=${path}`);
+        }
+      }
       // The initial message is cleared with the transcript. These private files
       // are engine instructions, so they survive both app and manual clears.
       const identity = this.sessionIdentity(meta.id);
@@ -2285,11 +2304,11 @@ export class HiveManager {
    * sandbox on: the old full-bypass posture existed only because these paths
    * sit outside the project cwd.
    */
-  private sandboxWritableDirs(meta: AgentMeta, dir: string, root: string, extra?: string[]): string[] {
+  private sandboxWritableDirs(meta: AgentMeta | undefined, dir: string, root: string, extra?: string[]): string[] {
     // A git work tree keeps its index, HEAD and FETCH_HEAD under <store>/.git/worktrees/<name>, and the
     // objects and refs under <store>/.git, outside its own folder: without them a sandboxed agent can
     // neither fetch nor commit. Only those, never hooks/ or config.
-    const out = [meta.cwd, ...gitWorkTreeWritableDirs(meta.cwd), dir, root, ...(extra ?? [])].filter((d): d is string => typeof d === 'string' && d.length > 0);
+    const out = [meta?.cwd, ...gitWorkTreeWritableDirs(meta?.cwd), dir, root, ...(extra ?? [])].filter((d): d is string => typeof d === 'string' && d.length > 0);
     return Array.from(new Set(out));
   }
 
