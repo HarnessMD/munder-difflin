@@ -5016,7 +5016,25 @@ const HOOK_STDIN_READER = `
 function readHookStdin(timeoutMs, onComplete) {
   let inputText = '';
   let inputState = 'reading';
-  const stdinTimer = setTimeout(() => failInput('input_timeout'), timeoutMs);
+  // A host that sends the whole event but never closes the pipe still gets its answer, or a deny would be lost.
+  const stdinTimer = setTimeout(() => {
+    if (inputState !== 'reading') return;
+    let event = null;
+    try { event = JSON.parse(inputText); } catch {}
+    if (!event || typeof event !== 'object') { failInput('input_timeout'); return; }
+    finishInput();
+    try { process.stdin.pause(); } catch {}
+  }, timeoutMs);
+  function finishInput() {
+    if (inputState !== 'reading') return;
+    inputState = 'completed';
+    clearTimeout(stdinTimer);
+    try { onComplete(inputText); }
+    catch {
+      try { process.stderr.write('[munder-hive-hook] handler_error\\n'); } catch {}
+      process.exit(1);
+    }
+  }
   function failInput(reason) {
     if (inputState !== 'reading') return;
     inputState = 'failed';
@@ -5033,16 +5051,7 @@ function readHookStdin(timeoutMs, onComplete) {
   try {
     process.stdin.setEncoding('utf8');
     process.stdin.on('data', (chunk) => { if (inputState === 'reading') inputText += chunk; });
-    process.stdin.on('end', () => {
-      if (inputState !== 'reading') return;
-      inputState = 'completed';
-      clearTimeout(stdinTimer);
-      try { onComplete(inputText); }
-      catch {
-        try { process.stderr.write('[munder-hive-hook] handler_error\\n'); } catch {}
-        process.exit(1);
-      }
-    });
+    process.stdin.on('end', finishInput);
   } catch { failInput('stdin_error'); }
 }
 `;

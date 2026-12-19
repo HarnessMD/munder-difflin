@@ -216,7 +216,6 @@ if (process.argv[2] === '--generate') {
     await withServer('{}', async (socket, requests) => {
       const cases = [
         { label: 'empty', provider: 'claude', chunks: [] },
-        { label: 'complete-json', provider: 'claude', chunks: [{ value: '{"hook_event_name":"Stop"}' }] },
         { label: 'partial-json', provider: 'claude', chunks: [{ value: '{"hook_event_name":"Stop"' }] },
         { label: 'status', provider: 'claude', args: ['--status'], chunks: [] },
         { label: 'antigravity', provider: 'antigravity', chunks: [] },
@@ -244,6 +243,31 @@ if (process.argv[2] === '--generate') {
         assert.match(result.stderr, /input_timeout/, label);
       }
       assert.equal(requests.length, 0);
+    });
+  });
+
+  test('a complete event is answered at the deadline when the host never closes stdin', async (t) => {
+    const fixture = makeFixture(t);
+    const deny = JSON.stringify({ hookSpecificOutput: { permissionDecision: 'deny', permissionDecisionReason: 'blocked' } });
+    const contracts = [
+      { provider: 'claude', input: { hook_event_name: 'PreToolUse', tool_name: 'Bash' } },
+      { provider: 'antigravity', args: ['PreToolUse'], input: { toolCall: { name: 'run_command' } } },
+      { provider: 'grok', input: { hookEventName: 'pre_tool_use', toolName: 'bash' } },
+      { provider: 'gemini', input: { hook_event_name: 'BeforeTool', tool_name: 'shell' } }
+    ];
+    await withServer(deny, async (socket, requests) => {
+      const results = await Promise.all(contracts.map((c) => runShim(fixture, c.provider, {
+        args: c.args, socket, closeStdin: false, chunks: [{ value: JSON.stringify(c.input) }]
+      })));
+      results.forEach((result, i) => {
+        const label = contracts[i].provider;
+        evidence(t, label, result);
+        assert.equal(result.hardTimedOut, false, label);
+        assert.equal(result.code, 0, label);
+        assert.match(result.stdout.toString('utf8'), /"deny"/, label);
+        assert.doesNotMatch(result.stderr, /input_timeout/, label);
+      });
+      assert.equal(requests.length, contracts.length);
     });
   });
 
