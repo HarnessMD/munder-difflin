@@ -354,7 +354,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
           <h2 id="how-do-you-keep-claudemd-up-to-date" tabindex="-1">How do you keep <code>CLAUDE.md</code> up to date? <a class="anchor" href="#how-do-you-keep-claudemd-up-to-date" aria-hidden="true">#</a></h2>
 <p>Treat it like code. The best practices page says to check it into git and review it when things go wrong. Run <code>/init</code> for a starter file, <code>/context</code> to confirm it loaded and <code>/memory</code> to list and open your memory files. From v2.1.283, <code>/doctor prompt-audit</code> looks for stale instructions, missing files and contradictions, and changes nothing until you say so.</p>
-<p>If one rule keeps slipping, the page suggests adding “IMPORTANT” to that line alone. If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see <a href="/blog/claude-code-hooks-explained/">Claude Code hooks explained</a>.</p>
+<p>If one rule keeps slipping, the best practices page once suggested adding “IMPORTANT” to it. Anthropic’s December playbook says newer models apply all caps too widely, so write the rule as a plain sentence with its reason (<a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>). If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see <a href="/blog/claude-code-hooks-explained/">Claude Code hooks explained</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="claudemd-best-practices-at-a-glance-checked-26-oct-2026">
@@ -427,7 +427,7 @@
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/rethinking-claude-code-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-20">20 Dec 2026</time></p>
-    <h3><a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code Best Practices, Explained (and Set Up in Munder Difflin)</a></h3>
+    <h3><a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code Best Practices: What Changed and How to Set It Up</a></h3>
     <p>Anthropic&#39;s new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.</p>
   </div>
 </div>

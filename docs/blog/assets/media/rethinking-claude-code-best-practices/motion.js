@@ -102,12 +102,12 @@
       /* the stack that does the work now */
       const L = [["The model", "#fff"], ["Auto mode", TB], ["Deny rules", TL], ["Sandbox", TG], ["Checks and CI", TO]];
       L.forEach(([s, f], i) => {
-        const y = 222 + i * 54, x = 640 + i * 8;
+        const y = 238 + i * 52, x = 652 + i * 8;
         rect(svg, x, y, 250, 44, f, 10);
         txt(svg, x + 18, y + 29, s, { "font-size": 20, "font-weight": 700 });
         dot(svg, x + 226, y + 22, 9, i === 4 ? GREEN : YEL, 2);
       });
-      mono(svg, 652, 506, "WHAT DOES THE JOB NOW", { "font-size": 14, fill: INK3 });
+      mono(svg, 664, 524, "WHAT DOES THE JOB NOW", { "font-size": 14, fill: INK3 });
       return () => {};
     },
   };
@@ -162,7 +162,7 @@
         ["x", "y"].forEach((a) => youR.setAttribute(a, R[a].toFixed(1)));
         youR.setAttribute("width", R.w.toFixed(1)); youR.setAttribute("height", R.h.toFixed(1));
         youT.setAttribute("x", (R.x + R.w / 2).toFixed(1)); youT.setAttribute("y", (R.y + R.h / 2 + (T ? 10 : 9)).toFixed(1));
-        youT.textContent = k > 0.5 ? (T ? "You: start it, review what comes out" : "You: start the first one, review what comes out") : "You";
+        youT.textContent = k > 0.5 ? "You: start it, review what comes out" : "You";
         youT.setAttribute("font-size", k > 0.5 ? fitSize(youT.textContent, T ? 22 : 17, R.w - 24) : T ? 30 : 26);
         cap.textContent = k > 0.5 ? "The setup does the jobs you used to do by hand." : "You steered, approved and checked every step.";
         cap.setAttribute("font-size", fitSize(cap.textContent, T ? 22 : 17, L.W - 2 * jx, false));
