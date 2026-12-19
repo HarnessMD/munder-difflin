@@ -13,9 +13,19 @@ off by default:
 
 - **Inbound webhooks and Slack's HTTP mode** start a local HTTP listener and publish
   it through a public tunnel (tunnelmole), so an external service can reach the app.
-  Every endpoint carries its own secret: requests are authenticated (HMAC or shared
-  secret), rate limited, and replay-windowed, and an unknown endpoint is answered
-  exactly like a wrong secret.
+  What each one checks:
+  - *Webhooks.* Each endpoint has its own secret. A request must carry it, or a
+    signature made with it (always a signature for GitHub and Linear). Requests are
+    limited to 120 a minute in all and 60 a minute for each endpoint. A repeated
+    request is refused for a day only when it carries a delivery id (GitHub's and
+    Linear's delivery header, Telegram's `update_id`, or `x-md-delivery` from your own
+    caller); one without an id, or one sent after the app restarts, can create the same
+    work twice. An unknown endpoint gets the same answer as a wrong secret, until the
+    limit that unknown endpoints share is reached.
+  - *Slack's HTTP mode.* Every request must carry Slack's signature over the raw body,
+    with a timestamp no more than five minutes off. Slack's retry of a message is
+    recognised and dropped. There is no rate limit on this listener.
+  - Both cap the size of a request body.
 - **Slack in polling or Socket Mode** makes outbound connections only.
 
 The reply server and the integration broker bind `127.0.0.1`, never the public
