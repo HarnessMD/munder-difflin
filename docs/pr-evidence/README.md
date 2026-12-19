@@ -27,6 +27,12 @@ Before/after screenshots for pull request evidence, served to the PR body via
   with that system's user agent.
 - `after-one-click-menu-dark.jpg`: the menu in dark mode.
 - `before-one-click-pricing.jpg` / `after-one-click-pricing.jpg`: /pricing.html before, and after Download free.
+- `before-fleet-tokens.png` / `after-fleet-tokens.png` — what `writeFleetSnapshot`
+  publishes as `tokens` for an agent with no live telemetry sample, before and
+  after the lifetime-ledger fold. The same script run in both trees against the
+  same real 21,868-row `cost-ledger.jsonl`, so the pair differs only by the
+  change; the `usd` column beside it is identical in both, which is the proof the
+  fix cannot move a cost figure.
 
 ## site/pricing-060: the pricing page with today's prices, in the landing page's style
 
