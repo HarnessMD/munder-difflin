@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
@@ -25,23 +26,6 @@ const { HookServer, APPROVALS_SENDER } = loadTs('src/core/hookServer.ts');
 const { approvalsToShow } = loadTs('src/shared/approvalView.ts');
 
 const MIN = 60 * 1000;
-
-// Windows makes a symbolic link only with Developer Mode or admin rights; without them
-// symlinkSync throws EPERM. The symbolic-link cases are skipped there, not failed.
-function canSymlink() {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-link-'));
-  try {
-    fs.symlinkSync(path.join(d, 'target'), path.join(d, 'link'));
-    return true;
-  } catch (e) {
-    if (e.code === 'EPERM') return false;
-    throw e;
-  } finally {
-    fs.rmSync(d, { recursive: true, force: true });
-  }
-}
-const SYMLINKS = canSymlink();
-const NO_SYMLINKS = SYMLINKS ? false : 'this account cannot make symbolic links (Windows without Developer Mode or admin rights)';
 
 function tmpDir(t) {
   const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-')));
