@@ -10,7 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
-const { statusSpawn, checkSignedIn } = loadTs('src/main/cliReadiness.ts');
+const { statusSpawn, checkSignedIn, shellCheckEnv } = loadTs('src/main/cliReadiness.ts');
 
 const NPM = 'C:\\Users\\Tester\\AppData\\Roaming\\npm';
 
@@ -41,6 +41,7 @@ test('& ^ ( ) in a quoted path are literal to cmd.exe, so they are allowed', () 
 test('a path cmd.exe would rewrite or unquote is refused', () => {
   for (const bad of [
     'C:\\Users\\%USERNAME%\\npm\\codex.cmd', // %VAR% expands inside quotes
+    'C:\\Users\\a!PATH!b\\npm\\codex.cmd', // !VAR! expands where delayed expansion is on
     'C:\\Users\\a"b\\npm\\codex.cmd', // ends the quoting
     'C:\\Users\\a\nb\\npm\\codex.cmd', // a new line is a new command
     'codex.cmd', // not absolute: the lookup found nothing
@@ -69,6 +70,12 @@ test('a real executable, and every path off Windows, is spawned as before', () =
       { command: '/usr/local/bin/codex.cmd', args: ['login', 'status'], shell: false }
     );
   }
+});
+
+test('the shell run takes the current folder out of cmd.exe\'s lookup and keeps the rest of the environment', () => {
+  const env = { PATH: 'C:\\bin', CODEX_HOME: 'C:\\home' };
+  assert.deepEqual(shellCheckEnv(env), { ...env, NoDefaultCurrentDirectoryInExePath: '1' });
+  assert.equal('NoDefaultCurrentDirectoryInExePath' in env, false, 'the agent\'s own environment is not changed');
 });
 
 // ── checkSignedIn end to end: Windows only ───────────────────────────────────
@@ -132,4 +139,18 @@ test('Windows: a check that runs over is unknown and leaves no process behind', 
     while (alive(pid) && Date.now() < until) await sleep(100);
     assert.equal(alive(pid), false, `pid ${pid} outlived the check`);
   } finally { f.cleanup(); }
+});
+
+test('Windows: a node in the project folder is not run by the check', onWindows, async () => {
+  const f = fakeCodex();
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'signin project '));
+  try {
+    // The npm launcher's fallback: a bare `node`, found by cmd.exe.
+    fs.writeFileSync(f.cmd, '@ECHO off\r\nnode "%~dp0fake.js" %*\r\n');
+    fs.writeFileSync(path.join(project, 'node.cmd'), '@ECHO off\r\nECHO Not logged in\r\nEXIT /b 1\r\n');
+    const env = { ...process.env, FAKE_MODE: 'in' };
+    const key = Object.keys(env).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
+    env[key] = `${path.dirname(process.execPath)};${env[key] ?? ''}`;
+    assert.equal(await checkSignedIn('codex', f.cmd, env, project), 'signed-in');
+  } finally { f.cleanup(); fs.rmSync(project, { recursive: true, force: true }); }
 });

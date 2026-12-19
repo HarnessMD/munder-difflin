@@ -100,9 +100,17 @@ export function statusSpawn(
   if (platform !== 'win32' || !/\.(cmd|bat)$/i.test(binPath)) {
     return { command: binPath, args: [...args], shell: false };
   }
-  if (!win32.isAbsolute(binPath) || /[%"\r\n\0]/.test(binPath)) return null;
+  if (!win32.isAbsolute(binPath) || /[%!"\r\n\0]/.test(binPath)) return null;
   if (!args.every((a) => /^[A-Za-z0-9-]+$/.test(a))) return null;
   return { command: [`"${binPath}"`, ...args].join(' '), args: [], shell: true };
+}
+
+/** The check runs in the agent's folder, and cmd.exe looks there before the
+ *  PATH. An npm launcher with no node beside it runs a bare `node`, so a project
+ *  holding a node.exe would be run by a check nobody asked for. This variable
+ *  takes the current folder out of cmd's lookup. */
+export function shellCheckEnv(env: Record<string, string | undefined>): Record<string, string | undefined> {
+  return { ...env, NoDefaultCurrentDirectoryInExePath: '1' };
 }
 
 /** `taskkill /T /F` without blocking the main process (hardKillTree is sync).
@@ -136,7 +144,7 @@ export function checkSignedIn(
     const done = (s: SignInState) => { if (!settled) { settled = true; resolve(s); } };
     let child: ReturnType<typeof spawn>;
     try {
-      const options: SpawnOptions = { cwd, env: env as NodeJS.ProcessEnv, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true };
+      const options: SpawnOptions = { cwd, env: (how.shell ? shellCheckEnv(env) : env) as NodeJS.ProcessEnv, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true };
       child = how.shell ? spawn(how.command, { ...options, shell: true }) : spawn(how.command, how.args, options);
     } catch { done('unknown'); return; }
     let stdout = '';
