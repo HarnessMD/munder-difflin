@@ -1141,9 +1141,12 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 .sec.office-shot{padding:0 0 clamp(8px,2vw,24px)}
 .oshot{margin:0 auto;max-width:1180px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--raise);box-shadow:var(--sh2)}
 .oshot video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;background:var(--raise)}
-.oshot-demo{position:relative;max-width:1040px}
-.oshot-demo iframe{display:block;width:100%;height:auto;aspect-ratio:1280/800;border:0;background:#f4f2ec}
-html[data-theme="dark"] .oshot-demo iframe{background:#17171B}
+.oshot-demo{position:relative;max-width:1040px;aspect-ratio:1280/800}
+.oshot-demo .oshot-shot{display:block;width:100%;height:100%;object-fit:cover}
+.oshot-demo .oshot-shot.d,html[data-theme="dark"] .oshot-demo .oshot-shot.l{display:none}
+html[data-theme="dark"] .oshot-demo .oshot-shot.d{display:block}
+.oshot-demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s ease;background:transparent}
+.oshot-demo.ready iframe{opacity:1}
 .oshot-open{display:none}
 .oshot-hint{margin:12px auto 0;text-align:center;font-size:14px;color:var(--ink3)}
 @media (max-width:700px){.oshot-demo iframe{pointer-events:none}.oshot-open{display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0;padding:0 0 14px;font-weight:600;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}.oshot-hint{display:none}}
@@ -1319,7 +1322,7 @@ html[data-theme="dark"] .oshot-demo iframe{background:#17171B}
 <!-- ===== OFFICE (19 Dec): a clickable demo of the Pro app in docs/demo/. Plain HTML and CSS captured from the running app, no app source. ===== -->
 <section class="sec office-shot" id="office">
   <div class="wrap">
-    <figure class="oshot oshot-demo"><iframe id="officeDemo" src="demo/" loading="lazy" title="A working demo of the Munder Difflin app. Click around: open tasks, read the inbox, add an agent, send Michael a message." width="1280" height="800"></iframe>
+    <figure class="oshot oshot-demo" id="officeDemoBox"><img class="oshot-shot l" src="demo/shots/home-light.webp" width="1280" height="800" alt="The Munder Difflin app: a pixel art office with Michael and the team at their desks, the sidebar of agents on the left" fetchpriority="high"><img class="oshot-shot d" src="demo/shots/home-dark.webp" width="1280" height="800" alt="" loading="lazy"><iframe id="officeDemo" data-src="demo/" title="A working demo of the Munder Difflin app. Click around: open tasks, read the inbox, add an agent, send Michael a message." width="1280" height="800" tabindex="-1"></iframe>
       <a class="oshot-open" href="demo/" target="_blank" rel="noopener">Open the demo full screen</a></figure>
     <p class="oshot-hint">This is a live demo of the app. Click around, add an agent, or send Michael a message.</p>
 
@@ -1894,5 +1897,6 @@ html[data-theme="dark"] .oshot-demo iframe{background:#17171B}
 </script>
 <script>/* M30-809: the MCP pill card. Hover or keyboard focus shows it; a tap toggles it on a phone; a tap elsewhere or Escape closes it. */
 (function(){var c=document.querySelector('.mcp-chip');if(!c)return;var t=c.querySelector('.mcp-card');function place(){c.style.setProperty('--dx','0px');var r=t.getBoundingClientRect(),m=12,w=document.documentElement.clientWidth,dx=0;if(r.left<m)dx=m-r.left;else if(r.right>w-m)dx=w-m-r.right;c.style.setProperty('--dx',Math.round(dx)+'px')}c.addEventListener('pointerenter',place);c.addEventListener('focus',place);c.addEventListener('click',function(e){if(t.contains(e.target)&&c.classList.contains('on'))return;var on=!c.classList.contains('on');if(on)place();c.classList.toggle('on',on);if(!on)c.blur()});document.addEventListener('click',function(e){if(!c.contains(e.target))c.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape'){c.classList.remove('on');c.blur()}});addEventListener('resize',function(){c.classList.remove('on')})})();</script>
+<script>(function(){var box=document.getElementById('officeDemoBox'),f=document.getElementById('officeDemo');if(!box||!f)return;var go=function(){if(f.src)return;f.src=f.getAttribute('data-src')};addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.type==='md-demo-ready'){box.classList.add('ready');f.removeAttribute('tabindex')}});if(matchMedia('(max-width:700px)').matches)return;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'900px 0px'}).observe(box);var idle=window.requestIdleCallback||function(c){setTimeout(c,1200)};if(document.readyState==='complete')idle(go);else addEventListener('load',function(){idle(go)})})();</script>
 </body>
 </html>
