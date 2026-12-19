@@ -93,8 +93,14 @@ The reply gives no number. Google's pricing page, plans docs and [subagents docs
 
 Our view: if you rely on custom agents, check `/usage` before and after a run.
 
+To check a spreadsheet from chat, [connect OpenClaw to an Antigravity agent](/blog/connect-openclaw-to-antigravity/).
+
 ## Can you run Antigravity with other agents?
 
 Yes, in an app that runs several agent CLIs side by side. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its [README](https://github.com/HarnessMD/munder-difflin), read 30 Nov 2026, lists Antigravity among its engines with Claude Code, Codex and Gemini CLI, and says "Each agent picks its own, so one office can mix them." Our [install guide](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
+
+For a writing example, [connect Meta Muse to an Antigravity agent](/blog/connect-meta-muse-to-antigravity/) and turn a change in opening hours into a notice.
+
+To send a page review from chat, [connect Grok Bot to Antigravity](/blog/connect-grok-bot-to-antigravity/).
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-google-antigravity/motion.css"><script defer src="/blog/assets/media/what-is-google-antigravity/motion.js"></script>

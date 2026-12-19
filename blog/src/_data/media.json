@@ -8418,5 +8418,115 @@
       "prompt": "Title card: the hero scene in assets/media/opencode-2-6/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-meta-muse-to-claude-code": {
+    "title": "How to Connect Meta Muse to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-claude-code/hero.png",
+      "alt": "Meta Muse to Claude Code. An arrow splits between a running session and a new task for Rowan.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-claude-code/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-meta-muse-to-codex": {
+    "title": "How to Connect Meta Muse to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-codex/hero.png",
+      "alt": "Meta Muse to Codex. Two keys align with the ChatGPT sign in for Codex and the office sign in for the connector.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-codex/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-meta-muse-to-antigravity": {
+    "title": "How to Connect Meta Muse to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-meta-muse-to-antigravity/hero.png",
+      "alt": "Meta Muse to Antigravity. A folder opens to reveal the old notice and the approved hours.",
+      "prompt": "Still of the lead scene in assets/media/connect-meta-muse-to-antigravity/motion.js.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-grok-bot-to-claude-code": {
+    "title": "How to Connect Grok Bot to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-claude-code/hero.png",
+      "alt": "How to Connect Grok Bot to Claude Code. A yellow task travels to Scout while the original terminal stays open.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
+  },
+  "connect-grok-bot-to-codex": {
+    "title": "How to Connect Grok Bot to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-codex/hero.png",
+      "alt": "How to Connect Grok Bot to Codex. Two keys turn beside the office account and the local Codex login.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
+  },
+  "connect-grok-bot-to-antigravity": {
+    "title": "How to Connect Grok Bot to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-antigravity/hero.png",
+      "alt": "How to Connect Grok Bot to Antigravity. A yellow plug moves toward the Remote HTTPS socket in Grok Bot.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
+  },
+  "mcp-connectors": {
+    "inline": {},
+    "title": "MCP Connectors: Where You Can Use MCP, What For, and How to Connect",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/mcp-connectors/hero.png",
+      "alt": "MCP Connectors. A yellow cable with a green check connects a blue cloud to a lilac laptop.",
+      "prompt": "Title card: the hero scene in assets/media/mcp-connectors/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-openclaw-to-claude-code": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-claude-code/hero.png",
+      "alt": "How to connect OpenClaw to Claude Code. A message travels from OpenClaw through Munder Difflin to a Claude Code agent.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-claude-code/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "connect-openclaw-to-codex": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-codex/hero.png",
+      "alt": "How to connect OpenClaw to Codex. Three steps in OpenClaw show when to save the server, sign in and probe for tools.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-codex/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "connect-openclaw-to-antigravity": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-antigravity/hero.png",
+      "alt": "How to connect OpenClaw to Antigravity. A key connects a Google account to an office agent running on Antigravity.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-antigravity/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
   }
 }
