@@ -4178,7 +4178,7 @@ export class HiveManager {
       writeFileSync(legacy, GROK_HOOK_SHIM, 'utf8');
       const shared = this.installSharedShim('grok-hook.cjs');
       const shim = shared?.shim ?? legacy;
-      const command = grokHookCommand(shared ? [`"${shared.launcher}"`, `"${shim}"`].join(' ') : this.nodeRun(shim));
+      const command = grokHookCommand(shared?.launcher ?? this.nodeLauncher(), shim);
       const tool = (matcher?: string) => ({
         ...(matcher ? { matcher } : {}),
         // Let Grok apply its event-aware defaults (5s normally, 600s for Stop).
@@ -5643,14 +5643,23 @@ readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
 });
 `;
 
+/** A PowerShell literal: nothing in it expands. A `$` or a backtick in a folder
+ *  name would inside double quotes. PowerShell reads the curly single quotes as
+ *  quotes too, so each kind is doubled. */
+function psLiteral(text: string): string {
+  return `'${text.replace(/['\u2018-\u201b]/g, '$&$&')}'`;
+}
+
 /** Grok runs hook commands through PowerShell on Windows. There a line that
  *  STARTS with a quoted path (`"<launcher>" "<shim>"`) is a string expression,
  *  not a command, so the second string is a ParserError ("Unexpected token")
  *  and every hook exits 1 (#749). The call operator `&` makes PowerShell invoke
- *  it. Applied to the bare-`node` fallback too: `& node "<shim>"` is equally
- *  valid, so there is one shape on win32. POSIX output is unchanged. */
-export function grokHookCommand(cmd: string, platform: NodeJS.Platform = process.platform): string {
-  return platform === 'win32' ? `& ${cmd}` : cmd;
+ *  it, and both paths are literals (psLiteral). Applied to the bare `node`
+ *  fallback too (no launcher): `& 'node' '<shim>'` is equally valid, so there is
+ *  one shape on win32. POSIX output is unchanged. */
+export function grokHookCommand(launcher: string | null, shim: string, platform: NodeJS.Platform = process.platform): string {
+  if (platform === 'win32') return `& ${psLiteral(launcher ?? 'node')} ${psLiteral(shim)}`;
+  return `${launcher ? `"${launcher}"` : 'node'} "${shim}"`;
 }
 
 // ─── grok-hook shim (written to <hive>/bin/grok-hook.cjs) ───────────────────

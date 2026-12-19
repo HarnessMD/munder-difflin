@@ -84,7 +84,7 @@ function hookCommandsUnder(home) {
 // A PowerShell-run command (Grok on Windows) leads with the call operator `& `.
 const usesLauncher = (cmd, launcher) => {
   const c = cmd.replace(/^& /, '');
-  return c.startsWith(launcher) || c.startsWith(`"${launcher}"`);
+  return c.startsWith(launcher) || c.startsWith(`"${launcher}"`) || c.startsWith(`'${launcher}'`);
 };
 
 async function run(cmd, env) {
@@ -176,12 +176,17 @@ test('every hook installer routes through the launcher — none left on bare nod
 });
 
 test('grokHookCommand prefixes the PowerShell call operator on win32 only (#749)', () => {
-  const cmd = '"C:\h\hive-node.cmd" "C:\h\grok-hook.cjs"';
-  assert.equal(grokHookCommand(cmd, 'win32'), `& ${cmd}`);
-  assert.equal(grokHookCommand('node "C:\h\grok-hook.cjs"', 'win32'), '& node "C:\h\grok-hook.cjs"');
+  assert.equal(grokHookCommand('C:\\h\\hive-node.cmd', 'C:\\h\\grok-hook.cjs', 'win32'), "& 'C:\\h\\hive-node.cmd' 'C:\\h\\grok-hook.cjs'");
+  assert.equal(grokHookCommand(null, 'C:\\h\\grok-hook.cjs', 'win32'), "& 'node' 'C:\\h\\grok-hook.cjs'");
   for (const platform of ['darwin', 'linux']) {
-    assert.equal(grokHookCommand('"/h/hive-node" "/h/grok-hook.cjs"', platform), '"/h/hive-node" "/h/grok-hook.cjs"');
+    assert.equal(grokHookCommand('/h/hive-node', '/h/grok-hook.cjs', platform), '"/h/hive-node" "/h/grok-hook.cjs"');
+    assert.equal(grokHookCommand(null, '/h/grok-hook.cjs', platform), 'node "/h/grok-hook.cjs"');
   }
+});
+
+test('a folder name is a literal to PowerShell: $, a backtick and quotes do not expand or end it', () => {
+  const cmd = grokHookCommand('C:\\a $(calc) `b\\hive-node.cmd', "C:\\O'Neil\\it\u2019s\\grok-hook.cjs", 'win32');
+  assert.equal(cmd, "& 'C:\\a $(calc) `b\\hive-node.cmd' 'C:\\O''Neil\\it\u2019\u2019s\\grok-hook.cjs'");
 });
 
 function pwshPath() {
@@ -192,10 +197,10 @@ function pwshPath() {
 }
 
 test('Grok hook commands parse and run under PowerShell (#749)', { skip: !pwshPath() && 'needs pwsh on Windows', timeout: 20_000 }, async (t) => {
-  // Grok on Windows runs hooks via pwsh. Use a hive path with a space so the
-  // quoting matters as well as the call operator.
+  // Grok on Windows runs hooks via pwsh. Use a hive path with a space and a
+  // variable so the quoting matters as well as the call operator.
   const { home, harness } = isolatedHomes(t, 'md-grok-pwsh-');
-  const root = `${harness} space`;
+  const root = `${harness} $HOME space`;
   const hive = new HiveManager(() => root);
   hive.ensureHive();
   hive.installGrokHooks();
@@ -203,7 +208,7 @@ test('Grok hook commands parse and run under PowerShell (#749)', { skip: !pwshPa
   const config = JSON.parse(fs.readFileSync(path.join(home, '.grok', 'hooks', 'munder-hive.json'), 'utf8'));
   const commands = Object.values(config.hooks).flatMap((ms) => ms.flatMap((m) => m.hooks.map((h) => h.command)));
   assert.equal(commands.length, 8, 'every Grok lifecycle hook must be generated');
-  for (const c of commands) assert.ok(c.startsWith('& "'), c);
+  for (const c of commands) assert.ok(c.startsWith("& '"), c);
 
   const runPwsh = (command) => new Promise((resolve) => {
     // No AGENT_ID: the shim must exit 0 without touching any socket.
