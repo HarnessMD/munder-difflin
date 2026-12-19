@@ -89,7 +89,7 @@ export function floorSpawnEnv(env: Readonly<Record<string, string | undefined>>)
 export const FLOOR_CONFIG_STRIP: readonly string[] = [
   'harnessHome', 'recentHives', 'registeredRepos',
   'missions', 'opsStandupSeeded', 'heartbeatSeeded', 'compactMaintenanceSeeded',
-  'tokenLimits', 'agentMcp', 'agentCustomMcp', 'agentSkillsOff', 'autoDeliveryPausedAgents', 'avatars',
+  'tokenLimits', 'agentMcp', 'agentCustomMcp', 'agentSkillsOff', 'agentClaudeAccount', 'autoDeliveryPausedAgents', 'avatars',
   'slackEnabled', 'slackSigningSecret', 'slackBotToken', 'slackChannelId', 'slackPort', 'slackProactivePosting', 'slackMode',
   'webhookEnabled', 'webhookSecret', 'webhookPort', 'webhookTriggers'
 ];
