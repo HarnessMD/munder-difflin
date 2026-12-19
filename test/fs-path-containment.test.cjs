@@ -26,16 +26,19 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const canSymlink = require('./can-symlink.cjs');
 
 const { readFileText, readFileBinary, writeFileText, listDir } = loadTs('src/main/fs.ts');
 const { getDiff } = loadTs('src/main/git.ts');
 
 const SECRET = 'external-secret-contents\n';
+const realSymlink = {
+  skip: canSymlink() ? false : 'requires permission to create real filesystem symlinks'
+};
 
 /**
  * A throwaway workspace with an `outside` sibling standing in for the rest of
- * the user's filesystem. Every symlink here points at that sibling — no test
- * touches a real file outside its own temp dir.
+ * the user's filesystem. Optional symlinks only touch files within that temp dir.
  */
 function makeWorkspace() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'path-containment-'));
@@ -53,6 +56,10 @@ function makeWorkspace() {
   fs.writeFileSync(path.join(root, 'real.txt'), 'in-workspace\n');
   fs.writeFileSync(path.join(root, 'docs', 'shot.bin'), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0x02]));
 
+  return { dir, root, outside };
+}
+
+function addWorkspaceSymlinks({ root, outside }) {
   // (a) final-component symlinks to external targets
   fs.symlinkSync(path.join(outside, 'secret.txt'), path.join(root, 'innocent.txt'));
   fs.symlinkSync(path.join(outside, 'secret.bin'), path.join(root, 'innocent.bin'));
@@ -67,44 +74,47 @@ function makeWorkspace() {
   //     full of them — and they must keep working.
   fs.symlinkSync(path.join(root, 'real.txt'), path.join(root, 'alias.txt'));
   fs.symlinkSync(path.join(root, 'docs'), path.join(root, 'docs-link'));
-
-  return { dir, root, outside };
 }
 
-function withWorkspace(fn) {
+async function withWorkspace(fn, { symlinks = false } = {}) {
   const ws = makeWorkspace();
-  return Promise.resolve(fn(ws)).finally(() => fs.rmSync(ws.dir, { recursive: true, force: true }));
+  try {
+    if (symlinks) addWorkspaceSymlinks(ws);
+    return await fn(ws);
+  } finally {
+    fs.rmSync(ws.dir, { recursive: true, force: true });
+  }
 }
 
 // ─── reads ──────────────────────────────────────────────────────────────────
 
-test('a final-component symlink cannot be read as text', () => withWorkspace(async ({ root }) => {
+test('a final-component symlink cannot be read as text', realSymlink, () => withWorkspace(async ({ root }) => {
   const res = await readFileText(root, 'innocent.txt');
   assert.equal(res.ok, false, 'a symlink out of the workspace must not be readable');
   assert.equal(res.content, undefined);
-}));
+}, { symlinks: true }));
 
-test('a final-component symlink cannot be read as bytes', () => withWorkspace(async ({ root }) => {
+test('a final-component symlink cannot be read as bytes', realSymlink, () => withWorkspace(async ({ root }) => {
   const res = await readFileBinary(root, 'innocent.bin');
   assert.equal(res.ok, false, 'the binary reader shares the boundary and must refuse too');
-}));
+}, { symlinks: true }));
 
-test('an intermediate directory symlink cannot be read through', () => withWorkspace(async ({ root }) => {
+test('an intermediate directory symlink cannot be read through', realSymlink, () => withWorkspace(async ({ root }) => {
   const res = await readFileText(root, 'sub/deep.txt');
   assert.equal(res.ok, false, 'the escape can be any component, not just the last one');
-}));
+}, { symlinks: true }));
 
 // ─── writes ─────────────────────────────────────────────────────────────────
 
-test('a final-component symlink cannot be written through', () => withWorkspace(async ({ root, outside }) => {
+test('a final-component symlink cannot be written through', realSymlink, () => withWorkspace(async ({ root, outside }) => {
   const target = path.join(outside, 'overwrite-me.txt');
   const before = fs.readFileSync(target, 'utf8');
   const res = await writeFileText(root, 'notes.txt', 'clobbered\n');
   assert.equal(res.ok, false, 'writing through a symlink must be refused');
   assert.equal(fs.readFileSync(target, 'utf8'), before, 'the external file must be untouched');
-}));
+}, { symlinks: true }));
 
-test('a dangling symlink cannot be used to create a file outside the workspace', () =>
+test('a dangling symlink cannot be used to create a file outside the workspace', realSymlink, () =>
   withWorkspace(async ({ root, outside }) => {
     // The link target does not exist, so `realpath` cannot see where this leads —
     // canonicalization alone would let the write through and CREATE the external
@@ -115,20 +125,20 @@ test('a dangling symlink cannot be used to create a file outside the workspace',
       fs.existsSync(path.join(outside, 'newly-created.txt')), false,
       'no file may be created outside the workspace'
     );
-  }));
+  }, { symlinks: true }));
 
 // ─── the other consumers of the same guard ──────────────────────────────────
 
-test('listDir cannot list a directory outside the workspace', () => withWorkspace(async ({ root }) => {
+test('listDir cannot list a directory outside the workspace', realSymlink, () => withWorkspace(async ({ root }) => {
   const res = await listDir(root, 'sub');
   assert.equal(res.ok, false, 'the directory listing shares the boundary');
-}));
+}, { symlinks: true }));
 
-test('the git diff path check refuses a symlink escape', () => withWorkspace(async ({ root }) => {
+test('the git diff path check refuses a symlink escape', realSymlink, () => withWorkspace(async ({ root }) => {
   const res = await getDiff(root, 'innocent.txt');
   assert.equal(res.ok, false, 'git path operations validate against the same boundary');
   assert.equal(res.working, undefined, 'the external file contents must never be returned');
-}));
+}, { symlinks: true }));
 
 // ─── and ordinary workspace use still works ─────────────────────────────────
 
@@ -154,7 +164,7 @@ test('ordinary in-workspace reads and writes still succeed', () => withWorkspace
   assert.ok(listed.entries.some((e) => e.name === 'shot.bin'));
 }));
 
-test('an in-workspace symlink to an in-workspace target is followed, not refused', () =>
+test('an in-workspace symlink to an in-workspace target is followed, not refused', realSymlink, () =>
   withWorkspace(async ({ root }) => {
     // The boundary is the workspace, not "no symlinks at all": a link whose
     // target is itself inside the workspace reaches nothing the caller could not
@@ -172,10 +182,10 @@ test('an in-workspace symlink to an in-workspace target is followed, not refused
     const listed = await listDir(root, 'docs-link');
     assert.equal(listed.ok, true, listed.ok ? '' : listed.error);
     assert.ok(listed.entries.some((e) => e.name === 'shot.bin'), 'a directory link lists its target');
-  }));
+  }, { symlinks: true }));
 
 test('the git diff read refuses a final component swapped for a symlink mid-call', {
-  skip: process.platform === 'win32' ? 'needs a POSIX shell shim and symlinks' : false
+  skip: process.platform === 'win32' ? 'needs a POSIX shell shim and symlinks' : realSymlink.skip
 }, () => withWorkspace(async ({ root, outside, dir }) => {
   // Validating a path and then reading it are two separate resolutions, and the
   // kernel redoes the lookup at open time. `getDiff` runs `git show HEAD:<path>`
