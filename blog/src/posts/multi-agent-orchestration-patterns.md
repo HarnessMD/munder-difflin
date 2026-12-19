@@ -54,6 +54,8 @@ This is the catalog, when to reach for each, the honest caveats, and how the pat
 - **Blackboard.** Agents read and write a shared workspace rather than messaging directly; the shared
   state coordinates them. **Use when** many agents contribute to one evolving artifact.
 
+Why we call a swarm with roles, a lead and an approval step a team is in [agent swarm vs agent team](/blog/agent-swarm-vs-agent-team/).
+
 ## A decision framework
 
 You can get most of the way with three rules:

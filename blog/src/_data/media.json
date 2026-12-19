@@ -1,4 +1,15 @@
 {
+  "agent-swarm-vs-agent-team": {
+    "inline": {},
+    "title": "Agent Swarm or Agent Team? An Answer to Elad Gil's AI 10X in 2027",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/agent-swarm-vs-agent-team/hero.png",
+      "alt": "Title card on white. On the left, large ink text reads Swarm or team?, under a small grey line reading A reply to AI 10X in 2027, with a yellow underline and a muted line reading Roles, a lead, shared memory and a person who signs off. On the right, twelve grey dots crowd inside a dashed circle labelled swarm, and a curved arrow leads down to the same agents as a team: a yellow lead dot over blue, pink, lilac and teal dots, above a soft yellow shared board with a green check.",
+      "prompt": "Title card: the hero scene in assets/media/agent-swarm-vs-agent-team/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "agent-tools-today": {
     "title": "Agent Tools Today: Claude Quick Write, 18 Dec 2026",
     "category": "news",
