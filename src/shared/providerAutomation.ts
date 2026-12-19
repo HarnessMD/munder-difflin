@@ -496,6 +496,13 @@ export interface SubmitResult {
   provedBy?: string;
 }
 
+/** A key press written, for SubmitPlan.onPress: which key, and whether the box last showed our text. */
+export interface PressFact {
+  slot: 'key' | 'retryKey';
+  /** null: the box was not read. */
+  pending: boolean | null;
+}
+
 /**
  * How a gated first press's wait ended:
  *  - 'ingested': the text showed in the box; pressed at once;
@@ -542,6 +549,8 @@ export interface SubmitPlan {
    *  typed again ('gone'). Any other text is not: it may be an instruction a
    *  person already sent, or cleared on purpose. */
   wake?: boolean;
+  /** Told of each press written (the key memory). Changes nothing in the send; a throw from it is dropped. */
+  onPress?: (fact: PressFact) => void;
 }
 
 /**
@@ -608,7 +617,7 @@ export const PROMPT_TAKEN_EVENTS: readonly string[] = ['UserPromptSubmit', 'PreI
 
 
 export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<SubmitResult> {
-  const { encoding: enc, text } = plan;
+  const { encoding: enc, text, onPress } = plan;
   const started = io.now();
   const tail = promptTail(text);
   const events = enc.slash ? commandProofEvents(text) : [];
@@ -680,9 +689,14 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
       io.log?.('the box could not be read: the key itself, not the retry key');
       key = enc.key;
     }
+    // The box as last read before this press.
+    const fact: PressFact = { slot: key === enc.key ? 'key' : 'retryKey', pending: lastPending };
     await io.write(key);
     lastKey = key;
     presses += 1;
+    if (onPress) {
+      try { onPress(fact); } catch { /* the send goes on */ }
+    }
   };
 
   // First press gate: after the usual delay, wait until the screen shows the text (read through proof(), so the loop

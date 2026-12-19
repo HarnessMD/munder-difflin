@@ -383,7 +383,8 @@ export interface HarnessConfig {
    *  window opens (src/main/graphics.ts), so a change applies on the next start. */
   graphicsMode?: GraphicsMode;
   /** The submit key fallback (shared/consoleInput.ts): 'auto' (absent), 'on' or 'off'. MD_SUBMIT_KEY_FALLBACK wins
-   *  over it. Read once per run, so a change applies on the next start. */
+   *  over it. Read once per run, so a change applies on the next start; it forgets the learned submit keys at once
+   *  (shared/submitKeyMemory.ts). */
   submitKeyFallback?: SubmitKeyFallbackMode;
   /** The project `.codex` folders a person allowed to load into a
    *  hive Codex agent (src/main/codexLayers.ts), spelled as in the main checkout. */
