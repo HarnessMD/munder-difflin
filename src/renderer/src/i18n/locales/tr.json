@@ -2437,5 +2437,22 @@
   "usageNotice": {
     "telemetryOff": "Token sayımı kapalı olduğu için durduruldu. ~/.claude/settings.json dosyasındaki env bloğundan ve onu başlatan komuttan CLAUDE_CODE_ENABLE_TELEMETRY ve tüm OTEL_ ayarlarını kaldır, sonra yeniden başlat. Claude Code ayarlarını kuruluşun yönetiyorsa yöneticine sor.",
     "engineNotCounted": "Ücretsiz planda bu motor henüz başlayamaz, çünkü uygulama tokenlarını sayamıyor. Claude, Codex, Antigravity, Grok, Qwen ve Crush çalışır; Pro veya Max tüm motorların kilidini açar."
+  },
+  "claudeAccounts": {
+    "label": "Claude hesabı",
+    "default": "Varsayılan hesap",
+    "defaultTitle": "claude CLI'ın bu bilgisayarda oturum açtığı hesap",
+    "new": "+ Yeni hesap",
+    "namePlaceholder": "Ad, örneğin İş",
+    "create": "Oluştur",
+    "cancel": "İptal",
+    "createFailed": "Hesap oluşturulamadı.",
+    "signedIn": "oturum açık",
+    "signedInPlan": "oturum açık, {{plan}}",
+    "signedOut": "oturum kapalı",
+    "other": "başka bir yolla oturum açık",
+    "note": "Her hesap kendi oturumunu uygulamanın yönettiği bir klasörde tutar. Farklı hesaplardaki ajanlar kimlik ve faturalandırmada ayrıdır; bu bilgisayarda erişebildikleri şeylerde değil. Bir hesaptaki ajan, varsayılan hesabın kendi Claude skills, CLAUDE.md veya ayarlarınızı görmez.",
+    "signedOutNote": "Bu hesapta henüz oturum açılmadı. Ajan başlarken Claude'un kendi oturum açma ekranını gösterir.",
+    "otherNote": "CLI, bu hesaba ait olmayan bir oturum bildiriyor (dışa aktarılmış bir anahtar veya başka bir yapılandırma klasörü). Bu kaldırılana kadar ajan başlamaz."
   }
 }

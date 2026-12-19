@@ -2437,5 +2437,22 @@
   "usageNotice": {
     "telemetryOff": "Se detuvo porque su conteo de tokens está desactivado. Quita CLAUDE_CODE_ENABLE_TELEMETRY y cualquier ajuste OTEL_ del bloque env de ~/.claude/settings.json y del comando que lo inicia, y vuelve a iniciarlo. Si tu organización gestiona tus ajustes de Claude Code, pregunta a tu administrador.",
     "engineNotCounted": "En el plan gratuito este motor todavía no puede iniciarse, porque la app no puede contar sus tokens. Claude, Codex, Antigravity, Grok, Qwen y Crush funcionan, y Pro o Max desbloquea todos los motores."
+  },
+  "claudeAccounts": {
+    "label": "Cuenta de Claude",
+    "default": "Cuenta predeterminada",
+    "defaultTitle": "La cuenta con la que la CLI claude ha iniciado sesión en este equipo",
+    "new": "+ Cuenta nueva",
+    "namePlaceholder": "Nombre, por ejemplo Trabajo",
+    "create": "Crear",
+    "cancel": "Cancelar",
+    "createFailed": "No se pudo crear la cuenta.",
+    "signedIn": "sesión iniciada",
+    "signedInPlan": "sesión iniciada, {{plan}}",
+    "signedOut": "sesión cerrada",
+    "other": "sesión iniciada de otra forma",
+    "note": "Cada cuenta conserva su propio inicio de sesión en una carpeta que gestiona la aplicación. Los agentes de cuentas distintas están separados en identidad y facturación, no en lo que pueden alcanzar en este equipo. Un agente con cuenta no ve tus propias skills de Claude, CLAUDE.md ni los ajustes de la cuenta predeterminada.",
+    "signedOutNote": "Esta cuenta aún no ha iniciado sesión. El agente muestra el inicio de sesión propio de Claude al arrancar.",
+    "otherNote": "La CLI indica un inicio de sesión que no es el de esta cuenta (una clave exportada u otra carpeta de configuración). El agente no arrancará hasta que se quite."
   }
 }

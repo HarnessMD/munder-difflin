@@ -2437,5 +2437,22 @@
   "usageNotice": {
     "telemetryOff": "It was stopped because its token count is switched off. Remove CLAUDE_CODE_ENABLE_TELEMETRY and any OTEL_ settings from the env block of ~/.claude/settings.json and from the command that starts it, then start it again. If your organization manages your Claude Code settings, ask your administrator.",
     "engineNotCounted": "On the free plan this engine cannot start yet, because the app cannot count its tokens. Claude, Codex, Antigravity, Grok, Qwen and Crush work, and Pro or Max unlocks every engine."
+  },
+  "claudeAccounts": {
+    "label": "Claude account",
+    "default": "Default account",
+    "defaultTitle": "Whoever the claude CLI is signed in as on this computer",
+    "new": "+ New account",
+    "namePlaceholder": "Name, for example Work",
+    "create": "Create",
+    "cancel": "Cancel",
+    "createFailed": "The account could not be made.",
+    "signedIn": "signed in",
+    "signedInPlan": "signed in, {{plan}}",
+    "signedOut": "signed out",
+    "other": "signed in another way",
+    "note": "Each account keeps its own sign in, in a folder the app owns. Agents on different accounts are separate in identity and billing, not in what they can reach on this computer. An agent on an account does not see your own Claude skills, CLAUDE.md or settings from the default account.",
+    "signedOutNote": "This account is not signed in yet. The agent shows Claude's own sign in when it starts.",
+    "otherNote": "The CLI reports a sign in that is not this account's own (an exported key or another config folder). The agent will not start until that is removed."
   }
 }

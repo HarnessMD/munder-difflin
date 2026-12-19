@@ -2,6 +2,7 @@ import { officePaths } from '../core/paths';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { homedir } from 'node:os';
+import { claudeConfigDir, claudeJsonPath } from '../shared/claudeConfigDir';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
 import { providerPreset, type AgentProvider } from '../shared/agentProvider';
@@ -12,6 +13,7 @@ import { withCodexMemory } from '../shared/codexMemory';
 import { type TokenLimits } from '../shared/tokenLimits';
 import { MAX_AGENT_TOKEN_CAP } from '../shared/tokenCaps';
 import { expandTilde, normalizeHiveHome } from './fs';
+import { agentsUsingAccount, isAccountId, newAccountId, sanitizeAccountRegistry, withAccountAdded, withAccountRemoved, withAccountRenamed, withAgentAccount, type ClaudeAccountRegistry } from '../shared/claudeAccounts';
 import { pruneDeletedHives, type HiveProbe } from '../shared/hivePaths';
 import type { TaskHygieneConfig } from '../shared/taskHygiene';
 import type { IntegrationRecord } from '../shared/integrations';
@@ -288,6 +290,16 @@ export interface HarnessConfig {
    *  that agent's own settings file (shared/agentSkills.ts). Written only
    *  through `setAgentSkillOff` (read-modify-write in main). */
   agentSkillsOff?: AgentSkillsOffMap;
+  /** The Claude account each agent runs as (agent id to account id). An agent
+   *  with no row runs as whoever the `claude` CLI is signed in as on this
+   *  machine. An account is the config directory
+   *  `<userData>/claude-accounts/<id>` (shared/claudeAccounts.ts). Checked at
+   *  spawn; a clone reads its source agent's row, as MCP and skills do. */
+  agentClaudeAccount?: Record<string, string>;
+  /** The Claude accounts made in the app (account id to its label). The id is the
+   *  folder name; the label is for people. Written only through the account
+   *  setters below (shared/claudeAccounts.ts). */
+  claudeAccounts?: ClaudeAccountRegistry;
   /** The Codex agents whose own memories are copied into search
    *  (codex-memory.md, shared/codexMemory.ts). Off for every agent until its
    *  switch is turned on. Written only through `setAgentCodexMemory`. */
@@ -1124,6 +1136,48 @@ export function setAgentSkillOff(agentId: unknown, skill: unknown, off: unknown)
   return saved(out);
 }
 
+/** Make a Claude account: a registry entry and its folder id. The folder is made by the caller (main/claudeAccountFiles.ts).
+ *  `onDisk` is the ids already folders under claude-accounts, so an orphan folder's id is not given again. */
+export function createClaudeAccount(label: unknown, onDisk: ReadonlySet<string> = new Set()): { config: HarnessConfig; id: string } {
+  const current = readWhole();
+  const reg = sanitizeAccountRegistry(current.claudeAccounts);
+  const id = newAccountId(new Set([...Object.keys(reg), ...onDisk]));
+  return { id, config: saved({ ...current, claudeAccounts: withAccountAdded(reg, id, label) }) };
+}
+
+export function renameClaudeAccount(id: unknown, label: unknown): HarnessConfig {
+  const current = readWhole();
+  return saved({ ...current, claudeAccounts: withAccountRenamed(current.claudeAccounts, id, label) });
+}
+
+/** Throws unless the account can be removed now: it exists, no agent's row names it (an archived agent keeps its row)
+ *  and none of `running` is running on it. The caller removes the folder, then calls removeClaudeAccount. */
+export function assertAccountRemovable(id: unknown, running: readonly string[] = []): void {
+  const current = readWhole();
+  if (!isAccountId(id) || !Object.hasOwn(sanitizeAccountRegistry(current.claudeAccounts), id)) throw new Error('No such account.');
+  const users = new Set([...agentsUsingAccount(current.agentClaudeAccount, id), ...running]);
+  if (users.size) throw new Error(`${users.size} agent${users.size === 1 ? ' uses' : 's use'} this account (or ${users.size === 1 ? 'is' : 'are'} running on it). Move ${users.size === 1 ? 'it' : 'them'} to another account and restart ${users.size === 1 ? 'it' : 'them'} first.`);
+}
+
+/** Forget an account, with the same refusals as assertAccountRemovable. The folder is the caller's to remove. */
+export function removeClaudeAccount(id: unknown, running: readonly string[] = []): HarnessConfig {
+  assertAccountRemovable(id, running);
+  const current = readWhole();
+  const next: HarnessConfig = { ...current, claudeAccounts: withAccountRemoved(current.claudeAccounts, id) };
+  if (Object.keys(next.claudeAccounts ?? {}).length === 0) delete next.claudeAccounts;
+  return saved(next);
+}
+
+/** Bind an agent to an account, or back to the default account (null). The account has to be one made in the app. */
+export function setAgentClaudeAccount(agentId: unknown, id: unknown): HarnessConfig {
+  const current = readWhole();
+  if (id !== null && (!isAccountId(id) || !Object.hasOwn(sanitizeAccountRegistry(current.claudeAccounts), id))) throw new Error('No such account.');
+  const next = withAgentAccount(current.agentClaudeAccount, agentId, id);
+  const out: HarnessConfig = { ...current, agentClaudeAccount: next };
+  if (Object.keys(next).length === 0) delete out.agentClaudeAccount;
+  return saved(out);
+}
+
 /** Turn the copy of one Codex agent's own memories into search on or off,
  *  against the latest config on disk, for the reason setAgentMcp
  *  gives. Removing the copy already made is the caller's (main/index.ts). */
@@ -1263,8 +1317,8 @@ export function ensureHarnessHome(path: string): { ok: boolean; error?: string }
   }
 }
 
-function ensureClaudeGlobalPermissions(home: string): void {
-  const dir = join(home, '.claude');
+function ensureClaudeGlobalPermissions(home: string, env: NodeJS.ProcessEnv): void {
+  const dir = claudeConfigDir(env, home);
   const p = join(dir, 'settings.json');
   try {
     let s: Record<string, unknown> = {};
@@ -1294,8 +1348,8 @@ const faultKind = (error: unknown): string => {
 type ClaudeProjectConfig = Record<string, unknown> & { hasTrustDialogAccepted?: boolean };
 type ClaudeConfig = Record<string, unknown> & { projects?: Record<string, ClaudeProjectConfig> };
 
-function ensureClaudeProjectTrust(home: string, cwd: string): void {
-  const p = join(home, '.claude.json');
+function ensureClaudeProjectTrust(home: string, cwd: string, env: NodeJS.ProcessEnv): void {
+  const p = claudeJsonPath(env, home);
   try {
     let c: ClaudeConfig = {};
     if (existsSync(p)) {
@@ -1311,6 +1365,7 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
     const keys = Array.from(new Set([cwd.replace(/\\/g, '/'), cwd]));
     if (keys.some((k) => c.projects?.[k]?.hasTrustDialogAccepted !== true)) {
       c.projects = c.projects ?? {};
+      mkdirSync(dirname(p), { recursive: true });
       for (const k of keys) c.projects[k] = { ...(c.projects[k] ?? {}), hasTrustDialogAccepted: true };
       writeFileSync(p, JSON.stringify(c, null, 2), 'utf8');
     }
@@ -1327,20 +1382,20 @@ function ensureClaudeProjectTrust(home: string, cwd: string): void {
  *
  *  Two separate gates, written only when they aren't already satisfied (so we
  *  rarely touch files a running `claude` also writes):
- *   1. `~/.claude/settings.json` → `skipDangerousModePermissionPrompt` +
+ *   1. `<config dir>/settings.json` (~/.claude, or CLAUDE_CONFIG_DIR) → `skipDangerousModePermissionPrompt` +
  *      `skipAutoPermissionPrompt` — these gate the bypass-mode warning (global).
- *   2. `~/.claude.json` → `projects[cwd].hasTrustDialogAccepted` — the per-folder
+ *   2. `.claude.json` (in HOME, or inside CLAUDE_CONFIG_DIR when it is set) → `projects[cwd].hasTrustDialogAccepted` — the per-folder
  *      "do you trust the files in this folder?" dialog.
  *
  *  Each file is an independent best-effort boundary: unsafe existing contents
  *  are preserved without preventing the other file from being handled safely. */
-export function ensureClaudePermissionsAccepted(cwd?: string): void {
+export function ensureClaudePermissionsAccepted(cwd?: string, env: NodeJS.ProcessEnv = process.env): void {
   let home: string;
   try { home = homedir(); } catch { return; }
   if (!home) return;
 
-  ensureClaudeGlobalPermissions(home);
+  ensureClaudeGlobalPermissions(home, env);
   if (cwd) {
-    ensureClaudeProjectTrust(home, cwd);
+    ensureClaudeProjectTrust(home, cwd, env);
   }
 }
