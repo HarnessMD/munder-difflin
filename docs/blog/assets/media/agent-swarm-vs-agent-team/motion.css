@@ -10,17 +10,19 @@
 @media (hover: hover) { .mg .mg-hit:hover .mg-ring { stroke-opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .mg .mg-ring { transition: none; } }
 
-/* The scroll scene: the figure pins below the menu bar while the paragraphs under it scroll past.
-   Only when the script runs (is-live), so with no script or reduced motion it is a plain figure. */
+/* The scroll scene: the figure pins right under the menu bar, with a white strip on top so no text shows
+   between them, while the paragraphs under it scroll past. motion.js draws one step per paragraph, finished
+   as that paragraph reaches the middle of the space under the picture. Only when the script runs (is-live),
+   so with no script or reduced motion it is a plain figure. */
 .mg-scrolly.is-live figure.mg {
-  position: sticky; top: calc(var(--navh, 64px) + 10px); z-index: 2;
-  margin: 28px auto 0; padding: 0 0 6px; background: #fff;
-  max-width: min(100%, calc((100vh - var(--navh, 64px) - 230px) * 16 / 9));
-  max-width: min(100%, calc((100svh - var(--navh, 64px) - 230px) * 16 / 9));
+  position: sticky; top: var(--navh, 64px); z-index: 2;
+  margin: 28px auto 0; padding: 10px 0 6px; background: #fff;
+  max-width: min(100%, calc((100vh - var(--navh, 64px) - 240px) * 16 / 9));
+  max-width: min(100%, calc((100svh - var(--navh, 64px) - 240px) * 16 / 9));
 }
 .mg-scrolly.is-live figure.mg:has(.mg-tall) {
-  max-width: min(100%, calc((100vh - var(--navh, 64px) - 240px) * 600 / 640));
-  max-width: min(100%, calc((100svh - var(--navh, 64px) - 240px) * 600 / 640));
+  max-width: min(100%, calc((100vh - var(--navh, 64px) - 250px) * 600 / 640));
+  max-width: min(100%, calc((100svh - var(--navh, 64px) - 250px) * 600 / 640));
 }
 .mg-scrolly.is-live > p { position: relative; z-index: 1; margin-top: 0; margin-bottom: 34vh; }
 .mg-scrolly.is-live > p:first-of-type { margin-top: 26px; }

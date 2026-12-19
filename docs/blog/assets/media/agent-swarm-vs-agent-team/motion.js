@@ -6,7 +6,7 @@
    TO ADD A SCENE: write SC.NAME = { dur, still, wide: [w, h], tall: [w, h], build(svg, api, L) { ...; return (t, now) => {} } }.
    - L is the layout: { W, H, tall }. Under 600px of figure width the tall layout is used, with larger type.
    - build draws everything once and returns the frame function. t is the loop time (or scroll progress 0..1
-     for a scene with scroll: true), now never wraps. Every attribute is set from t, so stills work.
+     for a scene with scroll: true, which draws steps: N, one per paragraph under it), now never wraps. Every attribute is set from t, so stills work.
    - api.seek(s) jumps the loop to second s. api.now() is the clock. api.poke() redraws after a tap. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
@@ -56,8 +56,8 @@
   const head = (svg, L, s, hint) => {
     if (L.tall) {
       txt(svg, 30, 58, s, { "font-size": fitSize(s, 34, L.W - 60), "font-weight": 800 });
-      if (hint) mono(svg, 30, 94, hint.toUpperCase(), { "font-size": 17, fill: INK3 });
-      return hint ? 120 : 86;
+      if (hint) mono(svg, 30, 96, hint.toUpperCase(), { "font-size": 21, fill: INK3 });
+      return hint ? 124 : 86;
     }
     txt(svg, 36, 56, s, { "font-size": fitSize(s, 28, hint ? L.W - 120 - tw(hint, 13, true, true) : L.W - 72), "font-weight": 800 });
     if (hint) mono(svg, L.W - 36, 54, hint.toUpperCase(), { "font-size": 13, fill: INK3, "text-anchor": "end" });
@@ -87,8 +87,8 @@
       txt(svg, 58, 222, "Swarm", { "font-size": 100, "font-weight": 800 });
       txt(svg, 58, 326, "or team?", { "font-size": 100, "font-weight": 800 });
       el("rect", { x: 62, y: 350, width: 250, height: 14, rx: 7, fill: YEL }, svg);
-      txt(svg, 62, 412, "Roles, a lead, shared memory", { "font-size": 26, "font-weight": 500, fill: INK2 });
-      txt(svg, 62, 448, "and a person who signs off.", { "font-size": 26, "font-weight": 500, fill: INK2 });
+      txt(svg, 62, 412, "Lasting roles, shared memory", { "font-size": 26, "font-weight": 500, fill: INK2 });
+      txt(svg, 62, 448, "and a person who answers for it.", { "font-size": 26, "font-weight": 500, fill: INK2 });
       /* top right: a swarm, grey dots and crossing arrows */
       const cx = 640, cy = 150;
       el("circle", { cx, cy, r: 96, fill: PAGE, stroke: INK3, "stroke-width": 2, "stroke-dasharray": "5 7" }, svg);
@@ -115,7 +115,7 @@
 
   /* ---------------------------------------------------------------- 1. two gaps (scroll driven) */
   SC.gaps = {
-    scroll: true, dur: 1, still: 1, wide: [800, 450], tall: [600, 640],
+    scroll: true, steps: 4, dur: 1, still: 1, wide: [800, 450], tall: [600, 640],
     build(svg, api, L) {
       const T = L.tall;
       const top = head(svg, L, "Two gaps open up", T ? "illustrative, not data" : "illustrative curves, not data");
@@ -131,8 +131,8 @@
       /* axes */
       const axes = el("g", {}, svg);
       path(axes, `M${B.x0} ${B.yt - 10} V${B.yb} H${B.x1 + 10}`, INK, 2.5);
-      mono(axes, B.x1 + 6, B.yb + (T ? 32 : 26), "TIME", { "font-size": T ? 18 : 13, fill: INK3, "text-anchor": "end" });
-      mono(axes, B.x0 - 8, B.yt - 18, "LEVEL", { "font-size": T ? 18 : 13, fill: INK3 });
+      mono(axes, B.x1 + 6, B.yb + (T ? 34 : 26), "TIME", { "font-size": T ? 21 : 13, fill: INK3, "text-anchor": "end" });
+      mono(axes, B.x0 - 8, B.yt - 18, "LEVEL", { "font-size": T ? 21 : 13, fill: INK3 });
       /* the two gaps, filled late */
       const gapU = el("path", { d: band(cap, com, UC, 1), fill: SOFT, stroke: "none" }, svg);
       const gapD = el("path", { d: band(com, dif, UC, 1), fill: "#FFE29A", stroke: "none" }, svg);
@@ -193,16 +193,20 @@
       const bU = br(cap(1) - 0.02, com(1) + 0.02, "Understanding gap", "can do vs. we hear");
       const bD = br(com(1) - 0.01, dif(1) + 0.01, "Deployment gap", "we hear vs. we use");
       const showLabels = [lCap];
-      const hint = mono(svg, (B.x0 + B.x1) / 2, (B.yt + B.yb) / 2, "SCROLL TO DRAW", { "font-size": T ? 20 : 15, "text-anchor": "middle", fill: INK3 });
+      const hint = mono(svg, (B.x0 + B.x1) / 2, (B.yt + B.yb) / 2, "SCROLL TO DRAW", { "font-size": T ? 22 : 15, "text-anchor": "middle", fill: INK3 });
+      /* four steps, one for each paragraph under the picture; step n is drawn in full at p = (n + 1) / 4.
+         1: the curves up to just before the crossing. 2: the crossing and the rest of the curves.
+         3: the understanding gap. 4: the deployment gap. */
+      const RC = UC - 0.06; // how far the curves draw in step 1, short of the crossing
       return (p) => {
-        op(axes, 0.35 + 0.65 * seg(p, 0, 0.06)); op(hint, 1 - seg(p, 0.03, 0.1));
-        const r = io(seg(p, 0.04, 0.6));
+        const s1 = seg(p, 0, 0.24), s2 = seg(p, 0.25, 0.48), s3 = seg(p, 0.5, 0.73), s4 = seg(p, 0.75, 0.98);
+        op(axes, 0.35 + 0.65 * seg(p, 0, 0.04)); op(hint, 1 - seg(p, 0, 0.02));
+        const r = p < 0.25 ? RC * io(s1) : RC + (1 - RC) * io(s2);
         clipR.setAttribute("width", (B.x1 - B.x0 + 20) * r);
         showLabels.forEach((g) => op(g, seg(r, 0.96, 1)));
         op(cross, seg(r, UC + 0.02, UC + 0.08));
-        const k1 = io(seg(p, 0.62, 0.78)), k2 = io(seg(p, 0.8, 0.95));
-        op(gapU, k1); op(gapD, k2);
-        op(bU, seg(p, 0.7, 0.78)); op(bD, seg(p, 0.88, 0.95));
+        op(gapU, io(s3)); op(bU, seg(s3, 0.4, 1));
+        op(gapD, io(s4)); op(bD, seg(s4, 0.4, 1));
         /* the brackets sit over the end labels, so the labels for the lines step aside */
         op(lCom, seg(r, 0.25, 0.32)); op(lDif, seg(r, 0.5, 0.58));
       };
@@ -225,11 +229,11 @@
       if (T) path(tl, `M${AX} ${A0 - 20} V${A1 + 26}`, INK, 3); else path(tl, `M${A0 - 30} ${AX} H${A1 + 40}`, INK, 3);
       [0, 6, 12, 18, 24].forEach((m) => {
         const p = at(m);
-        if (T) { path(tl, `M${AX - 9} ${p} H${AX + 9}`, INK, 3); mono(tl, AX - 16, p + 6, String(m), { "font-size": 17, "text-anchor": "end", fill: INK3 }); }
+        if (T) { path(tl, `M${AX - 9} ${p} H${AX + 9}`, INK, 3); mono(tl, AX - 14, p + 7, String(m), { "font-size": 21, "text-anchor": "end", fill: INK3 }); }
         else { path(tl, `M${p} ${AX - 9} V${AX + 9}`, INK, 3); mono(tl, p, AX + 34, m === 0 ? "MONTH 0" : String(m), { "font-size": 14, "text-anchor": "middle", fill: INK3 }); }
       });
       if (!T) mono(tl, (at(12) + at(24)) / 2, AX - 18, "A YEAR OR MORE", { "font-size": 13, "text-anchor": "middle", fill: INK2 });
-      else { const ly = (at(12) + at(24)) / 2; const n = mono(tl, AX + 22, ly, "A YEAR OR MORE", { "font-size": 15, fill: INK2 }); n.setAttribute("transform", `rotate(90 ${AX + 22} ${ly})`); n.setAttribute("text-anchor", "middle"); }
+      /* on a phone the desk label "+24 months, or more" says it, so the rotated label is left out */
       /* the stretch of a year or more, dashed */
       el("path", { d: T ? `M${AX} ${at(12)} V${at(24)}` : `M${at(12)} ${AX} H${at(24)}`, stroke: YEL, "stroke-width": 9, "stroke-linecap": "round", "stroke-dasharray": "2 14" }, tl);
       const now = el("g", {}, svg);
@@ -246,7 +250,7 @@
         const band = el("rect", { x: 1.25, y: 1.25, width: 105.5, height: 26, rx: 9, fill: LINE }, cal);
         [24, 54, 84].forEach((cx) => dot(cal, cx, 0, 5, "#fff", 2));
         const mo = txt(cal, 54, 74, m === 0 ? "0" : "+" + m, { "font-size": 34, "font-weight": 800, "text-anchor": "middle" });
-        mono(cal, 54, 20, "MONTH", { "font-size": 11, "text-anchor": "middle", fill: INK2 });
+        if (!T) mono(cal, 54, 20, "MONTH", { "font-size": 11, "text-anchor": "middle", fill: INK2 }); /* too small to read on a phone, so left out there */
         /* desk with a lamp */
         const desk = el("g", {}, g); tf(desk, T ? 112 : -62, T ? -44 : -60, T ? 0.8 : 1);
         const glow = el("path", { d: "M92 -6 L64 64 H128 Z", fill: YEL, opacity: 0 }, desk);
@@ -259,7 +263,7 @@
         path(note, "M-16 -6 H16 M-16 4 H8", INK, 2);
         /* names */
         const nm = T ? txt(g, 236, -2, name, { "font-size": 26, "font-weight": 800 }) : txt(g, 0, 90, name, { "font-size": 19, "font-weight": 800, "text-anchor": "middle" });
-        const lg = T ? mono(g, 236, 28, lag.toUpperCase(), { "font-size": 15, fill: INK2 }) : mono(g, 0, 116, lag.toUpperCase(), { "font-size": i === 3 ? 11.5 : 12.5, fill: INK2, "text-anchor": "middle" });
+        const lg = T ? mono(g, 236, 32, lag.toUpperCase(), { "font-size": 21, fill: INK2 }) : mono(g, 0, 116, lag.toUpperCase(), { "font-size": i === 3 ? 11.5 : 12.5, fill: INK2, "text-anchor": "middle" });
         return { g, m, band, glow, shade, note, nm, lg };
       });
       /* the memo in words, under the heading */
@@ -267,10 +271,10 @@
       const sb = el("rect", { height: T ? 46 : 40, rx: T ? 23 : 20, fill: SOFT, stroke: INK, "stroke-width": 2 }, strip);
       const st = txt(strip, 0, T ? 31 : 27, "", { "font-size": T ? 22 : 18, "font-weight": 700 });
       tf(strip, T ? 30 : 36, T ? top + 8 : top + 8);
+      /* the tap area covers the whole picture and is drawn last, so a tap anywhere reaches it */
       const hit = el("g", {}, svg);
       ring(hit, 6, 6, L.W - 12, L.H - 12, 22);
       el("rect", { x: 0, y: 0, width: L.W, height: L.H, fill: "#fff", "fill-opacity": 0 }, hit);
-      svg.insertBefore(hit, svg.firstChild.nextSibling);
       button(hit, "Send the next memo", () => { memo = (memo + 1) % MEMOS.length; api.seek(0); });
       return (t) => {
         const label = "Memo: " + MEMOS[memo];
@@ -306,12 +310,14 @@
       /* pattern: one block of 100 seats, one of them lit (the 1%) */
       const p1 = el("pattern", { id: "pw1" + uid, width: C, height: C, patternUnits: "userSpaceOnUse" }, defs);
       el("rect", { width: C, height: C, fill: TB }, p1);
-      for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) el("rect", { x: c * C / 10 + C * 0.02, y: r * C / 10 + C * 0.02, width: C * 0.06, height: C * 0.06, rx: 0.6, fill: r === AR && c === AC ? YEL : "#BBD7EE" }, p1);
+      for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (!(r === AR && c === AC)) el("rect", { x: c * C / 10 + C * 0.02, y: r * C / 10 + C * 0.02, width: C * 0.06, height: C * 0.06, rx: 0.6, fill: "#BBD7EE" }, p1);
+      /* the lit seat is drawn larger and with an ink edge, so it still reads when 10,000 seats are on screen */
+      el("rect", { x: AC * C / 10 - C * 0.035, y: AR * C / 10 - C * 0.035, width: C * 0.17, height: C * 0.17, rx: C * 0.03, fill: YEL, stroke: INK, "stroke-width": C * 0.02 }, p1);
       /* pattern: one block of 10,000, a hundred lit */
       const p2 = el("pattern", { id: "pw2" + uid, width: C, height: C, patternUnits: "userSpaceOnUse" }, defs);
       el("rect", { width: C, height: C, fill: TB }, p2);
       for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) el("rect", { x: c * C / 10 + C * 0.015, y: r * C / 10 + C * 0.015, width: C * 0.07, height: C * 0.07, fill: "#CFE2F2" }, p2);
-      for (let i = 0; i < 18; i++) el("rect", { x: Math.floor(rnd(i) * 10) * C / 10 + C * 0.03, y: Math.floor(rnd(i + 9) * 10) * C / 10 + C * 0.03, width: C * 0.04, height: C * 0.04, fill: YEL }, p2);
+      for (let i = 0; i < 18; i++) el("rect", { x: Math.floor(rnd(i) * 10) * C / 10 + C * 0.01, y: Math.floor(rnd(i + 9) * 10) * C / 10 + C * 0.01, width: C * 0.08, height: C * 0.08, fill: YEL }, p2);
       const frame = el("g", {}, svg);
       const clipId = "pwc" + uid;
       el("rect", { x: GX, y: GY, width: S, height: S }, el("clipPath", { id: clipId }, defs));
@@ -348,13 +354,13 @@
       /* the side panel (below when tall) */
       const P = T ? { x: 30, y: GY + S + 56, lh: 30, fs: 24, big: 46 } : { x: GX + S + 34, y: GY + 30, lh: 26, fs: 19, big: 44 };
       const LEVELS = [
-        ["100 people", [["99 chat with AI", TB], ["1 runs a team of agents", YEL]]],
-        ["10,000 people", [["100 run a team of agents", YEL], ["the rest chat", TB]]],
-        ["1,000,000 people", [["10,000 run a team of agents", YEL], ["1 works at a frontier lab", PURP], ["with early model access", null]]],
+        ["100 people", [["99 chat with AI", TB], ["1 works AI native", YEL]]],
+        ["10,000 people", [["100 work AI native", YEL], ["the rest chat", TB]]],
+        ["1,000,000 people", [["10,000 work AI native", YEL], ["1 works at a frontier lab", PURP], ["with early model access", null]]],
       ];
       const panels = LEVELS.map(([big, rows]) => {
         const g = el("g", {}, svg); tf(g, P.x, P.y);
-        mono(g, 0, 0, "ZOOM", { "font-size": T ? 16 : 13, fill: INK3 });
+        mono(g, 0, 0, "ZOOM", { "font-size": T ? 21 : 13, fill: INK3 });
         txt(g, 0, P.big - 4, big, { "font-size": fitSize(big, T ? 40 : 34, T ? L.W - 60 : L.W - P.x - 24), "font-weight": 800 });
         rows.forEach(([s, f], i) => {
           const y = P.big + 30 + i * (P.lh + 12) - (f ? 0 : 12);
@@ -365,9 +371,10 @@
       });
       const dots = el("g", {}, svg);
       const pips = [0, 1, 2].map((i) => dot(dots, (T ? L.W / 2 - 30 : P.x + 8) + i * 30, T ? GY + S + 26 : GY + S - 6, 8, "#fff", 2));
+      /* the tap area covers the whole picture and is appended last in the frame below, so a tap anywhere reaches it */
       const hit = el("g", {}, svg);
-      ring(hit, GX - 8, GY - 8, S + 16, S + 16, 10);
-      el("rect", { x: GX, y: GY, width: S, height: S, fill: "#fff", "fill-opacity": 0 }, hit);
+      ring(hit, 6, 6, L.W - 12, L.H - 12, 22);
+      el("rect", { x: 0, y: 0, width: L.W, height: L.H, fill: "#fff", "fill-opacity": 0 }, hit);
       const STOP = [0, 5, 10];
       let lastT = 0;
       button(hit, "Zoom out one step", () => { const lv = Math.floor(lastT / 5) % 3; api.seek(STOP[(lv + 1) % 3] + 0.01); });
@@ -410,7 +417,7 @@
       const fy = T ? top + 70 : top + 4;
       tf(F, T ? 0 : 0, fy);
       const fw = L.W;
-      mono(F, T ? 30 : 36, 18, "A FACTORY, 1900 TO 1930", { "font-size": T ? 16 : 13, fill: INK3 });
+      mono(F, T ? 30 : 36, 18, "A FACTORY, 1900 TO 1930", { "font-size": T ? 21 : 13, fill: INK3 });
       /* floor */
       path(F, `M${T ? 24 : 30} 222 H${fw - (T ? 24 : 30)}`, INK, 3);
       /* the old way: one engine, one line shaft, belts */
@@ -420,7 +427,7 @@
       rect(eng, 52, -14, 20, 46, LINE, 4);
       const fly = el("g", {}, eng); tf(fly, 42, 82);
       dot(fly, 0, 0, 30, "#fff"); path(fly, "M-26 0 H26 M0 -26 V26", INK, 3);
-      mono(old, T ? 76 : 86, 246, "ONE ENGINE", { "font-size": T ? 15 : 12, "text-anchor": "middle", fill: INK2 }).setAttribute("x", T ? 34 : 44);
+      mono(old, T ? 76 : 86, T ? 252 : 246, "ONE ENGINE", { "font-size": T ? 21 : 12, "text-anchor": "middle", fill: INK2 }).setAttribute("x", T ? 34 : 44);
       old.lastChild.setAttribute("text-anchor", "start");
       const shaftY = 56;
       path(old, `M${T ? 76 : 86} 112 V${shaftY} H${fw - (T ? 34 : 40)}`, INK, 7);
@@ -431,13 +438,13 @@
         const b = el("path", { d: `M${x - 14} ${shaftY} L${x - 12} 150 M${x + 14} ${shaftY} L${x + 12} 150`, stroke: INK2, "stroke-width": 3, "stroke-dasharray": "9 7", fill: "none" }, g);
         return b;
       });
-      mono(old, fw - (T ? 34 : 40), shaftY - 20, "LINE SHAFT", { "font-size": T ? 15 : 12, "text-anchor": "end", fill: INK2 });
+      mono(old, fw - (T ? 34 : 40), shaftY - 20, "LINE SHAFT", { "font-size": T ? 21 : 12, "text-anchor": "end", fill: INK2 });
       /* the new way: a motor on every machine, and a flow line for the work */
       const flow = el("g", {}, F);
       const FL = T ? "M120 196 H540" : "M150 196 H700";
       path(flow, FL, YEL, 12);
       path(flow, FL, INK, 2).setAttribute("stroke-dasharray", "2 16");
-      mono(flow, T ? 540 : 700, 246, "A MOTOR EACH, LAID OUT FOR THE WORK", { "font-size": T ? 15 : 12, "text-anchor": "end", fill: INK2 });
+      mono(flow, T ? 570 : 700, T ? 252 : 246, T ? "A MOTOR ON EACH MACHINE" : "A MOTOR EACH, LAID OUT FOR THE WORK", { "font-size": T ? 21 : 12, "text-anchor": "end", fill: INK2 });
       const parts = [0, 1, 2].map(() => { const g = el("g", {}, flow); rect(g, -10, -10, 20, 20, PINK, 4, 2); return g; });
       const NX = T ? [150, 270, 390, 510] : [200, 360, 520, 680];
       const machines = MX.map((x, i) => {
@@ -454,11 +461,11 @@
       /* the company: the old chart with a chat box bolted on, and a team built around agents */
       const Cy = T ? fy + 300 : 384;
       const Co = el("g", {}, svg); if (T) tf(Co, 0, Cy); else tf(Co, 40, Cy, 0.9);
-      mono(Co, T ? 30 : -4, T ? 0 : -6, "A COMPANY, NOW", { "font-size": T ? 16 : 13, fill: INK3 });
+      mono(Co, T ? 30 : -4, T ? 0 : -6, "A COMPANY, NOW", { "font-size": T ? 21 : 13, fill: INK3 });
       const cBefore = el("g", {}, Co), cAfter = el("g", {}, Co);
       const mid = L.W / 2;
       /* before */
-      const box = (g, x, y, w, h, s, f = "#fff", size = T ? 18 : 15) => { rect(g, x - w / 2, y, w, h, f, 10); txt(g, x, y + h / 2 + size * 0.36, s, { "font-size": fitSize(s, size, w - 14), "text-anchor": "middle", "font-weight": 700 }); };
+      const box = (g, x, y, w, h, s, f = "#fff", size = T ? 21 : 15) => { rect(g, x - w / 2, y, w, h, f, 10); txt(g, x, y + h / 2 + size * 0.36, s, { "font-size": fitSize(s, size, w - 14), "text-anchor": "middle", "font-weight": 700 }); };
       const dW = T ? 150 : 130, dX = T ? [mid - 170, mid, mid + 170] : [mid - 180, mid, mid + 180];
       box(cBefore, mid, 22, 150, 40, "Boss");
       path(cBefore, `M${mid} 62 V82 M${dX[0]} 82 H${dX[2]} M${dX[0]} 82 V96 M${mid} 82 V96 M${dX[2]} 82 V96`, INK, 2.5);
@@ -467,23 +474,30 @@
         for (let j = 0; j < 3; j++) el("rect", { x: dX[i] - 42 + j * 30, y: 150, width: 24, height: 24, rx: 7, fill: LINE, stroke: INK, "stroke-width": 2 }, cBefore);
       });
       const bolt = el("g", {}, cBefore);
-      rect(bolt, dX[2] + dW / 2 - 10, 150, T ? 64 : 62, 30, YEL, 8);
-      mono(bolt, dX[2] + dW / 2 + (T ? 22 : 21), 170, "CHAT", { "font-size": T ? 13 : 12, "text-anchor": "middle" });
-      path(bolt, `M${dX[2] + 46} 162 H${dX[2] + dW / 2 - 10}`, INK, 2).setAttribute("stroke-dasharray", "3 4");
-      txt(cBefore, mid, T ? 222 : 218, "AI added to the old chart", { "font-size": T ? 22 : 18, "font-weight": 600, fill: INK2, "text-anchor": "middle" });
+      if (T) { /* on a phone the chat box hangs under the department, where there is room for large type */
+        rect(bolt, dX[2] - 40, 186, 80, 36, YEL, 8);
+        mono(bolt, dX[2], 211, "CHAT", { "font-size": 21, "text-anchor": "middle" });
+        path(bolt, `M${dX[2]} 176 V186`, INK, 2).setAttribute("stroke-dasharray", "3 4");
+      } else {
+        rect(bolt, dX[2] + dW / 2 - 10, 150, 62, 30, YEL, 8);
+        mono(bolt, dX[2] + dW / 2 + 21, 170, "CHAT", { "font-size": 12, "text-anchor": "middle" });
+        path(bolt, `M${dX[2] + 46} 162 H${dX[2] + dW / 2 - 10}`, INK, 2).setAttribute("stroke-dasharray", "3 4");
+      }
+      txt(cBefore, mid, T ? 256 : 218, "AI added to the old chart", { "font-size": T ? 22 : 18, "font-weight": 600, fill: INK2, "text-anchor": "middle" });
       /* after */
       box(cAfter, mid, 22, 170, 40, "Lead agent", YEL);
       const R = [["Research", BLUE], ["Write", PINK], ["Review", PURP], ["Ops", TEAL]];
       const rX = R.map((_, i) => mid + (i - 1.5) * (T ? 130 : 140));
       path(cAfter, `M${mid} 62 V78 M${rX[0]} 78 H${rX[3]} ` + rX.map((x) => `M${x} 78 V94`).join(" "), INK, 2.5);
-      R.forEach(([s, f], i) => { dot(cAfter, rX[i], 112, 17, f); txt(cAfter, rX[i], 154, s, { "font-size": T ? 18 : 15, "text-anchor": "middle", "font-weight": 700 }); });
-      rect(cAfter, rX[0] - 50, 168, rX[3] - rX[0] + 100, 26, SOFT, 13, 2);
-      mono(cAfter, mid, 186, "SHARED BOARD AND MEMORY", { "font-size": T ? 13 : 12, "text-anchor": "middle" });
+      R.forEach(([s, f], i) => { dot(cAfter, rX[i], 112, 17, f); txt(cAfter, rX[i], T ? 156 : 154, s, { "font-size": T ? 21 : 15, "text-anchor": "middle", "font-weight": 700 }); });
+      rect(cAfter, rX[0] - (T ? 60 : 50), T ? 168 : 168, rX[3] - rX[0] + (T ? 120 : 100), T ? 34 : 26, SOFT, T ? 17 : 13, 2);
+      mono(cAfter, mid, T ? 192 : 186, T ? "SHARED BOARD, MEMORY" : "SHARED BOARD AND MEMORY", { "font-size": T ? 21 : 12, "text-anchor": "middle" });
       const you = el("g", {}, cAfter);
       dot(you, rX[3] + 82, 112, 17, GREEN); path(you, `M${rX[3] + 75} 112 l5 5 9 -10`, INK, 3);
-      mono(you, rX[3] + 82, 154, "YOU", { "font-size": T ? 14 : 12, "text-anchor": "middle" });
+      mono(you, rX[3] + 82, T ? 156 : 154, "YOU", { "font-size": T ? 21 : 12, "text-anchor": "middle" });
       if (T) tf(you, mid + 150 - (rX[3] + 82), -88);
-      txt(cAfter, mid, T ? 222 : 218, "Work rebuilt around agents", { "font-size": T ? 22 : 18, "font-weight": 600, fill: INK2, "text-anchor": "middle" });
+      txt(cAfter, mid, T ? 256 : 218, "Work rebuilt around agents", { "font-size": T ? 22 : 18, "font-weight": 600, fill: INK2, "text-anchor": "middle" });
+      svg.appendChild(tg); /* the buttons are drawn last, so nothing covers them */
       let lastK = 0;
       function setPin(v) { from = lastK; pin = v; pinAt = api.now(); api.poke(); }
       return (t, now) => {
@@ -520,11 +534,11 @@
       const tg = el("g", {}, svg);
       const bw = T ? 120 : 98, bh = T ? 46 : 38;
       const bx = T ? 30 : L.W - 36 - bw * 2 - 8, by = T ? top - 4 : 24;
-      const bS = chip(tg, bx, by, bw, bh, "Swarm", T ? 21 : 17, () => setPin(0), "Show the swarm");
+      const bS = chip(tg, bx, by, bw, bh, "Swarm", T ? 21 : 17, () => setPin(0), "Show a loose swarm, with no coordinator");
       const bT = chip(tg, bx + bw + 8, by, bw, bh, "Team", T ? 21 : 17, () => setPin(1), "Show the team");
       const ROLES = ["lead", "research", "research", "research", "write", "write", "write", "review", "review", "ops", "ops", "ops"];
       /* seats for the team */
-      const Y0 = T ? top + 116 : top + 40;
+      const Y0 = T ? top + 128 : top + 40;
       const lead = T ? [L.W / 2, Y0] : [300, Y0 + 10];
       const colX = T ? [138, 258, 378, 498] : [132, 272, 412, 552];
       const colRole = ["research", "write", "review", "ops"];
@@ -542,14 +556,14 @@
       const route = el("path", { stroke: YEL, "stroke-width": 9, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, team);
       const elbow = (x) => `M${lead[0]} ${lead[1] + 28} V${lead[1] + (T ? 70 : 62)} H${x} V${seatY - 26}`;
       colX.forEach((x) => path(team, elbow(x), INK, 2.5));
-      pill(team, lead[0], lead[1] - (T ? 48 : 44), "LEAD", T ? 17 : 13, YEL);
-      colRole.forEach((r, i) => pill(team, colX[i], seatY + 3 * DY - (T ? 10 : 12), r.toUpperCase(), T ? 15 : 12, "#fff"));
+      pill(team, lead[0], lead[1] - (T ? 50 : 44), "LEAD", T ? 21 : 13, YEL);
+      colRole.forEach((r, i) => pill(team, colX[i], seatY + 3 * DY - (T ? 6 : 12), r.toUpperCase(), T ? 21 : 12, "#fff"));
       /* the shared board */
-      const BX = T ? 30 : 36, BY = T ? seatY + 196 : seatY + 176, BW = T ? L.W - 60 - 136 : 560, BH = T ? 168 : 120;
+      const BX = T ? 30 : 36, BY = T ? seatY + 196 : seatY + 176, BW = T ? L.W - 60 - 136 : 560, BH = T ? 158 : 120;
       rect(team, BX, BY, BW, BH, SOFT, 14);
-      mono(team, BX + 14, BY + 24, "SHARED BOARD", { "font-size": T ? 15 : 12, fill: INK2 });
+      mono(team, BX + 14, BY + (T ? 28 : 24), "SHARED BOARD", { "font-size": T ? 21 : 12, fill: INK2 });
       const colW = (BW - 28) / 3, colC = (i) => BX + 14 + i * colW + colW / 2;
-      ["TO DO", "DOING", "DONE"].forEach((s, i) => mono(team, colC(i), BY + (T ? 52 : 46), s, { "font-size": T ? 14 : 12, "text-anchor": "middle", fill: INK3 }));
+      ["TO DO", "DOING", "DONE"].forEach((s, i) => mono(team, colC(i), BY + (T ? 60 : 46), s, { "font-size": T ? 21 : 12, "text-anchor": "middle", fill: INK3 }));
       const CW = T ? Math.min(100, colW - 12) : 96;
       const cards = [BLUE, PINK, PURP, TEAL].map((f) => { const g = el("g", {}, team); rect(g, -CW / 2, -13, CW, 26, "#fff", 6, 2); el("rect", { x: -CW / 2 + 10, y: -4, width: CW * 0.5, height: 8, rx: 4, fill: f }, g); return g; });
       /* the gate: a person approves what leaves */
@@ -558,15 +572,15 @@
       rect(gate, GX - 52, GY - 56, 104, 128, "#fff", 14);
       const gDot = dot(gate, GX, GY - 14, 22, GREEN);
       path(gate, `M${GX - 9} ${GY - 14} l6 6 12 -13`, INK, 3.5);
-      mono(gate, GX, GY + 30, "YOU", { "font-size": T ? 16 : 13, "text-anchor": "middle" });
-      mono(gate, GX, GY + 52, "APPROVE", { "font-size": T ? 13 : 12, "text-anchor": "middle", fill: INK2 });
-      const ship = el("g", {}, team); rect(ship, -30, -12, 60, 24, GREEN, 6, 2); mono(ship, 0, 5, "SHIP", { "font-size": 12, "text-anchor": "middle" });
+      mono(gate, GX, GY + (T ? 32 : 30), "YOU", { "font-size": T ? 21 : 13, "text-anchor": "middle" });
+      if (!T) mono(gate, GX, GY + 52, "APPROVE", { "font-size": 12, "text-anchor": "middle", fill: INK2 }); /* no room for it at a size a phone can read */
+      const ship = el("g", {}, team); if (T) { rect(ship, -40, -17, 80, 34, GREEN, 8, 2); mono(ship, 0, 7, "SHIP", { "font-size": 21, "text-anchor": "middle" }); } else { rect(ship, -30, -12, 60, 24, GREEN, 6, 2); mono(ship, 0, 5, "SHIP", { "font-size": 12, "text-anchor": "middle" }); }
       /* swarm clutter: crossing arrows, a task done twice, a question nobody owns */
       const mess = el("g", {}, svg);
       const arrows = [];
       for (let i = 0; i < 9; i++) arrows.push(el("path", { stroke: INK3, "stroke-width": 2, fill: "none", "stroke-dasharray": "5 6" }, mess));
-      const dup = [0, 1].map(() => { const g = el("g", {}, mess); rect(g, -50, -16, 100, 32, "#fff", 7, 2); txt(g, 0, 6, "Same task", { "font-size": T ? 16 : 14, "text-anchor": "middle", "font-weight": 700 }); return g; });
-      const dupTag = pill(mess, 0, 0, "DONE TWICE", T ? 15 : 12, TO);
+      const dup = [0, 1].map(() => { const g = el("g", {}, mess); const w = T ? 136 : 100, h = T ? 40 : 32; rect(g, -w / 2, -h / 2, w, h, "#fff", 7, 2); txt(g, 0, T ? 7 : 6, "Same task", { "font-size": T ? 21 : 14, "text-anchor": "middle", "font-weight": 700 }); return g; });
+      const dupTag = pill(mess, 0, 0, "DONE TWICE", T ? 21 : 12, TO);
       const who = el("g", {}, mess);
       rect(who, -92, -24, 184, 48, "#fff", 24, 2.5);
       txt(who, 0, 8, "Who signs off?", { "font-size": T ? 21 : 18, "text-anchor": "middle", "font-weight": 800 });
@@ -578,8 +592,10 @@
         el("circle", { cx: -5, cy: -3, r: 2.6, fill: INK }, g); el("circle", { cx: 5, cy: -3, r: 2.6, fill: INK }, g);
         return { g, c, r, i };
       });
+      svg.appendChild(mess); /* the swarm labels sit above the dots, so the dots never hide them */
       const capA = txt(svg, T ? 30 : 36, T ? L.H - 56 : L.H - 22, "", { "font-size": T ? 22 : 17, "font-weight": 600, fill: INK2 });
       const capB = txt(svg, T ? 30 : 36, L.H - 26, "", { "font-size": T ? 22 : 17, "font-weight": 600, fill: INK2 });
+      svg.appendChild(tg); /* the buttons are drawn last, so nothing covers them */
       let lastK = 0;
       function setPin(v) { from = lastK; pin = v; pinAt = api.now(); api.poke(); }
       const bound = T ? { x0: 60, x1: L.W - 60, y0: top + 90, y1: L.H - 190 } : { x0: 60, x1: 730, y0: top + 100, y1: L.H - 60 };
@@ -631,7 +647,8 @@
         tf(ship, lerp(colC(2), GX, io(sp)), lerp(BY + 40, GY - 14, io(sp)) - 40 * Math.sin(Math.PI * sp), 1);
         op(ship, sp > 0 && sp < 0.97 ? 1 : 0);
         gDot.setAttribute("r", 22 + 4 * pop(seg(cyc, 5.5, 5.9)) * (1 - seg(cyc, 5.9, 6)));
-        const cap = k < 0.5 ? ["A swarm: everyone grabs work,", "nobody owns the result."] : ["A team: roles, a lead who routes,", "a board, and a person who signs off."];
+        const cap = k < 0.5 ? (T ? ["A loose swarm, no coordinator:", "work is grabbed twice."] : ["A loose swarm, with no coordinator:", "work is grabbed twice."])
+          : (T ? ["A team: lasting roles, a lead,", "a board and a person who answers."] : ["A team: lasting roles, a lead, a board", "and a person who answers."]);
         if (T) { capA.textContent = cap[0]; capB.textContent = cap[1]; op(capB, 1); }
         else { capA.textContent = cap.join(" "); op(capB, 0); }
       };
@@ -640,9 +657,9 @@
 
   /* ---------------------------------------------------------------- 6. spin up a department */
   const GOALS = [
-    { b: "Launch a page", s: "Launch a product page", seats: [["Lead", YEL], ["Research", BLUE], ["Designer", TEAL], ["Writer", PINK], ["Reviewer", PURP]], item: "Page draft", out: "Page live" },
-    { b: "Answer support", s: "Answer support", seats: [["Lead", YEL], ["Triage", BLUE], ["Lookups", TEAL], ["Replies", PINK], ["Reviewer", PURP]], item: "Reply draft", out: "Reply sent" },
-    { b: "Close the month", s: "Close the month", seats: [["Lead", YEL], ["Bookkeeper", BLUE], ["Receipts", TEAL], ["Analyst", PINK], ["Reviewer", PURP]], item: "Month report", out: "Books closed" },
+    { b: "Launch a page", bt: "Launch", s: "Launch a product page", seats: [["Lead", YEL], ["Research", BLUE], ["Designer", TEAL], ["Writer", PINK], ["Reviewer", PURP]], item: "Page draft", out: "Page live" },
+    { b: "Answer support", bt: "Support", s: "Answer support", seats: [["Lead", YEL], ["Triage", BLUE], ["Lookups", TEAL], ["Replies", PINK], ["Reviewer", PURP]], item: "Reply draft", out: "Reply sent" },
+    { b: "Close the month", bt: "Close month", s: "Close the month", seats: [["Lead", YEL], ["Bookkeeper", BLUE], ["Receipts", TEAL], ["Analyst", PINK], ["Reviewer", PURP]], item: "Month report", out: "Books closed" },
   ];
   SC.department = {
     dur: 42, still: 11.2, wide: [800, 600], tall: [600, 880],
@@ -650,7 +667,8 @@
       const T = L.tall;
       const top = head(svg, L, "Spin up a department", "pick a goal");
       const bw = T ? 172 : 200, bh = T ? 50 : 42, gap = T ? 12 : 14;
-      const goalB = GOALS.map((G, i) => chip(svg, (L.W - (bw * 3 + gap * 2)) / 2 + i * (bw + gap), top + (T ? 6 : 0), bw, bh, G.b, T ? 19 : 17, () => api.seek(i * 14 + 0.01), "Goal: " + G.s));
+      const goalG = el("g", {}, svg);
+      const goalB = GOALS.map((G, i) => chip(goalG, (L.W - (bw * 3 + gap * 2)) / 2 + i * (bw + gap), top + (T ? 6 : 0), bw, bh, T ? G.bt : G.b, T ? 21 : 17, () => api.seek(i * 14 + 0.01), "Goal: " + G.s));
       const TEMP = 2;
       /* six stops on the route: five seats, then the gate */
       const Y = top + (T ? 150 : 130);
@@ -669,25 +687,28 @@
         el("circle", { cx: -6, cy: -15, r: 2.6, fill: INK }, chair); el("circle", { cx: 6, cy: -15, r: 2.6, fill: INK }, chair);
         path(chair, "M-24 26 V40 M24 26 V40", INK, 3);
         const role = txt(g, 0, T ? 66 : 62, "", { "font-size": T ? 22 : 17, "font-weight": 800, "text-anchor": "middle" });
-        const tag = temp ? pill(g, 0, T ? -66 : -62, "TEMP", T ? 14 : 12, "#fff") : null;
+        const tag = temp ? pill(g, 0, T ? -68 : -62, "TEMP", T ? 21 : 12, "#fff") : null;
+        const gone = temp ? el("g", {}, g) : null;
+        if (gone) { mono(gone, 0, T ? -14 : -12, "TEMP", { "font-size": T ? 21 : 12, "text-anchor": "middle", fill: INK3 }); mono(gone, 0, T ? 12 : 8, "LEFT", { "font-size": T ? 21 : 12, "text-anchor": "middle", fill: INK3 }); }
         tf(g, P[i][0], P[i][1]);
-        return { g, chair, face, role, tag };
+        return { g, chair, face, role, tag, gone };
       });
       /* the gate */
       const GATE = P[5];
       const gate = el("g", {}, svg); tf(gate, GATE[0], GATE[1]);
-      rect(gate, -44, -52, 88, 104, "#fff", 14);
+      rect(gate, T ? -54 : -44, -52, T ? 108 : 88, 104, "#fff", 14);
       const gl = dot(gate, 0, -12, 22, LINE);
       const tick = path(gate, "M-9 -12 l6 6 12 -13", INK, 3.5);
-      mono(gate, 0, 30, "YOU", { "font-size": T ? 16 : 13, "text-anchor": "middle" });
-      mono(gate, 0, T ? 80 : 74, "APPROVE", { "font-size": T ? 14 : 12, "text-anchor": "middle", fill: INK2 });
+      mono(gate, 0, T ? 34 : 30, "YOU", { "font-size": T ? 21 : 13, "text-anchor": "middle" });
+      mono(gate, 0, T ? 82 : 74, "APPROVE", { "font-size": T ? 21 : 12, "text-anchor": "middle", fill: INK2 });
       /* the work card */
       const card = el("g", {}, svg);
-      rect(card, -58, -20, 116, 40, "#fff", 8, 2.5);
-      const cardT = txt(card, 0, 6, "", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
-      const fix = pill(card, 52, -24, "FIX", 11, ORANGE);
+      const CWd = T ? 164 : 116, CHd = T ? 46 : 40;
+      rect(card, -CWd / 2, -CHd / 2, CWd, CHd, "#fff", 8, 2.5);
+      const cardT = txt(card, 0, T ? 8 : 6, "", { "font-size": T ? 21 : 15, "font-weight": 700, "text-anchor": "middle" });
+      const fix = pill(card, CWd / 2 - 6, T ? -28 : -24, "FIX", T ? 21 : 11, ORANGE);
       const done = el("g", {}, svg);
-      const doneP = pill(done, 0, 0, "", T ? 19 : 16, GREEN, "middle", false);
+      const doneP = pill(done, 0, 0, "", T ? 21 : 16, GREEN, "middle", false);
       const DX = T ? GATE[0] : GATE[0] - 30, DY = T ? GATE[1] - 96 : GATE[1] + 112;
       const cap = txt(svg, T ? 30 : 36, L.H - (T ? 30 : 26), "", { "font-size": T ? 21 : 17, "font-weight": 600, fill: INK2 });
       /* the card's legs: [from stop, to stop, start time]; the reviewer sends it back once */
@@ -707,6 +728,7 @@
           notes.push({ g, bar, a, at: legs[i][2] + 0.4 });
         });
       }
+      svg.appendChild(goalG); /* the buttons are drawn last, so nothing covers them */
       return (t) => {
         const gi = Math.floor(t / 14) % 3, u = t - gi * 14, G = GOALS[gi];
         goalB.forEach((b, i) => b.set(i === gi));
@@ -718,13 +740,14 @@
           op(s.role, seg(u, 0.6 + i * 0.32, 1 + i * 0.32) * (1 - (i === TEMP ? seg(u, 5.2, 5.6) : down)));
           s.face.setAttribute("fill", G.seats[i][1]);
           if (s.tag) op(s.tag.g, seg(u, 1.4, 1.8) * (1 - seg(u, 5.2, 5.6)));
+          if (s.gone) op(s.gone, seg(u, 5.4, 5.8) * (1 - seg(u, 13.3, 13.9)));
         });
         let pos = P[0], bounced = false;
         for (const [a, b, at] of legs) {
           if (u >= at) pos = [lerp(P[a][0], P[b][0], io(seg(u, at, at + 0.8))), lerp(P[a][1], P[b][1], io(seg(u, at, at + 0.8)))];
           if (a === 4 && b === 3 && u >= at && u < 7.4 + 0.8) bounced = true;
         }
-        tf(card, pos[0], pos[1] - (T ? 58 : 56), u < 2 ? pop(seg(u, 1.6, 2.2)) : u > 9.4 ? 1 - seg(u, 9.4, 9.8) + 0.0001 : 1);
+        tf(card, pos[0], pos[1] - (T ? 62 : 56), u < 2 ? pop(seg(u, 1.6, 2.2)) : u > 9.4 ? 1 - seg(u, 9.4, 9.8) + 0.0001 : 1);
         cardT.textContent = G.item;
         op(fix.g, bounced ? 1 : 0);
         notes.forEach((n, i) => { const k = seg(u, n.at, n.at + 0.4); op(n.g, k); n.bar.setAttribute("fill", G.seats[n.a][1]); tf(n.g, 92 + i * 96, Y + 256 - 14 * (1 - pop(k)), 0.6 + 0.4 * pop(k)); });
@@ -759,44 +782,48 @@
       const armR = el("rect", { x: -6, y: -8, width: 104, height: 16, rx: 8, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, arm);
       [18, 50, 82].forEach((x) => el("rect", { x, y: -8, width: 16, height: 16, fill: ORANGE }, arm));
       dot(arm, 0, 0, 10, INK2, 2);
-      mono(svg, GXp + 26, BY - 50, "APPROVAL GATE", { "font-size": T ? 15 : 12, fill: INK2 });
+      mono(svg, GXp + 26, BY - 50, "APPROVAL GATE", { "font-size": T ? 21 : 12, fill: INK2 });
       /* the tray of held cards, waiting for a person */
-      const TX = T ? 30 : 36, TY = BY + 124, TW = T ? L.W - 60 : 380, TH = T ? 196 : 224;
+      const TX = T ? 30 : 36, TY = BY + (T ? 166 : 124), TW = T ? L.W - 60 : 380, TH = T ? 184 : 224;
       rect(svg, TX, TY, TW, TH, TO, 16);
-      mono(svg, TX + 16, TY + 28, "WAITING FOR YOU", { "font-size": T ? 16 : 13, fill: INK });
+      mono(svg, TX + 16, TY + (T ? 30 : 28), "WAITING FOR YOU", { "font-size": T ? 21 : 13, fill: INK });
       /* the event log */
-      const LX = T ? 30 : 450, LY = T ? TY + TH + 20 : TY, LW = T ? L.W - 60 : 314, LH = T ? 236 : 224;
+      const LX = T ? 30 : 450, LY = T ? TY + TH + 16 : TY, LW = T ? L.W - 60 : 314, LH = T ? 246 : 224;
       rect(svg, LX, LY, LW, LH, "#fff", 16);
-      mono(svg, LX + 16, LY + 28, "EVENT LOG", { "font-size": T ? 16 : 13, fill: INK });
+      mono(svg, LX + 16, LY + (T ? 30 : 28), "EVENT LOG", { "font-size": T ? 21 : 13, fill: INK });
       const logRows = JOBS.map((j, i) => {
         const g = el("g", {}, svg);
-        const y = LY + 54 + i * (T ? 30 : 28);
-        mono(g, LX + 16, y, `10:0${i + 1}`, { "font-size": T ? 15 : 12, fill: INK3 });
+        const y = LY + (T ? 62 : 54) + i * (T ? 34 : 28);
+        mono(g, LX + 16, y, `10:0${i + 1}`, { "font-size": T ? 21 : 12, fill: INK3 });
         const s = j[1] ? `${j[0]}: held` : `${j[0]}: done`;
-        txt(g, LX + (T ? 82 : 72), y, s, { "font-size": fitSize(s, T ? 18 : 15, LW - (T ? 96 : 86), false), "font-weight": 500, fill: j[1] ? ORANGE : INK });
+        txt(g, LX + (T ? 100 : 72), y, s, { "font-size": T ? 21 : fitSize(s, 15, LW - 86, false), "font-weight": 500, fill: j[1] ? ORANGE : INK });
         return g;
       });
       /* the cards */
       const held = [];
       const cards = JOBS.map(([s, risk], i) => {
         const g = el("g", {}, svg);
-        const w = T ? 200 : 172, h = T ? 50 : 44;
+        const w = T ? 244 : 172, h = T ? 50 : 44;
         const hitG = el("g", {}, g);
         if (risk) ring(hitG, -w / 2 - 6, -h / 2 - 6, w + 12, h + 12, 12);
         const bg = rect(hitG, -w / 2, -h / 2, w, h, "#fff", 9, 2.5);
         el("rect", { x: -w / 2 + 10, y: -5, width: 10, height: 10, rx: 3, fill: risk ? ORANGE : GREEN, stroke: INK, "stroke-width": 1.5 }, hitG);
-        txt(hitG, -w / 2 + 28, 6, s, { "font-size": T ? 17 : 14.5, "font-weight": 700 });
+        txt(hitG, -w / 2 + 28, T ? 7 : 6, s, { "font-size": T ? 21 : 14.5, "font-weight": 700 });
         const c = { g, bg, risk, i, w };
+        if (!risk) g.setAttribute("pointer-events", "none"); /* safe cards take no taps, so they never block a held one */
         if (risk) {
           held.push(c);
           button(hitG, `${s}. Why it stopped`, () => { picked = picked === i ? -1 : i; api.poke(); });
         }
         return c;
       });
+      /* why a card stopped: one line when wide, two lines on a phone so the type stays large */
       const why = el("g", {}, svg);
-      const whyBg = el("rect", { height: T ? 48 : 42, rx: T ? 24 : 21, fill: SOFT, stroke: INK, "stroke-width": 2 }, why);
-      const whyT = txt(why, 18, T ? 31 : 27, "", { "font-size": T ? 20 : 17, "font-weight": 700 });
+      const whyBg = el("rect", { height: T ? 80 : 42, rx: T ? 18 : 21, fill: SOFT, stroke: INK, "stroke-width": 2 }, why);
+      const whyT = txt(why, 18, T ? 32 : 27, "", { "font-size": T ? 21 : 17, "font-weight": 700 });
+      const whyT2 = T ? txt(why, 18, 62, "", { "font-size": 21, "font-weight": 600, fill: INK2 }) : null;
       tf(why, T ? 30 : 36, BY + 62);
+      cards.forEach((c) => svg.appendChild(c.g)); /* the cards are drawn last, so a tap on a held card always reaches it */
       const spacing = 1.9;
       return (t, now) => {
         rollers.forEach((r, j) => r.setAttribute("cx", BX0 + 24 + ((j * 40 + t * 40) % (BX1 - BX0 - 34))));
@@ -828,11 +855,15 @@
         armR.setAttribute("fill", armDown > 0.5 ? SOFT : "#fff");
         const auto = t > 10 ? held[Math.floor((t - 10) / 1.6) % held.length].i : -1;
         const show = picked >= 0 ? picked : auto;
-        const s = show >= 0 ? JOBS[show][0] + ". " + WHY[JOBS[show][1]] : "Safe work passes. Spend, deletes and sends wait.";
-        whyT.textContent = s;
-        const fs = T ? 20 : 17;
-        whyT.setAttribute("font-size", fitSize(s, fs, L.W - 110));
-        whyBg.setAttribute("width", Math.min(L.W - (T ? 60 : 72), tw(s, Math.min(fs, fitSize(s, fs, L.W - 110)), true) + 36));
+        if (T) {
+          const a = show >= 0 ? JOBS[show][0] + "." : "Safe work passes.", b = show >= 0 ? WHY[JOBS[show][1]] : "Spend, deletes and sends wait.";
+          whyT.textContent = a; whyT2.textContent = b; whyBg.setAttribute("width", L.W - 60);
+        } else {
+          const s = show >= 0 ? JOBS[show][0] + ". " + WHY[JOBS[show][1]] : "Safe work passes. Spend, deletes and sends wait.";
+          whyT.textContent = s;
+          whyT.setAttribute("font-size", fitSize(s, 17, L.W - 110));
+          whyBg.setAttribute("width", Math.min(L.W - 72, tw(s, Math.min(17, fitSize(s, 17, L.W - 110)), true) + 36));
+        }
       };
     },
   };
@@ -870,8 +901,7 @@
       const cap = txt(svg, PX, L.H - (T ? 36 : 30), "", { "font-size": T ? 22 : 18, "font-weight": 600, fill: INK2 });
       const hit = el("g", {}, svg);
       ring(hit, 8, 8, L.W - 16, L.H - 16, 20);
-      el("rect", { width: L.W, height: L.H, fill: "#fff", "fill-opacity": 0 }, hit);
-      svg.insertBefore(hit, svg.firstChild.nextSibling);
+      el("rect", { width: L.W, height: L.H, fill: "#fff", "fill-opacity": 0 }, hit); /* drawn last, so a tap anywhere reaches it */
       button(hit, "Replay the curves", () => api.seek(0));
       return (t) => {
         const u = cl((t - 0.5) / 9);
@@ -890,6 +920,19 @@
   };
 
   /* ---- player ---- */
+  /* Scroll progress for a scroll scene, one step per paragraph under the pinned picture. Step i runs while
+     the middle of paragraph i travels from the bottom of the window to the middle of the free space under
+     the picture, so each step is drawn in full just as its paragraph reaches the reading zone.
+     figBottom: the picture's bottom edge (caption included), mids: each paragraph's middle, vh: window height. */
+  const stepProgress = (figBottom, mids, vh) => {
+    const n = mids.length; if (!n) return 1;
+    const zone = Math.min((Math.max(figBottom, 0) + vh) / 2, vh - 40);
+    for (let i = 0; i < n; i++) {
+      const k = cl((vh - mids[i]) / Math.max(1, vh - zone));
+      if (k < 1) return (i + k) / n;
+    }
+    return 1;
+  };
   const q = new URLSearchParams(location.search), frozen = q.has("mgstill"), fixed = parseFloat(q.get("mgstill"));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slug = () => location.pathname.split("/").filter(Boolean).pop();
@@ -906,9 +949,8 @@
     const box = sc.scroll ? fig.closest(".mg-scrolly") : null;
     const progress = () => {
       if (!box) return 1;
-      const r = box.getBoundingClientRect(), f = svg.getBoundingClientRect(), nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 64;
-      const room = r.height - f.height - 24;
-      return cl((nav + 12 - r.top) / Math.max(1, room));
+      const mids = Array.from(box.children).filter((n) => n.tagName === "P").map((n) => { const r = n.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+      return stepProgress(fig.getBoundingClientRect().bottom, mids, window.innerHeight || document.documentElement.clientHeight);
     };
     const frame = () => {
       const now = clock();
@@ -943,7 +985,7 @@
       addEventListener("resize", onScroll, { passive: true });
     }
   };
-  if (window.__mgHarness) { window.__mgHarness({ SC, layoutFor }); return; }
+  if (window.__mgHarness) { window.__mgHarness({ SC, layoutFor, stepProgress, mount }); return; }
   const go = () => document.querySelectorAll("figure.mg[data-scene]").forEach(mount);
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 32px "Inter"'), document.fonts.load('600 20px "Inter"'), document.fonts.load('700 16px "JetBrains Mono"')]).catch(() => {}) : Promise.resolve();
   const start = () => fonts.then(go, go);

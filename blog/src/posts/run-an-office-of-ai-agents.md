@@ -32,8 +32,8 @@ share a memory of the project so nobody re-learns what's already known. You can 
 close the laptop and check the morning's progress over coffee.
 
 That's not a metaphor for Munder Difflin — it's literally [the office floor](/#how). But the picture
-only works because of what's underneath it. Why we call it a team and not a swarm is in
-[agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/).
+only works because of what's underneath it.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) explains why we call it a team.
 
 {% img "note-1" %}
 
