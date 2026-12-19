@@ -273,6 +273,13 @@ export const PTY_SUBMIT_DELAY_MS = 240;
  * the stuck outcome and the log line.
  */
 export const CLAUDE_SUBMIT_KEY = '\x1b[13u';
+/** A plain Return, the key a person's Enter sends. */
+export const PLAIN_RETURN_KEY = '\r';
+/** Log names for the submit keys; any other key logs as 'other'. */
+export const SUBMIT_KEY_NAMES: Readonly<Record<string, string>> = Object.freeze({ [CLAUDE_SUBMIT_KEY]: 'csi-u', [PLAIN_RETURN_KEY]: 'cr' });
+export function submitKeyName(key: string): string {
+  return Object.prototype.hasOwnProperty.call(SUBMIT_KEY_NAMES, key) ? SUBMIT_KEY_NAMES[key] : 'other';
+}
 /** The oldest Claude Code proven to read CLAUDE_SUBMIT_KEY as Enter. Older
  *  versions keep `\r`, which submits after a bracketed paste too. */
 export const CLAUDE_CSI_U_FLOOR: readonly [number, number, number] = [2, 1, 282];
@@ -291,6 +298,25 @@ export interface SubmitEncoding {
   pastes: number;
   /** A slash command: one press, no blind retry (it may open a menu). */
   slash: boolean;
+  /** How the first press waits after the text. Unset: PTY_SUBMIT_DELAY_MS only. 'ingest': then also until the
+   *  screen shows the text in the box, at most PTY_INGEST_WAIT_MS. */
+  firstPressGate?: FirstPressGate;
+  /** The key `key` replaced, for the log. */
+  replacedKey?: string;
+}
+
+/** A wait before the first press. */
+export type FirstPressGate = 'ingest';
+
+/**
+ * Applies a host's key replacements. A replaced key becomes a plain Return whose first press waits until the CLI has
+ * read the text, so the Return is not read together with it as a newline in the paste. With nothing to replace it
+ * returns the same object, so the bytes and timing are unchanged.
+ */
+export function withSubmitKeyPolicy(encoding: SubmitEncoding, replaceDropped: ReadonlyMap<string, string>): SubmitEncoding {
+  const replacement = replaceDropped.get(encoding.key);
+  if (!replacement || replacement === encoding.key) return encoding;
+  return { ...encoding, key: replacement, replacedKey: encoding.key, firstPressGate: 'ingest' };
 }
 
 /** A message cannot end its own paste: the markers are taken out. */
@@ -426,6 +452,10 @@ export const PTY_SUBMIT_MAX_PRESSES = 4;
 /** After the last press, how long proof may still arrive. */
 export const PTY_FINAL_WAIT_MS = 4_000;
 export const PTY_PROOF_POLL_MS = 150;
+/** Longest a gated first press waits for the text to show: the first retry gap. */
+export const PTY_INGEST_WAIT_MS = PTY_RETRY_AFTER_MS;
+/** Reads in a row that must show the text before a gated first press. */
+export const INGEST_STABLE_READS = 1;
 
 /** `gone` is main's answer to a press-only request when the process the text
  *  was typed into has exited or been replaced: the box is gone with it, so the
@@ -444,7 +474,21 @@ export interface SubmitResult {
   /** Unconfirmed: the agent moved after our press and took no prompt. Its Enter may have answered something on the
    *  screen, or the prompt's own hook was lost: never typed again by itself; the person decides (trigger-prompt-058). */
   moved?: true;
+  /** A gated first press (SubmitEncoding.firstPressGate): how its wait ended. Unset when the encoding has no gate. */
+  firstPressGate?: FirstPressGateResult;
+  /** How long that wait took, ms. */
+  gateMs?: number;
 }
+
+/**
+ * How a gated first press's wait ended:
+ *  - 'ingested': the text showed in the box; pressed at once;
+ *  - 'timeout': it did not by PTY_INGEST_WAIT_MS (screen unreadable or misread); pressed then;
+ *  - 'proved': the CLI took the text before any press (a person's Enter); not pressed;
+ *  - 'left': the text left the box before any press; not pressed.
+ * 'not-gated' is the initial value and is never returned.
+ */
+export type FirstPressGateResult = 'not-gated' | 'ingested' | 'proved' | 'left' | 'timeout';
 
 export interface SubmitIo {
   write: (data: string) => Promise<void>;
@@ -558,8 +602,11 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
   let goneReads = 0;
   let goneUnpressed = false;
   let elsewhere = false;
+  // The gate's result and wait, on every result once the gate ran.
+  let gate: FirstPressGateResult = 'not-gated';
+  let gateMs = 0;
   const result = (outcome: SubmitOutcome, proof: SubmitProof): SubmitResult =>
-    ({ outcome, proof, presses, ms: io.now() - started });
+    ({ outcome, proof, presses, ms: io.now() - started, ...(gate === 'not-gated' ? {} : { firstPressGate: gate, gateMs }) });
 
   if (!plan.pressOnly) {
     if (!(await io.safeToType())) return result('held', 'none');
@@ -589,7 +636,31 @@ export async function typeAndSubmit(io: SubmitIo, plan: SubmitPlan): Promise<Sub
     presses += 1;
   };
 
-  if (!plan.pressOnly) await io.sleep(PTY_SUBMIT_DELAY_MS);
+  // First press gate: after the usual delay, wait until the screen shows the text (read through proof(), so the loop
+  // below keeps what it saw), at most PTY_INGEST_WAIT_MS from the write. pressOnly text is already in the box.
+  if (!plan.pressOnly) {
+    await io.sleep(PTY_SUBMIT_DELAY_MS);
+    if (enc.firstPressGate === 'ingest') {
+      const gateStarted = io.now();
+      const until = started + PTY_INGEST_WAIT_MS;
+      let pendingReads = 0;
+      let gateProof: SubmitProof | null = null;
+      for (;;) {
+        gateProof = await proof();
+        // Before any press, only a hook proves it: a person's Enter, or a slash command's own event.
+        if (gateProof) { gate = 'proved'; break; }
+        if (goneUnpressed) { gate = 'left'; break; }
+        pendingReads = lastPending === true ? pendingReads + 1 : 0;
+        if (pendingReads >= INGEST_STABLE_READS) { gate = 'ingested'; break; }
+        if (io.now() >= until) { gate = 'timeout'; break; }
+        await io.sleep(PTY_PROOF_POLL_MS);
+      }
+      gateMs = io.now() - gateStarted;
+      io.log?.(`first press gate: ${gate} after ${gateMs} ms`);
+      if (gateProof) return result('submitted', gateProof);
+      if (goneUnpressed) return { ...result(plan.wake === true ? 'gone' : 'unconfirmed', 'none'), left: true };
+    }
+  }
   await press();
   const once = enc.slash;
   const maxAttempts = once ? 1 : PTY_SUBMIT_MAX_PRESSES;
