@@ -32,7 +32,7 @@ import {
   type SubmitResult
 } from '../shared/providerAutomation';
 import type { HookProofRecord } from './hookProof';
-import { codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
+import { codexComposerHoldsOurs, codexScreenVerdict, codexStillPending } from '../shared/codexScreen';
 import { wakeIds } from '../shared/hiveNudge';
 
 export type SubmitSource = 'queue' | 'seed' | 'god-boot' | 'nudge' | 'remote-control';
@@ -628,10 +628,12 @@ export class PtySubmitter {
     return this.now() - info.startedAt < CODEX_LAUNCH_WAIT_MS;
   }
 
-  /** Codex's composer ends with this text, at its prompt with nothing over it: Return may be pressed on it. */
+  /** Codex's composer already holds this text, at its prompt with nothing over it: Return may be pressed on it. */
   private async codexHoldsOwn(req: PtySubmitRequest, probe: () => Promise<TerminalProbe | null | undefined>): Promise<boolean> {
     const p = await probe();
-    return !!p?.lines && p.safe && codexScreenVerdict(p.lines, 'press', req.text).ok;
+    // Prefer the shared "ours is in the composer" check so a wrapped paste still
+    // presses instead of being typed again on top of itself (#978).
+    return !!p?.lines && p.safe && codexComposerHoldsOurs(p.lines, req.text);
   }
 
   /** A queued send, or a wake (both typed again after a hold, as codexLaunchOpen's), while this process's CLI is
