@@ -97,4 +97,6 @@ Our view: if you rely on custom agents, check `/usage` before and after a run.
 
 Yes, in an app that runs several agent CLIs side by side. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its [README](https://github.com/HarnessMD/munder-difflin), read 30 Nov 2026, lists Antigravity among its engines with Claude Code, Codex and Gemini CLI, and says "Each agent picks its own, so one office can mix them." Our [install guide](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
 
+To send a page review from chat, [connect Grok Bot to Antigravity](/blog/connect-grok-bot-to-antigravity/).
+
 <link rel="stylesheet" href="/blog/assets/media/what-is-google-antigravity/motion.css"><script defer src="/blog/assets/media/what-is-google-antigravity/motion.js"></script>

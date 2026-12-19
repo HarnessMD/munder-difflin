@@ -8418,5 +8418,35 @@
       "prompt": "Title card: the hero scene in assets/media/opencode-2-6/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-grok-bot-to-claude-code": {
+    "title": "How to Connect Grok Bot to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-claude-code/hero.png",
+      "alt": "How to Connect Grok Bot to Claude Code. A yellow task travels to Scout while the original terminal stays open.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
+  },
+  "connect-grok-bot-to-codex": {
+    "title": "How to Connect Grok Bot to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-codex/hero.png",
+      "alt": "How to Connect Grok Bot to Codex. Two keys turn beside the office account and the local Codex login.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
+  },
+  "connect-grok-bot-to-antigravity": {
+    "title": "How to Connect Grok Bot to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-to-antigravity/hero.png",
+      "alt": "How to Connect Grok Bot to Antigravity. A yellow plug moves toward the Remote HTTPS socket in Grok Bot.",
+      "prompt": "Title card from the opening scene in motion.js.",
+      "status": "ready"
+    }
   }
 }
