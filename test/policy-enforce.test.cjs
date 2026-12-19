@@ -20,6 +20,7 @@ const approvedNow = (file) => {
   try { return require('node:crypto').createHash('sha256').update(fs.readFileSync(file, 'utf8')).digest('hex'); } catch { return undefined; }
 };
 const loadTs = require('./load-ts.cjs');
+const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
@@ -520,7 +521,7 @@ function nestedRepo(own) {
   return repo;
 }
 
-test('16f. git run from anywhere inside the hive, or pointed at it, cannot roll the rules back', () => {
+test('16f. git run from anywhere inside the hive, or pointed at it, cannot roll the rules back', (t) => {
   const { e, base, root } = hiveEngine();
   const own = path.join(root, 'agents', 'agent-a');
   fs.mkdirSync(own, { recursive: true });
@@ -553,15 +554,20 @@ test('16f. git run from anywhere inside the hive, or pointed at it, cannot roll 
   fs.mkdirSync(path.join(fake, '.git'), { recursive: true });
   fs.mkdirSync(linked, { recursive: true });
   fs.writeFileSync(path.join(linked, '.git'), `gitdir: ${root}/.git\n`);
-  fs.mkdirSync(symlinked, { recursive: true });
-  fs.symlinkSync(path.join(root, '.git'), path.join(symlinked, '.git'));
+  // A `.git` that is a symbolic link needs the right to make one (see symlink-probe.cjs).
+  if (SYMLINKS) {
+    fs.mkdirSync(symlinked, { recursive: true });
+    fs.symlinkSync(path.join(root, '.git'), path.join(symlinked, '.git'));
+  } else {
+    t.diagnostic(`symbolic-link .git case skipped: ${NO_SYMLINKS}`);
+  }
   for (const command of [
     `cd ${clone} && rm -rf .git && git reset --hard HEAD~1`,
     `cd ${clone} && mv .git /tmp/away && git checkout HEAD~1 -- .`,
     `rm -rf ${clone}/.git; git -C ${clone} reset --hard HEAD~1`,
     `python3 -c "import shutil; shutil.rmtree('${clone}/.git')" && git -C ${clone} stash -u`,
     `git -C ${clone} reset --hard HEAD~1`, `git -C ${fake} reset --hard HEAD~1`,
-    `git -C ${linked} reset --hard HEAD~1`, `git -C ${symlinked} reset --hard HEAD~1`,
+    `git -C ${linked} reset --hard HEAD~1`, ...(SYMLINKS ? [`git -C ${symlinked} reset --hard HEAD~1`] : []),
     `git -C ${clone} --work-tree=${root} reset --hard`, `git -C ${clone} checkout HEAD~1 -- ${root}`,
   ]) {
     assert.equal(bash(command), 'deny', command);

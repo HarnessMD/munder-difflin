@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
@@ -245,7 +246,7 @@ test('switched on with no file yet: a file an agent creates is never loaded', as
   }
 });
 
-test('nothing follows a link an agent planted in the policy folder', async (t) => {
+test('nothing follows a link an agent planted in the policy folder', { skip: NO_SYMLINKS }, async (t) => {
   // A planted link at the temp-file name the screen used to write through.
   const f = await floor(t);
   const victim = path.join(f.home, 'operator-file.txt');
@@ -291,7 +292,7 @@ test('nothing follows a link an agent planted in the policy folder', async (t) =
   assert.match(h.server.reloadPolicy().error, /policy folder is a symbolic link/);
 });
 
-test('the file writer: never through a planted link, at the temp name or the folder', (t) => {
+test('the file writer: never through a planted link, at the temp name or the folder', { skip: NO_SYMLINKS }, (t) => {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-guardrail-write-')));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const victim = path.join(dir, 'victim.txt');

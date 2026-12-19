@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
@@ -37,19 +38,20 @@ function scratch() {
   return { top, home, appData, project, harness: path.join(top, 'harness') };
 }
 
-test('the root, the home folder and a folder holding the app data folder are unsafe', () => {
+test('the root, the home folder and a folder holding the app data folder are unsafe', (t) => {
   const s = scratch();
   assert.equal(unsafeAgentFolder(path.parse(s.top).root, s.home, s.appData), 'root');
   assert.equal(unsafeAgentFolder(s.home, s.home, s.appData), 'home');
   assert.equal(unsafeAgentFolder(path.join(s.home, 'Library'), s.home, s.appData), 'contains-app-data');
   assert.equal(unsafeAgentFolder(s.appData, s.home, s.appData), 'contains-app-data');
   assert.equal(unsafeAgentFolder(s.project, s.home, s.appData), null);
+  assert.equal(holdsAppData(path.join(s.home, 'Library'), s.appData), true);
+  assert.equal(holdsAppData(s.project, s.appData), false);
   // A link to the home folder is the home folder.
+  if (!SYMLINKS) return t.diagnostic(`link case skipped: ${NO_SYMLINKS}`);
   const link = path.join(s.top, 'link-to-home');
   fs.symlinkSync(s.home, link);
   assert.equal(unsafeAgentFolder(link, s.home, s.appData), 'home');
-  assert.equal(holdsAppData(path.join(s.home, 'Library'), s.appData), true);
-  assert.equal(holdsAppData(s.project, s.appData), false);
 });
 
 test('the roster marks an agent in a folder above the app data folder invalid', async () => {
