@@ -113,6 +113,7 @@ import { EngineUsageFeed } from './engineUsageFeed';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
 import { QwenUsageScheduler, qwenTargetOf } from './qwenUsage';
+import { readPlainText } from './readPlainText';
 import { UsageLimits, engineEnv } from './usageLimits';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
@@ -881,8 +882,8 @@ function readQwenSettings(file: string): string | null {
   try { mtimeMs = statSync(file).mtimeMs; } catch { qwenSettingsCache.delete(file); return null; }
   const hit = qwenSettingsCache.get(file);
   if (hit && hit.mtimeMs === mtimeMs) return hit.text;
-  let text: string | null;
-  try { text = readFileSync(file, 'utf8'); } catch { text = null; }
+  // A project holds one of these files: a pipe or a huge file there must not hang the app.
+  const text = readPlainText(file);
   qwenSettingsCache.set(file, { mtimeMs, text });
   return text;
 }

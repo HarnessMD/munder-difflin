@@ -455,12 +455,21 @@ test('forget keeps nothing for an agent once no read of it is in flight', async 
   assert.equal(r.reading.size, 0);
   // Forgotten during one read while a later read runs: the earlier read is still dropped,
   // the later one keeps its state, and the map is empty once both end.
+  // The later one reads a folder of its own, held until the earlier one has ended: both race on the disk otherwise.
+  const later = home();
+  runtime(later, SID_A, 4242, start + 500);
+  fs.writeFileSync(usageFile(later, MONTH), line(SID_A, 100, 10, 0));
+  let go;
+  const held = new Promise((resolve) => { go = resolve; });
+  const readFile = r.readFile.bind(r);
+  r.readFile = async (dir, ...rest) => { if (dir === fs.realpathSync(later)) await held; return readFile(dir, ...rest); };
   const first = r.read('andy', t);
   r.forget('andy');
-  const second = r.read('andy', t);
+  const second = r.read('andy', { ...t, root: later });
   await first;
   assert.equal(r.agents.has('andy'), false, 'the read from before forget put nothing back');
   assert.equal(r.generations.get('andy'), 1, 'kept while a read is still in flight');
+  go();
   await second;
   assert.equal(r.agents.has('andy'), true, 'the read from after forget keeps its state');
   assert.equal(r.generations.size, 0);
