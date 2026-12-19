@@ -56,6 +56,38 @@
     <summary>Give a Codex agent a spreadsheet check from Meta Muse. See where to sign in, how to approve the task and what to do if Muse can’t use the MCP address.</summary>
   </entry>
   <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Antigravity</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-antigravity/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-antigravity/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to Google Antigravity through MCP, check event registrations on your computer and learn when to run Antigravity inside OpenClaw instead.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Claude Code</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-claude-code/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-claude-code/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to Claude Code through your office, send a policy review from chat, or choose Remote Control to continue a session you already have.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Codex</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-codex/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-codex/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to a Codex agent on your computer. Set both approvals, check the MCP server and ask for a failing test you can reproduce locally.</summary>
+  </entry>
+  <entry>
+    <title>MCP Connectors: Where You Can Use MCP, What For, and How to Connect</title>
+    <link href="https://munderdiffl.in/blog/mcp-connectors/" />
+    <id>https://munderdiffl.in/blog/mcp-connectors/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Compare MCP connectors in 12 apps. Find the server settings, check plan limits and copy commands for Claude Code, Codex and Antigravity.</summary>
+  </entry>
+  <entry>
     <title>Agent Tools Today: Claude Quick Write, 18 Dec 2026</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today/" />
     <id>https://munderdiffl.in/blog/agent-tools-today/</id>
@@ -454,37 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
-  </entry>
-  <entry>
-    <title>AI for Teachers: Turn a Unit Outline Into a Week of Lessons</title>
-    <link href="https://munderdiffl.in/blog/ai-for-teachers/" />
-    <id>https://munderdiffl.in/blog/ai-for-teachers/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for teachers, step by step: turn a unit outline into five lesson plans, a quiz with an answer key and a family note, with a second agent checking.</summary>
-  </entry>
-  <entry>
-    <title>AI Market Research: A Sourced Competitor Brief, Checked by Agents</title>
-    <link href="https://munderdiffl.in/blog/ai-market-research/" />
-    <id>https://munderdiffl.in/blog/ai-market-research/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI market research for founders: one agent writes a competitor brief with a link for every claim, and a second agent checks each link before you use it.</summary>
-  </entry>
-  <entry>
-    <title>AI SDR for Founders: Account Notes and First Emails From a List</title>
-    <link href="https://munderdiffl.in/blog/ai-sdr/" />
-    <id>https://munderdiffl.in/blog/ai-sdr/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI SDR for founders who still sell: turn a list of target accounts into account notes and first touch email drafts that you check and send.</summary>
-  </entry>
-  <entry>
-    <title>AI Virtual Assistant: A Morning Email Brief for Solo Owners</title>
-    <link href="https://munderdiffl.in/blog/ai-virtual-assistant/" />
-    <id>https://munderdiffl.in/blog/ai-virtual-assistant/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Set up an AI virtual assistant that reads the emails you saved overnight and writes a morning brief and three draft replies. Sample files included.</summary>
   </entry>
 </feed>

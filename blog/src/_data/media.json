@@ -8492,5 +8492,41 @@
       "prompt": "Title card: the hero scene in assets/media/mcp-connectors/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-openclaw-to-claude-code": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Claude Code",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-claude-code/hero.png",
+      "alt": "How to connect OpenClaw to Claude Code. A message travels from OpenClaw through Munder Difflin to a Claude Code agent.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-claude-code/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "connect-openclaw-to-codex": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Codex",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-codex/hero.png",
+      "alt": "How to connect OpenClaw to Codex. Three steps in OpenClaw show when to save the server, sign in and probe for tools.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-codex/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "connect-openclaw-to-antigravity": {
+    "title": "How to Connect OpenClaw (Clawdbot) to Antigravity",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-openclaw-to-antigravity/hero.png",
+      "alt": "How to connect OpenClaw to Antigravity. A key connects a Google account to an office agent running on Antigravity.",
+      "prompt": "Title card from assets/media/connect-openclaw-to-antigravity/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
   }
 }

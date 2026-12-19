@@ -137,6 +137,8 @@ In our experience, most beginner trouble is a full context window. Everything Cl
 
 The fuller list is in [Claude Code best practices](/blog/claude-code-best-practices/).
 
+For a second opinion on files from chat, [send a review from OpenClaw to an agent on Claude Code](/blog/connect-openclaw-to-claude-code/).
+
 ## Where to go next
 
 Once the basics feel boring, pick one:
