@@ -134,6 +134,12 @@ export const CODEX_LAUNCH_WAIT_MS = 120_000;
  *  was typed, while its screen cannot be read: its CLI can never report it, and the next send was held behind it for
  *  good (Qwen: "1 queued, held behind the unsent one"). A screen that shows its box still decides. */
 export const HOOKLESS_EARLIER_MS = 120_000;
+/** Before that release the screen must stay unreadable this long, read every HOOKLESS_UNREAD_POLL_MS. One read is not
+ *  enough: an open terminal whose xterm is not yet at the pty grid (a window resize, a panel drag or a split change,
+ *  until the settled resize reaches the pty) or whose grid is not known yet reads null too, while the earlier text may
+ *  still be in its box (Copilot, PR #982). */
+export const HOOKLESS_UNREAD_MS = 10_000;
+export const HOOKLESS_UNREAD_POLL_MS = 500;
 /** The hook bridges whose shim reports a prompt taken: UserPromptSubmit (Codex, Grok, Gemini's BeforeAgent, OpenCode's
  *  chat.message) or Antigravity's PreInvocation. */
 const PROMPT_BRIDGES: ReadonlySet<string> = new Set(['agy', 'codex', 'grok', 'gemini', 'opencode']);
@@ -519,10 +525,11 @@ export class PtySubmitter {
     const raw = seen?.lines ? inputBoxText(seen.lines) : null;
     if (raw !== null && inputBoxEmpty(raw)) { this.unproved.delete(req.ptyId); return true; }
     // Something else in the box, or a box that cannot be read: held. Ours gets its one Enter below.
-    // A CLI with no prompt hook can never prove it on a screen the renderer answered but cannot draw (a tab never
-    // opened): past HOOKLESS_EARLIER_MS it is let go (hooklessRelease). A probe that timed out, or a box that shows
-    // text, still holds.
-    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return seen !== null && seen.lines === null && this.hooklessRelease(req, info, left);
+    // A CLI with no prompt hook can never prove it on a screen the renderer answered but cannot draw: past
+    // HOOKLESS_EARLIER_MS, and once that screen has stayed unreadable for HOOKLESS_UNREAD_MS, it is let go
+    // (hooklessRelease). One unreadable read is not enough (a resize reads null too). A probe that timed out, a
+    // terminal not safe to type into, the person's hold on input, or a box that shows text, still holds.
+    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return seen !== null && seen.lines === null && seen.safe && (await this.hooklessRelease(req, info, grid, left));
     // Crossed out: never pressed; the next send waits until the person clears it or the CLI takes it.
     if (left.pressed || left.withdrawn || this.deps.inputHeld?.(req.agentId)) return false;
     const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
@@ -545,10 +552,24 @@ export class PtySubmitter {
     return false;
   }
 
-  /** Past HOOKLESS_EARLIER_MS, an earlier send to a CLI with no prompt hook is let go and logged stuck. */
-  private hooklessRelease(req: PtySubmitRequest, info: PtyInfo, left: { typedAt: number; pressed: boolean; withdrawn?: boolean }): boolean {
+  /**
+   * Past HOOKLESS_EARLIER_MS, an earlier send to a CLI with no prompt hook is let go and logged stuck, once its screen
+   * has stayed unreadable for HOOKLESS_UNREAD_MS. A read that shows the screen, a probe that times out, a terminal
+   * that is not safe to type into (the person's draft) or the person's hold on input ends the wait with the hold kept;
+   * the next queue pass decides again.
+   */
+  private async hooklessRelease(req: PtySubmitRequest, info: PtyInfo, grid: { cols: number; rows: number }, left: { typedAt: number; pressed: boolean; withdrawn?: boolean }): Promise<boolean> {
     // Not a crossed out one: that text waits for the person. A CLI that reports its prompts keeps the hold (#875).
     if (left.withdrawn || this.now() - left.typedAt < HOOKLESS_EARLIER_MS || !this.hooklessPrompt(req, info)) return false;
+    // The person holds input: the same hold the Enter below respects.
+    if (this.deps.inputHeld?.(req.agentId)) return false;
+    const started = this.now();
+    while (this.now() - started < HOOKLESS_UNREAD_MS) {
+      await this.sleep(HOOKLESS_UNREAD_POLL_MS);
+      const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
+      if (p === undefined) break; // No window now: nobody can see a box, as at the top of earlierSendClear.
+      if (!p || p.lines !== null || !p.safe || this.deps.inputHeld?.(req.agentId)) return false;
+    }
     this.unproved.delete(req.ptyId);
     this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, presses: left.pressed ? 1 : 0, proof: 'none', outcome: 'stuck', reason: 'hookless-released', ms: this.now() - left.typedAt });
     return true;
