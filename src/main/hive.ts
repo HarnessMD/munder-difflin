@@ -814,6 +814,11 @@ export class HiveManager {
    *  would put every card in Today. Returns how many cards were keyed. */
   private tasksSeenMtime = 0;
   private tasksSeen: unknown[] | undefined;
+  /** Handed the cards each time the router reads a changed tasks.json (issue #264: the Ask Me toast). */
+  private tasksRead: ((cards: readonly unknown[]) => void) | null = null;
+  setTasksRead(cb: ((cards: readonly unknown[]) => void) | null): void {
+    this.tasksRead = cb;
+  }
   keyAgentTasks(): number {
     const root = this.root();
     if (!root) return 0;
@@ -829,6 +834,7 @@ export class HiveManager {
     const hasMeta = !!(current as { ticket?: unknown }).ticket;
     const stamped = this.tasksSeen ? stampTaskTimes(this.tasksSeen, keyed.tasks, new Date().toISOString()) : { tasks: keyed.tasks, changed: false };
     this.tasksSeen = stamped.tasks;
+    try { this.tasksRead?.(stamped.tasks); } catch { /* a listener never stops the router */ }
     if (!keyed.changed && !stamped.changed && hasMeta) { this.tasksSeenMtime = mtime; return 0; }
     const before = cards.filter((c, i) => c !== keyed.tasks[i]).length;
     this.writeJson(path, { ...(current as Record<string, unknown>), tasks: stamped.tasks, ticket: keyed.meta });
