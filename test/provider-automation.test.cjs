@@ -66,12 +66,13 @@ test('each provider receives only its supported compaction syntax', () => {
 test('the focus rides along only where the TUI parses it', () => {
   const focus = 'keep the auth decisions';
   assert.equal(compactionCommandForProvider('claude', focus), `/compact ${focus}`);
-  assert.equal(compactionCommandForProvider('grok', focus), `/compact ${focus}`);
   assert.equal(compactionCommandForProvider('kimi', focus), `/compact ${focus}`);
   assert.equal(compactionCommandForProvider('pi', focus), `/compact ${focus}`);
   assert.equal(compactionCommandForProvider('qwen', focus), `/compress ${focus}`);
 
   // codex/opencode ignore trailing text, so it must be dropped, not typed.
+  // Grok keeps a line with text in its box, so it gets the bare command too.
+  assert.equal(compactionCommandForProvider('grok', focus), '/compact');
   assert.equal(compactionCommandForProvider('codex', focus), '/compact');
   assert.equal(compactionCommandForProvider('opencode', focus), '/compact');
 

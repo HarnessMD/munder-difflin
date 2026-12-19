@@ -91,7 +91,7 @@ test('hive-service bootstrap refreshes generated hive docs', () => {
   assert.ok(bootstrapBody, 'bootstrapHiveServices() is missing');
   assert.match(
     bootstrapBody,
-    /hive\.ensureHive\(\);\s*hive\.refreshGeneratedDocs\(\);/,
+    /hive\.ensureHive\(\);\s*(?:\/\/[^\n]*\n\s*)*hive\.refreshGeneratedDocs\(\);/,
     'bootstrapHiveServices() must refresh generated docs after ensuring the hive'
   );
   assert.equal(

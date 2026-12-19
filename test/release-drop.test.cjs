@@ -107,7 +107,9 @@ const readDrop = () => require('node:fs').readFileSync(
 );
 
 test('ReleaseDrop grants allow-popups and nothing else', () => {
-  const attrs = [...readDrop().matchAll(/sandbox="([^"]*)"/g)].map((m) => m[1]);
+  // Comments out first: they spell the attribute to explain it.
+  const code = readDrop().replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const attrs = [...code.matchAll(/sandbox="([^"]*)"/g)].map((m) => m[1]);
   // Exactly one frame, granting exactly one capability. allow-scripts alone is
   // already arbitrary code in the frame; paired with allow-same-origin it lets
   // the frame delete its own sandbox. allow-top-navigation would let a release

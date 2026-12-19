@@ -31,7 +31,7 @@ test('Pi fresh spawn receives exactly one positional hive bootstrap', async (t) 
   const [prompt] = injection.args;
   assert.match(prompt, /^You are "Toby" \(toby-pi-test\),/);
   assert.match(prompt, /HIVE PROTOCOL/);
-  assert.ok(prompt.includes(path.join(home, 'hive', 'agents', 'toby-pi-test', 'inbox')));
+  assert.ok(prompt.includes(path.join(home, 'hive', 'agents', 'toby-pi-test', 'outbox')));
   assert.ok(prompt.split('\n').length > 5, 'the multiline bootstrap must not be split into argv tokens');
 });
 

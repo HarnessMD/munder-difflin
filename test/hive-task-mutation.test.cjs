@@ -39,6 +39,10 @@ function tasks(hive) {
   return hive.tasks().tasks;
 }
 
+/** The name each card was added under. The ledger gives a card its ticket key
+ *  as its id and keeps the first name as `alias`. */
+const names = (hive) => tasks(hive).map((task) => task.alias ?? task.id);
+
 test('patching a stale UI card preserves a concurrently appended webhook card', (t) => {
   const hive = floor(t);
   const question = card('needs-human', {
@@ -58,7 +62,7 @@ test('patching a stale UI card preserves a concurrently appended webhook card', 
   staleQuestion.humanQA[0].answeredAt = '2026-08-15T08:00:01.000Z';
   assert.equal(hive.patchTask(staleQuestion.id, { humanQA: staleQuestion.humanQA }), true);
 
-  assert.deepEqual(tasks(hive).map((task) => task.id), ['needs-human', 'webhook-1']);
+  assert.deepEqual(names(hive), ['needs-human', 'webhook-1']);
   assert.equal(tasks(hive)[0].humanQA[0].a, 'Option B');
   assert.equal(tasks(hive)[1].webhook.tokenHash, 'a'.repeat(64));
 });
@@ -72,16 +76,18 @@ test('atomic add is idempotent and delete removes only the named card', (t) => {
   assert.equal(hive.deleteTask('existing'), true);
   assert.equal(hive.deleteTask('missing'), false);
 
-  assert.deepEqual(tasks(hive).map((task) => task.id), ['new']);
+  assert.deepEqual(names(hive), ['new']);
   assert.equal(tasks(hive)[0].title, 'new');
 });
 
 test('patch refuses an unknown card without rewriting the ledger', (t) => {
   const hive = floor(t);
   hive.writeTasks([card('existing')]);
+  const before = structuredClone(tasks(hive));
 
   assert.equal(hive.patchTask('missing', { status: 'done' }), false);
-  assert.deepEqual(tasks(hive), [card('existing')]);
+  assert.deepEqual(names(hive), ['existing']);
+  assert.deepEqual(tasks(hive), before);
 });
 
 // ── the torn-write wipe ─────────────────────────────────────────────────────
@@ -155,10 +161,11 @@ test('renderer task actions never send a whole stale ledger back to main', () =>
   const main = fs.readFileSync(path.join(root, 'src/main/index.ts'), 'utf8');
   const realtimeActions = fs.readFileSync(path.join(root, 'src/main/realtimeActions.ts'), 'utf8');
   const sources = [
-    'src/renderer/src/components/AskMeTab.tsx',
+    'src/renderer/src/components/askMeActions.ts',
     'src/renderer/src/components/TaskDetailOverlay.tsx',
     'src/renderer/src/components/TasksKanban.tsx',
-    'src/renderer/src/hooks/useHive.ts'
+    'src/renderer/src/hooks/useHive.ts',
+    'src/renderer/src/components/AskMeTab.tsx'
   ].map((file) => fs.readFileSync(path.join(root, file), 'utf8'));
 
   for (const source of sources) {
@@ -174,7 +181,7 @@ test('renderer task actions never send a whole stale ledger back to main', () =>
   assert.match(realtimeActions, /hiveAddTask\s*\(/);
   assert.match(realtimeActions, /hivePatchTask\s*\(/);
   assert.match(realtimeActions, /hiveDeleteTask\s*\(/);
-  assert.match(sources[0], /hivePatchTask\s*\(/);
+  assert.match(sources[0], /hiveAnswerQuestion\s*\(/);
   assert.match(sources[1], /hivePatchTask\s*\(/);
   assert.match(sources[2], /hiveDeleteTask\s*\(/);
   assert.match(sources[3], /hiveAddTask\s*\(/);

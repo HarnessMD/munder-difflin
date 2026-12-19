@@ -115,7 +115,6 @@ test('an explicit stance wins for non-claude providers too (no doubled flag)', (
 });
 
 test('a provider whose preset declares no auto flag gets nothing appended', () => {
-  assert.deepEqual(launch({ requestCommand: 'opencode', autoMode: true }).args, []);
   assert.deepEqual(launch({ requestCommand: 'my-own-tool', autoMode: true }).args, []);
 });
 
@@ -141,10 +140,10 @@ test('a missing command resolves from an explicit provider before the configured
   assert.deepEqual(l.args, ['-a', 'never', '-s', 'workspace-write']);
 });
 
-test('provider-only resolution honors providers whose auto-mode stance is config-based', () => {
+test('provider-only resolution starts OpenCode with its own auto flag', () => {
   const l = launch({ requestProvider: 'opencode', defaultCommand: 'claude', autoMode: true });
   assert.equal(l.bin, 'opencode');
-  assert.deepEqual(l.args, []);
+  assert.deepEqual(l.args, ['--auto']);
 });
 
 test('custom and invalid providers preserve the configured command fallback', () => {

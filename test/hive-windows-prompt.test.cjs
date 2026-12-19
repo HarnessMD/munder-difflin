@@ -23,6 +23,7 @@ const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
+const { WAKE_BODY_MAX, inboxNudgeText } = loadTs('src/shared/hiveNudge.ts');
 const { argsToCommandLine } = require('node-pty/lib/windowsPtyAgent.js');
 
 const KG_CLI = path.join('/Applications', 'Munder Difflin.app', 'Contents', 'Resources', 'kg.cjs');
@@ -73,10 +74,8 @@ test('protocol paths use native separators the agent can actually use', async (t
   const { inj, dir, root } = await floor(t);
   const prompt = promptOf(inj);
   for (const p of [
-    path.join(dir, 'memory.md'),
-    path.join(dir, 'inbox'),
-    path.join(dir, 'inbox', '.done'),
     path.join(dir, 'outbox'),
+    path.join(dir, '.claude', 'skills', 'capabilities', 'SKILL.md'),
     path.join(root, 'PROTOCOL.md'),
     path.join(root, 'fleet.json'),
     path.join(root, 'registry.json')
@@ -96,15 +95,12 @@ test('protocol paths use native separators the agent can actually use', async (t
   }
 });
 
-test('the Stop-hook drain text uses native separators too', async (t) => {
-  const { hive, dir } = await floor(t);
-  hive.send({ to: 'god-1', act: 'request', subject: 'ping', body: 'hello' }, 'tester');
-  const { block, reason } = hive.drainForStop('god-1');
-  assert.equal(block, true);
-  assert.ok(reason.includes(path.join(dir, 'inbox')));
-  assert.ok(reason.includes(path.join(dir, 'inbox', '.done')));
-  assert.ok(!reason.includes('/inbox/ for full detail'), 'old mixed-separator form');
-  assert.ok(!reason.includes('inbox/.done/'), 'old mixed-separator form');
+test('the inbox wake names a file with the separators of its folder', () => {
+  const long = [{ id: 'msg-1', from: 'tester', body: 'x'.repeat(WAKE_BODY_MAX + 1) }];
+  const win = inboxNudgeText(long, 'C:\\hive\\agents\\god-1\\inbox');
+  assert.ok(win.includes('C:\\hive\\agents\\god-1\\inbox\\msg-1.json'));
+  assert.ok(!win.includes('inbox/msg-1.json'), 'mixed-separator path leaked back in');
+  assert.ok(inboxNudgeText(long, '/hive/agents/god-1/inbox').includes('/hive/agents/god-1/inbox/msg-1.json'));
 });
 
 test('the injected prompt survives the Windows ARRAY argv path byte for byte', async (t) => {
