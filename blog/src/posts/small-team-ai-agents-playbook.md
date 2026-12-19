@@ -38,6 +38,7 @@ Tools like Pentagon put such a team on one shared canvas; our [Pentagon alternat
 ## Roles: one orchestrator, a few specialists
 
 Treat your agents like a small team with a lead, not a pile of interchangeable workers.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) shows the difference in one picture.
 
 Start with **one orchestrator** — the agent that holds the plan, breaks work into tasks, assigns them, and
 decides what's ready to integrate. Everything routes through it, so there's a single place that knows the

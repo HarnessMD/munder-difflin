@@ -4,9 +4,17 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-19T00:00:00.000Z</updated>
+  <updated>2026-12-20T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Agent Swarm or Agent Team? An Answer to Elad Gil&#39;s AI 10X in 2027</title>
+    <link href="https://munderdiffl.in/blog/agent-swarm-vs-agent-team/" />
+    <id>https://munderdiffl.in/blog/agent-swarm-vs-agent-team/</id>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <updated>2026-12-20T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.</summary>
+  </entry>
   <entry>
     <title>How to Connect Grok Bot to Antigravity</title>
     <link href="https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/" />
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
-  </entry>
-  <entry>
-    <title>AI for Startups: Turn Your Deal Sheet Into a Monday Memo</title>
-    <link href="https://munderdiffl.in/blog/ai-for-startups/" />
-    <id>https://munderdiffl.in/blog/ai-for-startups/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
   </entry>
 </feed>

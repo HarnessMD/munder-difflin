@@ -65,6 +65,8 @@ A multi-agent harness runs several single agent harnesses at the same time and m
 - **Guardrails for the group.** A loop or a runaway token bill is caught across the floor, not per window.
 - **Mixed vendors.** Because it sits outside any one CLI, it can put Claude Code next to Codex or Gemini CLI.
 
+Those parts are what turn a swarm of agents into a team. [Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/), our reply to Elad Gil's AI 10X in 2027, draws the difference.
+
 {% img "note-1" %}
 
 ## What does a multi-agent harness look like in code?
