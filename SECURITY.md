@@ -14,14 +14,17 @@ off by default:
 - **Inbound webhooks and Slack's HTTP mode** start a local HTTP listener and publish
   it through a public tunnel (tunnelmole), so an external service can reach the app.
   What each one checks:
-  - *Webhooks.* Each endpoint has its own secret. A request must carry it, or a
-    signature made with it (always a signature for GitHub and Linear). Requests are
-    limited to 120 a minute in all and 60 a minute for each endpoint. A repeated
-    request is refused for a day only when it carries a delivery id (GitHub's and
-    Linear's delivery header, Telegram's `update_id`, or `x-md-delivery` from your own
-    caller); one without an id, or one sent after the app restarts, can create the same
-    work twice. An unknown endpoint gets the same answer as a wrong secret, until the
-    limit that unknown endpoints share is reached.
+  - *Webhooks.* Each endpoint has its own secret. A request that creates work must
+    carry it, or a signature made with it (always a signature for GitHub and Linear).
+    A request that reads a task's status carries that task's own token instead.
+    Requests are limited to 120 a minute in all and 60 a minute for each endpoint. A
+    repeated request is refused, for up to a day, only when it carries a valid delivery
+    id (GitHub's and Linear's delivery header, Telegram's `update_id`, or
+    `x-md-delivery` from your own caller). The app remembers the newest 10,000 ids
+    across all endpoints and forgets them when it restarts, so a request without an id,
+    or one whose id is forgotten, can create the same work twice. An unknown endpoint
+    gets the same answer as a wrong secret, until the limit that unknown endpoints
+    share is reached.
   - *Slack's HTTP mode.* Every request must carry Slack's signature over the raw body,
     with a timestamp no more than five minutes off. Slack's retry of a message is
     recognised and dropped. There is no rate limit on this listener.
