@@ -8,6 +8,30 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>How to Connect Grok Bot to Antigravity</title>
+    <link href="https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/" />
+    <id>https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Grok Bot to Claude Code</title>
+    <link href="https://munderdiffl.in/blog/connect-grok-bot-to-claude-code/" />
+    <id>https://munderdiffl.in/blog/connect-grok-bot-to-claude-code/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Grok Bot to Codex</title>
+    <link href="https://munderdiffl.in/blog/connect-grok-bot-to-codex/" />
+    <id>https://munderdiffl.in/blog/connect-grok-bot-to-codex/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</summary>
+  </entry>
+  <entry>
     <title>How to Connect Meta Muse to Antigravity</title>
     <link href="https://munderdiffl.in/blog/connect-meta-muse-to-antigravity/" />
     <id>https://munderdiffl.in/blog/connect-meta-muse-to-antigravity/</id>
@@ -462,29 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>Set up an AI virtual assistant that reads the emails you saved overnight and writes a morning brief and three draft replies. Sample files included.</summary>
-  </entry>
-  <entry>
-    <title>How to Automate Newsletter Drafts With Two AI Agents</title>
-    <link href="https://munderdiffl.in/blog/automate-newsletter/" />
-    <id>https://munderdiffl.in/blog/automate-newsletter/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Automate newsletter drafts: save links in a folder all week, one AI agent drafts the issue on Thursday, a second checks it, and you edit and send it.</summary>
-  </entry>
-  <entry>
-    <title>Best AI Agent: How to Pick One for Your Own Weekly Jobs</title>
-    <link href="https://munderdiffl.in/blog/best-ai-agent/" />
-    <id>https://munderdiffl.in/blog/best-ai-agent/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>The best AI agent depends on the jobs you repeat. Turn five weekly jobs into a pick sheet with two agents, then see what a person checks.</summary>
-  </entry>
-  <entry>
-    <title>How to blur a photo background on Windows with Microsoft Photos</title>
-    <link href="https://munderdiffl.in/blog/blur-photo-background-windows/" />
-    <id>https://munderdiffl.in/blog/blur-photo-background-windows/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Microsoft Photos on Windows can blur the background of a photo on your own PC. The steps, the fix for a bad edge, and Microsoft&#39;s limits.</summary>
   </entry>
 </feed>

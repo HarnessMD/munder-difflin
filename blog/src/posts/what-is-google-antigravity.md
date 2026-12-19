@@ -99,4 +99,6 @@ Yes, in an app that runs several agent CLIs side by side. [Munder Difflin](https
 
 For a writing example, [connect Meta Muse to an Antigravity agent](/blog/connect-meta-muse-to-antigravity/) and turn a change in opening hours into a notice.
 
+To send a page review from chat, [connect Grok Bot to Antigravity](/blog/connect-grok-bot-to-antigravity/).
+
 <link rel="stylesheet" href="/blog/assets/media/what-is-google-antigravity/motion.css"><script defer src="/blog/assets/media/what-is-google-antigravity/motion.js"></script>

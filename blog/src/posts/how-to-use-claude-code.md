@@ -141,6 +141,8 @@ The fuller list is in [Claude Code best practices](/blog/claude-code-best-practi
 
 Once the basics feel boring, pick one:
 
+To ask for a separate failing test from chat, [connect Grok Bot to Claude Code](/blog/connect-grok-bot-to-claude-code/).
+
 * [Hooks](/blog/claude-code-hooks-explained/), for scripts that must run every time.
 * [Adding an MCP server](/blog/how-to-add-an-mcp-server-to-claude-code/), to connect outside tools.
 * [Subagents](/blog/claude-code-subagents-vs-multi-agent-harness/), to keep research out of your main context.
