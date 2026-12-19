@@ -20,7 +20,7 @@ const LEGACY_IDLE_TOAST_TYPES: ReadonlySet<string> = new Set([
 
 /** Whole words only: "approved" or "confirmed" in an idle report must not open
  *  an ask, because nothing closes one on an idle agent. */
-const HITL_MESSAGE_MARKERS = /\b(?:permissions?|approve|approval|confirm|confirmation|needs your)\b/;
+const HITL_MESSAGE_MARKERS = /\b(?:permissions?|approve|approvals?|confirm|confirmations?|needs your)\b/;
 
 function normalizeString(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
