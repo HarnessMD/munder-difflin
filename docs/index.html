@@ -1643,10 +1643,10 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 <div class="sheet2" id="sendSheet" role="dialog" aria-modal="true" aria-labelledby="sendT">
   <div class="in">
     <h4 id="sendT">Send it to your computer</h4>
-    <p>Open this link on your Mac, Windows or Linux computer to download.</p>
+    <p>It runs on your Mac, Windows or Linux computer. Create your account now, then download it there.</p>
     <div class="rows">
-      <a class="btn btn-acc" id="mailMe" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload">Email the link to myself</a>
-      <button class="btn btn-line" id="copyLink">Copy the link</button>
+      <a class="btn btn-acc" id="signUp" href="https://harnessmd.com/signup">Create an account</a>
+      <button class="btn btn-line" id="copyLink">Copy the download link</button>
       <button class="btn btn-line" id="sendClose">Not now</button>
     </div>
   </div>
@@ -1766,6 +1766,7 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
         if (el.closest('.mddl-note')) return 'install_note';
         if (el.closest('#top')) return 'hero';
         if (el.closest('#buddy')) return 'stapler';
+        if (el.closest('#sendSheet')) return 'send_sheet';
         if (el.closest('footer')) return 'footer';
         var sec = el.closest('section[id]');
         return sec ? sec.id : 'other';
@@ -1785,6 +1786,8 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
           if (where === 'pricing') ph('plan_clicked', { plan: 'free', action: 'download' });
         } else if (host === 'harnessmd.com' && path.indexOf('/signin') === 0) {
           ph('signin_clicked', { button: where });
+        } else if (host === 'harnessmd.com' && path.indexOf('/signup') === 0) {
+          ph('signup_clicked', { button: where });
         } else if (host === 'harnessmd.com' && path.indexOf('/pro') === 0) {
           ph('plan_clicked', { plan: 'pro', action: 'checkout', button: where });
         } else if (path.indexOf('/pricing') === 0) {
