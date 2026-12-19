@@ -116,9 +116,9 @@ test('content direction in components is gated, never content-sniffed', () => {
   // a block of an ENGLISH user's UI the moment an agent writes a line of
   // Arabic into it. Every site has to be behind the language gate.
   const files = [
-    'components/AddAgentModal', 'components/AgentStrip', 'components/AskMeTab',
-    'components/CommandCenterPanel', 'components/FullscreenTerminal',
-    'components/MemoryPanel', 'components/MessageQueueComposer',
+    'components/AddAgentModal', 'components/AgentStrip', 'components/AskChoices',
+    'components/AskMeTab', 'components/CommandCenterPanel',
+    'components/FullscreenTerminal', 'components/HistoryView', 'components/MemoryPanel', 'components/MessageQueueComposer',
     'components/TasksKanban', 'components/ThreadsPanel',
     'components/triggers/ContextSection', 'components/triggers/SchedulesSection',
     'components/triggers/TriggerHistoryTab'
@@ -136,7 +136,7 @@ test('content direction in components is gated, never content-sniffed', () => {
     }
     gated += g.length;
   }
-  assert.ok(gated >= 17, `expected the PR's dir sites to be carried over, found ${gated}`);
+  assert.ok(gated >= 22, `expected every gated dir site to be carried over, found ${gated}`);
 });
 
 test('the markdown auto-direction plugin only runs for an RTL language', () => {
@@ -211,7 +211,15 @@ test('no Arabic string is left as its English source', () => {
     'addAgent.projectPlaceholder',           // /path/to/your/project — a filesystem path
     'onboarding.home.placeholder',           // /path/to/HarnessAgents — same
     'mcpDefaults.toggleNote',                // "{{id}}: {{state}}" — pure interpolation
-    'webhooksSection.summary'                // "{{count}} · {{state}}" — same
+    'webhooksSection.summary',               // "{{count}} · {{state}}" — same
+    'pro.limits.resetShortOn',               // "{{day}} {{time}}" — same
+    'avatars.picker.cast',                   // "Munder Difflin", the product name
+    // GitHub, Linear and Telegram: product names.
+    ...['github', 'linear', 'telegram'].flatMap((app) => [
+      `settings.conn.inbound.form.typeChoice.${app}`,
+      `settings.integ.sourceName.${app}`,
+      `settings.integ.${app}.title`
+    ])
   ]);
   const e = pathsOf(en), a = pathsOf(ar);
   const untranslated = [];
@@ -229,7 +237,9 @@ test('every interpolation variable survives translation', () => {
   // `{{godName}}` mistyped is a literal "{{godname}}" on screen, and i18next
   // will not warn. This is the highest-frequency way a locale file breaks.
   const e = pathsOf(en), a = pathsOf(ar), z = pathsOf(zh);
-  const vars = (s) => [...String(s).matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1]).sort().join(',');
+  // By name, not by count: a translation may say "it" where English names the
+  // app a second time.
+  const vars = (s) => [...new Set([...String(s).matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1]))].sort().join(',');
   const bad = [];
   for (const [k, v] of e) {
     if (vars(v) !== vars(a.get(k))) bad.push(`ar ${k}: [${vars(v)}] -> [${vars(a.get(k))}]`);
@@ -240,17 +250,13 @@ test('every interpolation variable survives translation', () => {
   assert.notEqual(vars('a {{x}}'), vars('a'));
 });
 
-test('inline markup and array shapes are preserved', () => {
-  // Several onboarding strings carry <strong>; the office flavour lines are
-  // arrays indexed by the scene, so a short array is an out-of-range read.
+test('inline markup is preserved', () => {
+  // Several onboarding strings carry <strong>. A list that changed length is
+  // caught by the key tree test above: its entries are keys there.
   const e = pathsOf(en), a = pathsOf(ar);
   const tags = (s) => [...String(s).matchAll(/<\/?([a-z]+)>/g)].map((m) => m[1]).sort().join(',');
   for (const [k, v] of e) {
     assert.equal(tags(a.get(k)), tags(v), `markup changed in ${k}`);
-  }
-  const count = (o, p) => p.split('.').reduce((n, s) => n?.[s], o);
-  for (const p of ['office.errand.smoke', 'office.suckUp', 'office.gossip', 'office.cheer']) {
-    assert.equal(count(ar, p).length, count(en, p).length, `${p} changed length`);
   }
 });
 

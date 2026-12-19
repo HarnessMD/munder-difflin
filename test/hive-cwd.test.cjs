@@ -12,6 +12,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -25,7 +26,7 @@ function registryOf(home) {
 
 test('a "~/…" cwd is expanded before it reaches the registry', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
 
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: '~' });
@@ -38,7 +39,7 @@ test('a "~/…" cwd is expanded before it reaches the registry', async (t) => {
 
 test('an absolute cwd is unchanged', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
 
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: home });
@@ -50,7 +51,7 @@ test('an absolute cwd is unchanged', async (t) => {
 
 test('cwdValidity repairs a "~" left in an older registry', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
 
   // Entries written before the fix are still on disk; reading one must not

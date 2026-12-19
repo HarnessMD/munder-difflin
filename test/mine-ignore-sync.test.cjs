@@ -1,29 +1,30 @@
 'use strict';
 
 /**
- * The list of files kept out of an agent's mempalace/git index exists TWICE:
- * `src/main/hive.ts` writes it when an agent spawns, `src/main/memory.ts` writes
- * it on every mine cycle — and only the latter reaches agents that are not
- * currently running. Both carry a "MUST STAY IN SYNC" comment, which is exactly
- * the kind of invariant that drifts silently: adding a line to one file alone
- * has no visible symptom until a repo bloats again (PR #128: 7.5GB of .git from
- * versioned Codex transcripts). Pin it.
+ * The list of files kept out of an agent's mempalace/git index is written from
+ * two places: `src/main/hive.ts` when an agent spawns, `src/main/memory.ts` on
+ * every mine cycle, and only the latter reaches agents that are not running.
+ * They used to hold a copy each, which drifts silently: a line added to one
+ * alone has no visible symptom until a repo bloats again (PR #128: 7.5GB of
+ * .git from versioned Codex transcripts). There is one list now
+ * (`src/shared/hiveRepo.ts`). Pin that both use it and neither has its own.
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const loadTs = require('./load-ts.cjs');
 
-const read = (rel) => {
-  const src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
-  const m = src.match(/const MINE_IGNORE_LINES = (\[[^\]]*\]);/);
-  assert.ok(m, `MINE_IGNORE_LINES not found in ${rel}`);
-  return JSON.parse(m[1].replace(/'/g, '"'));
-};
+const { AGENT_IGNORE_LINES } = loadTs('src/shared/hiveRepo.ts');
 
-test('MINE_IGNORE_LINES is identical in hive.ts and memory.ts', () => {
-  const fromHive = read('src/main/hive.ts');
-  const fromMemory = read('src/main/memory.ts');
-  assert.deepEqual(fromMemory, fromHive);
-  assert.ok(fromHive.includes('.codex/'), 'Codex homes must stay out of the index');
+test('hive.ts and memory.ts write the one shared ignore list', () => {
+  for (const rel of ['src/main/hive.ts', 'src/main/memory.ts']) {
+    const src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
+    assert.match(src, /import \{[^}]*\bAGENT_IGNORE_LINES\b[^}]*\} from '\.\.\/shared\/hiveRepo'/, rel);
+    assert.match(src, /mergeIgnoreLines\(existing, AGENT_IGNORE_LINES\)/, rel);
+    assert.doesNotMatch(src, /MINE_IGNORE_LINES/, `${rel} must not keep a list of its own`);
+  }
+  for (const line of ['.codex/', 'inbox/', 'outbox/', '.broker']) {
+    assert.ok(AGENT_IGNORE_LINES.includes(line), `${line} must stay out of the index`);
+  }
 });

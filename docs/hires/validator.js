@@ -14,7 +14,10 @@ window.HireSpec = (function () {
   const SAFE_FLAG_NAMES = new Set(['--model', '--max-turns', '--output-format', '--verbose']);
   const BUNDLED_SKILL_IDS = new Set(['md-hive-sync', 'md-fetch-summarize', 'md-audit']);
   const MCP_SERVER_IDS = new Set([
-    'sequential-thinking', 'time', 'fetch', 'context7', 'filesystem', 'git',
+    'sequential-thinking', 'time', 'fetch', 'context7', 'terraform', 'filesystem', 'git',
+    'playwright', 'chrome-devtools', 'github', 'dbhub', 'mcp-toolbox-databases',
+    'brave-search', 'firecrawl',
+    // Retired ids. The app still reads an old hire that names one.
     'github-token', 'db', 'email-calendar', 'search-with-key'
   ]);
   // model flows onto the spawn command line — reject shell metacharacters

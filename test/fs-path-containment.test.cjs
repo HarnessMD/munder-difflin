@@ -184,6 +184,9 @@ test('the git diff read refuses a final component swapped for a symlink mid-call
   // hoping to win a race. The read must refuse what it is handed, not trust that
   // the earlier check still holds.
   const target = path.join(root, 'real.txt');
+  // The app starts git only in a folder it can place in a repository.
+  fs.mkdirSync(path.join(root, '.git'));
+  fs.writeFileSync(path.join(root, '.git', 'config'), '[core]\n\trepositoryformatversion = 0\n');
   const binDir = path.join(dir, 'bin');
   fs.mkdirSync(binDir);
   const shim = path.join(binDir, 'git');

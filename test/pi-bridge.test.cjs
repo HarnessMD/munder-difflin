@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 const { CircuitBreaker } = loadTs('src/main/breaker.ts');
@@ -14,8 +15,8 @@ const { CircuitBreaker } = loadTs('src/main/breaker.ts');
 async function installedPiBridge(t) {
   const hiveHome = fs.mkdtempSync(path.join(os.tmpdir(), 'md-pi-bridge-hive-'));
   const fakeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'md-pi-bridge-user-'));
-  t.after(() => fs.rmSync(hiveHome, { recursive: true, force: true }));
-  t.after(() => fs.rmSync(fakeHome, { recursive: true, force: true }));
+  t.after(() => removeHive(hiveHome));
+  t.after(() => removeHive(fakeHome));
 
   const realHome = process.env.HOME;
   const realProfile = process.env.USERPROFILE;
@@ -278,10 +279,16 @@ test('generated Pi bridge preserves tool identity and breaker semantics', async 
     for (const frame of bridge.frames) {
       breaker.recordToolUse('pi-bridge-test', frame.tool_name, frame.tool_input);
     }
-    const first = tick(breaker, 1_000_000);
-    const second = tick(breaker, 1_030_000);
+    // The breaker's own clock stamps each call, so the beats follow it.
+    const now = Date.now();
+    const first = tick(breaker, now);
+    // The same evidence read twice is not a second trip: an agent that stopped
+    // when it was steered is not constrained for it. One more call is.
+    assert.equal(tick(breaker, now + 30_000).state.level, 'steering');
+    breaker.recordToolUse('pi-bridge-test', bridge.frames[0].tool_name, bridge.frames[0].tool_input);
+    const second = tick(breaker, now + 60_000);
     assert.equal(first.state.level, 'steering');
     assert.equal(second.state.level, 'constrained');
-    assert.match(second.state.reason, /8× identical tool call \(bash\)/);
+    assert.match(second.state.reason, /9× identical tool call \(bash\)/);
   });
 });

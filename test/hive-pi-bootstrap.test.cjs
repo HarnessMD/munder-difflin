@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -15,7 +16,7 @@ function tmpHome() {
 
 test('Pi fresh spawn receives exactly one positional hive bootstrap', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
 
   const hive = new HiveManager(() => home);
   const injection = await hive.ensureAgent({
@@ -31,13 +32,13 @@ test('Pi fresh spawn receives exactly one positional hive bootstrap', async (t) 
   const [prompt] = injection.args;
   assert.match(prompt, /^You are "Toby" \(toby-pi-test\),/);
   assert.match(prompt, /HIVE PROTOCOL/);
-  assert.ok(prompt.includes(path.join(home, 'hive', 'agents', 'toby-pi-test', 'inbox')));
+  assert.ok(prompt.includes(path.join(home, 'hive', 'agents', 'toby-pi-test', 'outbox')));
   assert.ok(prompt.split('\n').length > 5, 'the multiline bootstrap must not be split into argv tokens');
 });
 
 test('Pi bridge setup failure does not suppress its positional bootstrap', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
 
   const hive = new HiveManager(() => home);
   const errors = [];

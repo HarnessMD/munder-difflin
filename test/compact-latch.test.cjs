@@ -22,6 +22,8 @@ const loadTs = require('./load-ts.cjs');
 // latch depends on run for real here.
 const { canDeliverToAgent, deliverWithAcknowledgement } = loadTs('src/renderer/src/hooks/queueDelivery.ts');
 
+const { decideContextTrigger } = loadTs('src/shared/contextTriggerDecide.ts');
+
 const QUIESCE = 30_000;
 
 // ── (a) the gate that decides "undeliverable" ────────────────────────────────
@@ -75,12 +77,21 @@ const hive = fs.readFileSync(
 );
 
 test('(a) fire() refuses an undeliverable agent BEFORE it enqueues', () => {
-  assert.match(hive, /if \(!canDeliverToAgent\(a\.status, ptyQuietMs\(a\.ptyId, now\), QUIESCE_IDLE_MS\)\) continue;/);
-  // the gate must sit ahead of the enqueue, not after it
-  const gate = hive.indexOf("Gate #109-2");
-  const enqueue = hive.indexOf('enqueueMessage', gate);
-  assert.ok(gate > 0, 'the compaction-trigger gate is still there');
-  assert.ok(enqueue > gate, 'the gate runs before the enqueue it protects');
+  // The decision is a pure function now, so it is run, not read: an agent in
+  // the middle of a turn gets no send, the same agent at rest gets one.
+  const decide = (status) => decideContextTrigger({
+    action: 'compact', only: 'a1', asked: true,
+    rule: { enabled: true, tokens: 1, message: '' },
+    agents: [{ id: 'a1', ptyId: 'p1', status, command: 'claude', provider: 'claude', contextTokens: 150_000 }],
+    quietMs: () => 60_000, quiesceMs: QUIESCE, questionOpen: () => false,
+    queued: () => [], lastCompactUsed: {}
+  });
+  assert.equal(decide('running').length, 0, 'a working agent is refused');
+  assert.equal(decide('idle').length, 1, 'the same agent at rest is sent to');
+  // And the window enqueues only what that decision returned.
+  const at = hive.indexOf('const sends = decideContextTrigger({');
+  const enqueue = hive.indexOf('enqueueMessage(s.agentId', at);
+  assert.ok(at > 0 && enqueue > at, 'the gate runs before the enqueue it protects');
 });
 
 test('(b) the latch is written ONLY on a delivery that happened', () => {
