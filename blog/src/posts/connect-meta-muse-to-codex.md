@@ -64,7 +64,7 @@ Now change the shipment ID to 7. If leading zeroes matter in your system, you sh
 
 ## Where did the answer go?
 
-Check the board for Lee’s task. If it’s missing, review the approval choices in Muse Settings and your office Inbox. Muse asks for approval before many important actions by default but doesn’t review custom connectors. The office relay can read searches and results in passing.
+Check the board for Lee’s task. If it’s missing, review the approval choices in Muse Settings and your office Inbox. Muse asks for approval before many important actions by default. Meta doesn’t review custom connectors. The office relay can read searches and results in passing.
 
 <figure class="mg" data-scene="counts"><img src="/blog/assets/media/connect-meta-muse-to-codex/counts.png" width="1600" height="800" loading="lazy" decoding="async" alt="A sample report counts one missing order, one repeated order ID and zero blank IDs."><figcaption>Ask for separate counts so a duplicate can’t cancel out a missing shipment.</figcaption></figure>
 
