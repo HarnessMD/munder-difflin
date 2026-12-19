@@ -14,7 +14,7 @@ import {
   compactionCommandForProvider,
   isCompactionCommand,
   remoteControlCommandForProvider,
-  promptOnScreen,
+  firstRunDialogOnScreen,
   promptTail,
   tailMatches,
   wakeOptionsFor,
@@ -39,6 +39,7 @@ import { acquireTerminal, resetTerminal, isTerminalAutomationSafe, terminalAutom
 import { TURN_END_READING_MS, compactAwaited, decideContextTrigger } from '../../../shared/contextTriggerDecide';
 import { canDeliverToAgent, canSendNowMidTurn, deliverWithAcknowledgement, promptSeenSince, STUCK_MAX_AUTO_PRESSES, checkPrecondition, FORCE_COMPACT_CARRY_ON, forceCompactDue, statusAfterDelivery, statusWhenBreakerClears, stuckHeadAction, stuckHeadsReleasedBy } from './queueDelivery';
 import { forgetExitedTerminals } from '../../../shared/openQuestion';
+import { statusOnPromptAnswered, statusOnPromptWaiting } from './promptWaitingStatus';
 import { openQuestions } from '@/store/openQuestions';
 import { OFFICE_CAST, DEFAULT_CHARACTER } from '@/scene/office/castRoster';
 import { terminalWorkOrderPrompt } from '../../../shared/terminalWorkOrder';
@@ -825,25 +826,49 @@ export function useHive(config: HarnessConfig | null): void {
     });
   }, []);
 
-  // A temp's terminal shows a prompt that waits for a person, in place of its input box (main onPromptWaiting):
-  // it needs you, and the app does not answer it. Once its screen no longer shows the prompt, it is idle again,
-  // which lets the queue type the brief that waited.
+  // A temp's terminal shows a first run dialog that waits for a person, in place of its input box (main
+  // onPromptWaiting): it needs you, and the app does not answer it. Once the dialog has left its screen (read here
+  // every 2 s, or told by main's own screen read), it shows what it showed before, which lets the queue type the
+  // brief that waited. A status its hooks set meanwhile stays (promptWaitingStatus.ts). A window that loads after
+  // the notice asks main which temps wait (PR 1068 review, findings 1 and 3).
   useEffect(() => {
-    const watching = new Map<string, number>();
-    const off = window.cth.onPromptWaiting?.(({ agentId }) => {
+    const watching = new Map<string, { iv: number; marked: boolean; before?: Partial<Agent> }>();
+    const end = (agentId: string): void => {
+      const w = watching.get(agentId);
+      if (!w) return;
+      window.clearInterval(w.iv);
+      watching.delete(agentId);
+      const a = useStore.getState().agents.find((x) => x.id === agentId);
+      const back = a ? statusOnPromptAnswered(a, w.before) : null;
+      if (back) useStore.getState().updateAgent(agentId, back);
+    };
+    const mark = (agentId: string): void => {
+      const w = watching.get(agentId);
+      const a = useStore.getState().agents.find((x) => x.id === agentId);
+      if (!w || w.marked || !a) return;
+      w.marked = true;
+      const next = statusOnPromptWaiting(a);
+      if (!next) return;
+      w.before = next.before;
+      useStore.getState().updateAgent(agentId, next.patch);
+    };
+    const arm = (agentId: string): void => {
       if (!agentId || watching.has(agentId)) return;
-      useStore.getState().updateAgent(agentId, { status: 'blocked', action: 'waiting for you: answer the question in its terminal', carrying: undefined });
-      watching.set(agentId, window.setInterval(() => {
-        const a = useStore.getState().agents.find((x) => x.id === agentId);
-        const lines = a?.ptyId ? terminalScreenLines(a.ptyId) : null;
-        if (a && !lines) return;
-        if (lines && promptOnScreen(lines)) return;
-        window.clearInterval(watching.get(agentId));
-        watching.delete(agentId);
-        if (a?.status === 'blocked') useStore.getState().updateAgent(agentId, { status: 'idle', action: 'awaiting' });
-      }, PROMPT_WAITING_POLL_MS));
-    });
-    return () => { off?.(); for (const iv of watching.values()) window.clearInterval(iv); };
+      watching.set(agentId, {
+        marked: false,
+        iv: window.setInterval(() => {
+          mark(agentId);
+          const a = useStore.getState().agents.find((x) => x.id === agentId);
+          const lines = a?.ptyId ? terminalScreenLines(a.ptyId) : null;
+          if (!a || !lines || firstRunDialogOnScreen(lines)) return;
+          end(agentId);
+        }, PROMPT_WAITING_POLL_MS)
+      });
+      mark(agentId);
+    };
+    const off = window.cth.onPromptWaiting?.(({ agentId, waiting }) => { if (waiting === false) end(agentId); else arm(agentId); });
+    void window.cth.promptWaitingNow?.().then((ids) => { for (const id of ids ?? []) arm(id); }).catch(() => undefined);
+    return () => { off?.(); for (const w of watching.values()) window.clearInterval(w.iv); };
   }, []);
 
   // The CLI would not reopen this agent's session, so main started it

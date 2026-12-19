@@ -47,7 +47,7 @@ import { findCodexHomeForSession } from '../core/codexHome';
 import { fanOutHookSink } from './hookSink';
 import { chooseHookTransport, claudeVersionOnce, httpHookAllowlistReason, type HookTransport } from './hookTransport';
 import { removeTreeFully } from './removeTree';
-import { PtySubmitter, TerminalProbes, nextNudgeAction, type NudgeState, type SubmitSource } from './ptySubmit';
+import { PtySubmitter, TerminalProbes, nextNudgeAction, promptWaitExempts, type NudgeState, type SubmitSource } from './ptySubmit';
 import { initialWindowVisibility, nextWindowVisibility, windowHidden, type WindowVisibility, type WindowVisibilityEvent } from './windowVisibility';
 import { acquireFloorAtBoot, openFloorPicker, registerFloorIpc, setFloorSpawner, type FloorGateDeps } from './floorGate';
 import { parseFloorArgs, floorDataDirFor, floorSpawnPlan, floorSpawnEnv, seedFloorConfig } from './floorArgs';
@@ -1450,7 +1450,15 @@ const worktreeFinalizing = new Map<string, Promise<unknown>>();
 function onPromptWaiting(ptyId: string, waiting: boolean): void {
   const rec = liveWorkers.get(ptyId);
   if (!rec || rec.releasing) return;
-  if (!waiting) { rec.waitingForPersonSince = undefined; return; }
+  if (!waiting) {
+    if (rec.waitingForPersonSince === undefined) return;
+    rec.waitingForPersonSince = undefined;
+    // The window puts the temp back as it was (useHive onPromptWaiting); its own 2 s screen read is the fallback.
+    for (const wc of allLiveWebContents()) {
+      try { wc.send('hive:promptWaiting', { agentId: rec.workerId, waiting: false }); } catch { /* window gone */ }
+    }
+    return;
+  }
   if (rec.waitingForPersonSince !== undefined) return;
   rec.waitingForPersonSince = Date.now();
   const who = rec.name ? `${rec.name} (${rec.workerId})` : rec.workerId;
@@ -1466,12 +1474,20 @@ function onPromptWaiting(ptyId: string, waiting: boolean): void {
     catch { /* unsupported platform */ }
   }
   for (const wc of allLiveWebContents()) {
-    try { wc.send('hive:promptWaiting', { agentId: rec.workerId }); } catch { /* window gone */ }
+    try { wc.send('hive:promptWaiting', { agentId: rec.workerId, waiting: true }); } catch { /* window gone */ }
   }
 }
+/** The temps told as waiting for a person now, for a window that loads after the notice (PR 1068 review, finding 3). */
+function promptWaitingNow(): string[] {
+  const now = Date.now();
+  return [...liveWorkers.values()].filter((r) => !r.releasing && promptWaitExempts(r.waitingForPersonSince, now)).map((r) => r.workerId);
+}
+/** Temps whose screen main is reading now for the input box to be back (ptySubmitter.recheckAsking). */
+const promptRechecking = new Set<string>();
 
 function teardownPty(id: string, reason: TeardownReason): void {
   loginWatcher.forget(id); ptyOwners.delete(id); // I2 part 2: nothing to read from a dead pty
+  try { ptySubmitter.forget(id); } catch { /* submitter not built yet */ }
   // Ephemeral-worker flag, read BEFORE the cleanup below deletes the entry. All
   // worker deaths (done-release, idle/token reap, manual stop, crash) funnel
   // through here, so this is the one place their floor card gets archived
@@ -5043,6 +5059,7 @@ ipcMain.handle('pty:submit', async (_evt, req: unknown) => {
 });
 /** The cross on a queued row: a send main already has for it is never typed or pressed from now on
  *  (PtySubmitter.withdraw). Takes the queued message's id only. */
+ipcMain.handle('hive:promptWaitingNow', () => promptWaitingNow());
 ipcMain.handle('pty:withdraw', (_evt, ref: unknown) => (typeof ref === 'string' && ref ? ptySubmitter.withdraw(ref) : false));
 
 // ─── IPC: analytics (the ONE renderer-facing seam) ──────────────────────────
@@ -7604,8 +7621,15 @@ async function ephemeralWorkerTick(): Promise<void> {
       }
       const idleMs = ptyManager.idleFor(workerId);
       if (idleMs === undefined) continue; // PTY already gone; teardownPty cleans up
-      // A prompt waiting for a person is no stall (onPromptWaiting): it stays until they answer.
-      if (idleMs > idleTimeoutMs && rec.waitingForPersonSince === undefined) {
+      // A prompt waiting for a person is no stall (onPromptWaiting): it stays until they answer, up to
+      // PROMPT_WAIT_EXEMPT_MAX_MS. Main reads its screen itself, so the wait ends with no send pending.
+      if (rec.waitingForPersonSince !== undefined && !promptRechecking.has(workerId)) {
+        promptRechecking.add(workerId);
+        void ptySubmitter.recheckAsking(workerId)
+          .then((still) => { if (!still) onPromptWaiting(workerId, false); }, () => undefined)
+          .finally(() => promptRechecking.delete(workerId));
+      }
+      if (idleMs > idleTimeoutMs && !promptWaitExempts(rec.waitingForPersonSince, Date.now())) {
         rec.releasing = true;
         rec.result = 'idle';
         console.warn(`[worker] reaping idle ${workerId} (${Math.round(idleMs / 60000)}min idle)`);
