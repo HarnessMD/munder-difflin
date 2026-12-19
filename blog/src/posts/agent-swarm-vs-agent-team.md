@@ -3,7 +3,7 @@ title: "Agent Swarm or Agent Team? An Answer to Elad Gil's AI 10X in 2027"
 seoTitle: "Agent Swarm vs Agent Team: A Reply to AI 10X in 2027"
 description: "Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes."
 date: 2026-12-20
-checked: 2026-12-20
+checked: 2026-12-19
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -56,9 +56,9 @@ He says he left parts of the essay sparse and had planned many charts. So we dre
 
 <div class="mg-scrolly">
 
-<figure class="mg" data-scene="gaps"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gaps.png" width="1600" height="900" loading="lazy" decoding="async" alt="Animation. A blue capability curve bends sharply upward past two straight lines, what we hear and what we use. Then the understanding gap and the deployment gap between them fill with yellow. On wide screens scrolling draws it."><figcaption>Gil's idea with illustrative curves: capability grows exponentially, while talk and use grow in a straight line.</figcaption></figure>
+<figure class="mg" data-scene="gaps"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gaps.png" width="1600" height="900" loading="lazy" decoding="async" alt="Animation. A blue capability curve bends sharply upward past two straight lines, what we hear and what we use. Then the understanding gap and the deployment gap between them fill with yellow. On wide screens scrolling draws it."><figcaption>Gil's chart, redrawn with illustrative curves: capability grows exponentially, while talk and use grow in a straight line.</figcaption></figure>
 
-Early on, the curve sits below the talk: demos promise more than the tools do. That reading of the early years is ours, not Gil's.
+Early on, the curve sits below the talk, as it does in Gil's chart. Our reading: demos promised more than the tools could do.
 
 Then the curve crosses. Now the tools can do more than most people have heard, and the gap grows every month.
 
@@ -76,7 +76,7 @@ Gil adds a lag between groups. He estimates that the labs are about 6 months ahe
 
 **Gil's three groups: people who chat with AI, people who build their work around it, and the few at frontier labs.** In his telling, the 99% use ChatGPT or Claude and talk about how it helped. The 1% go AI native and take up new tools fast. The 0.0001% work at the top labs with early access to new models.
 
-He presents this as where the next two years are heading: the 99% live a year or two in the past, the 1% in today, the 0.0001% in the future. He also expects the 99% and the 1% to merge into one group in perhaps two to five years. That is a reason to start now.
+He expects this split to shape the next two years. He also says the groups already live in different times: the 99% a year or two in the past, the 1% in today, the 0.0001% in the future. He also expects the 99% and the 1% to merge into one group in perhaps two to five years. That is a reason to start now.
 
 <figure class="mg" data-scene="powers"><img src="/blog/assets/media/agent-swarm-vs-agent-team/powers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A grid of 100 blue seats has one yellow seat, labelled 1 works AI native. Tapping zooms out to 10,000 people, then to a million, where a lilac ring marks one seat at a frontier lab."><figcaption>Gil's proportions, not survey data: 1 in 100 works AI native and 1 in a million has early access at a frontier lab.</figcaption></figure>
 
@@ -98,7 +98,7 @@ A chat window beside each employee is the motor bolted onto the old shaft. The b
 
 Gil expects swarms to become the default, citing OpenAI running about 10,000 agents in parallel on a Navier-Stokes problem. He also dislikes the word. A swarm, he writes, "sounds like a threatening buzzing aggressive group of hornets you cannot control". He suggests teams, departments or collaborators, and jokes about "Agentic friends".
 
-We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add roles, a lead and someone who signs off.
+We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add lasting roles, shared memory and someone who answers for the result.
 
 <figure class="mg" data-scene="swarm"><img src="/blog/assets/media/agent-swarm-vs-agent-team/swarm.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Swarm and Team buttons. As a loose swarm, twelve grey agents wander and one task is done twice. As a team, they line up under a yellow lead, cards cross a shared board, and a person approves."><figcaption>The same twelve agents as a loose swarm, with no coordinator, and as a team with a lead and a person who approves.</figcaption></figure>
 
@@ -116,7 +116,7 @@ Our [office has fourteen agents, each with one job](/blog/ai-agent-use-cases-our
 * **Temps.** A short lived agent for one job. It reports done and leaves; lasting agents keep their memory.
 * **People across offices.** With [Munder Difflin Teams](/blog/munder-difflin-teams/), a paid plan, teammates' agents can message each other's offices and pass work.
 
-One job from that October write up, start to finish: a schedule woke Jim, our growth agent, at 09:30. He read the daily report from AgentG, our research scout, wrote a page for this blog with help from his own fact checking helpers, and opened a pull request. At the time, a person merged it.
+One routine from that October write up, start to finish: a schedule wakes Jim, our growth agent, at 09:30. He reads the daily report from AgentG, our research scout, writes a page for this blog with help from his own fact checking helpers, and opens a pull request. When we wrote that, a person merged it.
 
 <figure class="mg" data-scene="department"><img src="/blog/assets/media/agent-swarm-vs-agent-team/department.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with three goal buttons. A lead sets up seats for the chosen goal. A work card moves seat to seat, a temp leaves after one job, the reviewer sends it back once, and a person approves."><figcaption>A department for one goal, where a temp does one job and a person approves before anything ships.</figcaption></figure>
 

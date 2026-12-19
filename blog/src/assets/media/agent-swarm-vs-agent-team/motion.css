@@ -21,6 +21,7 @@
 .mg-scrolly.is-live figure.mg {
   position: sticky; top: var(--navh, 64px); z-index: 2;
   margin: 28px auto 0; padding: 10px 0 8px; background: #fff;
+  box-shadow: -2px 0 0 #fff, 2px 0 0 #fff;
 }
 /* the caption scrolls with the text instead of taking reading room from the pinned part */
 .mg-scrolly.is-live figure.mg figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -785,7 +785,7 @@
   ];
   const WHY = [null, "Spend: money leaves the building.", "Delete: it cannot be undone.", "Send outside: it speaks for you."];
   SC.gate = {
-    dur: 15, still: 13.4, wide: [800, 600], tall: [600, 880],
+    dur: 15, still: 13.4, wide: [800, 600], tall: [600, 892],
     build(svg, api, L) {
       const T = L.tall;
       let picked = -1;
