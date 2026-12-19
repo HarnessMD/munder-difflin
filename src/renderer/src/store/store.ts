@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { addLoginMessage, withoutLoginMessages, type LoginStep } from '@shared/loginQueue';
 import type { AccentColorName } from '@/design/tokens';
 import type { OfficeCharacterName } from '@/scene/office/castRoster';
 import type { CustomAvatar } from '@shared/avatars';
@@ -154,6 +155,8 @@ export interface QueuedMessage {
    *  ONLY the pause gate in the drain loop — idle/draft/picker safety still hold,
    *  so it delivers the moment the terminal is actually free. */
   manual?: boolean;
+  /** A step of a sign in that expired mid session (shared/loginQueue.ts). Not kept across a restart. */
+  login?: LoginStep;
   /** "Send now" on a queued row (founder, 25 Sep 2026): type it into the
    *  agent's CLI at once, mid-turn included, when the CLI takes input mid-turn
    *  (queueDelivery.canSendNowMidTurn); otherwise it is `manual` at the front. */
@@ -386,7 +389,7 @@ interface State {
   /** Park a message for an agent. Returns nothing; the flush loop delivers it.
    *  `meta.instruction`, when set, is what gets typed into the PTY instead of
    *  `text` (UI/card surfaces still show `text`). */
-    enqueueMessage: (agentId: string, text: string, meta?: { slack?: { channel: string; thread_ts: string }; instruction?: string; precondition?: QueuedMessage['precondition']; compactUsed?: number; switchClear?: boolean; fromHuman?: boolean; person?: boolean; front?: boolean }) => void;
+    enqueueMessage: (agentId: string, text: string, meta?: { slack?: { channel: string; thread_ts: string }; instruction?: string; precondition?: QueuedMessage['precondition']; compactUsed?: number; switchClear?: boolean; fromHuman?: boolean; person?: boolean; front?: boolean; login?: LoginStep }) => void;
   /** Record something the person sent outside the queue (a steer, which reaches
    *  the agent on its next turn and is never parked), so the thread shows it
    *  beside everything else they sent. */
@@ -715,7 +718,8 @@ function persistQueues(queues: Record<string, QueuedMessage[]>): void {
     // next launch.
     const slim: Record<string, QueuedMessage[]> = {};
     for (const [id, q] of Object.entries(queues)) {
-      if (q.length) slim[id] = q.map(({ editing: _editing, stuck: _stuck, ...m }) => m);
+      const kept = withoutLoginMessages(q);
+      if (kept.length) slim[id] = kept.map(({ editing: _editing, stuck: _stuck, ...m }) => m);
     }
     window.localStorage.setItem(LS_QUEUES, JSON.stringify(slim));
     rosterMirror.queues = slim;
@@ -1159,12 +1163,15 @@ export const useStore = create<State>((set, get) => ({
         ...(meta?.instruction ? { instruction: meta.instruction } : {}),
         ...(meta?.precondition ? { precondition: meta.precondition } : {}),
         ...(meta?.compactUsed !== undefined ? { compactUsed: meta.compactUsed } : {}),
-        ...(meta?.switchClear ? { switchClear: true } : {})
+        ...(meta?.switchClear ? { switchClear: true } : {}),
+        // `manual`: the floor's pause does not hold the sign in that unblocks the agent.
+        ...(meta?.login ? { login: meta.login, manual: true } : {})
       };
       // `front` (Force compact, 19 Oct 2026) goes ahead of everything waiting,
       // except a head a person is editing or one already typed into the box.
       const at = meta?.front ? (queued[0]?.editing || queued[0]?.stuck ? 1 : 0) : queued.length;
-      const messageQueues = { ...s.messageQueues, [agentId]: [...queued.slice(0, at), msg, ...queued.slice(at)] };
+      const next = meta?.login ? addLoginMessage(queued, msg) : [...queued.slice(0, at), msg, ...queued.slice(at)];
+      const messageQueues = { ...s.messageQueues, [agentId]: next };
       persistQueues(messageQueues);
       // Show a queued wake immediately; the registry poll and spawn event settle it.
       const agents = s.agents.map((a) => a.id === agentId && a.sleeping ? { ...a, waking: true } : a);

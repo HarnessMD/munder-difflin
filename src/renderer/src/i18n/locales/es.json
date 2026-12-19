@@ -2393,6 +2393,7 @@
       "useTerminal": "Usar la terminal en su lugar",
       "refused": "No pasó nada: {{error}}.",
       "signedIn": "Sesión iniciada. El agente está en marcha.",
+      "expired": "La sesión del agente caducó. Inicia sesión de nuevo; seguirá donde se detuvo.",
       "copyLink": "Copiar enlace",
       "linkCopied": "Enlace copiado",
       "linkFromTerminal": "Este enlace vino de la terminal, no de la app. Ábrelo solo si lo conoces.",

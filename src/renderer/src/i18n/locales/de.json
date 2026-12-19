@@ -2393,6 +2393,7 @@
       "useTerminal": "Stattdessen das Terminal nutzen",
       "refused": "Nichts ist passiert: {{error}}.",
       "signedIn": "Angemeldet. Der Agent läuft.",
+      "expired": "Die Anmeldung des Agenten ist abgelaufen. Melde dich erneut an; er macht dort weiter, wo er aufgehört hat.",
       "copyLink": "Link kopieren",
       "linkCopied": "Link kopiert",
       "linkFromTerminal": "Dieser Link kam aus dem Terminal, nicht von der App. Öffne ihn nur, wenn du ihn kennst.",

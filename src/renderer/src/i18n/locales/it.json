@@ -2393,6 +2393,7 @@
       "useTerminal": "Usa invece il terminale",
       "refused": "Non è successo nulla: {{error}}.",
       "signedIn": "Accesso eseguito. L'agente è in esecuzione.",
+      "expired": "L'accesso dell'agente è scaduto. Accedi di nuovo; riprenderà da dove si era fermato.",
       "copyLink": "Copia link",
       "linkCopied": "Link copiato",
       "linkFromTerminal": "Questo link arriva dal terminale, non dall'app. Aprilo solo se lo conosci.",
