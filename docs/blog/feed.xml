@@ -4,9 +4,33 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-18T00:00:00.000Z</updated>
+  <updated>2026-12-19T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Antigravity</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-antigravity/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-antigravity/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to Google Antigravity through MCP, check event registrations on your computer and learn when to run Antigravity inside OpenClaw instead.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Claude Code</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-claude-code/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-claude-code/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to Claude Code through your office, send a policy review from chat, or choose Remote Control to continue a session you already have.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect OpenClaw (Clawdbot) to Codex</title>
+    <link href="https://munderdiffl.in/blog/connect-openclaw-to-codex/" />
+    <id>https://munderdiffl.in/blog/connect-openclaw-to-codex/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Connect OpenClaw to a Codex agent on your computer. Set both approvals, check the MCP server and ask for a failing test you can reproduce locally.</summary>
+  </entry>
   <entry>
     <title>Agent Tools Today: Claude Quick Write, 18 Dec 2026</title>
     <link href="https://munderdiffl.in/blog/agent-tools-today/" />
@@ -462,29 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
     <summary>Microsoft Photos on Windows can blur the background of a photo on your own PC. The steps, the fix for a bad edge, and Microsoft&#39;s limits.</summary>
-  </entry>
-  <entry>
-    <title>How to copy text from a photo on iPhone with Live Text</title>
-    <link href="https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/" />
-    <id>https://munderdiffl.in/blog/live-text-iphone-copy-text-from-photo/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="AI tools" />
-    <summary>Live Text on iPhone turns the words in a photo into text you can copy and paste. The steps, the setting that turns it on, and Apple&#39;s limits.</summary>
-  </entry>
-  <entry>
-    <title>LM Studio vs Ollama: Which to Install, and the First Commands</title>
-    <link href="https://munderdiffl.in/blog/lm-studio-vs-ollama/" />
-    <id>https://munderdiffl.in/blog/lm-studio-vs-ollama/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>LM Studio vs Ollama from their own docs: interface, model formats, server port, free terms and platforms, then two agents write a decision note for your laptop.</summary>
-  </entry>
-  <entry>
-    <title>Local LLM: Run a Two Agent Research Team on Your Own Computer</title>
-    <link href="https://munderdiffl.in/blog/local-llm-agent-team/" />
-    <id>https://munderdiffl.in/blog/local-llm-agent-team/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Run a local LLM with Ollama and gpt-oss:20b, then point two Munder Difflin agents at it to turn three saved notes into a sourced one page brief.</summary>
   </entry>
 </feed>
