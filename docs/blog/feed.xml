@@ -16,6 +16,14 @@
     <summary>Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.</summary>
   </entry>
   <entry>
+    <title>Rethinking Claude Code Best Practices, Explained (and Set Up in Munder Difflin)</title>
+    <link href="https://munderdiffl.in/blog/rethinking-claude-code-best-practices/" />
+    <id>https://munderdiffl.in/blog/rethinking-claude-code-best-practices/</id>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <updated>2026-12-20T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Anthropic&#39;s new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.</summary>
+  </entry>
+  <entry>
     <title>How to Connect Grok Bot to Antigravity</title>
     <link href="https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/" />
     <id>https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI for small business, taught with one weekly task: turn a client email thread into a quote, a follow up email and a dated to do list.</summary>
-  </entry>
-  <entry>
-    <title>AI for Social Media: Plan Two Weeks of Posts With Two Agents</title>
-    <link href="https://munderdiffl.in/blog/ai-for-social-media/" />
-    <id>https://munderdiffl.in/blog/ai-for-social-media/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
   </entry>
 </feed>
