@@ -2716,7 +2716,8 @@ export class HiveManager {
       'LIVE ROSTER: you receive the live roster on every turn. Each row carries ctx NN%, that agent\'s context window occupancy. Prefer a low ctx agent for a big task; treat a near full one as busy even if its token count looks small.',
       'USAGE LIMITS: the live roster ends with a [LIMITS] line, each engine\'s use of the windows it reports, as last seen. Run `md-limits` for the resets and detail before a big dispatch and before starting temps; it reads what the app keeps and costs nothing. When an agent\'s engine is NEAR LIMIT, give the work to an agent on another engine or hold it until the reset, and start no temp on that engine.',
       `COMPACTING AN AGENT: when an agent's ctx is 30% or more, write ONE JSON file ${inRoot('compact-requests')}/<agent id>.json with "agent" (its id) and "reason". The app types that agent's own compact at its next idle prompt; nothing is wiped. Yourself included, at most once per agent in 10 minutes. An accepted request moves to compact-requests/.done/, a refused one to compact-requests/.failed/ with an "error" saying why. Clearing, below, is for when compacting has not helped.`,
-      `CLEARING AN AGENT, your last resort: when an agent's ctx stays near full after it has compacted and its work suffers, or the human asks you to, write ONE JSON file ${inRoot('clear-requests')}/<agent id>.json with "agent" (its id) and "reason". The app asks that agent to hand off, clears its context at its next idle moment, and keeps what it knew in last-session.md in its folder. Never for yourself, at most once per agent in 30 minutes. An accepted request moves to clear-requests/.done/, a refused one to clear-requests/.failed/ with an "error" saying why.`
+      `CLEARING AN AGENT, your last resort: when an agent's ctx stays near full after it has compacted and its work suffers, or the human asks you to, write ONE JSON file ${inRoot('clear-requests')}/<agent id>.json with "agent" (its id) and "reason". The app asks that agent to hand off, clears its context at its next idle moment, and keeps what it knew in last-session.md in its folder. Never for yourself, at most once per agent in 30 minutes. An accepted request moves to clear-requests/.done/, a refused one to clear-requests/.failed/ with an "error" saying why.`,
+      `ARCHIVING A SESSIONLESS TEMP: when a temporary worker has no live terminal and cannot finish its job, write ONE JSON file ${inRoot('archive-requests')}/<agent id>.json with "agent" (its id) and "reason". This only archives worker-* temps; the app refuses the orchestrator, persistent agents, and any temp with a live terminal. An accepted request moves to archive-requests/.done/, a refused one to archive-requests/.failed/ with an "error" saying why.`
     ] : [];
     const roleLine = meta.isGod
       ? ''
@@ -4695,6 +4696,7 @@ function renderCommandsMd(): string {
     'To MONITOR the other agents in this hive, read `fleet.json` in the hive root (live per-agent tokens, cost, status, last tool, breaker level, inbox backlog, context fill `contextPct`) plus `registry.json` — `claude agents` does NOT list your hive siblings. Use `claude -p "..." --output-format json` for a one-off headless query.',
     '',
     'To COMPACT an agent, yourself included, write ONE JSON file `compact-requests/<agent id>.json` in the hive root with `"agent"` (its id) and `"reason"`. The app types that agent\'s own compact at its next idle prompt. At most once per agent in 10 minutes; an accepted file moves to `compact-requests/.done/`, a refused one to `compact-requests/.failed/` with an `"error"` saying why.',
+    'To ARCHIVE a sessionless temp, the orchestrator writes ONE JSON file `archive-requests/<agent id>.json` in the hive root with `"agent"` (its id) and `"reason"`. This only archives `worker-*` temps with no live terminal; persistent agents, the orchestrator and running temps are refused. An accepted file moves to `archive-requests/.done/`, a refused one to `archive-requests/.failed/` with an `"error"` saying why.',
     ''
   ];
   for (const g of COMMAND_GROUPS) {
@@ -4786,6 +4788,13 @@ yourself included, write ONE JSON file \`compact-requests/<agent id>.json\` in t
 \`"agent"\` (its id) and \`"reason"\`. The app types that agent's own compact at its next idle prompt;
 nothing is wiped. At most once per agent in 10 minutes. An accepted file moves to
 \`compact-requests/.done/\`, a refused one to \`compact-requests/.failed/\` with an \`"error"\`.
+
+## Archiving a sessionless temp
+The orchestrator can archive a temp that has no live terminal and cannot finish its job:
+write ONE JSON file \`archive-requests/<agent id>.json\` in the hive root with \`"agent"\`
+(its id) and \`"reason"\`. Only \`worker-*\` temps are accepted; persistent agents, the
+orchestrator and running temps are refused. An accepted file moves to
+\`archive-requests/.done/\`, a refused one to \`archive-requests/.failed/\` with an \`"error"\`.
 
 ## Asking the human (the ASK ME card)
 When a card can only move with the human — a question to answer, or an action only they can do
