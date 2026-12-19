@@ -76,7 +76,7 @@ function voiceEndpoint():
 export async function mintRealtimeToken(model?: string): Promise<MintResult> {
   const ep = voiceEndpoint();
   if (!ep.ok) return { ok: false, error: ep.error, code: 'bad_base_url' };
-  const k = realtimeKey(ep.isDefaultBase, getSecret);
+  const k = realtimeKey(ep.isDefaultBase, getSecret, hasSecret);
   if (!k.ok) return k;
   return mintToken({
     key: k.key,
@@ -122,7 +122,7 @@ export function registerRealtimeIpc(): void {
     const model = typeof p.model === 'string' && p.model.trim() ? p.model.trim() : ep.model;
     let bearer: string;
     if (ep.direct) {
-      const k = realtimeKey(ep.isDefaultBase, getSecret);
+      const k = realtimeKey(ep.isDefaultBase, getSecret, hasSecret);
       if (!k.ok) return { ok: false, error: k.error };
       bearer = k.key;
     } else {

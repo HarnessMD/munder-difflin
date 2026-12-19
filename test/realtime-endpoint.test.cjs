@@ -138,6 +138,19 @@ test('the OpenAI key goes only to OpenAI; a custom server gets its own key or no
   assert.deepEqual(realtimeKey(false, secrets({})), { ok: true, key: '' });
 });
 
+test('a custom server key that is stored but cannot be read is an error, not "no key"', () => {
+  // getSecret gives nothing (no OS encryption, or a blob from another keychain) while hasSecret sees the blob.
+  const unreadable = realtimeKey(false, () => undefined, (ref) => ref === REALTIME_SERVER_KEY_REF);
+  assert.equal(unreadable.ok, false);
+  assert.equal(unreadable.code, 'no_key');
+  assert.match(unreadable.error, /cannot be read/);
+  // Nothing stored still means no key, as LocalAI runs without auth.
+  assert.deepEqual(realtimeKey(false, () => undefined, () => false), { ok: true, key: '' });
+  // A readable key is sent; OpenAI's address is unchanged.
+  assert.deepEqual(realtimeKey(false, () => 'k', () => true), { ok: true, key: 'k' });
+  assert.equal(realtimeKey(true, () => undefined, () => true).code, 'no_key');
+});
+
 test('the model rides on /realtime/calls only when the key is used directly', () => {
   const base = 'http://192.168.1.20:8080/v1';
   assert.equal(realtimeCallsUrl(base, { direct: false, model: 'gpt-realtime-2.1' }), `${base}/realtime/calls`);

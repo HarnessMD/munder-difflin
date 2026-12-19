@@ -22,12 +22,22 @@ export const REALTIME_SERVER_KEY_REF = 'apikey:realtime-server';
  * nothing else: a self-hosted server gets only its own server key, or no key at
  * all when none is set (LocalAI runs without auth by default). That way pointing
  * Talk at a LAN server, possibly over plain http://, can never leak the OpenAI key.
+ * A server key that is stored but cannot be read here (no OS encryption, or saved
+ * under another keychain) is an error, not "no key": Talk would otherwise send no
+ * key and the person would see a 401 while Settings says the key is saved.
  */
 export function realtimeKey(
   isDefaultBase: boolean,
-  getSecret: (ref: string) => string | undefined
+  getSecret: (ref: string) => string | undefined,
+  hasSecret: (ref: string) => boolean = () => false
 ): { ok: true; key: string } | { ok: false; error: string; code: 'no_key' } {
-  if (!isDefaultBase) return { ok: true, key: getSecret(REALTIME_SERVER_KEY_REF) ?? '' };
+  if (!isDefaultBase) {
+    const key = getSecret(REALTIME_SERVER_KEY_REF);
+    if (!key && hasSecret(REALTIME_SERVER_KEY_REF)) {
+      return { ok: false, error: 'the voice server key in Settings → Voice cannot be read on this computer — save it again', code: 'no_key' };
+    }
+    return { ok: true, key: key ?? '' };
+  }
   const key = getSecret(OPENAI_KEY_REF);
   if (!key) return { ok: false, error: 'no OpenAI API key set — add one in Settings → Voice', code: 'no_key' };
   return { ok: true, key };
