@@ -30,7 +30,7 @@ import { sizeClearReady } from '../../../shared/codexSizeClear';
 import { commandWithModel } from '../../../shared/liveModel';
 import { effectiveGodCommand } from '../../../shared/godCommand';
 import { agentExitOf } from '../../../shared/agentExit';
-import { godRunning, refusedBecauseAlive } from '../../../shared/godBoot';
+import { cardIsGod, godRunning, refusedBecauseAlive, repairGodCardFlag } from '../../../shared/godBoot';
 import { resolveGodName } from '../../../shared/godIdentity';
 import { resolveResponder } from '../../../shared/responder';
 import { RESPONSE_STYLE_TAG, renderResponseStyle } from '../../../shared/responseStyle';
@@ -509,6 +509,9 @@ export function useHive(config: HarnessConfig | null): void {
         () => ({ answered: false, ids: [] as string[] })
       );
       if (godRunning(listing, GOD_PTY) === 'yes') { // already running — keep restored entry
+        // A demand-wake can have left the restored row with isGod: false (#994).
+        const wrong = repairGodCardFlag(useStore.getState().agents.find((a) => a.id === GOD_ID));
+        if (wrong) useStore.getState().updateAgent(GOD_ID, wrong);
         if (!cancelled) useStore.getState().setGodStatus('ready');
         return;
       }
@@ -577,7 +580,13 @@ export function useHive(config: HarnessConfig | null): void {
         // said. His restored row stays; if there is none, he gets one. No boot
         // sequence is typed into a session that is already running.
         if (refusedBecauseAlive(res.error)) {
-          if (!useStore.getState().agents.some((a) => a.id === GOD_ID)) useStore.getState().addAgent(god, { keepSelection: useStore.getState().selectedId !== null });
+          const listed = useStore.getState().agents.find((a) => a.id === GOD_ID);
+          if (!listed) useStore.getState().addAgent(god, { keepSelection: useStore.getState().selectedId !== null });
+          else {
+            // Demand-wake may have carded him with isGod: false already (#994).
+            const wrong = repairGodCardFlag(listed);
+            if (wrong) useStore.getState().updateAgent(GOD_ID, wrong);
+          }
           useStore.getState().setGodStatus('ready');
           return;
         }
@@ -1465,8 +1474,11 @@ export function useHive(config: HarnessConfig | null): void {
       // Already carded: a row that is down takes the terminal main started (startedRow.ts); one that is up is this window's own start.
       const listed = useStore.getState().agents.find((a) => a.id === rec.id);
       if (listed) {
-        const patch = startedRowPatch(listed, rec);
-        if (patch) useStore.getState().updateAgent(rec.id, patch);
+        const patch = {
+          ...(startedRowPatch(listed, rec) ?? {}),
+          ...(repairGodCardFlag(listed) ?? {})
+        };
+        if (Object.keys(patch).length > 0) useStore.getState().updateAgent(rec.id, patch);
         return;
       }
       // An explicit character wins; otherwise infer it from the name, which is
@@ -1506,7 +1518,9 @@ export function useHive(config: HarnessConfig | null): void {
         // the row reads "CLI default" for a worker running a named model.
         model: rec.model,
         provider: rec.provider as Agent['provider'],
-        isGod: false,
+        // Never hard-code false: a demand-wake of the orchestrator used to land
+        // here with isGod: false and persist that into roster.json (#994).
+        isGod: cardIsGod(rec.id),
         recentTextTs: Date.now()
       };
       useStore.getState().addAgent(agent, { keepSelection: true });
