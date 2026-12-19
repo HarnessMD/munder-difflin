@@ -14,6 +14,7 @@ import {
   compactionCommandForProvider,
   isCompactionCommand,
   remoteControlCommandForProvider,
+  promptOnScreen,
   promptTail,
   tailMatches,
   wakeOptionsFor,
@@ -34,7 +35,7 @@ import { godRunning, refusedBecauseAlive } from '../../../shared/godBoot';
 import { resolveGodName } from '../../../shared/godIdentity';
 import { resolveResponder } from '../../../shared/responder';
 import { RESPONSE_STYLE_TAG, renderResponseStyle } from '../../../shared/responseStyle';
-import { acquireTerminal, resetTerminal, isTerminalAutomationSafe, terminalAutomationBlockFor } from '@/components/terminalPool';
+import { acquireTerminal, resetTerminal, isTerminalAutomationSafe, terminalAutomationBlockFor, terminalScreenLines } from '@/components/terminalPool';
 import { TURN_END_READING_MS, compactAwaited, decideContextTrigger } from '../../../shared/contextTriggerDecide';
 import { canDeliverToAgent, canSendNowMidTurn, deliverWithAcknowledgement, promptSeenSince, STUCK_MAX_AUTO_PRESSES, checkPrecondition, FORCE_COMPACT_CARRY_ON, forceCompactDue, statusAfterDelivery, statusWhenBreakerClears, stuckHeadAction, stuckHeadsReleasedBy } from './queueDelivery';
 import { forgetExitedTerminals } from '../../../shared/openQuestion';
@@ -293,6 +294,9 @@ function stationForTool(tool: string): { station: StationKind; carry?: ToolKind 
  *      doesn't stall while an agent sits at its prompt.
  */
 /** Which agents have a multiple choice question open (0.5.3 bug 19): store/openQuestions.ts. */
+
+/** How often a temp marked as waiting for you has its screen read for the prompt to be gone. */
+const PROMPT_WAITING_POLL_MS = 2_000;
 
 export function useHive(config: HarnessConfig | null): void {
   // Per-agent dedup for the inbox-wake nudge: every inbox message id we have
@@ -819,6 +823,27 @@ export function useHive(config: HarnessConfig | null): void {
       useStore.getState().updateAgent(agentId, { exit, status: 'idle', action: exit.verdict, carrying: undefined });
       openQuestions.forget(agentId);
     });
+  }, []);
+
+  // A temp's terminal shows a prompt that waits for a person, in place of its input box (main onPromptWaiting):
+  // it needs you, and the app does not answer it. Once its screen no longer shows the prompt, it is idle again,
+  // which lets the queue type the brief that waited.
+  useEffect(() => {
+    const watching = new Map<string, number>();
+    const off = window.cth.onPromptWaiting?.(({ agentId }) => {
+      if (!agentId || watching.has(agentId)) return;
+      useStore.getState().updateAgent(agentId, { status: 'blocked', action: 'waiting for you: answer the question in its terminal', carrying: undefined });
+      watching.set(agentId, window.setInterval(() => {
+        const a = useStore.getState().agents.find((x) => x.id === agentId);
+        const lines = a?.ptyId ? terminalScreenLines(a.ptyId) : null;
+        if (a && !lines) return;
+        if (lines && promptOnScreen(lines)) return;
+        window.clearInterval(watching.get(agentId));
+        watching.delete(agentId);
+        if (a?.status === 'blocked') useStore.getState().updateAgent(agentId, { status: 'idle', action: 'awaiting' });
+      }, PROMPT_WAITING_POLL_MS));
+    });
+    return () => { off?.(); for (const iv of watching.values()) window.clearInterval(iv); };
   }, []);
 
   // The CLI would not reopen this agent's session, so main started it

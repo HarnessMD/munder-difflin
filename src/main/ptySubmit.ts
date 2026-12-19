@@ -89,6 +89,10 @@ export interface PtySubmitDeps {
   /** Codex agents here run a launch prompt as their first turn (hive.ts gives each one) and fire SessionStart only
    *  with it: a queued send or a wake waits for that turn's Stop (codexLaunchOpen). Unset, Codex is typed into as before. */
   codexLaunchTurn?: boolean;
+  /** A prompt that asks the person (promptOnScreen) has stood in place of the input box for PROMPT_WAIT_NOTICE_MS
+   *  while a queued send waits for it (`waiting` true), once per process; false once the box is back. Nothing is
+   *  typed or pressed into it: the person answers it in the terminal (#1004 review). */
+  promptWaiting?: (req: { ptyId: string; agentId?: string }, waiting: boolean) => void;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
 }
@@ -128,6 +132,10 @@ export const CODEX_HOLD_ALERT_MS = 5 * 60_000;
 /** A Codex launch turn not begun (no SessionStart or prompt from this process) holds a queued send this long from the
  *  start, then it is typed as before: a Codex with no launch prompt, or whose hooks do not reach us, would wait for good. */
 export const CODEX_LAUNCH_WAIT_MS = 120_000;
+/** A prompt that asks the person, on screen in place of the input box this long while a send waits, is told
+ *  (deps.promptWaiting): a first run dialog such as the external CLAUDE.md imports question (#920) blocks a new
+ *  agent's brief until someone answers it. */
+export const PROMPT_WAIT_NOTICE_MS = 20_000;
 
 export class PtySubmitter {
   private chains = new Map<string, Promise<unknown>>();
@@ -161,6 +169,9 @@ export class PtySubmitter {
   /** Codex terminals whose screen is not the prompt: why, since when, and in
    *  which process (a restart under the same id starts afresh). */
   private codexHeld = new Map<string, { reason: string; since: number; alerted: boolean; pid: number | null }>();
+  /** Per terminal: since when, in which process, a prompt that asks the person has hidden the box, and whether that
+   *  was told (PROMPT_WAIT_NOTICE_MS). */
+  private askingSince = new Map<string, { pid: number; since: number; told: boolean }>();
   private now: () => number;
   private sleep: (ms: number) => Promise<void>;
 
@@ -460,6 +471,35 @@ export class PtySubmitter {
   }
 
   /**
+   * A prompt that asks the person seen (asking) or the input box seen (not asking) on a screen read while a send
+   * waits. Told once per process when the prompt has stood PROMPT_WAIT_NOTICE_MS, and told again when the box is
+   * back. A new process under the same terminal starts afresh.
+   */
+  private noteAsking(req: PtySubmitRequest, pid: number | null, asking: boolean): void {
+    if (pid === null) return;
+    const seen = this.askingSince.get(req.ptyId);
+    if (!asking) {
+      if (!seen) return;
+      this.askingSince.delete(req.ptyId);
+      if (seen.told && seen.pid === pid) this.tellAsking(req, false, this.now() - seen.since);
+      return;
+    }
+    if (!seen || seen.pid !== pid) {
+      if (seen?.told) this.tellAsking(req, false, this.now() - seen.since);
+      this.askingSince.set(req.ptyId, { pid, since: this.now(), told: false });
+      return;
+    }
+    if (seen.told || this.now() - seen.since < PROMPT_WAIT_NOTICE_MS) return;
+    seen.told = true;
+    this.tellAsking(req, true, this.now() - seen.since);
+  }
+
+  private tellAsking(req: PtySubmitRequest, waiting: boolean, ms: number): void {
+    this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, readiness: waiting ? 'prompt-waiting' : 'prompt-answered', ms });
+    try { this.deps.promptWaiting?.({ ptyId: req.ptyId, agentId: req.agentId }, waiting); } catch { /* the notice only */ }
+  }
+
+  /**
    * Every queued send to Claude, not only the first: its input box is on the
    * screen before anything is typed. A box seen once for this process (`known`)
    * says nothing about now: a menu, a dialog or a session still connecting
@@ -479,8 +519,8 @@ export class PtySubmitter {
       // Only a screen read without a box waits (Kevin, PR 778).
       if (!p?.lines) return null;
       // A prompt that asks the person hides the box: held at once, and said so (trigger-prompt-058).
-      if (promptOnScreen(p.lines)) return 'prompt-pending';
-      if (inputBoxText(p.lines) !== null) return null;
+      if (promptOnScreen(p.lines)) { this.noteAsking(req, this.deps.info(req.ptyId)?.pid ?? null, true); return 'prompt-pending'; }
+      if (inputBoxText(p.lines) !== null) { this.noteAsking(req, this.deps.info(req.ptyId)?.pid ?? null, false); return null; }
       if (this.now() - started >= TYPE_BOX_WAIT_MS) return 'no-box';
       await this.sleep(READY_POLL_MS);
     }
@@ -589,6 +629,7 @@ export class PtySubmitter {
     if (p?.lines) {
       const text = inputBoxText(p.lines);
       if (text !== null) {
+        this.noteAsking(req, info.pid, false);
         // The box alone is not the prompt: in A3 run 8 (Stanley, b8) the CLI drew it, took no keys and wrote
         // nothing to its session for four minutes. In every run delivered, the session had started first.
         // SessionStart can be lost, so two other proofs stand in for it, and the log names the one that readied.
@@ -599,6 +640,7 @@ export class PtySubmitter {
         return 'box';
       }
       this.boxSince.delete(req.ptyId);
+      if (promptOnScreen(p.lines)) this.noteAsking(req, info.pid, true);
       // The /remote-control menu left up: ready, so leaveLateMenu closes it and the box comes back.
       return needsBox(req) && p.lines.some((l) => REMOTE_MENU_RE.test(l)) ? 'menu' : null;
     }

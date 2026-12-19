@@ -530,7 +530,10 @@ const ASK_ON_SCREEN: readonly RegExp[] = [
   // Claude: a question or a menu, by its own key hint (as officeScreenBox.ts CLAUDE_MENU_FOOTER reads it).
   /\b(?:enter to (?:select|confirm|continue|choose)|esc(?:ape)? to (?:cancel|continue|exit|close|go back|dismiss))\b|\u2191\/?\u2193 to (?:navigate|select|move)\b/i,
   // Codex: an approval.
-  /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i
+  /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i,
+  // Claude: a first run dialog drawn before the input box, with no key hint (#920): the external CLAUDE.md imports
+  // question and its two answers, and the folder trust answer.
+  /\bAllow external CLAUDE\.md file imports\?|\b(?:No, disable|Yes, allow) external imports\b|\bYes, I trust this folder\b/i
 ];
 export function promptOnScreen(lines: readonly string[]): boolean {
   let lastRule = -1;

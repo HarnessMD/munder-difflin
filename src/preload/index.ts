@@ -1292,6 +1292,12 @@ const api = {
     ipcRenderer.on('hive:agentStartedFresh', listener);
     return () => ipcRenderer.removeListener('hive:agentStartedFresh', listener);
   },
+  /** A temp's terminal shows a prompt that waits for a person in place of its input box (main onPromptWaiting). */
+  onPromptWaiting: (cb: (e: { agentId: string }) => void): (() => void) => {
+    const listener = (_e: IpcRendererEvent, payload: { agentId: string }) => cb(payload);
+    ipcRenderer.on('hive:promptWaiting', listener);
+    return () => ipcRenderer.removeListener('hive:promptWaiting', listener);
+  },
   /** The model an agent is actually running, sent when it CHANGES (0.5.3 bug 2):
    *  read from Claude Code's status line and from Codex's hook payloads. */
   onHiveModelUpdate: (
