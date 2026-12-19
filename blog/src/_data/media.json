@@ -8418,5 +8418,16 @@
       "prompt": "Title card: the hero scene in assets/media/opencode-2-6/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "mcp-connectors": {
+    "inline": {},
+    "title": "MCP Connectors: Where You Can Use MCP, What For, and How to Connect",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/mcp-connectors/hero.png",
+      "alt": "MCP Connectors. A yellow cable with a green check connects a blue cloud to a lilac laptop.",
+      "prompt": "Title card: the hero scene in assets/media/mcp-connectors/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
