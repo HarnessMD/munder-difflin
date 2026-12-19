@@ -143,6 +143,7 @@ import { PERSON_ENDS, RESPAWNING, reasonFromRenderer, type TeardownReason } from
 import { floorCardIds, isLive, QUICK_EXIT_MS, type RestoreHold } from '../shared/agentLive';
 import { effortFromArgs, modelFromArgs, spawnedCard } from '../shared/spawnedCard';
 import { isTempAgentId, TEMP_ID_PREFIX } from '../shared/tempAgent';
+import { slackTarget } from '../shared/slackTarget';
 import { IdeDirtyLedger, ideQuitWarning } from '../shared/ideBuffers';
 import { integrationHandlers } from './integrationIpc';
 import { keyCheckHandlers } from './keyCheck';
@@ -7238,8 +7239,7 @@ function sendInboundFallback(raw: SpawnRequest, reason: string): boolean {
   if (raw.origin !== 'slack' && raw.origin !== 'inbound') return false;
   const fb = raw.fallback;
   if (!fb || typeof fb.subject !== 'string' || typeof fb.body !== 'string' || !(fb.subject.trim() || fb.body.trim())) return false;
-  const slack = raw.slack && typeof raw.slack.channel === 'string' && typeof raw.slack.thread_ts === 'string'
-    ? { channel: raw.slack.channel, thread_ts: raw.slack.thread_ts } : undefined;
+  const slack = slackTarget(raw.slack);
   // Slack's own fallback already carries the orchestrator's rules and the
   // reply command; the line is added only where the body does not have it.
   const slackLine = slack && !fb.body.includes(slackReplyScriptPath())
@@ -7288,8 +7288,7 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
     archiveRequest(filePath, '.failed');
     return;
   }
-  const slack = raw.slack && typeof raw.slack.channel === 'string' && typeof raw.slack.thread_ts === 'string'
-    ? { channel: raw.slack.channel, thread_ts: raw.slack.thread_ts } : undefined;
+  const slack = slackTarget(raw.slack);
   const reqId = spawnRequestId(raw, filePath);
   const workerId = `${TEMP_ID_PREFIX}${reqId}`;
   const fail = (reason: string): void => {
