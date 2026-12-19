@@ -187,7 +187,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>5 min read</span>
+      <span>6 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
@@ -254,7 +254,7 @@
 <p>Claude Code keeps asking for permission because the session is in Manual mode, which stops before file edits, most shell commands and web requests, or because your saved rule doesn’t match the command Claude actually wrote. Stop it by switching modes with Shift+Tab, adding narrow allow rules, turning on the Bash sandbox, and bypassing checks only inside a container.</p>
 <p>If a saved rule with a secret in it or your email address is the worry, <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a> covers the November 2026 reports and what to change.</p>
 <p>Run four sessions and you have four queues of approvals, and by the fortieth <code>npm test</code> the prompt is mostly guarding your Enter key. If several terminals are already the problem, <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a> covers the rest of it. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270.</p>
-<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs several Claude Code agents, each in its own terminal. As of 0.5.2, its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that ask in their own terminal. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
+<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs several Claude Code agents, each in its own terminal. As of 0.5.2, its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that ask in their own terminal. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a> shows how to give one agent auto mode.</p>
 
         <section class="sec" aria-labelledby="what-does-claude-code-ask-about-by-default">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
@@ -353,6 +353,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/rethinking-claude-code-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-20">20 Dec 2026</time></p>
+    <h3><a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code Best Practices: What Changed and How to Set It Up</a></h3>
+    <p>Anthropic&#39;s new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
@@ -366,14 +374,6 @@
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
     <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
     <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
   </div>
 </div>
 

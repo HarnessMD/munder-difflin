@@ -8539,5 +8539,16 @@
     },
     "inline": {},
     "youtube": []
+  },
+  "rethinking-claude-code-best-practices": {
+    "inline": {},
+    "title": "Rethinking Claude Code Best Practices, Explained (and Set Up in Munder Difflin)",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/rethinking-claude-code-best-practices/hero.png",
+      "alt": "Title card. Large text reads From the prompt to the setup. Beside it, a crossed out all caps sticky note and a stack of five layers: the model, auto mode, deny rules, sandbox, checks and CI.",
+      "prompt": "Title card: the hero scene in assets/media/rethinking-claude-code-best-practices/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
