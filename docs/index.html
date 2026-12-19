@@ -1877,7 +1877,7 @@ html[data-theme="dark"] .oshot-demo .oshot-shot.d{display:block}
   if(!arts.length||!('IntersectionObserver' in window))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return; /* posters only */
   var list=arts.map(function(a){var f=a.querySelector('iframe');return{a:a,f:f,id:f.getAttribute('data-id'),live:0,vis:0,asked:0}});
-  var by={};list.forEach(function(x){by[x.id]=x});
+  var by=Object.create(null);list.forEach(function(x){by[x.id]=x});
   function say(x,m){try{x.f.contentWindow.postMessage({md:m},'*')}catch(e){}}
   list.forEach(function(x){x.a.querySelector('.px-replay').addEventListener('click',function(){say(x,'restart')})});
   addEventListener('message',function(e){
@@ -1897,6 +1897,6 @@ html[data-theme="dark"] .oshot-demo .oshot-shot.d{display:block}
 </script>
 <script>/* M30-809: the MCP pill card. Hover or keyboard focus shows it; a tap toggles it on a phone; a tap elsewhere or Escape closes it. */
 (function(){var c=document.querySelector('.mcp-chip');if(!c)return;var t=c.querySelector('.mcp-card');function place(){c.style.setProperty('--dx','0px');var r=t.getBoundingClientRect(),m=12,w=document.documentElement.clientWidth,dx=0;if(r.left<m)dx=m-r.left;else if(r.right>w-m)dx=w-m-r.right;c.style.setProperty('--dx',Math.round(dx)+'px')}c.addEventListener('pointerenter',place);c.addEventListener('focus',place);c.addEventListener('click',function(e){if(t.contains(e.target)&&c.classList.contains('on'))return;var on=!c.classList.contains('on');if(on)place();c.classList.toggle('on',on);if(!on)c.blur()});document.addEventListener('click',function(e){if(!c.contains(e.target))c.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape'){c.classList.remove('on');c.blur()}});addEventListener('resize',function(){c.classList.remove('on')})})();</script>
-<script>(function(){var box=document.getElementById('officeDemoBox'),f=document.getElementById('officeDemo');if(!box||!f)return;var go=function(){if(f.src)return;f.src=f.getAttribute('data-src')};addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.type==='md-demo-ready'){box.classList.add('ready');f.removeAttribute('tabindex')}});if(matchMedia('(max-width:700px)').matches)return;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'900px 0px'}).observe(box);var idle=window.requestIdleCallback||function(c){setTimeout(c,1200)};if(document.readyState==='complete')idle(go);else addEventListener('load',function(){idle(go)})})();</script>
+<script>(function(){var box=document.getElementById('officeDemoBox'),f=document.getElementById('officeDemo');if(!box||!f)return;var go=function(){if(f.src)return;f.src='demo/'};addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.type==='md-demo-ready'){box.classList.add('ready');f.removeAttribute('tabindex')}});if(matchMedia('(max-width:700px)').matches)return;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'900px 0px'}).observe(box);var idle=window.requestIdleCallback||function(c){setTimeout(c,1200)};if(document.readyState==='complete')idle(go);else addEventListener('load',function(){idle(go)})})();</script>
 </body>
 </html>
