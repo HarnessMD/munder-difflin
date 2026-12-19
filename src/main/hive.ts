@@ -5104,8 +5104,13 @@ readHookStdin(isStatus ? ${HOOK_STATUS_PHASE_TIMEOUT_MS} : ${HOOK_PHASE_TIMEOUT_
       );
       const sl = JSON.parse(fs.readFileSync(userSettings, 'utf8')).statusLine;
       if (sl && sl.type === 'command' && typeof sl.command === 'string' && !sl.command.includes('cth-hook')) {
+        // Their command needs none of the app's own keys: the broker's and the hook listener's stay here.
+        const env = {};
+        for (const name of Object.keys(process.env)) {
+          if (!/^MD_BROKER_/i.test(name) && name.toUpperCase() !== '${HOOK_TOKEN_ENV}') env[name] = process.env[name];
+        }
         const out = require('child_process').execSync(sl.command, {
-          input: data, encoding: 'utf8', timeout: 3000, stdio: ['pipe', 'pipe', 'ignore'],
+          env, input: data, encoding: 'utf8', timeout: 3000, stdio: ['pipe', 'pipe', 'ignore'],
         });
         if (out) process.stdout.write('\\n' + out.replace(/\\n+$/, ''));
       }
