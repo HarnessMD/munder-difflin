@@ -56,7 +56,7 @@ He says he left parts of the essay sparse and had planned many charts. So we dre
 
 <div class="mg-scrolly">
 
-<figure class="mg" data-scene="gaps"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gaps.png" width="1600" height="900" loading="lazy" decoding="async" alt="Animation, driven by scrolling. A blue capability curve bends sharply upward past two straight lines, what we hear and what we use. Then the understanding gap and the deployment gap between them fill with yellow."><figcaption>Gil's idea, redrawn: capability is exponential, communication and diffusion are linear, and two gaps open. The curves are illustrative, not data.</figcaption></figure>
+<figure class="mg" data-scene="gaps"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gaps.png" width="1600" height="900" loading="lazy" decoding="async" alt="Animation. A blue capability curve bends sharply upward past two straight lines, what we hear and what we use. Then the understanding gap and the deployment gap between them fill with yellow. On wide screens scrolling draws it."><figcaption>Gil's idea with illustrative curves: capability grows exponentially, while talk and use grow in a straight line.</figcaption></figure>
 
 Early on, the curve sits below the talk: demos promise more than the tools do. That reading of the early years is ours, not Gil's.
 
@@ -70,7 +70,7 @@ The deployment gap is what people believe minus what they use at work. It closes
 
 Gil adds a lag between groups. He estimates that the labs are about 6 months ahead of the rest of Bay Area AI, which is 6 months ahead of the rest of tech, which is a year or more ahead of everyone else.
 
-<figure class="mg" data-scene="calendars"><img src="/blog/assets/media/agent-swarm-vs-agent-team/calendars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four desks stand along a timeline from month 0 to 24: frontier labs, Bay Area AI, rest of tech and rest of world. A yellow memo lands on each desk in turn. Tapping sends the next memo."><figcaption>Gil's lag estimate, drawn. His estimates, not measurements. Tap to send the next memo.</figcaption></figure>
+<figure class="mg" data-scene="calendars"><img src="/blog/assets/media/agent-swarm-vs-agent-team/calendars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four desks stand along a timeline from month 0 to 24: frontier labs, Bay Area AI, rest of tech and rest of world. A yellow memo lands on each desk in turn. Tapping sends the next memo."><figcaption>Gil's lag estimates, drawn as four calendars, not measured data.</figcaption></figure>
 
 ## Who are the 99%, the 1% and the 0.0001% of AI?
 
@@ -78,7 +78,7 @@ Gil adds a lag between groups. He estimates that the labs are about 6 months ahe
 
 He presents this as where the next two years are heading: the 99% live a year or two in the past, the 1% in today, the 0.0001% in the future. He also expects the 99% and the 1% to merge into one group in perhaps two to five years. That is a reason to start now.
 
-<figure class="mg" data-scene="powers"><img src="/blog/assets/media/agent-swarm-vs-agent-team/powers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A grid of 100 blue seats has one yellow seat, labelled 1 works AI native. Tapping zooms out to 10,000 people, then to a million, where a lilac ring marks one seat at a frontier lab."><figcaption>Gil's split, counted out: 1 seat in 100 works AI native, and 1 seat in a million has early access at a frontier lab. His proportions, not survey data. Tap to zoom out.</figcaption></figure>
+<figure class="mg" data-scene="powers"><img src="/blog/assets/media/agent-swarm-vs-agent-team/powers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A grid of 100 blue seats has one yellow seat, labelled 1 works AI native. Tapping zooms out to 10,000 people, then to a million, where a lilac ring marks one seat at a frontier lab."><figcaption>Gil's proportions, not survey data: 1 in 100 works AI native and 1 in a million has early access at a frontier lab.</figcaption></figure>
 
 You can join the 1% this month. It takes no lab badge, only a change in how work is organised.
 
@@ -88,7 +88,7 @@ You can join the 1% this month. It takes no lab badge, only a change in how work
 
 The economic historian Paul David described this in his 1990 paper ["The Dynamo and the Computer"](https://www.gwern.net/doc/economics/automation/1990-david.pdf). In 1899, electric motors supplied less than 5% of the mechanical drive in American factories, and they passed half only in the early 1920s. Many factories first kept the old line shafts and belts and just added a motor to turn them. The gains came with a motor on each machine and floors laid out along the flow of materials. Productivity growth jumped in the 1920s, decades after the first power stations.
 
-<figure class="mg" data-scene="factory"><img src="/blog/assets/media/agent-swarm-vs-agent-team/factory.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Before and After buttons. Before: one engine drives four machines, and an old org chart has a chat box bolted on. After: each machine has its own motor and a lead agent runs the chart."><figcaption>Gil's comparison, drawn with Paul David's history: the gains came when the floor was laid out for the work. Choose Before or After.</figcaption></figure>
+<figure class="mg" data-scene="factory"><img src="/blog/assets/media/agent-swarm-vs-agent-team/factory.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Before and After buttons. Before: one engine drives four machines, and an old org chart has a chat box bolted on. After: each machine has its own motor and a lead agent runs the chart."><figcaption>Gil's comparison with Paul David's history: the gains came when the floor was laid out for the work.</figcaption></figure>
 
 A chat window beside each employee is the motor bolted onto the old shaft. The bigger gain comes from asking which jobs an agent can own and where a person must still decide. Gil suggests smaller teams with ways to keep information flowing.
 
@@ -100,7 +100,7 @@ Gil expects swarms to become the default, citing OpenAI running about 10,000 age
 
 We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add roles, a lead and someone who signs off.
 
-<figure class="mg" data-scene="swarm"><img src="/blog/assets/media/agent-swarm-vs-agent-team/swarm.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Swarm and Team buttons. As a loose swarm, twelve grey agents wander and one task is done twice. As a team, they line up under a yellow lead, cards cross a shared board, and a person approves."><figcaption>Same twelve agents. As a loose swarm, with no coordinator, work is grabbed twice. As a team, a lead routes work and a person approves what ships. Choose Swarm or Team.</figcaption></figure>
+<figure class="mg" data-scene="swarm"><img src="/blog/assets/media/agent-swarm-vs-agent-team/swarm.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Swarm and Team buttons. As a loose swarm, twelve grey agents wander and one task is done twice. As a team, they line up under a yellow lead, cards cross a shared board, and a person approves."><figcaption>The same twelve agents as a loose swarm, with no coordinator, and as a team with a lead and a person who approves.</figcaption></figure>
 
 For the wiring options, see [multi-agent orchestration patterns](/blog/multi-agent-orchestration-patterns/). [The clone army trap](/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/) argues for a mixed swarm with an orchestrator and shared memory, which is what we now call a team. If you mean the Claude Code feature called agent teams, see [this guide](/blog/claude-code-agent-teams/).
 
@@ -118,7 +118,7 @@ Our [office has fourteen agents, each with one job](/blog/ai-agent-use-cases-our
 
 One job from that October write up, start to finish: a schedule woke Jim, our growth agent, at 09:30. He read the daily report from AgentG, our research scout, wrote a page for this blog with help from his own fact checking helpers, and opened a pull request. At the time, a person merged it.
 
-<figure class="mg" data-scene="department"><img src="/blog/assets/media/agent-swarm-vs-agent-team/department.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with three goal buttons. A lead sets up seats for the chosen goal. A work card moves seat to seat, a temp leaves after one job, the reviewer sends it back once, and a person approves."><figcaption>A department for one goal: a temp does one job and leaves, the reviewer sends work back once, and a person approves before it ships. Pick a goal.</figcaption></figure>
+<figure class="mg" data-scene="department"><img src="/blog/assets/media/agent-swarm-vs-agent-team/department.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with three goal buttons. A lead sets up seats for the chosen goal. A work card moves seat to seat, a temp leaves after one job, the reviewer sends it back once, and a person approves."><figcaption>A department for one goal, where a temp does one job and a person approves before anything ships.</figcaption></figure>
 
 ## Who keeps an agent team in line?
 
@@ -126,7 +126,7 @@ One job from that October write up, start to finish: a schedule woke Jim, our gr
 
 In Munder Difflin, the orchestrator handles routine requests and puts anything that needs you, such as spend or deletions, in **Ask me**. A circuit breaker watches every agent for loops, error storms and runaway spend. The board and an event log show who did what.
 
-<figure class="mg" data-scene="gate"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gate.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Work cards ride a belt toward an approval gate. Safe jobs pass. Paying, deleting and emailing a customer stop and wait for you, and a log records each one. Tapping a held card shows why."><figcaption>Safe work passes. Spending, deleting and sending outside wait for a person, and every step is logged. Tap a held card to see why it stopped.</figcaption></figure>
+<figure class="mg" data-scene="gate"><img src="/blog/assets/media/agent-swarm-vs-agent-team/gate.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Work cards ride a belt toward an approval gate. Safe jobs pass. Paying, deleting and emailing a customer stop and wait for you, and a log records each one. Tapping a held card shows why."><figcaption>Safe work passes while spending, deleting and sending outside wait for a person, and every step is logged.</figcaption></figure>
 
 A gate that asks about everything gets ignored, so keep it to actions that cost money, cannot be undone, or speak for you. More in [human-in-the-loop AI agents](/blog/human-in-the-loop-ai-agents/).
 
@@ -134,7 +134,7 @@ A gate that asks about everything gets ignored, so keep it to actions that cost 
 
 **Fields flip one at a time, each after a long, flat stretch.** Gil describes stacking S curves by market: progress crawls, then the model suddenly works, then the next field starts. He names sciences such as biology, physics and materials, and real world planning, as fields that could flip in 2027.
 
-<figure class="mg" data-scene="curves"><img src="/blog/assets/media/agent-swarm-vs-agent-team/curves.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Six panels, code, math, biology, materials, robotics and planning, each draw an S curve that stays flat, then rises steeply. A yellow star pops as each field flips, code first and planning last. Tapping replays the curves."><figcaption>Gil's stacking S curves: each field crawls, then flips. The order and timing here are illustrative, not a forecast. Tap to replay.</figcaption></figure>
+<figure class="mg" data-scene="curves"><img src="/blog/assets/media/agent-swarm-vs-agent-team/curves.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Six panels, code, math, biology, materials, robotics and planning, each draw an S curve that stays flat, then rises steeply. A yellow star pops as each field flips, code first and planning last. Tapping replays the curves."><figcaption>Gil's stacking S curves, where each field crawls and then flips, in an illustrative order rather than a forecast.</figcaption></figure>
 
 A team copes with this better than a fixed tool: when a field flips, you add a seat, not a new office.
 

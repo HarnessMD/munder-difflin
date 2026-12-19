@@ -25,7 +25,11 @@
   const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const ob = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : ob(x));
-  const tf = (n, x, y, s = 1, r = 0) => n.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${Math.max(0.0001, s).toFixed(4)})`);
+  /* a thing shrunk to almost nothing is hidden too, so no browser draws it as a speck */
+  const tf = (n, x, y, s = 1, r = 0) => {
+    n.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${Math.max(0.0001, s).toFixed(4)})`);
+    if (s < 0.02) n.setAttribute("visibility", "hidden"); else n.removeAttribute("visibility");
+  };
   const op = (n, v) => { n.setAttribute("opacity", cl(v).toFixed(3)); n.setAttribute("display", v <= 0.001 ? "none" : "inline"); };
   /* text width without measuring, so a still renders the same in a browser and in Node */
   const tw = (s, size, bold = true, isMono = false) => String(s).length * size * (isMono ? 0.62 : bold ? 0.6 : 0.55);
@@ -161,7 +165,8 @@
         return g;
       };
       const lCom = along(T ? 0.08 : 0.1, com, "What we hear", -14, INK);
-      const lDif = along(T ? 0.36 : 0.42, dif, "What we use", T ? 30 : 26, INK);
+      /* under its line, and only where capability already runs above it, so no curve crosses the words */
+      const lDif = along(T ? 0.47 : 0.44, dif, "What we use", T ? 30 : 26, INK);
       /* the crossing */
       const cross = el("g", {}, svg);
       const cx = X(UC), cy = Y(com(UC));
@@ -208,7 +213,7 @@
         op(gapU, io(s3)); op(bU, seg(s3, 0.4, 1));
         op(gapD, io(s4)); op(bD, seg(s4, 0.4, 1));
         /* the brackets sit over the end labels, so the labels for the lines step aside */
-        op(lCom, seg(r, 0.25, 0.32)); op(lDif, seg(r, 0.5, 0.58));
+        op(lCom, seg(r, 0.25, 0.32)); op(lDif, seg(r, 0.52, 0.6));
       };
     },
   };
@@ -355,11 +360,15 @@
       const P = T ? { x: 30, y: GY + S + 56, lh: 30, fs: 24, big: 46 } : { x: GX + S + 34, y: GY + 30, lh: 26, fs: 19, big: 44 };
       const LEVELS = [
         ["100 people", [["99 chat with AI", TB], ["1 works AI native", YEL]]],
-        ["10,000 people", [["100 work AI native", YEL], ["the rest chat", TB]]],
+        ["10,000 people", [["100 work AI native", YEL], ["the rest chat", "#BBD7EE"]]], /* the colour the tiny seats show at this zoom */
         ["1,000,000 people", [["10,000 work AI native", YEL], ["1 works at a frontier lab", PURP], ["with early model access", null]]],
       ];
-      const panels = LEVELS.map(([big, rows]) => {
+      const EACH = ["ONE SQUARE: 1 PERSON", "ONE SQUARE: 100 PEOPLE", "ONE SQUARE: 10,000 PEOPLE"];
+      const panels = LEVELS.map(([big, rows], lv) => {
         const g = el("g", {}, svg); tf(g, P.x, P.y);
+        /* what one square stands for, low in the panel, so the side never stands empty */
+        const ey = T ? L.H - 26 - P.y : S - 52;
+        mono(g, 0, ey, EACH[lv], { "font-size": T ? 21 : 13, fill: INK2 });
         mono(g, 0, 0, "ZOOM", { "font-size": T ? 21 : 13, fill: INK3 });
         txt(g, 0, P.big - 4, big, { "font-size": fitSize(big, T ? 40 : 34, T ? L.W - 60 : L.W - P.x - 24), "font-weight": 800 });
         rows.forEach(([s, f], i) => {
@@ -393,7 +402,7 @@
         if (next === 0) { show(lv, 1, 1 - z); show(0, 1, z); }
         else { show(lv, s, 1); show(next, s * 10, seg(z, 0.15, 0.6)); }
         if (lv === 2 && next === 0) { show(2, 1, 1 - z); }
-        panels.forEach((g, i) => op(g, i === lv ? 1 - seg(u, 3.4, 3.9) : i === next ? seg(u, 4.4, 5) : 0));
+        panels.forEach((g, i) => op(g, i === lv ? 1 - seg(u, 4.55, 4.75) : i === next ? seg(u, 4.75, 4.95) : 0));
         pips.forEach((pp, i) => pp.setAttribute("fill", i === (z > 0.6 ? next : lv) ? YEL : "#fff"));
         const sp = lv === 2 ? 1 - seg(u, 3.4, 3.8) : next === 2 ? seg(u, 4.6, 5) : 0;
         op(callout, sp); tf(callout, sx, sy, 1 + 0.12 * Math.sin(t * 5));
@@ -403,18 +412,18 @@
 
   /* ---------------------------------------------------------------- 4. rewire the factory */
   SC.factory = {
-    dur: 12, still: 9.5, wide: [800, 600], tall: [600, 740],
+    dur: 12, still: 9.5, wide: [800, 600], tall: [600, 780],
     build(svg, api, L) {
       const T = L.tall;
       let pin = null, pinAt = -9, from = 0;
       const top = head(svg, L, "Rewire the work, not just the power", null);
       const tg = el("g", {}, svg);
-      const bw = T ? 120 : 98, bh = T ? 46 : 38;
+      const bw = T ? 150 : 98, bh = T ? 88 : 38; /* 88 units is 44px on a 375px phone, a full finger */
       const bx = T ? 30 : L.W - 36 - bw * 2 - 8, by = T ? top - 4 : 24;
-      const bBefore = chip(tg, bx, by, bw, bh, "Before", T ? 21 : 17, () => setPin(0), "Show before");
-      const bAfter = chip(tg, bx + bw + 8, by, bw, bh, "After", T ? 21 : 17, () => setPin(1), "Show after");
+      const bBefore = chip(tg, bx, by, bw, bh, "Before", T ? 25 : 17, () => setPin(0), "Show before");
+      const bAfter = chip(tg, bx + bw + 12, by, bw, bh, "After", T ? 25 : 17, () => setPin(1), "Show after");
       const F = el("g", {}, svg); /* the factory */
-      const fy = T ? top + 70 : top + 4;
+      const fy = T ? top + 108 : top + 4;
       tf(F, T ? 0 : 0, fy);
       const fw = L.W;
       mono(F, T ? 30 : 36, 18, "A FACTORY, 1900 TO 1930", { "font-size": T ? 21 : 13, fill: INK3 });
@@ -447,6 +456,12 @@
       mono(flow, T ? 570 : 700, T ? 252 : 246, T ? "A MOTOR ON EACH MACHINE" : "A MOTOR EACH, LAID OUT FOR THE WORK", { "font-size": T ? 21 : 12, "text-anchor": "end", fill: INK2 });
       const parts = [0, 1, 2].map(() => { const g = el("g", {}, flow); rect(g, -10, -10, 20, 20, PINK, 4, 2); return g; });
       const NX = T ? [150, 270, 390, 510] : [200, 360, 520, 680];
+      /* where the shaft was: the steps of the work, in the order the machines now stand */
+      const SY = T ? 92 : 88;
+      ["CUT", "SHAPE", "FIT", "PACK"].forEach((w, i) => {
+        pill(flow, NX[i], SY, w, T ? 21 : 15, SOFT);
+        if (i < 3) { const a = (NX[i] + NX[i + 1]) / 2, c = SY - (T ? 2 : 1); path(flow, `M${a - 4} ${c - 7} l8 7 -8 7`, INK, 2.5); }
+      });
       const machines = MX.map((x, i) => {
         const g = el("g", {}, F);
         rect(g, -36, 0, 72, 64, [TB, TP, TG, TL][i], 10);
@@ -504,7 +519,8 @@
         const auto = io(seg(t, 4.6, 6.2)) * (1 - io(seg(t, 10.8, 12)));
         const k = pin === null ? auto : lerp(from, pin, io(seg(now - pinAt, 0, 1.1)));
         lastK = k;
-        bBefore.set(k < 0.5); bAfter.set(k >= 0.5);
+        const on = pin === null ? k >= 0.5 : pin === 1; /* a click lights its button at once, then the move runs */
+        bBefore.set(!on); bAfter.set(on);
         op(old, 1 - seg(k, 0, 0.55)); op(flow, seg(k, 0.45, 1));
         belts.forEach((b) => b.setAttribute("stroke-dashoffset", (-t * 30).toFixed(1)));
         machines.forEach((m, i) => {
@@ -526,19 +542,19 @@
 
   /* ---------------------------------------------------------------- 5. swarm or team */
   SC.swarm = {
-    dur: 16, still: 13.2, wide: [800, 600], tall: [600, 820],
+    dur: 16, still: 13.2, wide: [800, 600], tall: [600, 862],
     build(svg, api, L) {
       const T = L.tall;
       let pin = null, pinAt = -9, from = 0;
       const top = head(svg, L, "The same 12 agents", null);
       const tg = el("g", {}, svg);
-      const bw = T ? 120 : 98, bh = T ? 46 : 38;
+      const bw = T ? 150 : 98, bh = T ? 88 : 38; /* 88 units is 44px on a 375px phone, a full finger */
       const bx = T ? 30 : L.W - 36 - bw * 2 - 8, by = T ? top - 4 : 24;
-      const bS = chip(tg, bx, by, bw, bh, "Swarm", T ? 21 : 17, () => setPin(0), "Show a loose swarm, with no coordinator");
-      const bT = chip(tg, bx + bw + 8, by, bw, bh, "Team", T ? 21 : 17, () => setPin(1), "Show the team");
+      const bS = chip(tg, bx, by, bw, bh, "Swarm", T ? 25 : 17, () => setPin(0), "Show a loose swarm, with no coordinator");
+      const bT = chip(tg, bx + bw + 12, by, bw, bh, "Team", T ? 25 : 17, () => setPin(1), "Show the team");
       const ROLES = ["lead", "research", "research", "research", "write", "write", "write", "review", "review", "ops", "ops", "ops"];
       /* seats for the team */
-      const Y0 = T ? top + 128 : top + 40;
+      const Y0 = T ? top + 170 : top + 40;
       const lead = T ? [L.W / 2, Y0] : [300, Y0 + 10];
       const colX = T ? [138, 258, 378, 498] : [132, 272, 412, 552];
       const colRole = ["research", "write", "review", "ops"];
@@ -608,7 +624,8 @@
         const auto = io(seg(t, 5.2, 7.4)) * (1 - io(seg(t, 14.8, 16)));
         const k = pin === null ? auto : lerp(from, pin, io(seg(now - pinAt, 0, 1.4)));
         lastK = k;
-        bS.set(k < 0.5); bT.set(k >= 0.5);
+        const on = pin === null ? k >= 0.5 : pin === 1; /* a click lights its button at once, then the move runs */
+        bS.set(!on); bT.set(on);
         const clock = pin === null ? t : now;
         agents.forEach((a) => {
           const [wx, wy] = wander(a.i, clock * 1.1);
@@ -662,16 +679,16 @@
     { b: "Close the month", bt: "Close month", s: "Close the month", seats: [["Lead", YEL], ["Bookkeeper", BLUE], ["Receipts", TEAL], ["Analyst", PINK], ["Reviewer", PURP]], item: "Month report", out: "Books closed" },
   ];
   SC.department = {
-    dur: 42, still: 11.2, wide: [800, 600], tall: [600, 880],
+    dur: 42, still: 11.2, wide: [800, 600], tall: [600, 920],
     build(svg, api, L) {
       const T = L.tall;
       const top = head(svg, L, "Spin up a department", "pick a goal");
-      const bw = T ? 172 : 200, bh = T ? 50 : 42, gap = T ? 12 : 14;
+      const bw = T ? 176 : 200, bh = T ? 88 : 42, gap = T ? 12 : 14;
       const goalG = el("g", {}, svg);
-      const goalB = GOALS.map((G, i) => chip(goalG, (L.W - (bw * 3 + gap * 2)) / 2 + i * (bw + gap), top + (T ? 6 : 0), bw, bh, T ? G.bt : G.b, T ? 21 : 17, () => api.seek(i * 14 + 0.01), "Goal: " + G.s));
+      const goalB = GOALS.map((G, i) => chip(goalG, (L.W - (bw * 3 + gap * 2)) / 2 + i * (bw + gap), top + (T ? 6 : 0), bw, bh, T ? G.bt : G.b, T ? 24 : 17, () => api.seek(i * 14 + 0.01), "Goal: " + G.s));
       const TEMP = 2;
       /* six stops on the route: five seats, then the gate */
-      const Y = top + (T ? 150 : 130);
+      const Y = top + (T ? 190 : 96), MY = Y + 230; /* MY: the shared memory strip, wide only */
       const P = T
         ? [[150, Y + 20], [450, Y + 20], [450, Y + 230], [150, Y + 230], [150, Y + 440], [450, Y + 440]]
         : [90, 214, 338, 462, 586, 712].map((x) => [x, Y + 60]);
@@ -706,17 +723,16 @@
       const CWd = T ? 164 : 116, CHd = T ? 46 : 40;
       rect(card, -CWd / 2, -CHd / 2, CWd, CHd, "#fff", 8, 2.5);
       const cardT = txt(card, 0, T ? 8 : 6, "", { "font-size": T ? 21 : 15, "font-weight": 700, "text-anchor": "middle" });
-      const fix = pill(card, CWd / 2 - 6, T ? -28 : -24, "FIX", T ? 21 : 11, ORANGE);
+      const fix = pill(card, T ? 0 : CWd / 2 - 6, T ? -45 : -24, "FIX", T ? 25 : 12, ORANGE);
       const done = el("g", {}, svg);
       const doneP = pill(done, 0, 0, "", T ? 21 : 16, GREEN, "middle", false);
-      const DX = T ? GATE[0] : GATE[0] - 30, DY = T ? GATE[1] - 96 : GATE[1] + 112;
+      const DX = T ? GATE[0] : GATE[0] - 30, DY = T ? GATE[1] - 96 : GATE[1] + 132;
       const cap = txt(svg, T ? 30 : 36, L.H - (T ? 30 : 26), "", { "font-size": T ? 21 : 17, "font-weight": 600, fill: INK2 });
       /* the card's legs: [from stop, to stop, start time]; the reviewer sends it back once */
       const legs = [[0, 1, 2.4], [1, 2, 3.3], [2, 3, 4.4], [3, 4, 5.4], [4, 3, 6.4], [3, 4, 7.4], [4, 5, 8.4]];
       /* wide only: the shared memory fills with a note from each hand off */
       const notes = [];
       if (!T) {
-        const MY = Y + 196;
         rect(svg, 36, MY, 728, 92, SOFT, 14);
         mono(svg, 52, MY + 26, "SHARED MEMORY", { "font-size": 12, fill: INK2 });
         mono(svg, 748, MY + 26, "STAYS WHEN THE TEMP LEAVES", { "font-size": 12, fill: INK3, "text-anchor": "end" });
@@ -744,13 +760,16 @@
         });
         let pos = P[0], bounced = false;
         for (const [a, b, at] of legs) {
-          if (u >= at) pos = [lerp(P[a][0], P[b][0], io(seg(u, at, at + 0.8))), lerp(P[a][1], P[b][1], io(seg(u, at, at + 0.8)))];
+          const s = io(seg(u, at, at + 0.8));
+          /* on a phone a card that moves down a column swings out to the middle, so it never sits on a seat's name */
+          const side = T && P[a][0] === P[b][0] ? (L.W / 2 - P[a][0]) * Math.sin(Math.PI * s) : 0;
+          if (u >= at) pos = [lerp(P[a][0], P[b][0], s) + side, lerp(P[a][1], P[b][1], s)];
           if (a === 4 && b === 3 && u >= at && u < 7.4 + 0.8) bounced = true;
         }
         tf(card, pos[0], pos[1] - (T ? 62 : 56), u < 2 ? pop(seg(u, 1.6, 2.2)) : u > 9.4 ? 1 - seg(u, 9.4, 9.8) + 0.0001 : 1);
         cardT.textContent = G.item;
         op(fix.g, bounced ? 1 : 0);
-        notes.forEach((n, i) => { const k = seg(u, n.at, n.at + 0.4); op(n.g, k); n.bar.setAttribute("fill", G.seats[n.a][1]); tf(n.g, 92 + i * 96, Y + 256 - 14 * (1 - pop(k)), 0.6 + 0.4 * pop(k)); });
+        notes.forEach((n, i) => { const k = seg(u, n.at, n.at + 0.4); op(n.g, k); n.bar.setAttribute("fill", G.seats[n.a][1]); tf(n.g, 92 + i * 96, MY + 60 - 14 * (1 - pop(k)), 0.6 + 0.4 * pop(k)); });
         const ok = seg(u, 9.2, 9.6) * (1 - seg(u, 13.3, 13.9));
         gl.setAttribute("fill", ok > 0.5 ? GREEN : LINE); op(tick, 0.25 + 0.75 * ok);
         doneP.set(G.out); op(done, ok);
@@ -806,6 +825,7 @@
         const w = T ? 244 : 172, h = T ? 50 : 44;
         const hitG = el("g", {}, g);
         if (risk) ring(hitG, -w / 2 - 6, -h / 2 - 6, w + 12, h + 12, 12);
+        if (risk && T) el("rect", { x: -w / 2 - 6, y: -44, width: w + 12, height: 88, fill: "#fff", "fill-opacity": 0 }, hitG); /* 44px tall on a 375px phone */
         const bg = rect(hitG, -w / 2, -h / 2, w, h, "#fff", 9, 2.5);
         el("rect", { x: -w / 2 + 10, y: -5, width: 10, height: 10, rx: 3, fill: risk ? ORANGE : GREEN, stroke: INK, "stroke-width": 1.5 }, hitG);
         txt(hitG, -w / 2 + 28, T ? 7 : 6, s, { "font-size": T ? 21 : 14.5, "font-weight": 700 });
@@ -843,7 +863,7 @@
             y = BY;
             const slot = held.indexOf(c);
             const drop = io(seg(k, 1.1, 1.7));
-            const tx = TX + 20 + c.w / 2 + (T ? (slot % 2) * (c.w + 20) : 0), ty = TY + (T ? 66 + Math.floor(slot / 2) * 70 : 66 + slot * 56);
+            const tx = TX + 20 + c.w / 2 + (T ? (slot % 2) * (c.w + 20) : 0), ty = TY + (T ? 66 + Math.floor(slot / 2) * 88 : 66 + slot * 56);
             x = lerp(x, tx, drop); y = lerp(y, ty, drop) - 40 * Math.sin(Math.PI * drop);
             if (k > 0.6 && k < 1.4) armDown = Math.max(armDown, seg(k, 0.6, 0.9) * (1 - seg(k, 1.2, 1.4)));
           }
@@ -926,12 +946,19 @@
      figBottom: the picture's bottom edge (caption included), mids: each paragraph's middle, vh: window height. */
   const stepProgress = (figBottom, mids, vh) => {
     const n = mids.length; if (!n) return 1;
-    const zone = Math.min((Math.max(figBottom, 0) + vh) / 2, vh - 40);
+    const zone = Math.min((Math.max(figBottom, 0) + vh) / 2, vh - 76); /* never down where the minimised Download button sits */
     for (let i = 0; i < n; i++) {
       const k = cl((vh - mids[i]) / Math.max(1, vh - zone));
       if (k < 1) return (i + k) / n;
     }
     return 1;
+  };
+  /* Whether the scroll scene pins, and how wide. It pins only when the picture is at least 600px wide and at
+     least 260px (about two paragraphs) of reading room stays under it. Otherwise the finished chart sits above
+     its paragraphs, as with reduced motion. colW: the column, vh: window height, navh: menu bar height. */
+  const pinPlan = (colW, vh, navh) => {
+    const figW = Math.min(colW, (vh - navh - 300) * 16 / 9), figH = figW * 9 / 16 + 20; /* picture, border and the white strips */
+    return figW >= 600 && vh - navh - figH >= 260 ? { figW, room: vh - navh - figH } : null;
   };
   const q = new URLSearchParams(location.search), frozen = q.has("mgstill"), fixed = parseFloat(q.get("mgstill"));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -947,14 +974,20 @@
     let svg = img, L = null, draw = () => {}, off = 0, raf = 0, seen = false, held = calm;
     const base = performance.now(), clock = () => (performance.now() - base) / 1000;
     const box = sc.scroll ? fig.closest(".mg-scrolly") : null;
+    let pinned = false, pinBox = null;
+    const vh = () => window.innerHeight || document.documentElement.clientHeight;
+    const paras = () => (box ? Array.from(box.querySelectorAll(":scope > p, :scope > .mg-pin > p")) : []);
     const progress = () => {
       if (!box) return 1;
-      const mids = Array.from(box.children).filter((n) => n.tagName === "P").map((n) => { const r = n.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
-      return stepProgress(fig.getBoundingClientRect().bottom, mids, window.innerHeight || document.documentElement.clientHeight);
+      const mids = paras().map((n) => { const r = n.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+      return stepProgress(fig.getBoundingClientRect().bottom, mids, vh());
     };
+    /* the site holds its download pop up while a pinned scene is on screen (data-ad-hold, read by popup.js) */
+    const hold = (on) => { const h = document.documentElement; if (on) h.setAttribute("data-ad-hold", ""); else h.removeAttribute("data-ad-hold"); };
+    const holdCheck = () => { if (!pinBox) return; const r = pinBox.getBoundingClientRect(); hold(pinned && seen && r.top < vh() && r.bottom > 0); };
     const frame = () => {
       const now = clock();
-      if (sc.scroll) draw(frozen ? (isNaN(fixed) ? sc.still : fixed) : held ? sc.still : progress(), now);
+      if (sc.scroll) { draw(frozen ? (isNaN(fixed) ? sc.still : fixed) : held || !pinned ? sc.still : progress(), now); holdCheck(); }
       else draw(held ? sc.still : (((now + off) % sc.dur) + sc.dur) % sc.dur, now);
     };
     const tick = () => { cancelAnimationFrame(raf); frame(); if (seen && !held && !sc.scroll) raf = requestAnimationFrame(tick); };
@@ -969,12 +1002,34 @@
       svg.addEventListener("click", () => { if (!fig.dataset.hit && window.posthog) { fig.dataset.hit = 1; window.posthog.capture("blog_scene_interact", { slug: slug(), scene: fig.dataset.scene }); } });
       frame();
     };
+    if (box && !calm && !frozen) {
+      /* The picture pins inside .mg-pin, which holds every paragraph but the last. So the picture lets go just as
+         the last paragraph reaches it, and the two scroll on together: nothing ends hidden under the picture and
+         no empty band opens before the next paragraph. The caption moves out of the pinned part: a visible copy
+         scrolls with the text, and the figcaption stays for screen readers. */
+      const ps = paras(), last = ps[ps.length - 1];
+      pinBox = document.createElement("div"); pinBox.className = "mg-pin";
+      box.insertBefore(pinBox, fig);
+      for (let n = fig; n && n !== last; ) { const nx = n.nextSibling; pinBox.appendChild(n); n = nx; }
+      const fc = fig.querySelector("figcaption");
+      if (fc) { const c = document.createElement("div"); c.className = "mg-cap"; c.setAttribute("aria-hidden", "true"); c.textContent = fc.textContent; fig.after(c); }
+    }
+    const navh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 64;
+    const decide = () => {
+      if (!pinBox) return;
+      fig.style.maxWidth = ""; /* measure the full column */
+      const plan = pinPlan(box.clientWidth, vh(), navh());
+      pinned = !!plan;
+      box.classList.toggle("is-live", pinned);
+      fig.style.maxWidth = plan ? plan.figW.toFixed(1) + "px" : "";
+    };
+    decide();
     build();
     if (frozen) return;
-    if (box && !calm) box.classList.add("is-live");
     if (window.ResizeObserver) new ResizeObserver(() => { if (L && layoutFor(sc, fig).tall !== L.tall) build(); }).observe(fig);
     new IntersectionObserver(([e]) => {
       seen = e.isIntersecting;
+      if (!seen) hold(false);
       if (seen) { tick(); if (!fig.dataset.sent && window.posthog) { fig.dataset.sent = 1; window.posthog.capture("blog_scene_view", { slug: slug(), scene: fig.dataset.scene }); } }
       else cancelAnimationFrame(raf);
     }, { threshold: sc.scroll ? 0 : 0.25 }).observe(box || fig);
@@ -982,10 +1037,10 @@
       let pending = false;
       const onScroll = () => { if (!seen || pending) return; pending = true; requestAnimationFrame(() => { pending = false; frame(); }); };
       addEventListener("scroll", onScroll, { passive: true });
-      addEventListener("resize", onScroll, { passive: true });
+      addEventListener("resize", () => { const was = pinned; decide(); if (was !== pinned) frame(); onScroll(); }, { passive: true });
     }
   };
-  if (window.__mgHarness) { window.__mgHarness({ SC, layoutFor, stepProgress, mount }); return; }
+  if (window.__mgHarness) { window.__mgHarness({ SC, layoutFor, stepProgress, pinPlan, mount }); return; }
   const go = () => document.querySelectorAll("figure.mg[data-scene]").forEach(mount);
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 32px "Inter"'), document.fonts.load('600 20px "Inter"'), document.fonts.load('700 16px "JetBrains Mono"')]).catch(() => {}) : Promise.resolve();
   const start = () => fonts.then(go, go);
