@@ -96,6 +96,8 @@ A chat window beside each employee is the motor bolted onto the old shaft. The b
 
 **A swarm is organised around one job; a team is organised around responsibility.** Good swarms already have a coordinator, a shared board and a checker. What the word leaves out is what a company needs next: roles that last, memory that outlives the job, and a named person who answers for the result.
 
+For a single job, [six experiments on when agent swarms work](/blog/do-agent-swarms-work/) show what you gain by adding workers.
+
 Gil expects swarms to become the default, citing OpenAI running about 10,000 agents in parallel on a Navier-Stokes problem. He also dislikes the word. A swarm, he writes, "sounds like a threatening buzzing aggressive group of hornets you cannot control". He suggests teams, departments or collaborators, and jokes about "Agentic friends".
 
 We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add lasting roles, shared memory and someone who answers for the result.
