@@ -4,9 +4,33 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-21T00:00:00.000Z</updated>
+  <updated>2026-12-22T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>AI Agent Swarms for Work Without Tests: Who Checks the Result?</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-swarms-without-tests/" />
+    <id>https://munderdiffl.in/blog/ai-agent-swarms-without-tests/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</summary>
+  </entry>
+  <entry>
+    <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
+    <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
+    <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
+  </entry>
+  <entry>
+    <title>How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</title>
+    <link href="https://munderdiffl.in/blog/how-to-build-an-agent-swarm/" />
+    <id>https://munderdiffl.in/blog/how-to-build-an-agent-swarm/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
+  </entry>
   <entry>
     <title>How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</title>
     <link href="https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/" />
@@ -462,29 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
-  </entry>
-  <entry>
-    <title>AI Chief of Staff: Draft Your Monthly Investor Update</title>
-    <link href="https://munderdiffl.in/blog/ai-chief-of-staff/" />
-    <id>https://munderdiffl.in/blog/ai-chief-of-staff/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI chief of staff for founders: turn a month of notes, metrics and decisions into an investor update draft and a decisions log, with samples.</summary>
-  </entry>
-  <entry>
-    <title>AI for Consultants: Turn Discovery Notes Into a Proposal</title>
-    <link href="https://munderdiffl.in/blog/ai-for-consultants/" />
-    <id>https://munderdiffl.in/blog/ai-for-consultants/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for consultants, shown on one real task: turn messy discovery call notes into a proposal draft with scope, phases, fee placeholders and open questions.</summary>
-  </entry>
-  <entry>
-    <title>AI for Ecommerce: Product Pages and Replies for a Small Shop</title>
-    <link href="https://munderdiffl.in/blog/ai-for-ecommerce/" />
-    <id>https://munderdiffl.in/blog/ai-for-ecommerce/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for ecommerce on one real task: turn a product spreadsheet into product page copy and a reply sheet for buyer questions, then check every claim.</summary>
   </entry>
 </feed>

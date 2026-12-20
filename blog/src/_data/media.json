@@ -8586,5 +8586,38 @@
     },
     "inline": {},
     "youtube": []
+  },
+  "how-to-build-an-agent-swarm": {
+    "inline": {},
+    "title": "How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-build-an-agent-swarm/hero.png",
+      "alt": "How to build an agent swarm. A single yellow task splits into two checks and returns as a finished report.",
+      "prompt": "Title card from the hero scene in assets/media/how-to-build-an-agent-swarm/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "do-agent-swarms-work": {
+    "inline": {},
+    "title": "Do Agent Swarms Work? What 2026's Biggest Experiments Actually Found",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/do-agent-swarms-work/hero.png",
+      "alt": "Do agent swarms work? A chart shows gains on financial reasoning and losses on sequential planning.",
+      "prompt": "Title card from the hero scene in assets/media/do-agent-swarms-work/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-swarms-without-tests": {
+    "inline": {},
+    "title": "AI Agent Swarms for Work Without Tests: Who Checks the Result?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/ai-agent-swarms-without-tests/hero.png",
+      "alt": "Who checks the draft? A reviewer stamps a sheet after comparing the writing with its sources.",
+      "prompt": "Title card from the hero scene in assets/media/ai-agent-swarms-without-tests/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
