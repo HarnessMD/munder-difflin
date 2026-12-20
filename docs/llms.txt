@@ -1,62 +1,79 @@
 # Munder Difflin
 
-> Munder Difflin is free and open source: a desktop app that runs a team of coding agents
-> such as Claude Code, Codex and Gemini CLI on your own computer. Each agent is the real
-> CLI in its own terminal, signed in with the subscription or API key you already have.
-> Your clone, Michael, is the one agent you brief: he assigns the work, routes messages
-> between agents and brings back only what needs you (spend, scope and destructive steps).
-> Agents keep markdown memory in a shared, searchable palace, message each other through
-> mailboxes, and can run on a schedule, from Slack or from a webhook. The source in the
-> GitHub repository is MIT licensed. Current version: 0.6.0 (the source in the repository).
-> Latest app release: 0.5.6 (17 October 2026), installers for macOS (signed and notarized),
-> Windows and Linux.
+> Munder Difflin is a free and open source desktop app (MIT licensed) that runs a team of AI
+> agents as an office you can watch, on your own computer. It is for all kinds of knowledge
+> work: research, writing, analysis, planning, support, operations, and code too. Each agent
+> runs the real command line tool of an AI engine such as Claude Code, Codex or Gemini CLI in
+> its own terminal, signed in with the plan or API key you already have. Michael, the
+> orchestrator, takes your request, hands each piece to the right agent and asks you only
+> when it matters (spend, deletions, a change of scope). Agents, memory and tasks are plain
+> files on your computer. It runs on macOS, Windows and Linux. Current version: 0.6.0 (the
+> source on the main branch of the GitHub repository). The app you download can be newer:
+> the download page names its version.
 
-Engines it runs: Claude Code, OpenAI Codex, Gemini CLI, Antigravity (Gemini), xAI Grok,
-Kimi Code, Qwen, OpenCode, Crush, pi.dev, GitHub Copilot CLI, Cursor, or any custom command.
-Your own API keys and local models work too, through Ollama, LM Studio or vLLM.
+Checked on 21 December 2026 against the README, the pricing page and the home page.
 
-New in 0.5.6: Capabilities (Pro), a marketplace of 2,347 MCP servers, skills, plugins and tools
-from the public list HarnessMD/awesome-agent-capabilities, 622 of them reviewed by us; Integrations,
-one place for Slack, webhooks, the apps your agents use and your keys; and Teams, so your office
-talks to your teammates' offices. Agents also use fewer tokens by default, and a temp, a short lived
-agent for one job, can answer Slack, a teammate, a webhook or a schedule.
+Engines it runs: twelve, side by side in one office. Claude Code, Codex, Gemini CLI, Antigravity,
+Grok, Kimi Code, Qwen, OpenCode, Crush, Pi, GitHub Copilot and Cursor, plus any custom command.
+API keys and local models (Ollama, LM Studio, vLLM) work too. Munder Difflin does not sell model
+access: agents run on the plans you already pay for.
 
-Free and Pro: the app is free. Pro is a paid plan, $150 USD a year adjusted for purchasing power,
-that adds Capabilities, agent files, the Pro sidebar (Tasks, Inbox, Automations, Memory,
-Capabilities, Integrations) and the Stapler, which records meetings and sends messages, screenshots
-and files to any agent. As part of the 0.5.6 launch, Pro is free for everyone who signs in until
-Saturday 24 October 2026.
+How it works: you talk to one orchestrator. It does routine work itself, hands the rest to lasting
+agents (each with a role, a folder, a memory file and a mailbox) and starts a temp, a short lived
+agent, for a single job. Work is tracked on a task board (to do, doing, blocked, done). Every agent
+keeps its own memory, and the whole office can search what the others know. A circuit breaker
+watches every agent for loops, error storms and runaway spend.
+
+Plans, from https://harnessmd.com/pricing as read on 21 December 2026, in US dollars:
+
+- Free: $0. The app on your computer, MIT licensed, with Pro features up to 200 million tokens a month.
+- Pro: $39 a month or $350 a year (launch price; the list price is $49 a month or $490 a year). The Pro workspace and sidebar, the Stapler, Capabilities, Integrations and agent files, on one machine at a time.
+- Max: $138 a month or $1,150 a year (launch price; the list price is $148 a month or $1,480 a year). Everything in Pro plus a Cloud Office, a computer of your own that keeps your agents working while yours is off.
+- Teams: $49 a seat a month or $490 a seat a year. Pro for every seat. A Cloud Office is an add on at $99 a seat a month or $990 a seat a year.
+
+The free app is open source. Pro is a paid plan and is not open source. The Cloud Office comes with
+Max, or as an add on for Teams. The project has over 10,000 stars on GitHub.
 
 ## Product
 
-- [Download](https://harnessmd.com/download): macOS, Windows and Linux builds
-- [Homepage](https://munderdiffl.in/): features and FAQ
-- [GitHub repository](https://github.com/HarnessMD/munder-difflin): source, issues and releases
-- [Release notes](https://harnessmd.com/download#whats-new): what changed in each release from 0.5.2 to 0.5.6
+- [Download](https://harnessmd.com/download): the app for macOS, Windows and Linux, and what changed in each release
+- [Pricing](https://harnessmd.com/pricing): Free, Pro, Max and Teams
+- [Homepage](https://munderdiffl.in/): what the app does, a live demo and the FAQ
+- [GitHub repository](https://github.com/HarnessMD/munder-difflin): the MIT licensed source (Munder Difflin Classic), issues and releases
 - [Agent Gallery](https://munderdiffl.in/hires/): ready made agent roles to import
-- [Telemetry](https://github.com/HarnessMD/munder-difflin/blob/main/TELEMETRY.md): the anonymous usage events official builds send, and how to turn them off
+- [Telemetry](https://github.com/HarnessMD/munder-difflin/blob/main/TELEMETRY.md): the anonymous usage counts an official build sends, and how to turn them off
+- [Discord](https://discord.gg/SEDzP5ZPk5): questions and bugs
 
 ## Key guides
 
 - [How to install and use Munder Difflin](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/)
 - [Your first hour with Munder Difflin](https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/)
 - [Frequently asked questions](https://munderdiffl.in/blog/munder-difflin-faq/)
+- [The orchestrator](https://munderdiffl.in/blog/munder-difflin-orchestrator/): route work to the right agent
+- [Office Memory](https://munderdiffl.in/blog/munder-difflin-office-memory/): shared memory, searched by meaning
+- [Automations](https://munderdiffl.in/blog/munder-difflin-automations/): run your agents on a schedule
+- [Webhooks](https://munderdiffl.in/blog/munder-difflin-webhooks/): start work in your office from any app
+- [Integrations](https://munderdiffl.in/blog/munder-difflin-integrations/): agents use your apps, not your passwords
+- [The Stapler](https://munderdiffl.in/blog/munder-difflin-stapler/): capture, record or dictate from any app
+- [Cloud Office](https://munderdiffl.in/blog/munder-difflin-cloud-office/): agents that keep working with the lid shut
+- [Teams](https://munderdiffl.in/blog/munder-difflin-teams/): Pro on every seat, agents across offices
+- [Connect your AI to your office with MCP](https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/): Claude, ChatGPT, Gemini and Grok
+- [Connect Slack](https://munderdiffl.in/blog/connect-slack-to-munder-difflin/)
 - [How to hire from the Agent Gallery](https://munderdiffl.in/blog/how-to-hire-from-the-agent-gallery/)
 - [How the GOD orchestrator works](https://munderdiffl.in/blog/how-the-god-orchestrator-works/)
 - [How to talk to your orchestrator (voice)](https://munderdiffl.in/blog/how-to-talk-to-your-orchestrator/)
 - [Command Center guide](https://munderdiffl.in/blog/command-center-guide/): tasks, schedules, fleet and budgets
 - [Scheduling autonomous agent missions](https://munderdiffl.in/blog/scheduling-autonomous-agent-missions/)
 - [Trigger AI agents from Slack](https://munderdiffl.in/blog/trigger-ai-agents-from-slack/)
-- [How to use the built-in Monaco IDE](https://munderdiffl.in/blog/how-to-use-the-built-in-monaco-ide/)
-- [Give Claude Code long-term memory](https://munderdiffl.in/blog/give-claude-code-long-term-memory/)
+- [How to use the built in Monaco IDE](https://munderdiffl.in/blog/how-to-use-the-built-in-monaco-ide/)
+- [Give Claude Code long term memory](https://munderdiffl.in/blog/give-claude-code-long-term-memory/)
 - [Run a mixed engine office](https://munderdiffl.in/blog/run-a-mixed-engine-office/)
 - [Run Munder Difflin on open models](https://munderdiffl.in/blog/run-munder-difflin-on-open-models/)
 - [Run Munder Difflin on a Mac Mini](https://munderdiffl.in/blog/run-munder-difflin-on-a-mac-mini/)
-- [What's new in 0.5.6](https://harnessmd.com/download#whats-new)
 
 ## Comparisons
 
-- [Best Claude Code multi-agent tools](https://munderdiffl.in/blog/best-claude-code-multi-agent-tools/)
+- [Best Claude Code multi agent tools](https://munderdiffl.in/blog/best-claude-code-multi-agent-tools/)
 - [Claude Code orchestration tools compared](https://munderdiffl.in/blog/claude-code-orchestration-tools-compared/)
 - [Claude Code alternatives](https://munderdiffl.in/blog/claude-code-alternatives/)
 - [qm vs Munder Difflin](https://munderdiffl.in/blog/qm-vs-munder-difflin/)
@@ -643,6 +660,6 @@ Saturday 24 October 2026.
 
 ## Full content
 
-- [Blog index](https://munderdiffl.in/blog/): articles on multi-agent orchestration, Claude Code, and harness engineering
+- [Blog index](https://munderdiffl.in/blog/): guides, comparisons and pricing for AI agents and coding tools
 - [Sitemap](https://munderdiffl.in/sitemap.xml)
-- [llms-full.txt](https://munderdiffl.in/llms-full.txt): extended version of this file
+- [llms-full.txt](https://munderdiffl.in/llms-full.txt): the long version of this file, with how the app works, plans, install, privacy, the pinned guides in full and every post
