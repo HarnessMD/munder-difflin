@@ -8,7 +8,8 @@
  * task and stopped after a few steps (12 Dec 2026, three Gemini Neon temps).
  * Now the provider table marks agy `taskInInitialPrompt`, the spawn puts the
  * whole dispatch after the hive protocol as «YOUR TASK NOW», and the dispatch
- * is filed as read so no wake types it a second time.
+ * is put on record as read when it is created (hive.sendFiled), never pending,
+ * so no wake types it a second time.
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -25,7 +26,8 @@ require.cache[electron] = {
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 const { providerPreset, taskRidesInitialPrompt, withInitialTask, INITIAL_PROMPT_MAX_CHARS } = loadTs('src/shared/agentProvider.ts');
-const { deliverTempDispatch, REPLACES_FIRST_PROMPT } = loadTs('src/main/tempDispatch.ts');
+const { deliverTempDispatch, dispatchCarried, firstPromptOf, startTemp, REPLACES_FIRST_PROMPT } = loadTs('src/main/tempDispatch.ts');
+const { createSpawnAgent } = loadTs('src/core/spawnAgent.ts');
 
 const TASK = '[TEMP JOB] You are a temp. The job: fix the login button.';
 
@@ -94,102 +96,219 @@ test('without a task, and for every other provider, the first prompt is unchange
   assert.ok(!codex.args.some((a) => a.includes(TASK)), 'codex keeps the typed dispatch');
 });
 
-// The step processSpawnRequest runs after the start (index.ts is not importable
-// on its own: these drive the same function it calls, with a real floor).
+// The step processSpawnRequest runs (index.ts is not importable on its own: its
+// start and its dispatch live in tempDispatch.ts, driven here with a real floor
+// and the real spawn path, createSpawnAgent, down to hive.ensureAgent).
 
-/** A floor with god and one agy temp started with TASK; returns what the start gave. */
-async function agyTemp(t, id, task = TASK) {
+/** A floor with god on it. */
+function floor(t) {
   const home = sandboxHome(t);
   const hive = new HiveManager(() => home);
-  await hive.ensureAgent({ id: 'god', name: 'Michael', provider: 'claude', cwd: home, isGod: true });
-  const inj = await hive.ensureAgent({ id, name: 'Kelly', provider: 'antigravity', role: 'temp', cwd: home }, { initialTask: task });
-  const inbox = path.join(home, 'hive', 'agents', id, 'inbox');
-  const sent = [];
-  const deps = {
-    send: (body) => { sent.push(body); return hive.send({ to: id, conversation: id, act: 'request', subject: 'Kelly', body }, 'god'); },
-    settle: (mid) => { hive.settleInbox(id, Number.POSITIVE_INFINITY, new Set([mid])); },
-    log: () => {}
-  };
-  return { hive, inj, inbox, sent, deps };
+  return { home, hive };
 }
 
-test('carried: the start held the dispatch, so it is sent for the record and filed as read', async (t) => {
-  const { hive, inj, inbox, sent, deps } = await agyTemp(t, 'worker-agy-carried');
-  let built = 0;
-  const out = deliverTempDispatch({
-    initialTask: TASK, guessedOwnWorktree: false, actualOwnWorktree: false, args: inj.args,
-    build: () => { built++; return 'rebuilt'; }, ...deps
+/**
+ * The real spawnAgentCore (core/spawnAgent.ts) over a real HiveManager. Only the
+ * host is stubbed; the start stops after the hive provisioning (an empty
+ * loginScript with manualSetup returns there), so no process is started.
+ * `seen` records the initialTask each ensureAgent call received.
+ */
+function realSpawn(home, hive) {
+  const seen = [];
+  const ensure = hive.ensureAgent.bind(hive);
+  hive.ensureAgent = (meta, o = {}) => { seen.push(o.initialTask); return ensure(meta, o); };
+  const none = () => undefined;
+  const core = createSpawnAgent({
+    ptyManager: { isCommandAvailable: () => true, commandPath: (b) => b, childEnv: (e) => e ?? {} },
+    launchEnvReady: async () => {},
+    ptyOwners: new Map(), ptyToAgent: new Map(), agentRuns: new Map(),
+    pendingInstallRelaunch: new Map(), pendingCliMissing: new Map(), pendingCliSetup: new Map(),
+    worktreePaths: new Map(), worktreeOrigins: new Map(), worktreeBases: new Map(), worktreeFinalizing: new Map(),
+    loginWatcher: { track: none }, enableCodexRemoteForSpawn: async () => false,
+    sendCliMissing: none, watchSignIn: none, endCliSetup: none, sendCliSetup: none,
+    hive, workerWake: {},
+    memory: { active: () => false, bin: none, env: () => ({}) },
+    knowledge: { active: () => false, env: () => ({}) },
+    nextRestoreSlowSeq: () => 0, isPackaged: () => false,
+    brokerGrants: {}, BACKEND_KEY_ENV: {}, providerKeyRef: (b) => b,
+    syncKeepAwake: none, breakerToast: none,
+    skillsResourceDir: () => path.join(home, 'no-skills'),
+    findCodexHomeForSession: () => null, spawnFailReason: () => 'spawn_error',
+    claudeHookTransport: async () => undefined,
+    readConfig: () => ({}), ensureClaudePermissionsAccepted: none, modelForRole: none,
+    integrations: { getSecret: none, listSecretRefs: () => [] }
   });
-  assert.equal(out, 'carried');
-  assert.equal(built, 0, 'nothing is rebuilt');
-  assert.deepEqual(sent, [TASK]);
-  assert.deepEqual(hive.inbox('worker-agy-carried'), [], 'no pending mail: no wake types it again');
-  assert.equal(fs.readdirSync(path.join(inbox, '.done')).length, 1, 'kept, as read, for the record');
-});
+  return { core, seen };
+}
 
-test('carried compares trimmed: a dispatch with surrounding blanks still counts', async (t) => {
-  const { hive, inj, deps } = await agyTemp(t, 'worker-agy-trim', `\n  ${TASK}  \n`);
-  const out = deliverTempDispatch({
-    initialTask: `\n  ${TASK}  \n`, guessedOwnWorktree: false, actualOwnWorktree: false, args: inj.args,
-    build: () => 'rebuilt', ...deps
-  });
-  assert.equal(out, 'carried');
-  assert.deepEqual(hive.inbox('worker-agy-trim'), []);
-});
-
-test('failed provisioning: a clone told it has its own worktree, started without one, gets the rebuilt dispatch typed', async (t) => {
-  const { hive, inj, sent, deps } = await agyTemp(t, 'worker-agy-clone');
+/** One temp started the way processSpawnRequest starts it, then its dispatch delivered. */
+async function startAndDeliver(t, { id, provider = 'antigravity', command = 'agy', cloneCwd, cloneFolder, worktreePath, build, file }) {
+  const { home, hive } = floor(t);
+  await hive.ensureAgent({ id: 'god', name: 'Michael', provider: 'claude', cwd: home, isGod: true });
+  const { core, seen } = realSpawn(home, hive);
+  const spawnOpts = {
+    id, cwd: home, command, args: [], provider,
+    hive: { id, name: 'Kelly', provider, role: 'temp', cwd: home },
+    loginScript: '', manualSetup: true, installNow: true
+  };
   const asked = [];
-  const out = deliverTempDispatch({
-    initialTask: TASK, guessedOwnWorktree: true, actualOwnWorktree: false, args: inj.args,
-    build: (own) => { asked.push(own); return 'CLONE BRIEF without a cwd'; }, ...deps
+  const builder = build ?? ((own) => `${TASK} (own worktree: ${own})`);
+  const started = await startTemp({
+    rides: taskRidesInitialPrompt(provider),
+    cloneCwd, cloneFolder,
+    build: (own) => { asked.push(own); return builder(own); },
+    start: async (initialTask) => {
+      if (initialTask) spawnOpts.initialTask = initialTask;
+      const res = await core(spawnOpts, null);
+      return worktreePath ? { ...res, worktreePath } : res;
+    }
   });
-  assert.equal(out, 'typed');
-  assert.deepEqual(asked, [false], 'rebuilt from the real result');
-  assert.equal(sent[0], REPLACES_FIRST_PROMPT + 'CLONE BRIEF without a cwd', 'and it says it replaces the first prompt\'s');
-  assert.equal(hive.inbox('worker-agy-clone').length, 1, 'pending, so a wake types it');
+  const sent = [];
+  const filed = [];
+  const logged = [];
+  const dispatch = { to: id, conversation: `worker-${id}`, act: 'request', subject: 'Kelly' };
+  const outcome = deliverTempDispatch({
+    ...started,
+    args: spawnOpts.args,
+    promptFlag: providerPreset(provider).initialPromptFlag,
+    build: (own) => { asked.push(own); return builder(own); },
+    send: (body) => { sent.push(body); return hive.send({ ...dispatch, body }, 'god'); },
+    file: file ? file(hive) : (body) => { filed.push(body); return hive.sendFiled({ ...dispatch, body }, 'god'); },
+    log: (m) => logged.push(m)
+  });
+  const inbox = path.join(home, 'hive', 'agents', id, 'inbox');
+  const doneDir = path.join(inbox, '.done');
+  const pending = fs.readdirSync(inbox).filter((f) => f.endsWith('.json'));
+  const done = fs.existsSync(doneDir) && fs.statSync(doneDir).isDirectory() ? fs.readdirSync(doneDir).filter((f) => f.endsWith('.json')) : [];
+  return { hive, started, spawnOpts, seen, asked, sent, filed, logged, outcome, pending, done };
+}
+
+test('spawnAgent: an agy temp\'s dispatch reaches ensureAgent and rides after -i, then is filed as read, never pending', async (t) => {
+  const r = await startAndDeliver(t, { id: 'worker-agy-carried' });
+  const job = `${TASK} (own worktree: false)`;
+  assert.deepEqual(r.seen, [job], 'spawnAgentCore handed initialTask to ensureAgent');
+  const prompt = r.spawnOpts.args[r.spawnOpts.args.lastIndexOf('-i') + 1];
+  assert.ok(prompt.endsWith(job), 'the final argv carries it as the first prompt');
+  assert.equal(r.outcome, 'carried');
+  assert.deepEqual(r.asked, [false], 'built once, on the guess; not rebuilt');
+  assert.deepEqual(r.sent, [], 'never sent pending');
+  assert.deepEqual(r.filed, [job]);
+  assert.deepEqual(r.pending, [], 'nothing pending: no wake or drain can type it');
+  assert.equal(r.done.length, 1, 'kept, as read, for the record');
+  assert.deepEqual(r.hive.inbox('worker-agy-carried'), []);
 });
 
-test('over size: a dispatch too long for one argument stays out of the prompt and is typed', async (t) => {
+test('spawnAgent: a clone guessed to get its own worktree that got one carries its dispatch', async (t) => {
+  const r = await startAndDeliver(t, { id: 'worker-agy-clone-ok', cloneCwd: '/repo/of/source', worktreePath: '/wt/clone' });
+  assert.equal(r.started.guessedOwnWorktree, true);
+  assert.equal(r.started.actualOwnWorktree, true, 'res.worktreePath set');
+  assert.deepEqual(r.seen, [`${TASK} (own worktree: true)`]);
+  assert.equal(r.outcome, 'carried');
+  assert.deepEqual(r.pending, []);
+});
+
+test('spawnAgent: a clone guessed to get its own worktree that started without one gets the rebuilt dispatch typed', async (t) => {
+  const r = await startAndDeliver(t, { id: 'worker-agy-clone', cloneCwd: '/repo/of/source' });
+  assert.equal(r.started.guessedOwnWorktree, true);
+  assert.equal(r.started.actualOwnWorktree, false, 'no res.worktreePath');
+  assert.equal(r.outcome, 'typed');
+  assert.deepEqual(r.asked, [true, false], 'the prompt on the guess, the typed one from the real result');
+  assert.deepEqual(r.sent, [REPLACES_FIRST_PROMPT + `${TASK} (own worktree: false)`], 'and it says it replaces the first prompt\'s');
+  assert.deepEqual(r.filed, []);
+  assert.equal(r.pending.length, 1, 'pending, so a wake types it');
+});
+
+test('spawnAgent: a clone with a plain folder is never guessed to have a worktree and carries its dispatch', async (t) => {
+  const r = await startAndDeliver(t, { id: 'worker-agy-plain', cloneCwd: '/repo/of/source', cloneFolder: '/plain/clone' });
+  assert.equal(r.started.guessedOwnWorktree, false);
+  assert.equal(r.outcome, 'carried');
+});
+
+test('spawnAgent: a provider that does not take its task in the first prompt gets no initialTask and the typed dispatch', async (t) => {
+  const r = await startAndDeliver(t, { id: 'worker-codex-job', provider: 'codex', command: 'codex' });
+  assert.equal(r.started.initialTask, undefined);
+  assert.deepEqual(r.seen, [undefined], 'ensureAgent got no task');
+  assert.ok(!r.spawnOpts.args.some((a) => a.includes(TASK)), 'not in the argv');
+  assert.equal(r.outcome, 'typed');
+  assert.deepEqual(r.sent, [`${TASK} (own worktree: false)`], 'no replace line: the prompt never held a job');
+  assert.equal(r.pending.length, 1);
+});
+
+test('spawnAgent: a dispatch that fails to build before the start costs only the first prompt\'s copy', async (t) => {
+  let calls = 0;
+  const r = await startAndDeliver(t, {
+    id: 'worker-agy-nobuild',
+    build: () => { if (calls++ === 0) throw new Error('index unwritable'); return TASK; }
+  });
+  assert.deepEqual(r.seen, [undefined], 'the start went on without it');
+  assert.equal(r.outcome, 'typed');
+  assert.deepEqual(r.sent, [TASK]);
+  assert.equal(r.pending.length, 1);
+});
+
+test('spawnAgent: a dispatch too long for one argument stays out of the prompt and is typed', async (t) => {
   const big = TASK + ' ' + 'x'.repeat(INITIAL_PROMPT_MAX_CHARS);
-  const { hive, inj, sent, deps } = await agyTemp(t, 'worker-agy-big', big);
-  const prompt = inj.args[inj.args.indexOf('-i') + 1];
+  const r = await startAndDeliver(t, { id: 'worker-agy-big', build: () => big });
+  const prompt = r.spawnOpts.args[r.spawnOpts.args.lastIndexOf('-i') + 1];
   assert.ok(!prompt.includes('YOUR TASK NOW'), 'the prompt is the protocol alone');
   assert.ok(prompt.length <= INITIAL_PROMPT_MAX_CHARS);
-  const out = deliverTempDispatch({
-    initialTask: big, guessedOwnWorktree: false, actualOwnWorktree: false, args: inj.args,
-    build: () => big, ...deps
-  });
-  assert.equal(out, 'typed');
-  assert.equal(sent[0], big, 'no replace line: the prompt never held a job');
-  assert.equal(hive.inbox('worker-agy-big').length, 1);
+  assert.equal(r.outcome, 'typed');
+  assert.deepEqual(r.sent, [big], 'no replace line: the prompt never held a job');
+  assert.equal(r.pending.length, 1);
 });
 
-test('send failure: nothing is carried and nothing is filed', async (t) => {
-  const { inj } = await agyTemp(t, 'worker-agy-nosend');
-  let settled = 0;
+test('filing that fails is reported: logged, sent typed once, never "carried"', async (t) => {
+  // A file named .done where the folder should be: the real sendFiled cannot write.
+  const r = await startAndDeliver(t, {
+    id: 'worker-agy-nofile',
+    file: (hive) => (body) => {
+      const inbox = path.join(hive.root(), 'agents', 'worker-agy-nofile', 'inbox');
+      fs.writeFileSync(path.join(inbox, '.done'), 'in the way');
+      return hive.sendFiled({ to: 'worker-agy-nofile', act: 'request', subject: 'Kelly', body }, 'god');
+    }
+  });
+  assert.equal(r.outcome, 'typed');
+  assert.match(r.logged[0], /could not be filed as read/);
+  assert.deepEqual(r.sent, [`${TASK} (own worktree: false)`], 'the same job, no replace line');
+  assert.equal(r.pending.length, 1, 'pending once, so the temp still gets it');
+  assert.deepEqual(r.done, []);
+});
+
+test('sendFiled refuses god, a broadcast and an id that is not on the floor, and writes nothing', async (t) => {
+  const { home, hive } = floor(t);
+  await hive.ensureAgent({ id: 'god', name: 'Michael', provider: 'claude', cwd: home, isGod: true });
+  for (const to of ['god', 'human', 'broadcast', 'worker-nobody']) {
+    assert.throws(() => hive.sendFiled({ to, act: 'request', subject: 's', body: 'b' }, 'system'), /sendFiled/);
+  }
+  assert.deepEqual(hive.inbox('god'), []);
+});
+
+test('send failure: nothing is carried and nothing is filed', () => {
+  const args = ['-i', `PROTOCOL\n\nYOUR TASK NOW: x\n\n${TASK}`];
+  let filed = 0;
   const logged = [];
   const out = deliverTempDispatch({
-    initialTask: TASK, guessedOwnWorktree: false, actualOwnWorktree: false, args: inj.args,
+    initialTask: TASK, guessedOwnWorktree: true, actualOwnWorktree: false, args, promptFlag: '-i',
     build: () => TASK,
     send: () => { throw new Error('disk full'); },
-    settle: () => { settled++; },
+    file: () => { filed++; return { id: 'x' }; },
     log: (m) => logged.push(m)
   });
   assert.equal(out, 'failed');
-  assert.equal(settled, 0);
+  assert.equal(filed, 0);
   assert.match(logged[0], /send failed/);
 });
 
-test('processSpawnRequest hands the real start result to deliverTempDispatch', () => {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src/main/index.ts'), 'utf8');
-  const start = src.indexOf('async function processSpawnRequest(');
-  const end = src.indexOf('\nasync function ', start + 1);
-  const body = src.slice(start, end === -1 ? undefined : end);
-  assert.ok(body.includes('buildDispatch(guessedOwnWorktree)'), 'the first prompt is built on the guess');
-  assert.ok(body.includes('deliverTempDispatch({'), 'the after-start step is the tested one');
-  assert.match(body, /actualOwnWorktree: !!cloneCwd && !!res\.worktreePath/);
-  assert.match(body, /args: spawnOpts\.args/);
-  assert.equal(body.indexOf('hive.settleInbox(workerId, Number.POSITIVE_INFINITY'), body.indexOf('settle: (id) =>') + 'settle: (id) => { '.length,
-    'the only settle is the one passed in');
+test('dispatchCarried reads only the entry right after -i, compared trimmed', () => {
+  const base = { initialTask: `\n  ${TASK}  \n`, guessedOwnWorktree: false, actualOwnWorktree: false, promptFlag: '-i' };
+  const prompt = `PROTOCOL\n\nYOUR TASK NOW: x\n\n${TASK}`;
+  assert.equal(dispatchCarried({ ...base, args: ['--model', 'm', '-i', prompt] }), true);
+  assert.equal(dispatchCarried({ ...base, args: ['-i', `${prompt}  \n`] }), true, 'blanks around the prompt do not count');
+  assert.equal(dispatchCarried({ ...base, args: ['--note', TASK, '-i', 'PROTOCOL'] }), false, 'the task in another argument is no carry');
+  assert.equal(dispatchCarried({ ...base, args: [TASK, '-i'] }), false, 'a flag with no value is no carry');
+  assert.equal(dispatchCarried({ ...base, args: [prompt] }), false, 'no -i, no carry');
+  assert.equal(dispatchCarried({ ...base, args: ['-i', prompt.replace('fix the', 'fix  the')] }), false, 'a prompt altered by quoting is typed again');
+  assert.equal(dispatchCarried({ ...base, args: ['-i', 'old', '-i', prompt] }), true, 'the last -i is the one ensureAgent added');
+  assert.equal(dispatchCarried({ ...base, args: ['--x', prompt], promptFlag: undefined }), true, 'positional: the last argument');
+  assert.equal(firstPromptOf(['-i'], '-i'), undefined);
 });

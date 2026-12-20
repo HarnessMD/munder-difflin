@@ -2879,6 +2879,37 @@ export class HiveManager {
     return msg;
   }
 
+  /** Put a message on record as already read: it is written straight into the
+   *  recipient's inbox/.done and is never pending in inbox/, so no drain, wake
+   *  or Stop hook can type it. For a temp's dispatch that rode in its first
+   *  prompt (main/tempDispatch.ts); a send followed by a filing would leave it
+   *  pending for a moment, and a drain in that moment typed it a second time.
+   *  Only to one agent on the floor (never god, human or a broadcast). Throws
+   *  when it cannot be written; then nothing was written anywhere. */
+  sendFiled(partial: Partial<HiveMessage>, from = 'system'): HiveMessage {
+    const msg = this.normalize(partial, from);
+    const to = msg.to;
+    if (to === 'broadcast' || to === 'human' || to === 'god' || to === this.registry().godId || !this.registry().agents[to]) {
+      throw new Error(`hive: sendFiled is for one agent on the floor, not ${JSON.stringify(to)}`);
+    }
+    if (!isSafeMessageId(msg.id)) throw new Error(`hive: refusing an unsafe message id ${JSON.stringify(msg.id)}`);
+    const inbox = join(this.agentDir(to), 'inbox');
+    if (!existsSync(inbox)) throw new Error(`hive: no inbox for ${to}`);
+    const done = join(inbox, '.done');
+    mkdirSync(done, { recursive: true });
+    const p = join(done, `${msg.id}.json`);
+    this.atomicWriteJson(p, msg);
+    // atomicWriteJson logs and carries on for some failures: the file is the proof.
+    if (!existsSync(p)) throw new Error(`hive: ${msg.id} was not written`);
+    // Filed: from here nothing may throw, or the caller would send it again.
+    try {
+      this.appendLog({ kind: 'message', from: msg.from, to, act: msg.act, subject: msg.subject, id: msg.id, delivered: [to], filed: true });
+      this.emitMessage(msg, [to]);
+      this.commit(`hive: msg ${msg.from}→${to} (${msg.act}, filed as read)`);
+    } catch { /* log and floor only */ }
+    return msg;
+  }
+
   private routeMessage(msg: HiveMessage): void {
     const reg = this.registry();
     const godId = reg.godId ?? 'god';
