@@ -153,10 +153,23 @@ export default function (eleventyConfig) {
   // layout tags go, site links become absolute, and headings move down two
   // levels so each guide sits under its own "###" title.
   eleventyConfig.addFilter("llmsMarkdown", (raw, origin = "") => {
-    const plain = (s) => String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    let t = String(raw || "")
-      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+    // Repeat each removal until nothing changes, so a nested or split tag
+    // cannot leave a new one behind. The output is a plain text file.
+    const dropAll = (s, re) => {
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(re, "");
+      } while (s !== prev);
+      return s;
+    };
+    const plain = (s) =>
+      dropAll(String(s), /<[^>]*>/g).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+    let t = String(raw || "");
+    t = dropAll(t, /<script\b[\s\S]*?<\/script\b[^>]*>/gi);
+    t = dropAll(t, /<style\b[\s\S]*?<\/style\b[^>]*>/gi);
+    t = dropAll(t, /<\/?(script|style)\b[^>]*>/gi);
+    t = t
       .replace(/<link\b[^>]*>/gi, "")
       .replace(/<figure\b[\s\S]*?<\/figure>/gi, (m) => {
         const c = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(m);
