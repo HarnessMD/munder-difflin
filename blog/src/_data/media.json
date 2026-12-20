@@ -8550,5 +8550,74 @@
       "prompt": "Title card: the hero scene in assets/media/rethinking-claude-code-best-practices/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "who-is-xqc": {
+    "title": "Who Is xQc? The Streamer Building Games With AI Agent Swarms",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/who-is-xqc/hero.png",
+      "alt": "Title card. Large text reads Who is xQc?, above the line the streamer building games with AI agents. Below, a stream window whose chat lines are turning into a grid of agent desks.",
+      "prompt": "Title card from assets/media/who-is-xqc/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "how-to-vibe-code-like-xqc": {
+    "title": "How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-vibe-code-like-xqc/hero.png",
+      "alt": "Title card. Large text reads How to vibe code like xQc, above the line swarms, rage prompts and what actually works. Below, a loose swarm of dots beside a calm team board with a lead.",
+      "prompt": "Title card from assets/media/how-to-vibe-code-like-xqc/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "vibe-code-like-xqc-on-a-budget": {
+    "title": "How to Build Like xQc Without Unlimited Tokens",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/vibe-code-like-xqc-on-a-budget/hero.png",
+      "alt": "Title card. Large text reads Build like xQc without unlimited tokens. Below, three token meters each have a cap line, and the third has stopped at its cap under a capped label.",
+      "prompt": "Title card from assets/media/vibe-code-like-xqc-on-a-budget/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "how-to-build-an-agent-swarm": {
+    "inline": {},
+    "title": "How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-build-an-agent-swarm/hero.png",
+      "alt": "How to build an agent swarm. A single yellow task splits into two checks and returns as a finished report.",
+      "prompt": "Title card from the hero scene in assets/media/how-to-build-an-agent-swarm/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "do-agent-swarms-work": {
+    "inline": {},
+    "title": "Do Agent Swarms Work? What 2026's Biggest Experiments Actually Found",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/do-agent-swarms-work/hero.png",
+      "alt": "Do agent swarms work? A chart shows gains on financial reasoning and losses on sequential planning.",
+      "prompt": "Title card from the hero scene in assets/media/do-agent-swarms-work/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-swarms-without-tests": {
+    "inline": {},
+    "title": "AI Agent Swarms for Work Without Tests: Who Checks the Result?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/ai-agent-swarms-without-tests/hero.png",
+      "alt": "Who checks the draft? A reviewer stamps a sheet after comparing the writing with its sources.",
+      "prompt": "Title card from the hero scene in assets/media/ai-agent-swarms-without-tests/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

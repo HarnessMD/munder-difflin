@@ -115,6 +115,8 @@ mostly in orchestration model and ecosystem:
 The 2026 trend is convergence on common abstractions (graphs, roles, handoffs) with differentiation in
 ecosystem depth and ops tooling. Pick for the orchestration model you need, not the logo.
 
+See [how to build an agent swarm](/blog/how-to-build-an-agent-swarm/) for the code behind tool calls, handoffs and parallel workflows.
+
 ## How the patterns map onto a hive
 
 A concrete system makes the patterns less abstract. Munder Difflin runs several at once:
