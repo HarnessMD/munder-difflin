@@ -41,7 +41,7 @@ Collins noticed. It named vibe coding its [Word of the Year 2025](https://blog.c
 
 ## Is vibe coding bad?
 
-No, not for the jobs it fits. Karpathy himself said it was not too bad for throwaway weekend projects, and that is still the honest range: a prototype to show an idea, a personal script that renames your photos, a one page internal tool or a demo you will delete on Friday. If it breaks, you lose an afternoon.
+No, not for the jobs it fits. Karpathy himself said it was not too bad for throwaway weekend projects, and that is still the honest range: a prototype to show an idea, a personal script that renames your photos, a one page internal tool or a demo you will delete on Friday. If it breaks, you lose an afternoon. For vibe coding at full volume, see [how to vibe code like xQc](/blog/how-to-vibe-code-like-xqc/), the streamer who builds games live by giving orders to swarms of AI agents.
 
 It bites in three places.
 
