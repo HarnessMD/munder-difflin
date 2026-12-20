@@ -32,7 +32,7 @@ If you would rather run several agents side by side than pick one, [Munder Diffl
 
 ## What are Cursor and Cline?
 
-**Cursor** calls itself "your coding agent for building ambitious software". It ships a desktop editor, a CLI you install with one command, cloud agents, code review through Bugbot and code hosting through Origin. Cursor's blog says "Cursor has officially been acquired by SpaceX" (14 Aug 2026), and since 12 Oct 2026, per Cursor's forum post, its plans are sold as part of The X Subscription, which its docs call "one subscription for Grok, Cursor, and X". Cursor's public GitHub repository lists no licence.
+**Cursor** calls itself "your coding agent for building ambitious software". It ships a desktop editor, a CLI you install with one command, cloud agents, code review through Bugbot and code hosting through Origin. Cursor's blog says "Cursor has officially been acquired by SpaceX" (14 Aug 2026), and since 12 Oct 2026, per Cursor's forum post, its plans are sold as part of The X Subscription, which its docs call "one subscription for Grok, Cursor, and X". Cursor's public GitHub repository lists no licence. On 30 Nov 2026, per [grok.com](https://grok.com/news/cursor-is-now-grok-build), Cursor became the [Grok Build desktop app](/blog/cursor-is-now-grok-build/).
 
 **Cline** calls itself "The open source coding agent in your IDE, terminal, & desktop." It runs as a VS Code extension, a JetBrains plugin, a CLI with a headless mode, a desktop app and an SDK. Apache 2.0, 70,550 stars and extension v4.1.25 (16 Oct 2026) on 19 Oct 2026. Our [Kilo Code vs Cline](/blog/kilo-code-vs-cline/) page compares it with another open source coding agent.
 

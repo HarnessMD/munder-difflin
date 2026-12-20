@@ -33,9 +33,12 @@ same file, a third pushes a half-finished branch, and you're refereeing instead 
 that succeed with agents don't have more agents — they have *structure*. This is a practical playbook for
 that structure: who does what, how the work flows, and which rails keep it from going off the road.
 
+Tools like Pentagon put such a team on one shared canvas; our [Pentagon alternatives](/blog/pentagon-alternatives/) guide compares five others.
+
 ## Roles: one orchestrator, a few specialists
 
 Treat your agents like a small team with a lead, not a pile of interchangeable workers.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) shows the difference in one picture.
 
 Start with **one orchestrator** — the agent that holds the plan, breaks work into tasks, assigns them, and
 decides what's ready to integrate. Everything routes through it, so there's a single place that knows the
@@ -134,5 +137,8 @@ gives them a shared picture and rails — that's the difference between several 
 Munder Difflin gives a small team exactly this playbook out of the box — an orchestrator, file-based
 handoffs, shared memory, and [the guardrails that keep a hive safe](https://munderdiffl.in/#how), all
 running locally on your machine.
+
+For a worked weekly loop with three agents in one folder, read [AI Agents for Business: A Weekly Loop for a One Person Studio](/blog/ai-agents-for-business/).
+
 [Download Munder Difflin](https://munderdiffl.in/#install) to put a small team of agents to work today;
 it's free and open source.

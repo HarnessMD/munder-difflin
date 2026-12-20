@@ -137,13 +137,19 @@ In our experience, most beginner trouble is a full context window. Everything Cl
 
 The fuller list is in [Claude Code best practices](/blog/claude-code-best-practices/).
 
+For a second opinion on files from chat, [send a review from OpenClaw to an agent on Claude Code](/blog/connect-openclaw-to-claude-code/).
+
 ## Where to go next
 
 Once the basics feel boring, pick one:
+
+To ask for a separate failing test from chat, [connect Grok Bot to Claude Code](/blog/connect-grok-bot-to-claude-code/).
 
 * [Hooks](/blog/claude-code-hooks-explained/), for scripts that must run every time.
 * [Adding an MCP server](/blog/how-to-add-an-mcp-server-to-claude-code/), to connect outside tools.
 * [Subagents](/blog/claude-code-subagents-vs-multi-agent-harness/), to keep research out of your main context.
 * [Managing multiple Claude Code sessions](/blog/manage-multiple-claude-code-sessions/), for when one terminal stops being enough.
+
+For a second opinion from a separate agent, [send a review from Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/).
 
 <link rel="stylesheet" href="/blog/assets/media/how-to-use-claude-code/motion.css"><script defer src="/blog/assets/media/how-to-use-claude-code/motion.js"></script>

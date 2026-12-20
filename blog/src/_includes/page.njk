@@ -1,5 +1,8 @@
 {% extends "base.njk" %}
 {% block content %}
+{% if theme.corkboard %}
+{% include "corkboard/page.njk" %}
+{% else %}
 <header class="page-head wrap">
   {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
   <h1>{{ heading or title }}</h1>
@@ -10,4 +13,5 @@
     {{ content | safe }}
   </div>
 </div>
+{% endif %}
 {% endblock %}

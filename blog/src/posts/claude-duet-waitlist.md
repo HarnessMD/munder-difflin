@@ -1,8 +1,9 @@
 ---
-title: "Claude Duet Waitlist: Who Gets In First, and What to Use Meanwhile"
-seoTitle: "Claude Duet Waitlist (Oct 2026): How to Join, Who Qualifies, How Long"
-description: "How to join the Claude Duet waitlist, who qualifies first (US Pro and Max), what Anthropic says about timing, and three things you can use while you wait."
+title: "Claude Duet Waitlist Is Over: How to Get Claude Duet Now"
+seoTitle: "Claude Duet Waitlist Ended (Dec 2026): How to Get It Now"
+description: "The Claude Duet waitlist ended on 10 Dec 2026. Get the app now on Pro, Max, Ultra or Team in 150+ countries; not yet in the UK, EEA or Switzerland."
 date: 2026-10-22
+updated: 2026-12-14
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -10,63 +11,79 @@ primaryKeyword: "claude duet waitlist"
 secondaryKeywords: ["how to get claude duet", "claude duet access", "claude duet invite", "claude duet availability", "claude duet uk", "claude duet team plan"]
 tags: ["Guides", "AI Agents"]
 faq:
-  - q: "How long is the Claude Duet waitlist?"
-    a: "Anthropic has not said. Its announcement of 21 Oct 2026 says only that it is starting with Pro and Max users in the US and will email you as soon as Claude Duet is ready for you. Any wait time you read elsewhere is a guess."
-  - q: "Can I join the Claude Duet waitlist from outside the US?"
-    a: "Anthropic says the research preview starts with Pro and Max subscribers in the US. It does not give a date for other countries. If you are elsewhere, the open source alternatives on this page have no region limit."
+  - q: "Is there still a Claude Duet waitlist?"
+    a: "No. Anthropic's update of 10 Dec 2026 says Claude Duet \"is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.\" You download the app and sign in with your Claude account. Checked 14 Dec 2026."
+  - q: "Can I get Claude Duet outside the US?"
+    a: "Yes, in most countries. Anthropic's help article says Claude Duet is available in 153 countries and that access depends on the country your paid plan is billed in. Plans billed in the UK, Switzerland or the EEA are not supported yet; Anthropic says it is working to bring Duet there."
   - q: "Is Claude Duet on Team or Enterprise plans?"
-    a: "Not yet. The product page says Team and Enterprise plans are not included yet. During the preview, Duet is included in Pro and Max plans."
+    a: "Team, yes: Duet also has to be on for your organization, and Anthropic says it turns on for Team plans in supported countries on 17 Dec 2026 unless an owner keeps it off; some organizations, such as those with network egress turned off, are not turned on automatically. Enterprise plans can request private beta access through their account team or Anthropic's sales team."
   - q: "Does Claude Duet cost extra?"
-    a: "Not during the research preview. Anthropic says it is included in Pro and Max plans and uses the same usage limits as the rest of Claude, and its background checks count toward those limits."
+    a: "No. Anthropic's help article says it is available on Pro, Max, Ultra, and Team plans \"at no additional cost.\" It uses your plan's usage limits, and its background work, such as the morning brief and check ins, counts toward your weekly limit but not your five hour limit."
 ---
 
-To join the Claude Duet waitlist, open Anthropic's [Claude Duet page](https://claude.com/product/claude-duet) and press Join the waitlist. Access starts with Pro and Max subscribers in the US, and Anthropic emails you when Duet is ready for you. It has not given a date.
+The Claude Duet waitlist is over. On 10 Dec 2026 Anthropic took Duet out of research preview and opened it to Pro, Max, Ultra and Team subscribers in more than 150 countries, with no waitlist. Get the app for iPhone, Android or Mac, or open claude.ai/duet. Plans billed in the UK, Switzerland or the EEA are not included yet.
 
-Claude Duet is Anthropic's proactive agent app, opened as a research preview on 21 Oct 2026 ([what is Claude Duet?](/blog/what-is-claude-duet/)). This page uses Anthropic's [announcement](https://claude.com/resources/articles/claude-duet) and product page, both opened on 22 Oct 2026.
+Updated 14 Dec 2026: this page used to explain how to join the waitlist, and now explains how to get Claude Duet today.
 
-## Who can join the Claude Duet waitlist?
+Claude Duet is Anthropic's proactive agent app ([what is Claude Duet?](/blog/what-is-claude-duet/)). It was in research preview, by waitlist, from 21 Oct to 10 Dec 2026. This page uses Anthropic's update [Work has a new rhythm with Claude Duet](https://claude.com/resources/articles/claude-duet-waitlist-lifted), the [product page](https://claude.com/product/claude-duet) and the help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), all opened on 14 Dec 2026.
 
-US subscribers on Pro or Max come first. The announcement says "we're starting today with Pro and Max users in the US." The product page adds: "Claude Duet is a research preview on a waitlist for Claude Pro and Max subscribers in the US. Team and Enterprise plans are not included yet."
+## Is the Claude Duet waitlist over?
 
-<figure class="mg" data-scene="check"><img src="/blog/assets/media/claude-duet-waitlist/check.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An eligibility checker with a plan picker for Free, Pro, Max, Team and Enterprise and an In the US switch. Pro or Max in the US shows Can join the waitlist. Team or Enterprise shows Not included yet, Free shows Needs Pro or Max, and outside the US it shows Starting with the US."><figcaption>Who is first in line, from Anthropic's Claude Duet pages on 22 Oct 2026.</figcaption></figure>
+Yes. Anthropic's update, dated 10 Dec 2026, says word for word: "Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist." The original [announcement](https://claude.com/resources/articles/claude-duet) of 21 Oct now carries a note with the same date saying the same thing.
 
-| Your situation, 22 Oct 2026 | What Anthropic says |
+If you joined the waitlist and never got an email, you do not need one now. The setup steps in the help article start at the product page and your Claude account, with no invitation step.
+
+## Who can get Claude Duet now?
+
+Anyone on a paid personal or Team plan in a supported country. The help article lists what you need: "A Pro, Max, Ultra, or Team plan" and "A Claude account in a supported country." It adds: "Claude Duet is available in 153 countries. Whether you can use Claude Duet depends on the country your paid plan is billed in."
+
+| Your situation, 14 Dec 2026 | What Anthropic says |
 | --- | --- |
-| Pro or Max, in the US | First in line for the research preview |
-| Free plan | Duet is included in Pro and Max plans |
-| Team or Enterprise | "not included yet" |
-| Outside the US | Starting with the US; no date for elsewhere |
+| Pro, Max or Ultra, supported country | Available, "at no additional cost" |
+| Team | Available; "Claude Duet also has to be on for your organization" |
+| Enterprise | Can "request private beta access" |
+| Free plan | "Claude Duet needs a paid plan." |
+| Plan billed in the UK, Switzerland or the EEA | Not yet; "We're working to bring Claude Duet to these regions." |
 
-## How do you join and get in?
+During the preview the rules were narrower. On 22 Oct 2026, Pro or Max in the US could join the waitlist, Team and Enterprise were "not included yet", Free needed Pro or Max, and Anthropic said it was starting with the US.
 
-Four steps: two you do now, one wait, and one when the email arrives. Open the Claude Duet page, press Join the waitlist, then wait for Anthropic's email. Once you are in, Duet "is a standalone app for iOS and Android. On a computer, you can open it on the web at claude.ai."
+<figure class="mg" data-scene="check"><img src="/blog/assets/media/claude-duet-waitlist/check.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation from the research preview, kept as history. An eligibility checker with a plan picker for Free, Pro, Max, Team and Enterprise and an In the US switch. Pro or Max in the US shows Can join the waitlist. Team or Enterprise shows Not included yet, Free shows Needs Pro or Max, and outside the US it shows Starting with the US."><figcaption>Who could join during the research preview, from Anthropic's pages on 22 Oct 2026. These rules ended on 10 Dec 2026.</figcaption></figure>
 
-<figure class="mg" data-scene="steps"><img src="/blog/assets/media/claude-duet-waitlist/steps.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A marble rolls down a white run through four stations that light in turn: Open the Claude Duet page, Join the waitlist, Wait for Anthropic's email, and Open it on iOS, Android or claude.ai. It pauses at the email station before rolling on."><figcaption>From waitlist to first brief, as Anthropic describes it.</figcaption></figure>
+## How do you get Claude Duet now?
 
-Setup after that is light. Duet "carries over your memory, skills, and connected apps from your Claude account, so setting it up requires minimal work." Connect the apps you want it to watch before your invite lands; Anthropic says Duet can use "the over 6,000 connectors and plugins in the Claude Marketplace."
+Four steps, from the help article. Go to the Claude Duet product page and "get the app for iPhone, Android, or Mac", or use it "on the web at claude.ai/duet". Sign in with your Claude account. Connect your email, calendar and other apps; "Apps you've already connected to Claude carry over." Then tell Duet what you need.
 
-## How long will the wait be?
+The Mac app has [its own help article](https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac), which asks for "A Mac with Apple silicon and macOS 26.5 or later." On other Macs, it says to use claude.ai/duet.
 
-Nobody outside Anthropic knows. The announcement gives no timeline, only "we'll email as soon as Claude Duet's ready for you." It also says what Anthropic learns from early users "will shape how the two work together", meaning Duet and the main Claude app, so expect changes during the preview.
+On a Team plan, an owner decides. The help article says "Claude Duet turns on for Team plans in supported countries on December 17, 2026," and that owners can pick "Enable now" or "Keep disabled" under Organization settings > Products > Claude Duet.
 
-Two things are worth knowing before your invite arrives. First, Duet's background checks count toward your plan's usage limits, so a heavy Claude Code week and Duet share one pool. Second, Anthropic calls this an early version that "may misread a thread or miscalibrate what's urgent, and it can miss something that arrives between checking in with you."
+Until 10 Dec the path had two more steps. You would open the Claude Duet page, join the waitlist, wait for Anthropic's email, and only then open it on iOS, Android or claude.ai.
 
-## What will Claude Duet do once you are in?
+<figure class="mg" data-scene="steps"><img src="/blog/assets/media/claude-duet-waitlist/steps.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation from the research preview, kept as history. A marble rolls down a white run through four stations that light in turn: Open the Claude Duet page, Join the waitlist, Wait for Anthropic's email, and Open it on iOS, Android or claude.ai. It pauses at the email station before rolling on."><figcaption>The old way in, through the waitlist. Since 10 Dec 2026 the waitlist and email stations are gone.</figcaption></figure>
 
-It comes to you first. Each morning it sends "a short brief on the most important items across your connected apps", and through the day it messages you only when something needs your attention. You talk to it in one ongoing thread, by typing or by voice, and hand it tasks from scheduling a meeting to building a dashboard or a sales forecast.
+## What changed when the waitlist ended?
 
-It works in a virtual machine with its own browser, so your laptop and phone can be off, and you get a notification when a task is done or needs review. Before it sends a message, makes a payment, signs a document or deletes anything, it shows you exactly what it is about to do and waits for your approval. Trading securities and moving money between accounts are off limits even with approval.
+It does more on its own and shows you more. Anthropic says the new version "finishes more of the work, interrupts you less often, integrates more deeply with other Claude products, and shows you more of what it's doing." Four details from the update stand out:
 
-## What should you set up before your invite?
+- **Claude Code and projects.** "You can now start a project or Claude Code session from the app, and choose what it can read and act on."
+- **Fewer check ins.** "It now asks about a third less often before starting email, calendar, and document-related work."
+- **A visible browser.** "Now you can watch its browser, take over at any time, and hand it back to Claude after a step like signing or paying for something."
+- **More tools.** It connects to "over 15,000 connectors and plugins in the Claude Marketplace."
 
-Three small things. First, connect the apps you want Duet to watch in your Claude account, since it carries them over. Second, decide what you want to hear about: Anthropic says "you can also tell it what you want to hear about and how often." Third, look at your usage page now, so you can see what Duet's checks add once it starts.
+Setup is still light. Duet "uses the memory, skills, plugins, and connected apps already in your Claude account," the update says.
 
-## What can you use while you wait?
+## Does Claude Duet cost extra now?
 
-Three things work today. Claude Cowork is in paid Claude plans now, and its [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) says scheduled tasks "run in the cloud, with no device online." [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with schedules and Slack. Claude Code covers work inside your repository.
+No. The help article says it is available on Pro, Max, Ultra, and Team plans "at no additional cost." It shares your plan's limits, and the detail matters: "Proactive background work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit." When you hit a limit, the brief and check ins pause until it resets.
 
-<figure class="mg" data-scene="meanwhile"><img src="/blog/assets/media/claude-duet-waitlist/meanwhile.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Under While you wait, three doors open in turn. Claude Cowork: In paid Claude plans now. Munder Difflin: Free and open source, on your computer. Claude Code: For work inside your repo."><figcaption>Three things you can use today, checked on 22 Oct 2026.</figcaption></figure>
+One date for preview users: if Anthropic gave you limit resets during the preview, the help article says "Unused limit resets expire on December 15, 2026."
 
-Our view: if you want a team of agents, you do not need to wait at all. [Build your own Claude Duet](/blog/build-your-own-claude-duet/) sets up a daily brief of pull requests, failing checks and new issues, and [Claude Duet alternatives](/blog/claude-duet-alternatives/) lists four proactive agents with no waitlist. To try Munder Difflin, follow the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+## What if Duet is not available where you are?
+
+Three things work today. While you wait for your region or plan, Claude Cowork is in paid Claude plans now, and its [help page](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) says "Scheduled tasks run in the cloud, with no device online." [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Claude Code covers work inside your repo.
+
+<figure class="mg" data-scene="meanwhile"><img src="/blog/assets/media/claude-duet-waitlist/meanwhile.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Under While you wait, three doors open in turn. Claude Cowork: In paid Claude plans now. Munder Difflin: Free and open source, on your computer. Claude Code: For work inside your repo."><figcaption>Three things you can use while you wait for your region, first checked on 22 Oct 2026 and again on 14 Dec 2026.</figcaption></figure>
+
+Our view: if you live somewhere Duet now reaches, the waitlist question is closed and the useful question is what you let it do without asking. [Claude Duet alternatives](/blog/claude-duet-alternatives/) covers the jobs Duet does not do, and [build your own Claude Duet](/blog/build-your-own-claude-duet/) sets up a daily brief of pull requests, failing checks and new issues. To try Munder Difflin, follow the [install guide](/blog/how-to-install-and-use-munder-difflin/). No "You're in" email required this time.
 
 <link rel="stylesheet" href="/blog/assets/media/claude-duet-waitlist/motion.css"><script defer src="/blog/assets/media/claude-duet-waitlist/motion.js"></script>

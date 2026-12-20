@@ -1,0 +1,13 @@
+{#- The small app mock inside the use case card. One macro for the page and for
+    the #feature= review data (usecases.json.njk), so both always match. -#}
+{%- macro portrait(who, hc) -%}
+<span class="pf" style="--hc:{{ hc }}"><img class="px" src="{{ ('/assets/corkboard/cast/' + who + '.png') | u }}" width="36" height="56" alt=""></span>
+{%- endmacro -%}
+{%- macro mock(f, tints) -%}
+<div class="mk-bar"><i></i><i></i><i></i><span>{{ f.bar }}</span></div><div class="mk-body"><p class="mk-ex">{{ f.example }}</p>
+{%- for a in f.agents %}<div class="mk-agent">{% if a.who %}{{ portrait(a.who, tints[loop.index0 % 3]) }}{% endif %}<div><b>{{ a.name }}</b><small>{{ a.role }}</small></div>{% if a.chip %}<span class="mk-chip{% if a.ok %} ok{% endif %}"><span class="dot" aria-hidden="true"></span>{{ a.chip }}</span>{% endif %}</div>{% endfor -%}
+{%- if f.task %}<div class="mk-task"><small>Task</small>{{ f.task }}</div>{% endif -%}
+{%- if f.when %}<div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>{{ f.when }}</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>{{ f.status }}</span></div>{% endif -%}
+{%- if f.chips %}<div class="mk-row">{% for c in f.chips %}<span class="mk-chip y">{{ c }}</span>{% endfor %}{% if f.add %}<span class="mk-chip">{{ f.add }}</span>{% endif %}</div>{% endif -%}
+</div>
+{%- endmacro -%}

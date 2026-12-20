@@ -30,7 +30,7 @@ This is one of our head to head posts in the [Comparisons hub](/blog/topics/comp
 
 Codex is OpenAI's coding agent, and Cursor is a code editor with an agent built in. OpenAI's [Codex docs](https://learn.chatgpt.com/docs) list six places to use Codex: the ChatGPT desktop app, the mobile app, the web, the Codex CLI, the Codex IDE extension and Codex Cloud. Our [what is Codex](/blog/what-is-codex/) page explains each.
 
-Cursor is the editor, plus a CLI and cloud agents. Its [CLI docs](https://cursor.com/docs/cli/overview) say the CLI "lets you interact with AI agents directly from your terminal to write, review, and modify code", with Agent, Plan and Ask modes.
+Cursor is the editor, plus a CLI and cloud agents. Its [CLI docs](https://cursor.com/docs/cli/overview) say the CLI "lets you interact with AI agents directly from your terminal to write, review, and modify code", with Agent, Plan and Ask modes. On 30 Nov 2026, per [grok.com](https://grok.com/news/cursor-is-now-grok-build), Cursor became the [Grok Build desktop app](/blog/cursor-is-now-grok-build/).
 
 <figure class="mg" data-scene="drawers"><img src="/blog/assets/media/codex-vs-cursor/drawers.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Six drawers open one at a time in a chest labelled Codex: desktop app, mobile app, web, CLI, IDE extension and Cloud. Beside it a chest labelled Cursor opens one large drawer for its editor, then two smaller drawers for its CLI and cloud agents."><figcaption>Six places to use Codex, per OpenAI's Codex docs, and Cursor's editor, CLI and cloud agents, per Cursor's docs. Checked 7 Oct 2026.</figcaption></figure>
 

@@ -42,6 +42,7 @@ function renderCatalog(local, catalog, action = {}) {
     if (id === 'react') return hooks;
     if (id === 'react-i18next') return { useTranslation: () => ({ t }) };
     if (id === './PixelButton') return { PixelButton: ({ children }) => React.createElement('button', null, children) };
+    if (id === './skillInstallError') return loadTs('src/renderer/src/components/skillInstallError.ts');
     if (id.startsWith('../../../shared/')) return loadTs(`src/shared/${id.split('/').pop()}.ts`);
     return require(id);
   };

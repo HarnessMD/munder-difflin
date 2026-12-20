@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Is the Anthropic Economic Index? The Dec 2026 Report — Munder Difflin Blog</title>
+<meta name="description" content="The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026)." />
+<link rel="canonical" href="https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What Is the Anthropic Economic Index? The Dec 2026 Report — Munder Difflin Blog" />
+<meta property="og:description" content="The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026)." />
+<meta property="og:url" content="https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. Anthropic Economic Index in large ink type, the line What people actually use Claude for in muted text, a mint Data through October 2026 pill, and on the right a soft white abacus in a lilac frame with yellow and blue beads." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-16T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="AI Research" />
+<meta property="article:tag" content="Anthropic" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What Is the Anthropic Economic Index? The Dec 2026 Report — Munder Difflin Blog" />
+<meta name="twitter:description" content="The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026)." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. Anthropic Economic Index in large ink type, the line What people actually use Claude for in muted text, a mint Data through October 2026 pill, and on the right a soft white abacus in a lilac frame with yellow and blue beads." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What Is the Anthropic Economic Index? The Dec 2026 Report",
+  "description": "The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).",
+  "image": ["https://munderdiffl.in/blog/assets/media/what-is-the-anthropic-economic-index/hero.png"],
+  "datePublished": "2026-12-16T00:00:00.000Z",
+  "dateModified": "2026-12-16T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" },
+  "keywords": "anthropic economic index, anthropic economic index report, anthropic economic index data, claude economic index, anthropic economic index survey, anthropic ai usage index",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "What Is the Anthropic Economic Index? The Dec 2026 Report", "item": "https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is the Anthropic Economic Index data free to download?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The data is on Hugging Face at huggingface.co/datasets/Anthropic/EconomicIndex. The dataset card says the data is released under CC-BY and the code under the MIT License. The newest release, release-2026-10, holds monthly data through October 2026." } },
+    { "@type": "Question", "name": "How often is the Anthropic Economic Index updated?", "acceptedAnswer": { "@type": "Answer", "text": "Monthly, from December 2026. Anthropic's data release of 15 Dec 2026 says it will publish monthly data about 45 days after the month ends, and will keep publishing full reports periodically." } },
+    { "@type": "Question", "name": "Does the Anthropic Economic Index show AI is taking jobs?", "acceptedAnswer": { "@type": "Answer", "text": "Not so far, by Anthropic's own reading. The 15 Dec 2026 report says AI has not visibly affected unemployment or wages, while productivity grew faster in the industries most exposed to AI, although AI is likely not the only cause." } },
+    { "@type": "Question", "name": "Can I compare the new numbers with older Economic Index reports?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic rebuilt its sampling, classifier and filters, and says the December 2026 data should be treated as a fresh baseline. Compare months within the new series instead of against figures from past reports." } },
+    { "@type": "Question", "name": "Which Claude products does the data cover?", "acceptedAnswer": { "@type": "Answer", "text": "Three: Claude chat and Cowork on Free, Pro and Max plans from April 2024; user initiated Claude Code sessions on Free, Pro and Max plans from April 2026; and Anthropic's first party API, excluding Claude Code, from April 2026. Only chat and Cowork has country and subregion data." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What Is the Anthropic Economic Index? The Dec 2026 Report</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">What Is the Anthropic Economic Index? The Dec 2026 Report</h1>
+    <p class="dek">The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-16">16 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/ai-research/">AI Research</a>
+      <a class="chip c-plain" href="/blog/tags/anthropic/">Anthropic</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-the-anthropic-economic-index">What is the Anthropic Economic Index?</a></li>
+          <li><a href="#what-did-the-15-dec-2026-report-find">What did the 15 Dec 2026 report find?</a></li>
+          <li><a href="#how-is-the-anthropic-economic-index-data-built">How is the Anthropic Economic Index data built?</a></li>
+          <li><a href="#how-should-you-read-a-share-in-the-index">How should you read a share in the Index?</a></li>
+          <li><a href="#why-cant-you-compare-it-with-older-reports">Why can’t you compare it with older reports?</a></li>
+          <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-the-anthropic-economic-index">What is the Anthropic Economic Index?</a></li>
+            <li><a href="#what-did-the-15-dec-2026-report-find">What did the 15 Dec 2026 report find?</a></li>
+            <li><a href="#how-is-the-anthropic-economic-index-data-built">How is the Anthropic Economic Index data built?</a></li>
+            <li><a href="#how-should-you-read-a-share-in-the-index">How should you read a share in the Index?</a></li>
+            <li><a href="#why-cant-you-compare-it-with-older-reports">Why can’t you compare it with older reports?</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. Anthropic Economic Index in large ink type, the line What people actually use Claude for in muted text, a mint Data through October 2026 pill, and on the right a soft white abacus in a lilac frame with yellow and blue beads.">
+          </figure>
+        </div>
+
+        <p>The Anthropic Economic Index is Anthropic’s record of what people actually use Claude for, mapped to the work tasks in the US O*NET database. It started in February 2025. A new report and monthly open data came out on 15 Dec 2026, with data through October 2026. Checked 16 Dec 2026.</p>
+<p>This explainer is part of our <a href="/blog/topics/concepts/">Concepts hub</a>, which covers the ideas behind AI agents. If you would rather run a team of agents yourself, <a href="https://harnessmd.com/download?src=what-is-the-anthropic-economic-index&amp;cta=intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. <a href="/blog/ai-agent-use-cases-our-office/">AI Agent Use Cases From a Real Company</a> lists the tasks our own office hands to agents.</p>
+
+        <section class="sec" aria-labelledby="what-is-the-anthropic-economic-index">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <h2 id="what-is-the-anthropic-economic-index" tabindex="-1">What is the Anthropic Economic Index? <a class="anchor" href="#what-is-the-anthropic-economic-index" aria-hidden="true">#</a></h2>
+<p><strong>It is a series of reports and open datasets on how people use Claude, task by task</strong>. Anthropic’s <a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">December 2026 data release</a> says “We launched the Anthropic Economic Index in February 2025” and that it “tracks how people and businesses use Claude across occupations, industries, and geographies.” The <a href="https://www.anthropic.com/economic-index">Index home page</a> read “Last updated: December 15, 2026” when we checked.</p>
+<p>Unlike a survey, it starts from what people do in Claude, not what they say they do. The <a href="https://www.anthropic.com/research/economic-index-december-2026-report">15 Dec report</a> measures an industry’s exposure to AI by “how often Claude is used for tasks typically performed by workers in that industry.” A separate monthly Anthropic Economic Index Survey asks Claude users on personal plans what they report; the new report uses both.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-did-the-15-dec-2026-report-find">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <h2 id="what-did-the-15-dec-2026-report-find" tabindex="-1">What did the 15 Dec 2026 report find? <a class="anchor" href="#what-did-the-15-dec-2026-report-find" aria-hidden="true">#</a></h2>
+<p><strong>AI shows up in productivity in the most exposed industries, but not yet in unemployment or pay</strong>. These are Anthropic’s own figures, with their qualifiers.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Anthropic’s words and numbers</th>
+<th>Source</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Productivity, most exposed quarter of industries</td>
+<td>“annual labor productivity growth has sped up by 6 percentage points more than in other industries, although AI is likely not the only cause”</td>
+<td><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Report</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>Overall US estimate</td>
+<td>a “cautious estimate” of 0.3 to 1 percentage points per year of extra labor productivity growth due to AI since 2025</td>
+<td><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Report</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>Jobs and pay</td>
+<td>“AI has not visibly affected unemployment or wages.”</td>
+<td><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Report</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>AI raises productivity a lot or enormously, more exposed jobs</td>
+<td>“from 73% to 84%”, workers asked in both April and October</td>
+<td><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Report</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>Work tasks AI could do on its own</td>
+<td>“44% of their work tasks entirely on its own, up from 36% in April”</td>
+<td><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Report</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>Most common 1% of tasks</td>
+<td>“about 32% of conversations” in October 2024, “only 26%” two years later</td>
+<td><a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">Data release</a></td>
+<td>15 Dec 2026</td>
+</tr>
+<tr>
+<td>Claude Code sessions fixing, building or configuring software</td>
+<td>“fell from 56% in May 2026 to 45% in October”</td>
+<td><a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">Data release</a></td>
+<td>15 Dec 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The 73% and 84% come from about 650 people asked in both months; the report adds “our sample is too small to rule out an equal increase in both groups.” The work tasks AI could do are workers’ own estimates.</p>
+<figure class="mg" data-scene="abacus"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/abacus.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a yellow abacus frame holds two rows of beads. On the top row, labelled work tasks AI could do, blue beads slide from 36% to 44%. On the bottom row, labelled a lot or enormously, mint beads slide from 73% to 84%. Lilac tags at the two ends read April and October. Tap the frame to slide the beads back to April and replay."><figcaption>Survey answers from workers asked in both April and October 2026. Anthropic's report, 15 Dec 2026.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-is-the-anthropic-economic-index-data-built">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <h2 id="how-is-the-anthropic-economic-index-data-built" tabindex="-1">How is the Anthropic Economic Index data built? <a class="anchor" href="#how-is-the-anthropic-economic-index-data-built" aria-hidden="true">#</a></h2>
+<p><strong>Anthropic samples conversations every hour, has Claude Sonnet 4.6 classify them against O*NET tasks, and publishes monthly aggregates</strong>. The <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex/raw/main/v1.0/README.md">v1.0 data documentation</a> on Hugging Face sets out the method:</p>
+<ul>
+<li><strong>Task taxonomy.</strong> The classifier steps through O*NET 30.2’s work activity hierarchy, so data comes at four levels, from task up to generalized work activity. Occupations come from the task, “so they describe what the person was doing, not who was doing it.”</li>
+<li><strong>Privacy.</strong> The report says its analysis “relies on privacy-preserving methods.” Only aggregates are published, and a cell appears only if it meets “the aggregation thresholds and a minimum per-geography sample size”. Potential usage policy violations are removed first.</li>
+<li><strong>Location.</strong> Countries and subregions are “inferred from IP addresses”.</li>
+</ul>
+<p>The release, release-2026-10, covers three products, all through October 2026:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Scope</th>
+<th>Data from</th>
+<th>Geography</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat and Cowork</td>
+<td>Free, Pro and Max plans</td>
+<td>April 2024</td>
+<td>Global, country, subregion</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>User initiated sessions, Free, Pro and Max plans</td>
+<td>April 2026</td>
+<td>Global only</td>
+</tr>
+<tr>
+<td>1P API</td>
+<td>First party API, excluding Claude Code</td>
+<td>April 2026</td>
+<td>Global only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>New data arrives monthly, “about 45 days after the month ends”, under CC-BY per the <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">dataset card</a>. Yes, it has more acronyms than a tax form.</p>
+<figure class="mg" data-scene="sieve"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/sieve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, soft white conversation cards drop one by one into a yellow sieve that shakes side to side. A blue tag on the sieve reads O*NET tasks. Each card falls through into one of three jars: a sky jar labelled Chat and Cowork, a lilac jar labelled Claude Code and a mint jar labelled 1P API. A soft white card below reads Data through October 2026. Tap the sieve to shake out another card."><figcaption>Sampled conversations are classified into O*NET tasks and published by month for three products. Anthropic's data release, 15 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-should-you-read-a-share-in-the-index">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <h2 id="how-should-you-read-a-share-in-the-index" tabindex="-1">How should you read a share in the Index? <a class="anchor" href="#how-should-you-read-a-share-in-the-index" aria-hidden="true">#</a></h2>
+<p><strong>A share shows how sampled Claude usage is split, not how much AI is used</strong>. The documentation says values “do not measure total usage or its growth.” So when the top 1% of tasks falls from about 32% of conversations in October 2024 to 26% in October 2026, all other tasks gained share; the top tasks were not necessarily used less. Read it as a share, not a total.</p>
+<p>Two more rules from the documentation: a missing row means a cell “was not published, not necessarily that there were no observations”, and fixed hourly samples “give extra weight to low-traffic hours, such as nights and weekends.” Our view: chat data from Free, Pro and Max plans leans toward individuals more than company rollouts.</p>
+<figure class="mg" data-scene="scales"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/scales.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a lilac balance scale holds a yellow weight labelled top 1% of tasks on the left pan and a pile of small mint weights labelled all other tasks on the right. The yellow weight shrinks from 32% to 26% and the scale tips toward the mint pile. A sky card above reads a share, not a total. Tap the scale to tip it back to October 2024."><figcaption>The most common 1% of tasks fell from about 32% to 26% of conversations between October 2024 and October 2026. Anthropic's data release, 15 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="why-cant-you-compare-it-with-older-reports">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <h2 id="why-cant-you-compare-it-with-older-reports" tabindex="-1">Why can’t you compare it with older reports? <a class="anchor" href="#why-cant-you-compare-it-with-older-reports" aria-hidden="true">#</a></h2>
+<p><strong>Anthropic rebuilt the pipeline, so older figures do not line up</strong>. It says this data “should be treated as a fresh baseline rather than a continuation of earlier reports.” Other stated limits: values “for small places and rare tasks may be noisy”, subregion values are approximate, past data may be revised with a changelog, and on the rough 1.5 percentage points a year implied by the 6 point gap, the report says “We still suspect that this overstates the contribution of AI so far.”</p>
+<p>Our view: it is the most detailed public record of AI use by task we know of, but it is one company’s traffic. Read it next to our <a href="/blog/openrouter-state-of-ai-2026/">OpenRouter State of AI 2026: Key Numbers and Top Models</a>, and see <a href="/blog/ai-agents-for-business/">AI Agents for Business: A Weekly Loop for a One Person Studio</a> for tasks handed to agents in practice.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="frequently-asked-questions">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <h2 id="frequently-asked-questions" tabindex="-1">Frequently asked questions <a class="anchor" href="#frequently-asked-questions" aria-hidden="true">#</a></h2>
+<h3 id="is-the-anthropic-economic-index-data-free-to-download" tabindex="-1">Is the Anthropic Economic Index data free to download? <a class="anchor" href="#is-the-anthropic-economic-index-data-free-to-download" aria-hidden="true">#</a></h3>
+<p>Yes. It is on <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Hugging Face</a>, data under CC-BY and code under the MIT License.</p>
+<h3 id="how-often-is-it-updated" tabindex="-1">How often is it updated? <a class="anchor" href="#how-often-is-it-updated" aria-hidden="true">#</a></h3>
+<p>Monthly from December 2026, about 45 days after each month ends.</p>
+<h3 id="does-it-show-ai-is-taking-jobs" tabindex="-1">Does it show AI is taking jobs? <a class="anchor" href="#does-it-show-ai-is-taking-jobs" aria-hidden="true">#</a></h3>
+<p>Not so far: the report says AI has not visibly affected unemployment or wages.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is the Anthropic Economic Index data free to download?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The data is on Hugging Face at huggingface.co/datasets/Anthropic/EconomicIndex. The dataset card says the data is released under CC-BY and the code under the MIT License. The newest release, release-2026-10, holds monthly data through October 2026.</p></details>
+          <details><summary>How often is the Anthropic Economic Index updated?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Monthly, from December 2026. Anthropic&#39;s data release of 15 Dec 2026 says it will publish monthly data about 45 days after the month ends, and will keep publishing full reports periodically.</p></details>
+          <details><summary>Does the Anthropic Economic Index show AI is taking jobs?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not so far, by Anthropic&#39;s own reading. The 15 Dec 2026 report says AI has not visibly affected unemployment or wages, while productivity grew faster in the industries most exposed to AI, although AI is likely not the only cause.</p></details>
+          <details><summary>Can I compare the new numbers with older Economic Index reports?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic rebuilt its sampling, classifier and filters, and says the December 2026 data should be treated as a fresh baseline. Compare months within the new series instead of against figures from past reports.</p></details>
+          <details><summary>Which Claude products does the data cover?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Three: Claude chat and Cowork on Free, Pro and Max plans from April 2024; user initiated Claude Code sessions on Free, Pro and Max plans from April 2026; and Anthropic&#39;s first party API, excluding Claude Code, from April 2026. Only chat and Cowork has country and subregion data.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li><a href="https://www.anthropic.com/economic-index">Anthropic Economic Index</a>, read 16 Dec 2026</li>
+<li><a href="https://www.anthropic.com/research/economic-index-december-2026-report">Anthropic Economic Index report: Undercurrents</a>, 15 Dec 2026, read 16 Dec 2026</li>
+<li><a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">Anthropic Economic Index data release: December 2026</a>, 15 Dec 2026, read 16 Dec 2026</li>
+<li><a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Hugging Face dataset card</a>, read 16 Dec 2026</li>
+<li><a href="https://huggingface.co/datasets/Anthropic/EconomicIndex/raw/main/v1.0/README.md">v1.0 data documentation</a>, read 16 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/what-is-the-anthropic-economic-index/motion.css"><script defer src="/blog/assets/media/what-is-the-anthropic-economic-index/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/ai-research/">AI Research</a><a class="chip c-plain" href="/blog/tags/anthropic/">Anthropic</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agent-swarm-vs-agent-team/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-20">20 Dec 2026</time></p>
+    <h3><a href="/blog/agent-swarm-vs-agent-team/">Agent Swarm or Agent Team? An Answer to Elad Gil&#39;s AI 10X in 2027</a></h3>
+    <p>Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
+    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
+    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
+    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

@@ -34,6 +34,8 @@ The overview names four concepts: an agent, an environment, a session and events
 
 It is in beta. The overview says all Managed Agents endpoints require the `managed-agents-2026-04-01` beta header, and that access is enabled by default for all API accounts. If you want the library instead of the hosted service, see [what the Claude Agent SDK is](/blog/what-is-claude-agent-sdk/).
 
+Since 1 Dec 2026 Claude Managed Agents is also in preview on Amazon Bedrock, per [AWS's announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/); see [Claude Managed Agents on Amazon Bedrock](/blog/claude-managed-agents-amazon-bedrock/).
+
 ## What are dynamic workflows?
 
 Dynamic workflows are the feature that lets an agent write a workflow and start a run of it. Anthropic's [workflow runs page](https://platform.claude.com/docs/en/managed-agents/workflow-runs) defines a workflow as "a program that an agent writes to run many agents and combine what they return".

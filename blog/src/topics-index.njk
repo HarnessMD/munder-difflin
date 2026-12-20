@@ -6,6 +6,9 @@ seoTitle: "Topics — Munder Difflin Blog"
 permalink: /topics/index.html
 ---
 {% block content %}
+{% if theme.corkboard %}
+{% include "corkboard/topics-index.njk" %}
+{% else %}
 <header class="page-head wrap">
   <p class="eyebrow">Browse by cluster</p>
   <h1>Topics</h1>
@@ -40,4 +43,5 @@ permalink: /topics/index.html
   </div>
   {% endif %}
 </section>
+{% endif %}
 {% endblock %}

@@ -21,7 +21,7 @@ faq:
 
 Pick Google Antigravity if you want a free plan that includes its desktop agent app, plus Gemini models with Claude 4.6 on the side. Pick Claude Code if you work in a terminal, already pay for Claude, and want Anthropic's newest models such as Opus 5. Everything below was checked on 14 Sep 2026.
 
-The Antigravity here is Google's agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called `agy` and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026.
+The Antigravity here is Google's agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called `agy` and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026. For what each part does and costs today, read [what Google Antigravity is](/blog/what-is-google-antigravity/).
 
 You can pick one and stop there. Or run both side by side in [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) walks through the free Antigravity route.
 
@@ -63,7 +63,7 @@ An Antigravity agent launches `agy`, and auto mode adds `--dangerously-skip-perm
 
 ## Which should you pick, Claude Code or Antigravity?
 
-Pick Antigravity for a free start and visual, browser heavy work; pick Claude Code for terminal and CI work on the newest Claude models.
+Pick Antigravity for a free start and visual, browser heavy work; pick Claude Code for terminal and CI work on the newest Claude models. If you are leaving Antigravity for something else entirely, our [Antigravity alternatives](/blog/antigravity-alternatives/) page sorts six options by why you would switch.
 
 * **No budget, or just curious about agents:** Antigravity. Google's plans docs include the CLI and scheduled tasks on every plan.
 * **Frontend work you want to watch:** Antigravity 2.0 or the IDE, where a built in browser subagent runs interactive browser tests. Claude Code has a Chrome integration too.

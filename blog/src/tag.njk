@@ -15,6 +15,10 @@ eleventyComputed:
   canonicalUrl: "{{ site.origin }}/blog/tags/{{ tag.slug }}/"
 ---
 {% block content %}
+{% if theme.corkboard %}
+{%- set matches = collections.posts | byTag(tag.name) -%}
+{% include "corkboard/tag.njk" %}
+{% else %}
 {%- set matches = collections.posts | byTag(tag.name) -%}
 <header class="page-head wrap">
   <p class="eyebrow">Tag</p>
@@ -26,4 +30,5 @@ eleventyComputed:
     {% for p in matches %}{% include "card.njk" %}{% endfor %}
   </div>
 </section>
+{% endif %}
 {% endblock %}

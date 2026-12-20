@@ -310,8 +310,8 @@
       txt(svg, 106, 89, "App", { "text-anchor": "middle", "font-size": 22, "font-weight": 700 });
       txt(svg, 64, 194, "Claude Duet app", { "font-size": 84, "font-weight": 700 });
       el("path", { d: "M66 222 H560", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 278, "iPhone, Android and web", { "font-size": 30, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 320, "Checked 23 Oct 2026", { "font-size": 20, "font-weight": 500, fill: CAP });
+      txt(svg, 64, 278, "iPhone, Android, Mac and web", { "font-size": 30, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 320, "Checked 14 Dec 2026", { "font-size": 20, "font-weight": 500, fill: CAP });
       el("path", { d: "M150 436 H820", stroke: SOFT, "stroke-width": 22, "stroke-linecap": "round" }, svg);
       const links = [[178, 262], [318, 400], [620, 730]].map(([a, b]) => el("path", { d: `M${a} 436 H${b}`, stroke: INK, "stroke-width": 2.5, "stroke-dasharray": "2 12", "stroke-linecap": "round" }, svg));
       const screens = [];

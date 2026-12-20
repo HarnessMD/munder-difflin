@@ -71,6 +71,8 @@ Write lines you could check. The docs give examples: "Use 2-space indentation" i
 
 A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule.
 
+For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes.
+
 ## How long should `CLAUDE.md` be?
 
 Under 200 lines per file. The docs say longer files "consume more context and reduce adherence". Three tools keep it short:
@@ -87,7 +89,7 @@ The best practices page asks of every line: "Would removing this cause Claude to
 
 Yes, from v2.1.277, but not next to a `CLAUDE.md` by default. The memory docs say Claude reads `AGENTS.md` when you have no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it. Add any one of those and `AGENTS.md` stops loading.
 
-To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **Project instructions** in `/config` to `claude-md-and-agents-md` so Claude reads both. Codex, OpenCode and Pi all read `AGENTS.md`, so one shared file keeps a mixed team in step.
+To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **Project instructions** in `/config` to `claude-md-and-agents-md` so Claude reads both. Codex, OpenCode and Pi all read `AGENTS.md`, so one shared file keeps a mixed team in step. Our [`AGENTS.md` best practices](/blog/agents-md-best-practices/) guide covers what to write in that shared file.
 
 <figure class="mg" data-scene="junction"><img src="/blog/assets/media/claude-md-best-practices/junction.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small blue cart rolls along a white rail toward a junction with two tracks, one to a card labelled Claude file and one to a card labelled Agents file. A yellow switch flips the cart toward the Agents file when the Claude file card fades out, then a third track appears labelled Both."><figcaption>By default Claude Code reads the shared agents file only when it finds no Claude file of its own, per Anthropic's memory docs on 26 Oct 2026.</figcaption></figure>
 
@@ -95,7 +97,7 @@ To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **
 
 Treat it like code. The best practices page says to check it into git and review it when things go wrong. Run `/init` for a starter file, `/context` to confirm it loaded and `/memory` to list and open your memory files. From v2.1.283, `/doctor prompt-audit` looks for stale instructions, missing files and contradictions, and changes nothing until you say so.
 
-If one rule keeps slipping, the page suggests adding "IMPORTANT" to that line alone. If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
+If one rule keeps slipping, the best practices page once suggested adding "IMPORTANT" to it. Anthropic's December playbook says newer models apply all caps too widely, so write the rule as a plain sentence with its reason ([Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/)). If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
 
 ## `CLAUDE.md` best practices at a glance, checked 26 Oct 2026
 

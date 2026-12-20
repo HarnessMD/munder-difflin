@@ -6,7 +6,7 @@ category: guides
 categoryLabel: Guides
 type: Technical
 primaryKeyword: "context engineering"
-secondaryKeywords: ["context engineering for ai agents", "context window management", "agent context window", "context rot"]
+secondaryKeywords: ["context engineering for ai agents", "context window management", "agent context window"]
 tags: ["Context Engineering", "Memory", "Multi-Agent", "Claude Code"]
 author:
   name: Chaitanya Giri
@@ -17,7 +17,7 @@ faq:
   - q: "How is context engineering different from prompt engineering?"
     a: "Prompt engineering optimizes a single static prompt. Context engineering manages a dynamic, growing window across many turns and often many agents — what to load, what to retrieve just-in-time, what to summarize, and what to keep out of the window entirely. For agents that run for hours and call dozens of tools, the prompt is the smallest part of the problem."
   - q: "What is context rot?"
-    a: "Context rot is the degradation in answer quality as a context window fills up. More tokens isn't strictly better: irrelevant history, stale tool output, and contradictory notes distract the model and crowd out what matters. A large window is a budget to spend carefully, not a bucket to fill."
+    a: "Context rot is the drop in answer quality as a context window fills up. Our context rot guide covers the signs and the handoff fix for long chats."
   - q: "Why does context engineering matter more in a multi-agent system?"
     a: "Because every agent has its own finite window and they must coordinate. If you pour all shared state into every agent's context, you pay for it in tokens, latency, and confusion. The fix is to give each agent a small, role-scoped window and keep the shared state — mailboxes, logs, the plan — in files the agent reads on demand."
 ---
@@ -47,7 +47,7 @@ intuitive conclusion is "great, I'll just put everything in." That intuition is 
 single most expensive mistake in agent design.
 
 Quality does not increase monotonically with tokens. Past a certain fill level, answers get *worse* —
-a phenomenon now widely called **context rot**. Irrelevant history distracts the model; stale tool
+a phenomenon now widely called **[context rot](/blog/context-rot/)**. Irrelevant history distracts the model; stale tool
 output gets mistaken for current state; two notes that contradict each other pull the model in two
 directions. The window is a budget you spend, and every token you add has a cost in attention even
 when it's free in dollars. The job of context engineering is to spend that budget on the
@@ -161,6 +161,8 @@ Most "the model got dumber" complaints are context problems wearing a model cost
 better sentence; it's a cleaner window.
 
 The same care applies to what comes back out: [ASD-STE100 prompting](/blog/asd-ste100-prompting/) is a one line way to make an agent's answers shorter and easier to check.
+
+For a free plugin that keeps tool output out of the window, read [What Is Context Mode? A Plugin That Keeps Tool Output Out of Context](/blog/what-is-context-mode/).
 
 ## Why this is the durable skill
 

@@ -33,6 +33,7 @@ close the laptop and check the morning's progress over coffee.
 
 That's not a metaphor for Munder Difflin — it's literally [the office floor](/#how). But the picture
 only works because of what's underneath it.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) explains why we call it a team.
 
 {% img "note-1" %}
 
@@ -73,7 +74,7 @@ Honesty matters here, because over-promising is how people get burned:
   zero review. Agents are leveraged labor, not oracles.
 
 The skill is in the scoping and the guardrails, not in trusting blindly. Done right, the leverage is
-real.
+real. The same office can run a launch week of content too, like the [GTA 6 workflows](/blog/make-money-with-gta-6/) where a person approves every piece.
 
 ## How to get there
 

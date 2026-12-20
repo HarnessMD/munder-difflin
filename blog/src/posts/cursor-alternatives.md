@@ -28,7 +28,7 @@ This list is for people who use Cursor, or nearly did, and want something else. 
 
 ## Why look for a Cursor alternative?
 
-We see three reasons people look elsewhere: price, licence and plan limits. Since 12 Oct 2026 Cursor is sold as part of The X Subscription. On 26 Oct 2026 [Cursor's pricing page](https://cursor.com/pricing) listed Free at $0, Plus at $8 a month with "Only Grok models", Premium at $30, Super at $100 and Ultra at $200; other labs' models start on Premium at API list price. Older plans keep working. [Cursor pricing](/blog/cursor-pricing/) has the full table.
+We see three reasons people look elsewhere: price, licence and plan limits. Since 12 Oct 2026 Cursor is sold as part of The X Subscription. On 26 Oct 2026 [Cursor's pricing page](https://cursor.com/pricing) listed Free at $0, Plus at $8 a month with "Only Grok models", Premium at $30, Super at $100 and Ultra at $200; other labs' models start on Premium at API list price. Older plans keep working. On 30 Nov 2026, per [grok.com](https://grok.com/news/cursor-is-now-grok-build), Cursor became the [Grok Build desktop app](/blog/cursor-is-now-grok-build/). [Cursor pricing](/blog/cursor-pricing/) has the full table.
 
 <figure class="mg" data-scene="rack"><img src="/blog/assets/media/cursor-alternatives/rack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An empty coat rack with three hooks. Three coats swing in and hang up one by one, labelled price, licence and plan limits, and the rack leans a little further with each coat."><figcaption>Three reasons, one rack. Plans from Cursor's pricing page, 26 Oct 2026.</figcaption></figure>
 
@@ -50,7 +50,7 @@ The Best for lines are our view.
 
 **6. Zed.** [Zed](https://zed.dev/) is "a minimal code editor crafted for speed and collaboration with humans and AI". Its [README](https://github.com/zed-industries/zed) says the source is "licensed primarily under GPL-3.0-or-later". [Zed's pricing page](https://zed.dev/pricing) lists Personal at "$0 forever" with your own API keys, and Pro at $10 per month with $5 of tokens included. Best for: an open source editor.
 
-**7. Devin Desktop (was Windsurf).** windsurf.com redirected to [Devin Desktop](https://devin.ai/desktop) on 8 Oct 2026, and that page says "Devin Desktop is the new name for Windsurf." Its [pricing page](https://devin.ai/pricing) lists Free with "Light quota to code with agents" and Pro at $20 per month, with models from several labs. We found no open source licence on either page. Best for: the same kind of editor as Cursor.
+**7. Devin Desktop (was Windsurf).** Cognition renamed Windsurf on 2 June 2026, in its post ["Windsurf is now Devin Desktop"](https://devin.ai/blog/windsurf-is-now-devin-desktop). Its [pricing page](https://devin.ai/pricing) listed Free with "Light quota to code with agents" and Pro at $20 per month on 8 Oct 2026. We found no open source licence. Leaving Windsurf instead? See our [Windsurf alternatives](/blog/windsurf-alternatives/). Best for: the same kind of editor as Cursor.
 
 **8. GitHub Copilot.** [GitHub's docs](https://docs.github.com/en/copilot/get-started/about-github-copilot) call Copilot "an AI assistant that helps you write, understand, and ship software." The [plans page](https://github.com/features/copilot/plans) lists Free with "Limited chat and agent usage" and Pro at $10 per month. The [Copilot CLI licence](https://github.com/github/copilot-cli/blob/main/LICENSE.md) is GitHub's own, not a standard open source one. Best for: teams already on GitHub.
 
