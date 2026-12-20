@@ -1166,10 +1166,12 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-540 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+546 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### concepts
 
+- [AI Agent Swarms for Work Without Tests: Who Checks the Result?](https://munderdiffl.in/blog/ai-agent-swarms-without-tests/) (22 Dec 2026): How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.
+- [Do Agent Swarms Work? What 2026's Biggest Experiments Actually Found](https://munderdiffl.in/blog/do-agent-swarms-work/) (22 Dec 2026): Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.
 - [Agent Swarm or Agent Team? An Answer to Elad Gil's AI 10X in 2027](https://munderdiffl.in/blog/agent-swarm-vs-agent-team/) (20 Dec 2026): Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.
 - [OpenCode 2.6: should you upgrade now, and what breaks?](https://munderdiffl.in/blog/opencode-2-6/) (18 Dec 2026): OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.
 - [Gemini Titanium: Who Gets Access, What It Costs, What It Is Not](https://munderdiffl.in/blog/gemini-titanium/) (17 Dec 2026): Gemini Titanium is Google's cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google's claims and the limits, 17 Dec 2026.
@@ -1298,6 +1300,9 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does](https://munderdiffl.in/blog/ai-agent-use-cases-our-office/) (14 Oct 2026): We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.
 - [How to Get the Most Out of Your Claude Code Max Plan](https://munderdiffl.in/blog/claude-code-max-plan-tips/) (14 Sep 2026): Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages.
 - [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side](https://munderdiffl.in/blog/how-to-build-an-agent-swarm/) (21 Dec 2026): How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.
+- [How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works](https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/) (21 Dec 2026): xQc builds games by talking to swarms of AI agents. Here is his setup, the habits worth copying, the ones to skip, and how to run it as a calm agent team.
+- [How to Build Like xQc Without Unlimited Tokens](https://munderdiffl.in/blog/vibe-code-like-xqc-on-a-budget/) (21 Dec 2026): xQc's AI game streams ran into thousands of dollars of tokens. Here is how much he has spent, why swarms burn tokens, and how to build the same way for less.
 - [Rethinking Claude Code Best Practices: What Changed and How to Set It Up](https://munderdiffl.in/blog/rethinking-claude-code-best-practices/) (20 Dec 2026): Anthropic's new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.
 - [How to Connect Grok Bot to Antigravity](https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/) (19 Dec 2026): Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.
 - [How to Connect Grok Bot to Claude Code](https://munderdiffl.in/blog/connect-grok-bot-to-claude-code/) (19 Dec 2026): Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.
@@ -1521,6 +1526,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ### news
 
+- [Who Is xQc? The Streamer Building Games With AI Agent Swarms](https://munderdiffl.in/blog/who-is-xqc/) (21 Dec 2026): Who xQc is, what he is building with AI coding agents, his biggest projects, how much he has spent on tokens and why his streams blew up in December 2026.
 - [Agent Tools Today: Claude Quick Write, 18 Dec 2026](https://munderdiffl.in/blog/agent-tools-today/) (18 Dec 2026): Dictate a reply with Claude Quick Write, compare Mistral 5 Nano and Flash, and catch up on new agent skills and releases for 18 Dec 2026.
 - [Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1](https://munderdiffl.in/blog/agent-tools-today-2026-12-17/) (17 Dec 2026): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 16 to 17 Dec 2026, each with its source and date.
 - [Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index](https://munderdiffl.in/blog/agent-tools-today-2026-12-16/) (16 Dec 2026): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.
