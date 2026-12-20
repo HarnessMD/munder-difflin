@@ -100,7 +100,7 @@ For a single job, [six experiments on when agent swarms work](/blog/do-agent-swa
 
 Gil expects swarms to become the default, citing OpenAI running about 10,000 agents in parallel on a Navier-Stokes problem. He also dislikes the word. A swarm, he writes, "sounds like a threatening buzzing aggressive group of hornets you cannot control". He suggests teams, departments or collaborators, and jokes about "Agentic friends".
 
-We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add lasting roles, shared memory and someone who answers for the result.
+We agree, and not only for the tone. The word shapes the design: picture a swarm and you add agents; picture a team and you add lasting roles, shared memory and someone who answers for the result. For a swarm on a live stream, see [who xQc is and what he is building](/blog/who-is-xqc/).
 
 <figure class="mg" data-scene="swarm"><img src="/blog/assets/media/agent-swarm-vs-agent-team/swarm.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation with Swarm and Team buttons. As a loose swarm, twelve grey agents wander and one task is done twice. As a team, they line up under a yellow lead, cards cross a shared board, and a person approves."><figcaption>The same twelve agents as a loose swarm, with no coordinator, and as a team with a lead and a person who approves.</figcaption></figure>
 
