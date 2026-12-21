@@ -245,13 +245,13 @@
 <p>This guide is on the blog of <a href="https://harnessmd.com/download?src=local-llm-agent-team&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. If it is not installed yet, the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers every step.</p>
 
         <section class="sec" aria-labelledby="what-do-you-need-to-run-a-local-llm">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-do-you-need-to-run-a-local-llm" tabindex="-1">What do you need to run a local LLM? <a class="anchor" href="#what-do-you-need-to-run-a-local-llm" aria-hidden="true">#</a></h2>
 <p>You need Ollama, one open weights model and enough memory to hold it. This guide uses <code>gpt-oss:20b</code>: its <a href="https://ollama.com/library/gpt-oss">Ollama library page</a> lists “14GB” with a “128K context window” and says it can “run on systems with as little as 16GB memory”.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-ollama-and-pull-a-model">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-install-ollama-and-pull-a-model" tabindex="-1">How do you install Ollama and pull a model? <a class="anchor" href="#how-do-you-install-ollama-and-pull-a-model" aria-hidden="true">#</a></h2>
 <p>Run the installer from the <a href="https://github.com/ollama/ollama">Ollama README</a>, pull the model, then try it once.</p>
 <pre class="language-bash"><code class="language-bash"><span class="token comment"># macOS or Linux (Windows PowerShell: irm https://ollama.com/install.ps1 | iex)</span>
@@ -263,7 +263,7 @@ ollama run gpt-oss:20b</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-sample-input">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-is-the-sample-input" tabindex="-1">What is the sample input? <a class="anchor" href="#what-is-the-sample-input" aria-hidden="true">#</a></h2>
 <p>One question and three short notes from Juniper Lane Studio, a made up company, saved as text files in a new empty folder, <code>juniper-notes</code>.</p>
 <p><strong>Sample input</strong></p>
@@ -281,7 +281,7 @@ Help desk review: logs held the most detail, but 3 of 4 follow ups were missed (
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-set-up-the-two-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-set-up-the-two-agents" tabindex="-1">How do you set up the two agents? <a class="anchor" href="#how-do-you-set-up-the-two-agents" aria-hidden="true">#</a></h2>
 <p>Point the Crush engine at Ollama, then add a researcher and a checker on one model. Crush starts on the free plan. The free plan lets you use Pro features up to a monthly allowance of work tokens.</p>
 <ol>
@@ -333,7 +333,7 @@ brief left out. Edit nothing else.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-sample-output">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-is-the-sample-output" tabindex="-1">What is the sample output? <a class="anchor" href="#what-is-the-sample-output" aria-hidden="true">#</a></h2>
 <p>Two Markdown files in <code>juniper-notes</code>, written to match the input above.</p>
 <p><strong>Sample output</strong></p>
@@ -367,19 +367,19 @@ Left out: the brief does not weigh the linked card searches
 
         </section>
         <section class="sec" aria-labelledby="what-must-a-person-check">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-must-a-person-check" tabindex="-1">What must a person check? <a class="anchor" href="#what-must-a-person-check" aria-hidden="true">#</a></h2>
 <p>Every number, against the note it cites. Then decide the lines marked Not backed: the recommendation is a judgement a person owns. We think a checker on the same model shares the researcher’s blind spots, so it narrows your reading but does not replace it. A person reviews the brief before it goes to a client.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-run-it-again">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-run-it-again" tabindex="-1">How do you run it again? <a class="anchor" href="#how-do-you-run-it-again" aria-hidden="true">#</a></h2>
 <p>With a schedule. Open <strong>Automations</strong>, press <strong>New automation</strong>, then <strong>Schedule</strong>. Set <strong>Label</strong> to <code>weekly notes brief</code>, <strong>When</strong> to <strong>Weekly</strong> (pick the days and the time), <strong>Sends to</strong> to <code>Researcher</code>, and paste the first brief as the <strong>Message</strong>. Turn the switch on and press <strong>Save</strong>, then add one for <code>Checker</code> an hour later. <a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a> notes these run while the app is open.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-else-can-the-same-setup-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-else-can-the-same-setup-do" tabindex="-1">What else can the same setup do? <a class="anchor" href="#what-else-can-the-same-setup-do" aria-hidden="true">#</a></h2>
 <p>Other jobs for the same setup:</p>
 <ul>
@@ -391,13 +391,13 @@ Left out: the brief does not weigh the linked card searches
 
         </section>
         <section class="sec" aria-labelledby="where-do-you-get-the-app">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="where-do-you-get-the-app" tabindex="-1">Where do you get the app? <a class="anchor" href="#where-do-you-get-the-app" aria-hidden="true">#</a></h2>
 <p><a href="https://harnessmd.com/download?src=local-llm-agent-team&amp;cta=end">Download Munder Difflin</a> and start with the sample folder above.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is a local LLM?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A language model whose open weights run on your own computer. With Ollama, your apps send prompts to http://localhost:11434 instead of a cloud API.</p></details>
           <details><summary>What is the best local LLM for a 16 GB computer?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>There is no single best one. This guide uses gpt-oss:20b, which Ollama&#39;s library lists as a 14GB download with a 128K context window, and whose page says it can run on systems &quot;with as little as 16GB memory&quot;.</p></details>
@@ -406,7 +406,7 @@ Left out: the brief does not weigh the linked card searches
           <details><summary>Should I trust the brief a local model writes?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not without reading it. A checker agent marks each line as backed or not, but a person still opens the source notes before the brief goes to anyone.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://github.com/ollama/ollama">Ollama README</a>, read 11 Dec 2026</li>

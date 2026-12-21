@@ -290,7 +290,7 @@
 <p>Google’s launch post is dated 10 Dec 2026, and its <a href="https://news.ycombinator.com/item?id=50841026">Hacker News thread</a> showed 585 points on 12 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-gemini-transcribe-1">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-gemini-transcribe-1" tabindex="-1">What is Gemini Transcribe 1? <a class="anchor" href="#what-is-gemini-transcribe-1" aria-hidden="true">#</a></h2>
 <p>It is the batch half of a pair of new Google speech to text models. Google’s <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">launch post</a> says Gemini Transcribe 1 is “Built for batch transcription on audio up to 8 hours long, offering word-level timestamps and recognition of up to 8 speakers on recordings under 15 minutes.”</p>
 <p>Gemini Transcribe Live 1 is the streaming half: “Built for real-time streaming cascaded voice agents and live phone calls (8kHz telephony)”. Google says these are “our first Gemini Audio models to use a new naming system”. Google calls Gemini 3.5 Transcribe Live and Gemini 3.5 Transcribe their predecessors.</p>
@@ -298,7 +298,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-can-gemini-transcribe-1-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-can-gemini-transcribe-1-do" tabindex="-1">What can Gemini Transcribe 1 do? <a class="anchor" href="#what-can-gemini-transcribe-1-do" aria-hidden="true">#</a></h2>
 <p>It turns long recordings into text with timing, speaker labels and the right spelling of your terms. Google lists these features:</p>
 <ul>
@@ -328,14 +328,14 @@
 
         </section>
         <section class="sec" aria-labelledby="how-accurate-is-gemini-transcribe-1">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-accurate-is-gemini-transcribe-1" tabindex="-1">How accurate is Gemini Transcribe 1? <a class="anchor" href="#how-accurate-is-gemini-transcribe-1" aria-hidden="true">#</a></h2>
 <p>Google says it is more accurate than its predecessor. In Google’s own figures, on Artificial Analysis “Gemini Transcribe 1 achieves 2.2% on non-streaming WER, down from 2.6%”, where WER is word error rate. Gemini Transcribe Live 1 “reaches a 2.6% streaming WER (#3 overall)”.</p>
 <p>On FLEURS, Google says both models “deliver consistently low word error rates across 25 major languages, with 19 below 5% WER/CER”. These are the vendor’s own figures, read 12 Dec 2026.</p>
 
         </section>
         <section class="sec" aria-labelledby="where-can-you-use-gemini-transcribe-1">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="where-can-you-use-gemini-transcribe-1" tabindex="-1">Where can you use Gemini Transcribe 1? <a class="anchor" href="#where-can-you-use-gemini-transcribe-1" aria-hidden="true">#</a></h2>
 <p>Developers can use it today in the Gemini API and Google AI Studio. Google’s launch post lists three groups:</p>
 <ul>
@@ -348,7 +348,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-start-with-the-gemini-transcribe-1-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-start-with-the-gemini-transcribe-1-api" tabindex="-1">How do you start with the Gemini Transcribe 1 API? <a class="anchor" href="#how-do-you-start-with-the-gemini-transcribe-1-api" aria-hidden="true">#</a></h2>
 <p>Call <code>gemini-transcribe-1</code> for a recorded file, or <code>gemini-transcribe-live-1</code> over the Gemini Live API for a stream. Google Cloud’s docs say a file up to 8 hours goes through the Interactions API, and that <code>background=True</code> avoids “client request timeouts”. To try streaming with no code, the docs point to the Gemini Live API page of the studio, where you can record or upload audio.</p>
 <p>Our view: use Gemini Transcribe 1 in VERBATIM mode when you need timestamps or speaker labels, and SMART mode for notes you will read, since the two do not mix.</p>
@@ -356,7 +356,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Gemini Transcribe 1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Gemini Transcribe 1 is Google&#39;s speech to text model for pre recorded audio, launched 10 Dec 2026. Google says it handles recordings up to 8 hours long with word level timestamps, separates up to 8 speakers on recordings under 15 minutes and supports 93 languages.</p></details>
           <details><summary>What is the difference between Gemini Transcribe 1 and Gemini Transcribe Live 1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Gemini Transcribe Live 1 is for real time streaming, such as voice agents and 8kHz phone calls, and supports 88 languages. Gemini Transcribe 1 is for batch transcription of recordings up to 8 hours and supports 93 languages. Both take up to 1,000 custom terms.</p></details>
@@ -365,7 +365,7 @@
           <details><summary>How accurate is Gemini Transcribe 1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Google says that on Artificial Analysis, Gemini Transcribe 1 reaches 2.2% non streaming word error rate, down from 2.6% for Gemini 3.5 Transcribe. These are Google&#39;s own figures from its 10 Dec 2026 launch post.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Google: Accurate, robust transcription for real-world audio</a>, 10 Dec 2026, read 12 Dec 2026</li>

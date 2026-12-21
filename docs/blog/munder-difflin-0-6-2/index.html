@@ -255,7 +255,7 @@
 <p>Everything below comes from the 0.6.2 release notes, plus one Mac we measured before and after the update.</p>
 
         <section class="sec" aria-labelledby="why-did-avatars-flicker-in-061">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-did-avatars-flicker-in-061" tabindex="-1">Why did avatars flicker in 0.6.1? <a class="anchor" href="#why-did-avatars-flicker-in-061" aria-hidden="true">#</a></h2>
 <p>Two bugs met. The window repainted every avatar from an empty canvas on each settings save, even when the avatars had not changed. And the <a href="/blog/munder-difflin-office-memory/">cloud copy of your office knowledge</a>, a Pro feature, could run in a loop.</p>
 <p>When a copy could not run, for example because this month’s allowance was used up, saving that failure started it again at once. Every few seconds it made a full copy of the office notes in a temporary folder, called the server and saved your settings up to three times. Each save repainted every avatar, so in 0.6.1 every avatar blinked about once a second.</p>
@@ -268,7 +268,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-much-lighter-is-062-at-idle">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-much-lighter-is-062-at-idle" tabindex="-1">How much lighter is 0.6.2 at idle? <a class="anchor" href="#how-much-lighter-is-062-at-idle" aria-hidden="true">#</a></h2>
 <p>We measured one 8 GB Mac that runs our own office: 0.6.1 on 3 Dec with 6 agents awake, then 0.6.2 the same night with 5 awake. Samples were taken once a minute with the Mac’s own tools, ps and top.</p>
 <figure class="mg" data-scene="meters"><img src="/blog/assets/media/munder-difflin-0-6-2/meters.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Chart on white, measured on one 8 GB Mac, with lilac bars for 0.6.1 and mint bars for 0.6.2. Main process CPU at idle: 45 to 64% against about 6%. Settings file writes a minute: about 50 against 0. App memory, agents not counted: 1.9 GB against 1.3 GB. The bars grow one row at a time; a tap plays them again."><figcaption>Measured on one 8 GB Mac: 0.6.1 against 0.6.2, at idle.</figcaption></figure>
@@ -324,14 +324,14 @@
 
         </section>
         <section class="sec" aria-labelledby="why-does-the-app-start-lighter">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="why-does-the-app-start-lighter" tabindex="-1">Why does the app start lighter? <a class="anchor" href="#why-does-the-app-start-lighter" aria-hidden="true">#</a></h2>
 <p>Memory is no longer indexed again after every restart. What was indexed is saved and read at start, so only what changed is indexed again. Agents you archived are no longer indexed, and what was indexed before stays searchable.</p>
 <p>On the Mac we measured, 0.6.1 indexed every agent the office had ever had, 209 of them, for 26 to 38 minutes after each start. In its first 45 minutes, 0.6.2 indexed 3.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-messages">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-changed-in-messages" tabindex="-1">What changed in Messages? <a class="anchor" href="#what-changed-in-messages" aria-hidden="true">#</a></h2>
 <p>Messages shows each office message as one card. Each card says whether it came in or went out, who it is from and who it is for, its type in plain words, its title and one line. It opens to the full text.</p>
 <figure class="mg" data-scene="cards"><img src="/blog/assets/media/munder-difflin-0-6-2/cards.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on a soft lilac panel. A reply with a yellow avatar sits at the top, apart from the cards. Below it, two message cards, each with an arrow for in or out, a sky chip and a lilac chip for who it is from and who it is for, a yellow type chip, a bold title line and one line of text. The first card opens to its full text, pushing the second down, then folds again; a tap plays it again."><figcaption>One card per office message, and replies to you on their own.</figcaption></figure>
@@ -339,7 +339,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-agent-engines-got-fixes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="which-agent-engines-got-fixes" tabindex="-1">Which agent engines got fixes? <a class="anchor" href="#which-agent-engines-got-fixes" aria-hidden="true">#</a></h2>
 <p>Two engines get fixes in 0.6.2: Qwen Code and OpenCode 2.</p>
 <ul>
@@ -349,7 +349,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-get-062">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-i-get-062" tabindex="-1">How do I get 0.6.2? <a class="anchor" href="#how-do-i-get-062" aria-hidden="true">#</a></h2>
 <p>Let the app update itself, or install it by hand.</p>
 <ul>
@@ -361,7 +361,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is new in Munder Difflin 0.6.2?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is a fix release. Avatars stop flickering, the cloud copy of office knowledge (Pro) stops looping, settings are written only when they change, memory is indexed again only where it changed, Messages shows one card per office message, and Qwen Code and OpenCode 2 agents get fixes.</p></details>
           <details><summary>Why did avatars flicker in 0.6.1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Every settings save repainted every avatar from an empty canvas, even when the avatars had not changed. A looping cloud copy saved settings every few seconds, so in 0.6.1 every avatar blinked about once a second. 0.6.2 fixes both.</p></details>

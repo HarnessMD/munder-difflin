@@ -256,14 +256,14 @@
 <p><a href="https://harnessmd.com/download?src=ai-agent-swarms-without-tests&amp;cta=intro" data-event="download_clicked" data-placement="intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. <a href="/blog/how-to-install-and-use-munder-difflin/">Set up your first office</a> before hiring agents. If you want one agent with a checker first, <a href="/blog/ai-agent-harness/">this harness guide</a> sets one up.</p>
 
         <section class="sec" aria-labelledby="how-did-two-coding-swarms-check-their-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="how-did-two-coding-swarms-check-their-work" tabindex="-1">How did two coding swarms check their work? <a class="anchor" href="#how-did-two-coding-swarms-check-their-work" aria-hidden="true">#</a></h2>
 <p>Both could compare their output with a known answer. In February 2026, Anthropic’s 16 agents used GCC, an existing compiler, as a reference for their C compiler. In July, Cursor graded its SQLite work with sqllogictest, a suite the agents had never seen.</p>
 <p>A swarm can also run without a separate verifier, as Philipp Schmid noted on 1 Dec 2026. What can go wrong? The Berkeley team behind the MAST study collected over 1,600 traces from seven frameworks. From 150 traces they identified 14 ways systems fail, in three groups. One group covered checking the work and knowing when to stop.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-cant-the-agents-just-check-each-other">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-cant-the-agents-just-check-each-other" tabindex="-1">Why can’t the agents just check each other? <a class="anchor" href="#why-cant-the-agents-just-check-each-other" aria-hidden="true">#</a></h2>
 <p>They can, but agreement alone tells you little. In one experiment Anthropic described in August 2026, 18 of 30 agents independently picked the same name for a git branch. That shows how often choices can coincide in one setting. It does not tell us how many errors a reviewer will catch.</p>
 <figure class="mg" data-scene="branches"><img src="/blog/assets/media/ai-agent-swarms-without-tests/branches.png" width="1600" height="960" loading="lazy" decoding="async" alt="Eighteen yellow branch labels out of thirty show how many agents chose the same name in one experiment."><figcaption>Anthropic, August 2026. A shared choice need not be a mistake.</figcaption></figure>
@@ -286,7 +286,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-can-replace-a-test-suite">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-can-replace-a-test-suite" tabindex="-1">What can replace a test suite? <a class="anchor" href="#what-can-replace-a-test-suite" aria-hidden="true">#</a></h2>
 <p>Five things, and you want most of them.</p>
 <ol class="steps">
@@ -302,7 +302,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-our-blog-run-as-a-swarm-without-tests">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-our-blog-run-as-a-swarm-without-tests" tabindex="-1">How does our blog run as a swarm without tests? <a class="anchor" href="#how-does-our-blog-run-as-a-swarm-without-tests" aria-hidden="true">#</a></h2>
 <p>Our blog is a swarm doing writing work, and each step above has an owner. In October 2026 we ran our research scout on Antigravity. It wrote a daily report with a link for every claim. Jim, our growth agent, plans each page and hands the writing to short lived agents on other engines. A fact reviewer that did not write the page opens every source, and a page that fails twice is held back. A house checker counts words, links and banned phrases. Pull requests that change the blog and target the main branch trigger a build and a check against the committed site.</p>
 <figure class="mg" data-scene="stamps"><img src="/blog/assets/media/ai-agent-swarms-without-tests/stamps.png" width="1600" height="960" loading="lazy" decoding="async" alt="A draft travels along four stations where the writer, checker, script and person each add a stamp."><figcaption>The reviewer checks evidence. The script counts. A person decides whether to publish.</figcaption></figure>
@@ -311,7 +311,7 @@
 
         </section>
         <section class="sec" aria-labelledby="who-checks-the-checker">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="who-checks-the-checker" tabindex="-1">Who checks the checker? <a class="anchor" href="#who-checks-the-checker" aria-hidden="true">#</a></h2>
 <p>You do, but not every time. Read a sample of what passed, not only what failed. When you find a miss, add a line to the checker’s rubric and check for that mistake in the next sample. In Munder Difflin each lasting agent keeps its own memory, so the correction stays across runs.</p>
 <p>Then keep the steps you can’t undo for yourself. Michael, the orchestrator, puts anything that needs you, such as spending, deleting or a change of scope, on an ASK ME card. A circuit breaker stops agents that loop or overspend, and each agent can have a token cap.</p>
@@ -326,7 +326,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Can an AI agent swarm do work that has no tests, like research or writing?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, if you build the check yourself. Write what good looks like before the work starts, require a source for every claim, and have a separate checker agent, ideally on a different model, read the result against both.</p></details>
           <details><summary>What is a verifier or checker agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An agent whose only job is to judge another agent&#39;s work against a rubric and report pass or fail with reasons. Have the writer fix mistakes so the reviewer can check the revision independently.</p></details>
@@ -334,7 +334,7 @@
           <details><summary>What should always wait for a person?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anything you can&#39;t take back: sending outside the company, publishing, paying and deleting. Let agents draft and check, and keep the final step for a person.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li>Nicholas Carlini, <a href="https://www.anthropic.com/engineering/building-c-compiler">Building a C compiler with parallel Claudes</a>, Anthropic, 5 Feb 2026.</li>

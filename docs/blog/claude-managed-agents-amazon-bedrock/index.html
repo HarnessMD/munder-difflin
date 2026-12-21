@@ -239,7 +239,7 @@
 <p>For the product’s newest feature, see <a href="/blog/claude-managed-agents-dynamic-workflows/">Claude Managed Agents dynamic workflows</a>. For the week’s other AWS news, see our <a href="/blog/aws-reinvent-2026-agent-team/">AWS re:Invent 2026 guide</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-claude-managed-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-claude-managed-agents" tabindex="-1">What is Claude Managed Agents? <a class="anchor" href="#what-is-claude-managed-agents" aria-hidden="true">#</a></h2>
 <p>It is a ready agent loop with tools and a sandbox, so you send work instead of building the loop. Anthropic’s <a href="https://platform.claude.com/docs/en/managed-agents/overview">overview</a>, read 2 Dec 2026, calls it a “Pre-built, configurable agent harness that runs in managed infrastructure”, best for “Long-running tasks and asynchronous work”. Instead of building your own loop, it says, “you get a fully managed environment where Claude can read files, run commands, browse the web, and run code securely.”</p>
 <p>The overview names four concepts: an agent, an environment (“an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your own infrastructure”), a session, and events. It says the service is in beta, and every endpoint needs the <code>managed-agents-2026-04-01</code> beta header. On the native Claude Platform, Anthropic runs the infrastructure, its <a href="https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock">article</a> of 2 Dec 2026 says.</p>
@@ -247,7 +247,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-bedrock-version-change">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-the-bedrock-version-change" tabindex="-1">What does the Bedrock version change? <a class="anchor" href="#what-does-the-bedrock-version-change" aria-hidden="true">#</a></h2>
 <p>AWS operates it, and you call it with AWS credentials instead of an Anthropic API key. AWS’s <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">announcement</a>, posted 1 Dec 2026, says: “Claude Managed Agents for Amazon Bedrock is a fully managed service that AWS operates, so you run Claude agents inside the AWS environment you already trust.” It adds: “Anthropic built Claude Managed Agents and tunes it for Claude, so tool calls, context handling, and retries match how the model behaves.” And: “your agents’ tools and code run in your own AWS account.”</p>
 <p>AWS’s <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">docs</a>, read 2 Dec 2026, give the practical changes:</p>
@@ -276,7 +276,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-does-it-run-and-what-does-it-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="where-does-it-run-and-what-does-it-cost" tabindex="-1">Where does it run and what does it cost? <a class="anchor" href="#where-does-it-run-and-what-does-it-cost" aria-hidden="true">#</a></h2>
 <p>It runs in 14 AWS Regions, and AWS adds no charge for the service during the preview. The announcement says it is “available in 14 AWS Regions across North America, South America, Europe, and Asia Pacific.” The docs’ Regions table names US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), South America (São Paulo), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Stockholm), Asia Pacific (Mumbai), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney) and Asia Pacific (Tokyo). Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock">Claude in Amazon Bedrock page</a> lists the same 14 region codes.</p>
 <figure class="mg" data-scene="controltower"><img src="/blog/assets/media/claude-managed-agents-amazon-bedrock/controltower.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background a blue control tower has 14 small lilac windows that light up yellow one by one from the bottom, and when the last one lights a sky banner unrolls below it reading 14 AWS Regions. Tap the tower to switch the windows off and light them again."><figcaption>AWS's announcement, 1 Dec 2026: available in 14 AWS Regions.</figcaption></figure>
@@ -336,7 +336,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-start">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-start" tabindex="-1">How do you start? <a class="anchor" href="#how-do-you-start" aria-hidden="true">#</a></h2>
 <p>AWS’s announcement names two ways in: the Amazon Bedrock console or the Anthropic SDK. The docs’ next steps begin:</p>
 <ol>
@@ -351,7 +351,7 @@ client <span class="token operator">=</span> AnthropicBedrock<span class="token 
 
         </section>
         <section class="sec" aria-labelledby="what-does-preview-mean-for-you">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-preview-mean-for-you" tabindex="-1">What does preview mean for you? <a class="anchor" href="#what-does-preview-mean-for-you" aria-hidden="true">#</a></h2>
 <p>It means the API can still change, some of Anthropic’s features are missing, and audit rights wait for general availability. AWS’s docs call it a “Beta Service” as defined in the AWS Service Terms, and say: “Its API, IAM action names, and endpoints can change before general availability.” The limitations page adds:</p>
 <ul>
@@ -363,14 +363,14 @@ client <span class="token operator">=</span> AnthropicBedrock<span class="token 
 
         </section>
         <section class="sec" aria-labelledby="is-there-another-way-to-run-a-team-of-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="is-there-another-way-to-run-a-team-of-agents" tabindex="-1">Is there another way to run a team of agents? <a class="anchor" href="#is-there-another-way-to-run-a-team-of-agents" aria-hidden="true">#</a></h2>
 <p>Yes: managed agents run in a cloud you rent, and a team of agents can also run on your own computer. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 2 Dec 2026, lists engines such as Claude Code and Codex, and says “Each agent picks its own, so one office can mix them.” Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-managed-agents-amazon-bedrock/motion.css"><script defer src="/blog/assets/media/claude-managed-agents-amazon-bedrock/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Claude Managed Agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s hosted agent harness. Its overview, read 2 Dec 2026, calls it a &quot;Pre-built, configurable agent harness that runs in managed infrastructure&quot;, best for long running tasks and asynchronous work. It is built around an agent, an environment, a session and events.</p></details>
           <details><summary>Does Claude Managed Agents on Amazon Bedrock cost extra?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not for the service itself during the preview. AWS&#39;s announcement of 1 Dec 2026 says &quot;There&#39;s no additional charge for Claude Managed Agents: you pay only for the Claude models and AWS resources your agents use.&quot; AWS&#39;s docs add: &quot;Pricing is subject to change at general availability.&quot;</p></details>

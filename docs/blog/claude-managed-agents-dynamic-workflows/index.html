@@ -243,7 +243,7 @@
 <p>This page reports what Anthropic’s documentation says. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It sits at the local end of this choice, and Managed Agents sits at the hosted end. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and the <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms.</p>
 
         <section class="sec" aria-labelledby="what-is-claude-managed-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-claude-managed-agents" tabindex="-1">What is Claude Managed Agents? <a class="anchor" href="#what-is-claude-managed-agents" aria-hidden="true">#</a></h2>
 <p>Claude Managed Agents is Anthropic’s hosted agent runner on the Claude API. The <a href="https://platform.claude.com/docs/en/managed-agents/overview">overview</a> calls it a pre-built, “configurable agent harness that runs in managed infrastructure”, best for long-running tasks and asynchronous work.</p>
 <p>The overview names four concepts: an agent, an environment, a session and events. The environment is an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your own infrastructure.</p>
@@ -252,7 +252,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-dynamic-workflows">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-are-dynamic-workflows" tabindex="-1">What are dynamic workflows? <a class="anchor" href="#what-are-dynamic-workflows" aria-hidden="true">#</a></h2>
 <p>Dynamic workflows are the feature that lets an agent write a workflow and start a run of it. Anthropic’s <a href="https://platform.claude.com/docs/en/managed-agents/workflow-runs">workflow runs page</a> defines a workflow as “a program that an agent writes to run many agents and combine what they return”.</p>
 <p>The <a href="https://platform.claude.com/docs/en/release-notes/overview">release notes</a> entry for October 9, 2026 gives the use case: work with many pieces, such as reviewing hundreds of documents. The server runs the workflow in the background.</p>
@@ -269,7 +269,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-turn-dynamic-workflows-on">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-turn-dynamic-workflows-on" tabindex="-1">How do you turn dynamic workflows on? <a class="anchor" href="#how-do-you-turn-dynamic-workflows-on" aria-hidden="true">#</a></h2>
 <p>You set the agent’s <code>multiagent</code> field to the <code>multiagent_20261001</code> type. The release notes give this value:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"multiagent_20261001"</span><span class="token punctuation">,</span> <span class="token property">"workflows"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"enabled"</span><span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
@@ -295,7 +295,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-limits-in-beta">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-are-the-limits-in-beta" tabindex="-1">What are the limits in beta? <a class="anchor" href="#what-are-the-limits-in-beta" aria-hidden="true">#</a></h2>
 <p>One run can start 1,000 agents over its life, with 64 threads working at once, a number the API doesn’t guarantee. These are the figures on Anthropic’s pages on 11 Oct 2026. The first four rows are the whole limits table on the workflow runs page. The last is our selection from the multiagent page.</p>
 <div class="table-scroll">
@@ -341,7 +341,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-workflow-run-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-a-workflow-run-cost" tabindex="-1">What does a workflow run cost? <a class="anchor" href="#what-does-a-workflow-run-cost" aria-hidden="true">#</a></h2>
 <p>A run has no price of its own, by Anthropic’s wording. The workflow runs page says the tokens its agents use “are billed like the session’s other tokens, at each model’s rates”.</p>
 <p>Anthropic’s <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a> says Claude Managed Agents is billed on two dimensions: tokens and session runtime. On 11 Oct 2026 it listed session runtime at $0.08 per session-hour, counted while the session’s status is <code>running</code>.</p>
@@ -352,7 +352,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-is-this-different-from-subagents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-is-this-different-from-subagents" tabindex="-1">How is this different from subagents? <a class="anchor" href="#how-is-this-different-from-subagents" aria-hidden="true">#</a></h2>
 <p>With subagents the agent delegates and reads each report itself. With a workflow, a program does the handing out. The multiagent page says results are “passed programmatically from one agent to another”.</p>
 <p>The trade is follow-up. The agent can send a subagent more messages. It can’t send follow-up messages to a run’s threads, and the server archives each one by the end of its run.</p>
@@ -360,14 +360,14 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-it-mean-if-you-run-coding-agents-on-your-own-computer">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-does-it-mean-if-you-run-coding-agents-on-your-own-computer" tabindex="-1">What does it mean if you run coding agents on your own computer? <a class="anchor" href="#what-does-it-mean-if-you-run-coding-agents-on-your-own-computer" aria-hidden="true">#</a></h2>
 <p>Nothing changes for you today, because this is an API feature for Managed Agents sessions. The overview says sessions store conversation history, sandbox state and outputs server-side, and that Managed Agents is “not currently eligible” for Zero Data Retention.</p>
 <p>Our view: pick hosted runs for large batch work, and local agents for daily work in your own repo. See <a href="/blog/local-first-vs-cloud-agent-sdks/">local-first and cloud agent SDKs</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Try it on one small job first.</p>
 <ol>
@@ -380,7 +380,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Are dynamic workflows in Claude Managed Agents generally available?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s platform release notes entry for October 9, 2026 says dynamic workflows are in beta with the managed-agents-2026-04-01 beta header. The Managed Agents overview says Claude Managed Agents itself is in beta, and that behaviors may be refined between releases.</p></details>
           <details><summary>How many agents can one workflow run start?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run&#39;s whole life, and 64 threads working at once in one run. It says the API doesn&#39;t guarantee the 64, so it can change.</p></details>

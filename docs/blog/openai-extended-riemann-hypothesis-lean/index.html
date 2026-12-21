@@ -239,14 +239,14 @@
 <p>This page is on the blog of <a href="https://harnessmd.com/download?src=openai-extended-riemann-hypothesis-lean&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You do not need it to follow this page; its <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. Our <a href="/blog/openai-abc-conjecture/">abc conjecture page</a> covers a sister paper from the same release, and our <a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis proof page</a> covers the earlier proof made with Claude.</p>
 
         <section class="sec" aria-labelledby="what-did-openai-post-on-12-dec-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-did-openai-post-on-12-dec-2026" tabindex="-1">What did OpenAI post on 12 Dec 2026? <a class="anchor" href="#what-did-openai-post-on-12-dec-2026" aria-hidden="true">#</a></h2>
 <p>One paper in a batch of twelve. The <a href="https://github.com/openai/math/blob/main/history.md">history page</a> of the <a href="https://github.com/openai/math">openai/math</a> repository, in its December 12, 2026 entry, lists family 384 and says: “For every number field, the nontrivial zeros of its Dedekind zeta function lie on the critical line. The case of the rational numbers gives the Riemann hypothesis.” The <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-384">catalogue</a> adds that the same holds “for Dirichlet L-functions and for finite-order Hecke L-functions over any number field.”</p>
 <p>The <a href="https://github.com/openai/math#readme">README</a> says the manuscripts were produced “by an unnamed internal OpenAI model” and that “Some of the unformalized results could have issues”, a line about results without Lean proofs. The same history entry notes that on 7 Dec 2026 Levent Alpöge announced that they and a colleague had used Claude to obtain results on several of these problems, family 384 among them.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-extended-riemann-hypothesis">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-the-extended-riemann-hypothesis" tabindex="-1">What is the extended Riemann hypothesis? <a class="anchor" href="#what-is-the-extended-riemann-hypothesis" aria-hidden="true">#</a></h2>
 <p>A wider version of the Riemann hypothesis, often shortened to ERH. OpenAI’s <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean">Lean challenge file</a> states it this way: “for every number field K, all zeros of the Dedekind zeta function ζ_K in the critical strip 0 &lt; Re s &lt; 1 have real part 1/2.” A number field is a finite extension of the rational numbers, and each one has its own zeta function. The classical case is the rational numbers themselves.</p>
 <p>The same file states the classical Riemann hypothesis, using Mathlib’s own definition, and the generalized Riemann hypothesis for primitive Dirichlet characters. OpenAI’s <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">Lean scope note</a> says Lean proves all three.</p>
@@ -269,7 +269,7 @@
 
         </section>
         <section class="sec" aria-labelledby="who-checked-the-lean-proof-and-with-what">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="who-checked-the-lean-proof-and-with-what" tabindex="-1">Who checked the Lean proof, and with what? <a class="anchor" href="#who-checked-the-lean-proof-and-with-what" aria-hidden="true">#</a></h2>
 <p>Two checks outside OpenAI, each run on its own machine. The <a href="https://math.mit.edu/~drew/erh/">MIT page</a> sits on the home page of <a href="https://math.mit.edu/~drew/">Andrew V. Sutherland</a>, a senior research scientist in MIT’s mathematics department. It checked OpenAI’s code at commit 0a7d702ba75d with Lean v4.34.1: 1,081 modules and 199,784 lines of Lean, “on top of Mathlib and nothing else.” The checks ran on a 192 core machine, and “Every step that runs code from the proof runs in a sandbox without network access.”</p>
 <p>The page lists every tool. Lean’s kernel and lean4lean each replayed 2008 of 2008 modules, a count that includes the abc proof built alongside. Five independent checkers, the Lean kernel, its paranoid build, nanoda, con-leche and con-ron, each accepted the exported proof: five checkers pass. OpenAI’s settings switch nanoda off; the page ran it “regardless”. Lake comparator then confirmed the proof proves the challenge file and printed “Your solution is okay!” after 13 min 11 s. One check could not run: a newer lean4lean “cannot read exports of Lean v4.34”.</p>
@@ -278,7 +278,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-passes-lean-checks-mean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-passes-lean-checks-mean" tabindex="-1">What does passes Lean checks mean? <a class="anchor" href="#what-does-passes-lean-checks-mean" aria-hidden="true">#</a></h2>
 <p>Three precise things, per the two pages:</p>
 <ol>
@@ -290,7 +290,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-still-unchecked">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-is-still-unchecked" tabindex="-1">What is still unchecked? <a class="anchor" href="#what-is-still-unchecked" aria-hidden="true">#</a></h2>
 <p>Two things, as we read the pages. First, the fit between the Lean statements and the papers. One Hacker News comment called that “the more important part”. Second, expert reading of the paper itself. The README calls the collection “raw research data, rather than polished academic papers.” OpenAI’s <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">Lean catalogue</a> as a whole lists its review status as “unchecked”.</p>
 <figure class="mg" data-scene="clipboard"><img src="/blog/assets/media/openai-extended-riemann-hypothesis-lean/clipboard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white clipboard with a lilac clip shows rows. The top two rows, Lean proof compiles and three axioms only, each get a mint tick. The last two rows, statement fits paper and read by experts, each get a sky circle and a yellow tag that reads open. Tap the clipboard to run the rows again."><figcaption>Lean proof compiles and three axioms only: done. Statement fits paper and read by experts: still open.</figcaption></figure>
@@ -298,13 +298,13 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-it-mean-for-ai-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-does-it-mean-for-ai-agents" tabindex="-1">What does it mean for AI agents? <a class="anchor" href="#what-does-it-mean-for-ai-agents" aria-hidden="true">#</a></h2>
 <p>Our view: this is the clearest case yet of the split we described on the <a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis proof page</a>. A long model run does the work; independent machines check it; people judge whether the right question was asked. We think that split is worth copying in everyday agent work, from reports to code. For long running jobs, see <a href="/blog/claude-code-automation-while-you-sleep/">Claude Code automation while you sleep</a> or <a href="https://harnessmd.com/download?src=openai-extended-riemann-hypothesis-lean&amp;cta=end">download Munder Difflin</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Has OpenAI proved the extended Riemann hypothesis?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI posted a manuscript and a Lean proof on 12 Dec 2026. Two outside checks, by Andrew V. Sutherland at MIT and by Michael Rubinstein, report that the Lean proof compiles and proves the statements in OpenAI&#39;s challenge files using only three standard axioms. The MIT page says whether those statements say what the papers claim is &quot;a separate question, not settled by these checks.&quot; OpenAI&#39;s Lean catalogue as a whole lists its review status as &quot;unchecked&quot;.</p></details>
           <details><summary>What does passes Lean checks mean here?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Three things. The solution builds with 0 errors. Every main theorem depends on exactly propext, Classical.choice and Quot.sound. And the comparator tool, run with several independent proof checkers, confirmed the proof proves the exact statements in OpenAI&#39;s challenge files, printing &quot;Your solution is okay!&quot;.</p></details>
@@ -313,7 +313,7 @@
           <details><summary>Who wrote OpenAI&#39;s extended Riemann hypothesis paper?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The openai/math README says its manuscripts were produced &quot;by an unnamed internal OpenAI model&quot;. The Lean catalogue lists the paper&#39;s author as OpenAI.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <p>Opened 13 Dec 2026, about 07:30 UTC: the <a href="https://math.mit.edu/~drew/erh/">MIT verification page</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">Michael Rubinstein’s check</a>, <a href="https://news.ycombinator.com/item?id=50870672">Hacker News</a>, the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH paper</a>, the <a href="https://github.com/openai/math#readme">openai/math README</a>, its <a href="https://github.com/openai/math/blob/main/history.md">history page</a>, <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-384">CONTENTS.md</a>, the <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">Lean catalogue</a>, the <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">Lean scope note</a> and the <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean">challenge file</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/openai-extended-riemann-hypothesis-lean/motion.css"><script defer src="/blog/assets/media/openai-extended-riemann-hypothesis-lean/motion.js"></script>

@@ -238,7 +238,7 @@
 <p>Claude Duet, Anthropic’s proactive agent app, opened as a US waitlist on 21 Oct 2026 and is built for business apps (<a href="/blog/what-is-claude-duet/">what is Claude Duet?</a>). Its best idea, a brief that comes to you before you ask, works for any work a team of agents can gather: a research digest, a draft weekly report, or items from another app through an MCP server you add. This guide uses a codebase as the worked example. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Labels below match the app’s source on 22 Oct 2026.</p>
 
         <section class="sec" aria-labelledby="what-will-this-build-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-will-this-build-do" tabindex="-1">What will this build do? <a class="anchor" href="#what-will-this-build-do" aria-hidden="true">#</a></h2>
 <p>Every morning at 08:00 an agent checks your repository and writes you a short brief: pull requests waiting for review, checks failing on main, and new issues. When you want something fixed, you say so in Slack and the work starts. Duet does the same for email and invoices: per <a href="https://claude.com/resources/articles/claude-duet">Anthropic</a>, “each morning, it sends you a short brief on the most important items across your connected apps.”</p>
 <p>You need three things:</p>
@@ -250,7 +250,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-set-up-the-brief-agent-and-its-schedule">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-set-up-the-brief-agent-and-its-schedule" tabindex="-1">How do you set up the brief agent and its schedule? <a class="anchor" href="#how-do-you-set-up-the-brief-agent-and-its-schedule" aria-hidden="true">#</a></h2>
 <p>Add one agent, then give it a clock. Press <strong>Add agent</strong>, pick an engine such as Claude Code, and point it at your repository folder. Call it “brief agent” so the schedule is easy to read.</p>
 <p>Then add the schedule. In the Pro view open <strong>Automations</strong>, press <strong>New automation</strong> and choose <strong>Schedule</strong>. In the Classic view, open the Command Center’s Triggers tab, which the app describes as “everything that can start work without you typing”, and add a schedule there. Fill in:</p>
@@ -280,7 +280,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-morning-brief-look-like">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-the-morning-brief-look-like" tabindex="-1">What does the morning brief look like? <a class="anchor" href="#what-does-the-morning-brief-look-like" aria-hidden="true">#</a></h2>
 <p>Three short sections, written by the agent from the GitHub CLI’s output. The agent runs the commands in your repository, reads the results and keeps only what needs you. You read it in the agent’s conversation in <strong>Inbox</strong>, which holds one conversation per agent.</p>
 <figure class="mg" data-scene="brief"><img src="/blog/assets/media/build-your-own-claude-duet/brief.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A terminal runs gh pr list, gh run list and gh issue list. Each result flows into a Morning brief card: Pull requests: 3 waiting for review, Checks: 1 failing on main, Issues: 2 new since yesterday. The numbers are examples. Tap a section for one more detail."><figcaption>A brief built from three GitHub CLI commands. The numbers are examples.</figcaption></figure>
@@ -293,7 +293,7 @@ Put anything that blocks a release first.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-answer-the-brief-from-slack">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-answer-the-brief-from-slack" tabindex="-1">How do you answer the brief from Slack? <a class="anchor" href="#how-do-you-answer-the-brief-from-slack" aria-hidden="true">#</a></h2>
 <p>Connect Slack once, then reply in a thread. Create the Slack app from the manifest the app gives you: press <strong>Copy manifest</strong> under <strong>How to get these</strong>. Our <a href="/blog/connect-slack-to-munder-difflin/">Slack guide</a> has every step. Pick Michael, the orchestrator, as the agent that answers.</p>
 <p>Now write “Fix the failing check on main” in a channel the bot is in. The project’s <a href="https://github.com/HarnessMD/munder-difflin">README</a> says Michael “can spawn an ephemeral worker, reply in-thread, and tear it down.”</p>
@@ -302,14 +302,14 @@ Put anything that blocks a release first.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-is-still-missing-compared-with-claude-duet">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-is-still-missing-compared-with-claude-duet" tabindex="-1">What is still missing compared with Claude Duet? <a class="anchor" href="#what-is-still-missing-compared-with-claude-duet" aria-hidden="true">#</a></h2>
 <p>Judgment, for now. Duet decides what is urgent on its own and runs in a virtual machine with your laptop off. This build fires on your clock, on your awake computer or in the Cloud Office with your computer off, and sees only what its commands show. It works with any engine you pick, today, anywhere. For the full picture, read <a href="/blog/claude-duet-vs-munder-difflin/">Claude Duet vs Munder Difflin</a> and <a href="/blog/scheduling-autonomous-agent-missions/">scheduling agent missions</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/build-your-own-claude-duet/motion.css"><script defer src="/blog/assets/media/build-your-own-claude-duet/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is this the same as Claude Duet?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Claude Duet is Anthropic&#39;s app that works on business apps in its own virtual machine and decides by itself when to message you. This build copies one idea, a brief that comes to you first, with a team of agents on your own computer, on a clock you set.</p></details>
           <details><summary>What do I need for this build?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Munder Difflin, which is free, a coding CLI such as Claude Code with a subscription or key, and the GitHub CLI signed in to your account so the agent can read pull requests, runs and issues. Slack is optional.</p></details>

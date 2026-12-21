@@ -258,7 +258,7 @@
 <p><strong>v0.3.2 changes that.</strong> press <strong>Talk</strong>, and Michael is on the line.</p>
 
         <section class="sec" aria-labelledby="talk-to-michael-the-orchestrator-out-loud">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="talk-to-michael-the-orchestrator-out-loud" tabindex="-1">talk to Michael: the orchestrator, out loud <a class="anchor" href="#talk-to-michael-the-orchestrator-out-loud" aria-hidden="true">#</a></h2>
 <p>the headline is <strong>Realtime Michael</strong> — a <strong>low-latency voice channel to the GOD orchestrator</strong>, running alongside the async terminal you already have. under the hood it’s the <strong>OpenAI Realtime API over WebRTC</strong>: a real-time audio session, not a record-then-transcribe round-trip.</p>
 <p>there’s a <strong>Talk</strong> toggle on Michael’s card (and, new this release, in <em>any</em> fullscreen terminal — more on that below). hit it and a mic session opens with the boring-but-essential audio plumbing handled for you: echo cancellation, noise suppression, gain control, <strong>semantic-VAD turn-taking with barge-in</strong> (you can cut him off mid-sentence, like a real conversation), and a device picker for both your microphone and your speaker. Michael’s card shows a live state the whole time — <code>Off → Connecting → Listening → Responding → Working</code> — so you always know whether he’s hearing you, thinking, or doing.</p>
@@ -278,7 +278,7 @@
 
         </section>
         <section class="sec" aria-labelledby="respond-when-done">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="respond-when-done" tabindex="-1">“respond when done” <a class="anchor" href="#respond-when-done" aria-hidden="true">#</a></h2>
 <p>here’s the bit that makes voice feel like delegation instead of micromanagement. you ask Michael to dispatch some work — and then you go do something else. you don’t have to sit there asking “is it done yet?”</p>
 <p>a main-process <strong>completion watcher</strong> notices when the dispatched task actually finishes — the card flips to <em>done</em>, or a done reply lands in the inbox — and <strong>pushes that straight into the live session so Michael speaks it, unprompted</strong>. “Pam finished the changelog.” an on-screen <strong>toast</strong> shows it too, so it’s there whether or not you caught the audio.</p>
@@ -288,7 +288,7 @@
 
         </section>
         <section class="sec" aria-labelledby="it-stays-on-a-budget">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="it-stays-on-a-budget" tabindex="-1">it stays on a budget <a class="anchor" href="#it-stays-on-a-budget" aria-hidden="true">#</a></h2>
 <p>a live voice session is a meter running. so v0.3.2 keeps it honest:</p>
 <ul>
@@ -315,7 +315,7 @@
 
         </section>
         <section class="sec" aria-labelledby="bring-your-own-openai-key-and-it-never-leaves">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="bring-your-own-openai-key-and-it-never-leaves" tabindex="-1">bring your own OpenAI key — and it never leaves <a class="anchor" href="#bring-your-own-openai-key-and-it-never-leaves" aria-hidden="true">#</a></h2>
 <p>Realtime Michael runs on <strong>your own OpenAI key</strong> (with Realtime API access). it’s the same OpenAI provider key you set under <strong>Settings → AI Engines</strong> — separate from your Anthropic key — and v0.3.2 documents it there as its own clearly-labeled requirement, with a live <strong>enabled/disabled</strong> status. no key set? the <strong>Talk</strong> button stays visibly disabled with a <strong>“needs OpenAI key”</strong> cue, so you never click a silently-dead button and wonder why nothing happened.</p>
 <p>and the key handling is the careful part:</p>
@@ -328,7 +328,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-smaller-things-that-add-up">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-smaller-things-that-add-up" tabindex="-1">the smaller things that add up <a class="anchor" href="#the-smaller-things-that-add-up" aria-hidden="true">#</a></h2>
 <p>a release with a headline this big still has a tail of quality-of-life wins:</p>
 <ul>
@@ -344,7 +344,7 @@
 
         </section>
         <section class="sec" aria-labelledby="everything-from-031-is-still-in-the-box">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="everything-from-031-is-still-in-the-box" tabindex="-1">everything from 0.3.1 is still in the box <a class="anchor" href="#everything-from-031-is-still-in-the-box" aria-hidden="true">#</a></h2>
 <p>v0.3.2 is purely <strong>additive</strong>. the three engines from <a href="/blog/run-munder-difflin-on-open-models/">v0.3.1</a> — <strong>OpenCode, Crush, and pi.dev</strong>, each usable as a worker <em>and</em> as Michael, with <strong>BYOK keys + local LLMs</strong> — are all still here, as is everything from <a href="/blog/launching-munder-difflin-v0-3-0/">v0.3.0</a> and earlier:</p>
 <ul>
@@ -357,7 +357,7 @@
 
         </section>
         <section class="sec" aria-labelledby="get-v032">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="get-v032" tabindex="-1">get v0.3.2 <a class="anchor" href="#get-v032" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is <strong>free, open source, and local-first</strong> on macOS, Windows, and Linux. no account, no cloud for the floor itself — your machine, your subscriptions, your office.</p>
 <p><a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest"><strong>Download v0.3.2</strong></a>, set your OpenAI key under <strong>Settings → AI Engines</strong>, hit <strong>Talk</strong>, and ask Michael what everyone’s working on. then — if you’re feeling brave — tell him to spawn someone, listen to him read the plan back, and say the magic word.</p>
@@ -367,7 +367,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What&#39;s new in Munder Difflin v0.3.2?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The headline is Realtime Michael — a low-latency voice channel to the GOD orchestrator that runs alongside the async terminal floor. Press Talk and Michael listens, answers, and acts in real time over the OpenAI Realtime API (WebRTC): he reads the hive (tasks, board, memory, agents, activity) and — behind spoken echo-back confirmation for anything destructive — creates and assigns work, dispatches agents, spawns and kills workers, and steers the floor, attributed to a distinct michael-voice actor. He greets you on connect, speaks task completions the moment they land (&#39;respond when done&#39;), and runs under a live cost meter with a hard spend cap and idle auto-disconnect. It&#39;s bring-your-own OpenAI key, decrypted main-only and minted into short-lived ephemeral session tokens. Plus Slack hardening, a dedicated auto-compact schedule, and per-agent environment metadata.</p></details>
           <details><summary>How does talking to Michael actually work?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Press the Talk button (on Michael&#39;s card, or in any fullscreen terminal). Main mints a short-lived ephemeral token from your OpenAI key and the renderer opens a WebRTC voice session against the OpenAI Realtime API, with echo/noise/gain processing, semantic-VAD turn-taking and barge-in, and a device picker for your mic and speaker. Michael&#39;s card shows a live Off → Connecting → Listening → Responding → Working state. He greets you on connect, and from there it&#39;s a normal back-and-forth — except he can also act on what you ask.</p></details>

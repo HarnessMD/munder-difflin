@@ -290,7 +290,7 @@
 <p>OpenAI’s launch post went up on 11 Dec 2026, and its <a href="https://news.ycombinator.com/item?id=50857431">Hacker News thread</a> showed 1,650 points on 12 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-new-in-gpt-63-astra">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-new-in-gpt-63-astra" tabindex="-1">What is new in GPT-6.3 Astra? <a class="anchor" href="#what-is-new-in-gpt-63-astra" aria-hidden="true">#</a></h2>
 <p>The short answer: more usage, faster serving, persistent mode, and direct audio and video. OpenAI calls it “our new flagship model for your hardest work”, and lists these changes in its <a href="https://openai.com/index/introducing-gpt-6-3-astra/">launch post</a>:</p>
 <ul>
@@ -304,7 +304,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-much-does-gpt-63-astra-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-much-does-gpt-63-astra-cost" tabindex="-1">How much does GPT-6.3 Astra cost? <a class="anchor" href="#how-much-does-gpt-63-astra-cost" aria-hidden="true">#</a></h2>
 <p>The API price per million tokens did not change: OpenAI’s launch post, read 12 Dec 2026, says it is “$8 for input, $0.40 for cached input, and $40 for output”. Artificial Analysis, read the same day, adds a tier OpenAI’s post does not spell out: requests above 272K input tokens are priced at $16 input and $60 output, “applied to the full request”.</p>
 <p>Cost per task depends on the test. In OpenAI’s own figures, Astra scores 67.3% on Terminal-Bench 4.1 at $4.40 per task, against 65.8% and $49.98 for Claude Fable 5.2. Artificial Analysis reports Astra at $6.13 per Intelligence Index task at max effort, against $26.54 for Claude Fable 5.2 and $6.44 for Gemini 4 Neon.</p>
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-gpt-63-astra-compare-on-benchmarks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-gpt-63-astra-compare-on-benchmarks" tabindex="-1">How does GPT-6.3 Astra compare on benchmarks? <a class="anchor" href="#how-does-gpt-63-astra-compare-on-benchmarks" aria-hidden="true">#</a></h2>
 <p>It leads some tests and trails others. These are the vendor’s own figures from the launch post, all at the same date:</p>
 <div class="table-scroll">
@@ -372,7 +372,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-persistent-mode-in-gpt-63-astra">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-is-persistent-mode-in-gpt-63-astra" tabindex="-1">What is persistent mode in GPT-6.3 Astra? <a class="anchor" href="#what-is-persistent-mode-in-gpt-63-astra" aria-hidden="true">#</a></h2>
 <p>Persistent mode lets Astra work on one request for hours, in Codex and the Responses API. OpenAI says it “gives Astra more time to work on a single request than it would typically spend, even at max effort”, sometimes “for more than a day”. OpenAI’s own figures: given up to 24 hours per problem, it scored 78.5% on hard open maths problems, up from 67.3% at max effort.</p>
 <p>Artificial Analysis reports the mode costs 3x the cost of max, and that it does not help everywhere: on Terminal-Bench-Science it scored 79%, 4 points below max.</p>
@@ -380,7 +380,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-start-with-gpt-63-astra">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-start-with-gpt-63-astra" tabindex="-1">How do you start with GPT-6.3 Astra? <a class="anchor" href="#how-do-you-start-with-gpt-63-astra" aria-hidden="true">#</a></h2>
 <p>Pick it in ChatGPT or Codex on a Plus, Pro, Business, Edu or Enterprise plan, or call <code>gpt-6.3-astra</code> in the API. OpenAI says “You can enable persistent mode in your Codex settings”, and that you can drop a video or audio recording into ChatGPT or Codex and ask about it.</p>
 <p>Our view: keep max effort for most work and save persistent mode for jobs with a clear finish line, such as a failing test suite. The 3x cost Artificial Analysis reports adds up fast.</p>
@@ -388,7 +388,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How much does GPT-6.3 Astra cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In the API, $8 per million input tokens, $0.40 per million cached input tokens and $40 per million output tokens, unchanged from GPT-6.2 Astra, per OpenAI&#39;s launch post read 12 Dec 2026. Artificial Analysis reports requests above 272K input tokens are priced at $16 input and $60 output.</p></details>
           <details><summary>What is GPT-6.3 Astra persistent mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A mode in Codex and the Responses API that gives Astra more time on a single request than it would spend even at max effort. OpenAI says it can work independently for hours, sometimes for more than a day. You turn it on in your Codex settings.</p></details>
@@ -397,7 +397,7 @@
           <details><summary>Can GPT-6.3 Astra understand audio and video?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenAI says it can process sound directly as tokens and pick up motion in video, and that audio and video understanding are rolling out in ChatGPT and Codex and are in the Responses API and the Agents API.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI: Introducing GPT-6.3 Astra</a>, 11 Dec 2026, read 12 Dec 2026</li>

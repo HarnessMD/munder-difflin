@@ -248,14 +248,14 @@
 <p>We make <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p>
 
         <section class="sec" aria-labelledby="what-happened-with-claude-code-and-email-addresses">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-happened-with-claude-code-and-email-addresses" tabindex="-1">What happened with Claude Code and email addresses? <a class="anchor" href="#what-happened-with-claude-code-and-email-addresses" aria-hidden="true">#</a></h2>
 <p>A user reported that Claude Code put their email address in a request header sent to websites during web searches. The Hacker News post <a href="https://news.ycombinator.com/item?id=50385272">Claude Code sends your email address to websites</a>, from 5 Nov 2026, had 1,603 points and 533 comments on 9 Nov. It links <a href="https://github.com/anthropics/claude-code/issues/107757">issue 107757</a> on Anthropic’s Claude Code repository.</p>
 <p>The reporter’s claim, in their words: Claude Code “divulged my email to arbitrary 3rd parties in the <code>User-Agent</code> request header while conducting web searches without my permission.” The report lists version 2.1.318 on macOS. On 9 Nov the issue was still open, with more than 100 comments.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-claude-code-version-has-the-email-check">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-claude-code-version-has-the-email-check" tabindex="-1">Which Claude Code version has the email check? <a class="anchor" href="#which-claude-code-version-has-the-email-check" aria-hidden="true">#</a></h2>
 <p>Version 2.1.317 or later. Anthropic’s <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.317">v2.1.317 release notes</a>, published 3 Nov 2026, list this line word for word: “Added a check that asks before a web or shell tool call sends your account email address to the network”. The newest release on 9 Nov was <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.319">v2.1.319</a>, from 6 Nov.</p>
 <figure class="mg" data-scene="postcard"><img src="/blog/assets/media/claude-code-privacy-and-secrets/postcard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A postcard slides across a desk toward a slot and stops when a card pops up reading Send your email address? with two buttons, Allow and Deny. Tap Deny and the postcard slides back to the desk."><figcaption>Claude Code 2.1.317 added a check that asks before a web or shell tool call sends your account email address. Release notes, 3 Nov 2026.</figcaption></figure>
@@ -264,7 +264,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-dont-ask-again-story">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-is-the-dont-ask-again-story" tabindex="-1">What is the “Don’t Ask Again” story? <a class="anchor" href="#what-is-the-dont-ask-again-story" aria-hidden="true">#</a></h2>
 <p>It is a Hacker News post titled <a href="https://news.ycombinator.com/item?id=50407882">Claude Code’s “Don’t Ask Again” exposes passwords in 1,122 public GitHub files</a>, posted 7 Nov 2026 and on 596 points on 9 Nov. It links a write up by Apiiro, on <a href="http://apiiro.com">apiiro.com</a>. We cover only its title here.</p>
 <p>By the fortieth prompt of the day, “don’t ask again” is the most tempting button on the screen, so it helps to know what it writes down.</p>
@@ -286,7 +286,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-does-dont-ask-again-save-your-approvals">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="where-does-dont-ask-again-save-your-approvals" tabindex="-1">Where does “Don’t ask again” save your approvals? <a class="anchor" href="#where-does-dont-ask-again-save-your-approvals" aria-hidden="true">#</a></h2>
 <p>In <code>.claude/settings.local.json</code> at the root of the git repository. The <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say: “When you choose “Yes, and don’t ask again” and the approval saves permanently, such as for a Bash command or a WebFetch domain, Claude Code saves the rule to <code>.claude/settings.local.json</code> at the root of the git repository”. The rule then applies to future sessions anywhere in that repository, worktrees included. A file edit approval is not saved; it lasts until the session ends.</p>
 <p>Approving a compound command saves “a separate rule for each subcommand that requires approval”, up to 5 rules. Our view: a saved Bash rule is built from the command text, so a command with a password typed into it can leave that password in the file.</p>
@@ -295,7 +295,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-review-and-remove-saved-rules">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-review-and-remove-saved-rules" tabindex="-1">How do you review and remove saved rules? <a class="anchor" href="#how-do-you-review-and-remove-saved-rules" aria-hidden="true">#</a></h2>
 <p>Run <code>/permissions</code>. The docs say: “The dialog lists all permission rules and the <code>settings.json</code> file each rule comes from.” You can add or remove a rule there, even while Claude is working. Rules are checked deny first, then ask, then allow, so a matching deny always wins.</p>
 <p>A short routine we think is worth five minutes:</p>
@@ -308,7 +308,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-keep-env-files-out-of-reach">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-you-keep-env-files-out-of-reach" tabindex="-1">How do you keep .env files out of reach? <a class="anchor" href="#how-do-you-keep-env-files-out-of-reach" aria-hidden="true">#</a></h2>
 <p>Add <code>Read</code> deny rules. This is the docs’ own example for <code>~/.claude/settings.json</code>, which lets your lint and test commands run without asking “and stop it reading <code>.env</code> files” (<a href="https://code.claude.com/docs/en/settings">Settings</a>):</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -329,7 +329,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-permission-mode-should-you-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="which-permission-mode-should-you-use" tabindex="-1">Which permission mode should you use? <a class="anchor" href="#which-permission-mode-should-you-use" aria-hidden="true">#</a></h2>
 <p>For a repository with secrets nearby, Manual mode, which the docs call <code>default</code>: it “Prompts for permission on first use of each tool”. The <a href="https://code.claude.com/docs/en/permissions#permission-modes">modes table</a> lists six modes:</p>
 <ul>
@@ -344,14 +344,14 @@
 
         </section>
         <section class="sec" aria-labelledby="where-to-read-next">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="where-to-read-next" tabindex="-1">Where to read next <a class="anchor" href="#where-to-read-next" aria-hidden="true">#</a></h2>
 <p>For the wider picture, read <a href="/blog/security-for-ai-coding-agents/">security for AI coding agents</a>, <a href="/blog/agent-security-and-sandboxing/">agent security and sandboxing</a> and the <a href="/blog/claude-code-max-plan-tips/">Claude Code Max plan tips</a>. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers the desktop app.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-privacy-and-secrets/motion.css"><script defer src="/blog/assets/media/claude-code-privacy-and-secrets/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does Claude Code send my email address to websites?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A user reported in issue 107757, on 5 Nov 2026, that Claude Code sent their email address in the User-Agent header during web searches. Claude Code 2.1.317, released 3 Nov 2026, added a check that asks before a web or shell tool call sends your account email address to the network. Update to 2.1.317 or later; the report itself lists 2.1.318.</p></details>
           <details><summary>Where does Claude Code save Don&#39;t Ask Again approvals?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In .claude/settings.local.json at the root of the git repository, as an allow rule. Approvals for Bash commands and WebFetch domains are saved for future sessions. A file edit approval is not saved and lasts until the session ends.</p></details>

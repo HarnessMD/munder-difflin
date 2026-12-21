@@ -261,7 +261,7 @@
 <p>You can do all of this by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source, which writes a default set of MCP servers into every Claude Code agent it starts (<a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>). The rest of this guide is the by hand route, checked against <a href="https://code.claude.com/docs/en/mcp">Anthropic’s MCP docs</a> on 29 Sep 2026. If you want the concept first, read <a href="/blog/what-is-an-mcp-server/">what an MCP server is</a>.</p>
 
         <section class="sec" aria-labelledby="claude-code-mcp-commands-at-a-glance">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="claude-code-mcp-commands-at-a-glance" tabindex="-1">Claude Code MCP commands at a glance <a class="anchor" href="#claude-code-mcp-commands-at-a-glance" aria-hidden="true">#</a></h2>
 <p>These are the commands you will actually use on Claude Code 2.1.284, checked on 29 Sep 2026 against <code>claude mcp --help</code> and the docs.</p>
 <div class="table-scroll">
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-add-an-mcp-server-to-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-add-an-mcp-server-to-claude-code" tabindex="-1">How do you add an MCP server to Claude Code? <a class="anchor" href="#how-do-you-add-an-mcp-server-to-claude-code" aria-hidden="true">#</a></h2>
 <p>Run <code>claude mcp add</code> in your terminal, outside a session, and everything Claude Code needs to know goes before the <code>--</code>. Everything after it is passed to the server untouched. Here is a real run from a throwaway folder on 29 Sep 2026, using the MCP project’s reference test server:</p>
 <pre class="language-bash"><code class="language-bash">$ claude <span class="token parameter variable">--version</span>
@@ -353,7 +353,7 @@ To remove this server, run: claude mcp remove everything <span class="token para
 
         </section>
         <section class="sec" aria-labelledby="which-transport-should-you-use-stdio-http-or-sse">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-transport-should-you-use-stdio-http-or-sse" tabindex="-1">Which transport should you use: stdio, HTTP or SSE? <a class="anchor" href="#which-transport-should-you-use-stdio-http-or-sse" aria-hidden="true">#</a></h2>
 <p>Use <code>stdio</code> for a program on your machine and <code>http</code> for anything at a URL. The current MCP specification, revision 2026-07-28, defines exactly two standard transports: stdio and Streamable HTTP (<a href="https://modelcontextprotocol.io/specification/latest/basic/transports">MCP transports</a>, checked 29 Sep 2026).</p>
 <p>The old HTTP+SSE transport is deprecated. The spec’s <a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated">deprecated features registry</a> lists it as deprecated since 2025-03-26 and names Streamable HTTP as the replacement. Claude Code still accepts <code>--transport sse</code>, but its docs mark it deprecated, and since 2.1.265 (8 Sep 2026) an <code>http</code> entry falls back to SSE by itself when a server only speaks the old transport.</p>
@@ -361,7 +361,7 @@ To remove this server, run: claude mcp remove everything <span class="token para
 
         </section>
         <section class="sec" aria-labelledby="where-does-claude-code-store-mcp-servers">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="where-does-claude-code-store-mcp-servers" tabindex="-1">Where does Claude Code store MCP servers? <a class="anchor" href="#where-does-claude-code-store-mcp-servers" aria-hidden="true">#</a></h2>
 <p>In two files, split three ways by the <code>--scope</code> flag. The default is local.</p>
 <div class="table-scroll">
@@ -411,7 +411,7 @@ To remove this server, run: claude mcp remove everything <span class="token para
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-pass-an-api-key-or-a-header">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-pass-an-api-key-or-a-header" tabindex="-1">How do you pass an API key or a header? <a class="anchor" href="#how-do-you-pass-an-api-key-or-a-header" aria-hidden="true">#</a></h2>
 <p>Use <code>--env KEY=value</code> for a local server and <code>--header &quot;Name: value&quot;</code> for a hosted one. Both accept several values. The catch with <code>--env</code> is order: it swallows every <code>KEY=value</code> that follows, so if the server name comes straight after it, the name gets read as a malformed pair. We hit exactly that on 29 Sep 2026:</p>
 <pre class="language-bash"><code class="language-bash">$ claude mcp <span class="token function">add</span> <span class="token parameter variable">--scope</span> project <span class="token parameter variable">--env</span> <span class="token assign-left variable">DEMO_KEY</span><span class="token operator">=</span>abc123 demo-env -- npx <span class="token parameter variable">-y</span> @modelcontextprotocol/server-everything
@@ -424,7 +424,7 @@ File modified: <span class="token operator">&lt;</span>your folder<span class="t
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-edit-mcpjson-by-hand">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-you-edit-mcpjson-by-hand" tabindex="-1">How do you edit .mcp.json by hand? <a class="anchor" href="#how-do-you-edit-mcpjson-by-hand" aria-hidden="true">#</a></h2>
 <p>Write an <code>mcpServers</code> object where each key is a server name. This is the <code>demo-env</code> entry the second add wrote, and it is the format for all three scopes:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -442,14 +442,14 @@ File modified: <span class="token operator">&lt;</span>your folder<span class="t
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-sign-in-to-a-remote-mcp-server-with-oauth">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-sign-in-to-a-remote-mcp-server-with-oauth" tabindex="-1">How do you sign in to a remote MCP server with OAuth? <a class="anchor" href="#how-do-you-sign-in-to-a-remote-mcp-server-with-oauth" aria-hidden="true">#</a></h2>
 <p>Add the URL with no credentials, then authenticate from <code>/mcp</code> inside a session or <code>claude mcp login &lt;name&gt;</code> from the shell. Until then <code>claude mcp list</code> shows <code>! Needs authentication</code>, which is expected. <code>claude mcp login</code> arrived in 2.1.186 (22 Jun 2026) and has <code>--no-browser</code> for SSH sessions, where you paste the redirect URL back by hand.</p>
 <p>Servers without dynamic client registration take <code>--client-id</code>, <code>--client-secret</code> (it prompts with masked input, or reads <code>MCP_CLIENT_SECRET</code>) and <code>--callback-port</code>, which fixes the redirect to <code>http://localhost:PORT/callback</code>. These flags only apply to HTTP and SSE servers.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-much-output-can-an-mcp-tool-return">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-much-output-can-an-mcp-tool-return" tabindex="-1">How much output can an MCP tool return? <a class="anchor" href="#how-much-output-can-an-mcp-tool-return" aria-hidden="true">#</a></h2>
 <p>Claude Code warns when one tool result passes 10,000 tokens and cuts it at 25,000 by default. Raise the cap with <code>MAX_MCP_OUTPUT_TOKENS=50000 claude</code>; the warning threshold stays fixed. A server author can instead set <code>_meta[&quot;anthropic/maxResultSizeChars&quot;]</code> on a tool, up to 500,000 characters, for text results. Other variables worth knowing, all from the docs on 29 Sep 2026:</p>
 <ul>
@@ -461,7 +461,7 @@ File modified: <span class="token operator">&lt;</span>your folder<span class="t
 
         </section>
         <section class="sec" aria-labelledby="what-changed-for-mcp-in-claude-code-in-the-last-six-months">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="what-changed-for-mcp-in-claude-code-in-the-last-six-months" tabindex="-1">What changed for MCP in Claude Code in the last six months? <a class="anchor" href="#what-changed-for-mcp-in-claude-code-in-the-last-six-months" aria-hidden="true">#</a></h2>
 <p>Mostly connection status and sign in. From the <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a>, checked 29 Sep 2026:</p>
 <div class="table-scroll">
@@ -515,14 +515,14 @@ File modified: <span class="token operator">&lt;</span>your folder<span class="t
 
         </section>
         <section class="sec" aria-labelledby="can-munder-difflin-set-up-mcp-servers-for-every-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="can-munder-difflin-set-up-mcp-servers-for-every-agent" tabindex="-1">Can Munder Difflin set up MCP servers for every agent? <a class="anchor" href="#can-munder-difflin-set-up-mcp-servers-for-every-agent" aria-hidden="true">#</a></h2>
 <p>Yes, for a default set. In the v0.5.3 release, Settings, Connections has a Default MCP servers list (<code>src/renderer/src/components/McpDefaultsSettings.tsx</code>). Six servers from the safe tier are on by default: Sequential Thinking, Time, Fetch, Context7, and Filesystem and Git limited to the agent’s own folder. GitHub, Database, Email &amp; Calendar and Web Search need a key and stay off until you turn them on (<code>src/shared/mcpCatalog.ts</code>).</p>
 <p>When an agent starts, <code>buildDefaultMcpServers</code> in <code>src/main/hive.ts</code> writes the enabled ones into that agent’s own session settings file as <code>munder-&lt;id&gt;</code> and passes it with <code>--settings</code>. It never edits your <code>~/.claude.json</code> or <code>.mcp.json</code>, and changes apply at the next spawn, not to running agents. The honest limit: in v0.5.3 that list is one switchboard for all agents, not a per-agent grant. Each agent is still a normal <code>claude</code> session, so your user and project servers load as usual. <a href="/blog/manage-multiple-claude-code-sessions/">Running several sessions at once</a> covers why the per session file matters.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How do I add an MCP server to Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run claude mcp add from your terminal, not inside a session. For a hosted server use --transport http, a name and the URL. For a local server give a name, then the double dash separator, then the command that starts it. Check the result with claude mcp list.</p></details>
           <details><summary>Where is the Claude Code MCP config file?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Local and user scoped servers live in ~/.claude.json: local ones under the entry for the project, user ones under the top level mcpServers key. Project scoped servers live in .mcp.json at the project root, which you commit. Claude Code does not read ~/.claude/mcp.json or ~/.claude/.mcp.json.</p></details>

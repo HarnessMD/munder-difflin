@@ -259,7 +259,7 @@
 <p><a href="https://harnessmd.com/download?src=how-to-build-an-agent-swarm&amp;cta=intro" data-event="download_clicked" data-placement="intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. <a href="/blog/how-to-install-and-use-munder-difflin/">Set up your first office</a> before hiring agents. If you want the idea before the code, read <a href="/blog/what-is-a-multi-agent-harness/">what a multi agent harness is</a> and <a href="/blog/multi-agent-orchestration-patterns/">the main orchestration patterns</a>.</p>
 
         <section class="sec" aria-labelledby="how-do-you-divide-work-in-an-agent-swarm">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="how-do-you-divide-work-in-an-agent-swarm" tabindex="-1">How do you divide work in an agent swarm? <a class="anchor" href="#how-do-you-divide-work-in-an-agent-swarm" aria-hidden="true">#</a></h2>
 <p>Choose the pattern by following one request through the system.</p>
 <ol>
@@ -271,7 +271,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-build-an-agent-swarm-with-claude">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-build-an-agent-swarm-with-claude" tabindex="-1">How do you build an agent swarm with Claude? <a class="anchor" href="#how-do-you-build-an-agent-swarm-with-claude" aria-hidden="true">#</a></h2>
 <p>Use subagents. In Claude Code, save a Markdown file in <code>.claude/agents/</code>. Only <code>name</code> and <code>description</code> are required.</p>
 <pre class="language-markdown"><code class="language-markdown"><span class="token front-matter-block"><span class="token punctuation">---</span>
@@ -301,7 +301,7 @@ Open each link. Quote the line that supports each claim, or flag it.</code></pre
 
         </section>
         <section class="sec" aria-labelledby="how-does-openai-do-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-openai-do-it" tabindex="-1">How does OpenAI do it? <a class="anchor" href="#how-does-openai-do-it" aria-hidden="true">#</a></h2>
 <p>Use the Agents SDK, which supersedes <a href="https://github.com/openai/swarm">OpenAI Swarm</a>. Inside an async function, give the manager two tools.</p>
 <pre class="language-python"><code class="language-python"><span class="token keyword">from</span> agents <span class="token keyword">import</span> Agent<span class="token punctuation">,</span> Runner
@@ -316,7 +316,7 @@ result <span class="token operator">=</span> <span class="token keyword">await</
 
         </section>
         <section class="sec" aria-labelledby="how-does-google-adk-do-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-google-adk-do-it" tabindex="-1">How does Google ADK do it? <a class="anchor" href="#how-does-google-adk-do-it" aria-hidden="true">#</a></h2>
 <p>Use a <a href="https://adk.dev/graphs/">workflow graph</a>. Define two checks and a report node first. The tuple runs both checks in parallel and a <code>JoinNode</code> collects their results.</p>
 <pre class="language-python"><code class="language-python"><span class="token keyword">from</span> google<span class="token punctuation">.</span>adk <span class="token keyword">import</span> Workflow
@@ -328,7 +328,7 @@ workflow <span class="token operator">=</span> Workflow<span class="token punctu
 
         </section>
         <section class="sec" aria-labelledby="what-about-langgraph-crewai-and-microsoft">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-about-langgraph-crewai-and-microsoft" tabindex="-1">What about LangGraph, CrewAI and Microsoft? <a class="anchor" href="#what-about-langgraph-crewai-and-microsoft" aria-hidden="true">#</a></h2>
 <p>LangGraph lets you write the routing rules. CrewAI and Microsoft offer ready made patterns.</p>
 <ul>
@@ -377,7 +377,7 @@ workflow <span class="token operator">=</span> Workflow<span class="token punctu
 
         </section>
         <section class="sec" aria-labelledby="can-one-agent-swarm-use-more-than-one-provider">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="can-one-agent-swarm-use-more-than-one-provider" tabindex="-1">Can one agent swarm use more than one provider? <a class="anchor" href="#can-one-agent-swarm-use-more-than-one-provider" aria-hidden="true">#</a></h2>
 <p>Yes. Cursor built SQLite compatible databases in Rust. In July 2026, costs for its new harness ranged from $1,339 for an Opus 4.8 planner with Composer 2.5 workers to $10,565 for GPT-5.5 alone. Both passed the full sqllogictest suite.</p>
 <figure class="mg" data-scene="cost"><img src="/blog/assets/media/how-to-build-an-agent-swarm/cost.png" width="1600" height="960" loading="lazy" decoding="async" alt="Two price tags compare Cursor’s mixed model run at $1,339 with the single model configuration at $10,565."><figcaption>Both configurations passed sqllogictest in Cursor’s July 2026 study.</figcaption></figure>
@@ -395,7 +395,7 @@ workflow <span class="token operator">=</span> Workflow<span class="token punctu
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the easiest way to build an agent swarm?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start with a coordinator that calls workers as tools. Give each worker a narrow job. Add a handoff only if a specialist should take over.</p></details>
           <details><summary>Is OpenAI Swarm still maintained?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Its own README calls it experimental and educational and says it has been replaced by the OpenAI Agents SDK. New projects should use the Agents SDK, which has handoffs, agents as tools, guardrails and sessions.</p></details>
@@ -404,7 +404,7 @@ workflow <span class="token operator">=</span> Workflow<span class="token punctu
           <details><summary>How much more does a swarm cost than one agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic measured about 15 times the tokens of a chat for its multi agent research system, against about 4 times for a single agent. Cap spend per run or per agent before you scale up.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li>Anthropic, <a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a>, <a href="https://code.claude.com/docs/en/agent-teams">agent teams</a> and <a href="https://code.claude.com/docs/en/workflows">workflows</a> docs, checked 20 Dec 2026.</li>

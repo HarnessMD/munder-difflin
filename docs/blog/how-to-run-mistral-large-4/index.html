@@ -242,7 +242,7 @@
 <figure class="mg" data-scene="luggage"><img src="/blog/assets/media/how-to-run-mistral-large-4/luggage.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, five suitcases ride a baggage carousel, smallest first, tagged 233 GB 1 bit, 378 GB 2 bit, 605 GB 4 bit, 1.1 TB 8 bit and 2.1 TB 16 bit. A shelf labelled 256 GB memory accepts only the smallest case. Tapping a case shows which memory size it needs."><figcaption>GGUF file sizes from Unsloth and ggml-org on Hugging Face, read 29 Oct 2026.</figcaption></figure>
 
         <section class="sec" aria-labelledby="what-do-you-need-to-run-mistral-large-4">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-do-you-need-to-run-mistral-large-4" tabindex="-1">What do you need to run Mistral Large 4? <a class="anchor" href="#what-do-you-need-to-run-mistral-large-4" aria-hidden="true">#</a></h2>
 <p>Total memory decides it: RAM plus VRAM, or unified memory, has to be larger than the file you load. The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">model card</a>, read 29 Oct 2026, describes a mixture of experts model with “49 billion active parameters per token” out of about 1 trillion, a 1M token context window and text plus image input.</p>
 <p>Only the active part runs for each token, but all of it has to sit in memory. That is why a model with 49B active parameters still needs hundreds of gigabytes.</p>
@@ -293,7 +293,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-to-run-it-on-one-machine-with-llamacpp">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-to-run-it-on-one-machine-with-llamacpp" tabindex="-1">How to run it on one machine with llama.cpp <a class="anchor" href="#how-to-run-it-on-one-machine-with-llamacpp" aria-hidden="true">#</a></h2>
 <p>Use a GGUF file and a llama.cpp build with Mistral Large 4 support. ggml-org publishes <a href="https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF">GGUF files</a> from 298 GB up, and Unsloth publishes its own. Unsloth’s example serves the 2 bit file with a 32K context:</p>
 <pre class="language-bash"><code class="language-bash">./llama.cpp/build/bin/llama-server <span class="token punctuation">\</span>
@@ -321,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-to-serve-it-on-gpus-with-vllm">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-to-serve-it-on-gpus-with-vllm" tabindex="-1">How to serve it on GPUs with vLLM <a class="anchor" href="#how-to-serve-it-on-gpus-with-vllm" aria-hidden="true">#</a></h2>
 <p>Mistral recommends <a href="https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B">vLLM</a> for production. The model card serves it from the official Docker image across 8 GPUs:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--runtime</span> nvidia <span class="token parameter variable">--gpus</span> all <span class="token punctuation">\</span>
@@ -337,21 +337,21 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-licence-allow">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-the-licence-allow" tabindex="-1">What does the licence allow? <a class="anchor" href="#what-does-the-licence-allow" aria-hidden="true">#</a></h2>
 <p>Almost everything except selling the model as a hosted service. Mistral’s <a href="https://mistral.ai/news/mistral-large-4-oss/">post of 29 Oct 2026</a> calls it the Mistral Ecosystem Open-Weight license, “a modified MIT license”, free to “use, modify, fine-tune, and commercialize”. The one condition: “businesses that operate a Model-as-a-Service offering must obtain a separate commercial license from Mistral”. The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE">licence text</a> is in the repo.</p>
 <figure class="mg" data-scene="signpost"><img src="/blog/assets/media/how-to-run-mistral-large-4/signpost.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a wooden signpost rises with four arms that read Use, Modify, Fine tune and Sell, each with a tick. A fifth arm reading Model as a Service swings out with a small note that says separate licence from Mistral."><figcaption>Mistral's post of 29 Oct 2026 lists one condition: a separate licence for Model as a Service businesses.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="should-you-self-host-or-use-the-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="should-you-self-host-or-use-the-api" tabindex="-1">Should you self host or use the API? <a class="anchor" href="#should-you-self-host-or-use-the-api" aria-hidden="true">#</a></h2>
 <p>Use the API unless the data has to stay on hardware you control. Mistral’s post priced it at $0.70 per million input tokens, $0.07 cached and $2.10 output on 29 Oct 2026, and the model card says to use the Mistral API “if local serving is subpar”. The post also lists OpenRouter, Microsoft Foundry and NVIDIA hosted endpoints.</p>
 <p>Self hosting earns its cost when the model must run under your own control, or when you want to fine tune it; Unsloth, Axolotl and TRL all list guides.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-you-use-it-with-coding-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="can-you-use-it-with-coding-agents" tabindex="-1">Can you use it with coding agents? <a class="anchor" href="#can-you-use-it-with-coding-agents" aria-hidden="true">#</a></h2>
 <p>Yes, through any agent that accepts an OpenAI compatible base URL; both servers above expose one. Mistral points to its own coding agent, Mistral Vibe.</p>
 <p>Munder Difflin runs a team of agents for research, writing, ops and coding on engines such as Claude Code, Codex and Gemini CLI, takes work in from Slack and webhooks, and connects tools through MCP servers, skills and plugins. Some of its engines accept a local base URL; <a href="/blog/run-munder-difflin-on-open-models/">running Munder Difflin on open models</a> has the wiring. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. <a href="/blog/how-to-install-and-use-munder-difflin/">How to install and use Munder Difflin</a> covers setup. For a lighter local setup, see <a href="/blog/how-to-connect-ollama-to-claude-code/">how to connect Ollama to Claude Code</a>.</p>
@@ -359,7 +359,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How much memory do you need to run Mistral Large 4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>At least about 256 GB of RAM plus VRAM, or unified memory, for the smallest file. Unsloth&#39;s guide of 29 Oct 2026 says its 1 bit UD-IQ1_S quant uses about 233 GB of disk and should fit on 256 GB, including a Mac Studio. The 4 bit UD-Q4_K_XL file is 605 GB and the full FP8 checkpoint about 1.06 TB.</p></details>
           <details><summary>Can Mistral Large 4 run on a Mac?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only a Mac with 256 GB or more of unified memory, using a heavily quantized GGUF. Unsloth names a Mac Studio for its 233 GB 1 bit file, and llama.cpp enables Metal by default on macOS. ggml-org lists its 381 GB Q2_K and 298 GB IQ2_XXS files as fitting in 512 GB of unified memory.</p></details>
