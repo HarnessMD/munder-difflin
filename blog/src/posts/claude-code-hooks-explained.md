@@ -164,7 +164,7 @@ Against a test project with a deliberately broken assertion, it exited 0 and pri
 }
 ```
 
-With `stop_hook_active` set to `true` it printed nothing and exited 0, so Claude may stop. Without that check you get the loop everyone hits once. Since 2.1.143 Claude Code ends the turn after eight consecutive continuations; `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises it. If you want Claude to continue without a hook error label, return `hookSpecificOutput.additionalContext` instead of `block`. The built in `/goal` command is a shortcut for a prompt based Stop hook.
+With `stop_hook_active` set to `true` it printed nothing and exited 0, so Claude may stop. Without that check you get the loop everyone hits once. Since 2.1.143 Claude Code ends the turn after eight consecutive continuations; `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises it. If you want Claude to continue without a hook error label, return `hookSpecificOutput.additionalContext` instead of `block`. The built in `/goal` command is a shortcut for a prompt based Stop hook. For a Stop hook that runs `scripts/check.sh` in long sessions, see [Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/).
 
 ## Why is my Claude Code hook not working?
 

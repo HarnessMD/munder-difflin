@@ -243,7 +243,7 @@
 <p>Codex is one of the coding agents people run inside <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. So this change reaches some of our readers directly. The <a href="/blog/topics/concepts/">Concepts hub</a> has more explainers like this one. Also new: <a href="/blog/openai-decisions-api/">the OpenAI Decisions API</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-openai-text-watermarking">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-openai-text-watermarking" tabindex="-1">What is OpenAI text watermarking? <a class="anchor" href="#what-is-openai-text-watermarking" aria-hidden="true">#</a></h2>
 <p>It is a way to mark text from OpenAI models so software can spot it later. OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a> says the EU AI Act requires generative AI providers to make generated text identifiable in a machine-readable way. textGrain is OpenAI’s answer for text.</p>
 <p>The watermark is not something you can see. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says it does not add hidden characters, invisible spaces or unusual punctuation. It is part of the wording itself.</p>
@@ -252,7 +252,7 @@
 
         </section>
         <section class="sec" aria-labelledby="who-gets-the-watermark-and-when">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="who-gets-the-watermark-and-when" tabindex="-1">Who gets the watermark, and when? <a class="anchor" href="#who-gets-the-watermark-and-when" aria-hidden="true">#</a></h2>
 <p>Eligible ChatGPT and Codex users in the EU get it over the coming weeks, and API customers anywhere can opt in for select models. These scopes come from OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a>. <a href="https://www.unite.ai/openai-begins-phased-text-watermarking-under-eu-ai-act-rules/">Unite.AI</a> dates it 5 October 2026:</p>
 <div class="table-scroll">
@@ -293,7 +293,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-textgrain-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-textgrain-work" tabindex="-1">How does textGrain work? <a class="anchor" href="#how-does-textgrain-work" aria-hidden="true">#</a></h2>
 <p>It nudges the model’s random word choices with a secret key, and a detector with the same key looks for the pattern. A model writes one token at a time, a token being a word or a piece of one. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says the system builds several adjusted sets of likelihoods for the next token, and the key selects which set to use. Averaged together, the sets match the model’s original likelihoods.</p>
 <p>The <a href="https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf">technical report</a>, dated 5 October 2026, says the detector needs the generated text and the secret key. Our reading: without that key, a third party site cannot run this check, and OpenAI has not said it shares the key.</p>
@@ -306,7 +306,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -315,7 +315,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-reliable-is-the-detection">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-reliable-is-the-detection" tabindex="-1">How reliable is the detection? <a class="anchor" href="#how-reliable-is-the-detection" aria-hidden="true">#</a></h2>
 <p>Stronger on long, loosely worded text, and much weaker on short, exact or edited text. All figures below are OpenAI’s own, from the <a href="https://openai.com/index/eu-text-provenance">announcement</a> and the <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a>. The length rows and the language rows are separate tests, both at a 1% false positive rate.</p>
 <div class="table-scroll">
@@ -368,7 +368,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-watermark-not-prove">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-a-watermark-not-prove" tabindex="-1">What does a watermark not prove? <a class="anchor" href="#what-does-a-watermark-not-prove" aria-hidden="true">#</a></h2>
 <p>It does not prove who wrote a text, or that a person did not. OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a> lists five limits:</p>
 <ul>
@@ -382,14 +382,14 @@
 
         </section>
         <section class="sec" aria-labelledby="does-it-affect-codex-and-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="does-it-affect-codex-and-code" tabindex="-1">Does it affect Codex and code? <a class="anchor" href="#does-it-affect-codex-and-code" aria-hidden="true">#</a></h2>
 <p>Eligible Codex text output in the EU is in scope, and OpenAI does not spell out what happens to code. The <a href="https://openai.com/index/eu-text-provenance">announcement</a> covers “eligible ChatGPT and Codex text output” and does not define eligible. The <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says code is harder to watermark, because there are fewer plausible choices for what comes next. It adds that the EU Code of Practice does not require watermarks in code snippets, or in outputs shorter than 200 tokens, about 150 words in English. That page names ChatGPT alone for the EU watermark, so we go by the announcement.</p>
 <p>If Codex is new to you, start with <a href="/blog/what-is-codex/">what Codex is</a> and <a href="/blog/how-to-install-codex-cli/">how to install the Codex CLI</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-turn-it-on-in-the-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-turn-it-on-in-the-api" tabindex="-1">How do you turn it on in the API? <a class="anchor" href="#how-do-you-turn-it-on-in-the-api" aria-hidden="true">#</a></h2>
 <p>You switch it on in the platform settings, for one project or for the whole organization. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> gives two places:</p>
 <ol>
@@ -400,7 +400,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Very little, unless you build on the API.</p>
 <ul>
@@ -413,7 +413,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does ChatGPT watermark text outside the EU?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by default. OpenAI&#39;s 5 Oct 2026 announcement says the ChatGPT and Codex rollout is for the EU only, and that it is not making text watermarking a global default at launch. Outside the EU, text is marked when an API customer has switched watermarking on for a supported model.</p></details>
           <details><summary>Can you remove a ChatGPT watermark?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI does not claim the watermark is permanent. In its test of 400 token passages, replacing 10% of words with synonyms cut detection from about 92% to 66%, and replacing 25% cut it to 17%. OpenAI&#39;s help page adds that substantial paraphrasing or translation can make the watermark undetectable. Light edits and copy and paste are what it is designed to survive.</p></details>
@@ -430,27 +430,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -562,7 +562,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

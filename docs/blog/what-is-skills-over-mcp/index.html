@@ -247,7 +247,7 @@
 <p>If you run AI agents, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-skills-over-mcp">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-skills-over-mcp" tabindex="-1">What is Skills over MCP? <a class="anchor" href="#what-is-skills-over-mcp" aria-hidden="true">#</a></h2>
 <p>It lets servers “publish skills alongside their tools to help Claude take on longer, multi-step work,” per <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic’s article</a> of November 24, 2026. “Claude loads a skill only when it’s needed, keeping context use low. Skills update with the server, so developers can ship tools and guidance together and users have nothing separate to install.”</p>
 <figure class="mg" data-scene="guidebook"><img src="/blog/assets/media/what-is-skills-over-mcp/guidebook.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow guidebook labelled Skill rests shut on a mint shelf beside a blue toolbox labelled Tools. When a lilac card labelled Job slides in, the guidebook opens and its soft white pages turn, and a sky arrow points from the pages to the toolbox. When the card slides out, the guidebook closes. Tap the card to send in a new job."><figcaption>Claude loads a skill only when it's needed. Anthropic, 24 Nov 2026.</figcaption></figure>
@@ -256,14 +256,14 @@
 
         </section>
         <section class="sec" aria-labelledby="how-is-it-different-from-tool-descriptions-and-skills-you-install">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-is-it-different-from-tool-descriptions-and-skills-you-install" tabindex="-1">How is it different from tool descriptions and skills you install? <a class="anchor" href="#how-is-it-different-from-tool-descriptions-and-skills-you-install" aria-hidden="true">#</a></h2>
 <p>A skill carries the how. “Tool names and descriptions tell Claude what a server can do, but don’t cover how to handle specific use cases,” Anthropic’s article says.</p>
 <p>Skills you install yourself have their own post, <a href="/blog/claude-code-skills/">Claude Code Skills</a>. An MCP skill comes with the server, and “Servers can change skills at any time,” the <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP docs</a> warn. In Claude Code its name is <code>&lt;server&gt;:&lt;skill&gt;</code>, so a <code>pdf</code> skill on a server named <code>docs</code> is <code>docs:pdf</code>, and <code>/docs:pdf report.pdf</code> runs it on <code>report.pdf</code>. In Manual mode you see a prompt before one loads, and <strong>Allow this version</strong> skips it “until the server changes the skill’s files.”</p>
 
         </section>
         <section class="sec" aria-labelledby="what-do-mcp-tasks-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-do-mcp-tasks-do" tabindex="-1">What do MCP Tasks do? <a class="anchor" href="#what-do-mcp-tasks-do" aria-hidden="true">#</a></h2>
 <p>Tasks let a server run slow work without making Claude wait. “Tool calls used to have to finish before Claude could move on. With Tasks, servers can run operations that take time, or even full agent loops, while Claude keeps working and picks up the result when it’s ready,” per <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a>.</p>
 <figure class="mg" data-scene="oven"><img src="/blog/assets/media/what-is-skills-over-mcp/oven.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow oven with a sky timer labelled Task bakes while a blue counter beside it keeps sliding lilac cards labelled Work along. When the timer runs out, a mint tray labelled Result slides out of the oven onto the counter, carrying a soft white plate. Tap the oven to bake again."><figcaption>With Tasks, Claude keeps working and picks up the result when it's ready. Anthropic, 24 Nov 2026.</figcaption></figure>
@@ -271,7 +271,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-mcp-elicitation-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-mcp-elicitation-do" tabindex="-1">What does MCP Elicitation do? <a class="anchor" href="#what-does-mcp-elicitation-do" aria-hidden="true">#</a></h2>
 <p>“Some actions need a user’s sign-off, like spending money or deleting data. With Elicitation, a server can pause to ask the user for input through a form or link, then continue where it left off,” <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a> writes. GitHub, for one, “has users enter a repository’s name before an agent deletes it.”</p>
 <figure class="mg" data-scene="doorbell"><img src="/blog/assets/media/what-is-skills-over-mcp/doorbell.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue parcel rides a mint belt toward a soft white door and stops beside a yellow doorbell, which rings. A lilac card labelled Input pops up with two sky buttons, Accept and Decline. Tap Accept and the parcel rolls on through the door; tap Decline and it rolls back."><figcaption>Elicitation lets a server pause to ask the user for input, then continue. Anthropic, 24 Nov 2026.</figcaption></figure>
@@ -285,7 +285,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -294,14 +294,14 @@
 
         </section>
         <section class="sec" aria-labelledby="what-will-file-uploads-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-will-file-uploads-do" tabindex="-1">What will File Uploads do? <a class="anchor" href="#what-will-file-uploads-do" aria-hidden="true">#</a></h2>
 <p>“Claude will be able to pass files to MCP servers, not just text,” per <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a>. “The File Uploads extension sends PDFs, spreadsheets, and images to a server without passing them through the context window.” It is “rolling out soon”, with no date given.</p>
 <p>Its <a href="https://github.com/modelcontextprotocol/experimental-ext-file-uploads">GitHub repo</a> calls it an “Experimental MCP extension” and says: “It is not part of the MCP specification and has not been proposed as a SEP. Expect breaking changes while the working group iterates.”</p>
 
         </section>
         <section class="sec" aria-labelledby="who-can-use-them-and-where">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="who-can-use-them-and-where" tabindex="-1">Who can use them, and where? <a class="anchor" href="#who-can-use-them-and-where" aria-hidden="true">#</a></h2>
 <p>Skills over MCP is “in public beta in Claude and Claude Code, on by default for Pro, Max, and Ultra plans and available to Team plans once an admin enables it. Coming soon to Enterprise,” per <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a> on 24 Nov 2026. Tasks and Elicitation “are now generally available in Claude and Claude Code for Pro, Max, and Ultra plans, and rolling out to Team and Enterprise organizations.” File Uploads “is rolling out soon in Claude and Claude Code to Pro, Max, Ultra, and eligible Team and Enterprise plans.”</p>
 <p>In Claude Code, MCP skills need v2.1.331 or later, and cloud sessions and <code>claude -p</code> don’t support them, per the <a href="https://code.claude.com/docs/en/mcp">docs</a>. The docs add that with <code>/login</code> on a Team or Enterprise plan “they’re off until your organization turns them on”; Anthropic’s article still lists Enterprise as coming soon.</p>
@@ -309,7 +309,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-a-server-author-add-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-does-a-server-author-add-support" tabindex="-1">How does a server author add support? <a class="anchor" href="#how-does-a-server-author-add-support" aria-hidden="true">#</a></h2>
 <p>For Skills, “Servers that support Skills <strong>MUST</strong> declare both the <code>resources</code> capability and the <code>io.modelcontextprotocol/skills</code> extension in <code>server/discover</code>,” per the <a href="https://modelcontextprotocol.io/extensions/skills/overview">Skills extension docs</a>:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-it-relate-to-our-pages">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-does-it-relate-to-our-pages" tabindex="-1">How does it relate to our pages? <a class="anchor" href="#how-does-it-relate-to-our-pages" aria-hidden="true">#</a></h2>
 <p>These posts cover the ground around it.</p>
 <ul>
@@ -340,7 +340,7 @@
 
         </section>
         <section class="sec" aria-labelledby="skills-over-mcp-at-a-glance">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="skills-over-mcp-at-a-glance" tabindex="-1">Skills over MCP at a glance <a class="anchor" href="#skills-over-mcp-at-a-glance" aria-hidden="true">#</a></h2>
 <p>Checked 25 Nov 2026.</p>
 <div class="table-scroll">
@@ -383,7 +383,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Skills over MCP?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A way for an MCP server to publish skills alongside its tools, so Claude gets guidance on how to handle a job, not only a list of tools. Claude loads a skill only when it is needed. Anthropic put it in public beta in Claude and Claude Code on 24 Nov 2026.</p></details>
           <details><summary>Who can use Skills over MCP?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Per Anthropic&#39;s article of 24 Nov 2026, it is &quot;on by default for Pro, Max, and Ultra plans and available to Team plans once an admin enables it&quot;, and &quot;Coming soon to Enterprise.&quot; In Claude Code, MCP skills need v2.1.331 or later.</p></details>
@@ -400,27 +400,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -532,7 +532,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

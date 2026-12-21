@@ -247,14 +247,14 @@
 <p>The release went out on GitHub at 10:20 UTC on 13 Nov 2026, with a <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">ggml-org blog post</a> the same day. The <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms. If you mostly run hosted Claude, our <a href="/blog/claude-code-max-plan-tips/">Claude Code Max plan tips</a> cover that side.</p>
 
         <section class="sec" aria-labelledby="what-is-llamacpp">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-llamacpp" tabindex="-1">What is llama.cpp? <a class="anchor" href="#what-is-llamacpp" aria-hidden="true">#</a></h2>
 <p>llama.cpp is an open source C/C++ engine for running large language models, locally or in the cloud. Its <a href="https://github.com/ggml-org/llama.cpp">README</a> describes it as “LLM inference in C/C++”, built on the <a href="https://github.com/ggml-org/ggml">ggml</a> library, with the goal “to enable LLM (and VLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware”. For AMD Radeon cards, our guide to <a href="/blog/llama-cpp-amd-gpu/">running llama.cpp on AMD GPUs</a> covers the Vulkan and ROCm routes.</p>
 <p>The repo is MIT licensed and showed 134,841 GitHub stars on 13 Nov 2026. The <a href="https://news.ycombinator.com/item?id=50483765">Hacker News</a> launch thread had 12 points at 16:12 UTC on 13 Nov 2026, two hours after it was posted.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-llamacpp-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-changed-in-llamacpp-10" tabindex="-1">What changed in llama.cpp 1.0? <a class="anchor" href="#what-changed-in-llamacpp-10" aria-hidden="true">#</a></h2>
 <p>Nine things stand out. Our selection from the v1.0.0 release notes, as of 13 Nov 2026:</p>
 <div class="table-scroll">
@@ -318,7 +318,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-happened-to-the-deprecated-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-happened-to-the-deprecated-api" tabindex="-1">What happened to the deprecated API? <a class="anchor" href="#what-happened-to-the-deprecated-api" aria-hidden="true">#</a></h2>
 <p>It is gone. The release notes list these removals under <code>llama.h</code>: <code>llama_set_warmup</code>, 35 deprecated functions, <code>defrag_thold</code> and the <code>--defrag-thold</code> flag, all in pull request <a href="https://github.com/ggml-org/llama.cpp/pull/30565">#30565</a>. Deprecation warnings tend to be ignored until the day the function disappears. For 35 functions, that day was 13 Nov 2026.</p>
 <p>The same pull request promotes the NextN API out of <code>llama-ext.h</code> and into <code>llama.h</code>, and renames <code>llama_set_embd_state_src</code> to <code>llama_set_ctx_state_src</code>. The overview calls it the “NextN/speculative API”, so it now sits in the public header the new version rules cover.</p>
@@ -326,7 +326,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-fp8-kv-caches-and-the-moe-expert-cache">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-are-the-fp8-kv-caches-and-the-moe-expert-cache" tabindex="-1">What are the FP8 KV caches and the MoE expert cache? <a class="anchor" href="#what-are-the-fp8-kv-caches-and-the-moe-expert-cache" aria-hidden="true">#</a></h2>
 <p>They are two memory features. The release notes add “OCP FP8 KV caches”, set with <code>-ctk/-ctv f8_e4m3</code>, with “optional static per-tensor scales”.</p>
 <p>The MoE expert cache is for mixture of experts models. The overview calls it “a host-memory MoE expert cache with a configurable CPU share”, and the core notes add “LRFU/ClassLRU replacement” and “no CPU wait on cached experts”. Two new fields in <code>llama_context_params</code>, <code>moe_cache_size</code> and <code>moe_cache_cpu_share</code>, control it. 1.0 also loads external PLE shards from separate GGUF files with <code>--shard</code> or <code>--ple</code>.</p>
@@ -341,7 +341,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -350,7 +350,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-new-models-does-llamacpp-10-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="which-new-models-does-llamacpp-10-support" tabindex="-1">Which new models does llama.cpp 1.0 support? <a class="anchor" href="#which-new-models-does-llamacpp-10-support" aria-hidden="true">#</a></h2>
 <p>Three new text architectures, a speech model and two vision models, per the release notes:</p>
 <ul>
@@ -364,7 +364,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-llama-server">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-changed-in-llama-server" tabindex="-1">What changed in llama-server? <a class="anchor" href="#what-changed-in-llama-server" aria-hidden="true">#</a></h2>
 <p>It is harder to misuse, and it can now speak. The release notes list fixes for <code>--cors-origins</code>, DNS rebinding, SSRF through the CORS proxy and child instance access, plus two new opt in flags: <code>--allow-unauthenticated-tools</code> and <code>--media-allow-private-urls</code>. A changelog entry describes the change behind the first flag as “explicit opt-in tools via non-loopback addr”.</p>
 <p>The server also limits <code>HF_TOKEN</code> to <code>huggingface.co</code> hosts, and cancels MCP tool calls on client disconnect or timeout, notifying the MCP server. For audio, there is the OpenAI compatible <code>/v1/audio/speech</code> endpoint and a <code>temperature</code> option for <code>/tts</code>.</p>
@@ -372,7 +372,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-check-before-upgrading">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-should-you-check-before-upgrading" tabindex="-1">What should you check before upgrading? <a class="anchor" href="#what-should-you-check-before-upgrading" aria-hidden="true">#</a></h2>
 <p>Six removed or changed items, all named in the release notes:</p>
 <ol>
@@ -386,7 +386,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-10-number-mean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-does-the-10-number-mean" tabindex="-1">What does the 1.0 number mean? <a class="anchor" href="#what-does-the-10-number-mean" aria-hidden="true">#</a></h2>
 <p>It is a versioning promise. The ggml-org blog post says: “Moving forward, both llama.cpp and ggml will reflect API and ABI incompatibilities with major-version bumps.”</p>
 <p>The post sets rules for all ggml-org projects using semantic versioning. MAJOR is a “Breaking change to the public C API in ./include”, MINOR a “Backward-compatible feature, backend updates, model support, or API addition”, and PATCH a “Bug fix with no API change”. It also gives the reason: “many downstream applications already depend on our work.”</p>
@@ -394,7 +394,7 @@
 
         </section>
         <section class="sec" aria-labelledby="should-you-upgrade-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="should-you-upgrade-now" tabindex="-1">Should you upgrade now? <a class="anchor" href="#should-you-upgrade-now" aria-hidden="true">#</a></h2>
 <p>Neither the release notes nor the blog post gives upgrade advice; the list above names what the notes remove or change. We think the version rules matter more than any single feature: apps that embed llama.cpp now get a clear signal for breaking changes. Before you load a GGUF file from an account you do not know, read <a href="/blog/check-gguf-model-before-you-run-it/">how to check a GGUF model before you run it</a>.</p>
 <p>Prefer Ollama? Read <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding</a> and <a href="/blog/how-to-connect-ollama-to-claude-code/">how to connect Ollama to Claude Code</a>. If you want a team of agents on local models, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 13 Nov 2026, says: “Plus bring your own keys and local models through Ollama, LM Studio or vLLM.” The <a href="/blog/run-munder-difflin-on-open-models/">open models guide</a> shows the wiring for each engine.</p>
@@ -402,7 +402,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is llama.cpp 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is the first major version of llama.cpp, the C/C++ library and tools for running LLMs, published on GitHub on 13 Nov 2026 at 10:20 UTC. The release notes say it removes the deprecated public API, promotes the NextN and speculative API to llama.h, adds FP8 KV caches and an MoE expert cache, and hardens llama-server. It also updates ggml to v1.0.0.</p></details>
           <details><summary>Will my code that calls llama.h break on llama.cpp 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can. The release notes say 1.0 removes llama_set_warmup, 35 deprecated functions and defrag_thold, and renames llama_set_embd_state_src to llama_set_ctx_state_src. Code that still uses any of those needs updating.</p></details>
@@ -419,27 +419,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -551,7 +551,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

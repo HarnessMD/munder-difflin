@@ -237,7 +237,7 @@
 <p>If you want a team of agents rather than one assistant in chat, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/openclaw-alternatives/">OpenClaw alternatives</a> page compares both with five other tools, and our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-nanoclaw">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-nanoclaw" tabindex="-1">What is NanoClaw? <a class="anchor" href="#what-is-nanoclaw" aria-hidden="true">#</a></h2>
 <p>NanoClaw is a personal AI assistant that you run yourself and talk to through chat apps. The <a href="https://github.com/nanocoai/nanoclaw">GitHub repo</a> calls it “A lightweight alternative to OpenClaw that runs in containers for security.” The README sums it up as “An AI assistant that runs agents securely in their own containers.” You give it jobs in a chat app, it runs them in a sandbox, and it can repeat them on a schedule.</p>
 <p>The project now ships dated releases. The notes for 2026.10.0 say it “is the first release with calendar version numbers”, and the first one that <code>/update-nanoclaw</code> installs by default, so updates follow published releases instead of the newest code.</p>
@@ -286,7 +286,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-is-nanoclaw-different-from-openclaw">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-is-nanoclaw-different-from-openclaw" tabindex="-1">How is NanoClaw different from OpenClaw? <a class="anchor" href="#how-is-nanoclaw-different-from-openclaw" aria-hidden="true">#</a></h2>
 <p>NanoClaw is the smaller of the two by design. Its <a href="https://nanoclaw.dev">website</a> sets out these figures, which are NanoClaw’s own:</p>
 <div class="table-scroll">
@@ -340,7 +340,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -349,7 +349,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-nanoclaw">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-install-nanoclaw" tabindex="-1">How do you install NanoClaw? <a class="anchor" href="#how-do-you-install-nanoclaw" aria-hidden="true">#</a></h2>
 <p>The README’s quick start is three lines:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">git</span> clone https://github.com/nanocoai/nanoclaw.git nanoclaw-v2
@@ -360,14 +360,14 @@
 
         </section>
         <section class="sec" aria-labelledby="which-models-and-chat-apps-does-it-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-models-and-chat-apps-does-it-support" tabindex="-1">Which models and chat apps does it support? <a class="anchor" href="#which-models-and-chat-apps-does-it-support" aria-hidden="true">#</a></h2>
 <p>Claude comes first. The README says NanoClaw “natively uses Claude Code via Anthropic’s official Claude Agent SDK”. Other providers are skills: <code>/add-codex</code> for OpenAI’s Codex with a ChatGPT subscription or API key, <code>/add-opencode</code> for OpenRouter, Google, DeepSeek and more, and <code>/add-ollama-provider</code> for local models through Ollama. Different agents in one install can use different backends.</p>
 <p>For chat, the README lists WhatsApp, Telegram, Discord, Slack, Microsoft Teams, iMessage, Matrix, Google Chat, Webex, Linear, GitHub, WeChat and email through Resend. Each is installed on demand with its own <code>/add</code> skill.</p>
 
         </section>
         <section class="sec" aria-labelledby="is-nanoclaw-safe-to-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="is-nanoclaw-safe-to-use" tabindex="-1">Is NanoClaw safe to use? <a class="anchor" href="#is-nanoclaw-safe-to-use" aria-hidden="true">#</a></h2>
 <p>Its safety case rests on isolation. The README says agents “can only access explicitly mounted directories”, and that “agents never hold raw API keys”: outbound requests go through a credential gateway that adds the key at request time. It also says “You should still review what you’re running”.</p>
 <p>Two details are worth knowing before you install. The README says NanoClaw “has no user accounts” and by default reports only anonymous setup diagnostics, which <code>NANOCLAW_NO_DIAGNOSTICS=1</code> turns off; a free account is needed only for opt in extras such as a prebuilt agent image. And the 2026.10.0 release notes tell OneCLI users to upgrade the gateway to exactly 1.42.0, “which closes a credential-injection bypass”, before updating.</p>
@@ -376,7 +376,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is NanoClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>NanoClaw is a free, MIT licensed personal AI assistant. Its README describes it as an assistant &quot;that runs agents securely in their own containers&quot;. You talk to it through chat apps such as WhatsApp, Telegram, Slack or Discord, and it runs on Anthropic&#39;s Claude Agent SDK by default.</p></details>
           <details><summary>Is NanoClaw free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The code is free under the MIT License, and the README says NanoClaw has no user accounts. NanoClaw&#39;s website says your agent provider may charge for model usage, and that local Ollama models can run without a hosted model bill. A free account is needed only for opt in extras, such as fetching a prebuilt agent image instead of building it locally.</p></details>
@@ -393,27 +393,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -525,7 +525,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

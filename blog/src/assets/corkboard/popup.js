@@ -70,8 +70,12 @@
     var phone=function(){return html.classList.contains('ua-phone')||window.matchMedia('(max-width: 640px)').matches};
     $$('.nav-dl').forEach(function(a){a.addEventListener('click',function(e){if(phone()&&state!=='off'){e.preventDefault();setState('open',{focus:true})}})});
 
-    var armed=false,timer=0;
-    function fire(){if(!armed)return;armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);setState('open')}
+    var armed=false,timer=0,waiting=false;
+    /* 19 Dec 2026: a page may hold the opening while something must not be covered (a post's pinned scroll
+       scene sets data-ad-hold on <html>). It then opens as soon as the hold ends. No other page sets it. */
+    function held(){return html.hasAttribute('data-ad-hold')}
+    function fire(){if(!armed)return;if(held()){waiting=true;return}waiting=false;armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);setState('open')}
+    if(window.MutationObserver)new MutationObserver(function(){if(waiting&&!held())fire()}).observe(html,{attributes:true,attributeFilter:['data-ad-hold']});
     function check(){
       var art=$('article'),f;
       if(html.getAttribute('data-view')==='index'||!art||!art.offsetParent){var dh=document.documentElement.scrollHeight-innerHeight;f=dh>0?scrollY/dh:0}

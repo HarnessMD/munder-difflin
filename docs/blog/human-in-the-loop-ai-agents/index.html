@@ -260,7 +260,7 @@ that works is the opposite: agents run on their own, and a human is pulled in <e
 that genuinely require a person. This post is about designing that line well.</p>
 
         <section class="sec" aria-labelledby="the-trap-approval-fatigue">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-trap-approval-fatigue" tabindex="-1">The trap: approval fatigue <a class="anchor" href="#the-trap-approval-fatigue" aria-hidden="true">#</a></h2>
 <p>If every file write, every command, every message needs your sign-off, two things happen. First, you
 become the bottleneck — the agents are only as fast as your reaction time. Second, you stop reading
@@ -272,7 +272,7 @@ when something real needs you.</p>
 
         </section>
         <section class="sec" aria-labelledby="draw-the-line-explicitly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="draw-the-line-explicitly" tabindex="-1">Draw the line explicitly <a class="anchor" href="#draw-the-line-explicitly" aria-hidden="true">#</a></h2>
 <p>The core design decision is a written list of what counts as <strong>critical</strong>. Everything on the list
 escalates to a human; everything else the agents handle. A solid default:</p>
@@ -290,7 +290,7 @@ instructions — so you adjust behavior by editing a prompt, not by shipping cod
 
         </section>
         <section class="sec" aria-labelledby="how-escalation-actually-works">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-escalation-actually-works" tabindex="-1">How escalation actually works <a class="anchor" href="#how-escalation-actually-works" aria-hidden="true">#</a></h2>
 <p>When an agent (or the orchestrator on its behalf) hits something critical, it doesn’t act. It addresses
 a message to the human — or flags the item as needing human attention — and the coordinating process
@@ -308,7 +308,7 @@ context to decide: who’s asking, what they want to do, and why it’s critical
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -317,7 +317,7 @@ context to decide: who’s asking, what they want to do, and why it’s critical
 
         </section>
         <section class="sec" aria-labelledby="the-answer-round-trips">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-answer-round-trips" tabindex="-1">The answer round-trips <a class="anchor" href="#the-answer-round-trips" aria-hidden="true">#</a></h2>
 <p>Approval isn’t a dead end — it’s a conversation. When you resolve an item, two things can travel back:</p>
 <ol>
@@ -331,7 +331,7 @@ blocking the work, you’re steering it at the one fork that needed a person.</p
 
         </section>
         <section class="sec" aria-labelledby="guardrails-that-keep-the-queue-honest">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="guardrails-that-keep-the-queue-honest" tabindex="-1">Guardrails that keep the queue honest <a class="anchor" href="#guardrails-that-keep-the-queue-honest" aria-hidden="true">#</a></h2>
 <p>A couple of structural safeguards keep escalation from being gamed or from livelocking:</p>
 <ul>
@@ -348,7 +348,7 @@ flag them.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-beats-approve-everything-and-approve-nothing">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-this-beats-approve-everything-and-approve-nothing" tabindex="-1">Why this beats “approve everything” and “approve nothing” <a class="anchor" href="#why-this-beats-approve-everything-and-approve-nothing" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>vs. approve everything:</strong> you keep autonomy and your attention. The agents do the 95% that’s
@@ -364,7 +364,7 @@ adjudicates the routine traffic and escalates only what it should.</p>
 
         </section>
         <section class="sec" aria-labelledby="designing-your-own-escalation-policy">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="designing-your-own-escalation-policy" tabindex="-1">Designing your own escalation policy <a class="anchor" href="#designing-your-own-escalation-policy" aria-hidden="true">#</a></h2>
 <p>If you’re building this, a few principles:</p>
 <ul>
@@ -380,7 +380,7 @@ guidance, not just a yes/no.</li>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>What if I’m away when something escalates?</strong> It waits. The held item sits in the queue until you
 resolve it — the agent that asked is blocked on that one decision but the rest of the team keeps
@@ -395,7 +395,7 @@ and ask only when they should; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What does human-in-the-loop mean for AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It means a human stays in control of the decisions that matter, while the agents handle everything routine on their own. The skill is in drawing the line: escalate the few critical calls (spend, destructive ops, scope changes) and let the rest run autonomously.</p></details>
           <details><summary>Doesn&#39;t requiring approvals make agents slow?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you approve everything. A good design escalates a small, explicit set of critical actions and resolves the rest automatically, so you&#39;re tapped on the shoulder a few times a day, not a few times a minute.</p></details>
@@ -542,7 +542,7 @@ and ask only when they should; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

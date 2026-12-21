@@ -244,14 +244,14 @@
         <p>Gemini API file slicing lets you send part of a file, such as chosen pages, sheets and content layers, instead of the whole thing. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/">Google says</a> it bills “tokens only for the parts Gemini inspects.” You turn it on with a <code>processing</code> object, <code>type</code> set to <code>static</code>, on a document block. Checked 1 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-gemini-api-file-slicing">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-gemini-api-file-slicing" tabindex="-1">What is Gemini API file slicing? <a class="anchor" href="#what-is-gemini-api-file-slicing" aria-hidden="true">#</a></h2>
 <p>It is a set of request fields that tell Gemini which part of a file to read. Google announced it in “<a href="https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/">Introducing file slicing controls in the Gemini API</a>” on 23 Nov 2026, with direct upload of Microsoft Office and OpenDocument files. The post says you can “request only the pages, spreadsheet cells, media segments, and layers you need.”</p>
 <p>The <a href="https://ai.google.dev/gemini-api/docs/changelog">Gemini API changelog</a> lists it on 18 Nov 2026 as “Multimodal file processing and slicing”, so you “only process and pay for the content you need.” The post says that when model APIs only take whole files, agents end up running “LibreOffice, PDF renderers, and ffmpeg inside the client harness to render and slice large files.” With slicing, the API does that work on Google’s side. The idea is simple: read only the part of a file you need.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-slice-pages-of-a-pdf-word-file-or-deck">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-slice-pages-of-a-pdf-word-file-or-deck" tabindex="-1">How do you slice pages of a PDF, Word file or deck? <a class="anchor" href="#how-do-you-slice-pages-of-a-pdf-word-file-or-deck" aria-hidden="true">#</a></h2>
 <p>Set <code>processing.page_options</code> on the document block. The <a href="https://ai.google.dev/gemini-api/docs/document-processing#customize-document-processing">document understanding docs</a>, read 1 Dec 2026, list these options, all optional:</p>
 <ul>
@@ -295,7 +295,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="what-does-each-page-cost-in-tokens">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-each-page-cost-in-tokens" tabindex="-1">What does each page cost in tokens? <a class="anchor" href="#what-does-each-page-cost-in-tokens" aria-hidden="true">#</a></h2>
 <p>On Gemini 4 and Gemini 3 models, the docs put a page image at about 280 tokens at low resolution, 560 at medium or 1,120 at high. Gemini 2.5 models use a “Flat 258 tokens per page.” The docs’ tip: “scan with <code>page_text</code> first. Then request <code>page_image</code> at <code>high</code> resolution only for pages with charts or dense layouts.” Google’s post calls this “Skim cheap, then zoom in.”</p>
 <figure class="mg" data-scene="ruler"><img src="/blog/assets/media/gemini-api-file-slicing/ruler.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow ruler slides under a soft white page and stops at three marks. A lilac tag reads low 280, a sky tag reads medium 560 and a mint tag reads high 1,120, under a blue heading that reads tokens per page. Tapping the ruler measures the page again."><figcaption>About 280, 560 or 1,120 tokens per page at low, medium or high. Gemini API docs, read 1 Dec 2026.</figcaption></figure>
@@ -308,7 +308,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -317,7 +317,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-slice-a-spreadsheet">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-slice-a-spreadsheet" tabindex="-1">How do you slice a spreadsheet? <a class="anchor" href="#how-do-you-slice-a-spreadsheet" aria-hidden="true">#</a></h2>
 <p>Set <code>processing.spreadsheet_options</code>. The docs list <code>sheet_index</code> for the worksheet position in tab order, <code>visible_cells</code> for a cell or range in A1 notation such as A1:G40, and <code>content_layers</code>: <code>data</code> for evaluated values, <code>formulas</code> for raw formulas and <code>visual</code> for a rendered snapshot of charts and layout. The default layers are <code>data</code> and <code>formulas</code>. The docs’ Python example:</p>
 <pre class="language-python"><code class="language-python"><span class="token keyword">from</span> google <span class="token keyword">import</span> genai
@@ -354,7 +354,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="can-an-agent-pick-the-slice-itself">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="can-an-agent-pick-the-slice-itself" tabindex="-1">Can an agent pick the slice itself? <a class="anchor" href="#can-an-agent-pick-the-slice-itself" aria-hidden="true">#</a></h2>
 <p>Yes: your tools can return a sliced file inside a <code>function_result</code> block. The <a href="https://ai.google.dev/gemini-api/docs/function-calling#file-inspection-options">function calling docs</a> say tools return “sliced pages, spreadsheet ranges, or media clips” with the same <code>processing</code> and <code>resolution</code> fields, and the model gets page counts and worksheet names “automatically so it can request narrower ranges on later turns.”</p>
 <p>The docs example wraps this in a tool named <code>inspect_document_pages</code>.</p>
@@ -362,7 +362,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="how-is-a-sliced-file-billed">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-is-a-sliced-file-billed" tabindex="-1">How is a sliced file billed? <a class="anchor" href="#how-is-a-sliced-file-billed" aria-hidden="true">#</a></h2>
 <p>Only for the part you send. The docs say “Gemini counts and bills tokens only for the slice you send.” Under Sliced billing they count only “the selected pages, sheets, and content layers sent to the model.”</p>
 <p>The <a href="https://ai.google.dev/gemini-api/docs/pricing">pricing page</a>, read 1 Dec 2026, has no line on slicing itself. It says “Tokens for the <code>DOCUMENT</code> modality (for example, PDFs) are billed at the image token rate.” On 1 Dec 2026 its Standard tab lists <a href="/blog/gemini-4-hydrogen/">Gemini 4 Hydrogen</a>, the model in the docs examples, at $1.50 per 1M input tokens in USD on the paid tier.</p>
@@ -370,7 +370,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="which-models-and-files-does-it-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="which-models-and-files-does-it-support" tabindex="-1">Which models and files does it support? <a class="anchor" href="#which-models-and-files-does-it-support" aria-hidden="true">#</a></h2>
 <p>Gemini 3 and Gemini 4 models, per the docs; Google’s post says it “works across all Gemini 4 models.” Each cell below was read on 1 Dec 2026 from the page named.</p>
 <div class="table-scroll">
@@ -425,14 +425,14 @@ interaction <span class="token operator">=</span> client<span class="token punct
 
         </section>
         <section class="sec" aria-labelledby="who-gets-the-most-from-file-slicing">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="who-gets-the-most-from-file-slicing" tabindex="-1">Who gets the most from file slicing? <a class="anchor" href="#who-gets-the-most-from-file-slicing" aria-hidden="true">#</a></h2>
 <p>We think slicing helps most when you write the agent code yourself, since it is a field in API requests. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 1 Dec 2026, lists Gemini CLI as an engine and says “Each agent picks its own, so one office can mix them.” It adds: “Each agent runs the real CLI you already use, signed in with your own plan.” Our <a href="/blog/what-is-gemini-cli/">what is Gemini CLI</a> explainer covers that engine, <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a> covers setup, and more how tos sit in our <a href="/blog/topics/guides/">Guides hub</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/gemini-api-file-slicing/motion.css"><script defer src="/blog/assets/media/gemini-api-file-slicing/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Gemini API file slicing?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A way to send the Gemini API only part of a file: a page range, a worksheet tab, a cell range, a video clip or a content layer. Google announced it on 23 Nov 2026 and says it bills &quot;tokens only for the parts Gemini inspects.&quot;</p></details>
           <details><summary>How do I turn on file slicing?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Add a processing object with type set to static on a document block, then set page_options for PDFs, documents and slides, or spreadsheet_options for workbooks. The docs, read 1 Dec 2026, say all these fields are optional.</p></details>
@@ -449,27 +449,27 @@ interaction <span class="token operator">=</span> client<span class="token punct
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -581,7 +581,7 @@ interaction <span class="token operator">=</span> client<span class="token punct
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

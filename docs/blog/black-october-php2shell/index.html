@@ -242,14 +242,14 @@
 <p>Every source below was checked on 23 Oct 2026. We first flagged the story in our <a href="/blog/agent-tools-today-2026-10-22/">22 Oct brief</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-black-october">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-black-october" tabindex="-1">What is Black October? <a class="anchor" href="#what-is-black-october" aria-hidden="true">#</a></h2>
 <p>It is a nickname for a bad few weeks, not one bug. <a href="https://www.axios.com/2026/10/22/php-vulnerability-security-update-websites">Axios</a> (we read its <a href="https://www.yahoo.com/news/world/articles/black-october-why-bugs-discovered-180131955.html">Yahoo copy</a>) reported on 22 Oct that cyber pros use the name “due to the sheer volume and the level of risk.” <a href="https://www.404media.co/php2shell-black-october-ai-is-changing-everything-about-hacking-no-one-knows-what-happens-next/">404 Media</a> wrote the same day that infosec experts took it up after PHP2Shell, alongside incidents at GitLab, Plex, Railway and OpenCode. Axios added that many organisations had so far avoided massive real world harm.</p>
 <figure class="mg" data-scene="calendar"><img src="/blog/assets/media/black-october-php2shell/calendar.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A white wall calendar shows October 2026. A yellow ring draws itself around the 21st, labelled Fixes released. A tag reading PHP2Shell, 2 CVEs, CVSS 9.2 slides in beside it, and the header of the page changes to read Black October."><figcaption>PHP fixed CVE-2026-109618 and CVE-2026-109619, both rated CVSS 9.2, on 21 Oct 2026 (php.net).</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="what-is-php2shell-in-plain-words">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-php2shell-in-plain-words" tabindex="-1">What is PHP2Shell, in plain words? <a class="anchor" href="#what-is-php2shell-in-plain-words" aria-hidden="true">#</a></h2>
 <p>PHP2Shell is two memory bugs in the PHP engine that can let an attacker run code on a server without logging in. The <a href="https://www.php.net/archive/2026.php#2026-10-21-5">php.net advisory</a> explains both. If a request hits PHP’s memory limit, or another fatal error, at the wrong moment, PHP can leave half built data or a pointer to freed memory behind. The cleanup step, or the next request on the same worker, then trusts it.</p>
 <p>Both rate 9.2 on CVSS v4.0. Because the bug is in PHP, not the app, <a href="https://www.wiz.io/blog/php2shell-php-rce">Wiz</a> says even a “Hello World” page can be vulnerable; it ran code on the latest WordPress, Drupal and Joomla container images. <a href="http://php.net">php.net</a> puts mod_php at highest risk, with PHP-FPM, php-cgi, FrankenPHP and LiteSpeed also exposed.</p>
@@ -257,7 +257,7 @@
 
         </section>
         <section class="sec" aria-labelledby="who-found-it-and-what-did-ai-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="who-found-it-and-what-did-ai-do" tabindex="-1">Who found it, and what did AI do? <a class="anchor" href="#who-found-it-and-what-did-ai-do" aria-hidden="true">#</a></h2>
 <p>Several teams, close together. The <a href="https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/">PHP Foundation</a> says a PHP core developer spotted signs of the memory problem in 2024, but no exploit path turned up and the fix stalled. Calif began auditing PHP on 30 Jul 2026 under OpenAI’s Patch the Planet program and reported remote code execution on 11 Aug; OpenAI independently reported the same root cause. Wiz added attack vectors on 24 Aug.</p>
 <p>Wiz says it used Gemini 4 Argon and GPT-5.6 Sol, and that frontier models made the exploit chain practical. <a href="https://calif.io/php2shell/">Calif’s write up</a> describes its agent tracing the bug through PHP’s source. OpenAI, quoted by Axios: “To our knowledge, frontier AI found these vulnerabilities before attackers did.” Our view: AI shortened the road from a known weak spot to a working exploit. People had noticed the weak spot two years earlier.</p>
@@ -270,7 +270,7 @@
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -279,7 +279,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-php-versions-are-affected-and-fixed">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-php-versions-are-affected-and-fixed" tabindex="-1">Which PHP versions are affected and fixed? <a class="anchor" href="#which-php-versions-are-affected-and-fixed" aria-hidden="true">#</a></h2>
 <p>Every supported branch got a fix on 21 Oct 2026. Wiz and Cloudflare say the flaws reach back to PHP 5.4. Our selection of rows from the <a href="http://php.net">php.net</a> advisory and release notes:</p>
 <div class="table-scroll">
@@ -328,28 +328,28 @@
 
         </section>
         <section class="sec" aria-labelledby="how-did-governments-and-sites-respond">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-did-governments-and-sites-respond" tabindex="-1">How did governments and sites respond? <a class="anchor" href="#how-did-governments-and-sites-respond" aria-hidden="true">#</a></h2>
 <p>Fast, and often by switching things off. The PHP Foundation says the CVE ids leaked on 20 Oct with a wrong score of 10.0, so the release moved up a day to 21 Oct, 14:00 UTC. It says Chainguard broke the embargo by publishing patched images more than six hours early.</p>
 <p>Axios reports the NSA told operators to take sites down if they could not patch in time, and the UK’s <a href="https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php">NCSC</a> gave similar advice. Wikimedia took its Cloud Services offline on 20 Oct as a precaution. 404 Media says 4chan and <a href="http://Archive.org">Archive.org</a> went down briefly too, and Axios counted dozens of sites in the US, UK and elsewhere.</p>
 
         </section>
         <section class="sec" aria-labelledby="is-anyone-exploiting-php2shell">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="is-anyone-exploiting-php2shell" tabindex="-1">Is anyone exploiting PHP2Shell? <a class="anchor" href="#is-anyone-exploiting-php2shell" aria-hidden="true">#</a></h2>
 <p>Attempts, yes. Confirmed breaches, not in any source we read. Cloudflare’s CEO Matthew Prince posted, per 404 Media, that Cloudflare saw thousands of attempts in the 10 hours before the announcement, tens of thousands in the 45 minutes after, hundreds of thousands within 2 hours, then millions. <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> logged a honeypot attempt on 17 Oct, four days early. The PHP Foundation’s executive director told <a href="https://www.wired.com/story/hackers-exploited-the-php-vulnerabilities-days-before-they-were-patched/">Wired</a> there had been “no successful attempt at remote code execution” to its knowledge.</p>
 <figure class="mg" data-scene="tally"><img src="/blog/assets/media/black-october-php2shell/tally.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A grey mechanical tally counter on a white desk clicks forward through four labelled stops: 10 hours before, thousands; 45 minutes after, tens of thousands; 2 hours after, hundreds of thousands; later, millions. A yellow tag under it reads Attempts, not confirmed breaches."><figcaption>Exploit attempts Cloudflare saw around disclosure, as its CEO posted and 404 Media reported on 22 Oct 2026.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="do-the-public-exploits-even-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="do-the-public-exploits-even-work" tabindex="-1">Do the public exploits even work? <a class="anchor" href="#do-the-public-exploits-even-work" aria-hidden="true">#</a></h2>
 <p>Many do not, says the loudest dissent. Elias Taylor <a href="https://eliastaylor.com/noexploit/">wrote on 21 Oct</a> that public proofs of concept “do not work against a vanilla PHP instance”, and that many need an existing file inclusion hole. PHP’s security team also found no working one at release. Taylor still says patch.</p>
 <p>The other side: Wiz and Calif showed their own exploits on stock setups, and Trail of Bits’ CEO posted that his firm built one in a day with Codex, 404 Media reported. Our view: a broken script on GitHub is no reason to wait.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Update PHP today, then check you were not hit first.</p>
 <ol>
@@ -367,7 +367,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Which PHP version fixes PHP2Shell?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, all released on 21 Oct 2026, according to php.net. PHP 8.1 and older get no release from the PHP project; some distributions and long term support vendors backport the fix.</p></details>
           <details><summary>Is my WordPress site affected by PHP2Shell?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can be, because the flaws are in PHP itself, not in WordPress. The WordPress project said on 21 Oct 2026 that no WordPress update is required or planned, and that you can see your PHP version under Tools &gt; Site Health &gt; Info &gt; Server.</p></details>
@@ -384,6 +384,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in News</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/who-is-xqc/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/who-is-xqc/">Who Is xQc? The Streamer Building Games With AI Agent Swarms</a></h3>
+    <p>Who xQc is, what he is building with AI coding agents, his biggest projects, how much he has spent on tokens and why his streams blew up in December 2026.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agent-tools-today/today.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-18">18 Dec 2026</time></p>
@@ -397,14 +405,6 @@
     <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-17">17 Dec 2026</time></p>
     <h3><a href="/blog/agent-tools-today-2026-12-17/">Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1</a></h3>
     <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 16 to 17 Dec 2026, each with its source and date.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agent-tools-today-2026-12-16/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-news">News</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/agent-tools-today-2026-12-16/">Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index</a></h3>
-    <p>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.</p>
   </div>
 </div>
 
@@ -516,7 +516,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

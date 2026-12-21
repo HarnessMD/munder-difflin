@@ -239,7 +239,7 @@
 <p>This page sums up Anthropic’s <a href="https://platform.claude.com/docs/en/api/versioning">versions page</a>, <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">migration guide</a> and API release notes, opened on 22 Oct 2026, with the Python changes in most detail. If you would rather run a team of agents than call the API yourself, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-changed-in-claude-api-version-2026-10-21">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-changed-in-claude-api-version-2026-10-21" tabindex="-1">What changed in Claude API version 2026-10-21? <a class="anchor" href="#what-changed-in-claude-api-version-2026-10-21" aria-hidden="true">#</a></h2>
 <p>Three Messages API requests that used to work now return a 400 error, and each SDK has a new major version that sends <code>anthropic-version: 2026-10-21</code> by default. An SDK keeps the API version that was current when its major version came out, so code on an older SDK keeps sending 2023-06-01 until you upgrade.</p>
 <div class="table-scroll">
@@ -287,7 +287,7 @@
 
         </section>
         <section class="sec" aria-labelledby="why-do-temperature-top-p-and-top-k-return-a-400">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-do-temperature-top-p-and-top-k-return-a-400" tabindex="-1">Why do temperature, top_p and top_k return a 400? <a class="anchor" href="#why-do-temperature-top-p-and-top-k-return-a-400" aria-hidden="true">#</a></h2>
 <p>They are removed. Anthropic’s migration guide says a request on 2026-10-21 that sends <code>temperature</code>, <code>top_p</code> or <code>top_k</code> “returns a 400 error, even at the parameter’s default value.” That covers Message Batch requests and token counting too.</p>
 <p>The fix is to delete the three parameters; the new SDK majors no longer have them:</p>
@@ -309,7 +309,7 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -318,14 +318,14 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
 
         </section>
         <section class="sec" aria-labelledby="what-other-requests-now-fail">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-other-requests-now-fail" tabindex="-1">What other requests now fail? <a class="anchor" href="#what-other-requests-now-fail" aria-hidden="true">#</a></h2>
 <p>Two message shapes, plus renamed fields outside the Messages API. A <code>document</code> block placed directly in an <code>assistant</code> message returns a 400; send documents in <code>user</code> messages instead. A <code>text</code> block with a non empty <code>citations</code> array in a <code>user</code> message, directly or inside a <code>search_result</code> block, also returns a 400. Citations on Claude’s own replies that you send back are still accepted.</p>
 <p>In the Admin API, API key entries no longer return <code>workspace_id</code> (use <code>scope.workspace_id</code>), RBAC roles return <code>display_name</code> instead of <code>name</code>, and rate limit entries return <code>group.type</code> instead of <code>group_type</code>. The Claude Enterprise Analytics reports drop <code>actor.email</code> for <code>actor.email_address</code>. Dashboards built on those fields need the new names.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-changes-in-the-anthropic-python-sdk-20">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-changes-in-the-anthropic-python-sdk-20" tabindex="-1">What changes in the Anthropic Python SDK 2.0? <a class="anchor" href="#what-changes-in-the-anthropic-python-sdk-20" aria-hidden="true">#</a></h2>
 <p>Most code that writes messages as plain dicts needs no change. The main ones for Python, from the guide:</p>
 <ul>
@@ -338,14 +338,14 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
 
         </section>
         <section class="sec" aria-labelledby="will-a-proxy-or-gateway-break">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="will-a-proxy-or-gateway-break" tabindex="-1">Will a proxy or gateway break? <a class="anchor" href="#will-a-proxy-or-gateway-break" aria-hidden="true">#</a></h2>
 <p>It will if it reads <code>X-Api-Key</code>. The Claude API accepts a key in either header, so code that talks to the API directly is fine. A company gateway, a logging proxy or a router that looks for <code>X-Api-Key</code> will see a request with no key once your app moves to the new SDK. Change it to read <code>Authorization</code>, or move the key back with the <code>auth</code> function on the HTTP client that the guide shows. If you relied on sending a gateway token and an API key together, the guide’s answer is to pass the token as <code>auth_token</code>, set <code>X-Api-Key</code> in <code>default_headers</code>, and have the gateway remove its <code>Authorization</code> header before it forwards the request. For a proxy of another kind, one that routes Claude Code to other providers, see our <a href="/blog/claude-code-router/">Claude Code Router guide</a>.</p>
 <figure class="mg" data-scene="key"><img src="/blog/assets/media/claude-api-version-2026-10-21/key.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A key token slides out of a slot labelled X-Api-Key and into a slot labelled Authorization Bearer on an envelope. The envelope reaches a gateway box that checks only the X-Api-Key slot and shows a yellow note reading No key found. Tap Fix gateway and the box checks the Authorization slot, turns mint and lets the envelope through to the Claude API."><figcaption>Why a gateway that reads X-Api-Key misses the key from the new SDKs, from Anthropic's migration guide (21 Oct 2026).</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-upgrade-safely">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-you-upgrade-safely" tabindex="-1">How do you upgrade safely? <a class="anchor" href="#how-do-you-upgrade-safely" aria-hidden="true">#</a></h2>
 <p>Do it in one release, as the guide’s steps say: upgrade the SDK, fix the breaking changes, test against 2026-10-21, ship together. In practice:</p>
 <ol>
@@ -359,7 +359,7 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is temperature removed from the Claude API?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in API version 2026-10-21. Anthropic&#39;s migration guide says a request that sends temperature, top_p or top_k returns a 400 error, even at the parameter&#39;s default value. Requests on 2023-06-01 keep working with them. The new SDK majors, such as Python 2.0.0, no longer have the three parameters.</p></details>
           <details><summary>Which SDK versions use API version 2026-10-21?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Python SDK 2.0.0, TypeScript SDK 1.0.0, C# SDK 13.0.0, Go SDK 2.0.0, Java SDK 3.0.0, PHP SDK 1.0.0, Ruby SDK 2.0.0 and the ant CLI 2.0.0, per Anthropic&#39;s API release notes of 21 Oct 2026. Older SDK versions keep sending 2023-06-01.</p></details>
@@ -376,27 +376,27 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -508,7 +508,7 @@ client<span class="token punctuation">.</span>messages<span class="token punctua
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

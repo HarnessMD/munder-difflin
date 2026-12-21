@@ -255,14 +255,14 @@
 <p>You hired a floor of agents, one of them just announced it’s done, and now comes the part that actually matters: <strong>reading what it changed before you bless it.</strong> Until v0.3.3, that meant alt-tabbing to your editor, finding the right directory, and running <code>git diff</code> by hand. Now the review surface is built in. This is a practical walkthrough of the Monaco IDE that shipped in <a href="/blog/launching-munder-difflin-v0-3-3/">v0.3.3</a> — what each piece does and the workflow it’s designed around.</p>
 
         <section class="sec" aria-labelledby="opening-it-the-title-bar-ide-button">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="opening-it-the-title-bar-ide-button" tabindex="-1">Opening it: the title-bar IDE button <a class="anchor" href="#opening-it-the-title-bar-ide-button" aria-hidden="true">#</a></h2>
 <p>There’s an <strong>IDE</strong> button in the title bar. Click it and a full-window Monaco editor overlays the office floor — same fullscreen-overlay pattern as the rest of the app, so the floor, the terminals, and the voice UX keep running underneath, untouched. Click it again and you’re back watching avatars.</p>
 <p>Monaco is the editor engine inside VS Code, and here it’s <strong>fully self-hosted</strong>: bundled workers, no CDN, themed to the harness’s light palette. That’s not a vanity detail — it means the IDE works offline and nothing about your code round-trips through a third-party host just to render syntax highlighting. Local-first, like everything else in the app.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-left-rail-changes-first-tree-second">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-left-rail-changes-first-tree-second" tabindex="-1">The left rail: CHANGES first, tree second <a class="anchor" href="#the-left-rail-changes-first-tree-second" aria-hidden="true">#</a></h2>
 <p>The left rail has two jobs, in priority order.</p>
 <p><strong>The git CHANGES list</strong> is the headline. It shows every file with uncommitted changes in the workspace. Click one and you get a <strong>read-only side-by-side diff against HEAD</strong> — the agent’s version on one side, what was committed before on the other. This is the “what did my agent actually do” view, and it’s deliberately read-only: a diff is for reading, not for accidentally editing the wrong pane.</p>
@@ -271,7 +271,7 @@
 
         </section>
         <section class="sec" aria-labelledby="tabs-dirty-dots-and-cmdctrls">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="tabs-dirty-dots-and-cmdctrls" tabindex="-1">Tabs, dirty dots, and Cmd/Ctrl+S <a class="anchor" href="#tabs-dirty-dots-and-cmdctrls" aria-hidden="true">#</a></h2>
 <p>Open files stack up as <strong>editor tabs</strong> on the right, each with a <strong>dirty-state dot</strong> when it has unsaved edits, plus save and close. <strong>Cmd/Ctrl+S</strong> saves the active tab.</p>
 <p>One hardening detail worth knowing because it’s the kind of thing that silently eats work in lesser editors: saves are protected against the in-flight race. If you keep typing while a save is still writing to disk, those keystrokes are <strong>not</strong> dropped when the save completes. v0.3.3 fixed this explicitly.</p>
@@ -284,7 +284,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -293,7 +293,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-folder-am-i-looking-at-the-workspace-root">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-folder-am-i-looking-at-the-workspace-root" tabindex="-1">Which folder am I looking at? The workspace root <a class="anchor" href="#which-folder-am-i-looking-at-the-workspace-root" aria-hidden="true">#</a></h2>
 <p>The IDE has to pick a repo to show, and it snapshots the workspace root from an agent’s working directory when the overlay opens, in this order:</p>
 <ol>
@@ -306,13 +306,13 @@
 
         </section>
         <section class="sec" aria-labelledby="the-security-posture-the-renderer-never-touches-disk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-security-posture-the-renderer-never-touches-disk" tabindex="-1">The security posture: the renderer never touches disk <a class="anchor" href="#the-security-posture-the-renderer-never-touches-disk" aria-hidden="true">#</a></h2>
 <p>Everything the IDE does — listing the tree, reading files, writing saves, computing diffs — is <strong>brokered through main-process IPC</strong>. The diff view rides a <code>git:diff</code> IPC channel plus the preload bridge; the renderer process holds no filesystem or git access of its own. That’s the same architecture as the rest of the harness: the sandboxed renderer asks, the main process does, and the attack surface of “web content with disk access” simply doesn’t exist here.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-workflow-its-built-for-finish-diff-tweak-approve">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="the-workflow-its-built-for-finish-diff-tweak-approve" tabindex="-1">The workflow it’s built for: finish → diff → tweak → approve <a class="anchor" href="#the-workflow-its-built-for-finish-diff-tweak-approve" aria-hidden="true">#</a></h2>
 <p>Here’s the loop the whole feature is shaped around:</p>
 <ol>
@@ -326,13 +326,13 @@
 
         </section>
         <section class="sec" aria-labelledby="try-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="try-it" tabindex="-1">Try it <a class="anchor" href="#try-it" aria-hidden="true">#</a></h2>
 <p>The IDE ships in v0.3.3 for macOS, Windows, and Linux — <a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest">grab the latest release</a>, or start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> if you’re new. If the review loop saves you an alt-tab, a <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub star</a> helps more people find it.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How do I open the built-in IDE in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Click the IDE button in the title bar. It toggles a full-window Monaco editor overlay on top of the office floor — the floor, terminals, and voice UX keep running underneath, untouched. Click the button again to drop back to the floor. It shipped in v0.3.3.</p></details>
           <details><summary>How do I see what an agent changed?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Open the IDE and look at the git CHANGES rail on the left. It lists every file with uncommitted changes in the workspace; click a file and you get a read-only side-by-side diff against HEAD, so you see exactly what the agent wrote next to what was there before.</p></details>
@@ -350,27 +350,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -482,7 +482,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

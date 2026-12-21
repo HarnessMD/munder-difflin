@@ -262,7 +262,7 @@ prompt caching is about <em>not re-paying for the same tokens</em> every time yo
 one is almost free once you understand the shape of an agent’s prompt.</p>
 
         <section class="sec" aria-labelledby="an-agent-re-sends-almost-the-same-prompt-every-turn">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="an-agent-re-sends-almost-the-same-prompt-every-turn" tabindex="-1">An agent re-sends almost the same prompt every turn <a class="anchor" href="#an-agent-re-sends-almost-the-same-prompt-every-turn" aria-hidden="true">#</a></h2>
 <p>Step back and look at what an agent actually sends to the model on each turn of its loop:</p>
 <ul>
@@ -280,7 +280,7 @@ dwarf the changing part. You’re paying for the same tokens dozens of times.</p
 
         </section>
         <section class="sec" aria-labelledby="what-caching-actually-does">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-caching-actually-does" tabindex="-1">What caching actually does <a class="anchor" href="#what-caching-actually-does" aria-hidden="true">#</a></h2>
 <p>Every major provider now offers some form of it (Anthropic, OpenAI, and Google all do). The mechanics
 vary, but the shape is the same:</p>
@@ -300,7 +300,7 @@ two or three reuses, and agents reuse far more than that.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-one-rule-stable-first-volatile-last">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-one-rule-stable-first-volatile-last" tabindex="-1">The one rule: stable first, volatile last <a class="anchor" href="#the-one-rule-stable-first-volatile-last" aria-hidden="true">#</a></h2>
 <p>Caches match on an <strong>exact prefix</strong>. The provider walks your prompt from the start and reuses the cache
 up to the first byte that differs. Everything after that point is reprocessed and re-priced. That single
@@ -330,7 +330,7 @@ the stable prefix truly stable, and do your adding at the tail.</p>
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -339,7 +339,7 @@ the stable prefix truly stable, and do your adding at the tail.</p>
 
         </section>
         <section class="sec" aria-labelledby="watch-the-clock-caches-expire">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="watch-the-clock-caches-expire" tabindex="-1">Watch the clock: caches expire <a class="anchor" href="#watch-the-clock-caches-expire" aria-hidden="true">#</a></h2>
 <p>The second gotcha is <strong>time-to-live</strong>. Cached prefixes don’t live forever; a common default is around
 <strong>five minutes</strong> of inactivity before the cache is dropped (some providers offer a longer, pricier TTL).
@@ -359,7 +359,7 @@ not sprinkled everywhere.</li>
 
         </section>
         <section class="sec" aria-labelledby="the-multi-agent-angle">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-multi-agent-angle" tabindex="-1">The multi-agent angle <a class="anchor" href="#the-multi-agent-angle" aria-hidden="true">#</a></h2>
 <p>In a single agent, caching is a per-session win. In a <a href="/blog/coordinating-ai-coding-agents/">hive</a> it
 compounds, because many agents share structure. If your agents are built from the <strong>same system-prompt
@@ -379,7 +379,7 @@ than bespoke, churning structure</strong> — here it’s literally cheaper, in 
 
         </section>
         <section class="sec" aria-labelledby="a-quick-checklist">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="a-quick-checklist" tabindex="-1">A quick checklist <a class="anchor" href="#a-quick-checklist" aria-hidden="true">#</a></h2>
 <p>When an agent’s bill looks too high for what it’s doing, before anything else:</p>
 <ol>
@@ -396,7 +396,7 @@ premium — caching is for the big, oft-repeated scaffolds, which is most agents
 
         </section>
         <section class="sec" aria-labelledby="the-bottom-line">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="the-bottom-line" tabindex="-1">The bottom line <a class="anchor" href="#the-bottom-line" aria-hidden="true">#</a></h2>
 <p>Prompt caching is the rare optimization that costs almost nothing to adopt and pays back immediately:
 you don’t change <em>what</em> your agent does or <em>how well</em> it does it — you just stop paying repeatedly for
@@ -409,7 +409,7 @@ that doesn’t waste your tokens; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is prompt caching?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Prompt caching lets an LLM provider store the processed form of a stable prefix of your prompt — typically the system instructions, tool definitions, and any large fixed context — so that subsequent requests reusing that exact prefix skip the work of reprocessing it. You pay full price to write the cache once, then a small fraction of the input price on every later request that hits it, and the response starts faster.</p></details>
           <details><summary>Why does prompt caching matter so much for agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An agent is a loop: it sends the same system prompt, the same tool list, and often the same large context on every single turn, with only the newest messages changing. Without caching you re-pay for that entire stable prefix dozens of times in one session. With caching you pay for it once and read it cheaply thereafter, which for a long agent run is usually the single biggest cost reduction available — and it cuts latency too.</p></details>
@@ -425,27 +425,27 @@ that doesn’t waste your tokens; it’s free and open source.</p>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -557,7 +557,7 @@ that doesn’t waste your tokens; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

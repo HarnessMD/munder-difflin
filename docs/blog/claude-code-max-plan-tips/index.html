@@ -246,20 +246,20 @@
 <p>You can do all of this by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs your Claude Code agents on the login you already have. Give each agent its own model and token cap, schedule long jobs for when you are away, and watch every session from one screen. One tip first: in 0.5.2 the default agent model is Fable 5, which on Max can use at most half your weekly limit, so pick another default under Settings &gt; Agents &amp; Models.</p>
 
         <section class="sec" aria-labelledby="how-do-claude-max-usage-limits-work-in-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="how-do-claude-max-usage-limits-work-in-claude-code" tabindex="-1">How do Claude Max usage limits work in Claude Code? <a class="anchor" href="#how-do-claude-max-usage-limits-work-in-claude-code" aria-hidden="true">#</a></h2>
 <p>Two meters run at once: a session limit that resets every five hours, and a weekly limit. The weekly one covers all models and resets at a fixed time assigned to your account (<a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Anthropic, What is the Max plan</a>, checked 14 Sep 2026). Max 5x and Max 20x multiply Pro’s usage per session, and chat, Claude Code and the IDE extensions share one pool. Because both meters are shared across models, switching with <code>/model</code> does not bring back a spent session or week. The separate Opus and Sonnet family limits are different: switch outside that family and you keep working (Claude Code errors reference). Run <code>/usage</code> to see both bars and their reset times.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/claude-code-max-plan-tips/note-1.png" alt="An hourglass beside a seven day strip with some days filled in" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="did-claude-code-weekly-limits-change-in-september-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="did-claude-code-weekly-limits-change-in-september-2026" tabindex="-1">Did Claude Code weekly limits change in September 2026? <a class="anchor" href="#did-claude-code-weekly-limits-change-in-september-2026" aria-hidden="true">#</a></h2>
 <p>Yes, from 14 Sep 2026. On 29 Aug 2026 Anthropic’s <a href="https://x.com/ClaudeDevs/status/2093742321473065266">ClaudeDevs account</a> announced that from 14 Sep 2026 standard weekly limits in Claude Code rise permanently by 25%, with the temporary 50% increase staying until then. A follow up post in that thread on 29 Aug 2026 says this “works out to a 17% reduction in weekly limits on Claude Code” against the boosted limit.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-model-should-you-use-on-a-max-plan">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-model-should-you-use-on-a-max-plan" tabindex="-1">Which model should you use on a Max plan? <a class="anchor" href="#which-model-should-you-use-on-a-max-plan" aria-hidden="true">#</a></h2>
 <p>Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5, while Anthropic’s cost docs say Sonnet handles most coding tasks well and costs less. Reserve Opus for architecture and hard debugging, or set <code>/model opusplan</code> so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower <code>/effort</code> for routine work; asking Opus at <code>max</code> effort to rename a variable is a very thorough way to spend a morning.</p>
 <p>Fable needs a budget of its own. Anthropic’s <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable help article</a>, updated 2 Sep 2026, says Max can spend up to 50% of its weekly limit on Fable 5 and 5.1, and those models use limits faster than the others. Save Fable for the long, ambiguous task, not the quick fix.</p>
@@ -272,7 +272,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -281,7 +281,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-stop-context-from-eating-the-plan">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-stop-context-from-eating-the-plan" tabindex="-1">How do you stop context from eating the plan? <a class="anchor" href="#how-do-you-stop-context-from-eating-the-plan" aria-hidden="true">#</a></h2>
 <p>Keep the conversation short, because Claude Code resends it with every request. Anthropic’s <a href="https://code.claude.com/docs/en/costs">cost management page</a> gives the levers:</p>
 <ul>
@@ -294,20 +294,20 @@
 
         </section>
         <section class="sec" aria-labelledby="does-prompt-caching-help-on-a-subscription">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="does-prompt-caching-help-on-a-subscription" tabindex="-1">Does prompt caching help on a subscription? <a class="anchor" href="#does-prompt-caching-help-on-a-subscription" aria-hidden="true">#</a></h2>
 <p>Yes, while the cache is warm. Claude Code’s prompt caching page says the main conversation gets a one hour cache on a subscription within plan usage, dropping to five minutes once you draw on usage credits, and subagents get five minutes. We checked by reading the <code>usage</code> fields Claude Code 2.1.270 writes to its session transcripts on our machine, with no cache settings changed. Across 27 requests in an orchestrating session, all 121,041 cache write tokens were one hour writes; a subagent it started wrote only five minute entries over 69 requests, and both read 96% to 98% of input from cache on 14 Sep 2026. To check yours, run <code>claude -p &quot;hello&quot; --output-format json</code> and read <code>usage.cache_creation</code>.</p>
 <p>So come back inside the hour, or <code>/clear</code> and start fresh, rather than reheating a huge stale context. Switching model mid task rebuilds the cache, and on most models so does changing effort, so choose both at the start. Our guide to <a href="/blog/prompt-caching-for-ai-agents/">prompt caching for AI agents</a> explains why a stable prefix matters.</p>
 
         </section>
         <section class="sec" aria-labelledby="are-subagents-cheaper-than-doing-it-yourself">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="are-subagents-cheaper-than-doing-it-yourself" tabindex="-1">Are subagents cheaper than doing it yourself? <a class="anchor" href="#are-subagents-cheaper-than-doing-it-yourself" aria-hidden="true">#</a></h2>
 <p>Not automatically. Unless Claude or the subagent’s definition names a model, a subagent runs on your session’s model, which on Max is Opus 5 by default. Put <code>model: haiku</code> or <code>model: sonnet</code> in subagents that search, run tests or read logs. They still help: verbose output stays in the subagent and only a summary returns. Open <code>/usage</code> and press <code>w</code> to see how much of the last week went to subagents, skills and MCP servers.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-claude-code-keep-working-while-you-are-away">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-claude-code-keep-working-while-you-are-away" tabindex="-1">Can Claude Code keep working while you are away? <a class="anchor" href="#can-claude-code-keep-working-while-you-are-away" aria-hidden="true">#</a></h2>
 <p>Yes, within limits. Since version 2.1.234, an interactive session signed in with a subscription waits out a usage limit and continues the task on its own. It still stops on permission prompts, re-arms at most twice in a row, and does not start a wait by itself for a reset more than 24 hours away, which a weekly limit often is. <code>/rate-limit-options</code> starts or cancels that wait.</p>
 <p>Background sessions and <code>/loop</code> tasks draw on the same subscription, and each scheduled fire resends the full context. Claude Code’s agent view docs put it plainly: ten agents in parallel use quota roughly ten times as fast as one.</p>
@@ -315,13 +315,13 @@
 
         </section>
         <section class="sec" aria-labelledby="can-you-share-a-max-plan-or-use-it-in-other-apps">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="can-you-share-a-max-plan-or-use-it-in-other-apps" tabindex="-1">Can you share a Max plan or use it in other apps? <a class="anchor" href="#can-you-share-a-max-plan-or-use-it-in-other-apps" aria-hidden="true">#</a></h2>
 <p>No to sharing, and be careful with other apps. Anthropic’s Consumer Terms bar sharing your login, and its <a href="https://code.claude.com/docs/en/legal-and-compliance">Claude Code legal page</a> says advertised Pro and Max limits assume ordinary, individual use. The same page bars third party developers from routing requests through Pro or Max credentials for their users, and says that does not stop you signing in to the unmodified Claude Code binary with your own subscription. If you are building a product on Claude, it points you to an API key.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does Claude Code Max have weekly limits?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Every Max plan has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic&#39;s Max plan article as checked on 14 Sep 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance.</p></details>
           <details><summary>Does Claude Code Max include Fable?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s help article on Fable, updated 2 Sep 2026, says Fable 5 and Fable 5.1 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model.</p></details>
@@ -338,27 +338,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -470,7 +470,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

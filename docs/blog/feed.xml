@@ -4,9 +4,161 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-19T00:00:00.000Z</updated>
+  <updated>2026-12-22T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>AI Agent Swarms for Work Without Tests: Who Checks the Result?</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-swarms-without-tests/" />
+    <id>https://munderdiffl.in/blog/ai-agent-swarms-without-tests/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</summary>
+  </entry>
+  <entry>
+    <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
+    <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
+    <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Folder Permissions: Keep Temps to Your Own Folders</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-folder-permissions/" />
+    <id>https://munderdiffl.in/blog/ai-agent-folder-permissions/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/" />
+    <id>https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</summary>
+  </entry>
+  <entry>
+    <title>GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/" />
+    <id>https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</title>
+    <link href="https://munderdiffl.in/blog/how-to-build-an-agent-swarm/" />
+    <id>https://munderdiffl.in/blog/how-to-build-an-agent-swarm/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
+  </entry>
+  <entry>
+    <title>How to Get GPT-Ada Access: Voyager Form, Foundry and Price</title>
+    <link href="https://munderdiffl.in/blog/how-to-get-gpt-ada-access/" />
+    <id>https://munderdiffl.in/blog/how-to-get-gpt-ada-access/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada is invite only and not in ChatGPT. How the Voyager form and the Microsoft Foundry preview work, and what to use today. Checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>How to &quot;Mega Swarm&quot; like XQC?</title>
+    <link href="https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/" />
+    <id>https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Every way to mega swarm like xQc: Munder Difflin, Claude Code and Codex subagents, agent teams, Git worktrees and the big agent SDKs. Checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</title>
+    <link href="https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/" />
+    <id>https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>xQc builds games by talking to swarms of AI agents. Here is his setup, the habits worth copying, the ones to skip, and how to run it as a calm agent team.</summary>
+  </entry>
+  <entry>
+    <title>How to Install Claude Code Without a Terminal</title>
+    <link href="https://munderdiffl.in/blog/install-claude-code-without-terminal/" />
+    <id>https://munderdiffl.in/blog/install-claude-code-without-terminal/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin 0.6.4: Run Several Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-4/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Talk: Ask Your Office Memory by Voice</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-talk-memory/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-talk-memory/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer&#39;s notes behind it. How to ask, and what it says back.</summary>
+  </entry>
+  <entry>
+    <title>How to Run Multiple AI Agent Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/run-multiple-ai-agent-offices/" />
+    <id>https://munderdiffl.in/blog/run-multiple-ai-agent-offices/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run two or more Munder Difflin offices side by side from 0.6.4. Each folder opens in its own window, and closing one leaves the others working.</summary>
+  </entry>
+  <entry>
+    <title>How to Build Like xQc Without Unlimited Tokens</title>
+    <link href="https://munderdiffl.in/blog/vibe-code-like-xqc-on-a-budget/" />
+    <id>https://munderdiffl.in/blog/vibe-code-like-xqc-on-a-budget/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>xQc&#39;s AI game streams ran into thousands of dollars of tokens. Here is how much he has spent, why swarms burn tokens, and how to build the same way for less.</summary>
+  </entry>
+  <entry>
+    <title>What Is GPT-Ada? OpenAI&#39;s Invite Only Model, Explained (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/what-is-gpt-ada/" />
+    <id>https://munderdiffl.in/blog/what-is-gpt-ada/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada is OpenAI&#39;s invite only model, announced 21 Dec 2026 for approved Voyager partners. What it can do, who gets it and what is still unknown.</summary>
+  </entry>
+  <entry>
+    <title>What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In</title>
+    <link href="https://munderdiffl.in/blog/what-is-openai-voyager/" />
+    <id>https://munderdiffl.in/blog/what-is-openai-voyager/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI Voyager gives selected companies and research groups models the public cannot use, starting with GPT-Ada. Partners and access, checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Who Is xQc? The Streamer Building Games With AI Agent Swarms</title>
+    <link href="https://munderdiffl.in/blog/who-is-xqc/" />
+    <id>https://munderdiffl.in/blog/who-is-xqc/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="News" />
+    <summary>Who xQc is, what he is building with AI coding agents, his biggest projects, how much he has spent on tokens and why his streams blew up in December 2026.</summary>
+  </entry>
+  <entry>
+    <title>Agent Swarm or Agent Team? An Answer to Elad Gil&#39;s AI 10X in 2027</title>
+    <link href="https://munderdiffl.in/blog/agent-swarm-vs-agent-team/" />
+    <id>https://munderdiffl.in/blog/agent-swarm-vs-agent-team/</id>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <updated>2026-12-20T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.</summary>
+  </entry>
+  <entry>
+    <title>Rethinking Claude Code Best Practices: What Changed and How to Set It Up</title>
+    <link href="https://munderdiffl.in/blog/rethinking-claude-code-best-practices/" />
+    <id>https://munderdiffl.in/blog/rethinking-claude-code-best-practices/</id>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <updated>2026-12-20T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Anthropic&#39;s new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.</summary>
+  </entry>
   <entry>
     <title>How to Connect Grok Bot to Antigravity</title>
     <link href="https://munderdiffl.in/blog/connect-grok-bot-to-antigravity/" />
@@ -334,157 +486,5 @@
     <published>2026-12-13T00:00:00.000Z</published>
     <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
     <summary>On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI&#39;s Extended Riemann Hypothesis Proof Passes Lean Checks</title>
-    <link href="https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/" />
-    <id>https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Two outside checks say OpenAI&#39;s Lean proof of the extended Riemann hypothesis compiles with three standard axioms. What that means and what is still open.</summary>
-  </entry>
-  <entry>
-    <title>Do 10x work with your current AI subscriptions.</title>
-    <link href="https://munderdiffl.in/blog/10x/" />
-    <id>https://munderdiffl.in/blog/10x/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
-  </entry>
-  <entry>
-    <title>Crush 1.0: Real Terminals, New Compaction and Upgrade Notes</title>
-    <link href="https://munderdiffl.in/blog/crush-1-0/" />
-    <id>https://munderdiffl.in/blog/crush-1-0/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini Transcribe 1: Google&#39;s New Speech to Text Model (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-transcribe-1/" />
-    <id>https://munderdiffl.in/blog/gemini-transcribe-1/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gpt-6-3-astra/" />
-    <id>https://munderdiffl.in/blog/gpt-6-3-astra/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
-    <link href="https://munderdiffl.in/blog/a2a-protocol/" />
-    <id>https://munderdiffl.in/blog/a2a-protocol/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Harness: Build One Reliable Agent With a Checker</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-harness/" />
-    <id>https://munderdiffl.in/blog/ai-agent-harness/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI agent harness is everything around the model. The parts it needs, where each lives in Munder Difflin, and one daily job set up with a checker agent.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Manager: Run Every Agent From One Office</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-manager/" />
-    <id>https://munderdiffl.in/blog/ai-agent-manager/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI agent manager puts every agent&#39;s updates in one place. Set up two agents, brief one project, and read one daily status file instead of five apps.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Memory: Teach an Agent a Client&#39;s Style Once</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-memory/" />
-    <id>https://munderdiffl.in/blog/ai-agent-memory/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI agent memory on your own computer: the kinds of memory an agent needs, and two Munder Difflin agents that keep a client&#39;s style rules week to week.</summary>
-  </entry>
-  <entry>
-    <title>AI Agents for Business: A Weekly Loop for a One Person Studio</title>
-    <link href="https://munderdiffl.in/blog/ai-agents-for-business/" />
-    <id>https://munderdiffl.in/blog/ai-agents-for-business/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
-  </entry>
-  <entry>
-    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
-    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
-    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
-  </entry>
-  <entry>
-    <title>AI Chief of Staff: Draft Your Monthly Investor Update</title>
-    <link href="https://munderdiffl.in/blog/ai-chief-of-staff/" />
-    <id>https://munderdiffl.in/blog/ai-chief-of-staff/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI chief of staff for founders: turn a month of notes, metrics and decisions into an investor update draft and a decisions log, with samples.</summary>
-  </entry>
-  <entry>
-    <title>AI for Consultants: Turn Discovery Notes Into a Proposal</title>
-    <link href="https://munderdiffl.in/blog/ai-for-consultants/" />
-    <id>https://munderdiffl.in/blog/ai-for-consultants/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for consultants, shown on one real task: turn messy discovery call notes into a proposal draft with scope, phases, fee placeholders and open questions.</summary>
-  </entry>
-  <entry>
-    <title>AI for Ecommerce: Product Pages and Replies for a Small Shop</title>
-    <link href="https://munderdiffl.in/blog/ai-for-ecommerce/" />
-    <id>https://munderdiffl.in/blog/ai-for-ecommerce/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for ecommerce on one real task: turn a product spreadsheet into product page copy and a reply sheet for buyer questions, then check every claim.</summary>
-  </entry>
-  <entry>
-    <title>AI for HR: Turn a New Hire Sheet Into an Onboarding Plan</title>
-    <link href="https://munderdiffl.in/blog/ai-for-hr/" />
-    <id>https://munderdiffl.in/blog/ai-for-hr/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for HR, shown with one task: two AI agents turn a new hire sheet into a two week onboarding plan, a welcome email and a manager checklist.</summary>
-  </entry>
-  <entry>
-    <title>AI for Real Estate Agents: Listing, Open House and Follow Ups</title>
-    <link href="https://munderdiffl.in/blog/ai-for-real-estate-agents/" />
-    <id>https://munderdiffl.in/blog/ai-for-real-estate-agents/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for real estate agents, shown on one real task: turn your listing and visitor notes into a listing, an open house email and follow ups you check.</summary>
-  </entry>
-  <entry>
-    <title>AI for small business: turn a client email into a quote</title>
-    <link href="https://munderdiffl.in/blog/ai-for-small-business/" />
-    <id>https://munderdiffl.in/blog/ai-for-small-business/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for small business, taught with one weekly task: turn a client email thread into a quote, a follow up email and a dated to do list.</summary>
-  </entry>
-  <entry>
-    <title>AI for Social Media: Plan Two Weeks of Posts With Two Agents</title>
-    <link href="https://munderdiffl.in/blog/ai-for-social-media/" />
-    <id>https://munderdiffl.in/blog/ai-for-social-media/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for social media, step by step: turn a one page product sheet into a two week content calendar and post drafts, with a second agent checking every claim.</summary>
-  </entry>
-  <entry>
-    <title>AI for Startups: Turn Your Deal Sheet Into a Monday Memo</title>
-    <link href="https://munderdiffl.in/blog/ai-for-startups/" />
-    <id>https://munderdiffl.in/blog/ai-for-startups/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI for startups, taught on one real task: two agents turn a deal sheet into a Monday pipeline memo every week. Sample input, setup and output.</summary>
   </entry>
 </feed>

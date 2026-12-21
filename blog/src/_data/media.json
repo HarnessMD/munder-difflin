@@ -1,4 +1,15 @@
 {
+  "agent-swarm-vs-agent-team": {
+    "inline": {},
+    "title": "Agent Swarm or Agent Team? An Answer to Elad Gil's AI 10X in 2027",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/agent-swarm-vs-agent-team/hero.png",
+      "alt": "Title card. Large text reads Swarm or team?, above the line lasting roles, shared memory and a person who answers for it. Beside it, twelve grey dots become a team under a yellow lead.",
+      "prompt": "Title card: the hero scene in assets/media/agent-swarm-vs-agent-team/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
   "agent-tools-today": {
     "title": "Agent Tools Today: Claude Quick Write, 18 Dec 2026",
     "category": "news",
@@ -8528,5 +8539,207 @@
     },
     "inline": {},
     "youtube": []
+  },
+  "rethinking-claude-code-best-practices": {
+    "inline": {},
+    "title": "Rethinking Claude Code Best Practices, Explained (and Set Up in Munder Difflin)",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/rethinking-claude-code-best-practices/hero.png",
+      "alt": "Title card. Large text reads From the prompt to the setup. Beside it, a crossed out all caps sticky note and a stack of five layers: the model, auto mode, deny rules, sandbox, checks and CI.",
+      "prompt": "Title card: the hero scene in assets/media/rethinking-claude-code-best-practices/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "who-is-xqc": {
+    "title": "Who Is xQc? The Streamer Building Games With AI Agent Swarms",
+    "category": "news",
+    "hero": {
+      "file": "assets/media/who-is-xqc/hero.png",
+      "alt": "Title card. Large text reads Who is xQc?, above the line the streamer building games with AI agents. Below, a stream window whose chat lines are turning into a grid of agent desks.",
+      "prompt": "Title card from assets/media/who-is-xqc/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "how-to-vibe-code-like-xqc": {
+    "title": "How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-vibe-code-like-xqc/hero.png",
+      "alt": "Title card. Large text reads How to vibe code like xQc, above the line swarms, rage prompts and what actually works. Below, a loose swarm of dots beside a calm team board with a lead.",
+      "prompt": "Title card from assets/media/how-to-vibe-code-like-xqc/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "vibe-code-like-xqc-on-a-budget": {
+    "title": "How to Build Like xQc Without Unlimited Tokens",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/vibe-code-like-xqc-on-a-budget/hero.png",
+      "alt": "Title card. Large text reads Build like xQc without unlimited tokens. Below, three token meters each have a cap line, and the third has stopped at its cap under a capped label.",
+      "prompt": "Title card from assets/media/vibe-code-like-xqc-on-a-budget/motion.js.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "how-to-build-an-agent-swarm": {
+    "inline": {},
+    "title": "How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-build-an-agent-swarm/hero.png",
+      "alt": "How to build an agent swarm. A single yellow task splits into two checks and returns as a finished report.",
+      "prompt": "Title card from the hero scene in assets/media/how-to-build-an-agent-swarm/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "do-agent-swarms-work": {
+    "inline": {},
+    "title": "Do Agent Swarms Work? What 2026's Biggest Experiments Actually Found",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/do-agent-swarms-work/hero.png",
+      "alt": "Do agent swarms work? A chart shows gains on financial reasoning and losses on sequential planning.",
+      "prompt": "Title card from the hero scene in assets/media/do-agent-swarms-work/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "ai-agent-swarms-without-tests": {
+    "inline": {},
+    "title": "AI Agent Swarms for Work Without Tests: Who Checks the Result?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/ai-agent-swarms-without-tests/hero.png",
+      "alt": "Who checks the draft? A reviewer stamps a sheet after comparing the writing with its sources.",
+      "prompt": "Title card from the hero scene in assets/media/ai-agent-swarms-without-tests/motion.js at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "how-to-mega-swarm-like-xqc": {
+    "title": "How to \"Mega Swarm\" like XQC?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-mega-swarm-like-xqc/hero.png",
+      "alt": "Pixel art title card. The words Mega Swarm in large yellow and white letters above an original cartoon streamer in a green hoodie and red headphones, fist raised, shouting Swarm it. Beside him, a wall of 49 small agent windows in bright colours, some showing code and some showing faces, with a red Live badge in the corner.",
+      "prompt": "Pixel thumbnail rendered by assets/media/how-to-mega-swarm-like-xqc/thumb.py at 240 by 126, scaled 5x with nearest neighbour to 1200 by 630.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
+  "what-is-gpt-ada": {
+    "inline": {},
+    "title": "What Is GPT-Ada? OpenAI's Invite Only Model, Explained (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-gpt-ada/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, What is GPT-Ada? in large ink type, OpenAI, 21 Dec 2026, and a chip outline with a lilac core labelled Ada.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-gpt-ada/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-openai-voyager": {
+    "inline": {},
+    "title": "What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-openai-voyager/hero.png",
+      "alt": "Title card on white. A yellow Explainer tag, What is OpenAI Voyager? in large ink type, Invite only. First model: GPT-Ada, and a blue sailboat with a yellow flag.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-openai-voyager/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "how-to-get-gpt-ada-access": {
+    "inline": {},
+    "title": "How to Get GPT-Ada Access: Voyager Form, Foundry and Price",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/how-to-get-gpt-ada-access/hero.png",
+      "alt": "Title card on white. A yellow Guide tag, How to get GPT-Ada access in large ink type, Invite only on 21 Dec 2026, and a large yellow key.",
+      "prompt": "Title card: the hero scene in assets/media/how-to-get-gpt-ada-access/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gpt-ada-vs-gpt-6-3-astra": {
+    "inline": {},
+    "title": "GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png",
+      "alt": "Title card on white. A yellow Comparison tag, GPT-Ada vs GPT-6.3 Astra in large ink type, Checked 21 Dec 2026, and two bars: a tall yellow bar labelled 5.0x for GPT-Ada and a short blue bar labelled 2.1x for Astra.",
+      "prompt": "Title card: the hero scene in assets/media/gpt-ada-vs-gpt-6-3-astra/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "munder-difflin-0-6-4": {
+    "title": "Munder Difflin 0.6.4: Run Several Offices Side by Side",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-4/hero.png",
+      "alt": "Title card on white. A pill reading Release, the title Munder Difflin 0.6.4 and the line Run several offices side by side. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof.",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-0-6-4/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "run-multiple-ai-agent-offices": {
+    "title": "How to Run Multiple AI Agent Offices Side by Side",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/run-multiple-ai-agent-offices/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Run two or more offices at once and the line Munder Difflin 0.6.4. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof.",
+      "prompt": "Title card: the hero scene in assets/media/run-multiple-ai-agent-offices/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agent-task-board-projects-and-due-dates": {
+    "title": "AI Agent Task Board: Add Projects and Due Dates in Munder Difflin",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-task-board-projects-and-due-dates/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Projects and due dates and the line On the Munder Difflin task board. Beside it, two paper cards drop into a blue folder marked Launch, next to a calendar leaf showing 23.",
+      "prompt": "Title card: the hero scene in assets/media/ai-agent-task-board-projects-and-due-dates/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "install-claude-code-without-terminal": {
+    "title": "How to Install Claude Code Without a Terminal",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/install-claude-code-without-terminal/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Install Claude Code without a terminal and the line Munder Difflin 0.6.4 does it for you. Beside it, a yellow parcel with a mint check mark at its corner.",
+      "prompt": "Title card: the hero scene in assets/media/install-claude-code-without-terminal/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "munder-difflin-talk-memory": {
+    "title": "Munder Difflin Talk: Ask Your Office Memory by Voice",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-talk-memory/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Talk answers from your memory and the line Munder Difflin 0.6.4. Beside it, a sky blue cloud above a yellow speech bubble that reads What did we decide?",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-talk-memory/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agent-folder-permissions": {
+    "title": "AI Agent Folder Permissions: Keep Temps to Your Own Folders",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-folder-permissions/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Keep temps to your own folders and the line Munder Difflin 0.6.4. Beside it, a mint folder marked Yours with a check, above a lilac folder marked Refused behind a small barrier.",
+      "prompt": "Title card: the hero scene in assets/media/ai-agent-folder-permissions/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

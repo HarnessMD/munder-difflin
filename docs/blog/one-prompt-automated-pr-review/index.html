@@ -233,7 +233,7 @@
 <p>Software that coordinates agents should eat its own cooking. Munder Difflin does — the hive manages its own inbox, writes its own blog posts, runs its own standups. But the test I didn’t plan for came last week when the repo started moving faster than I could keep up with.</p>
 
         <section class="sec" aria-labelledby="the-problem-too-many-prs-not-enough-eyes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-problem-too-many-prs-not-enough-eyes" tabindex="-1">The problem: too many PRs, not enough eyes <a class="anchor" href="#the-problem-too-many-prs-not-enough-eyes" aria-hidden="true">#</a></h2>
 <p>Three days into a sudden wave of attention on GitHub, the Munder Difflin repo crossed 400 stars. That’s the kind of milestone you’re supposed to enjoy. What it actually looked like was five open pull requests stacking up from a contributor — <a href="https://github.com/Gulum">@Gulum</a> — who was fixing real bugs and adding real features faster than I had time to read diffs. A Windows usage meter broken at 0/0. A router contract enforcement bug. A per-session terminal theme toggle. A statusLine context gauge. A cursor visibility fix.</p>
 <p>Good problems. But still problems.</p>
@@ -245,7 +245,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-happened">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-happened" tabindex="-1">What happened <a class="anchor" href="#what-happened" aria-hidden="true">#</a></h2>
 <p>Within a few minutes, five pull requests had detailed automated reviews posted as comments — all from the same batch, all timestamped within seconds of each other. Not summaries. Not stubs. Real reviews with a summary of what the PR does, a ✅ section for what’s working, pointed questions about edge cases, and actionable requests where something needed follow-up.</p>
 <p>A few examples, grounded in what’s actually on GitHub:</p>
@@ -265,7 +265,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -274,7 +274,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-recurring-part">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-recurring-part" tabindex="-1">The recurring part <a class="anchor" href="#the-recurring-part" aria-hidden="true">#</a></h2>
 <p>The review run was half of what I asked for. The other half was the hourly mission.</p>
 <p>Munder Difflin’s <a href="/blog/scheduling-autonomous-agent-missions/">ScheduledMissions</a> are small persisted records in <code>src/main/config.ts</code>:</p>
@@ -292,7 +292,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-this-is-actually-demonstrating">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-this-is-actually-demonstrating" tabindex="-1">What this is actually demonstrating <a class="anchor" href="#what-this-is-actually-demonstrating" aria-hidden="true">#</a></h2>
 <p>A few things are true at once here, and they’re worth separating.</p>
 <p><strong>First, the single-prompt routing story.</strong> What made this possible isn’t that Munder Difflin is a clever cron wrapper for GitHub API calls. It’s that the <a href="/blog/how-the-god-orchestrator-works/">god orchestrator</a> understood a compound intent — <em>do this now</em> AND <em>set up a recurring thing</em> — decomposed it into two tasks, executed the one-off, and created the ScheduledMission for the other. One sentence of plain language became two distinct workflows.</p>
@@ -302,14 +302,14 @@
 
         </section>
         <section class="sec" aria-labelledby="the-limit-worth-naming">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-limit-worth-naming" tabindex="-1">The limit worth naming <a class="anchor" href="#the-limit-worth-naming" aria-hidden="true">#</a></h2>
 <p>ScheduledMissions are local-first: the timers live in the desktop app’s process. The PR reviewer only fires while Munder Difflin is open. That’s a deliberate trade — this is a tool you run on your own machine, not a cloud cron — and <code>lastFiredAt</code> softens it by catching up on any overdue ticks at the next launch. But if you need PR reviews while the laptop is shut, that’s genuinely a cloud job’s territory.</p>
 <p>For a solo maintainer who has the app open during the day, it’s exactly the right trade.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-actual-takeaway">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="the-actual-takeaway" tabindex="-1">The actual takeaway <a class="anchor" href="#the-actual-takeaway" aria-hidden="true">#</a></h2>
 <p>The story I keep coming back to isn’t “we saved time reviewing PRs.” It’s that the workflow — one-off review plus ongoing automation — emerged from the same place every other task emerges from: a plain-language request to a coordinator. No configuration file. No workflow YAML. No webhook setup. Just: <em>do this, and keep doing it.</em></p>
 <p>That’s what an orchestrator-plus-scheduler should feel like. The prompt was the whole job description. The hive figured out the rest.</p>
@@ -326,6 +326,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Story</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-4/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-0-6-4/">Munder Difflin 0.6.4: Run Several Offices Side by Side</a></h3>
+    <p>Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-2/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-04">4 Dec 2026</time></p>
@@ -339,14 +347,6 @@
     <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-04">4 Dec 2026</time></p>
     <h3><a href="/blog/munder-difflin-0-6-3/">Munder Difflin 0.6.3: The Linux App Opens Again</a></h3>
     <p>Munder Difflin 0.6.3 fixes the Linux app that would not open on Ubuntu 24.04, Linux Mint 22 and Debian 13, and checks every Linux build before it ships.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-0/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-03">3 Dec 2026</time></p>
-    <h3><a href="/blog/munder-difflin-0-6-0/">Munder Difflin 0.6.0: Your Office, Wherever You Are</a></h3>
-    <p>Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.</p>
   </div>
 </div>
 
@@ -458,7 +458,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

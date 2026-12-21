@@ -263,7 +263,7 @@
 <p>The <a href="/blog/launching-munder-difflin-v0-2-4/">launch post for v0.2.4</a> covers what changed and why it matters. This post covers <em>how</em> it works — the mechanics behind each feature, what the code actually does, and what it means to use each one in practice.</p>
 
         <section class="sec" aria-labelledby="the-multi-provider-challenge">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-multi-provider-challenge" tabindex="-1">The multi-provider challenge <a class="anchor" href="#the-multi-provider-challenge" aria-hidden="true">#</a></h2>
 <p>The goal: Claude Code, Antigravity (Gemini via <code>agy</code>), and Codex all working as first-class hive participants in the same office. The challenge: every CLI exposes a different control surface, so each provider needs a different integration approach — and that approach should converge toward parity, not just “good enough.”</p>
 <p><strong>Claude Code</strong> is the baseline. It has <code>--append-system-prompt</code>, <code>--settings</code>, and a full hook lifecycle: <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Stop</code>, <code>SubagentStop</code>, <code>PreCompact</code>, and more. The hive was built around this surface from the start. Hook signals drive live status, the circuit breaker, inbox drain, and compaction — all of it.</p>
@@ -272,7 +272,7 @@
 
         </section>
         <section class="sec" aria-labelledby="antigravity-initial-prompt-injection-agy-hook-bridge">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="antigravity-initial-prompt-injection-agy-hook-bridge" tabindex="-1">Antigravity: initial prompt injection + agy-hook bridge <a class="anchor" href="#antigravity-initial-prompt-injection-agy-hook-bridge" aria-hidden="true">#</a></h2>
 <p>The Antigravity integration has two parts.</p>
 <p><strong>Protocol injection.</strong> Because <code>agy</code> exposes no <code>--append-system-prompt</code> equivalent, the hive identity and protocol ride in as the session’s <em>initial prompt</em> — the first text submitted to the agent terminal after boot. This is the same content Claude Code agents receive through <code>--append-system-prompt</code>, just delivered differently: typed into the terminal by the harness once the session is ready.</p>
@@ -281,7 +281,7 @@
 
         </section>
         <section class="sec" aria-labelledby="codex-full-lifecycle-hook-bridge-v024">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="codex-full-lifecycle-hook-bridge-v024" tabindex="-1">Codex: full lifecycle-hook bridge (v0.2.4) <a class="anchor" href="#codex-full-lifecycle-hook-bridge-v024" aria-hidden="true">#</a></h2>
 <p>In v0.2.3, Codex was “non-hive-aware-but-inbox-capable.” It used protocol injection at spawn and an idle inbox-wake nudge for mail delivery — a working fallback, but not a native hook path.</p>
 <p><strong>v0.2.4 gives Codex a real lifecycle-hook bridge.</strong> This is the headline change.</p>
@@ -297,7 +297,7 @@
 
         </section>
         <section class="sec" aria-labelledby="terminal-work-orders-the-work-order-from-hive-pattern">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="terminal-work-orders-the-work-order-from-hive-pattern" tabindex="-1">Terminal work orders: the WORK ORDER FROM HIVE pattern <a class="anchor" href="#terminal-work-orders-the-work-order-from-hive-pattern" aria-hidden="true">#</a></h2>
 <p>Both Antigravity and Codex now have full hook bridges. But the multi-provider work raised a broader question: what should happen when a future provider has <em>no</em> inbox-drain path at all — no hook bridge, no idle-wake nudge — and you still need to get hive mail to it?</p>
 <p>The answer is a structured fallback: the hive types a <code>WORK ORDER FROM HIVE</code> message directly into the agent’s terminal. The message is clearly labeled, delivered as terminal input, and actionable by any CLI that can read what’s in its terminal. If the renderer is unavailable at the time mail arrives, the router bounces the message to the GOD agent rather than dropping it silently.</p>
@@ -311,7 +311,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -320,7 +320,7 @@
 
         </section>
         <section class="sec" aria-labelledby="schedules-tab">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="schedules-tab" tabindex="-1">Schedules tab <a class="anchor" href="#schedules-tab" aria-hidden="true">#</a></h2>
 <p>Scheduled missions have been in Munder Difflin since v0.1.6. The scheduler fires recurring missions on a configurable interval — hourly standups, PR reviews, compaction cycles, re-engagement checks for quiet workers. Until v0.2.3, these lived inside an inline section of the Floor tab.</p>
 <p>The move to a <strong>dedicated Schedules tab</strong> in the Command Center is a small surface change with a real day-to-day effect. When you’re running a persistent office with multiple recurring missions — and most meaningful setups do — those missions need a place to live that isn’t nested inside the agent roster view. The Schedules tab now owns:</p>
@@ -333,21 +333,21 @@
 
         </section>
         <section class="sec" aria-labelledby="heartbeat-re-engage-fix">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="heartbeat-re-engage-fix" tabindex="-1">Heartbeat re-engage fix <a class="anchor" href="#heartbeat-re-engage-fix" aria-hidden="true">#</a></h2>
 <p>The GOD orchestrator’s adaptive heartbeat now re-engages when it has unread actionable inbox items. Previously, the heartbeat fired on schedule but could miss the case where god had mail waiting and nothing had triggered re-engagement — leaving actionable items sitting unread until the next scheduled tick.</p>
 <p>The fix is straightforward: the heartbeat checks for unread actionable inbox items before cycling, and re-engages if it finds any. GOD no longer needs an external trigger to notice mail that arrived between heartbeat cycles.</p>
 
         </section>
         <section class="sec" aria-labelledby="terminal-sidebar-open-by-default">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="terminal-sidebar-open-by-default" tabindex="-1">Terminal sidebar open by default <a class="anchor" href="#terminal-sidebar-open-by-default" aria-hidden="true">#</a></h2>
 <p>The GOD orchestrator now opens with the Terminal sidebar visible from the start. You’ve always been able to open it — now you don’t have to remember to. For most workflows, seeing god’s terminal output immediately is the right default.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/munder-difflin-v0-2-4-feature-walkthrough/note-2.png" alt="Hand-drawn sketch from “Munder Difflin v0.2.4 Feature Walkthrough”" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="slack-webhook-tunnelmole-replaces-localtunnel">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="slack-webhook-tunnelmole-replaces-localtunnel" tabindex="-1">Slack + webhook: tunnelmole replaces localtunnel <a class="anchor" href="#slack-webhook-tunnelmole-replaces-localtunnel" aria-hidden="true">#</a></h2>
 <p>The Slack and webhook ingress paths used <code>localtunnel</code> / <code>loca.lt</code> to expose the local server to the public internet. This allowed Slack’s URL verification handshake to succeed and kept incoming webhook deliveries working.</p>
 <p>The problem: <code>loca.lt</code> began serving a browser interstitial on all outbound requests. For a human browsing a URL, an interstitial is annoying but navigable. For Slack’s <code>url_verification</code> POST — a machine-to-machine request with a specific payload and a strict response format — it is fatal. The handshake fails silently. Saved webhook URLs break. And critically, the app reported “tunnel started” with no indication that the URL it gave you would reject all incoming requests.</p>
@@ -360,19 +360,19 @@
 
         </section>
         <section class="sec" aria-labelledby="windows-spawn-fix">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="windows-spawn-fix" tabindex="-1">Windows spawn fix <a class="anchor" href="#windows-spawn-fix" aria-hidden="true">#</a></h2>
 <p>Windows agent spawn has been iteratively improved across the v0.1.x and v0.2.x releases — from the original ENOENT binary-resolution fix in v0.1.8 to the lock-screen freeze fix in v0.2.0. A further Windows spawn fix (#22) addresses a specific spawn failure path for GOD orchestrator startup on Windows. If you were seeing GOD fail to initialize on Windows in previous builds, this release resolves it.</p>
 
         </section>
         <section class="sec" aria-labelledby="dismiss-on-task-board-cards">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="dismiss-on-task-board-cards" tabindex="-1">Dismiss (✕) on task-board cards <a class="anchor" href="#dismiss-on-task-board-cards" aria-hidden="true">#</a></h2>
 <p>The task kanban board (Command Center → Tasks) now has a dismiss button on each card. Previously, cards in the <code>done</code> column accumulated indefinitely — useful for audit purposes, but increasingly noisy in a busy office. The ✕ button removes a card from view without deleting the underlying task record. A clean board is easier to work from; this makes keeping it clean a one-click operation.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-ships-with-v024">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="what-ships-with-v024" tabindex="-1">What ships with v0.2.4 <a class="anchor" href="#what-ships-with-v024" aria-hidden="true">#</a></h2>
 <p>Everything from v0.2.0 (observability, circuit breaker, fleet monitoring, persistence), v0.2.1 (queue-aware compaction, inbox-driven heartbeat), v0.2.2 (context gauges, all-human-dispatch-through-god, community fixes), and v0.2.3 (multi-provider foundation, Schedules tab, tunnelmole) is included. The full log is in the <a href="https://github.com/chaitanyagiri/munder-difflin/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 <p>To use the new providers: install the relevant CLIs (<code>agy</code> for Antigravity, <code>codex</code> for OpenAI Codex) and put them on your <code>PATH</code>. When you add a worker in the Add Agent dialog, select the provider. The hive handles the rest.</p>
@@ -380,7 +380,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How does Antigravity join the hive without Claude-style hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Antigravity (agy) has no --append-system-prompt or settings hooks, so the hive injects the identity and protocol as the session&#39;s initial prompt and uses a native agy-hook bridge to normalize Antigravity&#39;s lifecycle events into the existing hook pipeline.</p></details>
           <details><summary>How does Codex achieve full hive parity in v0.2.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>v0.2.4 gives Codex a full lifecycle-hook bridge — the same integration Antigravity has had since v0.2.3. Both CLIs now go through one unified dispatch path: live status, inbox drain, and outbox routing work identically for Codex, Antigravity, and Claude Code.</p></details>
@@ -396,27 +396,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -528,7 +528,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

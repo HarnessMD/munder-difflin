@@ -1,0 +1,29 @@
+---
+permalink: /llms-full-blog-section.txt
+eleventyExcludeFromCollections: true
+---
+{#- Guides and post list for the root llms-full.txt. scripts/postbuild.mjs
+    splices this between the BLOG markers in docs/llms-full.txt and deletes
+    this file. The pinned guides are the posts with `pinned: true`. -#}
+## Pinned guides, full text
+
+The {{ collections.pinned.length }} guides the blog pins, in pin order, each as published. Pictures are left out and their captions kept. Every guide carries the dates it was written and last updated: a price, limit or version inside a guide was true on that date.
+{% for p in collections.pinned %}
+### {{ p.data.title | striptags | trim | safe }}
+
+Page: {{ site.origin }}{{ p.url | u }}
+Published: {{ p.date | llmsDate }}{% if p.data.updated %}. Updated: {{ p.data.updated | llmsDate }}{% endif %}
+Summary: {{ p.data.description | striptags | replace("\n", " ") | trim | safe }}
+
+{{ (p.page.rawInput or p.rawInput) | llmsMarkdown(site.origin) | safe }}
+{% endfor %}
+## Every blog post
+
+{{ collections.posts.length }} posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: {{ site.origin }}{{ '/topics/' | u }}
+{% for c in collections.categories %}
+### {{ c.name }}
+
+{% for p in c.posts -%}
+- [{{ p.data.title | striptags | trim | safe }}]({{ site.origin }}{{ p.url | u }}) ({{ p.date | llmsDate }}): {{ p.data.description | striptags | replace("\n", " ") | trim | safe }}
+{% endfor -%}
+{% endfor %}

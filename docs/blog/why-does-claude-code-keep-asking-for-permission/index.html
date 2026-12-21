@@ -187,7 +187,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>5 min read</span>
+      <span>6 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
@@ -254,23 +254,23 @@
 <p>Claude Code keeps asking for permission because the session is in Manual mode, which stops before file edits, most shell commands and web requests, or because your saved rule doesn’t match the command Claude actually wrote. Stop it by switching modes with Shift+Tab, adding narrow allow rules, turning on the Bash sandbox, and bypassing checks only inside a container.</p>
 <p>If a saved rule with a secret in it or your email address is the worry, <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a> covers the November 2026 reports and what to change.</p>
 <p>Run four sessions and you have four queues of approvals, and by the fortieth <code>npm test</code> the prompt is mostly guarding your Enter key. If several terminals are already the problem, <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a> covers the rest of it. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270.</p>
-<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs several Claude Code agents, each in its own terminal. As of 0.5.2, its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that ask in their own terminal. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
+<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs several Claude Code agents, each in its own terminal. As of 0.5.2, its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that ask in their own terminal. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a> shows how to give one agent auto mode.</p>
 
         <section class="sec" aria-labelledby="what-does-claude-code-ask-about-by-default">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-does-claude-code-ask-about-by-default" tabindex="-1">What does Claude Code ask about by default? <a class="anchor" href="#what-does-claude-code-ask-about-by-default" aria-hidden="true">#</a></h2>
 <p>In Manual mode it asks before file edits, shell commands outside a short read-only list, web fetches and web searches. Reads inside your working directory run freely, and so do commands like <code>ls</code>, <code>cat</code>, <code>grep</code> and read-only <code>git</code> (<a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>). One reason prompts repeat: “Yes, and don’t ask again” on a Bash command saves a rule to <code>.claude/settings.local.json</code> at the repository root, but a file edit approval lasts only until the session ends. Start a new session and the edit prompts come back.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-permission-mode-are-you-in-and-how-do-you-switch">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-permission-mode-are-you-in-and-how-do-you-switch" tabindex="-1">Which permission mode are you in, and how do you switch? <a class="anchor" href="#which-permission-mode-are-you-in-and-how-do-you-switch" aria-hidden="true">#</a></h2>
 <p>Check the status bar, then press Shift+Tab to cycle. Manual (config value <code>default</code>) prompts for edits and commands; <code>acceptEdits</code> approves file edits and common file commands such as <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code> and <code>sed</code> in your working directory; <code>plan</code> reads and proposes without editing (<a href="/blog/how-to-use-claude-code-plan-mode/">plan mode in practice</a>); <code>auto</code> hands approvals to a classifier model; <code>dontAsk</code> denies anything that would prompt; <code>bypassPermissions</code> skips the checks. On Pro, Max and Team plans, a terminal or VS Code session starts in <code>auto</code> on Claude Code 2.1.228 or later, but <code>claude -p</code>, Enterprise plans, Console API keys, Bedrock and often your first session after an install or upgrade start in Manual (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>). Pass <code>--permission-mode</code> for one session, or set <code>permissions.defaultMode</code> in a settings file. A project’s <code>.claude/settings.json</code> can’t set <code>auto</code> or <code>bypassPermissions</code>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/why-does-claude-code-keep-asking-for-permission/note-1.png" alt="Hand drawn sketch: a shield with a check mark stopping a lightning bolt" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-stop-claude-code-asking-for-the-same-command">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-stop-claude-code-asking-for-the-same-command" tabindex="-1">How do you stop Claude Code asking for the same command? <a class="anchor" href="#how-do-you-stop-claude-code-asking-for-the-same-command" aria-hidden="true">#</a></h2>
 <p>Add a narrow allow rule, from <code>/permissions</code> or in a settings file. Rules live in <code>~/.claude/settings.json</code> (you, every project), <code>.claude/settings.json</code> (committed, the whole team), <code>.claude/settings.local.json</code> (you, this project) or managed settings from your organization. This example from the docs runs lint and tests without asking and blocks reads of <code>.env</code> files (<a href="https://code.claude.com/docs/en/settings">Settings files and precedence</a>, checked 14 Sep 2026):</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -297,7 +297,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -306,25 +306,25 @@
 
         </section>
         <section class="sec" aria-labelledby="why-doesnt-my-allow-rule-match">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="why-doesnt-my-allow-rule-match" tabindex="-1">Why doesn’t my allow rule match? <a class="anchor" href="#why-doesnt-my-allow-rule-match" aria-hidden="true">#</a></h2>
 <p>Because Bash rules match the command text Claude writes, one subcommand at a time. <code>Bash(npm test *)</code> doesn’t approve <code>npm test &amp;&amp; rm -rf dist</code>, since each part joined by <code>&amp;&amp;</code>, <code>||</code>, <code>;</code> or <code>|</code> has to match on its own. Claude Code strips wrappers like <code>timeout</code>, <code>nice</code> and <code>nohup</code> before matching, but not <code>npx</code>, <code>docker exec</code> or <code>devbox run</code>, and <code>watch</code> or <code>find -exec</code> prompts in Manual mode unless you allow that exact command. Allow rules never pre-approve writes to protected paths such as <code>.git</code>, <code>.claude</code> and <code>.vscode</code>. And entering auto mode switches off broad rules like <code>Bash(*)</code>, <code>Bash(python*)</code> and package manager run rules until you leave it.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-sandboxing-cut-the-prompts">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="can-sandboxing-cut-the-prompts" tabindex="-1">Can sandboxing cut the prompts? <a class="anchor" href="#can-sandboxing-cut-the-prompts" aria-hidden="true">#</a></h2>
 <p>Yes, for shell commands. Run <code>/sandbox</code> and choose auto-allow, and Bash commands that can run inside the sandbox go ahead without a prompt, because the operating system limits what they can write and which hosts they can reach (Seatbelt on macOS, bubblewrap on Linux and WSL2; native Windows isn’t supported). Anthropic said sandboxing cut permission prompts by 84% in its internal usage, in <a href="https://www.anthropic.com/engineering/claude-code-sandboxing">Beyond permission prompts</a> on 20 Oct 2025, and named the problem it targets “approval fatigue”. Deny rules still apply, and an ask rule like <code>Bash(git push *)</code> still prompts. A command that fails in the sandbox can be retried outside it through the normal permission flow; set <code>allowUnsandboxedCommands</code> to <code>false</code> under <code>sandbox</code> to close that door (<a href="https://code.claude.com/docs/en/sandboxing">Configure the sandboxed Bash tool</a>).</p>
 
         </section>
         <section class="sec" aria-labelledby="can-a-hook-approve-tool-calls-for-you">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="can-a-hook-approve-tool-calls-for-you" tabindex="-1">Can a hook approve tool calls for you? <a class="anchor" href="#can-a-hook-approve-tool-calls-for-you" aria-hidden="true">#</a></h2>
 <p>Yes. A <code>PreToolUse</code> hook runs before the prompt and can return <code>allow</code> to skip it, <code>deny</code> to block the call, or <code>ask</code> to force a prompt, which suits checks a pattern can’t express. Deny and ask rules still apply whatever the hook returns (<a href="https://code.claude.com/docs/en/permissions#extend-permissions-with-hooks">Extend permissions with hooks</a>).</p>
 
         </section>
         <section class="sec" aria-labelledby="is-dangerously-skip-permissions-safe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="is-dangerously-skip-permissions-safe" tabindex="-1">Is <code>--dangerously-skip-permissions</code> safe? <a class="anchor" href="#is-dangerously-skip-permissions-safe" aria-hidden="true">#</a></h2>
 <p>Only inside a container or VM you can throw away. The flag is equivalent to <code>--permission-mode bypassPermissions</code>, and <code>claude --help</code> recommends it only for sandboxes with no internet access:</p>
 <pre><code>$ claude --help
@@ -336,7 +336,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Why does Claude Code keep asking for permission in VS Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The VS Code extension chooses its starting mode from its own list: the claudeCode.initialPermissionMode setting first, then the mode you last picked from the mode indicator, then your user or managed settings and your plan&#39;s default. It never reads a project&#39;s .claude/settings.json for the starting mode, so a defaultMode set there does nothing in the extension. Click the mode indicator at the bottom of the prompt box to switch.</p></details>
           <details><summary>How do I make Claude Code allow all commands?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start it with --dangerously-skip-permissions, which is the same as --permission-mode bypassPermissions. Claude Code&#39;s docs say to use it only in isolated containers or VMs, because it skips prompts for edits, shell commands and writes to protected paths such as .git. On your own machine, auto mode or the Bash sandbox cuts prompts with a safety layer still in place.</p></details>
@@ -353,27 +353,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-folder-permissions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-folder-permissions/">AI Agent Folder Permissions: Keep Temps to Your Own Folders</a></h3>
+    <p>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-task-board-projects-and-due-dates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-task-board-projects-and-due-dates/">AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</a></h3>
+    <p>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-codex/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-build-an-agent-swarm/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-codex/">How to Connect Grok Bot to Codex</a></h3>
-    <p>Connect Grok Bot to a local Codex agent, check the sign in and compare two exports without sending your customer list through chat.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/how-to-build-an-agent-swarm/">How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</a></h3>
+    <p>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</p>
   </div>
 </div>
 
@@ -485,7 +485,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

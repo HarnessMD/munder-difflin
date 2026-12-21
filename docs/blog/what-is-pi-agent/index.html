@@ -246,7 +246,7 @@
 <p>You can run Pi on its own, or in <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of its engines, next to Claude Code and Codex. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. If the word harness is new to you, start with <a href="/blog/what-is-a-multi-agent-harness/">what is a multi-agent harness</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-pi-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-pi-agent" tabindex="-1">What is Pi agent? <a class="anchor" href="#what-is-pi-agent" aria-hidden="true">#</a></h2>
 <p>Pi is a coding agent built to stay small. Its <a href="https://github.com/earendil-works/pi">README</a> says it “ships with powerful defaults but skips features like sub-agents and plan mode”, and asks you to build what you want or install a package that does it. Extensions are TypeScript modules that can add tools, commands and UI. Skills, prompt templates and themes bundle into Pi packages you share through npm or git.</p>
 <p>It has four modes: the interactive TUI, <code>pi -p &quot;query&quot;</code> for scripts (with <code>--mode json</code> for event streams), an RPC protocol over stdin and stdout, and a TypeScript SDK. It loads <code>AGENTS.md</code> from <code>~/.pi/agent/</code>, parent folders and the current folder, and stores each session as a tree you can rewind with <code>/tree</code>.</p>
@@ -254,7 +254,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-install-pi-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-i-install-pi-agent" tabindex="-1">How do I install Pi agent? <a class="anchor" href="#how-do-i-install-pi-agent" aria-hidden="true">#</a></h2>
 <p>Run the install script, then type <code>pi</code> in your project. These are the commands from <a href="https://pi.dev/">pi.dev</a> and the README, checked 2 Oct 2026:</p>
 <div class="table-scroll">
@@ -285,14 +285,14 @@
 
         </section>
         <section class="sec" aria-labelledby="which-model-providers-does-pi-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-model-providers-does-pi-support" tabindex="-1">Which model providers does Pi support? <a class="anchor" href="#which-model-providers-does-pi-support" aria-hidden="true">#</a></h2>
 <p>Pi supports more than 15 providers. pi.dev lists Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter and Ollama, with API keys or OAuth. The 1.0 providers doc adds DeepSeek, GitHub Copilot, OpenCode Zen and Go, and Radius, among others. Switch models mid session with <code>/model</code> or Ctrl+L, and add your own in <code>models.json</code>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-pi-agent/note-1.png" alt="Hand drawn sketch: a yellow character at a desk points into a terminal window" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="what-does-pi-10-add">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-pi-10-add" tabindex="-1">What does Pi 1.0 add? <a class="anchor" href="#what-does-pi-10-add" aria-hidden="true">#</a></h2>
 <p>Pi 1.0 makes MCP a headline feature and trims prompt cost. Built in MCP first landed in 0.99.0 two days earlier. Earendil’s <a href="https://earendil.com/posts/pi-1-0/">launch post</a> lists Codemode with native MCP support, extension support for virtual models, deferred tool loading, Anthropic cache warming, mid conversation system messages, a new theme and fullscreen by default. Set <code>tuiMode</code> to <code>&quot;regular&quot;</code> if you want your terminal scrollback back.</p>
 <p>The release notes put a number on Codemode: with default tools, a GPT-5.6 request drops from about 5,300 prompt tokens to 3,300. On Hacker News the 1.0 post had 1,577 points and 538 comments when we checked at 21:34 IST on 2 Oct 2026.</p>
@@ -305,7 +305,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -314,13 +314,13 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-pi-durable">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-is-pi-durable" tabindex="-1">What is Pi Durable? <a class="anchor" href="#what-is-pi-durable" aria-hidden="true">#</a></h2>
 <p>Pi Durable is a separate, experimental framework for long running agents, released the same day. It does not replace the coding agent. Each task is a durable state machine that saves a checkpoint at every step, and with SQLite or JSONL storage a new process can pick a conversation up again after a restart. One harness runs many conversations at once, and a conversation can fork another at any message. Install it with <code>npm install @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-did-the-10-release-ship">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-did-the-10-release-ship" tabindex="-1">What did the 1.0 release ship? <a class="anchor" href="#what-did-the-10-release-ship" aria-hidden="true">#</a></h2>
 <p>Ten files: six standalone binaries, a source archive, two installer lock files and a checksum list. We read them from the GitHub API at 21:34 IST on 2 Oct 2026:</p>
 <pre><code>$ gh api repos/earendil-works/pi/releases/latest \
@@ -344,13 +344,13 @@ SHA256SUMS
 
         </section>
         <section class="sec" aria-labelledby="is-pi-agent-safe-to-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="is-pi-agent-safe-to-use" tabindex="-1">Is Pi agent safe to use? <a class="anchor" href="#is-pi-agent-safe-to-use" aria-hidden="true">#</a></h2>
 <p>It is as safe as the account you run it under. The README says Pi has no built-in permission system for files, processes, network or credentials. If you want limits, it documents three patterns: the Gondolin extension (tools run in a local Linux micro VM), plain Docker, or OpenShell. There is also a permission gate example extension.</p>
 
         </section>
         <section class="sec" aria-labelledby="pi-vs-claude-code-vs-codex-cli-vs-opencode-which-should-you-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="pi-vs-claude-code-vs-codex-cli-vs-opencode-which-should-you-use" tabindex="-1">Pi vs Claude Code vs Codex CLI vs OpenCode: which should you use? <a class="anchor" href="#pi-vs-claude-code-vs-codex-cli-vs-opencode-which-should-you-use" aria-hidden="true">#</a></h2>
 <p>Pi if you want an agent you reshape yourself, Claude Code for Anthropic’s own agent, Codex CLI if you pay for ChatGPT, OpenCode for a fuller open source agent. Checked 2 Oct 2026 against each repo, the <a href="https://code.claude.com/docs/en/setup">Claude Code setup docs</a> and <code>codex --help</code> (0.153.4):</p>
 <div class="table-scroll">
@@ -410,14 +410,14 @@ SHA256SUMS
 
         </section>
         <section class="sec" aria-labelledby="can-you-run-pi-agents-inside-munder-difflin">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="can-you-run-pi-agents-inside-munder-difflin" tabindex="-1">Can you run Pi agents inside Munder Difflin? <a class="anchor" href="#can-you-run-pi-agents-inside-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Yes. As of Munder Difflin 0.5.5, <code>src/shared/agentProvider.ts</code> lists Pi as one of twelve CLIs, with <code>pi</code> as the command, <code>--model provider/model</code> when you pick a model, and <code>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</code> as its install command. <code>installPiHooks</code> in <code>src/main/hive.ts</code> gives each agent its own <code>PI_CODING_AGENT_DIR</code> with a bridge extension, so your global <code>~/.pi</code> is never changed, and copies your <code>models.json</code> across.</p>
 <p>One limit: the source calls that bridge best effort until it is confirmed against live keys. If its status events miss, the app falls back to nudging the agent so its inbox still gets read.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Pi agent free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Pi is MIT licensed and pi.dev lists no price for it. You pay whichever model provider you connect with `/login` or an API key, or nothing extra if you point it at a local model through Ollama.</p></details>
           <details><summary>Does Pi agent support MCP?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Built in MCP support, with OAuth sign in and `pi mcp add`, `list` and `login`, first shipped in 0.99.0 on 29 Sep 2026, and Earendil&#39;s 1.0 launch post lists it as native MCP support through Codemode. The 1.0 notes harden the OAuth flow.</p></details>
@@ -433,27 +433,27 @@ SHA256SUMS
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -565,7 +565,7 @@ SHA256SUMS
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

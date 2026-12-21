@@ -243,7 +243,7 @@
 <p>This page is on the blog of <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New here? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-google-anneal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-google-anneal" tabindex="-1">What is Google Anneal? <a class="anchor" href="#what-is-google-anneal" aria-hidden="true">#</a></h2>
 <p>It is a formal verifier for Rust, published by Google at <a href="https://github.com/google/anneal">github.com/google/anneal</a>, whose description reads “Formal verification for Rust programs in Lean 4”. The <a href="https://github.com/google/anneal/blob/main/README.md">README</a> states the aim: “As the Rust aphorism goes, if it compiles, it works. Anneal is built to extend this aphorism beyond safe Rust (to unsafe Rust) and beyond memory safety (to other safety or correctness properties).”</p>
 <p>The README lists three ingredients: your program, your specification of what it should do, and your proof that the program meets it. Anneal checks them against each other and writes a receipt.</p>
@@ -252,14 +252,14 @@
 
         </section>
         <section class="sec" aria-labelledby="what-problem-does-anneal-solve">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-problem-does-anneal-solve" tabindex="-1">What problem does Anneal solve? <a class="anchor" href="#what-problem-does-anneal-solve" aria-hidden="true">#</a></h2>
 <p>It targets <code>unsafe</code> Rust, where the compiler’s memory safety promise stops. The README explains that safe Rust is memory safe because the type system encodes the rules, but “The same is not true of unsafe Rust code.”</p>
 <p>Its example is <code>usize::unchecked_div_exact</code>, which is undefined behaviour when the divisor is zero or the division leaves a remainder. The type system cannot express that rule, so <code>1usize.unchecked_div_exact(0)</code> compiles and triggers undefined behaviour at runtime. Anneal’s goal, in the README’s words, is to make such contracts “machine-checked just like types already are”. Its command is <code>cargo anneal verify</code>, the counterpart to <code>cargo check</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-does-anneal-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-anneal-work" tabindex="-1">How does Anneal work? <a class="anchor" href="#how-does-anneal-work" aria-hidden="true">#</a></h2>
 <p>It separates finding a proof from checking it. Every obligation is stated in Lean 4, whose small kernel checks proof terms. The README says untrusted tactics and proof scripts “do the heavy lifting”, while isolation means a buggy proof “can make verification fail, but cannot smuggle a false theorem past the kernel”.</p>
 <p>The code you must trust sits in a small Trusted Computing Base, or TCB, under <code>trusted/</code>. It has four parts: capture of the compiler’s MIR (its mid level intermediate representation), boundary and specification auditing, orchestration and receipt integrity, and a mechanized semantics for Rust MIR.</p>
@@ -275,7 +275,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -284,7 +284,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-do-you-need-to-run-anneal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-do-you-need-to-run-anneal" tabindex="-1">What do you need to run Anneal? <a class="anchor" href="#what-do-you-need-to-run-anneal" aria-hidden="true">#</a></h2>
 <p>A 64 bit x86 Linux machine with glibc, Rust with Cargo, and Anneal’s pinned toolchain. The alpha guide says it “checks selected Rust functions or scalar crates on x86-64 Linux with glibc, such as Ubuntu 24.04”.</p>
 <div class="table-scroll">
@@ -339,7 +339,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-mature-is-google-anneal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-mature-is-google-anneal" tabindex="-1">How mature is Google Anneal? <a class="anchor" href="#how-mature-is-google-anneal" aria-hidden="true">#</a></h2>
 <p>Very early. The alpha guide calls it “an experimental verifier under active development” that has not yet completed an independent audit of its TCB, and says: “Do not rely on alpha runs as a production security or soundness guarantee, and expect frequent breaking changes.” It tracks maturity from Stage 0 to Stage 1 to Stage 2, and the alpha is Stage 0.</p>
 <p>Today it verifies “only a small, pointer-free scalar subset of Rust”, called Profile v1: integers, bools, chars and fieldless enums, but not references, raw pointers, slices, arrays or structs. An experimental Profile v2 adds borrowed slices, arrays and raw pointers. Anything outside the profile gets “an explicit fail-closed refusal” rather than a guess. The guide’s realistic example checks an endianness conversion in Starnix’s <code>ebpf_core</code>.</p>
@@ -348,7 +348,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-try-google-anneal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-you-try-google-anneal" tabindex="-1">How do you try Google Anneal? <a class="anchor" href="#how-do-you-try-google-anneal" aria-hidden="true">#</a></h2>
 <p>Install a published prerelease with Cargo, then fetch the pinned toolchain. The <a href="https://anneal.rs">project site</a> and the alpha guide give:</p>
 <pre class="language-sh"><code class="language-sh"><span class="token function">cargo</span> <span class="token function">install</span> <span class="token parameter variable">--locked</span> cargo-anneal@<span class="token operator">&lt;</span>version<span class="token operator">></span>
@@ -358,14 +358,14 @@
 
         </section>
         <section class="sec" aria-labelledby="where-do-ai-coding-agents-fit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="where-do-ai-coding-agents-fit" tabindex="-1">Where do AI coding agents fit? <a class="anchor" href="#where-do-ai-coding-agents-fit" aria-hidden="true">#</a></h2>
 <p>The README has an “Agent skills” section. <code>cargo anneal skill</code> prints the bundled <code>SKILL.md</code> for <code>cargo-anneal</code>, and the GitHub CLI’s <code>gh skill install</code> can add it to a project, with an example for Codex. Companion skills cover spec authoring, proof scaling and boundary audits. The README also describes “a continuous agent-driven red teaming harness” that mutates trusted code to make sure broken code fails closed.</p>
 <p>Our view: this is a pattern we think matters. An agent can draft a specification and grind through a proof, and a small kernel decides whether it holds, so a person reviews the specification and the audit log rather than every line. For a Rust project of a different kind, see <a href="/blog/what-is-zeroclaw/">What Is ZeroClaw? The Single Binary Agent Runtime in Rust, Explained</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Google Anneal?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anneal is a formal verifier for Rust published by Google on GitHub. You give it your program, a specification of what the program should do and a proof, written in Lean 4, that the program meets it. Anneal checks them against each other and writes a receipt of what is proven, what is assumed and what isn&#39;t correct. Checked 9 Dec 2026.</p></details>
           <details><summary>Is Google Anneal ready for production use?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Its alpha guide, read 9 Dec 2026, calls it an experimental verifier that has not yet completed an independent audit of its trusted code, and says: &quot;Do not rely on alpha runs as a production security or soundness guarantee, and expect frequent breaking changes.&quot;</p></details>
@@ -374,7 +374,7 @@
           <details><summary>What licence is Google Anneal under?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The README says Anneal is distributed under BSD-2-Clause OR Apache-2.0 OR MIT, at your option, and that contributions fall under Google&#39;s Contributor License Agreement. Checked 9 Dec 2026.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://github.com/google/anneal">google/anneal on GitHub</a>, read 9 Dec 2026</li>
@@ -396,27 +396,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -528,7 +528,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

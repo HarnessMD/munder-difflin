@@ -245,7 +245,7 @@
 <p>Want several agents side by side rather than one agent on many models? <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. More explainers sit in our <a href="/blog/topics/concepts/">Concepts hub</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-claude-code-router">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-claude-code-router" tabindex="-1">What is Claude Code Router? <a class="anchor" href="#what-is-claude-code-router" aria-hidden="true">#</a></h2>
 <p>It is a local model gateway and control plane for coding agents, in the words of its <a href="https://github.com/musistudio/claude-code-router">README</a>. The README says it gives agents “one stable local endpoint” while you manage providers, models, accounts, routing rules and tools in one place. In effect, it is a switchboard operator for API calls.</p>
 <p>GitHub shows the repo was created in February 2025, and on 14 Oct 2026 its description read “One local control plane for every AI agent”. The README lists Claude Code, Claude Design, Codex, Grok CLI, Kimi CLI, Kilo Code, OpenCode, Pi, ZCode and WorkBuddy as supported agents. GitHub showed v3.1.3, released 9 Oct 2026, under the MIT licence, with more than 37,000 stars.</p>
@@ -253,7 +253,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-claude-code-router-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-does-claude-code-router-work" tabindex="-1">How does Claude Code Router work? <a class="anchor" href="#how-does-claude-code-router-work" aria-hidden="true">#</a></h2>
 <p>Claude Code sends its requests to CCR on your machine, and CCR forwards each one to the provider, model and account you set up. The README’s diagram shows the agents on top, “Claude Code Router :3456” in the middle with profiles, routing, credentials, tools and logs, and the selected provider, model and account below.</p>
 <p>Routing rules can match on request headers and bodies, use prefixes, rewrite requests, retry and fall back to models in a set order, per the README. The README also lists credential pools and key rotation to keep requests running, and logs that show the resolved provider, model, latency, tokens and estimated cost.</p>
@@ -261,7 +261,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-claude-code-router">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-install-claude-code-router" tabindex="-1">How do you install Claude Code Router? <a class="anchor" href="#how-do-you-install-claude-code-router" aria-hidden="true">#</a></h2>
 <p>Download the desktop app for macOS, Windows or Linux, or install the npm CLI, which needs <code>Node.js</code> 22 or newer. The README’s desktop steps:</p>
 <ol>
@@ -283,7 +283,7 @@ ccr ui</code></pre>
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -292,7 +292,7 @@ ccr ui</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="which-models-and-providers-can-it-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-models-and-providers-can-it-use" tabindex="-1">Which models and providers can it use? <a class="anchor" href="#which-models-and-providers-can-it-use" aria-hidden="true">#</a></h2>
 <p>Custom compatible providers, in the README’s words, plus a list of named presets. These rows are our selection from the README, read 14 Oct 2026:</p>
 <div class="table-scroll">
@@ -328,7 +328,7 @@ ccr ui</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-trade-offs">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-are-the-trade-offs" tabindex="-1">What are the trade offs? <a class="anchor" href="#what-are-the-trade-offs" aria-hidden="true">#</a></h2>
 <p>You leave Anthropic’s support behind, and some Claude Code features may not make the trip. Anthropic’s <a href="https://code.claude.com/docs/en/llm-gateway">LLM gateway docs</a> say Anthropic “doesn’t endorse, maintain, or audit third-party gateway products, and doesn’t support routing Claude Code to non-Claude models through any gateway.”</p>
 <p>Anthropic’s gateway docs add that Claude Code gains capabilities with each release, and “a gateway that doesn’t forward them breaks the corresponding features”, so the gateway has to keep up. Gateways that also serve your own apps have one more change to handle: the Anthropic SDKs released on 21 Oct 2026 send the API key as <code>Authorization: Bearer</code>, as our <a href="/blog/claude-api-version-2026-10-21/">Claude API 2026-10-21 guide</a> explains. On billing, the gateway docs say that while a gateway credential is active, requests carry it in place of your <a href="http://claude.ai">claude.ai</a> login, the subscription’s usage limits don’t apply, and the traffic is billed per token to whoever owns the credential.</p>
@@ -337,21 +337,21 @@ ccr ui</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-other-options">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-are-the-other-options" tabindex="-1">What are the other options? <a class="anchor" href="#what-are-the-other-options" aria-hidden="true">#</a></h2>
 <p>Another gateway, Anthropic’s own gateway, a local model, or a different agent. <a href="https://github.com/diegosouzapw/OmniRoute">OmniRoute</a> is another MIT licensed gateway, and its GitHub description said on 14 Oct 2026 that it works with Claude Code, Codex, Cursor, OpenCode, Cline and Copilot.</p>
 <p>If you want a gateway for Claude models with budgets and audit logs, Anthropic’s docs point to Claude apps gateway, its self-hosted gateway with SSO sign-in. For local models, our Ollama guide covers <code>ollama launch claude</code>. For an agent built around many models from the start, see <a href="/blog/claude-code-alternatives/">Claude Code alternatives</a>. To see which models people route to most, read <a href="/blog/openrouter-state-of-ai-2026/">OpenRouter State of AI 2026: Key Numbers and Top Models</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-you-use-it-with-munder-difflin">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-you-use-it-with-munder-difflin" tabindex="-1">Can you use it with Munder Difflin? <a class="anchor" href="#can-you-use-it-with-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Munder Difflin runs Claude Code as you have it set up on your machine. Setup is in <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-router/motion.css"><script defer src="/blog/assets/media/claude-code-router/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Claude Code Router free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The software is open source: GitHub listed it under the MIT licence on 14 Oct 2026. The models behind it are a separate matter: you add each provider with your own API key, and Anthropic&#39;s gateway docs say that while a gateway credential or apiKeyHelper is active, gateway traffic is billed per token to whoever owns the credential the gateway forwards.</p></details>
           <details><summary>Does Anthropic support Claude Code Router?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s LLM gateway docs said on 14 Oct 2026 that Anthropic doesn&#39;t endorse, maintain, or audit third-party gateway products, and doesn&#39;t support routing Claude Code to non-Claude models through any gateway.</p></details>
@@ -368,27 +368,27 @@ ccr ui</code></pre>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/opencode-2-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-18">18 Dec 2026</time></p>
-    <h3><a href="/blog/opencode-2-6/">OpenCode 2.6: should you upgrade now, and what breaks?</a></h3>
-    <p>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gemini-titanium/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/do-agent-swarms-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-17">17 Dec 2026</time></p>
-    <h3><a href="/blog/gemini-titanium/">Gemini Titanium: Who Gets Access, What It Costs, What It Is Not</a></h3>
-    <p>Gemini Titanium is Google&#39;s cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google&#39;s claims and the limits, 17 Dec 2026.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/do-agent-swarms-work/">Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</a></h3>
+    <p>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-21">21 Dec 2026</time></p>
+    <h3><a href="/blog/gpt-ada-vs-gpt-6-3-astra/">GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</a></h3>
+    <p>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</p>
   </div>
 </div>
 
@@ -500,7 +500,7 @@ ccr ui</code></pre>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>
