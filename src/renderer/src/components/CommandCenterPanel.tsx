@@ -57,8 +57,10 @@ interface GHIssue {
 
 /** Canonical tab order. Not every entry is always shown — see `visibleTabs`. */
 const TABS: { key: CCTab; labelKey: string; icon: Parameters<typeof Icon>[0]['name'] }[] = [
-  // Chat first: it is how a person talks to the boss. The terminal is the side door.
+  // Chat first: it is how a person talks to the boss. The terminal, the same
+  // conversation raw, sits right beside it.
   { key: 'chat', labelKey: 'commandCenter.tabs.chat', icon: 'chat' },
+  { key: 'terminal', labelKey: 'commandCenter.tabs.terminal', icon: 'terminal' },
   { key: 'floor', labelKey: 'commandCenter.tabs.floor', icon: 'mcp' },
   { key: 'tasks', labelKey: 'commandCenter.tabs.tasks', icon: 'check' },
   { key: 'human', labelKey: 'commandCenter.tabs.human', icon: 'bell' },
@@ -68,8 +70,7 @@ const TABS: { key: CCTab; labelKey: string; icon: Parameters<typeof Icon>[0]['na
   { key: 'graph', labelKey: 'commandCenter.tabs.graph', icon: 'web' },
   { key: 'activity', labelKey: 'commandCenter.tabs.activity', icon: 'bell' },
   { key: 'skills', labelKey: 'commandCenter.tabs.skills', icon: 'sparkle' },
-  { key: 'workers', labelKey: 'commandCenter.tabs.workers', icon: 'gear' },
-  { key: 'terminal', labelKey: 'commandCenter.tabs.terminal', icon: 'terminal' }
+  { key: 'workers', labelKey: 'commandCenter.tabs.workers', icon: 'gear' }
 ];
 
 /** @param fullscreen this instance IS the fullscreen overlay, so it owns the pty

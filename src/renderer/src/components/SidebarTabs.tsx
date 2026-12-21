@@ -5,16 +5,16 @@ import { Icon, type IconName } from './Icon';
 
 // v0.3.4: the files tab is gone — the per-agent IDE button (header) opens the
 // full Monaco editor + file tree, which superseded the read-only browser.
-// Chat first: it is how a person talks to the agent. The terminal is last, a
-// side door for whoever wants the raw session.
+// Chat first: it is how a person talks to the agent. The terminal sits right
+// beside it: the same conversation, raw, for whoever wants it.
 const TABS: { key: SidebarTab; labelKey: string; icon: IconName; iconOnly?: boolean }[] = [
   { key: 'chat',     labelKey: 'sidebar.chat',     icon: 'chat' },
-  { key: 'messages', labelKey: 'sidebar.messages', icon: 'bell' },
-  { key: 'git',      labelKey: 'sidebar.git',      icon: 'code' },
-  { key: 'traces',   labelKey: 'sidebar.traces',   icon: 'web' },
   // Its icon alone: five worded tabs do not fit the panel, and this is the one
   // a person who wants it already knows by sight. The name is its tooltip.
-  { key: 'terminal', labelKey: 'sidebar.terminal', icon: 'terminal', iconOnly: true }
+  { key: 'terminal', labelKey: 'sidebar.terminal', icon: 'terminal', iconOnly: true },
+  { key: 'messages', labelKey: 'sidebar.messages', icon: 'bell' },
+  { key: 'git',      labelKey: 'sidebar.git',      icon: 'code' },
+  { key: 'traces',   labelKey: 'sidebar.traces',   icon: 'web' }
 ];
 
 export interface SidebarTabsProps {
