@@ -48,6 +48,7 @@ import type * as IntegrationsModule from '../main/integrations';
 import { githubStartEnv, githubToken } from '../shared/githubToken';
 import type { AgentProvider } from '../shared/agentProvider';
 import type { CliMissingState } from '../shared/cliMissing';
+import { withResumeIntro } from '../shared/resumeIntro';
 
 /** One live agent run, as main keeps it (the spawn path writes it). */
 export interface AgentRun<O extends PtyOwner> {
@@ -646,7 +647,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           resumeNotFound = true;
         } else {
           const args = opts.args ?? [];
-          if (!args.includes(rf)) { args.push(rf, sid); opts.args = args; didResume = true; resumedSession = sid; }
+          if (!args.includes(rf)) { opts.args = [...withResumeIntro(args), rf, sid]; didResume = true; resumedSession = sid; }
         }
       } else if (sid && rsub) {
         // Subcommand form (Codex): `codex resume [OPTIONS] [SESSION_ID]` — the
@@ -672,7 +673,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           // prompt flag), so the id must come BEFORE it — appending the id last made
           // codex read the prompt as SESSION_ID ("No saved session found with ID
           // You are \"Dev2\"…") and the id as the prompt.
-          if (args[0] !== rsub) { opts.args = [rsub, sid, ...args]; didResume = true; resumedSession = sid; }
+          if (args[0] !== rsub) { opts.args = [rsub, sid, ...withResumeIntro(args)]; didResume = true; resumedSession = sid; }
           console.log('[resume] codex resume', sid, 'in', ownerHome);
         }
       }
