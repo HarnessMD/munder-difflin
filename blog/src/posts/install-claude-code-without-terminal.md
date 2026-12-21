@@ -60,11 +60,11 @@ An engine is the AI tool an agent runs on. The same guide can install any of the
 |---|---|
 | Claude Code | Paid Claude plan, Pro or above |
 | Codex | ChatGPT plan or OpenAI API key |
-| Antigravity | Google sign-in, free |
+| Antigravity | Google sign in, free |
 
 If your operating system is too old for the engine, the app asks you to pick another one.
 
-## What if sign-in stalls?
+## What if signing in stalls?
 
 **If the browser shows a code, paste it into the box in the app.** You can also switch engines or choose **Start anyway** on any screen.
 

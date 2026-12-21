@@ -40,12 +40,28 @@
     <summary>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</summary>
   </entry>
   <entry>
+    <title>GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/" />
+    <id>https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</title>
     <link href="https://munderdiffl.in/blog/how-to-build-an-agent-swarm/" />
     <id>https://munderdiffl.in/blog/how-to-build-an-agent-swarm/</id>
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
+  </entry>
+  <entry>
+    <title>How to Get GPT-Ada Access: Voyager Form, Foundry and Price</title>
+    <link href="https://munderdiffl.in/blog/how-to-get-gpt-ada-access/" />
+    <id>https://munderdiffl.in/blog/how-to-get-gpt-ada-access/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada is invite only and not in ChatGPT. How the Voyager form and the Microsoft Foundry preview work, and what to use today. Checked 21 Dec 2026.</summary>
   </entry>
   <entry>
     <title>How to &quot;Mega Swarm&quot; like XQC?</title>
@@ -102,6 +118,22 @@
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>xQc&#39;s AI game streams ran into thousands of dollars of tokens. Here is how much he has spent, why swarms burn tokens, and how to build the same way for less.</summary>
+  </entry>
+  <entry>
+    <title>What Is GPT-Ada? OpenAI&#39;s Invite Only Model, Explained (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/what-is-gpt-ada/" />
+    <id>https://munderdiffl.in/blog/what-is-gpt-ada/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>GPT-Ada is OpenAI&#39;s invite only model, announced 21 Dec 2026 for approved Voyager partners. What it can do, who gets it and what is still unknown.</summary>
+  </entry>
+  <entry>
+    <title>What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In</title>
+    <link href="https://munderdiffl.in/blog/what-is-openai-voyager/" />
+    <id>https://munderdiffl.in/blog/what-is-openai-voyager/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI Voyager gives selected companies and research groups models the public cannot use, starting with GPT-Ada. Partners and access, checked 21 Dec 2026.</summary>
   </entry>
   <entry>
     <title>Who Is xQc? The Streamer Building Games With AI Agent Swarms</title>
@@ -454,37 +486,5 @@
     <published>2026-12-13T00:00:00.000Z</published>
     <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
     <summary>On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI&#39;s Extended Riemann Hypothesis Proof Passes Lean Checks</title>
-    <link href="https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/" />
-    <id>https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Two outside checks say OpenAI&#39;s Lean proof of the extended Riemann hypothesis compiles with three standard axioms. What that means and what is still open.</summary>
-  </entry>
-  <entry>
-    <title>Do 10x work with your current AI subscriptions.</title>
-    <link href="https://munderdiffl.in/blog/10x/" />
-    <id>https://munderdiffl.in/blog/10x/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
-  </entry>
-  <entry>
-    <title>Crush 1.0: Real Terminals, New Compaction and Upgrade Notes</title>
-    <link href="https://munderdiffl.in/blog/crush-1-0/" />
-    <id>https://munderdiffl.in/blog/crush-1-0/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini Transcribe 1: Google&#39;s New Speech to Text Model (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-transcribe-1/" />
-    <id>https://munderdiffl.in/blog/gemini-transcribe-1/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
   </entry>
 </feed>
