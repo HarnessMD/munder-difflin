@@ -32,6 +32,14 @@
     <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
   </entry>
   <entry>
+    <title>How to &quot;Mega Swarm&quot; like XQC?</title>
+    <link href="https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/" />
+    <id>https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Every way to mega swarm like xQc: Munder Difflin, Claude Code and Codex subagents, agent teams, Git worktrees and the big agent SDKs. Checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</title>
     <link href="https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/" />
     <id>https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
-  </entry>
-  <entry>
-    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
-    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
-    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
   </entry>
 </feed>
