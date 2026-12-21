@@ -93,16 +93,17 @@ A temp is a short lived agent started for one job. Temps are now kept to your pr
 A lot of smaller work, most of it fixes.
 
 * **Claude Code plans in Messages.** When Claude Code opens a plan in its sidebar, it shows in Messages as a card with Start, Comment and Close. Its sub agents and background shells are a chip in the agent's header that opens a list.
-* **A lighter app.** As of Dec 2026, the main window loads 28.5% less code at start, and the app writes to disk far less when idle.
-* **Windows.** The app and its installers are signed by HarnessMD Inc. An update installs without the installer's pages, and one that cannot finish says why and offers Check again.
-* **Linux.** If the AppImage crashes before it is ready, it tries to start once more.
-* **Two new languages.** Traditional Chinese (Taiwan) started from a translation by HsienW, and European Portuguese from one by Fairydx. That makes 13 languages.
+* **Pro is lighter.** As of Dec 2026, the main window loads 28.5% less code at start, and the app writes to disk far less when idle.
 * **The queue.** A queued message goes in while an engine runs something in the background, and one unconfirmed send no longer holds the rest.
 * **Pickers.** A model picked in the message box is the model everywhere. An effort pick is set, or says why not, within two minutes.
 * **Temps close.** A temp is closed when its job ends, also after a restart, and every agent the floor shows is in the sidebar, so you can archive it.
 * **Dictation.** It works the same from the mic button, the Stapler and holding Option, and follows the one engine you pick in Settings.
 * **Folder trust.** A folder trust prompt no longer stalls an agent. Any prompt that still appears shows in Messages with its choices as buttons.
 * **New models.** Gemini 4 Carbon (Ultra plan only) and Gemini 4 Neon for Antigravity agents.
+* **Windows updates.** An update installs without the installer's pages, and one that cannot finish says why and offers Check again.
+* **Linux.** If the AppImage crashes before it is ready, it tries to start once more.
+
+Also new: the Windows app and its installers are signed by HarnessMD Inc., and Traditional Chinese (Taiwan) and European Portuguese bring the app to 13 languages. Traditional Chinese started from a translation by HsienW, and European Portuguese from one by Fairydx.
 
 ## How do I get 0.6.4?
 
