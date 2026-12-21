@@ -241,7 +241,7 @@
 <p>New to the project? Our <a href="/blog/llama-cpp-1-0/">llama.cpp 1.0 explainer</a> covers its version rules, and the <a href="/blog/topics/guides/">Guides hub</a> has more setups. Before you load a GGUF file from an account you do not know, read <a href="/blog/check-gguf-model-before-you-run-it/">how to check a GGUF model before you run it</a>.</p>
 
         <section class="sec" aria-labelledby="what-are-the-ways-to-run-llamacpp-on-amd">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-are-the-ways-to-run-llamacpp-on-amd" tabindex="-1">What are the ways to run llama.cpp on AMD? <a class="anchor" href="#what-are-the-ways-to-run-llamacpp-on-amd" aria-hidden="true">#</a></h2>
 <p>There are two routes: a prebuilt binary or a build from source, each with a Vulkan or a HIP backend. The build docs also describe a third, experimental HRX backend. As read on 1 Dec 2026:</p>
 <div class="table-scroll">
@@ -285,14 +285,14 @@
 
         </section>
         <section class="sec" aria-labelledby="where-do-you-get-a-prebuilt-amd-binary">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="where-do-you-get-a-prebuilt-amd-binary" tabindex="-1">Where do you get a prebuilt AMD binary? <a class="anchor" href="#where-do-you-get-a-prebuilt-amd-binary" aria-hidden="true">#</a></h2>
 <p>From build b12774, which the <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0">v1.1.0 release</a> of 26 Nov 2026 names as its “Nightly build”. The v1.1.0 page itself lists one asset, <code>nightly-tag.txt</code>. Build b12774, published 26 Nov 2026, lists “Windows x64 (Vulkan)”, “Ubuntu x64 (Vulkan)”, “Windows x64 (ROCm 10.0)” and “Ubuntu x64 (ROCm 10.0)”, with the file names in the table above.</p>
 <p>To see a list of available devices, the docs give the <code>--list-devices</code> option, and <code>--device</code> to pick which to use.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-build-llamacpp-with-rocm">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-build-llamacpp-with-rocm" tabindex="-1">How do you build llama.cpp with ROCm? <a class="anchor" href="#how-do-you-build-llamacpp-with-rocm" aria-hidden="true">#</a></h2>
 <p>Install ROCm, then run CMake with <code>-DGGML_HIP=ON</code> and your GPU’s target. The build docs print this for Linux, “assuming a gfx1030-compatible AMD GPU”:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token assign-left variable">HIPCXX</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>hipconfig <span class="token parameter variable">-l</span><span class="token variable">)</span></span>/clang"</span> <span class="token assign-left variable">HIP_PATH</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>hipconfig <span class="token parameter variable">-R</span><span class="token variable">)</span></span>"</span> <span class="token punctuation">\</span>
@@ -322,14 +322,14 @@ cmake <span class="token parameter variable">--build</span> build</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="what-if-rocm-does-not-support-your-gpu">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-if-rocm-does-not-support-your-gpu" tabindex="-1">What if ROCm does not support your GPU? <a class="anchor" href="#what-if-rocm-does-not-support-your-gpu" aria-hidden="true">#</a></h2>
 <p>The build docs offer <code>HSA_OVERRIDE_GFX_VERSION</code>, set to a similar GPU, and note it is not supported on Windows. Their examples: “10.3.0 on RDNA2 (e.g. gfx1030, gfx1031, or gfx1035) or 11.0.0 on RDNA3”. <code>HIP_VISIBLE_DEVICES</code> picks which GPUs are used.</p>
 <p>Check AMD’s list first. The <a href="https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html">ROCm 10.2.0 compatibility matrix</a>, dated 26 Aug 2026 and read 1 Dec 2026, “Applies to Linux and Windows” and lists Radeon GPUs such as the AMD Radeon RX 9070 XT (gfx1201), AMD Radeon RX 7900 XTX (gfx1100) and AMD Radeon RX 7600 (gfx1102). Our view: if your card is missing there, try Vulkan, since the Vulkan steps in the docs do not ask for ROCm.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-build-llamacpp-with-vulkan">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-build-llamacpp-with-vulkan" tabindex="-1">How do you build llama.cpp with Vulkan? <a class="anchor" href="#how-do-you-build-llamacpp-with-vulkan" aria-hidden="true">#</a></h2>
 <p>Install the Vulkan SDK or your distro’s packages, check <code>vulkaninfo</code>, then build with <code>-DGGML_VULKAN=1</code> on Linux. On Debian / Ubuntu the docs give:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> libvulkan-dev glslc spirv-headers
@@ -344,21 +344,21 @@ cmake <span class="token parameter variable">--build</span> build <span class="t
 
         </section>
         <section class="sec" aria-labelledby="what-was-the-amd-llamacpp-story-on-hacker-news">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-was-the-amd-llamacpp-story-on-hacker-news" tabindex="-1">What was the AMD llama.cpp story on Hacker News? <a class="anchor" href="#what-was-the-amd-llamacpp-story-on-hacker-news" aria-hidden="true">#</a></h2>
 <p>It was a post titled “AMD-specific fork of llama.cpp”, submitted to <a href="https://news.ycombinator.com/item?id=50657265">Hacker News</a> on 26 Nov 2026. The <a href="https://devnull.land/amd-specific-llama-cpp">post on devnull.land</a>, dated the same day, says: “I recommend using llama-cpp-rdna-boosts if you have an AMD graphics card.”</p>
 <p>The post calls llama-cpp-rdna-boosts “a minimal set of changes that you apply against a pinned commit of llama.cpp” and “in essence a fork”. Its author writes that the fork “increased my token generation from 35 to 55 tokens/second, and my prefill from 700 to 1300 tokens per second. YMMV.” The setup was “an AMD R9700”. These are the author’s own figures for llama-cpp-rdna-boosts, from the 26 Nov 2026 post, not figures for llama.cpp itself.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-an-agent-team-use-your-local-model">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-an-agent-team-use-your-local-model" tabindex="-1">Can an agent team use your local model? <a class="anchor" href="#can-an-agent-team-use-your-local-model" aria-hidden="true">#</a></h2>
 <p>It can, when the agent app accepts your local engine. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 1 Dec 2026, says: “API keys and local models (Ollama, LM Studio, vLLM) go in Settings → Agents &amp; Models.” It does not name llama.cpp. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through setup.</p>
 <link rel="stylesheet" href="/blog/assets/media/llama-cpp-amd-gpu/motion.css"><script defer src="/blog/assets/media/llama-cpp-amd-gpu/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does llama.cpp work on AMD GPUs?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Its build docs, read 1 Dec 2026, give a HIP backend, which &quot;provides GPU acceleration on HIP-supported AMD GPUs&quot; and needs ROCm, and a Vulkan backend. Build b12774 of 26 Nov 2026 ships prebuilt Vulkan and ROCm 10.0 binaries for Windows x64 and Ubuntu x64.</p></details>
           <details><summary>What is the llama.cpp ROCm build flag?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>`-DGGML_HIP=ON`, with `GPU_TARGETS` set to your GPU&#39;s target, for example `-DGPU_TARGETS=gfx1100`. The build docs say `GPU_TARGETS` is optional, and omitting it builds for all GPUs in the current system.</p></details>

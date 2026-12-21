@@ -248,7 +248,7 @@
         <p>To edit video with Claude Code using an FFmpeg skill, install FFmpeg, run <code>npx ffmpeg-skill</code> (add <code>--codex</code> for Codex), then ask for the edit in plain words. <a href="https://github.com/kajisho5/ffmpeg-skill">ffmpeg-skill</a> gives the agent 41 tools that cut, caption, reframe and fix loudness on your own files, then check the result. Checked 1 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-an-ffmpeg-skill">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-an-ffmpeg-skill" tabindex="-1">What is an FFmpeg skill? <a class="anchor" href="#what-is-an-ffmpeg-skill" aria-hidden="true">#</a></h2>
 <p>An FFmpeg skill is a folder of instructions and scripts that teaches a coding agent to edit video through FFmpeg. The ffmpeg-skill README, read 1 Dec 2026, calls it an Agent Skill “for Claude Code, Cursor, Codex and any agent that reads <code>SKILL.md</code>”. It gives the agent a fixed workflow: probe, edit losslessly where possible, check, verify.</p>
 <p>Anthropic’s <a href="https://code.claude.com/docs/en/skills">skills docs</a> put personal skills in <code>~/.claude/skills/</code> and say they “are available across all your projects”. OpenAI’s <a href="https://learn.chatgpt.com/docs/build-skills">Codex docs</a> list <code>$HOME/.agents/skills</code> for skills “that apply to any repository the user may work in”. Our <a href="/blog/claude-code-skills/">Claude Code skills guide</a> explains the format.</p>
@@ -288,7 +288,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-do-you-need-before-you-start">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-do-you-need-before-you-start" tabindex="-1">What do you need before you start? <a class="anchor" href="#what-do-you-need-before-you-start" aria-hidden="true">#</a></h2>
 <p>You need FFmpeg 6.1 or newer, Python 3.10 or newer, and Claude Code, Codex or Cursor. Node 16 or newer is only for the <code>npx</code> installer, per the README. Python 3.10 is deprecated since 4.38.0; 5.0.0 requires 3.11 or newer.</p>
 <p>FFmpeg comes from <a href="https://ffmpeg.org/download.html">ffmpeg.org</a> or a package manager. The README’s install table:</p>
@@ -320,7 +320,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex" tabindex="-1">How do you install the FFmpeg skill in Claude Code or Codex? <a class="anchor" href="#how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex" aria-hidden="true">#</a></h2>
 <p>Run one <code>npx</code> command. The README’s setup command installs the skill for every agent it finds, installs FFmpeg when <code>ffmpeg</code> does not run, and ends with a <code>doctor</code> check:</p>
 <pre class="language-bash"><code class="language-bash">npx ffmpeg-skill setup</code></pre>
@@ -354,7 +354,7 @@ codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</
 
         </section>
         <section class="sec" aria-labelledby="what-can-you-ask-it-to-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-can-you-ask-it-to-do" tabindex="-1">What can you ask it to do? <a class="anchor" href="#what-can-you-ask-it-to-do" aria-hidden="true">#</a></h2>
 <p>Ask in plain words. Here are three requests from the README’s <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/use-cases/README.md">use case pages</a>, word for word.</p>
 <p><strong>Cut the dead air.</strong> “This recording has long pauses and a few 'um’s. Take the dead air out, keep a little room around the speech, and drop the fillers. Show me where you cut before you render.” The README says the silence tool keeps 0.2 s of air on each side by default.</p>
@@ -368,34 +368,34 @@ codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</
 
         </section>
         <section class="sec" aria-labelledby="how-does-the-agent-check-its-own-edit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-does-the-agent-check-its-own-edit" tabindex="-1">How does the agent check its own edit? <a class="anchor" href="#how-does-the-agent-check-its-own-edit" aria-hidden="true">#</a></h2>
 <p>It measures the file it wrote. The README says the tools “probe the source and the written file, so the agent can check the actual duration, frame size and audio before reporting success.” When the picture changed, the agent inspects a PNG contact sheet from <code>look.py</code> with “the calling agent’s own vision, not a feature of this skill”, the README says.</p>
 <p>The README also states the limit: the checks cannot tell you whether the result looks or sounds right, and every writing tool lists what it did not measure under <code>unverified</code>. So the routine is: install the skill, ask in plain words, check the file.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-stays-on-your-computer">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-stays-on-your-computer" tabindex="-1">What stays on your computer? <a class="anchor" href="#what-stays-on-your-computer" aria-hidden="true">#</a></h2>
 <p>The editing does. FFmpeg runs on your machine, and <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, read 1 Dec 2026, says “the scripts and the MCP server open no network connection themselves”. The network is used elsewhere: <code>npx</code> and <code>setup</code> download the package and FFmpeg, and three of the speech engines <code>--transcribe</code> can run download their model weights the first time they run.</p>
 <p>It also refuses a URL as input or output, a playlist, a pipe or device as input, and an existing output without <code>--overwrite</code>. Our view: your agent still talks to its model provider, so a contact sheet it opens goes into that conversation.</p>
 
         </section>
         <section class="sec" aria-labelledby="is-there-another-open-source-option">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="is-there-another-open-source-option" tabindex="-1">Is there another open source option? <a class="anchor" href="#is-there-another-open-source-option" aria-hidden="true">#</a></h2>
 <p>Yes, for picking clips. <a href="https://github.com/zhouxiaoka/autoclip">AutoClip</a>, MIT licensed with 19,565 GitHub stars on 1 Dec 2026, calls itself “local-first AI clipping for podcasts, interviews, and gaming streams” with MCP for AI agents. ffmpeg-skill’s README says it “does not decide what to cut”. For game footage, see our <a href="/blog/gta-6-clipping-farm/">GTA 6 clipping farm guide</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-a-team-of-agents-run-the-whole-edit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="can-a-team-of-agents-run-the-whole-edit" tabindex="-1">Can a team of agents run the whole edit? <a class="anchor" href="#can-a-team-of-agents-run-the-whole-edit" aria-hidden="true">#</a></h2>
 <p>It can, if you split the job: one agent cuts, one captions and one checks the exports, each step on your own computer, and you approve what gets posted. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 1 Dec 2026, says each agent “runs the real CLI you already use, signed in with your own plan”, and under MCP servers and skills: “Add tools to an agent from the catalog or by hand.” The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through setup.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.css"><script defer src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is ffmpeg-skill?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An Agent Skill under the MIT licence that gives Claude Code, Cursor, Codex or any MCP client tools that edit video with your local FFmpeg. Its README on 1 Dec 2026 counts 41 tools and says it needs no cloud and no API keys.</p></details>
           <details><summary>How do I install the FFmpeg skill for Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run `npx ffmpeg-skill --codex`, which copies it to `~/.agents/skills/ffmpeg-skill`. The README also gives a plugin route: `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`.</p></details>

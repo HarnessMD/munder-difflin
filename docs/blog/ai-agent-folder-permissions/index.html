@@ -261,14 +261,14 @@
 <p>This page follows the 0.6.4 release notes, checked on 21 Dec 2026. It is one of the tutorials for <a href="/blog/munder-difflin-0-6-4/">Munder Difflin 0.6.4</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-a-temp">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-a-temp" tabindex="-1">What is a temp? <a class="anchor" href="#what-is-a-temp" aria-hidden="true">#</a></h2>
 <p>A temp is a short lived agent started for one job. It does the job, reports back and is closed.</p>
 <p>Your <a href="/blog/munder-difflin-orchestrator/">orchestrator</a> can start a temp for a one off job, and other agents can ask for one too. That is the part 0.6.4 puts limits on: where a temp an agent asked for may start, and on what.</p>
 
         </section>
         <section class="sec" aria-labelledby="where-can-a-temp-start">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="where-can-a-temp-start" tabindex="-1">Where can a temp start? <a class="anchor" href="#where-can-a-temp-start" aria-hidden="true">#</a></h2>
 <p>In three kinds of folder, all of them yours.</p>
 <figure class="mg" data-scene="map"><img src="/blog/assets/media/ai-agent-folder-permissions/map.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Where a temp may start. On the left, three mint folders marked Project folders, The agent's own folder and Shared folders, each with a check. On the right, three lilac folders marked The office's own folders, Your whole home folder and System folders, each behind a small barrier. A small yellow token marked temp slides to the mint side. A tap plays it again."><figcaption>Mint folders are open to temps. Lilac folders are refused every time.</figcaption></figure>
@@ -300,7 +300,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-happens-when-an-agent-asks-for-another-folder">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-happens-when-an-agent-asks-for-another-folder" tabindex="-1">What happens when an agent asks for another folder? <a class="anchor" href="#what-happens-when-an-agent-asks-for-another-folder" aria-hidden="true">#</a></h2>
 <p>The request waits in your Inbox until you approve or reject it. That temp does not start in the meantime. Other requests go on.</p>
 <figure class="mg" data-scene="wait"><img src="/blog/assets/media/ai-agent-folder-permissions/wait.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Another folder waits for your yes. A paper slip marked temp request slides to a desk tray marked Inbox and stops. Two buttons sit beside it, Approve and Reject. When Approve is pressed, the folder beside the tray turns mint with a tag reading project folder and the slip moves on. Pressing Reject sends the slip back. The buttons can be tapped."><figcaption>Try both buttons. Approve makes the folder a project folder. Reject starts nothing.</figcaption></figure>
@@ -333,7 +333,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-can-a-temp-request-choose">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-can-a-temp-request-choose" tabindex="-1">What can a temp request choose? <a class="anchor" href="#what-can-a-temp-request-choose" aria-hidden="true">#</a></h2>
 <p>Of the engine’s settings, a request chooses only three: the engine, the model and the effort.</p>
 <figure class="mg" data-scene="slip"><img src="/blog/assets/media/ai-agent-folder-permissions/slip.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line What a request may choose. A paper request slip lists five rows. Engine, Model and Effort each get a mint check in turn. The last two rows, Permissions and Sandbox, turn lilac with a small tag reading from your settings. A tap plays it again."><figcaption>A request picks the engine, model and effort. The rest comes from your settings.</figcaption></figure>
@@ -341,21 +341,21 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-refusal-say">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-a-refusal-say" tabindex="-1">What does a refusal say? <a class="anchor" href="#what-does-a-refusal-say" aria-hidden="true">#</a></h2>
 <p>It says why. A refused request starts nothing, and the agent that asked is told which rule stopped it and what is allowed.</p>
 <p>That matters for the agent as much as for you. An agent that knows the rule can ask again for a folder that is allowed, instead of trying the same thing twice.</p>
 
         </section>
         <section class="sec" aria-labelledby="does-this-change-how-i-start-temps">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="does-this-change-how-i-start-temps" tabindex="-1">Does this change how I start temps? <a class="anchor" href="#does-this-change-how-i-start-temps" aria-hidden="true">#</a></h2>
 <p>No. Temps in your own folders start as before, whether the request came from an agent, a saved agent file, Slack, a webhook or Office Connect.</p>
 <p>You will also see a new kind of line in your Inbox when an agent asks for a folder you never gave it.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-does-this-not-help">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="when-does-this-not-help" tabindex="-1">When does this not help? <a class="anchor" href="#when-does-this-not-help" aria-hidden="true">#</a></h2>
 <p>It does not help with what an engine does inside a folder you allowed. These limits cover where a temp starts and which engine it runs on.</p>
 <p>Three more limits:</p>
@@ -369,7 +369,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Which folders can a temp use in Munder Difflin 0.6.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Your project folders, an agent&#39;s own folder and the office&#39;s shared folders. A request for another folder on this computer waits in your Inbox until you approve or reject it, unless it is one that is always refused.</p></details>
           <details><summary>What happens when I approve a folder?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The folder becomes one of your project folders and the waiting temp starts. If two requests were waiting for the same folder, both start.</p></details>
@@ -402,11 +402,11 @@
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-vibe-code-like-xqc/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/how-to-mega-swarm-like-xqc/hero.png" width="1200" height="630" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-21">21 Dec 2026</time></p>
-    <h3><a href="/blog/how-to-vibe-code-like-xqc/">How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</a></h3>
-    <p>xQc builds games by talking to swarms of AI agents. Here is his setup, the habits worth copying, the ones to skip, and how to run it as a calm agent team.</p>
+    <h3><a href="/blog/how-to-mega-swarm-like-xqc/">How to &quot;Mega Swarm&quot; like XQC?</a></h3>
+    <p>Every way to mega swarm like xQc: Munder Difflin, Claude Code and Codex subagents, agent teams, Git worktrees and the big agent SDKs. Checked 21 Dec 2026.</p>
   </div>
 </div>
 

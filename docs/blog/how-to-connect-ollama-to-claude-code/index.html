@@ -246,14 +246,14 @@
 <p>If you are here because a Pro or Max plan keeps running dry rather than for privacy, <a href="/blog/claude-code-max-plan-tips/">getting more out of a Claude Code Max plan</a> may fix it without changing models.</p>
 
         <section class="sec" aria-labelledby="can-claude-code-use-ollama-models">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="can-claude-code-use-ollama-models" tabindex="-1">Can Claude Code use Ollama models? <a class="anchor" href="#can-claude-code-use-ollama-models" aria-hidden="true">#</a></h2>
 <p>Yes, because Ollama speaks the API Claude Code expects. Ollama 0.14.0, released in January 2026, added the Anthropic Messages endpoint, <code>/v1/messages</code>, and Ollama documents the setup on its <a href="https://docs.ollama.com/integrations/claude-code">Claude Code integration page</a>.</p>
 <p>Anthropic does not back it: its <a href="https://code.claude.com/docs/en/llm-gateway">LLM gateway docs</a> say it “doesn’t support routing Claude Code to non-Claude models through any gateway.”</p>
 
         </section>
         <section class="sec" aria-labelledby="what-does-ollama-launch-claude-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-ollama-launch-claude-do" tabindex="-1">What does ollama launch claude do? <a class="anchor" href="#what-does-ollama-launch-claude-do" aria-hidden="true">#</a></h2>
 <p>It does the wiring for you. Added in Ollama 0.15.0, it lets you pick a model, configures Claude Code and starts a session. Per Ollama’s release notes, 0.15.6 made it download missing models and 0.30.11 made it install Claude Code when absent.</p>
 <pre class="language-bash"><code class="language-bash">ollama launch claude                       <span class="token comment"># choose a model, then start</span>
@@ -262,7 +262,7 @@ ollama launch claude <span class="token parameter variable">--model</span> qwen3
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-connect-claude-code-to-ollama-by-hand">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-connect-claude-code-to-ollama-by-hand" tabindex="-1">How do you connect Claude Code to Ollama by hand? <a class="anchor" href="#how-do-you-connect-claude-code-to-ollama-by-hand" aria-hidden="true">#</a></h2>
 <p>Set three environment variables and name the model. This is the manual route from Ollama’s docs:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">ANTHROPIC_BASE_URL</span><span class="token operator">=</span>http://localhost:11434
@@ -290,7 +290,7 @@ claude <span class="token parameter variable">--model</span> qwen3-coder</code><
 
         </section>
         <section class="sec" aria-labelledby="what-happens-if-ollama-is-not-running">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-happens-if-ollama-is-not-running" tabindex="-1">What happens if Ollama is not running? <a class="anchor" href="#what-happens-if-ollama-is-not-running" aria-hidden="true">#</a></h2>
 <p>In our test, Claude Code retried for about three minutes, then failed with a connection error. We ran the manual command as a one shot <code>claude -p &quot;say hi&quot; --model qwen3-coder</code> on 14 Sep 2026, with Claude Code 2.1.270 and nothing listening on port 11434. Trimmed output:</p>
 <pre class="language-text"><code class="language-text">⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login [...]
@@ -300,7 +300,7 @@ API Error: Connection refused — a firewall or proxy may be blocking it (Connec
 
         </section>
         <section class="sec" aria-labelledby="which-ollama-model-works-best-with-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="which-ollama-model-works-best-with-claude-code" tabindex="-1">Which Ollama model works best with Claude Code? <a class="anchor" href="#which-ollama-model-works-best-with-claude-code" aria-hidden="true">#</a></h2>
 <p>A coding model with tool calling, served with at least 64K tokens of context. Ollama’s <a href="https://docs.ollama.com/api/anthropic-compatibility">Anthropic compatibility docs</a> recommend <code>qwen3-coder</code> and <code>gpt-oss:20b</code> for local use. On Ollama’s library pages on 14 Sep 2026, <code>qwen3-coder:30b</code> was a 19GB download with a 256K window (Ollama wants 24GB of VRAM for it) and <code>gpt-oss:20b</code> was 14GB with a 128K window. The <a href="/blog/run-munder-difflin-on-open-models/">open models guide</a> sizes other models to your memory.</p>
 <p>The context window is the trap. Ollama’s <a href="https://docs.ollama.com/context-length">context length page</a> sets the default from your VRAM: 4k tokens under 24 GiB, 32k from 24 to 48 GiB, 256k above that. Ollama says coding tools should get at least 64,000, so start the server with <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code> and check the <code>CONTEXT</code> column in <code>ollama ps</code>. Then set <code>CLAUDE_CODE_MAX_CONTEXT_TOKENS=64000</code>; Claude Code’s model docs say it then compacts at that window for an unrecognized tag.</p>
@@ -309,7 +309,7 @@ API Error: Connection refused — a firewall or proxy may be blocking it (Connec
 
         </section>
         <section class="sec" aria-labelledby="what-breaks-when-claude-code-runs-on-ollama">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-breaks-when-claude-code-runs-on-ollama" tabindex="-1">What breaks when Claude Code runs on Ollama? <a class="anchor" href="#what-breaks-when-claude-code-runs-on-ollama" aria-hidden="true">#</a></h2>
 <p>Mostly the features that assume Anthropic’s servers:</p>
 <ul>
@@ -323,7 +323,7 @@ API Error: Connection refused — a firewall or proxy may be blocking it (Connec
 
         </section>
         <section class="sec" aria-labelledby="why-is-ollama-launch-claude-not-working">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="why-is-ollama-launch-claude-not-working" tabindex="-1">Why is ollama launch claude not working? <a class="anchor" href="#why-is-ollama-launch-claude-not-working" aria-hidden="true">#</a></h2>
 <p>Most failures come down to four checks.</p>
 <ol>
@@ -335,7 +335,7 @@ API Error: Connection refused — a firewall or proxy may be blocking it (Connec
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Claude Code with Ollama free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>With a local model, yes. Ollama accepts the token without validating it, and while ANTHROPIC_AUTH_TOKEN is set Claude Code does not use your claude.ai subscription, so nothing in that session is billed by Anthropic. You pay in hardware and electricity instead.</p></details>
           <details><summary>Can I use Ollama cloud models with Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with an ollama.com account: run ollama signin first. Cloud tags such as kimi-k2.7-code:cloud and glm-5.1:cloud need no download and run at full context, but each model&#39;s library page lists a per token cost, and your prompts and code are processed on Ollama&#39;s servers.</p></details>

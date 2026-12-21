@@ -246,7 +246,7 @@
 <p>For a newer pair of models, compare <a href="/blog/mistral-5-nano-vs-flash/">Mistral 5 Nano and Flash on support replies</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-mistral-large-4">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-mistral-large-4" tabindex="-1">What is Mistral Large 4? <a class="anchor" href="#what-is-mistral-large-4" aria-hidden="true">#</a></h2>
 <p>Mistral Large 4 is Mistral’s largest model so far. The <a href="https://mistral.ai/news/mistral-large-4/">launch post</a> says the model is “unofficially ML4, very officially: le Chonk”. Yes, that is the vendor’s wording, not ours.</p>
 <p>The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">model card</a>, read 29 Oct 2026, describes a mixture of experts model that takes text and images and writes text, fluent in more than 160 languages. It unifies instruction following, reasoning, coding and agent work in one set of weights, with three reasoning efforts: low, medium and high, the default.</p>
@@ -254,7 +254,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-big-is-it-and-what-is-the-context-window">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-big-is-it-and-what-is-the-context-window" tabindex="-1">How big is it, and what is the context window? <a class="anchor" href="#how-big-is-it-and-what-is-the-context-window" aria-hidden="true">#</a></h2>
 <p>It has about 1 trillion parameters and a 1M token context window. The model card says “49 billion active parameters per token (52 billion including embeddings and output layers)”, from 128 routed experts with 4 active per token plus 1 shared expert. On 6 Oct 2026 Mistral’s model page listed 1.05T total and a 1.6B vision encoder.</p>
 <p>In plain words: the total sets how big the download is, and the active count sets how much work each token costs.</p>
@@ -262,7 +262,7 @@
 
         </section>
         <section class="sec" aria-labelledby="can-you-download-the-weights-and-what-is-the-licence">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="can-you-download-the-weights-and-what-is-the-licence" tabindex="-1">Can you download the weights, and what is the licence? <a class="anchor" href="#can-you-download-the-weights-and-what-is-the-licence" aria-hidden="true">#</a></h2>
 <p>Yes, since 29 October 2026. Mistral’s <a href="https://mistral.ai/news/mistral-large-4-oss/">release post</a> says to “download the open weights from Hugging Face and deploy on your own infrastructure with vLLM or SGLang”. GGUF files for llama.cpp followed the same day, and a quantized NVFP4 checkpoint targets Blackwell GPUs.</p>
 <p>The licence is the Mistral Ecosystem Open-Weight license, “a modified MIT license”. The post says the model “is free to use, modify, fine-tune, and commercialize”, with one condition: businesses that run a Model as a Service offering need a separate commercial licence from Mistral. The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE">licence text</a> is in the repo.</p>
@@ -285,7 +285,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-mistral-large-4-cost-on-the-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-mistral-large-4-cost-on-the-api" tabindex="-1">What does Mistral Large 4 cost on the API? <a class="anchor" href="#what-does-mistral-large-4-cost-on-the-api" aria-hidden="true">#</a></h2>
 <p>Input costs $0.70 per million tokens and output $2.10, in Mistral’s post of 29 Oct 2026. That is a little above the $0.68 and $2.09 the model page listed on 6 Oct 2026, when higher prices were shown struck through.</p>
 <div class="table-scroll">
@@ -321,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-mistral-large-4-score-on-benchmarks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-does-mistral-large-4-score-on-benchmarks" tabindex="-1">How does Mistral Large 4 score on benchmarks? <a class="anchor" href="#how-does-mistral-large-4-score-on-benchmarks" aria-hidden="true">#</a></h2>
 <p>Better than the preview, on Mistral’s own figures. Its post of 29 Oct 2026 gives 48% on the Artificial Analysis Coding Agent Index, “effectively tied with the leading open-weight model, GLM-5.3, while using 47% fewer tokens per task”. It gives 41% on Terminal-Bench 4.0, 13 points above the preview, and 19.7% on Cognition’s private FrontierCode 2.0 benchmark.</p>
 <p>The preview charts of 6 October showed a different picture; two rows we selected:</p>
@@ -362,20 +362,20 @@
 
         </section>
         <section class="sec" aria-labelledby="what-hardware-do-you-need-to-run-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-hardware-do-you-need-to-run-it" tabindex="-1">What hardware do you need to run it? <a class="anchor" href="#what-hardware-do-you-need-to-run-it" aria-hidden="true">#</a></h2>
 <p>Hundreds of gigabytes of memory. Unsloth’s smallest 1 bit GGUF is about 233 GB and, its guide says, fits on 256 GB including a Mac Studio. vLLM’s recipe, read 29 Oct 2026, validated it on 8 data center GPUs such as B300 (FP8 or NVFP4) or B200 (NVFP4).</p>
 <p>Our view: do not read 52B active as “fits on a workstation”; the file holds every parameter. <a href="/blog/how-to-run-mistral-large-4/">How to run Mistral Large 4 locally</a> has the sizes and commands, and <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding?</a> covers what runs on normal hardware.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-mistral-large-4-drive-a-coding-agent-today">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-mistral-large-4-drive-a-coding-agent-today" tabindex="-1">Can Mistral Large 4 drive a coding agent today? <a class="anchor" href="#can-mistral-large-4-drive-a-coding-agent-today" aria-hidden="true">#</a></h2>
 <p>Yes. The model card recommends Mistral Vibe, “our coding agent powered by Mistral Large 4”, and supports native function calling and strict JSON schema output. Any agent that accepts an OpenAI compatible base URL can point at the API or at your own vLLM server. For what else works, see our <a href="/blog/best-ai-coding-agents/">best AI coding agents</a> roundup.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Test it on your own work before you switch.</p>
 <ol>
@@ -388,7 +388,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Mistral Large 4 open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is open weight. Mistral released the weights on Hugging Face on 29 October 2026 under the Mistral Ecosystem Open-Weight license, which its post calls a modified MIT license. You may use, modify, fine tune and commercialize it; a business that runs a Model as a Service offering needs a separate commercial license from Mistral.</p></details>
           <details><summary>What is the Mistral Large 4 context window?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>1M tokens. Mistral&#39;s model card, read 29 Oct 2026, lists a 1M context length, and vLLM&#39;s recipe says it validated serving up to 256K. Mistral&#39;s model page defines the context window as the maximum number of input plus output tokens the model can process at once.</p></details>

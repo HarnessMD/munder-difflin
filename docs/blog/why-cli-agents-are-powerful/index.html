@@ -264,7 +264,7 @@ handoff back to reality — applying the diff, running the build, reading the er
 everything.</p>
 
         <section class="sec" aria-labelledby="the-whole-argument-terminal-level-access-closes-the-loop">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-whole-argument-terminal-level-access-closes-the-loop" tabindex="-1">The whole argument: terminal-level access closes the loop <a class="anchor" href="#the-whole-argument-terminal-level-access-closes-the-loop" aria-hidden="true">#</a></h2>
 <p>Give an AI a terminal on a real machine and a short, specific list of unlocks falls out:</p>
 <ul>
@@ -294,7 +294,7 @@ shuttling output back and forth across the glass.</p>
 
         </section>
         <section class="sec" aria-labelledby="local-is-what-makes-the-access-real">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="local-is-what-makes-the-access-real" tabindex="-1">Local is what makes the access <em>real</em> <a class="anchor" href="#local-is-what-makes-the-access-real" aria-hidden="true">#</a></h2>
 <p>Here’s the catch people miss. Terminal-level access is only as powerful as the machine the terminal is
 attached to. And there’s a real difference between an agent running in some vendor’s ephemeral container
@@ -334,7 +334,7 @@ agents</a>.)</p>
 
         </section>
         <section class="sec" aria-labelledby="but-a-hive-of-agents-could-get-expensive-so-heres-how-munder-difflin-doesnt">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="but-a-hive-of-agents-could-get-expensive-so-heres-how-munder-difflin-doesnt" tabindex="-1">But a hive of agents could get expensive — so here’s how Munder Difflin doesn’t <a class="anchor" href="#but-a-hive-of-agents-could-get-expensive-so-heres-how-munder-difflin-doesnt" aria-hidden="true">#</a></h2>
 <p>Everything above is the upside. The honest downside of “run a whole office of agents” is the obvious one:
 <strong>N agents, each running a powerful model, each carrying its own context, is N times the token bill.</strong>
@@ -376,7 +376,7 @@ mechanics that make it so.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-bottom-line">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-bottom-line" tabindex="-1">The bottom line <a class="anchor" href="#the-bottom-line" aria-hidden="true">#</a></h2>
 <p>CLI agents are powerful because a terminal turns a model from a thing that <em>talks about</em> work into a
 thing that <em>does</em> work — reading files, running builds, using git, calling your tools, and verifying
@@ -389,7 +389,7 @@ local-first.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Why are CLI agents more powerful than chat-only assistants?</strong> Terminal-level access. A CLI agent makes
 the change and proves it works by running it; a chat assistant can only suggest one. Execution closes the
@@ -404,7 +404,7 @@ capability routing (right agent, not the priciest one).</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why are CLI agents more powerful than chat-only assistants?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because a CLI agent has terminal-level access to the machine it runs on. It can read and write real files, run the build, run the tests, use git, and call any tool you have installed — then read the actual output and react to it. A chat assistant can only suggest a change; a CLI agent makes the change and proves it works by executing it. That closes the loop between proposing and verifying, which is the whole game in autonomous work.</p></details>
           <details><summary>Why does running CLI agents locally matter?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Local execution is what makes the terminal-level access real. The agent operates on your actual filesystem, your installed toolchain, and your git history — no upload, no sandbox copy, no round-trip to a vendor&#39;s environment. You also get privacy (code and data never leave the machine), and the agents can run 24/7 on hardware you already own instead of metered cloud compute.</p></details>

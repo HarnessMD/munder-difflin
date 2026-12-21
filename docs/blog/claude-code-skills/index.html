@@ -245,7 +245,7 @@
 <p>Everything below applies to a plain Claude Code session. If you run several agents side by side, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. More walkthroughs sit in our <a href="/blog/topics/guides/">Guides hub</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-a-claude-code-skill">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-a-claude-code-skill" tabindex="-1">What is a Claude Code skill? <a class="anchor" href="#what-is-a-claude-code-skill" aria-hidden="true">#</a></h2>
 <p>A skill is a set of instructions that Claude adds to its toolkit and uses when relevant. Anthropic’s skills docs suggest writing one “when you keep pasting the same instructions, checklist, or multi-step procedure into chat”. The difference from <code>CLAUDE.md</code> is cost: the docs say a skill’s body “loads only when it’s used, so long reference material costs almost nothing until you need it.”</p>
 <figure class="mg" data-scene="stamp"><img src="/blog/assets/media/claude-code-skills/stamp.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A rubber stamp lifts off an ink pad and presses the same short checklist onto three blank cards in a row, and every print comes out identical."><figcaption>Write the instructions once and reuse them. Anthropic's skills docs, read 14 Oct 2026.</figcaption></figure>
@@ -253,7 +253,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-do-claude-code-skills-live">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="where-do-claude-code-skills-live" tabindex="-1">Where do Claude Code skills live? <a class="anchor" href="#where-do-claude-code-skills-live" aria-hidden="true">#</a></h2>
 <p>Where you save a skill decides which sessions load it. These rows are our selection from the table in Anthropic’s skills docs, read 14 Oct 2026:</p>
 <div class="table-scroll">
@@ -294,7 +294,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-write-your-first-claude-code-skill">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-write-your-first-claude-code-skill" tabindex="-1">How do you write your first Claude Code skill? <a class="anchor" href="#how-do-you-write-your-first-claude-code-skill" aria-hidden="true">#</a></h2>
 <p>Make a folder, add a <code>SKILL.md</code> with a <code>description</code>, and write the steps under it. This is the example in Anthropic’s skills docs, a skill that summarizes your uncommitted changes:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">mkdir</span> <span class="token parameter variable">-p</span> ~/.claude/skills/summarize-changes</code></pre>
@@ -336,7 +336,7 @@ Summarize the changes above in two or three bullet points<span class="token punc
 
         </section>
         <section class="sec" aria-labelledby="how-does-claude-decide-to-use-a-skill">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-claude-decide-to-use-a-skill" tabindex="-1">How does Claude decide to use a skill? <a class="anchor" href="#how-does-claude-decide-to-use-a-skill" aria-hidden="true">#</a></h2>
 <p>Claude reads each skill’s description and loads the full skill when a request matches it. Anthropic’s skills docs say descriptions sit in context during a regular session, but “full skill content only loads when invoked”. On 14 Oct 2026 the docs set two defaults, which settings can change: 1,536 characters for the description plus <code>when_to_use</code>, and 1% of the context window for the listing. With many skills, Claude Code drops some descriptions to fit, starting with the ones you invoke least.</p>
 <figure class="mg" data-scene="bookmark"><img src="/blog/assets/media/claude-code-skills/bookmark.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A closed book has a row of bookmark tabs along its top edge, each with a short label. A request card slides in, one tab lifts and the book falls open at that page."><figcaption>Claude sees each description first, and the full skill loads when invoked. Anthropic's skills docs, 14 Oct 2026.</figcaption></figure>
@@ -344,7 +344,7 @@ Summarize the changes above in two or three bullet points<span class="token punc
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-share-skills-across-tools">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-share-skills-across-tools" tabindex="-1">How do you share skills across tools? <a class="anchor" href="#how-do-you-share-skills-across-tools" aria-hidden="true">#</a></h2>
 <p>Commit them to the repo, ship them in a plugin, or sync one copy to several agents. Anthropic’s skills docs list three scopes: commit <code>.claude/skills/</code>, add a <code>skills/</code> directory to a plugin, or deploy through managed settings. The <a href="https://github.com/mvanhorn/last30days-skill">last30days skill</a>, a research skill, installs in Claude Code as a plugin, per its README on 14 Oct 2026: <code>/plugin marketplace add mvanhorn/last30days-skill</code>, then <code>/plugin install last30days</code>. Our <a href="/blog/what-is-last30days-skill/">last30days explainer</a> covers what that research skill reads and what it needs. <a href="/blog/what-is-superpowers/">Superpowers</a>, a skills library, also installs in Claude Code as a plugin, from Anthropic’s official marketplace or its own, per its <a href="https://github.com/obra/superpowers">README</a> on 24 Nov 2026. <a href="/blog/claude-code-ffmpeg-skill-video-editing/">ffmpeg-skill</a> also installs as a plugin and edits video with local FFmpeg (<a href="https://github.com/kajisho5/ffmpeg-skill">README</a>, 1 Dec 2026).</p>
 <p>For several tools at once, <a href="https://github.com/qufei1993/skills-hub">Skills Hub</a> is a desktop app for macOS, Windows and Linux that installs a skill once and syncs it to the tools you choose. Its README said on 14 Oct 2026 that it supports 48 AI coding tools, including Claude Code, Codex, Cursor and OpenCode. GitHub showed v1.0.0, released 11 Oct 2026, under the MIT licence, with more than 1,800 stars.</p>
@@ -353,21 +353,21 @@ Summarize the changes above in two or three bullet points<span class="token punc
 
         </section>
         <section class="sec" aria-labelledby="are-claude-code-skills-safe-to-install">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="are-claude-code-skills-safe-to-install" tabindex="-1">Are Claude Code skills safe to install? <a class="anchor" href="#are-claude-code-skills-safe-to-install" aria-hidden="true">#</a></h2>
 <p>Treat a skill like a script you are about to run, because it can run commands. Anthropic’s skills docs warn that workspace trust doesn’t gate a project skill’s <code>allowed-tools</code>, even in a <code>-p</code> run in a folder you’ve never trusted, and tell you to review that field in repository skills before you run Claude Code there. A skill from a stranger is a shell script with good manners.</p>
 <p>NVIDIA’s <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a> README said on 14 Oct 2026 that 26.1% of skills in a 31,132 skill research subset contained vulnerabilities, and its <code>skillspector scan</code> command checks a skill before you install it.</p>
 
         </section>
         <section class="sec" aria-labelledby="do-skills-work-inside-munder-difflin">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="do-skills-work-inside-munder-difflin" tabindex="-1">Do skills work inside Munder Difflin? <a class="anchor" href="#do-skills-work-inside-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Yes. Munder Difflin runs Claude Code in your project folder, so the skills Claude Code reads there apply. To set it up, follow <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-skills/motion.css"><script defer src="/blog/assets/media/claude-code-skills/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the difference between a skill and CLAUDE.md?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s skills docs say that, unlike `CLAUDE.md` content, a skill&#39;s body loads only when it is used, so long reference material costs almost nothing until you need it. The docs suggest a skill when a section of `CLAUDE.md` has grown into a procedure rather than a fact.</p></details>
           <details><summary>Are custom slash commands the same as skills now?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s skills docs say custom commands have been merged into skills: `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both create `/deploy` and work the same way. Old command files keep working, but a skill folder can also hold supporting files.</p></details>

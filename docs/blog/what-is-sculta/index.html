@@ -241,7 +241,7 @@
 <p><strong>Why it matters to you:</strong> your agents can now make a real 3D file in one tool call. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Download it, then browse our <a href="https://github.com/HarnessMD/awesome-agent-capabilities">capabilities list</a>, where Sculta is listed. New here? Start with <a href="/blog/your-first-hour-with-munder-difflin/">your first hour in Munder Difflin</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-sculta">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-sculta" tabindex="-1">What is Sculta? <a class="anchor" href="#what-is-sculta" aria-hidden="true">#</a></h2>
 <p><strong>Sculta is one small Rust program that reads a script and writes 3D files</strong>. You describe a shape in a few lines (a box, minus a cylinder, with four holes) and it builds a watertight solid. The <a href="https://github.com/wrong-nebula/sculta#readme">README</a>, read 15 Dec 2026, lists what comes out:</p>
 <ul>
@@ -254,7 +254,7 @@
 
         </section>
         <section class="sec" aria-labelledby="why-did-sculta-take-off-so-fast">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-did-sculta-take-off-so-fast" tabindex="-1">Why did Sculta take off so fast? <a class="anchor" href="#why-did-sculta-take-off-so-fast" aria-hidden="true">#</a></h2>
 <p><strong>It promises agents a 3D tool that is tiny, fast and cheap on tokens</strong>. The repo was created on 2 Dec 2026. At 18:50 UTC on 14 Dec it had 25,920 stars, 2,014 forks and 256 open issues, per the GitHub API. That is about 25.9K stars in 12 days. It was twelve days old then, which in open source is roughly the age of a carton of milk.</p>
 <p>The README pitches it against running Blender without a screen. These are the author’s own figures, not ours:</p>
@@ -282,7 +282,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-can-sculta-do-and-what-can-it-not-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-can-sculta-do-and-what-can-it-not-do" tabindex="-1">What can Sculta do, and what can it not do? <a class="anchor" href="#what-can-sculta-do-and-what-can-it-not-do" aria-hidden="true">#</a></h2>
 <p><strong>It makes objects: mechanical parts, props, enclosures, gears and 3D text</strong>. The <a href="https://github.com/wrong-nebula/sculta/blob/main/SKILL.md"><code>SKILL.md</code></a> names gears, enclosures, brackets, threads, lofts and pipes. Its strict mode refuses a result that is not a clean solid instead of saving a broken file.</p>
 <figure class="mg" data-scene="turntable"><img src="/blog/assets/media/what-is-sculta/turntable.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a lilac plate with a round centre hole and four small corner holes turns slowly on a sky disc, shown in three quarter view. A yellow tag reads PNG preview and a small tag reads Illustration, not Sculta output. Drag the plate, or use the arrow keys, to turn it."><figcaption>That flange as a 3D object. Illustration, not Sculta output.</figcaption></figure>
@@ -292,7 +292,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-try-sculta-safely">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-try-sculta-safely" tabindex="-1">How do you try Sculta safely? <a class="anchor" href="#how-do-you-try-sculta-safely" aria-hidden="true">#</a></h2>
 <p><strong>Pin one release, check its checksum, and skip the one line installers</strong>. It changes every few days, so:</p>
 <ol>
@@ -308,7 +308,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-munder-difflin-agents-use-sculta">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-munder-difflin-agents-use-sculta" tabindex="-1">How do Munder Difflin agents use Sculta? <a class="anchor" href="#how-do-munder-difflin-agents-use-sculta" aria-hidden="true">#</a></h2>
 <p><strong>Any Munder Difflin agent on the Claude Code engine can use an MCP server or skill you add to Claude Code, so you can give it Sculta today</strong>. It is not yet in the app’s built in Capabilities catalog: the app is at 0.6.3, and Sculta’s catalog entry is set to arrive with 0.6.4. The steps for now:</p>
 <ol>
@@ -327,7 +327,7 @@ claude mcp add --scope user sculta -- sculta-mcp --root ~/Documents/3d
 
         </section>
         <section class="sec" aria-labelledby="sculta-at-a-glance">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="sculta-at-a-glance" tabindex="-1">Sculta at a glance <a class="anchor" href="#sculta-at-a-glance" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -374,7 +374,7 @@ claude mcp add --scope user sculta -- sculta-mcp --root ~/Documents/3d
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Sculta free and open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The code is on GitHub at wrong-nebula/sculta under GPL 3.0 or later, per its README and LICENSE file, read 15 Dec 2026. It needs no account and no API key, and the npm package sculta-3d carries the same licence.</p></details>
           <details><summary>Is Sculta made by Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Sculta is a third party open source project by wrong-nebula, and we have no partnership with its makers. We list it in our public awesome-agent-capabilities list, pinned to v0.4.7 with SHA-256 values, since 14 Dec 2026.</p></details>

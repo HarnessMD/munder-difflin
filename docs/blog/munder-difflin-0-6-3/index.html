@@ -255,7 +255,7 @@
 <p>Everything below comes from the 0.6.3 release notes and the pull request that made the fix.</p>
 
         <section class="sec" aria-labelledby="did-the-linux-app-fail-for-you">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="did-the-linux-app-fail-for-you" tabindex="-1">Did the Linux app fail for you? <a class="anchor" href="#did-the-linux-app-fail-for-you" aria-hidden="true">#</a></h2>
 <p>It did if you ran a Linux download from 0.5.8 to 0.6.2 on Ubuntu 24.04, Linux Mint 22, Debian 13, a similar system or an older one. The app stayed open behind an error, and no agent could run. The error read, in part:</p>
 <pre><code>A JavaScript error occurred in the main process
@@ -266,7 +266,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec" aria-labelledby="why-did-it-break-in-058">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-did-it-break-in-058" tabindex="-1">Why did it break in 0.5.8? <a class="anchor" href="#why-did-it-break-in-058" aria-hidden="true">#</a></h2>
 <p>The build machine changed, not the app. Each agent runs in a real terminal inside Munder Difflin, and the Linux file for that terminal module, pty.node, is compiled on the build machine for every release. From 0.5.8, the newest Ubuntu build machine on GitHub was Ubuntu 26.04. Its compiler made a pty.node that needs glibc 2.42, the core system library almost every Linux program loads.</p>
 <p>Ubuntu 24.04 ships glibc 2.39, so the file could not load there. The build machine had a new enough glibc itself, so the app started fine on it, and no check run on that machine alone could have caught the problem.</p>
@@ -316,7 +316,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-063">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-changed-in-063" tabindex="-1">What changed in 0.6.3? <a class="anchor" href="#what-changed-in-063" aria-hidden="true">#</a></h2>
 <p>The Linux app is built on Ubuntu 24.04 again, and a new check runs before every release. It runs on the build machine, then again in a fresh Ubuntu 24.04 container, and it checks four things:</p>
 <figure class="mg" data-scene="checks"><img src="/blog/assets/media/munder-difflin-0-6-3/checks.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Before every release, on a clean Ubuntu 24.04. Four numbered rows light up in turn, and each gets a mint check: The terminal module is in the app; Nothing needs more than glibc 2.39; It loads and runs a command; The app is still running after 20 s. A mint pill then reads Published only if all four pass. A tap plays it again."><figcaption>The new check that every release now passes before it ships.</figcaption></figure>
@@ -330,7 +330,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-see-which-glibc-my-system-has">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-i-see-which-glibc-my-system-has" tabindex="-1">How do I see which glibc my system has? <a class="anchor" href="#how-do-i-see-which-glibc-my-system-has" aria-hidden="true">#</a></h2>
 <p>Run one command in a terminal:</p>
 <pre><code>ldd --version
@@ -339,7 +339,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec" aria-labelledby="is-anything-new-on-macos-or-windows">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="is-anything-new-on-macos-or-windows" tabindex="-1">Is anything new on macOS or Windows? <a class="anchor" href="#is-anything-new-on-macos-or-windows" aria-hidden="true">#</a></h2>
 <p>No. macOS and Windows are the same as 0.6.2.</p>
 <p>If you skipped 0.6.2, 0.6.3 brings its fixes too: avatars no longer flicker, the app does far less in the background, and Messages shows one card per office message. <a href="/blog/munder-difflin-0-6-2/">The 0.6.2 post</a> has the numbers.</p>
@@ -347,7 +347,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-get-063">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-i-get-063" tabindex="-1">How do I get 0.6.3? <a class="anchor" href="#how-do-i-get-063" aria-hidden="true">#</a></h2>
 <p>On Linux, download it by hand; on macOS and Windows, let the app update itself.</p>
 <ul>
@@ -359,7 +359,7 @@ Failed to load native module: pty.node, checked: build/Release, build/Debug, pre
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is new in Munder Difflin 0.6.3?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>One fix, for Linux. The app opens again on Ubuntu 24.04, Linux Mint 22, Debian 13 and similar systems, and every release now checks that the Linux download starts before it is published. macOS and Windows are the same as 0.6.2.</p></details>
           <details><summary>Why would the Linux app not open?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>From 0.5.8, the Linux download was built on Ubuntu 26.04. Its terminal module then needed glibc 2.42, newer than the glibc 2.39 that Ubuntu 24.04 ships, so the app stopped at start with an error about pty.node.</p></details>

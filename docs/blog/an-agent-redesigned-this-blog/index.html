@@ -256,7 +256,7 @@ a single image on any post, and more than one person used the phrase “AI-writt
 make it human, give every post images, and don’t you dare use red.</em></p>
 
         <section class="sec" aria-labelledby="two-themes-one-survivor">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="two-themes-one-survivor" tabindex="-1">Two themes, one survivor <a class="anchor" href="#two-themes-one-survivor" aria-hidden="true">#</a></h2>
 <p>The agent’s first deliverable was two complete, buildable themes — not moodboards, actual
 switchable CSS behind an environment flag, previewable side by side. One warm and bookish, one
@@ -270,7 +270,7 @@ minutes. That loop — human taste, agent hands — is the whole
 
         </section>
         <section class="sec" aria-labelledby="the-image-problem-and-the-0-answer">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-image-problem-and-the-0-answer" tabindex="-1">The image problem, and the $0 answer <a class="anchor" href="#the-image-problem-and-the-0-answer" aria-hidden="true">#</a></h2>
 <p>Then the hard part: 119 posts needed images, and AI image generation was the obvious move — and
 the wrong one. Quotes came out between $5 and $20 in API costs, every regeneration would cost
@@ -311,7 +311,7 @@ was editing a function, not re-prompting a diffusion model and praying.</p>
 
         </section>
         <section class="sec" aria-labelledby="one-manifest-to-rule-the-media">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="one-manifest-to-rule-the-media" tabindex="-1">One manifest to rule the media <a class="anchor" href="#one-manifest-to-rule-the-media" aria-hidden="true">#</a></h2>
 <p>Under the hood, a single <code>media.json</code> drives every image, inline figure, and video embed on the
 blog — per-post entries with a file path, alt text, and a status flag. Templates render a
@@ -322,7 +322,7 @@ placeholder state for videos that don’t exist yet.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-making-of-honestly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-making-of-honestly" tabindex="-1">The making-of, honestly <a class="anchor" href="#the-making-of-honestly" aria-hidden="true">#</a></h2>
 <p>The parts nobody puts in the case study: the agent got the category badge black-on-black on the
 first pass and fixed it when told. It got told “I do not want any red things” <em>after</em> it had
@@ -336,7 +336,7 @@ it’s <em>hand-drawn</em> AI slop.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Who designed the new Munder Difflin blog?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A single agent, working in Claude Code, over one long session with founder feedback in the loop. It proposed two complete themes, and after one was chosen, it restyled the whole site, drew a hero illustration for all 119 posts, and shipped the result through CI to production.</p></details>
           <details><summary>How were 119 hero images made for $0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They&#39;re not AI-generated bitmaps — they&#39;re drawn as code. A small SVG parts library (a character, desks, terminals, envelopes, a kanban wall) plus 16 composition archetypes and a per-post spec file produce each scene; a headless browser screenshots them at 1600×900. Editing an image means editing a line of JavaScript, and regenerating costs nothing.</p></details>

@@ -261,7 +261,7 @@ Two</a> — and it maps almost perfectly onto coding
 agents. Here’s the rule, why it works, and how to apply it.</p>
 
         <section class="sec" aria-labelledby="the-rule-in-one-sentence">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-rule-in-one-sentence" tabindex="-1">The rule, in one sentence <a class="anchor" href="#the-rule-in-one-sentence" aria-hidden="true">#</a></h2>
 <p>Meta’s framework names three properties an agent session might have:</p>
 <ul>
@@ -278,7 +278,7 @@ one session is allowed to combine.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-two-is-the-magic-number">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-two-is-the-magic-number" tabindex="-1">Why two is the magic number <a class="anchor" href="#why-two-is-the-magic-number" aria-hidden="true">#</a></h2>
 <p>The Rule of Two is the design-time twin of a threat model Simon Willison calls the <a href="https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/">lethal
 trifecta</a>: the genuinely dangerous
@@ -294,7 +294,7 @@ inspiration.)</p>
 
         </section>
         <section class="sec" aria-labelledby="a-coding-agent-wants-all-three-by-default">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="a-coding-agent-wants-all-three-by-default" tabindex="-1">A coding agent wants all three by default <a class="anchor" href="#a-coding-agent-wants-all-three-by-default" aria-hidden="true">#</a></h2>
 <p>Here’s the uncomfortable part for our domain: a capable coding agent is <em>born</em> at the full trifecta.</p>
 <ul>
@@ -323,7 +323,7 @@ The good news is that each leg is something you can deliberately scope down.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-to-drop-a-leg">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-to-drop-a-leg" tabindex="-1">How to drop a leg <a class="anchor" href="#how-to-drop-a-leg" aria-hidden="true">#</a></h2>
 <p>You don’t have to neuter the agent — you have to make sure no single session quietly holds all three.</p>
 <ul>
@@ -344,7 +344,7 @@ can’t complete the chain.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-you-genuinely-need-all-three-supervise">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="when-you-genuinely-need-all-three-supervise" tabindex="-1">When you genuinely need all three: supervise <a class="anchor" href="#when-you-genuinely-need-all-three-supervise" aria-hidden="true">#</a></h2>
 <p>Sometimes the task really does want the full <a href="/blog/the-lethal-trifecta-for-coding-agents/">trifecta</a> — read an untrusted issue, touch private code,
 and open a PR. Meta’s escape hatch is the right one: don’t run that autonomously. Route the risky step
@@ -355,7 +355,7 @@ state-changing or outbound action waits for a human’s yes. Supervision turns �
 
         </section>
         <section class="sec" aria-labelledby="what-it-is-and-isnt">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-it-is-and-isnt" tabindex="-1">What it is and isn’t <a class="anchor" href="#what-it-is-and-isnt" aria-hidden="true">#</a></h2>
 <p>The Rule of Two is a heuristic, not a proof. It targets “the highest impact consequences” of prompt
 injection, not every possible harm, and “no more than two” reduces risk rather than eliminating it. But
@@ -366,7 +366,7 @@ supervise”) is worth more than a dozen vaguer ones.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>What is the Agents Rule of Two?</strong> A Meta framework (October 2025): keep an agent session to no more
 than two of — untrusted input, private-data access, and the ability to change state or communicate
@@ -386,7 +386,7 @@ open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What is the Agents Rule of Two?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s a safety framework Meta published in October 2025: an AI agent session should satisfy no more than two of three properties — processing untrusted input, accessing sensitive data, and being able to change state or communicate externally. Hold any one of those back and a prompt injection has nothing to steal or nowhere to send it. If a task genuinely needs all three, the agent should run under supervision rather than autonomously.</p></details>
           <details><summary>How does the Rule of Two relate to the lethal trifecta?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They&#39;re the same insight from two directions. Simon Willison&#39;s &#39;lethal trifecta&#39; names the dangerous combination — private data, untrusted content, and a way to exfiltrate — that makes prompt injection catastrophic. Meta&#39;s Rule of Two turns that into a design rule: keep any session to two of the three. Meta cites both Willison&#39;s framing and Chromium&#39;s older &#39;Rule of 2&#39; as inspiration.</p></details>

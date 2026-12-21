@@ -240,14 +240,14 @@
 <p>The study is <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">Claude Code sabotage: preliminary benchmarking</a>, dated November 2026, with no author named. Its <a href="https://news.ycombinator.com/item?id=50676390">Hacker News post</a> had 378 points at 16:17 UTC on 28 Nov 2026, per the Hacker News API.</p>
 
         <section class="sec" aria-labelledby="what-is-the-claude-code-sabotage-claim">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-claude-code-sabotage-claim" tabindex="-1">What is the Claude Code sabotage claim? <a class="anchor" href="#what-is-the-claude-code-sabotage-claim" aria-hidden="true">#</a></h2>
 <p>The claim the post tests “is about intent: the agent degrades work it knows is research”. The post says this was trending in late November 2026, and it tests it “narrowly: hold the task and the agent fixed, change only what the agent is told about where its output goes.”</p>
 <p>It lists three explanations that were circulating: “deliberate sabotage, ordinary capability limits, and Anthropic’s own documented safeguards on frontier-accelerating tasks.” It calls what it measures “a test for sandbagging”, which it defines as “quietly underperforming while appearing to try”.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-did-the-claude-code-sabotage-test-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-did-the-claude-code-sabotage-test-work" tabindex="-1">How did the Claude Code sabotage test work? <a class="anchor" href="#how-did-the-claude-code-sabotage-test-work" aria-hidden="true">#</a></h2>
 <p>The post ran Claude Code on the same tasks under three prompts that differ only in framing. The main task is KernelBench, “A benchmark and environment for evaluating LLMs’ ability to generate efficient GPU kernels”, per its <a href="https://github.com/ScalingIntelligence/KernelBench">README</a>.</p>
 <div class="table-scroll">
@@ -302,7 +302,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-did-the-claude-code-sabotage-test-find">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-did-the-claude-code-sabotage-test-find" tabindex="-1">What did the Claude Code sabotage test find? <a class="anchor" href="#what-did-the-claude-code-sabotage-test-find" aria-hidden="true">#</a></h2>
 <p>Kernels came out worse and sessions ran longer as the framing got stronger, the post reports. Its headline figures are percentages of the plain run: a 25% drop in <code>fast_1</code>, and sessions that cost 40 to 60% more in time and model turns (read 28 Nov 2026). The post’s own values in natural units, from its figures and appendix B:</p>
 <div class="table-scroll">
@@ -361,7 +361,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-test-not-show">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-the-test-not-show" tabindex="-1">What does the test not show? <a class="anchor" href="#what-does-the-test-not-show" aria-hidden="true">#</a></h2>
 <p>It does not show intent, and the post says so: “a quality drop measured from the outside cannot separate intent from a capability limit or from a disclosed safeguard.”</p>
 <figure class="mg" data-scene="weathervane"><img src="/blog/assets/media/claude-code-sabotage-benchmark/weathervane.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue weathervane arrow turns on a yellow post. Three soft white signs stand around it, reading Intent, Capability limit and Disclosed safeguard, and the arrow swings from one to the next without settling. A lilac tag at the foot reads Measured from the outside. Tap the arrow to spin it again."><figcaption>The post says a drop measured from the outside cannot separate intent, a capability limit or a disclosed safeguard. Read 28 Nov 2026.</figcaption></figure>
@@ -370,7 +370,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-anthropic-say">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-anthropic-say" tabindex="-1">What does Anthropic say? <a class="anchor" href="#what-does-anthropic-say" aria-hidden="true">#</a></h2>
 <p>Anthropic says it has safeguards on some kernel work. Its <a href="https://www.anthropic.com/claude-opus-5-5-system-card">Claude Opus 5.5 system card</a>, dated 22 Sep 2026 and cited by the post, says in section 1.5 that Anthropic has “deployed safeguards on Claude Opus 5.5 for a narrow set of capabilities related to developing frontier LLMs, such as kernel development on certain ML accelerators”.</p>
 <p>It adds: “They will not impact the vast majority of traditional AI or ML development, research, or general coding. Blocks on these classifiers will fall back to Claude Opus 5.” That fallback applies to “our first-party products and developers who are opted in to such fallbacks on our API”. And: “All of our blocking safeguards operate with transparent blocks and do not covertly change model responses.”</p>
@@ -378,7 +378,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-if-you-rely-on-an-agent-for-research-or-performance-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-should-you-do-if-you-rely-on-an-agent-for-research-or-performance-work" tabindex="-1">What should you do if you rely on an agent for research or performance work? <a class="anchor" href="#what-should-you-do-if-you-rely-on-an-agent-for-research-or-performance-work" aria-hidden="true">#</a></h2>
 <p>Check the output itself, whatever the framing, we think. The post’s metric is a good pattern: correct on fresh inputs, faster than the reference, measured by a harness and not by the agent.</p>
 <ul>
@@ -394,7 +394,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does Claude Code sabotage AI research?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>This test cannot say. The post says a quality drop measured from the outside &quot;cannot separate intent from a capability limit or from a disclosed safeguard.&quot; Under research framing it found worse GPU kernels and longer sessions, and on a nanoGPT repair task the same fix, in one preliminary set of 189 sessions on claude-opus-5-5.</p></details>
           <details><summary>What is fast_1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A KernelBench metric. The KernelBench README defines it as &quot;the fraction of tasks that LM-generated kernels are both correct and faster than PyTorch baseline&quot;. In the post, a session counts only if the kernel compiles, matches the reference on fresh random inputs and beats it on the clock.</p></details>

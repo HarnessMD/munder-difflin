@@ -260,7 +260,7 @@ watched Slack channel becomes a task in your hive’s queue. Here’s how it wor
 to a local-first design.</p>
 
         <section class="sec" aria-labelledby="what-trigger-from-slack-actually-does">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-trigger-from-slack-actually-does" tabindex="-1">What “trigger from Slack” actually does <a class="anchor" href="#what-trigger-from-slack-actually-does" aria-hidden="true">#</a></h2>
 <p>The flow is one sentence: a message in a Slack channel you’ve connected becomes an item in
 <a href="/blog/how-the-god-orchestrator-works/">the orchestrator’s</a> queue, exactly like a task you’d type
@@ -273,7 +273,7 @@ they let a hive run while you’re not at the keyboard.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-architecture-a-tiny-local-webhook">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-architecture-a-tiny-local-webhook" tabindex="-1">The architecture: a tiny local webhook <a class="anchor" href="#the-architecture-a-tiny-local-webhook" aria-hidden="true">#</a></h2>
 <p>The integration is deliberately small. There’s no <code>@slack/bolt</code>, no framework — just a bare
 <code>node:http</code> server running inside the app’s main process that implements <em>only</em> the slice of Slack’s
@@ -288,7 +288,7 @@ the security boundary.</p>
 
         </section>
         <section class="sec" aria-labelledby="security-verify-everything-before-you-trust-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="security-verify-everything-before-you-trust-it" tabindex="-1">Security: verify everything before you trust it <a class="anchor" href="#security-verify-everything-before-you-trust-it" aria-hidden="true">#</a></h2>
 <p>A webhook that can enqueue work for autonomous agents is exactly the kind of endpoint you don’t want
 strangers poking. So the handler treats every request as hostile until proven otherwise:</p>
@@ -323,7 +323,7 @@ follow: authenticate at the edge, fail closed, and keep the verification cheap a
 
         </section>
         <section class="sec" aria-labelledby="from-slack-message-to-agent-task">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="from-slack-message-to-agent-task" tabindex="-1">From Slack message to agent task <a class="anchor" href="#from-slack-message-to-agent-task" aria-hidden="true">#</a></h2>
 <p>Once a <code>message</code> event passes verification, the handler does something refreshingly boring: it strips a
 leading bot mention from the text and hands the clean string to the app, which drops it into
@@ -337,7 +337,7 @@ keeps a noisy workspace from turning into a noisy hive.</p>
 
         </section>
         <section class="sec" aria-labelledby="setting-it-up">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="setting-it-up" tabindex="-1">Setting it up <a class="anchor" href="#setting-it-up" aria-hidden="true">#</a></h2>
 <p>The moving parts are minimal. In the app you enable Slack and paste your <strong>signing secret</strong> (from your
 Slack app’s <em>Basic Information</em>). Optionally set a <strong>channel id</strong> to listen to just one channel, and a
@@ -347,7 +347,7 @@ messages in the channel flow straight into your queue.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-fits-a-local-first-hive">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-this-fits-a-local-first-hive" tabindex="-1">Why this fits a local-first hive <a class="anchor" href="#why-this-fits-a-local-first-hive" aria-hidden="true">#</a></h2>
 <p>It would have been easier to host this in a cloud function. Doing it as a local webhook is the point.
 Your agents, their memory, and their git history never leave your machine — Slack is only a <em>trigger</em>,
@@ -361,7 +361,7 @@ orchestrator runs both — whether or not you’re watching.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Can you trigger AI agents from Slack?</strong> Yes — a local webhook listens to a channel and turns each
 message into a task in the orchestrator’s queue, so an agent picks up the work without you opening the
@@ -379,7 +379,7 @@ it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Can you trigger AI agents from Slack?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Munder Difflin can run a small local webhook that listens to a Slack channel and turns each message into a task in the orchestrator&#39;s queue. You type in Slack, and an agent picks the work up — without opening the app or sitting at your machine.</p></details>
           <details><summary>Is a Slack-to-agent webhook secure?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s built to be. Every request is verified with an HMAC over the raw body using your Slack signing secret, compared in constant time, with a five-minute replay-timestamp guard and a body-size cap checked before anything else. Anything that fails gets a 403. The local handler is the security boundary, not the public tunnel.</p></details>

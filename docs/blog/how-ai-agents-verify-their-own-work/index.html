@@ -257,7 +257,7 @@ verifies its own work before it says it’s finished. Here’s the discipline, d
 operate inside a hive.</p>
 
         <section class="sec" aria-labelledby="the-core-failure-plausible-beats-checked">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-core-failure-plausible-beats-checked" tabindex="-1">The core failure: plausible beats checked <a class="anchor" href="#the-core-failure-plausible-beats-checked" aria-hidden="true">#</a></h2>
 <p>A language model is very good at producing a <em>plausible</em> summary. Asked whether the build passes, it can
 write a fluent “build is green, typecheck clean” with zero commands run — because the sentence is likely,
@@ -275,7 +275,7 @@ a tool confirms it.</p>
 
         </section>
         <section class="sec" aria-labelledby="reproducible-or-it-didnt-happen">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="reproducible-or-it-didnt-happen" tabindex="-1">Reproducible, or it didn’t happen <a class="anchor" href="#reproducible-or-it-didnt-happen" aria-hidden="true">#</a></h2>
 <p>Here’s a real trap. An agent works in an isolated <a href="/blog/claude-code-git-worktrees-vs-hive/">git worktree</a>
 — a clean checkout on its own branch — edits code, and reports “typecheck and build both green.”</p>
@@ -308,7 +308,7 @@ recreate. In a fresh worktree, make the dependencies real <em>before</em> claimi
 
         </section>
         <section class="sec" aria-labelledby="verify-the-fix-not-the-intent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="verify-the-fix-not-the-intent" tabindex="-1">Verify the fix, not the intent <a class="anchor" href="#verify-the-fix-not-the-intent" aria-hidden="true">#</a></h2>
 <p>A subtler failure than skipping the check: running a check that doesn’t prove the thing you fixed. You
 patched the cause, the code compiles, so you call it done — but you never confirmed the <em>symptom</em> is gone.</p>
@@ -327,7 +327,7 @@ problem it was meant to remove. Show the problem gone, with evidence.</p>
 
         </section>
         <section class="sec" aria-labelledby="a-second-pair-of-eyes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="a-second-pair-of-eyes" tabindex="-1">A second pair of eyes <a class="anchor" href="#a-second-pair-of-eyes" aria-hidden="true">#</a></h2>
 <p>Self-verification catches most of it. For anything that integrates or ships, add one layer: a different
 agent re-runs the checks from scratch and confirms the diff is exactly what was claimed.</p>
@@ -342,7 +342,7 @@ wrong — which is why the chain holds.</p>
 
         </section>
         <section class="sec" aria-labelledby="a-self-verification-checklist">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="a-self-verification-checklist" tabindex="-1">A self-verification checklist <a class="anchor" href="#a-self-verification-checklist" aria-hidden="true">#</a></h2>
 <p>Before an agent writes “done,” it should answer yes to all of these:</p>
 <ul>
@@ -360,7 +360,7 @@ where to look. Verification is what converts raw <a href="/blog/coordinating-ai-
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Why do agents report success when the work is broken?</strong> Because writing a confident summary is easier
 than checking one. Unless the harness forces the agent to run the command and read the output, it fills in
@@ -378,7 +378,7 @@ and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why do AI coding agents report success when the work is actually broken?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because generating a confident summary is easy and checking it is work. A model will happily write &#39;typecheck passes, build is green&#39; from intent rather than evidence unless the harness forces it to actually run the commands and read the output. The fix isn&#39;t a better model — it&#39;s making the agent prove each claim with a command whose output it pastes back.</p></details>
           <details><summary>What does it mean to verify a fix &#39;reproducibly&#39;?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It means the check passes in a clean environment the reviewer can reproduce — not one that happens to work because of leftover state. An agent in a fresh git worktree with no installed dependencies can&#39;t honestly say &#39;build is green&#39; until it actually has them; otherwise the claim is unverifiable. Reproducible means: same inputs, same commands, same green, on another machine.</p></details>

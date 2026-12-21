@@ -8620,6 +8620,18 @@
       "status": "ready"
     }
   },
+  "how-to-mega-swarm-like-xqc": {
+    "title": "How to \"Mega Swarm\" like XQC?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-mega-swarm-like-xqc/hero.png",
+      "alt": "Pixel art title card. The words Mega Swarm in large yellow and white letters above an original cartoon streamer in a green hoodie and red headphones, fist raised, shouting Swarm it. Beside him, a wall of 49 small agent windows in bright colours, some showing code and some showing faces, with a red Live badge in the corner.",
+      "prompt": "Pixel thumbnail rendered by assets/media/how-to-mega-swarm-like-xqc/thumb.py at 240 by 126, scaled 5x with nearest neighbour to 1200 by 630.",
+      "status": "ready"
+    },
+    "inline": {},
+    "youtube": []
+  },
   "munder-difflin-0-6-4": {
     "title": "Munder Difflin 0.6.4: Run Several Offices Side by Side",
     "category": "story",

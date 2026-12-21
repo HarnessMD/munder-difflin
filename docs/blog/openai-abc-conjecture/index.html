@@ -239,7 +239,7 @@
 <p>This page is on the blog of <a href="https://harnessmd.com/download?src=openai-abc-conjecture&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You do not need it to follow this page; its <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. Our <a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis proof page</a> covers the last big AI math claim.</p>
 
         <section class="sec" aria-labelledby="what-did-openai-post-on-12-dec-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-did-openai-post-on-12-dec-2026" tabindex="-1">What did OpenAI post on 12 Dec 2026? <a class="anchor" href="#what-did-openai-post-on-12-dec-2026" aria-hidden="true">#</a></h2>
 <p>Twelve new manuscripts. The repository’s <a href="https://github.com/openai/math/blob/main/history.md">history page</a>, in its December 12, 2026 entry, says “We have added a total of twelve new manuscripts.” They include Schanuel’s conjecture, the Mumford Tate conjecture for abelian varieties, the extended Riemann hypothesis for Dedekind zeta functions (its Lean proof has since <a href="/blog/openai-extended-riemann-hypothesis-lean/">passed outside checks</a>), and three Diophantine papers that “give an explicit bound for integer triples in the abc conjecture” and related results. The commit that added them is timed 16:59 UTC on 12 Dec 2026.</p>
 <p>The <a href="https://github.com/openai/math#readme">README</a> says the repository “contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model.” It now lists “748 manuscripts organized into 379 families” and says “This collection includes results at different stages of verification.” On average, each result “used three hours of ChatGPT Pro thinking compute”, out of “approximately 4,000 problems” posed.</p>
@@ -247,7 +247,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-abc-conjecture">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-the-abc-conjecture" tabindex="-1">What is the abc conjecture? <a class="anchor" href="#what-is-the-abc-conjecture" aria-hidden="true">#</a></h2>
 <p>The concepts first. Take three whole numbers with a + b = c that share no factor. Multiply the distinct primes that divide a, b and c; mathematicians call that number rad(abc). The conjecture says c can only rarely be much bigger than rad(abc).</p>
 <p><a href="https://en.wikipedia.org/wiki/Abc_conjecture">Wikipedia</a>, read 12 Dec 2026, says it arose from a 1985 discussion of Joseph Oesterlé and David Masser, and quotes Dorian Goldfeld calling it “the most important unsolved problem in Diophantine analysis”. It also says Shinichi Mochizuki claimed a proof in 2012, but “the conjecture is still regarded as unproven by the mainstream mathematical community.” In 2018, it says, Peter Scholze and Jakob Stix wrote a report asserting an error in the logic of that proof.</p>
@@ -270,7 +270,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-manuscript-claim-in-plain-words">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-the-manuscript-claim-in-plain-words" tabindex="-1">What does the manuscript claim, in plain words? <a class="anchor" href="#what-does-the-manuscript-claim-in-plain-words" aria-hidden="true">#</a></h2>
 <p>A fixed, written down limit. The <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">paper’s abstract</a> says: “For coprime positive integers a, b, c with a + b = c we give an explicit upper bound for c/rad(abc)^(1+ε) for each real ε &gt; 0”.</p>
 <p>Its Theorem A, “Effective abc”, says c is at most the larger of two numbers: rad(abc) to the power 1 + ε, or a threshold built as a tower of six powers of 2 on top of 10^15 times N, where N is 1 plus the ceiling of 1/ε. That threshold is enormous, but it is explicit. Beyond it, every triple obeys the conjecture’s inequality with no extra constant. The paper adds that for rational ε “the least possible” constant “is computable”.</p>
@@ -279,7 +279,7 @@
 
         </section>
         <section class="sec" aria-labelledby="is-the-abc-result-formalized-in-lean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="is-the-abc-result-formalized-in-lean" tabindex="-1">Is the abc result formalized in Lean? <a class="anchor" href="#is-the-abc-result-formalized-in-lean" aria-hidden="true">#</a></h2>
 <p>OpenAI’s own catalogue says so, though its review status reads “unchecked”. The <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formalization catalogue</a>, whose scope line for the whole repository reads “Partial progress.”, lists under main results three theorems for the classical statement. One, <code>OAI.NumberTheory.ABC.abc</code>, states that for every ε &gt; 0 only finitely many triples have c &gt; rad(abc)^(1+ε). Six more cover the explicit bound, the cutoff and computing the best constant, and the Lean notes say Lean also proves abc over every number field.</p>
 <p>The <a href="https://github.com/openai/math/blob/main/lean/docs/383.md">Lean notes for this family</a> say: “For every real ε&gt;0, Lean gives an explicit bound”. Each set is meant to be run through <a href="https://github.com/leanprover/comparator">Comparator</a>, a Lean tool that checks code proves exactly a given statement, with only three standard axioms allowed: propext, Quot.sound and Classical.choice. The statement file says it was adapted from “The Formal Conjectures Authors” and that “This file was modified.”</p>
@@ -287,7 +287,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-would-mathematicians-need-to-check">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-would-mathematicians-need-to-check" tabindex="-1">What would mathematicians need to check? <a class="anchor" href="#what-would-mathematicians-need-to-check" aria-hidden="true">#</a></h2>
 <p>Four things, as we read the pages:</p>
 <ol>
@@ -302,13 +302,13 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-it-mean-for-ai-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-does-it-mean-for-ai-agents" tabindex="-1">What does it mean for AI agents? <a class="anchor" href="#what-does-it-mean-for-ai-agents" aria-hidden="true">#</a></h2>
 <p>Our view: the pattern matches the <a href="/blog/riemann-hypothesis-ai-proof/">Riemann Hypothesis proof</a> with Claude. A long model run produces the work, and machine checks plus expert reading decide whether it stands. We think that split, long agent work paired with an independent check, is worth copying in ordinary work too. For long running agent jobs, see <a href="/blog/claude-code-automation-while-you-sleep/">Claude Code automation while you sleep</a> or <a href="https://harnessmd.com/download?src=openai-abc-conjecture&amp;cta=end">download Munder Difflin</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Has the abc conjecture been proved?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by any accepted standard yet. On 12 Dec 2026 OpenAI posted a manuscript, written by an unnamed internal model, that claims a proof and an explicit bound. OpenAI&#39;s README calls its manuscripts &quot;raw research data, rather than polished academic papers&quot; and says &quot;Some of the unformalized results could have issues.&quot; Mathematicians have not yet reported a review of this one.</p></details>
           <details><summary>What does OpenAI&#39;s abc paper claim?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>For coprime positive integers with a + b = c, it claims an explicit upper bound for c compared with rad(abc), the product of the distinct primes dividing abc. Its Theorem A says c is at most the larger of rad(abc) to the power 1 + ε and a threshold that depends only on ε, a tower of six powers of 2 on top of 10^15 times N.</p></details>
@@ -317,7 +317,7 @@
           <details><summary>What is the abc conjecture?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A question about three whole numbers with a + b = c and no shared factor. It says c can only rarely be much bigger than the product of the distinct primes dividing a, b and c. Wikipedia says it arose from a 1985 discussion of Joseph Oesterlé and David Masser.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <p>Opened 12 Dec 2026, about 21:00 UTC: the <a href="https://github.com/openai/math#readme">openai/math README</a>, its <a href="https://github.com/openai/math/blob/main/history.md">history page</a>, the <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">abc paper</a> and <a href="https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026">its page</a>, the <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formalization catalogue</a>, the <a href="https://github.com/openai/math/blob/main/lean/docs/383.md">Lean notes</a>, the <a href="https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/ABC/Main.lean">classical Lean statement</a>, <a href="https://en.wikipedia.org/wiki/Abc_conjecture">Wikipedia</a> and <a href="https://news.ycombinator.com/item?id=50867875">Hacker News</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/openai-abc-conjecture/motion.css"><script defer src="/blog/assets/media/openai-abc-conjecture/motion.js"></script>

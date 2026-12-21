@@ -241,14 +241,14 @@
 <p>You can pick, size and wire local models by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, each agent on its own engine and model. As of 0.5.2, its Add agent screen offers eight local Ollama models for OpenCode, Crush and Pi agents, each tooltip showing a rough memory figure and the <code>ollama pull</code> command, while Claude Code agents stay on your Claude login. It will not pull the model or set Ollama’s context for you; the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers the rest of setup.</p>
 
         <section class="sec" aria-labelledby="can-ollama-write-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="can-ollama-write-code" tabindex="-1">Can Ollama write code? <a class="anchor" href="#can-ollama-write-code" aria-hidden="true">#</a></h2>
 <p>Not on its own: Ollama is a model runner, and the model you load writes the code. It downloads open weight models, serves them on <code>localhost:11434</code>, and gives coding tools an API to call.</p>
 <p>One recent change blurs that. Since 0.32.0 (11 July 2026), typing <code>ollama</code> opens an agent that helps you code, and the release notes show it on <code>glm-5.2:cloud</code>, a model on Ollama’s servers rather than yours. Any tag with cloud in it, such as <code>gpt-oss:120b-cloud</code>, sends your prompts off the machine.</p>
 
         </section>
         <section class="sec" aria-labelledby="are-ollama-models-good-for-coding">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="are-ollama-models-good-for-coding" tabindex="-1">Are Ollama models good for coding? <a class="anchor" href="#are-ollama-models-good-for-coding" aria-hidden="true">#</a></h2>
 <p>The recent ones are, the old favourites are not, and the gap is wide. The independent <a href="https://www.swebench.com/">SWE-bench leaderboard</a> has a Bash Only view of SWE-bench Verified that runs every model in the same small agent, “so scores compare models rather than harnesses”, though the runs below used different versions of that agent. Checked on 15 Sep 2026 (its newest runs date from February 2026, so the latest models on both sides are missing), Qwen2.5 Coder 32B resolved 9% of the 500 GitHub issues in an August 2025 run. Devstral Small 2512, a 24B model Ollama ships as a 15GB download, resolved 56.4% in December 2025. The leaderboard did not test Ollama’s 4 bit build.</p>
 <p>Ollama draws the same line in code. Its launcher, <code>ollama launch</code>, warns before starting a tool on an old model; this is the list in <a href="https://github.com/ollama/ollama/blob/v0.34.0/cmd/launch/deprecated_models.go"><code>cmd/launch/deprecated_models.go</code></a> at v0.34.0, the current release:</p>
@@ -282,7 +282,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-much-ram-do-you-need-for-ollama-coding-models">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-much-ram-do-you-need-for-ollama-coding-models" tabindex="-1">How much RAM do you need for Ollama coding models? <a class="anchor" href="#how-much-ram-do-you-need-for-ollama-coding-models" aria-hidden="true">#</a></h2>
 <p>Enough to hold the model plus its context window: by our estimate 16GB for the small picks and 32GB for 24B to 30B coding models. The only primary figures for these models are on Ollama’s <a href="https://ollama.com/library/gpt-oss">gpt-oss page</a>, where the 20B model runs in as little as 16GB of memory and the 120B model fits on a single 80GB GPU. Quantization stores each weight in fewer bits, which is why one model comes in several sizes: on Ollama’s <a href="https://ollama.com/library/qwen3-coder/tags">qwen3-coder tags page</a>, the 30B model is 19GB at 4 bit, 32GB at 8 bit and 61GB at 16 bit.</p>
 <p>These all list tool calling on their Ollama library pages, checked 15 Sep 2026. The gpt-oss memory figures are Ollama’s; the rest are our estimates from download size plus context:</p>
@@ -341,7 +341,7 @@
 
         </section>
         <section class="sec" aria-labelledby="is-ollama-as-good-as-claude-for-coding">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="is-ollama-as-good-as-claude-for-coding" tabindex="-1">Is Ollama as good as Claude for coding? <a class="anchor" href="#is-ollama-as-good-as-claude-for-coding" aria-hidden="true">#</a></h2>
 <p>Not on long agent runs, as of September 2026. On the same Bash Only leaderboard, Claude 4.5 Opus resolved 76.8% of issues in a February 2026 run, about 20 points above Devstral Small, and it averaged about 33 model calls per issue against Devstral’s 87. When the model is local, every one of those calls runs on your own GPU, so a long loop costs time even when it costs no tokens.</p>
 <p>Tool calling is the other soft spot. It only works on models built for it, and it depends on each model’s template: Ollama 0.32.3 (23 July 2026) fixed “GLM tool calls being silently dropped at the end of generation”. Hosted frontier models also keep their big windows without touching your RAM.</p>
@@ -349,7 +349,7 @@
 
         </section>
         <section class="sec" aria-labelledby="when-is-ollama-good-enough-for-coding">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="when-is-ollama-good-enough-for-coding" tabindex="-1">When is Ollama good enough for coding? <a class="anchor" href="#when-is-ollama-good-enough-for-coding" aria-hidden="true">#</a></h2>
 <p>When the task is small or the code cannot leave your machine. By use case:</p>
 <ul>
@@ -363,7 +363,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Which Ollama model is best for coding?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The best one that fits your memory with room for context. On Ollama&#39;s library pages on 15 Sep 2026, devstral-small-2 (15GB), qwen3.8:27b (18GB) and qwen3-coder:30b (19GB) all list tool calling and by our estimate suit a 32GB machine, while qwen3.5 (6.6GB) suits 16GB. Skip codellama, qwen2.5-coder and Llama 3.x for agent work, because Ollama&#39;s own launcher warns against them.</p></details>
           <details><summary>Does Ollama send my code to the internet?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not when the model is local. Ollama&#39;s FAQ says it does not see your prompts or data when you run locally, while cloud models, tags such as qwen3.5:cloud or gpt-oss:120b-cloud, are processed on Ollama&#39;s servers. To rule the cloud out, set OLLAMA_NO_CLOUD=1 and restart Ollama.</p></details>

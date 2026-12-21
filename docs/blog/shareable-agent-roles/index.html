@@ -254,7 +254,7 @@
 <p>This post is about a small idea with an outsized payoff: <strong>make an agent role a portable artifact</strong> — something you can hand to someone, the way you’d hand them a file. In v0.2.8 we shipped that idea as <strong>Shareable Hires</strong>, and a gallery to share them in, called <strong>The Hiring Fair</strong>. Here’s why portable roles matter, what the format encodes, and the trust design that makes “hire from a link” both easy and safe.</p>
 
         <section class="sec" aria-labelledby="the-problem-a-good-role-is-tacit-knowledge">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-problem-a-good-role-is-tacit-knowledge" tabindex="-1">The problem: a good role is tacit knowledge <a class="anchor" href="#the-problem-a-good-role-is-tacit-knowledge" aria-hidden="true">#</a></h2>
 <p>Spin up an agent that’s genuinely good at one job — say, reviewing pull requests — and notice how much of the value is <em>configuration</em>, not code. You picked a provider. You picked a model that’s strong enough for the task but not wastefully expensive (<a href="/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/">the clone army trap</a> is what happens when you skip this). You set command flags. You wrote a goal prompt sharp enough that the agent doesn’t need a follow-up question. You gave it the right capabilities and a token budget so it can’t quietly torch your bill.</p>
 <p>That’s a real, hard-won bundle of decisions. And right now, it lives in exactly one place: your setup. If a teammate wants the same PR reviewer, your options are bad. You can write a tutorial — paragraphs of “set the model to X, add these flags, here’s the prompt I use” — and hope they transcribe it correctly. Or you can screen-share and walk them through the dialog field by field.</p>
@@ -262,7 +262,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-idea-a-role-as-a-file-you-can-pass-around">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-idea-a-role-as-a-file-you-can-pass-around" tabindex="-1">The idea: a role as a file you can pass around <a class="anchor" href="#the-idea-a-role-as-a-file-you-can-pass-around" aria-hidden="true">#</a></h2>
 <p>The fix is to stop describing roles and start <em>packaging</em> them. A <strong>hire</strong> is a small JSON manifest — format id <code>munder-difflin/hire@1</code> — that captures a role-configured agent in full:</p>
 <ul>
@@ -292,7 +292,7 @@
 
         </section>
         <section class="sec" aria-labelledby="two-ways-to-hire-one-pipeline">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="two-ways-to-hire-one-pipeline" tabindex="-1">Two ways to hire, one pipeline <a class="anchor" href="#two-ways-to-hire-one-pipeline" aria-hidden="true">#</a></h2>
 <p>There are two front doors, and they both lead to the same place.</p>
 <ul>
@@ -318,7 +318,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-trust-design-import-never-spawns">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-trust-design-import-never-spawns" tabindex="-1">The trust design: import never spawns <a class="anchor" href="#the-trust-design-import-never-spawns" aria-hidden="true">#</a></h2>
 <p>This is the heart of the UX, and it’s a single, load-bearing rule: <strong>importing a hire never spawns anything.</strong> Whether it arrives by deep link or file, an imported manifest only ever <em>pre-fills the Add-Agent modal</em>, behind an explicit “imported” banner so you always know this config came from outside. You review every field — the goal, the flags, the budget — and <strong>you</strong> click spawn. A role you got from the internet is inert data until a human acts on it. The human is the spawn gate, every time.</p>
 <p>A few properties make that guarantee real rather than aspirational: there’s <strong>no executable in the format</strong> — a manifest names a provider preset, and the actual binary always comes from your own local install, never the file (<code>provider: &quot;custom&quot;</code> is rejected outright). The import is <strong>validated and bounded</strong>, so a malformed or oversized manifest is refused, not trusted. The mechanics of treating a downloaded manifest as untrusted input — the validation, the bounds, the threat model — get their own <a href="/blog/hire-manifest-untrusted-input/">security deep-dive</a>; here the takeaway is the principle. <strong>Portability and safety aren’t in tension</strong> as long as import is data-only and a human owns the spawn. You can share a role freely <em>because</em> sharing it can’t, by construction, run anything.</p>
@@ -326,7 +326,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-hiring-fair-a-gallery-of-ready-made-roles">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-hiring-fair-a-gallery-of-ready-made-roles" tabindex="-1">The Hiring Fair: a gallery of ready-made roles <a class="anchor" href="#the-hiring-fair-a-gallery-of-ready-made-roles" aria-hidden="true">#</a></h2>
 <p>Portable roles are more fun when there’s somewhere to get them. <strong>The Hiring Fair</strong> is a static community gallery at <a href="https://munderdiffl.in/hires/">munderdiffl.in/hires</a> — no login, no trackers, MIT-licensed — stocked with roles from the cast:</p>
 <ul>
@@ -342,7 +342,7 @@
 
         </section>
         <section class="sec" aria-labelledby="why-it-matters-a-registry-for-roles">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-it-matters-a-registry-for-roles" tabindex="-1">Why it matters: a registry for roles <a class="anchor" href="#why-it-matters-a-registry-for-roles" aria-hidden="true">#</a></h2>
 <p>Here’s the thesis. Once a role is a portable artifact, something compounding happens — a <strong>community growth loop</strong>. The best-tuned roles can be shared, then forked, then improved, then shared again. The person who finally nails the “security auditor” prompt doesn’t keep that win to themselves and doesn’t bury it in a blog post; they export a hire, and everyone downstream starts from their best version instead of from a blank box. Good configuration stops being a thing each person rediscovers and becomes a thing the community <em>accumulates</em>.</p>
 <p>This is the same move package registries made for code. Before npm or PyPI, reusing a library meant copying files and re-reading install instructions; the registry turned “here’s how you set it up” into “here’s the artifact, take it.” Shareable Hires does that for agent <em>roles</em>. “Hire Pam” becomes the easy on-ramp that “write a system prompt” never was — and the floor that the <a href="/blog/how-the-god-orchestrator-works/">GOD orchestrator</a> coordinates can fill up with proven coworkers instead of guesses.</p>
@@ -350,7 +350,7 @@
 
         </section>
         <section class="sec" aria-labelledby="go-browse-the-hiring-fair">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="go-browse-the-hiring-fair" tabindex="-1">Go browse The Hiring Fair <a class="anchor" href="#go-browse-the-hiring-fair" aria-hidden="true">#</a></h2>
 <p>The fastest way to feel the idea is to use it. Open <a href="https://munderdiffl.in/hires/">The Hiring Fair</a>, pick a role that matches something on your plate, flip it to your provider, and hire it — then read every field in the modal before you spawn, because that review step is the whole point.</p>
 <ul>
@@ -364,7 +364,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is a &#39;shareable agent role&#39;?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s an agent role packaged as a portable file — a small JSON manifest (format id munder-difflin/hire@1) that captures everything needed to spin up a role-configured agent: name, avatar, provider, model, command flags, a goal/role description, capability tags, and a token budget. We call one a &#39;hire.&#39; Instead of explaining your setup in a tutorial, you hand someone the file and they get the same coworker.</p></details>
           <details><summary>Why should agent roles be portable at all?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because a good role is real, hard-won configuration work — the right provider and model, the right flags, a sharp goal prompt, sane capabilities and a token budget — and today that knowledge is trapped in one person&#39;s setup or buried in prose. Portability turns that tacit knowledge into an artifact you can share, fork, and improve, the same move package registries made for code libraries.</p></details>

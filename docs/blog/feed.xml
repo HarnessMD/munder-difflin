@@ -48,6 +48,14 @@
     <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
   </entry>
   <entry>
+    <title>How to &quot;Mega Swarm&quot; like XQC?</title>
+    <link href="https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/" />
+    <id>https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Every way to mega swarm like xQc: Munder Difflin, Claude Code and Codex subagents, agent teams, Git worktrees and the big agent SDKs. Checked 21 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</title>
     <link href="https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/" />
     <id>https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-12T00:00:00.000Z</published>
     <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gpt-6-3-astra/" />
-    <id>https://munderdiffl.in/blog/gpt-6-3-astra/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
   </entry>
 </feed>
