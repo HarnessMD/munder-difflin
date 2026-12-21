@@ -36,75 +36,61 @@ faq:
     a: "Yes. The guide installs an engine on Mac, Windows and Linux."
 ---
 
-<div class="callout tldr"><span class="ic">TL;DR</span><p><strong>Open Munder Difflin 0.6.4 on a computer with no engine. On the step called Your AI engine, pick Claude Code and choose Install Claude Code.</strong> The app downloads, installs and checks it in the background, with no terminal and no admin password. Then you sign in from the same screen. Claude Code needs a paid Claude plan. If you do not have one, pick <strong>Antigravity</strong>, free with a Google sign in.</p></div>
+<div class="callout tldr"><span class="ic">TL;DR</span><p><strong>On the Your AI engine screen, choose Install Claude Code.</strong> Munder Difflin 0.6.4 downloads, installs and checks it for you. Then you sign in.</p></div>
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. From 0.6.4 it can install Claude Code without a terminal: the app does the download, the install and the check itself.
+**Check your plan first.** Claude Code requires a paid Claude plan, Pro or above. The free Claude plan won’t work. For a free option, choose Antigravity and sign in with Google.
 
-This page follows the 0.6.4 release notes and the words on the app's own screens, checked on 21 Dec 2026. It is one of the tutorials for [Munder Difflin 0.6.4](/blog/munder-difflin-0-6-4/).
+## How do I install Claude Code without a terminal?
 
-## What do I need before I start?
+[Download Munder Difflin](https://harnessmd.com/download) and open it. It’s a free, open source desktop app that runs a team of AI agents on your computer. On Mac, Windows and Linux, the guide uses the vendor’s installer. You don’t need Node or an admin password.
 
-You need an account for the engine you pick, and nothing else installed. An engine is the AI tool an agent runs on. The guide offers three, and its screen says what each one needs:
+<figure class="mg" data-scene="engine-tour"><img src="/blog/assets/mg/engine-tour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jim walks through choosing Claude Code, downloading, installing, checking and signing in."><figcaption>Select any step to pause the example. You choose the engine and sign in. The app handles the three steps in between.</figcaption></figure>
 
-<figure class="mg" data-scene="engines"><img src="/blog/assets/media/install-claude-code-without-terminal/engines.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Pick the engine your account fits. Three doors stand in a row. A yellow door marked Claude Code has a tag reading paid Claude plan. A blue door marked Codex has a tag reading ChatGPT plan or OpenAI API key. A mint door marked Antigravity has a tag reading free with a Google sign in. Each door opens in turn. A tap plays it again."><figcaption>Three engines, three kinds of account. Pick the door you already have a key for.</figcaption></figure>
+1. **Choose Claude Code.** On first run, look for **Your AI engine**. If you have no engine installed, you’ll see “You do not have an engine yet.” Claude Code is already selected.
+2. **Choose Install Claude Code.** Allow a minute or two for **Download**, **Install** and **Check**. **Show details** opens the log. **Cancel** stops the install.
+3. **Sign in from the same screen.** Your browser opens. Sign in with your own account and the guide continues.
 
-| Engine | What the screen says it needs |
+**Already see Installed?** Choose **Use Claude Code**. The app won’t install it twice.
+
+## Which account should I use?
+
+An engine is the AI tool an agent runs on. The same guide can install any of these three.
+
+| Engine | What you need |
 |---|---|
-| Claude Code | A paid Claude plan, Pro or above. The free Claude plan does not include it. |
-| Codex | A ChatGPT plan or an OpenAI API key. |
-| Antigravity | Free with a Google sign in. |
+| Claude Code | Paid Claude plan, Pro or above |
+| Codex | ChatGPT plan or OpenAI API key |
+| Antigravity | Google sign-in, free |
 
-You do not need Node, admin rights or any other tool on the computer first. Anthropic lists what Claude Code itself needs on its [setup page](https://code.claude.com/docs/en/setup).
+If your operating system is too old for the engine, the app asks you to pick another one.
 
-## How do I install Claude Code from inside the app?
+## What if sign-in stalls?
 
-Pick it on the engine step and choose **Install Claude Code**. The app does the rest in the background.
+**If the browser shows a code, paste it into the box in the app.** You can also switch engines or choose **Start anyway** on any screen.
 
-1. **Get the app.** Download Munder Difflin 0.6.4 from [harnessmd.com/download](https://harnessmd.com/download) and open it.
-2. **Reach the engine step.** Go through the first run until **Your AI engine**. With nothing installed it says "You do not have an engine yet."
-3. **Pick Claude Code.** It is the default. Choose **Install Claude Code**.
-4. **Wait a minute or two.** The install moves through Download, Install and Check. **Show details** opens the log if you want it, and **Cancel** stops it.
-5. **Sign in.** The next section covers it.
+## What if the download fails?
 
-<figure class="mg" data-scene="stages"><img src="/blog/assets/media/install-claude-code-without-terminal/stages.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line The app does the three steps. A parcel rides a conveyor belt past three stations marked Download, Install and Check, and each lights mint as the parcel passes. Below the belt, a terminal window and a padlock sit unused with a small label reading not needed. A tap plays it again."><figcaption>Download, install, check. The terminal and the admin password stay on the shelf.</figcaption></figure>
+**Only the manual recovery step needs a terminal.** Look for **Do it in one step**. The app explains what happened, such as a blocked download or a file held by your antivirus.
 
-The app uses the vendor's own installer, so what lands on your computer is the same Claude Code you would get by hand. It works on Mac, Windows and Linux.
+<figure class="mg" data-scene="engine-retry"><img src="/blog/assets/mg/engine-retry.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dwight shows how to copy the command, run it in a terminal and return to the guide."><figcaption>The app supplies the command. You don’t have to write one.</figcaption></figure>
 
-## How do I sign in?
-
-You sign in from the same screen. Your browser opens, you sign in with your own account, and the guide carries on.
-
-If the browser does not come back, the screen gives you other ways forward. When the page shows a code, paste it into the box on the screen. **Start anyway** is on every screen, so you are never stuck on this step. You can also choose another engine.
-
-## What if the install fails?
-
-The app shows one command to run by hand, and then carries on by itself. Here you do touch a terminal, and it is a copy and a paste.
-
-<figure class="mg" data-scene="fallback"><img src="/blog/assets/media/install-claude-code-without-terminal/fallback.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line If the download is blocked, one command usually gets through. A parcel on a road stops at a lilac barrier marked network. A side road opens with a sign reading Do it in one step, the parcel takes it and arrives at a mint house. A pill reads Copy, paste, and the app carries on. A tap plays it again."><figcaption>A blocked download takes the side road: one command, then the guide picks up again.</figcaption></figure>
-
-The screen is called **Do it in one step**. It names the cause in plain words, for example "Your network blocked the download." or "Your antivirus is holding the file." Then:
-
-1. Choose **Copy** to copy the command.
-2. Choose **Open Terminal** on a Mac or **Open PowerShell** on Windows. On Linux, open a terminal.
+1. Choose **Copy** on that screen.
+2. On Mac, choose **Open Terminal**. On Windows, choose **Open PowerShell**. On Linux, open a terminal.
 3. Paste the command and press Return or Enter.
-4. Go back to the app. It watches for the engine and carries on as soon as it lands.
+4. Return to the app. It continues as soon as it detects the engine.
 
-## Does the engine stay up to date?
+## How do I keep the engine up to date?
 
-Yes. Installed engines are updated in the background when the app starts, at most once a day.
+**Updates run in the background at startup, at most once a day.** To update sooner, open Settings and choose **Update now** beside the engine. A failed update appears on that row.
 
-Settings has an **Update now** button for each engine, and a failed update shows on that engine's row. The model picker lists only the models your installed version supports, so you do not pick a model your engine cannot run.
+The model picker shows only the models your installed version supports.
 
-## When does this guide not help?
+## What should I do next?
 
-It does not help if you want Claude Code on the free Claude plan. The plan rule is Anthropic's, and no installer changes it. Pick Antigravity on the same screen instead.
+[Set up your first agent](/blog/how-to-install-and-use-munder-difflin/) or [add a second engine to your office](/blog/run-a-mixed-engine-office/).
 
-Three more cases:
+If you only want Claude Code, follow [Anthropic’s setup instructions](https://code.claude.com/docs/en/setup). We also have a [Claude Code guide](/blog/how-to-use-claude-code/) and a [Codex command line guide](/blog/how-to-install-codex-cli/).
 
-* **The engine is already there.** The screen shows an **Installed** chip and the button reads **Use Claude Code**. Nothing is installed twice.
-* **Your system is too old.** The app says the engine does not run on this version of your system and asks you to pick another.
-* **You only want the engine, not the office.** Then install it by hand from Anthropic's setup page above. Our [Claude Code guide](/blog/how-to-use-claude-code/) and [Codex CLI install guide](/blog/how-to-install-codex-cli/) cover that route.
+This guide follows the [Munder Difflin 0.6.4](/blog/munder-difflin-0-6-4/) release notes and app screens, checked on 21 December 2026.
 
-Once the engine is in, [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) takes you through your first agent. You can add a second engine later and [run a mixed engine office](/blog/run-a-mixed-engine-office/). The terminal will still be there if you miss it.
-
-<link rel="stylesheet" href="/blog/assets/media/install-claude-code-without-terminal/motion.css"><script defer src="/blog/assets/media/install-claude-code-without-terminal/motion.js"></script>
+<link rel="stylesheet" href="/blog/assets/mg/kit.css"><script defer src="/blog/assets/mg/kit.js"></script><script defer src="/blog/assets/mg/office.js"></script>

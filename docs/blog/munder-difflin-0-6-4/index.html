@@ -184,7 +184,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-12-21">21 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>5 min read</span>
+      <span>4 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-story" href="/blog/topics/story/">Story</a>
@@ -195,7 +195,7 @@
     <div class="band-in two">
       <div class="answer">
         <p class="lbl">The short answer</p>
-        <div class="a"><p><strong>Munder Difflin 0.6.4 lets you run two or more offices side by side, and closing one leaves the others working.</strong> The task board gets <strong>projects and due dates</strong>. A guide in the app installs Claude Code, Codex or Antigravity for you, with no terminal. Talk answers from your cloud memory, and temps are kept to your own folders and engines.</p></div>
+        <div class="a"><p><strong>Close one office. The other keeps working.</strong> Munder Difflin 0.6.4 also adds projects, due dates and a guide that installs your AI engine.</p></div>
         <p class="checked"><span class="dot" aria-hidden="true"></span>Checked <time datetime="2026-12-21">21 Dec 2026</time></p>
       </div>
       <div>
@@ -214,12 +214,12 @@
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#what-is-new-in-munder-difflin-064">What is new in Munder Difflin 0.6.4?</a></li>
-          <li><a href="#can-i-run-two-offices-at-the-same-time">Can I run two offices at the same time?</a></li>
-          <li><a href="#what-changed-on-the-task-board">What changed on the task board?</a></li>
-          <li><a href="#do-i-still-need-a-terminal-to-set-up-an-engine">Do I still need a terminal to set up an engine?</a></li>
-          <li><a href="#what-is-new-in-talk-and-for-temps">What is new in Talk and for temps?</a></li>
-          <li><a href="#what-else-is-in-064">What else is in 0.6.4?</a></li>
+          <li><a href="#what-happens-when-i-close-an-office">What happens when I close an office?</a></li>
+          <li><a href="#which-tasks-are-late">Which tasks are late?</a></li>
+          <li><a href="#do-i-need-a-terminal-to-get-started">Do I need a terminal to get started?</a></li>
+          <li><a href="#where-does-talk-look-for-answers">Where does Talk look for answers?</a></li>
+          <li><a href="#can-a-temp-work-in-another-folder">Can a temp work in another folder?</a></li>
+          <li><a href="#what-else-changed">What else changed?</a></li>
           <li><a href="#guess-what-it-is-open-source">Guess what? It is open source</a></li>
           <li><a href="#how-do-i-get-064">How do I get 0.6.4?</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -236,12 +236,12 @@
         <details class="toc-m">
           <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#what-is-new-in-munder-difflin-064">What is new in Munder Difflin 0.6.4?</a></li>
-            <li><a href="#can-i-run-two-offices-at-the-same-time">Can I run two offices at the same time?</a></li>
-            <li><a href="#what-changed-on-the-task-board">What changed on the task board?</a></li>
-            <li><a href="#do-i-still-need-a-terminal-to-set-up-an-engine">Do I still need a terminal to set up an engine?</a></li>
-            <li><a href="#what-is-new-in-talk-and-for-temps">What is new in Talk and for temps?</a></li>
-            <li><a href="#what-else-is-in-064">What else is in 0.6.4?</a></li>
+            <li><a href="#what-happens-when-i-close-an-office">What happens when I close an office?</a></li>
+            <li><a href="#which-tasks-are-late">Which tasks are late?</a></li>
+            <li><a href="#do-i-need-a-terminal-to-get-started">Do I need a terminal to get started?</a></li>
+            <li><a href="#where-does-talk-look-for-answers">Where does Talk look for answers?</a></li>
+            <li><a href="#can-a-temp-work-in-another-folder">Can a temp work in another folder?</a></li>
+            <li><a href="#what-else-changed">What else changed?</a></li>
             <li><a href="#guess-what-it-is-open-source">Guess what? It is open source</a></li>
             <li><a href="#how-do-i-get-064">How do I get 0.6.4?</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -255,68 +255,41 @@
         </div>
 
         
-<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Munder Difflin 0.6.4 is the release where one office stops being the limit.</p>
-<p>Everything below comes from the 0.6.4 release notes and the app’s own What’s new page. Five tutorials go with this post.</p>
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is a free, open source desktop app that runs a team of AI agents on your computer. Now you can run two or more teams in separate windows.</p>
+<p><strong>Updating from 0.6.3 or earlier with several offices open?</strong> Quit all of them first. Reopen the app and update from the office that opens.</p>
 
-        <section class="sec" aria-labelledby="what-is-new-in-munder-difflin-064">
+        <section class="sec" aria-labelledby="what-happens-when-i-close-an-office">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="what-is-new-in-munder-difflin-064" tabindex="-1">What is new in Munder Difflin 0.6.4? <a class="anchor" href="#what-is-new-in-munder-difflin-064" aria-hidden="true">#</a></h2>
-<p>Five main things are new, and each has a tutorial of its own.</p>
-<div class="table-scroll">
-<table>
-<thead>
-<tr>
-<th>New in 0.6.4</th>
-<th>What you can do now</th>
-<th>Tutorial</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Offices on their own</td>
-<td>Run two or more offices side by side</td>
-<td><a href="/blog/run-multiple-ai-agent-offices/">Run multiple offices</a></td>
-</tr>
-<tr>
-<td>Projects and due dates</td>
-<td>Group cards into projects and see what is late</td>
-<td><a href="/blog/ai-agent-task-board-projects-and-due-dates/">Projects on the task board</a></td>
-</tr>
-<tr>
-<td>Engine install guide</td>
-<td>Get Claude Code, Codex or Antigravity with no terminal</td>
-<td><a href="/blog/install-claude-code-without-terminal/">Install an engine</a></td>
-</tr>
-<tr>
-<td>Talk and cloud memory</td>
-<td>Ask by voice what your office knows</td>
-<td><a href="/blog/munder-difflin-talk-memory/">Talk and your memory</a></td>
-</tr>
-<tr>
-<td>Limits on temps</td>
-<td>Keep temps to your own folders and engines</td>
-<td><a href="/blog/ai-agent-folder-permissions/">Temps and your folders</a></td>
-</tr>
-</tbody>
-</table>
-</div>
+          <h2 id="what-happens-when-i-close-an-office" tabindex="-1">What happens when I close an office? <a class="anchor" href="#what-happens-when-i-close-an-office" aria-hidden="true">#</a></h2>
+<p><strong>Each office folder runs in its own window.</strong> Even if one office crashes, the others keep going.</p>
+<figure class="mg" data-scene="two-offices"><img src="/blog/assets/mg/two-offices.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Office A closes while Pam and Oscar keep working in Office B."><figcaption>Try Close A, then Open both. Watch the team in Office B.</figcaption></figure>
+<p>If no office is open and you have several folders, the app asks which to open. Updates name the offices they will close and reopen them afterward.</p>
+<p>When a folder first becomes a separate office, here is what comes with it.</p>
+<ul>
+<li><strong>You keep</strong> its agents, memory and tasks. Each office has its own <a href="/blog/munder-difflin-orchestrator/">orchestrator</a>.</li>
+<li><strong>You get a copy</strong> of the main office’s general settings. Only updates, dictation and the lid switch stay shared.</li>
+<li><strong>Set up these items again.</strong> Reconnect Slack, webhooks, integration keys and repositories. Set schedules and token limits for this office.</li>
+</ul>
+<p><a href="/blog/run-multiple-ai-agent-offices/">Run multiple offices step by step</a>.</p>
 
         </section>
-        <section class="sec" aria-labelledby="can-i-run-two-offices-at-the-same-time">
+        <section class="sec" aria-labelledby="which-tasks-are-late">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
-          <h2 id="can-i-run-two-offices-at-the-same-time" tabindex="-1">Can I run two offices at the same time? <a class="anchor" href="#can-i-run-two-offices-at-the-same-time" aria-hidden="true">#</a></h2>
-<p>Yes. Each office folder opens in its own window and runs on its own, so closing one, or a crash in it, leaves the others working.</p>
-<figure class="mg" data-scene="offices"><img src="/blog/assets/media/munder-difflin-0-6-4/offices.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white. Two small office buildings stand side by side, each with lit yellow windows, under the line Each office runs on its own. The left building closes, its windows go pale and it gets a tag reading closed, while the right one stays lit. A mint pill reads Close one. The others keep working. A tap plays it again."><figcaption>Two offices as two buildings: closing one does not switch off the other.</figcaption></figure>
-<p>With no office open and more than one folder on your list, the app asks which office to open. An update names the offices it will close and opens them again after it.</p>
-<p>Each office has its own settings, except updates, dictation and the lid switch, which all offices share. Each office also keeps its own <a href="/blog/munder-difflin-orchestrator/">orchestrator</a>. A folder that opens as an office of its own for the first time keeps its agents, memory and tasks, and starts with a copy of your main office’s general settings. Set up its schedules, Slack, webhooks, Integrations keys, repositories and token limits again there.</p>
+          <h2 id="which-tasks-are-late" tabindex="-1">Which tasks are late? <a class="anchor" href="#which-tasks-are-late" aria-hidden="true">#</a></h2>
+<p><strong>Open Projects to see what’s done, left, blocked or late.</strong> Group related cards into a project and give each card a due date.</p>
+<figure class="mg" data-scene="project-cards"><img src="/blog/assets/mg/project-cards.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Pam groups Draft, Review and Publish under Launch. Review is late."><figcaption>Select Add dates to see which task needs attention.</figcaption></figure>
+<p>Only you can create a project. If an agent names a new one on a card, choose <strong>Create it</strong>.</p>
+<p>Use a specific date. If the app can’t read a date like “next Friday”, it keeps the words and never marks the card late.</p>
+<p><a href="/blog/ai-agent-task-board-projects-and-due-dates/">Set up projects and due dates</a>.</p>
 
         </section>
-        <section class="sec" aria-labelledby="what-changed-on-the-task-board">
+        <section class="sec" aria-labelledby="do-i-need-a-terminal-to-get-started">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
-          <h2 id="what-changed-on-the-task-board" tabindex="-1">What changed on the task board? <a class="anchor" href="#what-changed-on-the-task-board" aria-hidden="true">#</a></h2>
-<p>Cards now have projects and due dates. Group cards into projects, give a card a due date, and the Projects view shows what is done, left, blocked and late in each.</p>
-<figure class="mg" data-scene="board"><img src="/blog/assets/media/munder-difflin-0-6-4/board.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Cards get a project and a due date. Six loose paper cards slide into two folders, a blue one marked Launch and a lilac one marked Hiring. A small calendar leaf lands on one card, and a yellow tag reading late appears on a card whose day has passed. A tap plays it again."><figcaption>Loose cards go into projects, and a card past its day is marked late.</figcaption></figure>
-<p>Only you make projects. When an agent names one on a card, one click on <strong>Create it</strong> makes it. A due date the app cannot read as a day, such as next Friday, shows as written and is never late.</p>
+          <h2 id="do-i-need-a-terminal-to-get-started" tabindex="-1">Do I need a terminal to get started? <a class="anchor" href="#do-i-need-a-terminal-to-get-started" aria-hidden="true">#</a></h2>
+<p><strong>The app can install your first engine for you.</strong> An engine is the AI tool an agent uses. If you have none installed, choose Claude Code, Codex or Antigravity on Mac, Windows or Linux.</p>
+<figure class="mg" data-scene="engine-tour"><img src="/blog/assets/mg/engine-tour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jim walks through choosing Claude Code, downloading, installing, checking and signing in."><figcaption>Select any step to pause the example. You choose the engine and sign in. The app handles the three steps in between.</figcaption></figure>
+<p>The guide needs no terminal or admin password. Sign in from the same screen. The app checks for engine updates at startup, at most once a day. You can also choose <strong>Update now</strong> in Settings. The model picker lists only models your installed version supports.</p>
+<p><a href="/blog/install-claude-code-without-terminal/">Choose an engine and install it</a>.</p>
 
           <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -334,39 +307,45 @@
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="do-i-still-need-a-terminal-to-set-up-an-engine">
+        <section class="sec" aria-labelledby="where-does-talk-look-for-answers">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="do-i-still-need-a-terminal-to-set-up-an-engine" tabindex="-1">Do I still need a terminal to set up an engine? <a class="anchor" href="#do-i-still-need-a-terminal-to-set-up-an-engine" aria-hidden="true">#</a></h2>
-<p>No. If the computer has no engine yet, a guide in the app installs Claude Code, Codex or Antigravity for you on Mac, Windows and Linux, with no terminal and no admin password, and you sign in from the same screen.</p>
-<figure class="mg" data-scene="install"><img src="/blog/assets/media/munder-difflin-0-6-4/install.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line The app installs the engine for you. A parcel rides a conveyor belt past three stations marked Download, Install and Check, and each station lights mint as the parcel passes. At the end a mint pill reads No terminal, no admin password. A tap plays it again."><figcaption>The engine install as a conveyor: download, install, check.</figcaption></figure>
-<p>An engine is the AI tool an agent runs on. Installed engines are now updated in the background when the app starts, at most once a day, and the model picker lists only the models your installed version supports. Settings has an <strong>Update now</strong> button for each engine.</p>
+          <h2 id="where-does-talk-look-for-answers" tabindex="-1">Where does Talk look for answers? <a class="anchor" href="#where-does-talk-look-for-answers" aria-hidden="true">#</a></h2>
+<p><strong>With Pro and the cloud copy on, Talk searches your cloud memory.</strong> Ask a question by voice. Talk reads the notes without changing them and tells you whose notes it used. Turn the cloud copy off and Talk searches this computer.</p>
+<p><a href="/blog/how-to-talk-to-your-orchestrator/">Try your first voice brief</a> or <a href="/blog/munder-difflin-talk-memory/">see how Talk uses memory</a>.</p>
 
         </section>
-        <section class="sec" aria-labelledby="what-is-new-in-talk-and-for-temps">
+        <section class="sec" aria-labelledby="can-a-temp-work-in-another-folder">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
-          <h2 id="what-is-new-in-talk-and-for-temps" tabindex="-1">What is new in Talk and for temps? <a class="anchor" href="#what-is-new-in-talk-and-for-temps" aria-hidden="true">#</a></h2>
-<p>Talk answers from your cloud memory, and temps are kept to your folders.</p>
-<p>With Pro and the cloud copy on, ask what your office knows about something and Talk searches it, read only, and says whose notes the answer comes from. With it off, Talk searches this computer. If you have never used Talk, start with <a href="/blog/how-to-talk-to-your-orchestrator/">how to brief your orchestrator</a>.</p>
-<p>A temp is a short lived agent started for one job. Temps are now kept to your project folders and engines. When an agent asks for a temp in another folder on this computer, it waits in your Inbox until you approve or reject it. Some folders, such as the office’s own, are always refused.</p>
+          <h2 id="can-a-temp-work-in-another-folder" tabindex="-1">Can a temp work in another folder? <a class="anchor" href="#can-a-temp-work-in-another-folder" aria-hidden="true">#</a></h2>
+<p><strong>You decide in your Inbox.</strong> A temp is an agent hired for one job. Temps stay within your project folders and engines.</p>
+<figure class="mg" data-scene="temp-request"><img src="/blog/assets/mg/temp-request.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A temp waits for approval in the Inbox before starting in a new folder."><figcaption>Choose Approve to see what happens when you allow a new project folder.</figcaption></figure>
+<p>If an agent requests a temp in another folder on this computer, you can approve or reject it. The app always refuses some folders, including the office’s own folder.</p>
+<p><a href="/blog/ai-agent-folder-permissions/">See which folders temps can use</a>.</p>
 
         </section>
-        <section class="sec" aria-labelledby="what-else-is-in-064">
+        <section class="sec" aria-labelledby="what-else-changed">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
-          <h2 id="what-else-is-in-064" tabindex="-1">What else is in 0.6.4? <a class="anchor" href="#what-else-is-in-064" aria-hidden="true">#</a></h2>
-<p>A lot of smaller work, most of it fixes.</p>
+          <h2 id="what-else-changed" tabindex="-1">What else changed? <a class="anchor" href="#what-else-changed" aria-hidden="true">#</a></h2>
+<p><strong>Messages and agents</strong></p>
 <ul>
-<li><strong>Claude Code plans in Messages.</strong> When Claude Code opens a plan in its sidebar, it shows in Messages as a card with Start, Comment and Close. Its sub agents and background shells are a chip in the agent’s header that opens a list.</li>
-<li><strong>Pro is lighter.</strong> As of Dec 2026, the main window loads 28.5% less code at start, and the app writes to disk far less when idle.</li>
-<li><strong>The queue.</strong> A queued message goes in while an engine runs something in the background, and one unconfirmed send no longer holds the rest.</li>
-<li><strong>Pickers.</strong> A model picked in the message box is the model everywhere. An effort pick is set, or says why not, within two minutes.</li>
-<li><strong>Temps close.</strong> A temp is closed when its job ends, also after a restart, and every agent the floor shows is in the sidebar, so you can archive it.</li>
-<li><strong>Dictation.</strong> It works the same from the mic button, the Stapler and holding Option, and follows the one engine you pick in Settings.</li>
-<li><strong>Folder trust.</strong> A folder trust prompt no longer stalls an agent. Any prompt that still appears shows in Messages with its choices as buttons.</li>
-<li><strong>New models.</strong> Gemini 4 Carbon (Ultra plan only) and Gemini 4 Neon for Antigravity agents.</li>
-<li><strong>Windows updates.</strong> An update installs without the installer’s pages, and one that cannot finish says why and offers Check again.</li>
-<li><strong>Linux.</strong> If the AppImage crashes before it is ready, it tries to start once more.</li>
+<li>Claude Code plans appear as cards with <strong>Start</strong>, <strong>Comment</strong> and <strong>Close</strong>. The chip in the agent’s header lists its subagents and background shells.</li>
+<li>Queued messages go through during background work. One unconfirmed send no longer holds up the rest.</li>
+<li>Folder trust prompts no longer stall agents. Any prompt that still appears has buttons in Messages.</li>
+<li>Temps close when their job ends, even after a restart. Every agent on the floor appears in the sidebar, where you can archive it.</li>
 </ul>
-<p>Also new: the Windows app and its installers are signed by HarnessMD Inc., and Traditional Chinese (Taiwan) and European Portuguese bring the app to 13 languages. Traditional Chinese started from a translation by HsienW, and European Portuguese from one by Fairydx.</p>
+<p><strong>Models and dictation</strong></p>
+<ul>
+<li>Picking a model in the message box updates it everywhere. Within two minutes, the app applies an effort choice or explains why it couldn’t.</li>
+<li>Antigravity agents can use Gemini 4 Neon and, on the Ultra plan only, Gemini 4 Carbon.</li>
+<li>The mic button, the Stapler and holding Option all use the dictation engine you choose in Settings.</li>
+</ul>
+<p><strong>Performance and updates</strong></p>
+<ul>
+<li>As of December 2026, the Pro main window loads 28.5% less code at startup. The app writes to disk less often while idle.</li>
+<li>HarnessMD Inc. signs the Windows app and installers. Windows updates skip the installer pages. If an update fails, the app explains why and offers <strong>Check again</strong>.</li>
+<li>On Linux, the AppImage tries once more if it crashes during startup.</li>
+</ul>
+<p><strong>The app now supports 13 languages.</strong> Traditional Chinese (Taiwan) started with HsienW’s translation and European Portuguese with Fairydx’s.</p>
 
         </section>
         <section class="sec" aria-labelledby="guess-what-it-is-open-source">
@@ -378,10 +357,10 @@
         <section class="sec" aria-labelledby="how-do-i-get-064">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-do-i-get-064" tabindex="-1">How do I get 0.6.4? <a class="anchor" href="#how-do-i-get-064" aria-hidden="true">#</a></h2>
-<p>Update from the app, or download it from <a href="https://harnessmd.com/download">harnessmd.com/download</a>.</p>
-<p>One thing to do first: if you are on 0.6.3 or earlier with more than one office open, quit all of them, open the app again, and update from the office that opens.</p>
-<p>New here? <a href="/blog/how-to-install-and-use-munder-difflin/">How to install and use Munder Difflin</a> takes you from the download to your first agent. The release before this one was <a href="/blog/munder-difflin-0-6-3/">0.6.3</a>. The code is on <a href="https://github.com/HarnessMD/munder-difflin">GitHub</a>.</p>
-<link rel="stylesheet" href="/blog/assets/media/munder-difflin-0-6-4/motion.css"><script defer src="/blog/assets/media/munder-difflin-0-6-4/motion.js"></script>
+<p>Update in the app or <a href="https://harnessmd.com/download">download Munder Difflin</a>. If you have several offices open on 0.6.3 or earlier, quit them all and reopen the app before updating.</p>
+<p><a href="/blog/how-to-install-and-use-munder-difflin/">Set up your first agent</a>, <a href="/blog/munder-difflin-0-6-3/">read about 0.6.3</a> or <a href="https://github.com/HarnessMD/munder-difflin">browse the code on GitHub</a>.</p>
+<p>This post follows the 0.6.4 release notes and the app’s What’s new page.</p>
+<link rel="stylesheet" href="/blog/assets/mg/kit.css"><script defer src="/blog/assets/mg/kit.js"></script><script defer src="/blog/assets/mg/office.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
