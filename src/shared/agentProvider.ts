@@ -138,6 +138,13 @@ export interface AgentProviderPreset {
    *  Codex/Grok/Pi do; Kimi/custom do not, so they must spawn bare when no prompt
    *  flag exists instead of receiving an invalid positional argument. */
   positionalInitialPrompt?: boolean;
+  /** A temp's job rides in the INITIAL prompt instead of a typed wake. Set where
+   *  input typed into the TUI right after boot is unreliable: Antigravity's
+   *  queued dispatch was held at its prompt (pty-submit `held`, reason
+   *  `prompt-pending`) and never typed, so the temp read only its identity, found
+   *  no task and stopped. Only a provider with a flag or positional initial
+   *  prompt can carry it; the dispatch is then filed as read, never typed again. */
+  taskInInitialPrompt?: boolean;
   /** Flag to resume a prior session on respawn, given the recorded session id
    *  (Claude `--resume <sid>`, Antigravity `--conversation <id>`). undefined = no
    *  resume support, spawn fresh. */
@@ -350,6 +357,9 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     hookBridge: 'agy', // installAgyHooks() → ~/.gemini/.../hooks.json (translating shim)
     canReceiveInbox: true, // via the agy-hook bridge (Stop→drain); verified agy honors hook decisions
     initialPromptFlag: '-i', // agy --prompt-interactive: orient the session, then continue
+    // A temp's job goes into this first prompt: a dispatch typed after boot is
+    // held and never arrives (Neon temps stopped on "no assignment", 12 Dec 2026).
+    taskInInitialPrompt: true,
     recommendedOrchestratorModel: 'Gemini 3.1 Pro (High)', // agy takes the display-name label
     resumeFlag: '--conversation', // agy: resume a previous conversation by ID
     // Google's own installer, a standalone binary into ~/.local/bin, no Node
@@ -670,6 +680,36 @@ export function isClaudeProvider(provider: AgentProvider | undefined): boolean {
 /** Whether this provider takes the hive's Claude-only identity injection. */
 export function isHiveAwareProvider(provider: AgentProvider | undefined): boolean {
   return providerPreset(provider ?? 'claude').hiveAware;
+}
+
+/** Whether a temp of this provider gets its job in the initial prompt (see
+ *  `taskInInitialPrompt`): the preset asks for it and the CLI takes an initial
+ *  prompt at all. */
+export function taskRidesInitialPrompt(provider: AgentProvider | undefined): boolean {
+  const preset = providerPreset(provider ?? 'claude');
+  return !preset.hiveAware && preset.taskInInitialPrompt === true
+    && (!!preset.initialPromptFlag || preset.positionalInitialPrompt === true)
+    && preset.seedDelivery !== 'type-into-tui';
+}
+
+/** The longest first prompt that may carry a temp's job, in characters. The
+ *  prompt is ONE argv entry: Windows caps a whole command line at 32,767
+ *  characters (CreateProcess), and node-pty's quoting adds a character for every
+ *  quote in it, so this leaves room for the binary, the other flags and the
+ *  escapes. (The cmd.exe route, ~8,191, cannot carry a multi-line prompt at all:
+ *  pty.ts buildCmdCommandLine.) Above it the job stays out of the prompt and the
+ *  temp gets the typed dispatch, as before. */
+export const INITIAL_PROMPT_MAX_CHARS = 20_000;
+
+/** The initial prompt with a temp's job after the hive protocol, marked as the
+ *  task, so the agent starts on it instead of waiting for a wake. A prompt that
+ *  would pass INITIAL_PROMPT_MAX_CHARS is left as it was. The line claims
+ *  nothing about the inbox: the copy is sent only after the start. */
+export function withInitialTask(prompt: string, task: string | undefined): string {
+  const job = (task ?? '').trim();
+  if (!job) return prompt;
+  const out = `${prompt}\n\nYOUR TASK NOW: the dispatch below is your job. Start on it at once. It is not typed to you again: a copy that reaches your inbox is this same job, unless it says it replaces it.\n\n${job}`;
+  return out.length > INITIAL_PROMPT_MAX_CHARS ? prompt : out;
 }
 
 /** Whether the router may deliver inbox mail to this provider (else bounce to

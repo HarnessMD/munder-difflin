@@ -55,6 +55,8 @@ import {
   canReceiveInbox,
   providerPreset,
   bridgeOf,
+  taskRidesInitialPrompt,
+  withInitialTask,
   type AgentProvider
 } from '../shared/agentProvider';
 import { MCP_CATALOG } from '../shared/mcpCatalog';
@@ -1583,6 +1585,10 @@ export class HiveManager {
        *  decided by the caller (hookTransport.ts chooseHookTransport). Undefined
        *  means nobody decided, so the command hooks are written as before. */
       hookTransport?: HookTransport;
+      /** A temp's whole dispatch, for a provider whose job rides in the initial
+       *  prompt (agentProvider `taskInInitialPrompt`, Antigravity). Ignored for
+       *  every other provider: they get it as a typed wake. */
+      initialTask?: string;
     } = {}
   ): Promise<SpawnInjection> {
     const root = this.root();
@@ -1718,7 +1724,10 @@ export class HiveManager {
     if (!isHiveAwareProvider(meta.provider)) {
       const preset = providerPreset(meta.provider ?? 'claude');
       const flag = preset.initialPromptFlag;
-      const prompt = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      const protocol = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      // A temp whose CLI drops input typed at boot (agy) reads its job here, as
+      // the task, after the protocol; its dispatch is filed as read (index.ts).
+      const prompt = taskRidesInitialPrompt(meta.provider) ? withInitialTask(protocol, opts.initialTask) : protocol;
       // agy, codex, and grok expose a Claude-style lifecycle-hook surface, so each
       // gets the SAME live status + Stop→inbox-drain Claude does — selected by the
       // preset's `hookBridge`. agy needs a translating shim (its hook stdin/stdout
@@ -2867,6 +2876,37 @@ export class HiveManager {
     const msg = this.normalize(partial, from);
     this.routeMessage(msg);
     this.commit(`hive: msg ${msg.from}→${msg.to} (${msg.act})`);
+    return msg;
+  }
+
+  /** Put a message on record as already read: it is written straight into the
+   *  recipient's inbox/.done and is never pending in inbox/, so no drain, wake
+   *  or Stop hook can type it. For a temp's dispatch that rode in its first
+   *  prompt (main/tempDispatch.ts); a send followed by a filing would leave it
+   *  pending for a moment, and a drain in that moment typed it a second time.
+   *  Only to one agent on the floor (never god, human or a broadcast). Throws
+   *  when it cannot be written; then nothing was written anywhere. */
+  sendFiled(partial: Partial<HiveMessage>, from = 'system'): HiveMessage {
+    const msg = this.normalize(partial, from);
+    const to = msg.to;
+    if (to === 'broadcast' || to === 'human' || to === 'god' || to === this.registry().godId || !this.registry().agents[to]) {
+      throw new Error(`hive: sendFiled is for one agent on the floor, not ${JSON.stringify(to)}`);
+    }
+    if (!isSafeMessageId(msg.id)) throw new Error(`hive: refusing an unsafe message id ${JSON.stringify(msg.id)}`);
+    const inbox = join(this.agentDir(to), 'inbox');
+    if (!existsSync(inbox)) throw new Error(`hive: no inbox for ${to}`);
+    const done = join(inbox, '.done');
+    mkdirSync(done, { recursive: true });
+    const p = join(done, `${msg.id}.json`);
+    this.atomicWriteJson(p, msg);
+    // atomicWriteJson logs and carries on for some failures: the file is the proof.
+    if (!existsSync(p)) throw new Error(`hive: ${msg.id} was not written`);
+    // Filed: from here nothing may throw, or the caller would send it again.
+    try {
+      this.appendLog({ kind: 'message', from: msg.from, to, act: msg.act, subject: msg.subject, id: msg.id, delivered: [to], filed: true });
+      this.emitMessage(msg, [to]);
+      this.commit(`hive: msg ${msg.from}→${to} (${msg.act}, filed as read)`);
+    } catch { /* log and floor only */ }
     return msg;
   }
 
