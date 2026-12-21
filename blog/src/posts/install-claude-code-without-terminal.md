@@ -2,7 +2,7 @@
 title: "How to Install Claude Code Without a Terminal"
 seoTitle: "How to Install Claude Code Without a Terminal (Mac, Windows, Linux)"
 description: "Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: guides
 categoryLabel: Guides

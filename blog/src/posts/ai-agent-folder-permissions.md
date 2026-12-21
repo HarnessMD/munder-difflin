@@ -2,7 +2,7 @@
 title: "AI Agent Folder Permissions: Keep Temps to Your Own Folders"
 seoTitle: "AI Agent Folder Permissions: Keep Temps to Your Folders"
 description: "AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: guides
 categoryLabel: Guides

@@ -2,7 +2,7 @@
 title: "How to Run Multiple AI Agent Offices Side by Side"
 seoTitle: "How to Run Multiple AI Agent Offices Side by Side"
 description: "Run two or more Munder Difflin offices side by side from 0.6.4. Each folder opens in its own window, and closing one leaves the others working."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: guides
 categoryLabel: Guides

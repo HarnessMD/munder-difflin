@@ -2,7 +2,7 @@
 title: "Munder Difflin Talk: Ask Your Office Memory by Voice"
 seoTitle: "Munder Difflin Talk: Ask Your Office Memory by Voice"
 description: "In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer's notes behind it. How to ask, and what it says back."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: guides
 categoryLabel: Guides

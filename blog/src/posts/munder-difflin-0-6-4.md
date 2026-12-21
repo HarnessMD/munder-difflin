@@ -2,7 +2,7 @@
 title: "Munder Difflin 0.6.4: Run Several Offices Side by Side"
 seoTitle: "Munder Difflin 0.6.4: Offices Side by Side, Projects, Engine Install"
 description: "Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: story
 categoryLabel: Story
@@ -104,6 +104,10 @@ A lot of smaller work, most of it fixes.
 * **Linux.** If the AppImage crashes before it is ready, it tries to start once more.
 
 Also new: the Windows app and its installers are signed by HarnessMD Inc., and Traditional Chinese (Taiwan) and European Portuguese bring the app to 13 languages. Traditional Chinese started from a translation by HsienW, and European Portuguese from one by Fairydx.
+
+## Guess what? It is open source
+
+No Keyboard is our new open source project, in its own words "A parallel research project that allows you to use without keyboard". It is not in the app yet; it is planned for 0.6.5. The code is on [GitHub](https://github.com/harnessmd/no-keyboard). If you want to follow it, give it a star.
 
 ## How do I get 0.6.4?
 

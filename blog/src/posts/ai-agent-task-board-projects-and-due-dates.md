@@ -2,7 +2,7 @@
 title: "AI Agent Task Board: Add Projects and Due Dates in Munder Difflin"
 seoTitle: "AI Agent Task Board: Projects and Due Dates"
 description: "Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late."
-date: 2026-12-22
+date: 2026-12-21
 checked: 2026-12-21
 category: guides
 categoryLabel: Guides
