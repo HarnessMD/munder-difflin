@@ -8674,5 +8674,16 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "ai-agent-folder-permissions": {
+    "title": "AI Agent Folder Permissions: Keep Temps to Your Own Folders",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-folder-permissions/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Keep temps to your own folders and the line Munder Difflin 0.6.4. Beside it, a mint folder marked Yours with a check, above a lilac folder marked Refused behind a small barrier.",
+      "prompt": "Title card: the hero scene in assets/media/ai-agent-folder-permissions/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

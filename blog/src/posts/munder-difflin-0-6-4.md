@@ -40,11 +40,11 @@ faq:
 
 [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Munder Difflin 0.6.4 is the release where one office stops being the limit.
 
-Everything below comes from the 0.6.4 release notes and the app's own What's new page. Four tutorials go with this post.
+Everything below comes from the 0.6.4 release notes and the app's own What's new page. Five tutorials go with this post.
 
 ## What is new in Munder Difflin 0.6.4?
 
-Five main things are new, and four have a tutorial of their own.
+Five main things are new, and each has a tutorial of its own.
 
 | New in 0.6.4 | What you can do now | Tutorial |
 |---|---|---|
@@ -52,7 +52,7 @@ Five main things are new, and four have a tutorial of their own.
 | Projects and due dates | Group cards into projects and see what is late | [Projects on the task board](/blog/ai-agent-task-board-projects-and-due-dates/) |
 | Engine install guide | Get Claude Code, Codex or Antigravity with no terminal | [Install an engine](/blog/install-claude-code-without-terminal/) |
 | Talk and cloud memory | Ask by voice what your office knows | [Talk and your memory](/blog/munder-difflin-talk-memory/) |
-| Limits on temps | Keep temps to your own folders and engines | This post, below |
+| Limits on temps | Keep temps to your own folders and engines | [Temps and your folders](/blog/ai-agent-folder-permissions/) |
 
 ## Can I run two offices at the same time?
 
