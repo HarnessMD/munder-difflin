@@ -16,12 +16,52 @@
     <summary>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</summary>
   </entry>
   <entry>
+    <title>AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/" />
+    <id>https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</summary>
+  </entry>
+  <entry>
     <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
     <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
     <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
     <published>2026-12-22T00:00:00.000Z</published>
     <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
+  </entry>
+  <entry>
+    <title>How to Install Claude Code Without a Terminal</title>
+    <link href="https://munderdiffl.in/blog/install-claude-code-without-terminal/" />
+    <id>https://munderdiffl.in/blog/install-claude-code-without-terminal/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin 0.6.4: Run Several Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-4/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Talk: Ask Your Office Memory by Voice</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-talk-memory/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-talk-memory/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer&#39;s notes behind it. How to ask, and what it says back.</summary>
+  </entry>
+  <entry>
+    <title>How to Run Multiple AI Agent Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/run-multiple-ai-agent-offices/" />
+    <id>https://munderdiffl.in/blog/run-multiple-ai-agent-offices/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run two or more Munder Difflin offices side by side from 0.6.4. Each folder opens in its own window, and closing one leaves the others working.</summary>
   </entry>
   <entry>
     <title>How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</title>
@@ -446,45 +486,5 @@
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
     <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Harness: Build One Reliable Agent With a Checker</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-harness/" />
-    <id>https://munderdiffl.in/blog/ai-agent-harness/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI agent harness is everything around the model. The parts it needs, where each lives in Munder Difflin, and one daily job set up with a checker agent.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Manager: Run Every Agent From One Office</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-manager/" />
-    <id>https://munderdiffl.in/blog/ai-agent-manager/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>An AI agent manager puts every agent&#39;s updates in one place. Set up two agents, brief one project, and read one daily status file instead of five apps.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Memory: Teach an Agent a Client&#39;s Style Once</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-memory/" />
-    <id>https://munderdiffl.in/blog/ai-agent-memory/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI agent memory on your own computer: the kinds of memory an agent needs, and two Munder Difflin agents that keep a client&#39;s style rules week to week.</summary>
-  </entry>
-  <entry>
-    <title>AI Agents for Business: A Weekly Loop for a One Person Studio</title>
-    <link href="https://munderdiffl.in/blog/ai-agents-for-business/" />
-    <id>https://munderdiffl.in/blog/ai-agents-for-business/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>AI agents for business, as one weekly loop: three Munder Difflin agents find leads, draft outreach and write a Friday note that a person approves.</summary>
-  </entry>
-  <entry>
-    <title>AI Bookkeeper for Founders: Bank Export to Accountant Questions</title>
-    <link href="https://munderdiffl.in/blog/ai-bookkeeper/" />
-    <id>https://munderdiffl.in/blog/ai-bookkeeper/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Set up an AI bookkeeper that turns a month of bank transactions into a categorized list, a month summary and questions for your accountant.</summary>
   </entry>
 </feed>
