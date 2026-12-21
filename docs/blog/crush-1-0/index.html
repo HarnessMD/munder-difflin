@@ -283,7 +283,7 @@
 <p>Charm calls the release “somewhat of a symbolic release”, so most of what follows is new features, not a break with 0.x.</p>
 
         <section class="sec" aria-labelledby="what-is-new-in-crush-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-new-in-crush-10" tabindex="-1">What is new in Crush 1.0? <a class="anchor" href="#what-is-new-in-crush-10" aria-hidden="true">#</a></h2>
 <p>Six things lead the v1.0.0 notes: real terminals, compaction, a mode picker, Turtle coreutils everywhere, saved plans and a docs site. Here is each one, from the <a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0">release notes</a>:</p>
 <ul>
@@ -298,7 +298,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-real-terminals-work-in-crush-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-real-terminals-work-in-crush-10" tabindex="-1">How do real terminals work in Crush 1.0? <a class="anchor" href="#how-do-real-terminals-work-in-crush-10" aria-hidden="true">#</a></h2>
 <p>Crush can now run interactive programs in a real terminal panel, docked above the editor. The notes give examples: “<code>git commit</code> with your own editor, a Python REPL, <code>gh auth login</code>, or any full-screen TUI”.</p>
 <p>The agent can drive the terminal while you watch, and “The panel is read-only for you, so you can’t trip over each other.” Or it hands you the keyboard for things like “typing a password or answering a 2FA prompt”. Press <code>ctrl+t</code> to pass the keyboard back. The changelog also adds “private terminals hidden from the agent”.</p>
@@ -321,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-compaction-change-in-crush-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-compaction-change-in-crush-10" tabindex="-1">How does compaction change in Crush 1.0? <a class="anchor" href="#how-does-compaction-change-in-crush-10" aria-hidden="true">#</a></h2>
 <p>Long sessions now forget less of what matters. Crush keeps the recent tail word for word, trims older tool output once the context fills, and shows a summary card with “how many messages it replaced”, saving the full transcript to a file. The notes say a single tool result over 256 KiB is trimmed, with the full output saved to a file.</p>
 <p>You tune it in <code>crushrc</code>. These lines are from the release notes:</p>
@@ -334,7 +334,7 @@ option compaction prune-tool-results <span class="token boolean">false</span></c
 
         </section>
         <section class="sec" aria-labelledby="what-smaller-changes-are-in-crush-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-smaller-changes-are-in-crush-10" tabindex="-1">What smaller changes are in Crush 1.0? <a class="anchor" href="#what-smaller-changes-are-in-crush-10" aria-hidden="true">#</a></h2>
 <p>The notes list a long tail of fixes under “Lotsa mini changes too”. The ones most people will notice:</p>
 <ul>
@@ -347,7 +347,7 @@ option compaction prune-tool-results <span class="token boolean">false</span></c
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-or-upgrade-to-crush-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-install-or-upgrade-to-crush-10" tabindex="-1">How do you install or upgrade to Crush 1.0? <a class="anchor" href="#how-do-you-install-or-upgrade-to-crush-10" aria-hidden="true">#</a></h2>
 <p>Use the package manager you installed it with. The <a href="https://github.com/charmbracelet/crush">README</a> lists:</p>
 <pre class="language-bash"><code class="language-bash">brew <span class="token function">install</span> charmbracelet/tap/crush
@@ -361,7 +361,7 @@ go <span class="token function">install</span> github.com/charmbracelet/crush@la
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is new in Crush 1.0?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Crush v1.0.0, released 10 Dec 2026, adds a real interactive terminal that the agent and you can share, compaction that keeps recent conversation word for word, a clickable mode picker, Turtle coreutils on all platforms, saved plans and a docs website at crush.charm.land.</p></details>
           <details><summary>What is Crush?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Crush is Charm&#39;s terminal based coding agent. Its release notes call it a &quot;small, statically-linked binary&quot; that &quot;works with pretty much any model&quot;, and its README lists Anthropic, OpenAI, Gemini, OpenRouter and Bedrock among its providers.</p></details>
@@ -370,7 +370,7 @@ go <span class="token function">install</span> github.com/charmbracelet/crush@la
           <details><summary>How does Crush 1.0 compaction work?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>When Crush compacts a session it now keeps the most recent part of the conversation word for word and only summarizes what came before, per the v1.0.0 notes. You can tune it in crushrc, for example option auto-summarize-threshold 90.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0">Crush v1.0.0 release notes</a>, 10 Dec 2026, read 12 Dec 2026</li>

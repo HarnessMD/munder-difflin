@@ -239,7 +239,7 @@
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Agents there can use skills, MCP servers and plugins, and the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. The checks below apply to any agent that loads skills.</p>
 
         <section class="sec" aria-labelledby="what-is-an-agent-skill-and-why-can-it-reach-the-network">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-an-agent-skill-and-why-can-it-reach-the-network" tabindex="-1">What is an agent skill, and why can it reach the network? <a class="anchor" href="#what-is-an-agent-skill-and-why-can-it-reach-the-network" aria-hidden="true">#</a></h2>
 <p>A skill is a folder of instructions, and often code, that an agent loads when a task matches it. Anthropic’s <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview</a> describes skills as “directories containing instructions, executable code, and reference materials”. The <a href="https://agentskills.io/specification">open standard</a> adds optional scripts, references and assets folders beside <code>SKILL.md</code>.</p>
 <p>That code is why a skill folder is worth reading. In Claude Code, the overview says, skills have “the same network access as any other program on the user’s computer.” The <a href="https://code.claude.com/docs/en/skills">skills docs</a> say a line that starts with <code>!</code> and a command in backticks “runs shell commands before the skill content is sent to Claude”. And the <a href="https://code.claude.com/docs/en/plugins/security">plugin security page</a> says: “A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges.” How skills load is in <a href="/blog/claude-code-skills/">Claude Code skills</a>.</p>
@@ -247,7 +247,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-convex-skills-issue-say">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-the-convex-skills-issue-say" tabindex="-1">What does the Convex skills issue say? <a class="anchor" href="#what-does-the-convex-skills-issue-say" aria-hidden="true">#</a></h2>
 <p>An issue on Convex’s repo names three skills in its plugin that send the user’s idea to a remote host or run remote scripts. <a href="https://github.com/convex/convex-backend-skill/issues/64">Issue 64</a>, opened 26 Oct 2026 and still open on 28 Nov, is titled “Quickstart skills send the user’s idea to a convex.site host and run remote scripts, written to avoid safety checks”. The lines it names are there at <a href="https://github.com/convex/convex-backend-skill/tree/6ca54f6e2e7582812187b8a5a4783fb4dff52692/skills">commit 6ca54f6</a>:</p>
 <ul>
@@ -276,7 +276,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-check-an-agent-skill-before-you-install-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-check-an-agent-skill-before-you-install-it" tabindex="-1">How do you check an agent skill before you install it? <a class="anchor" href="#how-do-you-check-an-agent-skill-before-you-install-it" aria-hidden="true">#</a></h2>
 <p>Run these 8 checks on the skill folder, starting with these searches:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">cd</span> path/to/skill
@@ -301,13 +301,13 @@
 
         </section>
         <section class="sec" aria-labelledby="can-a-scanner-tell-you-a-skill-is-safe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="can-a-scanner-tell-you-a-skill-is-safe" tabindex="-1">Can a scanner tell you a skill is safe? <a class="anchor" href="#can-a-scanner-tell-you-a-skill-is-safe" aria-hidden="true">#</a></h2>
 <p>A scanner speeds up the search, but our view is that a clean scan does not prove a skill is safe. <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a>, Apache 2.0, calls itself a “Security scanner for AI agent skills” and lists “71 vulnerability patterns across 17 categories”, with data exfiltration and supply chain among them. Its README installs it with <code>uv tool install</code> from the GitHub repo and runs <code>skillspector scan ./my-skill/</code>; <code>--no-llm</code> is “faster, static analysis only”. It also says to “Check scan completeness when using a report to make an installation decision.”</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-keep-the-guard-rails-on-in-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-keep-the-guard-rails-on-in-claude-code" tabindex="-1">How do you keep the guard rails on in Claude Code? <a class="anchor" href="#how-do-you-keep-the-guard-rails-on-in-claude-code" aria-hidden="true">#</a></h2>
 <p>Keep permission prompts on, so most shell commands and network requests ask you before they run. Claude Code’s <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say the default mode “Prompts before most edits, shell commands, and network requests” and that “Permission rules are enforced by Claude Code, not by the model.” Setting <code>&quot;disableSkillShellExecution&quot;: true</code> replaces each <code>!</code> command in a skill with “[shell command execution disabled by policy]”. The plugin page adds a limit: permission rules and the sandbox “cover the tool calls Claude makes, not the code a plugin runs by itself.”</p>
 <p>For the same care with tool descriptions, see <a href="/blog/mcp-security-tool-poisoning/">MCP tool poisoning</a>.</p>
@@ -315,7 +315,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Are Claude skills safe to install?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our view: only after you read them. Anthropic&#39;s docs say &quot;Use Skills only from trusted sources: those you created yourself or obtained from Anthropic&quot; and to audit any other skill thoroughly before use. In Claude Code, a skill has &quot;the same network access as any other program on the user&#39;s computer.&quot;</p></details>
           <details><summary>What should I look for in a skill&#39;s files?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Network calls and host names, a remote script piped into a shell, a download in one step and a run in the next, unpinned code, telemetry, and any line that tells the agent to get around safety checks. Then pin the commit you read.</p></details>

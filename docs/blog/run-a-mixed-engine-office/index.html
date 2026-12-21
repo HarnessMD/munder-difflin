@@ -252,7 +252,7 @@
 <p>Munder Difflin is built for that second shape. Every hire — and Michael, the <a href="/blog/how-the-god-orchestrator-works/">GOD orchestrator</a> himself — runs on a pluggable engine, picked from a visual provider picker at hire time. Here’s how to lay out the floor.</p>
 
         <section class="sec" aria-labelledby="the-engine-roster-honestly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-engine-roster-honestly" tabindex="-1">The engine roster, honestly <a class="anchor" href="#the-engine-roster-honestly" aria-hidden="true">#</a></h2>
 <p>Seven engines can sit on one floor today, and they’re not interchangeable — that’s the point:</p>
 <ul>
@@ -267,7 +267,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-layout-that-works">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-layout-that-works" tabindex="-1">The layout that works <a class="anchor" href="#the-layout-that-works" aria-hidden="true">#</a></h2>
 <p><strong>Michael’s office: Claude Code.</strong> The orchestrator reads every request, adjudicates traffic, scribes the blackboard, and escalates only critical items to you. That’s sustained, stateful, judgment-heavy work — give it the engine with native hooks and the tightest harness integration. (Michael’s engine is swappable from onboarding or the change-engine flow if you want to experiment; OpenCode, Crush, and pi.dev are all god-eligible, backstopped by a provider-agnostic idle fallback.)</p>
 <p><strong>Senior desks: Claude Code or Antigravity, hive-aware.</strong> Work that involves conversation — replying to routed messages, coordinating with other agents, long multi-step missions — needs engines that drain a mailbox. These are your closers.</p>
@@ -292,7 +292,7 @@
 
         </section>
         <section class="sec" aria-labelledby="wiring-it-settings-ai-engines">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="wiring-it-settings-ai-engines" tabindex="-1">Wiring it: Settings → AI Engines <a class="anchor" href="#wiring-it-settings-ai-engines" aria-hidden="true">#</a></h2>
 <p>All the credentials for the BYOK trio live in one panel. <strong>Settings → AI Engines</strong> collects per-provider API keys — Anthropic, OpenAI, Google, OpenRouter, Groq — stored <strong>write-only</strong> in the encrypted secret broker. They’re never read back into the renderer; the main process materializes them into the environment only at spawn. The same panel takes per-engine <strong>local base-URLs</strong> (Ollama, LM Studio, vLLM) and default-model fields, which OpenCode, Crush, and pi.dev pick up automatically.</p>
 <p>Then hire. In Add Agent, choosing a local-capable engine surfaces <strong>OSS-model quick-picks</strong>: a <em>Local</em> bucket of Mac-runnable Ollama tags (gpt-oss 20B/120B, Qwen3, DeepSeek-R1, Mistral Small, Llama 3.3 70B) and a <em>third-party OSS provider</em> bucket via Groq or OpenRouter. Click one and it fills the engine-correct slug — <code>local/&lt;tag&gt;</code> for OpenCode, <code>ollama/&lt;tag&gt;</code> for Crush and pi — and rebuilds the spawn command. If the engine’s CLI binary is missing, the harness runs its installer in the terminal and auto restart-and-continues into the fresh binary. No dead-ends.</p>
@@ -301,21 +301,21 @@
 
         </section>
         <section class="sec" aria-labelledby="keeping-the-mixed-floor-affordable-and-sane">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="keeping-the-mixed-floor-affordable-and-sane" tabindex="-1">Keeping the mixed floor affordable and sane <a class="anchor" href="#keeping-the-mixed-floor-affordable-and-sane" aria-hidden="true">#</a></h2>
 <p>A mixed floor is a cost instrument, but only if you can see and cap what each desk spends. Munder Difflin gives every agent a <strong>token budget</strong> with live fleet monitoring, real token and cost telemetry per agent per session, and a <strong>circuit breaker</strong> that steers, constrains, then stops any agent that loops or blows its budget. The expensive Claude Code desks carry tight scopes; the local desks can grind all night for electricity. The routing logic — which work deserves which price — is the whole subject of <a href="/blog/the-multi-agent-cost-playbook/">the multi-agent cost playbook</a>.</p>
 <p>Isolation keeps them from colliding: each hire gets its own pseudo-terminal and, with the git-isolation toggle, its own worktree — seven engines, zero branch fights.</p>
 
         </section>
         <section class="sec" aria-labelledby="start-with-three-desks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="start-with-three-desks" tabindex="-1">Start with three desks <a class="anchor" href="#start-with-three-desks" aria-hidden="true">#</a></h2>
 <p>Don’t design the org chart up front. Hire Claude Code as Michael, add one Codex or Copilot desk for a real coding task, and one OpenCode desk on a Groq or Ollama model for something routine. Watch what each engine is actually good at on <em>your</em> work, then grow the floor around the evidence.</p>
 <p>Munder Difflin is free, MIT-licensed, and local-first. <a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest">Grab the latest release</a> and try a mixed floor — and if it earns a spot in your toolkit, a <a href="https://github.com/chaitanyagiri/munder-difflin">GitHub star</a> helps more people find it.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Which agent engines can Munder Difflin run on one floor?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Seven CLI engines plus a local provider: Claude Code, Antigravity (Gemini), OpenAI Codex, OpenCode, Crush, pi.dev, and GitHub Copilot CLI, which joined in v0.3.3 as the first community-contributed engine. You pick the engine per hire from a visual picker in Add Agent, and they all participate in the same hive on the same office floor.</p></details>
           <details><summary>Can any engine be the GOD orchestrator?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Michael&#39;s engine is swappable from onboarding or a change-engine flow, and OpenCode, Crush, and pi.dev are god-eligible alongside Claude Code, Antigravity, and Codex. Claude Code is the strongest default because it has the native hook bridge and the deepest hive integration. Copilot CLI is a worker-only engine: its print mode exits per turn, so it can&#39;t run the floor.</p></details>

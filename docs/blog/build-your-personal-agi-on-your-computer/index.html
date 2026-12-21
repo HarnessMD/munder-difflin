@@ -252,7 +252,7 @@
 <p>You can assemble this by hand with Claude Code, cron, a notes folder and a Slack bot, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs Claude Code agents as an office on your own machine. An orchestrator hands out the work, every agent keeps notes on disk, and automations wake them up on time. If you have not installed it yet, start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 
         <section class="sec" aria-labelledby="what-does-a-personal-agi-need-that-claude-code-alone-doesnt-have">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-does-a-personal-agi-need-that-claude-code-alone-doesnt-have" tabindex="-1">What does a personal AGI need that Claude Code alone doesn’t have? <a class="anchor" href="#what-does-a-personal-agi-need-that-claude-code-alone-doesnt-have" aria-hidden="true">#</a></h2>
 <p>It needs a team that stays put. Claude Code already plans, edits files, runs commands and checks its own work, and it keeps adding pieces around that: <code>CLAUDE.md</code> and <a href="https://code.claude.com/docs/en/memory">auto memory</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks">scheduled tasks</a>, experimental <a href="https://code.claude.com/docs/en/agent-teams">agent teams</a> and <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>. What it does not give you is several long lived agents on different engines sharing one task board, one memory search and one set of limits. That is the layer Munder Difflin adds:</p>
 <div class="table-scroll">
@@ -295,7 +295,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-office-look-like">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-the-office-look-like" tabindex="-1">What does the office look like? <a class="anchor" href="#what-does-the-office-look-like" aria-hidden="true">#</a></h2>
 <p>It is one window with an orchestrator on top and your agents below. Ours has Michael, the orchestrator, on Claude Code with Opus 4.8 and a 1M context window. Under him are four agents: Dwight on Claude Code with Opus 4.8, Jim on Claude Code with Sonnet 5, Angela on Codex and Oscar on OpenCode. The top cards show today’s spend, the circuit breaker, open tasks and the questions waiting on you.</p>
 <p>Each agent is hired with <strong>Add an agent</strong>: pick the provider and model, check the exact command it will run, and set a <strong>Token cap</strong>, the session budget before the breaker steps in. New Claude Code agents default to Fable 5, so pick the model per agent if you want to control cost. The full walkthrough from download to a working office is <a href="/blog/your-first-hour-with-munder-difflin/">your first hour with Munder Difflin</a>; this guide is about what the office does once it exists.</p>
@@ -303,7 +303,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-happens-when-you-give-it-a-real-job">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-happens-when-you-give-it-a-real-job" tabindex="-1">What happens when you give it a real job? <a class="anchor" href="#what-happens-when-you-give-it-a-real-job" aria-hidden="true">#</a></h2>
 <p>The orchestrator plans the work, splits it across agents and reports back only when it is finished. We gave Michael a small Node notes app called acme-notes and asked for one bug fix, edge case tests, a <code>CONTRIBUTING.md</code> and a review of every change. Before handing anything out, he ran <code>npm test</code> himself, found one real failure (<code>search()</code> used a case sensitive match) and wrote four tasks to the board.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/dispatch.png" alt="Michael's terminal after dispatching the acme-notes job: four tasks for Dwight, Angela, Oscar and Jim, and the failing test he found first" loading="lazy" decoding="async" /></figure>
@@ -313,7 +313,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-get-a-morning-brief-from-gmail-and-calendar">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-get-a-morning-brief-from-gmail-and-calendar" tabindex="-1">How do you get a morning brief from Gmail and Calendar? <a class="anchor" href="#how-do-you-get-a-morning-brief-from-gmail-and-calendar" aria-hidden="true">#</a></h2>
 <p>Connect Gmail and Google Calendar to your Claude account, then schedule a weekly automation that asks a Claude Code agent to summarise them. The connectors live on <a href="http://claude.ai">claude.ai</a>, and every Claude Code session signed in with that <a href="http://claude.ai">claude.ai</a> subscription can call them, your agents included. <a href="https://code.claude.com/docs/en/mcp">Claude Code’s MCP docs</a> note they do not load when an API key is the active login. Type <code>/mcp</code> in an agent’s terminal to check. In Jim’s terminal on 14 September 2026 it listed <a href="http://claude.ai">claude.ai</a> Gmail with 29 tools and Google Calendar with 9.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/e7-connectors.png" alt="The /mcp list in a Claude Code agent's terminal showing claude.ai Gmail and Google Calendar connected" loading="lazy" decoding="async" /></figure>
@@ -340,7 +340,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-make-it-sweep-your-pull-requests">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-make-it-sweep-your-pull-requests" tabindex="-1">How do you make it sweep your pull requests? <a class="anchor" href="#how-do-you-make-it-sweep-your-pull-requests" aria-hidden="true">#</a></h2>
 <p>Schedule a message to a reviewer agent every 30 minutes and let it use the GitHub CLI. 0.5.2 has no built in GitHub trigger, so the schedule is the trigger. Sign in to <a href="https://cli.github.com/">GitHub CLI</a> on your machine first, then create an interval automation sent to Jim:</p>
 <pre><code>Run gh pr list for acme-notes. Review any pull request opened since the last sweep and post your review as a comment.
@@ -352,7 +352,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-it-remember-you">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-does-it-remember-you" tabindex="-1">How does it remember you? <a class="anchor" href="#how-does-it-remember-you" aria-hidden="true">#</a></h2>
 <p>Every agent writes durable notes to its own <code>memory.md</code>, and the <strong>Memory</strong> screen searches all of them at once. Search for text and results come back as <strong>Tickets</strong>, <strong>Agents</strong> and <strong>Memories</strong>, filtered by whose memory and what kind of note. After the demo job, Dwight’s notes held a line saying tasks 2 and 3 were reassigned from Angela and Oscar because of billing and a bad API key. The next agent that picks up acme-notes can find that without asking you.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/f4-memory.png" alt="Memory search results grouped as Tickets, Agents and Memories, with Dwight's notes about the reassigned tasks" loading="lazy" decoding="async" /></figure>
@@ -361,7 +361,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-talk-to-it-from-anywhere">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-talk-to-it-from-anywhere" tabindex="-1">How do you talk to it from anywhere? <a class="anchor" href="#how-do-you-talk-to-it-from-anywhere" aria-hidden="true">#</a></h2>
 <p>Press <strong>Talk</strong> to speak with the orchestrator, dictate into the message box, or reach the office from Slack. <strong>Talk</strong> is a live voice conversation over <a href="https://developers.openai.com/api/docs/guides/realtime">OpenAI’s Realtime API</a> on <code>gpt-realtime-2.1</code>, billed to the OpenAI key you save under <strong>Settings, Voice</strong>. The app mints a short lived session token for each call, so the page that handles your voice never holds the real key (<code>src/main/realtime.ts</code>). <strong>Free Flow</strong> dictation runs on <a href="https://console.groq.com/docs/speech-to-text">Groq’s speech to text</a> with <code>whisper-large-v3-turbo</code> by default and needs a Groq key.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/build-your-personal-agi-on-your-computer/f8-voice.png" alt="Settings, Voice: Free Flow dictation with a Groq API key field, and Realtime Michael with an OpenAI API key field" loading="lazy" decoding="async" /></figure>
@@ -372,7 +372,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-stop-a-personal-agi-from-overstepping">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-do-you-stop-a-personal-agi-from-overstepping" tabindex="-1">How do you stop a personal AGI from overstepping? <a class="anchor" href="#how-do-you-stop-a-personal-agi-from-overstepping" aria-hidden="true">#</a></h2>
 <p>Set limits before you leave it alone: a token cap per agent, the approval gates, and a clear view of what Auto Mode does. These are the defaults we checked in the 0.5.2 source:</p>
 <ul>
@@ -385,14 +385,14 @@
 
         </section>
         <section class="sec" aria-labelledby="what-cant-it-do-yet">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="what-cant-it-do-yet" tabindex="-1">What can’t it do yet? <a class="anchor" href="#what-cant-it-do-yet" aria-hidden="true">#</a></h2>
 <p>It cannot outthink its models, and it cannot run while the computer is off. Every agent is still a Claude Code, Codex or OpenCode session, so the quality of the work is the quality of those models on that day. Agents without working credentials sit idle, as Angela and Oscar did. Search by meaning needs MemPalace installed. And it will make decisions you did not ask for, like any capable new hire, which is fine as long as it tells you.</p>
 <p>That is the honest shape of a personal AGI in September 2026: a team that remembers, keeps time, uses your tools and knows when to ask. When the models get smarter, the office is already set up for them. <a href="https://harnessmd.com/download">Download Munder Difflin</a>, start with the morning brief, and add one job a week.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is a personal AGI built this way actually AGI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. It is an office of AI agents that keeps a memory, works on a schedule, uses your accounts and asks you when it needs a decision. It can do what today&#39;s models can do and nothing more, so treat it as the groundwork for AGI rather than the thing itself.</p></details>
           <details><summary>Do I need a Claude subscription for this?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>For the email and calendar parts, yes. Claude Code agents can run on an API key, but the claude.ai Gmail and Google Calendar connectors only load when Claude Code is signed in with a claude.ai subscription, per Claude Code&#39;s MCP docs. Everything else in this guide works either way.</p></details>

@@ -273,7 +273,7 @@
 <p><a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to the streamer? Start with <a href="/blog/who-is-xqc/">who xQc is and what he is building</a>.</p>
 
         <section class="sec" aria-labelledby="what-does-mega-swarm-mean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-does-mega-swarm-mean" tabindex="-1">What does “mega swarm” mean? <a class="anchor" href="#what-does-mega-swarm-mean" aria-hidden="true">#</a></h2>
 <p>A normal swarm spreads agents across several jobs. A mega swarm points a crowd of them at one goal at once. xQc set the rule: when he says swarm, open a bunch of subagents and split the work. Then he kept turning the number up.</p>
 <p>Every way below does the same three things. One lead holds the plan. Workers take pieces that do not overlap. Someone checks the result. The ways differ in where that happens and how much you set up.</p>
@@ -281,26 +281,26 @@
 
         </section>
         <section class="sec" aria-labelledby="1-munder-difflin-an-office-that-swarms-for-you">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="1-munder-difflin-an-office-that-swarms-for-you" tabindex="-1">1. Munder Difflin: an office that swarms for you <a class="anchor" href="#1-munder-difflin-an-office-that-swarms-for-you" aria-hidden="true">#</a></h2>
 <p>Munder Difflin turns a mega swarm into an office you can watch. You tell Michael, the orchestrator, what you want. He splits it into tasks and hands each one to the right agent. Each agent runs the real command line tool, like Claude Code, Codex or Gemini CLI, signed in with your own plan, so you can mix them the way xQc mixed Claude and Codex.</p>
 <p>A board shows who is on what. A circuit breaker watches every agent for loops and runaway spend, and you can set a token cap for each agent.</p>
 
         </section>
         <section class="sec" aria-labelledby="2-claude-code-subagents-where-xqc-started">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="2-claude-code-subagents-where-xqc-started" tabindex="-1">2. Claude Code subagents: where xQc started <a class="anchor" href="#2-claude-code-subagents-where-xqc-started" aria-hidden="true">#</a></h2>
 <p>His first Roblox build ran this way. Ask Claude Code to use subagents and it fans the work out. To make a worker you can reuse, put a Markdown file in <code>.claude/agents/</code> with a <code>name</code> and a <code>description</code>. The docs say at least 20 subagents can run at once by default, and you can raise the limit.</p>
 
         </section>
         <section class="sec" aria-labelledby="3-codex-subagents-where-xqc-went-next">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="3-codex-subagents-where-xqc-went-next" tabindex="-1">3. Codex subagents: where xQc went next <a class="anchor" href="#3-codex-subagents-where-xqc-went-next" aria-hidden="true">#</a></h2>
 <p>Partway through the Roblox build he put OpenAI’s Codex in charge, and he kept using OpenAI’s tools for his Unreal Engine 5 games. Codex starts agents in parallel and waits for all of them before it answers. Custom agents are TOML files in <code>.codex/agents/</code>, and a setting caps how many can be open at once. Codex lead Thibault Sottiaux showed xQc how to let it call up to 128 agents, then warned him: “This will destroy your usage.”</p>
 
         </section>
         <section class="sec" aria-labelledby="4-claude-code-agent-teams-a-swarm-that-talks-to-itself">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="4-claude-code-agent-teams-a-swarm-that-talks-to-itself" tabindex="-1">4. Claude Code agent teams: a swarm that talks to itself <a class="anchor" href="#4-claude-code-agent-teams-a-swarm-that-talks-to-itself" aria-hidden="true">#</a></h2>
 <p>Agent teams are still experimental. You switch them on with <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>. A lead starts teammates who share a task list and message each other directly, not only the lead. They suit work where the pieces depend on each other, like a game’s map and its spawn points. More in <a href="/blog/claude-code-agent-teams/">our guide to Claude Code agent teams</a>.</p>
 
@@ -321,13 +321,13 @@
 
         </section>
         <section class="sec" aria-labelledby="5-claude-code-dynamic-workflows-a-swarm-written-as-a-script">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="5-claude-code-dynamic-workflows-a-swarm-written-as-a-script" tabindex="-1">5. Claude Code dynamic workflows: a swarm written as a script <a class="anchor" href="#5-claude-code-dynamic-workflows-a-swarm-written-as-a-script" aria-hidden="true">#</a></h2>
 <p>Here Claude writes a short script with steps like <code>parallel()</code> and <code>pipeline()</code> and runs it, so the plan lives in code, not in the model’s head. It runs up to 16 agents at once by default. Use it for big jobs you repeat, like testing every level of a game the same way.</p>
 
         </section>
         <section class="sec" aria-labelledby="6-terminals-and-git-worktrees-the-do-it-yourself-mega-swarm">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="6-terminals-and-git-worktrees-the-do-it-yourself-mega-swarm" tabindex="-1">6. Terminals and Git worktrees: the do it yourself mega swarm <a class="anchor" href="#6-terminals-and-git-worktrees-the-do-it-yourself-mega-swarm" aria-hidden="true">#</a></h2>
 <p>Make a separate copy of your project for each agent with <code>git worktree add</code>, open a terminal in each, and start an agent in every one. Nothing collides, because every agent has its own folder. You are the orchestrator, so you merge the work and settle the fights.</p>
 <figure class="mg" data-scene="worktrees"><img src="/blog/assets/media/how-to-mega-swarm-like-xqc/worktrees.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line One folder for each agent. Four folders in sky blue, lilac, yellow and mint, marked copy 1 to copy 4, each get a small box marked agent. Lines from all four agents join at a box marked you merge, and a pill reads Nothing collides. A tap plays it again."><figcaption>Each agent works in its own copy. You do the merging.</figcaption></figure>
@@ -335,19 +335,19 @@
 
         </section>
         <section class="sec" aria-labelledby="7-openai-agents-sdk-a-swarm-in-python">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="7-openai-agents-sdk-a-swarm-in-python" tabindex="-1">7. OpenAI Agents SDK: a swarm in Python <a class="anchor" href="#7-openai-agents-sdk-a-swarm-in-python" aria-hidden="true">#</a></h2>
 <p>If you would rather code the swarm, the Agents SDK gives you a manager that calls specialists as tools, or hands control to them with <code>handoffs</code>. OpenAI’s old Swarm repo now points here, so skip it.</p>
 
         </section>
         <section class="sec" aria-labelledby="8-google-adk-a-swarm-as-a-graph">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="8-google-adk-a-swarm-as-a-graph" tabindex="-1">8. Google ADK: a swarm as a graph <a class="anchor" href="#8-google-adk-a-swarm-as-a-graph" aria-hidden="true">#</a></h2>
 <p>ADK 2.0 has <code>Workflow</code>, where nodes listed together run in parallel and a <code>JoinNode</code> collects their results. <code>AgentTool</code> wraps one agent as a tool for another. Pick it if you build on Gemini.</p>
 
         </section>
         <section class="sec" aria-labelledby="9-langgraph-crewai-and-microsoft-agent-framework">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="9-langgraph-crewai-and-microsoft-agent-framework" tabindex="-1">9. LangGraph, CrewAI and Microsoft Agent Framework <a class="anchor" href="#9-langgraph-crewai-and-microsoft-agent-framework" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>LangGraph:</strong> <code>Send</code> fans work out and a reducer merges it. The <code>langgraph-swarm</code> package adds handoffs between peers.</li>
@@ -357,7 +357,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-way-should-you-pick">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="which-way-should-you-pick" tabindex="-1">Which way should you pick? <a class="anchor" href="#which-way-should-you-pick" aria-hidden="true">#</a></h2>
 <p>Pick by how much you want to set up yourself.</p>
 <ul>
@@ -368,7 +368,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-much-does-a-mega-swarm-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i></p>
           <h2 id="how-much-does-a-mega-swarm-cost" tabindex="-1">How much does a mega swarm cost? <a class="anchor" href="#how-much-does-a-mega-swarm-cost" aria-hidden="true">#</a></h2>
 <p>More than one agent, and it climbs with every agent you add. As of December 2026, Codex’s own docs say subagent runs use more tokens than one agent doing the same job, and DataCamp, citing Stream Centric, reports one of xQc’s streams above $8,000 of extra Claude use. Our guide to <a href="/blog/vibe-code-like-xqc-on-a-budget/">building like xQc without unlimited tokens</a> covers the cheap version, and <a href="/blog/how-to-vibe-code-like-xqc/">how to build like xQc</a> covers the habits that make a swarm worth it.</p>
 <figure class="mg" data-scene="cap"><img src="/blog/assets/media/how-to-mega-swarm-like-xqc/cap.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on white under the line Set the cap before you scale. Five sky blue bars for 1, 2, 4, 8 and 16 agents grow taller in turn under the label tokens used. A dashed line marked your cap runs across; the last bar stops at it and turns lilac. A pill reads The cap stops runaway spend. A tap plays it again."><figcaption>A cap per agent stops the bill before the swarm gets big.</figcaption></figure>
@@ -376,7 +376,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What does mega swarm mean?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Here it means xQc&#39;s biggest pushes, where he points as many AI agents as he can at one goal at the same time. Decrypt reported 23 subagents working on one car and, later, about 53 agents running at once.</p></details>
           <details><summary>How did xQc swarm his agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>He told Claude that when he says swarm, it should open a bunch of subagents and split the work. He started with Claude Code in Roblox Studio, later put Codex in charge, then built in Unreal Engine 5, TalkEsport and DataCamp report.</p></details>
@@ -385,7 +385,7 @@
           <details><summary>Is mega swarming expensive?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can be. Codex&#39;s docs say subagent runs use more tokens than a single agent doing the same job. Reports put one of xQc&#39;s streams above $8,000 of extra Claude use, so set caps first and add agents only for work that does not overlap.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>14</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>14</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <p>All read or checked on 20 and 21 Dec 2026.</p>
 <ul>

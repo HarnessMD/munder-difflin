@@ -245,7 +245,7 @@
 <p>For a team of agents on your own work, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. This page sticks to what Qwen and QwenCloud publish.</p>
 
         <section class="sec" aria-labelledby="what-is-qwen4-max">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-qwen4-max" tabindex="-1">What is Qwen4-Max? <a class="anchor" href="#what-is-qwen4-max" aria-hidden="true">#</a></h2>
 <p>The first model on Qwen’s new Qwen4 architecture. <a href="https://qwen.ai/blog?id=qwen4-max">Qwen’s launch post</a>, dated 16 Nov 2026, calls it “your new AI teammate for work, creativity, and discovery” and gives these numbers:</p>
 <ul>
@@ -258,7 +258,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-qwen4-max-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-qwen4-max-cost" tabindex="-1">What does Qwen4-Max cost? <a class="anchor" href="#what-does-qwen4-max-cost" aria-hidden="true">#</a></h2>
 <p>$1.50 per million input tokens and $4.50 per million output tokens through the API, as of 16 Nov 2026. The <a href="https://www.qwencloud.com/models/qwen4-max">QwenCloud model page</a>, read on 16 Nov 2026 for the Singapore region, lists:</p>
 <div class="table-scroll">
@@ -303,7 +303,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-good-is-qwen4-max">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-good-is-qwen4-max" tabindex="-1">How good is Qwen4-Max? <a class="anchor" href="#how-good-is-qwen4-max" aria-hidden="true">#</a></h2>
 <p>On Qwen’s own numbers, clearly better than the last Max. Qwen built Work360, a benchmark that covers 26 domains, 182 subdomains and 721 specialised fields. Qwen4-Max scored 52.69 there, against 47.74 for Qwen3.8-Max. The 16 Nov 2026 post also says it uses fewer tokens: about 24% and 35% fewer on Work360 at Xhigh and High effort, and about 48% and 49% fewer on Terminal-Bench 4.0.</p>
 <p>Our view: these are vendor results, and Work360 is a benchmark the vendor designed. Compare it on your own tasks before you move a team over.</p>
@@ -325,7 +325,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-use-qwen4-max-in-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-use-qwen4-max-in-claude-code" tabindex="-1">How do you use Qwen4-Max in Claude Code? <a class="anchor" href="#how-do-you-use-qwen4-max-in-claude-code" aria-hidden="true">#</a></h2>
 <p>Point Claude Code at QwenCloud’s Anthropic compatible endpoint. The model page says Qwen4-Max is compatible “with the OpenAI and Anthropic APIs”. <a href="https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code">QwenCloud’s Claude Code guide</a>, read on 16 Nov 2026, says to set <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> to <code>qwen4-max</code> and keep <code>CLAUDE_CODE_MAX_CONTEXT_TOKENS</code> at 983616. With a Token Plan key, the core lines are:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">ANTHROPIC_AUTH_TOKEN</span><span class="token operator">=</span><span class="token string">"YOUR_API_KEY"</span>
@@ -337,25 +337,25 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-use-qwen4-max-in-qwen-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-use-qwen4-max-in-qwen-code" tabindex="-1">How do you use Qwen4-Max in Qwen Code? <a class="anchor" href="#how-do-you-use-qwen4-max-in-qwen-code" aria-hidden="true">#</a></h2>
 <p>Run <code>qwen</code>, pick Alibaba ModelStudio and a billing plan, choose Singapore and paste a Token Plan or QwenCloud API key, per <a href="https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/qwen-code">QwenCloud’s Qwen Code guide</a>, read on 16 Nov 2026. Check it with <code>qwen -p &quot;Hello&quot;</code>. The default output limit for qwen4-max there is 32768 tokens; for longer output, the guide says to set <code>generationConfig.samplingParams.max_tokens</code> in the model entry. Qwen’s post also names QwenWork, Qoder and QwenStudio as places to use the model.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-is-live-delivery">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-is-live-delivery" tabindex="-1">What is Live Delivery? <a class="anchor" href="#what-is-live-delivery" aria-hidden="true">#</a></h2>
 <p>A way for long agent runs to hand over work in stages. Qwen’s post says the agent “delivers a usable first version early” and takes guidance while it runs, so mistakes show up before the end. Qwen is “open-sourcing the Qwen-Live-Delivery-Plugin”: the <a href="https://github.com/QwenLM/Qwen-Live-Delivery-Plugin">GitHub repository</a> was created on 14 Nov 2026 under the Apache 2.0 licence.</p>
 
         </section>
         <section class="sec" aria-labelledby="where-does-a-team-of-agents-fit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="where-does-a-team-of-agents-fit" tabindex="-1">Where does a team of agents fit? <a class="anchor" href="#where-does-a-team-of-agents-fit" aria-hidden="true">#</a></h2>
 <p>Qwen pitches Qwen4-Max for long tasks that keep going while you do other work. We think that pairs best with a setup where each agent owns one job and a person approves what ships. In <a href="https://harnessmd.com/download">Munder Difflin</a>, agents run on engines such as Claude Code, Codex and Gemini CLI and use MCP servers and skills. If you are new to it, start with <a href="/blog/how-to-install-and-use-munder-difflin/">the install guide</a>. For other recent model launches, see <a href="/blog/what-is-kimi-k3-1-pro/">Kimi K3.1 Pro</a> and <a href="/blog/deepseek-v4-1-flash-1017/">DeepSeek V4.1 Flash</a>, and for tools that run several agents at once, see <a href="/blog/herdr-alternatives/">Herdr alternatives</a>. For a smaller Qwen4 model whose weights you can download, see <a href="/blog/qwen4-35b-a3b/">Qwen4-35B-A3B</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="qwen4-max-at-a-glance-checked-16-nov-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="qwen4-max-at-a-glance-checked-16-nov-2026" tabindex="-1">Qwen4-Max at a glance, checked 16 Nov 2026 <a class="anchor" href="#qwen4-max-at-a-glance-checked-16-nov-2026" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -409,7 +409,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How much does Qwen4-Max cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>$1.50 per million input tokens and $4.50 per million output tokens on its QwenCloud model page for the Singapore region, read on 16 Nov 2026. Input read from the cache is $0.075 per million tokens. Token Plan subscribers pay in Credits instead.</p></details>
           <details><summary>Is Qwen4-Max open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Qwen&#39;s launch post names no weights download. It says the model is available on QwenCloud through the Token Plan or the API, and on QwenWork, Qoder and QwenStudio. Qwen is open sourcing the Qwen-Live-Delivery-Plugin, an Apache 2.0 repository on GitHub, and says smaller models in the Qwen4 family are coming to open source.</p></details>

@@ -240,7 +240,7 @@
 <p>Amazon’s <a href="https://www.aboutamazon.com/amazon-ergo">announcement</a>, published December 01, 2026 and “Written by Amazon Frontier Model Research (FMR)”, calls Ergo “an agentic reasoning model built for real-world work”.</p>
 
         <section class="sec" aria-labelledby="what-is-amazon-ergo">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-amazon-ergo" tabindex="-1">What is Amazon Ergo? <a class="anchor" href="#what-is-amazon-ergo" aria-hidden="true">#</a></h2>
 <p>It is a mixture of experts transformer with 1.1 trillion parameters, of which only 55 billion work on each token, Amazon said on 1 Dec 2026.</p>
 <p>The <a href="https://huggingface.co/Amazon-FMR/Ergo">Hugging Face model card</a>, read 2 Dec 2026, gives “1.1T total, 55B active per token” in its Model details table, and “256 routed (8 active per token) + 1 shared” experts per layer. So one token goes through eight of the 256 routed experts plus the shared one.</p>
@@ -249,7 +249,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-ergo-score">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-does-ergo-score" tabindex="-1">How does Ergo score? <a class="anchor" href="#how-does-ergo-score" aria-hidden="true">#</a></h2>
 <p>On DeepSWE, pass@1 in Amazon’s runs, the scores are Kimi K3.1 Pro 77.9, Ergo 74.2 and Opus 5.5 71.3, on Amazon’s chart of 1 Dec 2026.</p>
 <p>On 1 Dec 2026 Amazon called that 74.2% “#1 U.S. open-weights” on DeepSWE. Amazon marks each cell: “† (gray italic): result from an independently run public leaderboard. Unmarked cells: our runs.” The DeepSWE row is unmarked, so these are Amazon’s runs and Amazon’s own figures. Three more rows from the same announcement:</p>
@@ -279,7 +279,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-run-amazon-ergo">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-run-amazon-ergo" tabindex="-1">How do you run Amazon Ergo? <a class="anchor" href="#how-do-you-run-amazon-ergo" aria-hidden="true">#</a></h2>
 <p>Two ways, says the model card: on Amazon Bedrock, or on your own hardware with the open weights.</p>
 <p><strong>Amazon Bedrock.</strong> On 2 Dec 2026 the Hugging Face model card lists $1 per million input tokens, $0.03 per million cached input tokens and $3 per million output tokens, “at over 400 output tokens per second”. In the card’s words: “Zero data retention: Amazon does not store your prompts or outputs, and never uses them to train models.”</p>
@@ -318,7 +318,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-licence-allow">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-the-licence-allow" tabindex="-1">What does the licence allow? <a class="anchor" href="#what-does-the-licence-allow" aria-hidden="true">#</a></h2>
 <p>Using, changing, sharing and selling Ergo, free of charge, as long as you follow the Amazon Ergo Open-Weights License and its acceptable use policy.</p>
 <p>The <a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md">licence</a>, read 2 Dec 2026, grants permission “free of charge” to “use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell copies of the Model”. The model card’s licence paragraph says: “You can run, fine-tune, modify, and redistribute Ergo, and build it into commercial products, as long as you follow the acceptable use policy.”</p>
@@ -333,7 +333,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-its-limits">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-are-its-limits" tabindex="-1">What are its limits? <a class="anchor" href="#what-are-its-limits" aria-hidden="true">#</a></h2>
 <p>Six, on the model card’s own list, and we think three matter most for agents: text only, fixed reasoning effort and first attempt accuracy.</p>
 <p>In the card’s words:</p>
@@ -349,7 +349,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Amazon Ergo?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An open weights model for coding and agents from Amazon Frontier Model Research (FMR), released 1 Dec 2026. The Hugging Face model card lists 1.1T total, 55B active per token, a 1M token context window and a 128K token maximum output. It reads and writes text only. Checked 2 Dec 2026.</p></details>
           <details><summary>How much does Amazon Ergo cost on Amazon Bedrock?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The Hugging Face model card, read 2 Dec 2026, lists $1 per million input tokens, $0.03 per million cached input tokens and $3 per million output tokens. The Bedrock model card gives those prices for Global CRIS (Standard tier), and $1.10 input and $3.30 output per million tokens for US CRIS (Standard tier), its two &quot;cross-Region inference&quot; routes.</p></details>

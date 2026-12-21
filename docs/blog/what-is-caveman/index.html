@@ -243,7 +243,7 @@
 <p>If you run AI agents, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-caveman">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-caveman" tabindex="-1">What is Caveman? <a class="anchor" href="#what-is-caveman" aria-hidden="true">#</a></h2>
 <p>“Caveman make your AI agent say less and read less”, per the <a href="https://github.com/JuliusBrussee/caveman#readme">README</a>, which adds: “Code stay exact. Brain still big.” The <a href="https://docs.caveman.so/caveman">docs</a> describe two parts, “a response skill that shortens what the agent says, and a local proxy that shrinks what the agent reads”, and say both “run on your machine, with your keys”.</p>
 <p>In the README’s React example, a normal agent explains the problem in 63 tokens. The Caveman agent says “New object ref each render, so React re-renders. Wrap the prop in <code>useMemo</code>.” in 20 tokens. “Same fix. 63 token become 20.” The README counts tokens with tiktoken o200k.</p>
@@ -251,7 +251,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-caveman-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-does-caveman-work" tabindex="-1">How does Caveman work? <a class="anchor" href="#how-does-caveman-work" aria-hidden="true">#</a></h2>
 <p>A skill sets the agent’s voice and a local proxy shrinks what it reads, each with its own switch. Per the README, every reply is “Answer first”, with “One idea per sentence” and “20 words max”, while “Code, commands, paths, and error messages” stay “untouched, character for character”. The voice “Knows when to stop”: “Security warnings, irreversible actions, and confused users get full sentences.”</p>
 <p>For the proxy, the README says: “Logs, JSON, CSV, test output shrink before the model reads them.” It adds: “Every original stays on your disk. The agent can pull it back any time.”</p>
@@ -297,7 +297,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-and-use-caveman">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-install-and-use-caveman" tabindex="-1">How do you install and use Caveman? <a class="anchor" href="#how-do-you-install-and-use-caveman" aria-hidden="true">#</a></h2>
 <p>One command installs every part, per the README:</p>
 <pre class="language-bash"><code class="language-bash">npx @caveman-ai/cli@latest</code></pre>
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-caveman-change-and-what-does-it-save">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-caveman-change-and-what-does-it-save" tabindex="-1">What does Caveman change, and what does it save? <a class="anchor" href="#what-does-caveman-change-and-what-does-it-save" aria-hidden="true">#</a></h2>
 <p>It shortens answers and shrinks tool output. Every number here is the project’s own, from the README or its <a href="https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md">Honest Numbers</a> page, read 25 Nov 2026.</p>
 <p>On input, the README reports “33.2% fewer input tokens per session”, on “6 synthetic large-tool-output tasks, 18 pairs, Aug 2026 engine”, with “18 of 18 answers right”. HTML has no compressor yet, and that Aug 2026 session came out “9.9% worse”. In the README’s words: “Yours will vary.”</p>
@@ -341,7 +341,7 @@
 
         </section>
         <section class="sec" aria-labelledby="when-does-caveman-help-and-when-should-you-be-careful">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="when-does-caveman-help-and-when-should-you-be-careful" tabindex="-1">When does Caveman help, and when should you be careful? <a class="anchor" href="#when-does-caveman-help-and-when-should-you-be-careful" aria-hidden="true">#</a></h2>
 <p>Per the project’s own table, it saved the most on sessions that read CSV files and logs, and HTML came out worse. The Honest Numbers page also says: “Caveman save tokens sometimes. Caveman cost tokens sometimes.” The project names these limits:</p>
 <ul>
@@ -356,13 +356,13 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-caveman-relate-to-our-pages">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-does-caveman-relate-to-our-pages" tabindex="-1">How does Caveman relate to our pages? <a class="anchor" href="#how-does-caveman-relate-to-our-pages" aria-hidden="true">#</a></h2>
 <p>Three of our pages cover nearby ground. They are <a href="/blog/how-much-does-claude-code-cost/">Claude Code Pricing (Oct 2026): US and India Plans, Is It Free?</a>, <a href="/blog/claude-code-skills/">Claude Code Skills: What They Are, Where They Live and How to Write One</a> and <a href="/blog/what-is-superpowers/">What is Superpowers? The skills library for coding agents</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="caveman-at-a-glance">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="caveman-at-a-glance" tabindex="-1">Caveman at a glance <a class="anchor" href="#caveman-at-a-glance" aria-hidden="true">#</a></h2>
 <p>Checked 25 Nov 2026.</p>
 <div class="table-scroll">
@@ -409,7 +409,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Caveman free and open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The code is on GitHub at JuliusBrussee/caveman under the Apache-2.0 licence, per the GitHub API and the README, checked 25 Nov 2026. The README says only its Auto part needs an account, and that account is free.</p></details>
           <details><summary>How do I install Caveman?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Per the README, run `npx @caveman-ai/cli@latest`, which needs `Node.js` 22.13+. For the skill alone, with no proxy, run `npx skills add JuliusBrussee/caveman -g`.</p></details>

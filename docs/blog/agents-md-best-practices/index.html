@@ -245,14 +245,14 @@
 <p>Running several coding agents on one repo? <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. For habits beyond this file, see <a href="/blog/claude-code-best-practices/">Claude Code best practices</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-an-agentsmd-file">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-an-agentsmd-file" tabindex="-1">What is an <code>AGENTS.md</code> file? <a class="anchor" href="#what-is-an-agentsmd-file" aria-hidden="true">#</a></h2>
 <p>A plain markdown file of instructions for coding agents. The <a href="https://agents.md">format’s site</a> calls it “a README for agents: a dedicated, predictable place to provide the context and instructions to help AI coding agents work on your project.” There are no required fields: “<code>AGENTS.md</code> is just standard Markdown. Use any headings you like”.</p>
 <p>On 24 Nov 2026 the site says the format is “used by over 60k open-source projects” and “is now stewarded by the Agentic AI Foundation under the Linux Foundation.” Its <a href="https://github.com/agentsmd/agents.md">GitHub repository</a> carries the MIT licence, per GitHub on 24 Nov 2026.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-put-in-agentsmd">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-should-you-put-in-agentsmd" tabindex="-1">What should you put in <code>AGENTS.md</code>? <a class="anchor" href="#what-should-you-put-in-agentsmd" aria-hidden="true">#</a></h2>
 <p>What a README leaves out. The site names “build steps, tests, and conventions that might clutter a README or aren’t relevant to human contributors.” It lists popular sections: project overview, build and test commands, code style guidelines, testing instructions and security considerations. Commit messages, pull request guidelines and deployment steps fit too: “anything you’d tell a new teammate belongs here too.”</p>
 <figure class="mg" data-scene="recipecard"><img src="/blog/assets/media/agents-md-best-practices/recipecard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white recipe card slides up and five lines write onto it one at a time in blue: Project overview, Build and test commands, Code style, Testing, Security. A yellow tick lands beside each line and a mint clip pins the card in place. A tap clears the card and writes the lines again."><figcaption>The format's site lists these as popular sections, checked 24 Nov 2026.</figcaption></figure>
@@ -274,7 +274,7 @@ A web app and its API in one repo.
 
         </section>
         <section class="sec" aria-labelledby="where-should-agentsmd-files-live">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="where-should-agentsmd-files-live" tabindex="-1">Where should <code>AGENTS.md</code> files live? <a class="anchor" href="#where-should-agentsmd-files-live" aria-hidden="true">#</a></h2>
 <p>At the root of the repo first. The site says to create the file “at the root of the repository”, and in a large monorepo to “Place another <code>AGENTS.md</code> inside each package.” Agents “automatically read the nearest file in the directory tree, so the closest one takes precedence”, and its FAQ adds that “explicit user chat prompts override everything.”</p>
 <p>Tools treat nested files differently. <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">GitHub’s Copilot docs</a> agree the nearest file “will take precedence.” Per <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI’s Codex docs</a>, Codex joins files from the root down, and closer files “override earlier guidance because they appear later in the combined prompt.” OpenCode “combines the files and does not resolve conflicts between them.”</p>
@@ -298,7 +298,7 @@ A web app and its API in one repo.
 
         </section>
         <section class="sec" aria-labelledby="which-tools-read-agentsmd-and-how">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-tools-read-agentsmd-and-how" tabindex="-1">Which tools read <code>AGENTS.md</code>, and how? <a class="anchor" href="#which-tools-read-agentsmd-and-how" aria-hidden="true">#</a></h2>
 <p>The five tools below name it in their own docs. Checked 24 Nov 2026:</p>
 <div class="table-scroll">
@@ -354,14 +354,14 @@ A web app and its API in one repo.
 
         </section>
         <section class="sec" aria-labelledby="how-long-should-agentsmd-be">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-long-should-agentsmd-be" tabindex="-1">How long should <code>AGENTS.md</code> be? <a class="anchor" href="#how-long-should-agentsmd-be" aria-hidden="true">#</a></h2>
 <p>Short. Codex sets a hard cap: it “stops adding files once the combined size reaches the limit defined by project_doc_max_bytes (32 KiB by default).” Its docs show <code>project_doc_max_bytes = 65536</code> in <code>~/.codex/config.toml</code> to raise it, or say to split instructions across nested folders.</p>
 <p>Claude Code’s memory docs target under 200 lines per <code>CLAUDE.md</code> file, because longer files “consume more context and reduce adherence”. Our view: the same budget suits <code>AGENTS.md</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="does-claude-code-read-agentsmd-or-claudemd">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="does-claude-code-read-agentsmd-or-claudemd" tabindex="-1">Does Claude Code read <code>AGENTS.md</code> or <code>CLAUDE.md</code>? <a class="anchor" href="#does-claude-code-read-agentsmd-or-claudemd" aria-hidden="true">#</a></h2>
 <p>By default, one or the other. Anthropic’s <a href="https://code.claude.com/docs/en/memory">memory docs</a> say Claude Code v2.1.277 and later reads <code>AGENTS.md</code> when there is no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> in your working folder or above it. It does not read <code>AGENTS.override.md</code>, <code>AGENTS.local.md</code> or anything under <code>.agents/</code>.</p>
 <p>To keep one shared file, the docs give three routes: put <code>@AGENTS.md</code> at the top of a <code>CLAUDE.md</code>, symlink <code>CLAUDE.md</code> to <code>AGENTS.md</code>, or set <strong>Project instructions</strong> in <code>/config</code> to <code>claude-md-and-agents-md</code> so Claude reads both. The import also covers sessions that cannot load <code>AGENTS.md</code> directly. OpenCode goes the other way and reads <code>CLAUDE.md</code> in any folder without an <code>AGENTS.md</code>. Our <a href="/blog/claude-md-best-practices/"><code>CLAUDE.md</code> best practices</a> guide covers the Claude side.</p>
@@ -369,14 +369,14 @@ A web app and its API in one repo.
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-keep-agentsmd-up-to-date">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-keep-agentsmd-up-to-date" tabindex="-1">How do you keep <code>AGENTS.md</code> up to date? <a class="anchor" href="#how-do-you-keep-agentsmd-up-to-date" aria-hidden="true">#</a></h2>
 <p>Commit it and keep editing it. The site says “Treat <code>AGENTS.md</code> as living documentation.” OpenCode’s docs say to commit project instruction files “so everyone working in the repository receives the same guidance.”</p>
 <p>Reloads differ. Codex rebuilds its instruction chain on every run. OpenCode picks up edits to a global or parent file before the next request, but a nested file already loaded needs a new session. From v2.1.283, Claude Code’s <code>/doctor prompt-audit</code> checks <code>AGENTS.md</code> files for “outdated or conflicting content”. For more on Codex itself, see <a href="/blog/what-is-codex/">what is Codex</a> and our <a href="/blog/codex-max-plan-tips/">Codex Max plan tips</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="agentsmd-best-practices-at-a-glance-checked-24-nov-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="agentsmd-best-practices-at-a-glance-checked-24-nov-2026" tabindex="-1"><code>AGENTS.md</code> best practices at a glance, checked 24 Nov 2026 <a class="anchor" href="#agentsmd-best-practices-at-a-glance-checked-24-nov-2026" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -435,7 +435,7 @@ A web app and its API in one repo.
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What should I put in `AGENTS.md`?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The format&#39;s site lists project overview, build and test commands, code style guidelines, testing instructions and security considerations as popular sections, plus anything you would tell a new teammate. Checked 24 Nov 2026.</p></details>
           <details><summary>Does Claude Code read `AGENTS.md`?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, from v2.1.277, by default only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it. To keep both, import it with `@AGENTS.md` from `CLAUDE.md`, or set Project instructions in /config to `claude-md-and-agents-md`.</p></details>

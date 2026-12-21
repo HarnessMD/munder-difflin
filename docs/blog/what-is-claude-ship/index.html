@@ -243,7 +243,7 @@
 <p>If you run AI agents, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-claude-ship">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-claude-ship" tabindex="-1">What is Claude Ship? <a class="anchor" href="#what-is-claude-ship" aria-hidden="true">#</a></h2>
 <p>Per the <a href="https://code.claude.com/docs/en/claude-ship">Claude Ship docs</a>, it is “a set of agents that help get your team’s GitHub pull requests ready to merge”, <a href="https://claude.com/blog/introducing-claude-ship">launched</a> in beta on 23 Nov 2026. “Together, they can take a pull request through review, fixes, and an approval decision,” the docs say.</p>
 <figure class="mg" data-scene="tugboat"><img src="/blog/assets/media/what-is-claude-ship/tugboat.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a yellow tugboat nudges a soft white parcel labelled Pull request across sky water. It passes three mint harbour markers labelled Review, Fixes and Approval, and each marker's blue light turns on as the parcel goes by, until the parcel rests at a lilac dock. Tap the tugboat to send the parcel round again."><figcaption>Review, fixes, then an approval decision. Anthropic docs, checked 24 Nov 2026.</figcaption></figure>
@@ -251,7 +251,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-three-claude-ship-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-are-the-three-claude-ship-agents" tabindex="-1">What are the three Claude Ship agents? <a class="anchor" href="#what-are-the-three-claude-ship-agents" aria-hidden="true">#</a></h2>
 <p>They are Code Review, PR Steward and Claude Approvals, adopted “each one separately, repo by repo”, per the product page.</p>
 <h3 id="code-review" tabindex="-1">Code Review <a class="anchor" href="#code-review" aria-hidden="true">#</a></h3>
@@ -263,7 +263,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-stays-with-you-and-github">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-stays-with-you-and-github" tabindex="-1">What stays with you and GitHub? <a class="anchor" href="#what-stays-with-you-and-github" aria-hidden="true">#</a></h2>
 <p>The merge does: “Your settings and GitHub branch rules determine what merges,” per the <a href="https://code.claude.com/docs/en/claude-ship">Claude Ship docs</a>. PR Steward “is designed not to approve or merge pull requests”.</p>
 <p>Where Anthropic hosts the session, its service refuses PR Steward’s requests to approve a pull request, change branch protection, rulesets or statuses, write check runs, delete a branch or push tags, per <a href="https://code.claude.com/docs/en/pr-steward-security">What PR Steward can access</a>. “Merging, turning on auto-merge, and force-pushing” are left to GitHub’s branch rules. Two checks screen those commands, but “a command that’s written another way can pass both.” So <a href="https://code.claude.com/docs/en/pr-steward-setup">setup</a> asks for a required approval on the default branch, with the Claude GitHub App off the bypass list.</p>
@@ -287,21 +287,21 @@
 
         </section>
         <section class="sec" aria-labelledby="who-can-use-claude-ship-and-how-do-you-turn-it-on">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="who-can-use-claude-ship-and-how-do-you-turn-it-on" tabindex="-1">Who can use Claude Ship, and how do you turn it on? <a class="anchor" href="#who-can-use-claude-ship-and-how-do-you-turn-it-on" aria-hidden="true">#</a></h2>
 <p>Organizations on Team and Enterprise plans can, for repositories on GitHub, per the <a href="https://code.claude.com/docs/en/claude-ship">docs</a>. Those with Zero Data Retention, the HIPAA configuration or “customer-managed encryption keys” cannot. Anthropic’s <a href="https://claude.com/blog/introducing-claude-ship">launch post</a> of 23 Nov 2026 says eligible Enterprise organizations can claim “at least $10,000 in Claude Ship credits to use within 30 days of claiming” by January 15, 2027; terms apply. Checked 24 Nov 2026.</p>
 <p>An Owner opens Organization settings &gt; Claude Ship and turns on “one agent at a time in one repository”: Code Review, then PR Steward set to <strong>Manual (@claude steward)</strong>, then a Claude Approvals policy in observe mode. A policy file on the default branch starts Approvals, so “anyone who can merge a policy file into the default branch can turn Approvals on”. A GitHub organization owner installs the Claude GitHub App.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-ship-command-do-in-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-the-ship-command-do-in-claude-code" tabindex="-1">What does the /ship command do in Claude Code? <a class="anchor" href="#what-does-the-ship-command-do-in-claude-code" aria-hidden="true">#</a></h2>
 <p><code>/ship</code> is “a Claude Code command that opens a GitHub pull request for your change if your branch doesn’t have one”, per the <a href="https://code.claude.com/docs/en/ship-command">/ship docs</a>. Claude reviews the change with <code>/code-review</code>, then works on failing checks, conflicts and comments. The last step: “once the pull request is ready, merge it yourself”. <code>/steward</code> skips the review.</p>
 <p>Unlike the GitHub agents, it runs “from the Claude Code CLI in a terminal” in your local clone, and “Cloud sessions don’t have them.” It uses your <code>gh</code> and <code>git</code> logins, so “its work on GitHub appears under your name”, and it runs in your session, so it “counts against your usage”. <a href="https://code.claude.com/docs/en/pr-steward">PR Steward</a> “acts as the Claude GitHub App and bills your organization.” It needs Claude Code v2.1.330 or later. The page warns: “Run a watch only where you trust everyone who can merge to the base branch or push to your branch.”</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-watch-for">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-should-you-watch-for" tabindex="-1">What should you watch for? <a class="anchor" href="#what-should-you-watch-for" aria-hidden="true">#</a></h2>
 <p>“Each agent is billed on token usage through your organization’s usage credits, separately from your plan’s included usage,” per the <a href="https://code.claude.com/docs/en/claude-ship">docs</a>, and turning off usage credits does not stop one that is on. PR Steward “has no spend limit of its own until you set one”. An Owner sets its monthly limit and, for each repository, a spend cap in US dollars; at the cap it stops on that pull request, and “Spend can pass the cap before it stops,” per <a href="https://code.claude.com/docs/en/pr-steward-setup">PR Steward setup</a>. It can be on in up to 256 repositories, checked 24 Nov 2026.</p>
 <figure class="mg" data-scene="buoy"><img src="/blog/assets/media/what-is-claude-ship/buoy.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a blue boat labelled PR Steward sails across sky water toward a yellow buoy labelled Spend cap. A mint coin counter on the boat climbs as it goes, and when the boat reaches the buoy it stops and a soft white flag rises on the buoy. Tap the buoy to reset the counter and send the boat again."><figcaption>PR Steward stops on a pull request at its spend cap. Anthropic docs, checked 24 Nov 2026.</figcaption></figure>
@@ -314,7 +314,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-claude-ship-relate-to-our-pages">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-does-claude-ship-relate-to-our-pages" tabindex="-1">How does Claude Ship relate to our pages? <a class="anchor" href="#how-does-claude-ship-relate-to-our-pages" aria-hidden="true">#</a></h2>
 <p>Four of our posts are related.</p>
 <ul>
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="claude-ship-at-a-glance">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="claude-ship-at-a-glance" tabindex="-1">Claude Ship at a glance <a class="anchor" href="#claude-ship-at-a-glance" aria-hidden="true">#</a></h2>
 <p>Checked on 24 Nov 2026.</p>
 <div class="table-scroll">
@@ -362,7 +362,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Claude Ship free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Each agent is billed on token usage through your organization&#39;s usage credits, separately from your plan&#39;s included usage, per Anthropic&#39;s docs, checked 24 Nov 2026. Claude Approvals has no base charge, but its classifier runs and the Code Reviews a policy starts are billed, even in observe mode.</p></details>
           <details><summary>Which plans include Claude Ship?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Team and Enterprise, for repositories on GitHub. Code Review is generally available; PR Steward and Claude Approvals are in public beta. The agents are not available with Zero Data Retention, the HIPAA configuration or customer managed encryption keys.</p></details>

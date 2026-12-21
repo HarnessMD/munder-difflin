@@ -241,7 +241,7 @@
 <p>If you came here from Pi: its README names OpenShell as one of three ways to box Pi in, which our <a href="/blog/what-is-pi-agent/">what is Pi agent</a> explainer and <a href="/blog/pi-vs-claude-code/">Pi vs Claude Code</a> cover. We covered OpenShell in <a href="/blog/agent-tools-today-2026-10-23/">Agent Tools Today, 23 Oct</a>, when it was at v0.1.5. Unattended runs, one topic in our <a href="/blog/claude-code-max-plan-tips/">Claude Code Max plan tips</a>, are where we think a sandbox earns its keep. More explainers live under <a href="/blog/topics/concepts/">Concepts</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-nvidia-openshell">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-nvidia-openshell" tabindex="-1">What is NVIDIA OpenShell? <a class="anchor" href="#what-is-nvidia-openshell" aria-hidden="true">#</a></h2>
 <p>OpenShell is a runtime that wraps each agent in its own sandbox and enforces a policy on what it can reach. The <a href="https://github.com/NVIDIA/OpenShell">OpenShell README</a> calls it “the safe, private runtime for fleets of autonomous AI agents” and puts the idea in one line: “You declare what each agent can touch in a policy, and OpenShell enforces it.”</p>
 <p>The README splits it into a gateway, a supervisor and the sandbox, and gives the licence as the Apache License 2.0. The GitHub API showed 21,443 stars at 16:12 UTC on 11 Nov 2026, with the repo not archived.</p>
@@ -249,7 +249,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-openshell-sandbox-an-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-does-openshell-sandbox-an-agent" tabindex="-1">How does OpenShell sandbox an agent? <a class="anchor" href="#how-does-openshell-sandbox-an-agent" aria-hidden="true">#</a></h2>
 <p>Per its README, kernel controls confine the agent, and every file access, system call and network connection is checked against your policy. The README says “every network connection passes through a policy check before it leaves the sandbox.” Policy changes get formal verification first, which flags risky new access “such as reaching a new host with credentials or calling a new API method” for a person to review.</p>
 <p>NVIDIA’s <a href="https://docs.nvidia.com/openshell/latest/about/overview">overview docs</a> name the parts: Landlock confines the filesystem to declared paths, seccomp and an unprivileged process identity block privilege escalation, and network policies deny any destination you have not approved. The same page says filesystem and process rules lock when the sandbox is created, while network rules reload as it runs.</p>
@@ -276,14 +276,14 @@
 
         </section>
         <section class="sec" aria-labelledby="which-agents-does-it-support">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-agents-does-it-support" tabindex="-1">Which agents does it support? <a class="anchor" href="#which-agents-does-it-support" aria-hidden="true">#</a></h2>
 <p>Any agent you can put in a container image. The Run Your First Agent guide says “OpenShell can run any agent that is available in a sandbox image.” The overview docs list Claude Code, OpenCode, Codex and GitHub Copilot CLI as secure coding agent examples, and the guide’s worked example runs OpenCode against a free OpenRouter model. NVIDIA’s docs also carry a tutorial, <a href="https://docs.nvidia.com/openshell/latest/tutorials/run-pi-with-openrouter">Run Pi with OpenRouter</a>.</p>
 <p>The default sandbox image is minimal Ubuntu with no agent installed, per the README. A fresh sandbox therefore runs no agent until you add one.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-install-it" tabindex="-1">How do you install it? <a class="anchor" href="#how-do-you-install-it" aria-hidden="true">#</a></h2>
 <p>Run the install script, then create a sandbox. This is the README’s quickstart:</p>
 <pre class="language-shell"><code class="language-shell"><span class="token function">curl</span> <span class="token parameter variable">-LsSf</span> https://raw.githubusercontent.com/NVIDIA/OpenShell/main/install.sh <span class="token operator">|</span> <span class="token function">sh</span>
@@ -292,7 +292,7 @@ openshell sandbox create <span class="token parameter variable">--name</span> de
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-v018">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-changed-in-v018" tabindex="-1">What changed in v0.1.8? <a class="anchor" href="#what-changed-in-v018" aria-hidden="true">#</a></h2>
 <p>Mostly fixes, plus stricter credential and policy rules. The <a href="https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.8">v0.1.8 release notes</a>, published 10 Nov 2026, carry nine upgrade notes. Two upgrade notes and one bug fix stand out:</p>
 <ul>
@@ -304,7 +304,7 @@ openshell sandbox create <span class="token parameter variable">--name</span> de
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-alternatives">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-are-the-alternatives" tabindex="-1">What are the alternatives? <a class="anchor" href="#what-are-the-alternatives" aria-hidden="true">#</a></h2>
 <p>Four other ways to box an agent in, each read on 11 Nov 2026:</p>
 <div class="table-scroll">
@@ -351,7 +351,7 @@ openshell sandbox create <span class="token parameter variable">--name</span> de
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is NVIDIA OpenShell free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The GitHub repo is licensed under the Apache License 2.0, checked 11 Nov 2026, and the README lists no price. Model calls can still cost money, though the guide&#39;s example uses a free OpenRouter model.</p></details>
           <details><summary>Does OpenShell work with Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. NVIDIA&#39;s overview docs list Claude Code, OpenCode, Codex and GitHub Copilot CLI as secure coding agent use cases. OpenShell runs any agent that is available in a sandbox image, so you put the agent in the image and attach a provider for its key.</p></details>

@@ -261,7 +261,7 @@ abstraction. This post is about a better one, grounded in how a real
 <a href="/#what">multi-agent harness</a> does it.</p>
 
         <section class="sec" aria-labelledby="the-approval-problem">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-approval-problem" tabindex="-1">The approval problem <a class="anchor" href="#the-approval-problem" aria-hidden="true">#</a></h2>
 <p>An autonomous agent is valuable precisely because it doesn’t stop to ask you about every line. But some
 actions deserve a human: deleting data, spending real money, changing scope, force-pushing, anything
@@ -272,7 +272,7 @@ creates more problems than it solves.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-trap-a-parallel-approval-queue">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-trap-a-parallel-approval-queue" tabindex="-1">The trap: a parallel approval queue <a class="anchor" href="#the-trap-a-parallel-approval-queue" aria-hidden="true">#</a></h2>
 <p>A custom approval queue is a second copy of state. The agent has a real, live situation in its session;
 the queue has a <em>representation</em> of that situation in a panel. Now you own the hard part of distributed
@@ -289,7 +289,7 @@ with it.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-native-approach-approve-where-the-work-happens">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-native-approach-approve-where-the-work-happens" tabindex="-1">The native approach: approve where the work happens <a class="anchor" href="#the-native-approach-approve-where-the-work-happens" aria-hidden="true">#</a></h2>
 <p>Here’s the shift. Coding agents <em>already have</em> a human-in-the-loop mechanism — the <strong>permission prompt</strong>.
 Claude Code pauses before a sensitive tool call and asks, right there in the agent’s own terminal. That
@@ -321,7 +321,7 @@ answers in the place the agent stopped. No panel, no mirror of state, no re-queu
 
         </section>
         <section class="sec" aria-labelledby="routing-a-to-human-decision">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="routing-a-to-human-decision" tabindex="-1">Routing a “to: human” decision <a class="anchor" href="#routing-a-to-human-decision" aria-hidden="true">#</a></h2>
 <p>There’s a second kind of human-in-the-loop, though: not “approve this tool call” but “I’m an agent and I
 genuinely need a <em>person</em> to decide something” — an ambiguity, a conflict, a scope call. Where does that
@@ -343,7 +343,7 @@ recipient, one source of truth, no parallel inbox to babysit.</p>
 
         </section>
         <section class="sec" aria-labelledby="approve-from-anywhere">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="approve-from-anywhere" tabindex="-1">Approve from anywhere <a class="anchor" href="#approve-from-anywhere" aria-hidden="true">#</a></h2>
 <p>A nice property falls out of doing it this way: because approval rides on the native session prompt,
 <strong>you can approve from wherever you can reach the session.</strong> Munder Difflin’s <code>/remote-control</code> lets the
@@ -353,7 +353,7 @@ gets it almost for free, because you’re just answering the prompt the agent is
 
         </section>
         <section class="sec" aria-labelledby="when-to-actually-ask-a-human">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="when-to-actually-ask-a-human" tabindex="-1">When to actually ask a human <a class="anchor" href="#when-to-actually-ask-a-human" aria-hidden="true">#</a></h2>
 <p>The mechanism only helps if the <em>policy</em> is right. The aim is a team that stays unblocked, with the
 human reserved for decisions that truly need them:</p>
@@ -371,7 +371,7 @@ keeping people in the loop, see <a href="/blog/human-in-the-loop-ai-agents/">hum
 
         </section>
         <section class="sec" aria-labelledby="the-takeaway">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="the-takeaway" tabindex="-1">The takeaway <a class="anchor" href="#the-takeaway" aria-hidden="true">#</a></h2>
 <p>Human-in-the-loop is a <em>placement</em> problem more than a UI problem. Put the gate where the action already
 blocks — the native permission prompt — and route genuine “I need a person” decisions to a single proxy,
@@ -382,7 +382,7 @@ you talk to? You can <a href="/#install">download Munder Difflin</a> free; it’
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How do you put a human in the loop on AI agent actions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Approve where the work already happens. Modern coding agents (Claude Code among them) already pause and ask permission before risky actions, right in their own session. The reliable pattern is to lean on that native prompt rather than building a separate approval queue — and to route any explicit &#39;I need a human&#39; decision to a single person or their proxy, so there&#39;s one place an answer comes from.</p></details>
           <details><summary>Why not build a dedicated approval queue for agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because it duplicates state. A custom queue becomes a second source of truth that can drift from the agent&#39;s actual state and adds its own failure modes — Munder Difflin&#39;s old in-app queue could even re-queue an item when you approved it. Removing the queue in favor of native permission prompts deleted the bug along with the abstraction.</p></details>

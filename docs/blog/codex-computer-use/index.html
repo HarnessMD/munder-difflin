@@ -240,7 +240,7 @@
 <p>Codex is also one of the engines in <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. New to Codex? Start with <a href="/blog/what-is-codex/">what is Codex</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-codex-computer-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-codex-computer-use" tabindex="-1">What is Codex computer use? <a class="anchor" href="#what-is-codex-computer-use" aria-hidden="true">#</a></h2>
 <p>A way for Codex to work in apps that have no command line or plugin. OpenAI’s <a href="https://learn.chatgpt.com/docs/computer-use">Computer Use docs</a>, read on 26 Oct 2026, say ChatGPT “can see and operate graphical user interfaces on macOS or Windows”. The good fits they list:</p>
 <ul>
@@ -255,7 +255,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-turn-on-computer-use-in-codex">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-do-you-turn-on-computer-use-in-codex" tabindex="-1">How do you turn on computer use in Codex? <a class="anchor" href="#how-do-you-turn-on-computer-use-in-codex" aria-hidden="true">#</a></h2>
 <p>Four steps in the ChatGPT desktop app, from the docs:</p>
 <ol>
@@ -283,7 +283,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-plans-include-codex-computer-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-plans-include-codex-computer-use" tabindex="-1">Which plans include Codex computer use? <a class="anchor" href="#which-plans-include-codex-computer-use" aria-hidden="true">#</a></h2>
 <p>Plus, Pro, Business, Enterprise and API keys, each marked limited because the feature is “currently limited to only specific regions”, per the <a href="https://learn.chatgpt.com/docs/pricing">pricing page</a> on 26 Oct 2026. Free and Go are not on its list.</p>
 <div class="table-scroll">
@@ -328,7 +328,7 @@
 
         </section>
         <section class="sec" aria-labelledby="is-codex-computer-use-safe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="is-codex-computer-use-safe" tabindex="-1">Is Codex computer use safe? <a class="anchor" href="#is-codex-computer-use-safe" aria-hidden="true">#</a></h2>
 <p>It acts only in apps you allow, and it asks first. The docs say it requests permission before it uses an app, and <strong>Always allow</strong> saves that choice; you can remove apps later in <strong>Settings &gt; Computer Use</strong>. It may also ask before “sensitive or disruptive actions”. File edits and shell commands still follow the task’s sandbox and approval settings.</p>
 <p>Admins can restrict which apps it reaches, block saved approvals, or switch it off with <code>[features].computer_use = false</code> in <code>requirements.toml</code>. On Windows, saved app choices live in <code>$CODEX_HOME/config.toml</code>.</p>
@@ -336,7 +336,7 @@
 
         </section>
         <section class="sec" aria-labelledby="does-it-work-on-windows-and-when-the-mac-is-locked">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="does-it-work-on-windows-and-when-the-mac-is-locked" tabindex="-1">Does it work on Windows and when the Mac is locked? <a class="anchor" href="#does-it-work-on-windows-and-when-the-mac-is-locked" aria-hidden="true">#</a></h2>
 <p>On Windows, yes, in the foreground. The docs say it “can’t operate in the background while you keep using the same Windows session”, so expect it to move the pointer and type. Keep the target app visible, or run the desktop app in a Windows virtual machine.</p>
 <p>On macOS, it can work in the background, and <strong>locked use</strong> lets it use apps after the Mac locks, for a task you start from a connected device. You turn it on in Settings, and it installs an Apple authorization plugin. The docs say it unlocks only for an active, trusted Computer Use turn, covers every display while unlocked, and relocks if it sees local keyboard or pointer input.</p>
@@ -344,7 +344,7 @@
 
         </section>
         <section class="sec" aria-labelledby="codex-computer-use-vs-claude-code-computer-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="codex-computer-use-vs-claude-code-computer-use" tabindex="-1">Codex computer use vs Claude Code computer use <a class="anchor" href="#codex-computer-use-vs-claude-code-computer-use" aria-hidden="true">#</a></h2>
 <p>Both drive real apps; they differ on platform and plan. Checked 26 Oct 2026 against OpenAI’s docs and Anthropic’s <a href="https://code.claude.com/docs/en/computer-use">computer use docs</a>:</p>
 <div class="table-scroll">
@@ -390,7 +390,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Codex computer use free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not on OpenAI&#39;s list. Its Codex pricing page lists Computer Use for Plus, Pro, Business, Enterprise and API keys, limited to some regions; Free and Go are not in that table, as of 26 Oct 2026. Plus is $20 a month.</p></details>
           <details><summary>Does Codex computer use work on Windows?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in the foreground. OpenAI&#39;s docs say it runs on the active desktop on Windows and cannot work in the background while you use the same session. Run the app in a Windows virtual machine if you want your own desktop free.</p></details>

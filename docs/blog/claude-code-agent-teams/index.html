@@ -242,7 +242,7 @@
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It is not part of agent teams. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers it.</p>
 
         <section class="sec" aria-labelledby="what-are-claude-code-agent-teams">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-are-claude-code-agent-teams" tabindex="-1">What are Claude Code agent teams? <a class="anchor" href="#what-are-claude-code-agent-teams" aria-hidden="true">#</a></h2>
 <p>Agent teams are several Claude Code instances working together, with one session acting as the team lead. The docs say the lead coordinates work, assigns tasks and synthesizes results, while teammates “work independently, each in its own context window, and communicate directly with each other”.</p>
 <p>A new teammate loads the same project context as a regular session (<code>CLAUDE.md</code>, MCP servers and skills) and receives the lead’s spawn prompt. The lead’s conversation history does not carry over.</p>
@@ -250,7 +250,7 @@
 
         </section>
         <section class="sec" aria-labelledby="are-agent-teams-experimental-and-how-do-you-turn-them-on">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="are-agent-teams-experimental-and-how-do-you-turn-them-on" tabindex="-1">Are agent teams experimental, and how do you turn them on? <a class="anchor" href="#are-agent-teams-experimental-and-how-do-you-turn-them-on" aria-hidden="true">#</a></h2>
 <p>Yes. On 8 Oct 2026 the warning at the top of the docs page said agent teams are “experimental and disabled by default”. You enable them by setting <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code> to <code>1</code>, in your shell environment or through <code>settings.json</code>:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -262,7 +262,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-are-agent-teams-different-from-subagents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-are-agent-teams-different-from-subagents" tabindex="-1">How are agent teams different from subagents? <a class="anchor" href="#how-are-agent-teams-different-from-subagents" aria-hidden="true">#</a></h2>
 <p>Subagents report results back to the main agent, while teammates share a task list, claim work and message each other directly. This table is from Anthropic’s agent teams docs, as it read on 8 Oct 2026:</p>
 <div class="table-scroll">
@@ -323,7 +323,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-start-an-agent-team">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-start-an-agent-team" tabindex="-1">How do you start an agent team? <a class="anchor" href="#how-do-you-start-an-agent-team" aria-hidden="true">#</a></h2>
 <p>You ask for one in plain language once the feature is enabled. The steps, from the docs:</p>
 <ol>
@@ -338,7 +338,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-do-agent-teams-cost-in-tokens">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-do-agent-teams-cost-in-tokens" tabindex="-1">What do agent teams cost in tokens? <a class="anchor" href="#what-do-agent-teams-cost-in-tokens" aria-hidden="true">#</a></h2>
 <p>More than one session: the docs say agent teams “use significantly more tokens than a single session”. Anthropic’s costs page said on 8 Oct 2026 that token usage “scales with the number of active teammates and how long each one runs”, and is “roughly proportional to team size”.</p>
 <p>It gives one number for teams: agent teams use “approximately 7x more tokens than standard sessions when teammates run in plan mode”. That is Anthropic’s own figure. Neither page puts a dollar price on a team. For plan prices, see <a href="/blog/how-much-does-claude-code-cost/">how much Claude Code costs</a>.</p>
@@ -347,7 +347,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-documented-limits-and-known-issues">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-are-the-documented-limits-and-known-issues" tabindex="-1">What are the documented limits and known issues? <a class="anchor" href="#what-are-the-documented-limits-and-known-issues" aria-hidden="true">#</a></h2>
 <p>The docs list nine current limitations. These five are our selection:</p>
 <ul>
@@ -361,7 +361,7 @@
 
         </section>
         <section class="sec" aria-labelledby="when-is-a-team-worth-it-and-when-is-one-session-enough">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="when-is-a-team-worth-it-and-when-is-one-session-enough" tabindex="-1">When is a team worth it, and when is one session enough? <a class="anchor" href="#when-is-a-team-worth-it-and-when-is-one-session-enough" aria-hidden="true">#</a></h2>
 <p>Our view: a team is worth it when the work splits into independent pieces that gain from discussion, and one session is enough for the rest. The docs name research and review, new modules or features, debugging with competing hypotheses and cross-layer coordination as the strongest use cases. For sequential tasks, same-file edits or work with many dependencies, they say a single session or subagents are more effective.</p>
 <p>For examples beyond Claude Code, <a href="/blog/how-to-build-an-agent-swarm/">compare how four frameworks split the work</a>.</p>
@@ -371,7 +371,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are Claude Code agent teams?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They are several Claude Code instances working together. Anthropic&#39;s docs say one session acts as the team lead, coordinating work, assigning tasks and synthesizing results, while teammates work independently, each in its own context window, and communicate directly with each other.</p></details>
           <details><summary>Are Claude Code agent teams generally available?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. On 8 Oct 2026 Anthropic&#39;s docs said agent teams are experimental and disabled by default. You enable them by setting CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS to 1 in your shell environment or through settings.json.</p></details>
