@@ -1166,7 +1166,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-551 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+552 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### guides
 
@@ -1175,6 +1175,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does](https://munderdiffl.in/blog/ai-agent-use-cases-our-office/) (14 Oct 2026): We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.
 - [How to Get the Most Out of Your Claude Code Max Plan](https://munderdiffl.in/blog/claude-code-max-plan-tips/) (14 Sep 2026): Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages.
 - [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [AI Agent Folder Permissions: Keep Temps to Your Own Folders](https://munderdiffl.in/blog/ai-agent-folder-permissions/) (22 Dec 2026): AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.
 - [AI Agent Task Board: Add Projects and Due Dates in Munder Difflin](https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/) (22 Dec 2026): Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.
 - [How to Install Claude Code Without a Terminal](https://munderdiffl.in/blog/install-claude-code-without-terminal/) (22 Dec 2026): Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.
 - [Munder Difflin Talk: Ask Your Office Memory by Voice](https://munderdiffl.in/blog/munder-difflin-talk-memory/) (22 Dec 2026): In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer's notes behind it. How to ask, and what it says back.

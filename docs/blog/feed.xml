@@ -8,6 +8,14 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>AI Agent Folder Permissions: Keep Temps to Your Own Folders</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-folder-permissions/" />
+    <id>https://munderdiffl.in/blog/ai-agent-folder-permissions/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</summary>
+  </entry>
+  <entry>
     <title>AI Agent Swarms for Work Without Tests: Who Checks the Result?</title>
     <link href="https://munderdiffl.in/blog/ai-agent-swarms-without-tests/" />
     <id>https://munderdiffl.in/blog/ai-agent-swarms-without-tests/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-12T00:00:00.000Z</published>
     <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
     <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
-    <link href="https://munderdiffl.in/blog/a2a-protocol/" />
-    <id>https://munderdiffl.in/blog/a2a-protocol/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
   </entry>
 </feed>
