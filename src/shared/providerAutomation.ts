@@ -524,19 +524,35 @@ export interface SubmitPlan {
  * The transcript above never counts.
  */
 export const ASK_ROWS = 12;
+/** Claude: a first run dialog drawn before the input box, with no key hint (#920): the external CLAUDE.md imports
+ *  question and its two answers, and the folder trust answer. */
+const FIRST_RUN_DIALOG = /\bAllow external CLAUDE\.md file imports\?|\b(?:No, disable|Yes, allow) external imports\b|\bYes, I trust this folder\b/i;
 const ASK_ON_SCREEN: readonly RegExp[] = [
   // Claude: a permission ("Do you want to proceed?", "Do you want to make this edit to a.ts?").
   /\bDo you want to\b[^?]*\?/i,
   // Claude: a question or a menu, by its own key hint (as officeScreenBox.ts CLAUDE_MENU_FOOTER reads it).
   /\b(?:enter to (?:select|confirm|continue|choose)|esc(?:ape)? to (?:cancel|continue|exit|close|go back|dismiss))\b|\u2191\/?\u2193 to (?:navigate|select|move)\b/i,
   // Codex: an approval.
-  /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i
+  /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i,
+  // Claude: a first run dialog (#920).
+  FIRST_RUN_DIALOG
 ];
-export function promptOnScreen(lines: readonly string[]): boolean {
+/** Where a prompt that asks the person is drawn: below the last rule, else the last rows with text. */
+function askTail(lines: readonly string[]): string[] {
   let lastRule = -1;
   lines.forEach((l, i) => { if (isBoxRule(l)) lastRule = i; });
-  const tail = (lastRule >= 0 ? lines.slice(lastRule + 1) : lines).filter((l) => l.trim() !== '').slice(-ASK_ROWS);
-  return tail.some((l) => ASK_ON_SCREEN.some((re) => re.test(l)));
+  return (lastRule >= 0 ? lines.slice(lastRule + 1) : lines).filter((l) => l.trim() !== '').slice(-ASK_ROWS);
+}
+export function promptOnScreen(lines: readonly string[]): boolean {
+  return askTail(lines).some((l) => ASK_ON_SCREEN.some((re) => re.test(l)));
+}
+/**
+ * Only a first run dialog (FIRST_RUN_DIALOG) is on the screen, where promptOnScreen looks. It stands before the
+ * process has taken any prompt, so the brief waits on the person (#920). A permission, a question or a Codex
+ * approval during a turn is not one: that agent is working, and its hooks say so (PR 1068 review, finding 1).
+ */
+export function firstRunDialogOnScreen(lines: readonly string[]): boolean {
+  return askTail(lines).some((l) => FIRST_RUN_DIALOG.test(l));
 }
 
 /**
