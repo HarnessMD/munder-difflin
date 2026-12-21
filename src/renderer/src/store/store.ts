@@ -227,7 +227,12 @@ export interface QueuedStuck {
 // 'files' retired in v0.3.4 (the per-agent IDE button superseded it) — a
 // persisted 'files' selection falls back to 'terminal' on load. 'git' added in
 // v0.3.4: at-a-glance branch/status/log without opening the IDE.
-export type SidebarTab = 'terminal' | 'history' | 'messages' | 'traces' | 'git';
+//
+// 'chat' is the agent's main view: the conversation as a chat, read from the
+// engine's own record. It took the place of the read-only 'history' tab (same
+// record, plus thinking, steps and files), and 'terminal' moved to the end of
+// the strip for whoever wants the raw session.
+export type SidebarTab = 'chat' | 'terminal' | 'messages' | 'traces' | 'git';
 
 /** Lifecycle of the god agent ("Michael") bootstrap on launch.
  *  'booting' until his PTY is confirmed live, then 'ready' (or 'failed' if the
@@ -465,7 +470,9 @@ interface State {
 }
 
 const LS_SIDEBAR_WIDTH = 'cth.sidebarWidth';
-const LS_SIDEBAR_TAB = 'cth.sidebarTab';
+// A new key, not 'cth.sidebarTab': that one holds 'terminal' for everyone who
+// used the app before the chat existed, and would keep them off the new main view.
+const LS_SIDEBAR_TAB = 'cth.agentTab';
 const LS_AGENTS = 'cth.agents';
 const LS_ARCHIVED = 'cth.archivedAgents';
 const LS_RESTORABLE = 'cth.restorableAgents';
@@ -815,9 +822,9 @@ const initialSidebarWidth = (() => {
 const initialSidebarTab: SidebarTab = (() => {
   try {
     const v = window.localStorage.getItem(LS_SIDEBAR_TAB);
-    if (v === 'terminal' || v === 'history' || v === 'messages' || v === 'traces' || v === 'git') return v;
+    if (v === 'chat' || v === 'terminal' || v === 'messages' || v === 'traces' || v === 'git') return v;
   } catch { /* noop */ }
-  return 'terminal';
+  return 'chat';
 })();
 
 /** Does the user want focus mode as their default view?

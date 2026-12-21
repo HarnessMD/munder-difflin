@@ -587,6 +587,23 @@ const GRID_WAIT_HELD_MS = 5_000;
 const GRID_WAIT_NO_OUTPUT_MS = 120_000;
 
 
+/** Read a pooled terminal's stream without showing it (the Chat tab: the
+ *  status parser still has to see what the agent prints). Never makes a
+ *  terminal, and never takes the tap from a view that holds it. True when
+ *  `tap` is the one in place. */
+export function claimStreamTap(ptyId: string, tap: (chunk: string) => void): boolean {
+  const entry = pool.get(ptyId);
+  if (!entry) return false;
+  if (!entry.onData) entry.onData = tap;
+  return entry.onData === tap;
+}
+
+/** Give the tap back, if it is still this one. */
+export function releaseStreamTap(ptyId: string, tap: (chunk: string) => void): void {
+  const entry = pool.get(ptyId);
+  if (entry && entry.onData === tap) entry.onData = undefined;
+}
+
 /** The terminal is in the pool and its process has not exited. */
 export function terminalAlive(ptyId: string): boolean {
   const entry = pool.get(ptyId);

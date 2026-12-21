@@ -9,7 +9,7 @@ import { terminalInstanceKey } from './terminalRecovery';
 import { MessageQueueComposer } from './MessageQueueComposer';
 import { disposeTerminal } from './terminalPool';
 import { SidebarTabs } from './SidebarTabs';
-import { HistoryView } from './HistoryView';
+import { ChatView } from './chat/ChatView';
 import { ErrorBoundary } from './ErrorBoundary';
 import { pixelAction } from './classicAction';
 import { ThreadsPanel } from './ThreadsPanel';
@@ -279,11 +279,20 @@ export function AgentDetailPanel({ agent }: AgentDetailPanelProps) {
           )
         )}
 
-        {/* A history that cannot be drawn stays in its own box (P7). */}
-        {sidebarTab === 'history' && (
-          <ErrorBoundary key={agent.id} where={t('where.history')} recover="remount" button={pixelAction}>
-            <HistoryView agentId={agent.id} />
-          </ErrorBoundary>
+        {/* The main view: the conversation as a chat, with the message box
+            under it. A chat that cannot be drawn stays in its own box (P7). */}
+        {sidebarTab === 'chat' && (
+          <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+            <ErrorBoundary key={agent.id} where={t('where.chat')} recover="remount" button={pixelAction}>
+              <ChatView
+                key={agent.id}
+                agent={agent}
+                onOpenTerminal={() => setSidebarTab('terminal')}
+                onStream={isReal && agent.ptyId ? onPtyStream : undefined}
+              />
+            </ErrorBoundary>
+            {isReal && agent.ptyId && <MessageQueueComposer agent={agent} />}
+          </div>
         )}
 
         {sidebarTab === 'git' && (

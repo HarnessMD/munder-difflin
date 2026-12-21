@@ -161,6 +161,7 @@
     "restoreAll": "全部恢复（{{count}}）"
   },
   "sidebar": {
+    "chat": "聊天",
     "terminal": "终端",
     "history": "历史",
     "git": "Git",
@@ -753,6 +754,7 @@
     "ideTitle": "打开 IDE：浏览并编辑所选智能体工作区中的文件，并将未提交的更改作为差异查看。",
     "ide": "IDE",
     "tabs": {
+      "chat": "聊天",
       "terminal": "终端",
       "floor": "监控",
       "tasks": "任务",
@@ -1193,7 +1195,8 @@
     "readFailed": "无法读取历史。应用稍后会再试一次。"
   },
   "where": {
-    "history": "历史"
+    "history": "历史",
+    "chat": "聊天"
   },
   "setupPanel": {
     "versionNotice": "已安装 {{installed}}。本应用基于 {{pinned}} 测试。未做任何更改。",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "它已被停止，因为它的 token 计数已关闭。请从 ~/.claude/settings.json 的 env 部分以及启动它的命令中删除 CLAUDE_CODE_ENABLE_TELEMETRY 和所有 OTEL_ 设置，然后重新启动它。如果你的组织管理你的 Claude Code 设置，请联系管理员。",
     "engineNotCounted": "在免费计划中，此引擎暂时无法启动，因为应用无法统计它的 token。Claude、Codex、Antigravity、Grok、Qwen 和 Crush 可以使用，Pro 或 Max 可解锁所有引擎。"
+  },
+  "chat": {
+    "empty": "还没有消息。在下方向 {{name}} 打个招呼吧。",
+    "unsupported": "聊天暂时无法读取这位智能体的对话。请使用“终端”标签页与它交流。",
+    "readFailed": "无法读取对话。正在重试…",
+    "loadEarlier": "显示更早的消息",
+    "start": "对话的开始",
+    "jump": "跳到最新",
+    "thinking": "思考中",
+    "working": "工作中",
+    "compacting": "正在整理记忆",
+    "blocked": "{{name}} 需要你的答复",
+    "blockedHint": "打开“终端”标签页进行回复。",
+    "openTerminal": "打开终端",
+    "workedFor": "用时 {{time}}",
+    "steps": "步骤：{{count}}",
+    "earlierSteps": "更早的步骤：{{count}}",
+    "mailFrom": "来自 {{from}} 的消息",
+    "auto": "自动更新",
+    "briefed": "会话已开始",
+    "openFile": "打开",
+    "showInFolder": "在文件夹中显示",
+    "openFailed": "无法打开该文件。",
+    "imageAlt": "图片：{{name}}",
+    "close": "关闭",
+    "sending": "发送中…",
+    "showMore": "显示更多",
+    "showLess": "收起",
+    "step": {
+      "thought": "思考",
+      "read": "读取了文件",
+      "edit": "编辑了文件",
+      "write": "写入了文件",
+      "command": "运行了命令",
+      "search": "搜索了文件",
+      "web": "在网上查找",
+      "helper": "请助手帮忙",
+      "todo": "更新了待办清单",
+      "message": "发送了消息",
+      "wait": "已等待",
+      "tool": "使用了工具"
+    }
   }
 }

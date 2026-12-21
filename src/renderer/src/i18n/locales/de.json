@@ -161,6 +161,7 @@
     "restoreAll": "alle wiederherstellen ({{count}})"
   },
   "sidebar": {
+    "chat": "Chat",
     "terminal": "Terminal",
     "history": "Verlauf",
     "git": "Git",
@@ -753,6 +754,7 @@
     "ideTitle": "IDE öffnen: Dateien im Arbeitsbereich des ausgewählten Agenten durchsuchen und bearbeiten und nicht committete Änderungen als Diff sehen.",
     "ide": "IDE",
     "tabs": {
+      "chat": "Chat",
       "terminal": "terminal",
       "floor": "monitor",
       "tasks": "aufgaben",
@@ -1193,7 +1195,8 @@
     "readFailed": "Der Verlauf konnte nicht gelesen werden. Die App versucht es gleich erneut."
   },
   "where": {
-    "history": "Verlauf"
+    "history": "Verlauf",
+    "chat": "Chat"
   },
   "setupPanel": {
     "versionNotice": "Installiert: {{installed}}. Diese App ist mit {{pinned}} getestet. Es wurde nichts geändert.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "Er wurde gestoppt, weil seine Token Zählung ausgeschaltet ist. Entferne CLAUDE_CODE_ENABLE_TELEMETRY und alle OTEL_ Einstellungen aus dem env Block von ~/.claude/settings.json und aus dem Befehl, der ihn startet, und starte ihn dann neu. Wenn deine Organisation deine Claude Code Einstellungen verwaltet, frag deine Administration.",
     "engineNotCounted": "Im kostenlosen Plan kann diese Engine noch nicht starten, weil die App ihre Tokens nicht zählen kann. Claude, Codex, Antigravity, Grok, Qwen und Crush funktionieren, und Pro oder Max schaltet jede Engine frei."
+  },
+  "chat": {
+    "empty": "Noch keine Nachrichten. Sag unten Hallo zu {{name}}.",
+    "unsupported": "Der Chat kann die Unterhaltung dieses Agenten noch nicht lesen. Nutze den Terminal-Tab, um mit ihm zu sprechen.",
+    "readFailed": "Die Unterhaltung konnte nicht gelesen werden. Neuer Versuch…",
+    "loadEarlier": "Frühere Nachrichten anzeigen",
+    "start": "Beginn der Unterhaltung",
+    "jump": "Zum Neuesten springen",
+    "thinking": "Denkt nach",
+    "working": "Arbeitet",
+    "compacting": "Räumt sein Gedächtnis auf",
+    "blocked": "{{name}} braucht deine Antwort",
+    "blockedHint": "Öffne den Terminal-Tab, um zu antworten.",
+    "openTerminal": "Terminal öffnen",
+    "workedFor": "Hat {{time}} gearbeitet",
+    "steps": "Schritte: {{count}}",
+    "earlierSteps": "Frühere Schritte: {{count}}",
+    "mailFrom": "Nachricht von {{from}}",
+    "auto": "Automatische Meldung",
+    "briefed": "Sitzung gestartet",
+    "openFile": "Öffnen",
+    "showInFolder": "Im Ordner anzeigen",
+    "openFailed": "Diese Datei konnte nicht geöffnet werden.",
+    "imageAlt": "Bild: {{name}}",
+    "close": "Schließen",
+    "sending": "Wird gesendet…",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "step": {
+      "thought": "Nachgedacht",
+      "read": "Datei gelesen",
+      "edit": "Datei bearbeitet",
+      "write": "Datei geschrieben",
+      "command": "Befehl ausgeführt",
+      "search": "Dateien durchsucht",
+      "web": "Im Web nachgesehen",
+      "helper": "Helfer gefragt",
+      "todo": "To-do-Liste aktualisiert",
+      "message": "Nachricht gesendet",
+      "wait": "Gewartet",
+      "tool": "Werkzeug benutzt"
+    }
   }
 }

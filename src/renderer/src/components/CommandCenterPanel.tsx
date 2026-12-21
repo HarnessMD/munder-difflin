@@ -15,6 +15,9 @@ import { SkillsTab } from './SkillsTab';
 import { acquireTerminal, disposeTerminal, resetTerminal } from './terminalPool';
 import { terminalInstanceKey } from './terminalRecovery';
 import { Icon } from './Icon';
+import { ErrorBoundary } from './ErrorBoundary';
+import { pixelAction } from './classicAction';
+import { ChatView } from './chat/ChatView';
 import { MemoryGraphPanel } from './MemoryGraphPanel';
 import { useFleetTelemetry } from '@/hooks/useTelemetry';
 import { COMMAND_GROUPS } from '@shared/claudeCommands';
@@ -39,7 +42,7 @@ import { applyFloorDelivery } from './floorDelivery';
 // Both the AskMe (#human) tab and the Triggers tab live here. Triggers replaced
 // the old Schedules tab: schedules are now one of four trigger types, and the
 // whole surface lives in ./triggers (see src/shared/triggers.ts for the contract).
-type CCTab = 'terminal' | 'floor' | 'tasks' | 'human' | 'triggers' | 'trigger-history'
+type CCTab = 'chat' | 'terminal' | 'floor' | 'tasks' | 'human' | 'triggers' | 'trigger-history'
   | 'memory' | 'graph' | 'activity' | 'skills' | 'workers';
 
 /** A GitHub issue as returned by `window.cth.githubIssues` (labels/assignees flattened). */
@@ -54,6 +57,9 @@ interface GHIssue {
 
 /** Canonical tab order. Not every entry is always shown — see `visibleTabs`. */
 const TABS: { key: CCTab; labelKey: string; icon: Parameters<typeof Icon>[0]['name'] }[] = [
+  // Chat first: it is how a person talks to the boss. The terminal, the same
+  // conversation raw, sits right beside it.
+  { key: 'chat', labelKey: 'commandCenter.tabs.chat', icon: 'chat' },
   { key: 'terminal', labelKey: 'commandCenter.tabs.terminal', icon: 'terminal' },
   { key: 'floor', labelKey: 'commandCenter.tabs.floor', icon: 'mcp' },
   { key: 'tasks', labelKey: 'commandCenter.tabs.tasks', icon: 'check' },
@@ -73,7 +79,8 @@ const TABS: { key: CCTab; labelKey: string; icon: Parameters<typeof Icon>[0]['na
  *  cols/rows and corrupt the display. */
 export function CommandCenterPanel({ agent, fullscreen = false }: { agent: Agent; fullscreen?: boolean }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<CCTab>('terminal');
+  // The fullscreen overlay is asked for by "terminal fullscreen": it opens on the terminal.
+  const [tab, setTab] = useState<CCTab>(fullscreen ? 'terminal' : 'chat');
   // The trigger-history ledger has nothing to say until an outside party can
   // reach us, so its tab appears only once an org key or a webhook exists. This
   // is the first config-gated tab in the panel: TABS stays the canonical order
@@ -83,7 +90,7 @@ export function CommandCenterPanel({ agent, fullscreen = false }: { agent: Agent
   const showHistory = useStore(triggerHistoryVisible);
   // Never leave the panel parked on a tab that has just been hidden.
   useEffect(() => {
-    if (!showHistory && tab === 'trigger-history') setTab('terminal');
+    if (!showHistory && tab === 'trigger-history') setTab('chat');
   }, [showHistory, tab]);
   const visibleTabs = TABS.filter((t) => t.key !== 'trigger-history' || showHistory);
 
@@ -281,6 +288,19 @@ export function CommandCenterPanel({ agent, fullscreen = false }: { agent: Agent
 
       {/* Body */}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+        {tab === 'chat' && (
+          <>
+            <ErrorBoundary key={agent.id} where={t('where.chat')} recover="remount" button={pixelAction}>
+              <ChatView
+                key={agent.id}
+                agent={agent}
+                onOpenTerminal={() => setTab('terminal')}
+                onStream={agent.ptyId ? onPtyStream : undefined}
+              />
+            </ErrorBoundary>
+            {agent.ptyId && <MessageQueueComposer agent={agent} />}
+          </>
+        )}
         {tab === 'terminal' && (
           isFullscreenedHere ? (
             <Centered>{t('commandCenter.terminalFullscreen')}</Centered>

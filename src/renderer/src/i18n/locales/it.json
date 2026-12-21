@@ -161,6 +161,7 @@
     "restoreAll": "ripristina tutti ({{count}})"
   },
   "sidebar": {
+    "chat": "chat",
     "terminal": "terminale",
     "history": "cronologia",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "Apri l'IDE: sfoglia e modifica i file nello spazio di lavoro dell'agente selezionato e vedi le modifiche non committate come diff.",
     "ide": "IDE",
     "tabs": {
+      "chat": "chat",
       "terminal": "terminale",
       "floor": "monitoraggio",
       "tasks": "attività",
@@ -1193,7 +1195,8 @@
     "readFailed": "Impossibile leggere la cronologia. L'app riprova tra un attimo."
   },
   "where": {
-    "history": "Cronologia"
+    "history": "Cronologia",
+    "chat": "Chat"
   },
   "setupPanel": {
     "versionNotice": "Installata: {{installed}}. Questa app è testata con {{pinned}}. Non è cambiato nulla.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "È stato fermato perché il suo conteggio dei token è disattivato. Rimuovi CLAUDE_CODE_ENABLE_TELEMETRY e ogni impostazione OTEL_ dal blocco env di ~/.claude/settings.json e dal comando che lo avvia, poi avvialo di nuovo. Se la tua organizzazione gestisce le tue impostazioni di Claude Code, chiedi al tuo amministratore.",
     "engineNotCounted": "Con il piano gratuito questo motore non può ancora avviarsi, perché l'app non può contare i suoi token. Claude, Codex, Antigravity, Grok, Qwen e Crush funzionano, e Pro o Max sblocca tutti i motori."
+  },
+  "chat": {
+    "empty": "Ancora nessun messaggio. Saluta {{name}} qui sotto.",
+    "unsupported": "La chat non può ancora leggere la conversazione di questo agente. Usa la scheda Terminale per parlargli.",
+    "readFailed": "Impossibile leggere la conversazione. Nuovo tentativo…",
+    "loadEarlier": "Mostra i messaggi precedenti",
+    "start": "Inizio della conversazione",
+    "jump": "Vai ai più recenti",
+    "thinking": "Sta pensando",
+    "working": "Sta lavorando",
+    "compacting": "Riordina la memoria",
+    "blocked": "{{name}} ha bisogno della tua risposta",
+    "blockedHint": "Apri la scheda Terminale per rispondere.",
+    "openTerminal": "Apri Terminale",
+    "workedFor": "Ha lavorato per {{time}}",
+    "steps": "Passaggi: {{count}}",
+    "earlierSteps": "Passaggi precedenti: {{count}}",
+    "mailFrom": "Messaggio da {{from}}",
+    "auto": "Aggiornamento automatico",
+    "briefed": "Sessione avviata",
+    "openFile": "Apri",
+    "showInFolder": "Mostra nella cartella",
+    "openFailed": "Impossibile aprire quel file.",
+    "imageAlt": "Immagine: {{name}}",
+    "close": "Chiudi",
+    "sending": "Invio…",
+    "showMore": "Mostra altro",
+    "showLess": "Mostra meno",
+    "step": {
+      "thought": "Ha pensato",
+      "read": "Ha letto un file",
+      "edit": "Ha modificato un file",
+      "write": "Ha scritto un file",
+      "command": "Ha eseguito un comando",
+      "search": "Ha cercato nei file",
+      "web": "Ha cercato sul web",
+      "helper": "Ha chiesto a un aiutante",
+      "todo": "Ha aggiornato la lista delle cose da fare",
+      "message": "Ha inviato un messaggio",
+      "wait": "In attesa",
+      "tool": "Ha usato uno strumento"
+    }
   }
 }
