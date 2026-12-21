@@ -25,19 +25,25 @@ node tools/hindsight-memory.cjs ask "When do we deploy?"
 
 ## Hand edits: why the old fact does not survive
 
-Every `sync` uses the same document id for the same agent. Hindsight treats a
-retain with an existing document id as an upsert: it deletes the old document
-and every memory extracted from it, then processes the new text. So changing
-"we deploy on Fridays" to "we deploy on Tuesdays" by hand, then syncing, leaves
-Tuesday only. Friday is not stored next to it, and nothing has to decide which
-of two facts to trust.
+Every `sync` uses the same document id for the same agent. When the file has
+changed, `sync` deletes that document, which removes the facts Hindsight
+extracted from it, and then sends the new text. So changing "we deploy on
+Fridays" to "we deploy on Tuesdays" by hand, then syncing, leaves Tuesday only.
+Friday is not stored next to it, and nothing has to decide which of two facts
+to trust.
 
-Hindsight also keeps consolidated observations, summaries it rewrites in the
-background after each retain. For a few seconds after an edit, an observation
-built from the old text can still be served, so a question asked straight away
-can mention Friday. `sync` therefore waits until Hindsight reports no pending
-operations before it returns. A script that calls the retain API itself needs
-the same wait.
+Two details came out of testing this against Hindsight Cloud:
+
+- Hindsight also keeps observations, summaries it consolidates in the
+  background. Deleting a document does not always delete an observation already
+  built from it, so a stale "deployments occur on Fridays" could stay in the
+  bank and be served next to the new fact (the answer then said Tuesday and
+  Friday, or that the data conflicts). `sync` therefore deletes the observations
+  still derived from the old facts.
+- Consolidation of the new text runs in the background. `sync` waits until every
+  fact from the document is consolidated before it returns, so a question asked
+  straight away sees only the edited text. A script that calls the retain API
+  itself needs the same wait.
 
 `sync` first reads the stored copy and skips the retain when it equals the file,
 so it is safe to run on a timer, or from a hook after an agent writes its notes.
@@ -67,7 +73,7 @@ still runs offline.
 
 - Hindsight needs an LLM to process memories, so a sync of a changed file costs
   one extraction. Unchanged files cost nothing.
-- A `sync` of a changed file takes roughly 10 to 15 seconds for a small file, because it waits for consolidation.
+- A `sync` of a changed file takes several seconds for a small file, because it waits for consolidation. The whole test takes about 25 seconds.
 - Hindsight can also run locally (`uvx hindsight-embed`) with a local model, in
   which case data stays on your machine; pass its URL as `HINDSIGHT_API_URL`.
   This guide's test was run against Hindsight Cloud only.

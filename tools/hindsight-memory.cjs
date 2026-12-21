@@ -10,12 +10,12 @@
  *   node tools/hindsight-memory.cjs ask  "<question>"
  *
  * memory.md stays the source of truth. `sync` sends the whole file to
- * Hindsight under ONE document id per agent (`<agent>/memory.md`). Hindsight
- * treats a retain with an existing document id as an upsert: it deletes the
- * old document and every memory extracted from it, then extracts the new text.
- * So a hand edit ("Friday" -> "Tuesday") replaces the old fact; it is never
- * stored beside it. `sync` reads the stored copy first and does nothing when it
- * already equals the file, so running it on a timer costs one GET per agent.
+ * Hindsight under ONE document id per agent (`<agent>/memory.md`). When the
+ * file changed, it deletes the old document (and any observation still derived
+ * from its facts), then sends the new text, so a hand edit ("Friday" ->
+ * "Tuesday") replaces the old fact; it is never stored beside it. `sync` reads
+ * the stored copy first and does nothing when it already equals the file, so
+ * running it on a timer costs one GET per agent.
  *
  * Environment (the key is read from the environment and is never printed):
  *   HINDSIGHT_API_KEY   required
@@ -58,19 +58,44 @@ function documentId(agentId) {
 
 /**
  * Hindsight rewrites its observations (the consolidated summaries) in the
- * background after a retain. Right after a replace, an observation built from
- * the old text can still be served for a few seconds. Wait until the bank
- * reports no operation pending or processing, so the next question sees only the edited text.
+ * background after a retain. Wait until every fact extracted from the document
+ * has been consolidated and no operation is pending or processing. The facts'
+ * own `consolidated_at` is what to check: the operations list alone can look
+ * idle before the consolidation job has been queued. Without this, a question
+ * asked right after an edit can be answered from an observation of the old text.
  */
-async function waitForConsolidation(cfg, timeoutMs = 120_000) {
+async function waitForConsolidation(cfg, documentId, timeoutMs = 120_000) {
   const deadline = Date.now() + timeoutMs;
   for (;;) {
+    const list = await call(cfg, 'GET', `/memories/list?document_id=${encodeURIComponent(documentId)}&limit=500`);
+    const facts = ((list && list.items) || []).filter((m) => m.fact_type !== 'observation');
+    const pending = facts.some((m) => !m.consolidated_at && !m.consolidation_failed_at);
     // The operations list, not /stats: the stats counters lag behind it.
     const ops = await call(cfg, 'GET', '/operations');
     const busy = (ops.operations || []).some((o) => o.status === 'pending' || o.status === 'processing');
-    if (!busy) return true;
+    if (!pending && !busy) return true;
     if (Date.now() > deadline) return false;
-    await new Promise((r) => setTimeout(r, 2000));
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
+
+/** Ids of the facts (not observations) currently extracted from a document. */
+async function factIds(cfg, documentId) {
+  const list = await call(cfg, 'GET', `/memories/list?document_id=${encodeURIComponent(documentId)}&limit=500`);
+  return ((list && list.items) || []).filter((m) => m.fact_type !== 'observation').map((m) => m.id);
+}
+
+/**
+ * Deleting a document deletes its facts, but Hindsight does not always delete
+ * the observation it had already consolidated from them: a stale "deployments
+ * occur on Fridays" can stay in the bank, orphaned, and be served next to the
+ * new fact. Delete any observation still derived from the old fact ids (a
+ * no-op when none is left). A server without this endpoint skips it.
+ */
+async function dropOrphanObservations(cfg, oldFactIds) {
+  for (const id of oldFactIds) {
+    try { await call(cfg, 'DELETE', `/memories/${encodeURIComponent(id)}/observations`); }
+    catch (e) { if (!/ -> (404|405) /.test(e.message)) throw e; }
   }
 }
 
@@ -84,6 +109,14 @@ async function syncMemory(cfg, memoryFile, agentId) {
   const id = documentId(agentId);
   const stored = await call(cfg, 'GET', `/documents/${encodeURIComponent(id)}`);
   if (stored && stored.original_text === text) return 'unchanged';
+  if (stored) {
+    // Remove the old text and everything derived from it first, so the new
+    // text is consolidated into a bank that no longer holds the old fact.
+    const oldFacts = await factIds(cfg, id);
+    await waitForConsolidation(cfg, id);
+    await call(cfg, 'DELETE', `/documents/${encodeURIComponent(id)}`);
+    await dropOrphanObservations(cfg, oldFacts);
+  }
   await call(cfg, 'POST', '/memories', {
     items: [{
       content: text,
@@ -95,7 +128,7 @@ async function syncMemory(cfg, memoryFile, agentId) {
     }],
     async: false
   });
-  await waitForConsolidation(cfg);
+  await waitForConsolidation(cfg, id);
   return 'synced';
 }
 
