@@ -57,6 +57,24 @@ function documentId(agentId) {
 }
 
 /**
+ * Hindsight rewrites its observations (the consolidated summaries) in the
+ * background after a retain. Right after a replace, an observation built from
+ * the old text can still be served for a few seconds. Wait until the bank
+ * reports no operation pending or processing, so the next question sees only the edited text.
+ */
+async function waitForConsolidation(cfg, timeoutMs = 120_000) {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    // The operations list, not /stats: the stats counters lag behind it.
+    const ops = await call(cfg, 'GET', '/operations');
+    const busy = (ops.operations || []).some((o) => o.status === 'pending' || o.status === 'processing');
+    if (!busy) return true;
+    if (Date.now() > deadline) return false;
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+}
+
+/**
  * Bring Hindsight in step with one memory.md. Returns 'unchanged' or 'synced'.
  * An empty file is not sent: there is nothing to extract.
  */
@@ -77,6 +95,7 @@ async function syncMemory(cfg, memoryFile, agentId) {
     }],
     async: false
   });
+  await waitForConsolidation(cfg);
   return 'synced';
 }
 
@@ -109,7 +128,7 @@ async function main(argv) {
   }
 }
 
-module.exports = { config, syncMemory, ask, recall, documentId };
+module.exports = { config, syncMemory, waitForConsolidation, ask, recall, documentId };
 
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

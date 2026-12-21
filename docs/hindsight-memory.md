@@ -32,6 +32,13 @@ and every memory extracted from it, then processes the new text. So changing
 Tuesday only. Friday is not stored next to it, and nothing has to decide which
 of two facts to trust.
 
+Hindsight also keeps consolidated observations, summaries it rewrites in the
+background after each retain. For a few seconds after an edit, an observation
+built from the old text can still be served, so a question asked straight away
+can mention Friday. `sync` therefore waits until Hindsight reports no pending
+operations before it returns. A script that calls the retain API itself needs
+the same wait.
+
 `sync` first reads the stored copy and skips the retain when it equals the file,
 so it is safe to run on a timer, or from a hook after an agent writes its notes.
 The same holds for edits made by a person with an editor and for edits made by
@@ -60,7 +67,7 @@ still runs offline.
 
 - Hindsight needs an LLM to process memories, so a sync of a changed file costs
   one extraction. Unchanged files cost nothing.
-- Retain is synchronous here, so a `sync` takes a few seconds for a small file.
+- A `sync` of a changed file takes roughly 10 to 15 seconds for a small file, because it waits for consolidation.
 - Hindsight can also run locally (`uvx hindsight-embed`) with a local model, in
   which case data stays on your machine; pass its URL as `HINDSIGHT_API_URL`.
   This guide's test was run against Hindsight Cloud only.
