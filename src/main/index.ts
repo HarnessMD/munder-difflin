@@ -11,9 +11,11 @@ import { spawn } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { join, resolve, sep, basename, dirname, isAbsolute } from 'node:path';
-import { homedir } from 'node:os';
+import { homedir, release as readOsReleaseString } from 'node:os';
 import { fileBackedMessage } from './submitMessageFile';
-import { PtyManager, type SpawnOptions } from './pty';
+import { PtyManager, PTY_USE_CONPTY_DLL, type SpawnOptions } from './pty';
+import { consoleInputProfileFor, faultKind, submitKeyPolicyFor, SUBMIT_KEY_FALLBACK_ENV, type SubmitKeyPolicy } from '../shared/consoleInput';
+import { forgetOnSubmitKeySettingChange } from '../shared/submitKeyMemory';
 import { createSpawnAgent, type AgentRun, type AgentSpawnOptions, type SpawnResult } from '../core/spawnAgent';
 import { draftForTest } from '../core/integrationTest';
 import { setGitPrivateRoot } from '../core/gitSafe';
@@ -55,7 +57,8 @@ import { setSharedDataDir, sharedDataDir, isFloorProcess } from './sharedData';
 import { claimFloorNumber, releaseFloorNumber, liveOfficeCount, officeLabel, windowTitle } from './floorNumber';
 import { pidAlive } from './floorLock';
 import { CircuitBreaker, type BreakerInput } from './breaker';
-import { CumulativeSampleGate, type AgentUsageSample, type UsageProvider } from './usage';
+import { sendBreakerNotice, type BreakerNoticeAction } from './breakerNotice';
+import { CumulativeSampleGate, type UsageProvider } from './usage';
 import { MemoryManager } from './memory';
 import Database from 'better-sqlite3';
 import { removeCodexMemory } from './codexMemory';
@@ -106,8 +109,11 @@ import { adoptArchiveSide } from '../core/archiveSide';
 import { initCompletionWatcher } from './realtimeCompletionWatcher';
 import type { TaskCard, InboxMessage } from './realtimeCompletionWatcher';
 import { TelemetryCollector } from './telemetry';
+import { EngineUsageFeed } from './engineUsageFeed';
 import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
+import { QwenUsageScheduler, qwenTargetOf } from './qwenUsage';
+import { readPlainText } from './readPlainText';
 import { UsageLimits, engineEnv } from './usageLimits';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
@@ -136,7 +142,8 @@ import { readWorktreeBase } from '../core/worktreeBase';
 import { PERSON_ENDS, RESPAWNING, reasonFromRenderer, type TeardownReason } from '../shared/worktreeFate';
 import { floorCardIds, isLive, QUICK_EXIT_MS, type RestoreHold } from '../shared/agentLive';
 import { effortFromArgs, modelFromArgs, spawnedCard } from '../shared/spawnedCard';
-import { TEMP_ID_PREFIX } from '../shared/tempAgent';
+import { isTempAgentId, TEMP_ID_PREFIX } from '../shared/tempAgent';
+import { slackTarget } from '../shared/slackTarget';
 import { IdeDirtyLedger, ideQuitWarning } from '../shared/ideBuffers';
 import { integrationHandlers } from './integrationIpc';
 import { keyCheckHandlers } from './keyCheck';
@@ -149,6 +156,8 @@ import { DEFAULT_SWITCH_CLEAR, SwitchClear, askedHandoffRequestText, handoffReas
 import { CodexSizeClear } from '../shared/codexSizeClear';
 import { AskedClear, CLEAR_REQUESTS_DIR, CLEAR_REQUEST_MAX_BYTES, parseClearRequest } from '../shared/askedClear';
 import { AskedCompact, COMPACT_REQUESTS_DIR } from '../shared/askedCompact';
+import { ARCHIVE_REQUESTS_DIR, ARCHIVE_REQUEST_MAX_BYTES, archiveRequestRefusal, parseArchiveRequest } from '../shared/askedArchive';
+import { isPlainFile, isPlainFolder, isPlainFolderOrAbsent } from './requestFiles';
 import { ClearHistory, type PendingSave } from '../shared/lastSession';
 import { handoffPathOf, lastSessionPathOf, saveLastSessionAt } from '../core/lastSessionSave';
 import { stat as statFile } from 'node:fs/promises';
@@ -771,13 +780,18 @@ const telemetry = new TelemetryCollector({
 // IS the provider, replacing Lane A's interim StubUsageProvider. Same
 // getAgentUsage(agentId) pull seam, so the breaker + cost ledger consumers are
 // untouched; telemetry has a transcript fallback built in, so it works before any
-// live OTel arrives. Codex and Antigravity export no OTel and keep no Claude
+// live OTel arrives. Codex, Antigravity and Qwen export no OTel and keep no Claude
 // transcript: their newest sample, read from their own session files
-// (codexUsage.ts, agyUsage.ts), waits in engineUsage and answers when telemetry
-// has nothing for that agent.
-const engineUsage = new Map<string, AgentUsageSample>();
+// (codexUsage.ts, agyUsage.ts, qwenUsage.ts), waits in engineUsage and answers when telemetry
+// has nothing for that agent. engineUsage also sends it to the windows (the Command Center
+// card's token count), where telemetry has nothing for that agent (engineUsageFeed.ts).
+const engineUsage = new EngineUsageFeed({
+  telemetryUsage: (agentId) => telemetry.getAgentUsage(agentId),
+  telemetryLive: (agentId) => telemetry.getLiveUsage(agentId),
+  emit: (channel, payload) => { try { liveWebContents()?.send(channel, payload); } catch { /* window tore down */ } }
+});
 const usageProvider: UsageProvider = {
-  getAgentUsage: (agentId) => telemetry.getAgentUsage(agentId) ?? engineUsage.get(agentId) ?? null
+  getAgentUsage: (agentId) => engineUsage.getAgentUsage(agentId)
 };
 // Every provider's sample is cumulative, so an idle agent hands the beat the
 // same totals every 30 s. The liveness gate below only asks "is there a live
@@ -847,7 +861,7 @@ const codexUsage = new CodexUsageScheduler({
     if (!root || hive.registry().agents[agentId]?.provider !== 'codex') return null;
     return join(root, 'agents', agentId, '.codex');
   },
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); },
+  ingest: (sample) => engineUsage.ingest(sample),
   limits: (agentId, tail) => usageLimits.noteCodexSession(agentId, tail)
 });
 // An agy agent's tokens, from its conversation's transcript_full.jsonl
@@ -855,7 +869,32 @@ const codexUsage = new CodexUsageScheduler({
 // on the same hooks as Codex, the same way (AgyUsageScheduler).
 const agyUsage = new AgyUsageScheduler({
   isAgy: (agentId) => hive.registry().agents[agentId]?.provider === 'antigravity',
-  ingest: (sample) => { engineUsage.set(sample.agentId, sample); }
+  ingest: (sample) => engineUsage.ingest(sample)
+});
+// A Qwen agent's tokens, from the usage file Qwen Code writes per request
+// (<runtime dir>/usage/token-usage-<month>.jsonl), for the session its own
+// process started. Qwen sends no hooks, so it is read on the breaker beat
+// (QwenUsageScheduler). Its runtime dir is the one the resume check reads
+// (resumeStore.ts): none when a runtimeOutputDir in its settings moves it.
+// Qwen's settings files are read for the runtime dir on every beat: read again only when one changes.
+const qwenSettingsCache = new Map<string, { mtimeMs: number; text: string | null }>();
+function readQwenSettings(file: string): string | null {
+  let mtimeMs: number;
+  try { mtimeMs = statSync(file).mtimeMs; } catch { qwenSettingsCache.delete(file); return null; }
+  const hit = qwenSettingsCache.get(file);
+  if (hit && hit.mtimeMs === mtimeMs) return hit.text;
+  // A project holds one of these files: a pipe or a huge file there must not hang the app.
+  const text = readPlainText(file);
+  qwenSettingsCache.set(file, { mtimeMs, text });
+  return text;
+}
+const qwenUsage = new QwenUsageScheduler({
+  target: (agentId) => {
+    const a = hive.registry().agents[agentId];
+    const ptyId = a?.provider === 'qwen' ? ptyForAgent(agentId) : undefined;
+    return a && ptyId ? qwenTargetOf(ptyId, ptyManager, { home: homedir(), cwd: a.cwd, readText: readQwenSettings }) : null;
+  },
+  ingest: (sample) => engineUsage.ingest(sample)
 });
 // HookServer needs BOTH: Oscar's control registry (HITL pause/gate/steer/halt via
 // hook returns) AND Jim's breaker (feed recordToolUse on each PostToolUse).
@@ -875,7 +914,7 @@ const hookServer = new HookServer(
   // always true).
   // 0.5.6: the same stream tells wakeFiling when a turn ends (Stop), which is
   // when the mail that turn's wake printed is filed.
-  (agentId, event, message, tool, source) => { loginPastOnHook(agentId, event); if (agentId && event !== 'Status') agentDemand.touch(agentId); workerWake.noteHook(agentId, event, message, undefined, tool); wakeFiling.noteHook(agentId, event, source); }
+  (agentId, event, message, tool, source, notificationType) => { loginPastOnHook(agentId, event); if (agentId && event !== 'Status') agentDemand.touch(agentId); workerWake.noteHook(agentId, event, message, undefined, tool, notificationType); wakeFiling.noteHook(agentId, event, source); }
 );
 // The toast itself is Electron's; the hook server decides when.
 hookServer.setNotifier((title, body) => {
@@ -1065,6 +1104,66 @@ function runClearRequests(): void {
     for (const wc of allLiveWebContents()) {
       try { wc.send('hive:codexSizeClear', { agentId, asked: true }); } catch { /* window gone */ }
     }
+  }
+}
+// The orchestrator can file a sessionless temp after a restart. Main refuses
+// live workers and persistent agents; archival only changes the hive state.
+function archiveRequestsDir(): string | null {
+  const root = hive.root();
+  return root ? join(root, ARCHIVE_REQUESTS_DIR) : null;
+}
+function runArchiveRequests(): void {
+  if (!hive.enabled()) return;
+  const dir = archiveRequestsDir();
+  if (!dir) return;
+  // Filing moves and deletes, so a linked folder would do it to files outside the queue.
+  if (!isPlainFolder(dir) || !isPlainFolderOrAbsent(join(dir, '.done')) || !isPlainFolderOrAbsent(join(dir, '.failed'))) return;
+  let names: string[] = [];
+  try { names = readdirSync(dir).filter((n) => n.endsWith('.json')); } catch { names = []; }
+  if (!names.length) return;
+  const reg = hive.registry();
+  const live = new Set(ptyToAgent.values());
+  for (const name of names) {
+    const path = join(dir, name);
+    if (!isPlainFile(path)) continue;
+    let raw: unknown = null;
+    let error: string | null = null;
+    try {
+      const st = statSync(path);
+      // A file still being written is read on the next beat.
+      if (Date.now() - st.mtimeMs < 1_000) continue;
+      if (st.size > ARCHIVE_REQUEST_MAX_BYTES) error = 'The file is too large.';
+      else raw = JSON.parse(readFileSync(path, 'utf8'));
+    } catch { error = error ?? 'The file is not valid JSON.'; }
+    const parsed = error ? { ok: false as const, error } : parseArchiveRequest(raw, name);
+    const agent = parsed.ok ? reg.agents[parsed.agent] : undefined;
+    let refusal = parsed.ok ? archiveRequestRefusal({
+      isGod: parsed.agent === reg.godId || !!agent?.isGod,
+      known: !!agent,
+      isTemp: isTempAgentId(parsed.agent) && agent?.role === 'temp',
+      live: live.has(parsed.agent)
+    }) : parsed.error;
+    if (parsed.ok && !refusal) {
+      hive.setArchived(parsed.agent, true);
+      if (!hive.registry().agents[parsed.agent]?.archived) refusal = 'The app could not archive this temp.';
+    }
+    const kept = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+    const body = refusal ? { ...kept, error: refusal } : { ...kept, acceptedAt: new Date().toISOString() };
+    try {
+      const to = join(dir, refusal ? '.failed' : '.done');
+      mkdirSync(to, { recursive: true });
+      // 'wx' fails when the name exists, a link included, and the request waits for the next beat.
+      writeFileSync(join(to, `${Date.now()}-${name}`), JSON.stringify(body, null, 2), { flag: 'wx' });
+      unlinkSync(path);
+    } catch { continue; }
+    if (refusal || !parsed.ok) {
+      try { hive.appendLog({ kind: 'archive-request-refused', agentId: parsed.ok ? parsed.agent : undefined, error: refusal }); } catch { /* best-effort */ }
+      continue;
+    }
+    for (const wc of allLiveWebContents()) {
+      try { wc.send('hive:agentArchived', { id: parsed.agent }); } catch { /* window gone */ }
+    }
+    try { hive.appendLog({ kind: 'archive-requested', agentId: parsed.agent, reason: parsed.reason }); } catch { /* best-effort */ }
   }
 }
 // Any agent asks the app to compact an agent (shared/askedCompact.ts).
@@ -1481,9 +1580,10 @@ function teardownPty(id: string, reason: TeardownReason): void {
     try { breaker.forget(agentId); } catch { /* best-effort */ }
     // A replacement using this id needs a new usage counter, not the dead PTY's.
     try { telemetry.forgetAgent(agentId); } catch { /* best-effort */ }
-    engineUsage.delete(agentId);
+    engineUsage.forget(agentId);
     try { codexUsage.forget(agentId); } catch { /* best-effort */ }
     try { agyUsage.forget(agentId); } catch { /* best-effort */ }
+    try { qwenUsage.forget(agentId); } catch { /* best-effort */ }
     // And the live count guard: the next run of this id starts fresh (liveCount.ts).
     try { liveCount.forget(agentId); } catch { /* best-effort */ }
     // Same reason, for the ledger gate: a respawned agent's first sample
@@ -2553,6 +2653,15 @@ function stopUncounted(agentId: string, name: string): void {
   breakerToast(`${name} stopped`, message);
 }
 
+function reportBreakerNoticeError(name: string, action: BreakerNoticeAction, agentId: string, error: unknown): void {
+  console.error('[breaker beat]', { action, agentId }, error);
+  try {
+    hive.appendLog({ kind: 'breaker-notice-send-error', action, agentId });
+  } catch {}
+  breakerToast(`${name}: circuit breaker notice send failed`,
+    `Could not complete the ${action} notice send. Delivery is unconfirmed; check the agent before taking further action.`);
+}
+
 function runBreakerBeat(progressWindowMs: number): void {
   if (!hive.enabled()) return;
   const reg = hive.registry();
@@ -2570,6 +2679,9 @@ function runBreakerBeat(progressWindowMs: number): void {
     // (ptyToAgent is set at spawn), so their breaker behavior is unchanged.
     if (a.isAssistant) continue;
     if (id !== reg.godId && !ptyForAgent(id)) continue;
+    // Qwen has no hooks to time a read: its usage file is read here, and the
+    // sample it finds answers from the next beat on.
+    if (a.provider === 'qwen') void qwenUsage.poll(id);
     const sample = usageProvider.getAgentUsage(id);
     // #56: only append a ledger row for a LIVE session sample. A dead/orphaned
     // agent with a frozen transcript still yields a sample via the transcript
@@ -2646,13 +2758,14 @@ function runBreakerBeat(progressWindowMs: number): void {
     if (d.action === 'none') continue;
     const name = reg.agents[d.state.agentId]?.name ?? d.state.agentId;
     const reason = d.state.reason;
-    if (d.action === 'steer') {
-      hive.send({ to: d.state.agentId, act: 'request', subject: 'Circuit breaker: steer',
-        body: `Automated guardrail: ${reason}. Re-check your approach — if you're looping or stuck, STOP repeating, summarize what you've tried, and ask god for direction.` }, 'breaker');
-    } else if (d.action === 'constrain') {
-      hive.send({ to: d.state.agentId, act: 'request', subject: 'Circuit breaker: constrain',
-        body: `Automated guardrail escalated: ${reason}. Stop active work now: switch to read-only/plan, write a short plan of your next step, and send it to god for sign-off BEFORE running more tools.` }, 'breaker');
-      breakerToast(`${name} constrained`, reason);
+    if (d.action === 'steer' || d.action === 'constrain') {
+      try {
+        sendBreakerNotice(hive, d.action, d.state.agentId, reason);
+      } catch (error) {
+        reportBreakerNoticeError(name, d.action, d.state.agentId, error);
+        continue;
+      }
+      if (d.action === 'constrain') breakerToast(`${name} constrained`, reason);
     } else if (d.action === 'stop') {
       const ptyId = ptyForAgent(d.state.agentId);
       // A guardrail, not a person: nobody is at the keyboard, and an agent that is
@@ -4906,6 +5019,19 @@ ipcMain.handle('hive:endedAgents', () => {
 // Autosend (0.5.5): every automated message goes through ONE submitter per
 // terminal, in main (ptySubmit.ts). The renderer answers for the screen and a
 // person's draft (terminal:probe), matched by id, with a 300 ms timeout.
+/** os.release(), or null when it throws. */
+function readOsRelease(): string | null {
+  try { return readOsReleaseString(); } catch { return null; }
+}
+/** The submit key policy for this computer's console. PtySubmitter reads it at the first delivery, not at load. */
+function readSubmitKeyPolicy(): SubmitKeyPolicy {
+  const profile = consoleInputProfileFor({ platform: process.platform, osRelease: readOsRelease(), usesBundledConpty: PTY_USE_CONPTY_DLL });
+  let configValue: unknown;
+  let configError: string | undefined;
+  // A config that cannot be read leaves the setting unset; the policy line says it could not be read.
+  try { configValue = readConfig().submitKeyFallback; } catch (e) { configValue = undefined; configError = faultKind(e); }
+  return submitKeyPolicyFor(profile, process.env[SUBMIT_KEY_FALLBACK_ENV], configValue, configError);
+}
 const terminalProbes = new TerminalProbes();
 ipcMain.on('terminal:probe:reply', (_evt, msg: { id?: unknown } | undefined) => terminalProbes.reply(msg?.id, msg));
 const ptySubmitter = new PtySubmitter({
@@ -4938,8 +5064,24 @@ const ptySubmitter = new PtySubmitter({
   },
   // hive.ts starts every Codex agent with its launch prompt.
   codexLaunchTurn: true,
+  submitKeyPolicy: readSubmitKeyPolicy,
   log: (e) => { try { hive.appendLog(e); } catch { /* hive not bootstrapped yet */ } }
 });
+// Learned submit keys belong to the setting they were learned under: a change of it, a reset included, forgets them.
+// The policy itself still applies from the next start (config.ts submitKeyFallback).
+{
+  let initial: unknown;
+  try { initial = readConfig().submitKeyFallback; } catch { initial = undefined; }
+  const submitKeySettingSaved = forgetOnSubmitKeySettingChange(
+    initial,
+    () => ptySubmitter.forgetSubmitKeys('setting-changed'),
+    (error) => {
+      try { hive.appendLog({ kind: 'submit-key-memory', change: 'failed', layer: 'all', reason: 'setting-changed', error }); }
+      catch { /* hive not bootstrapped yet */ }
+    }
+  );
+  onConfigWritten((config) => submitKeySettingSaved(config.submitKeyFallback));
+}
 /** The sources a window may submit under (ptySubmit.ts SubmitSource). */
 const SUBMIT_SOURCES: ReadonlySet<string> = new Set<SubmitSource>(['queue', 'seed', 'god-boot', 'nudge', 'remote-control']);
 ipcMain.handle('pty:submit', async (_evt, req: unknown) => {
@@ -5752,7 +5894,7 @@ ipcMain.handle('history:search', (_evt, query: unknown, limit: unknown) =>
 
 ipcMain.handle('telemetry:usage', (_evt, agentId: unknown) => (typeof agentId === 'string' ? usageProvider.getAgentUsage(agentId) : null));
 ipcMain.handle('telemetry:spans', (_evt, agentId: unknown) => (typeof agentId === 'string' ? telemetry.getSpans(agentId) : []));
-ipcMain.handle('telemetry:snapshot', () => telemetry.snapshot());
+ipcMain.handle('telemetry:snapshot', () => engineUsage.snapshot(telemetry.snapshot()));
 ipcMain.handle('telemetry:usageLimits', (_evt, opts: unknown) =>
   usageLimits.read(opts && typeof opts === 'object' ? (opts as UsageLimitsReadOptions) : {}));
 
@@ -7098,8 +7240,7 @@ function sendInboundFallback(raw: SpawnRequest, reason: string): boolean {
   if (raw.origin !== 'slack' && raw.origin !== 'inbound') return false;
   const fb = raw.fallback;
   if (!fb || typeof fb.subject !== 'string' || typeof fb.body !== 'string' || !(fb.subject.trim() || fb.body.trim())) return false;
-  const slack = raw.slack && typeof raw.slack.channel === 'string' && typeof raw.slack.thread_ts === 'string'
-    ? { channel: raw.slack.channel, thread_ts: raw.slack.thread_ts } : undefined;
+  const slack = slackTarget(raw.slack);
   // Slack's own fallback already carries the orchestrator's rules and the
   // reply command; the line is added only where the body does not have it.
   const slackLine = slack && !fb.body.includes(slackReplyScriptPath())
@@ -7148,8 +7289,7 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
     archiveRequest(filePath, '.failed');
     return;
   }
-  const slack = raw.slack && typeof raw.slack.channel === 'string' && typeof raw.slack.thread_ts === 'string'
-    ? { channel: raw.slack.channel, thread_ts: raw.slack.thread_ts } : undefined;
+  const slack = slackTarget(raw.slack);
   const reqId = spawnRequestId(raw, filePath);
   const workerId = `${TEMP_ID_PREFIX}${reqId}`;
   const fail = (reason: string): void => {
@@ -7397,6 +7537,24 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
     hive.send({ to: workerId, conversation: `worker-${reqId}`, act: 'request', subject: meta.name, body: `${prefix}${context}${objective}${suffix}` }, from);
   } catch (e) {
     console.error('[worker] dispatch send failed:', e);
+    // A launched but unbriefed worker is not a successful request. Keep its
+    // WorkerRec until teardown so isolated work uses the existing safety gate.
+    let stopped: { ok: boolean; error?: string };
+    try { stopped = ptyManager.kill(workerId); }
+    catch (stopError) { stopped = { ok: false, error: String(stopError) }; }
+    if (stopped.ok || !ptyManager.list().some(pty => pty.id === workerId)) {
+      try { teardownPty(workerId, 'worker'); }
+      catch (cleanupError) { console.error('[worker] dispatch teardown failed:', cleanupError); }
+      fail(`task dispatch failed for worker "${workerId}"; check for partial delivery or work before retrying`);
+    } else {
+      // A failed kill must not drop tracking and orphan a live process. The
+      // normal stop/reaper can retry; tell god that manual attention is needed.
+      console.error('[worker] dispatch cleanup could not stop worker:', workerId, stopped.error);
+      try { brokerGrants.release(workerId); }
+      catch (revokeError) { console.error('[worker] dispatch broker revoke failed:', revokeError); }
+      fail(`task dispatch failed; worker "${workerId}" could not be stopped`);
+    }
+    return;
   }
 
   console.log(`[worker] spawned ${workerId} (cwd=${cwd}, base=${baseBranch}, from=${from}${clone ? `, clone of ${clone.id}` : ''}${slack ? ', slack' : ''})`);
@@ -8111,11 +8269,11 @@ function armAlwaysOnBeats(): void {
   hookHealthTimer = setInterval(() => { hookServer.ensureListening().catch((e) => console.error('[hooks beat]', e)); }, HOOK_HEALTH_MS);
   // A Codex conversation file too large (0.5.6): stat only, a minute per agent at most.
   if (codexSizeTimer) clearInterval(codexSizeTimer);
-  codexSizeTimer = setInterval(() => { try { runCodexSizeBeat(); } catch (e) { console.error('[codex-size beat]', e); } try { runClearRequests(); } catch (e) { console.error('[clear-requests beat]', e); } try { runCompactRequests(); } catch (e) { console.error('[compact-requests beat]', e); } }, CODEX_SIZE_BEAT_MS);
-  // And the orchestrator's clear requests (0.5.6) and any agent's compact
-  // requests ride the same beat.
+  codexSizeTimer = setInterval(() => { try { runCodexSizeBeat(); } catch (e) { console.error('[codex-size beat]', e); } try { runClearRequests(); } catch (e) { console.error('[clear-requests beat]', e); } try { runCompactRequests(); } catch (e) { console.error('[compact-requests beat]', e); } try { runArchiveRequests(); } catch (e) { console.error('[archive-requests beat]', e); } }, CODEX_SIZE_BEAT_MS);
+  // Orchestrator clear/archive requests and agent compact requests share this beat.
   { const dir = clearRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
   { const dir = compactRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
+  { const dir = archiveRequestsDir(); if (dir) { try { mkdirSync(dir, { recursive: true }); } catch { /* noop */ } } }
 }
 
 /** Wall-clock instant we last observed the machine suspend or lock, so a resume

@@ -22,8 +22,9 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
-const { HiveManager } = loadTs('src/main/hive.ts');
+const { HiveManager, grokHookCommand } = loadTs('src/main/hive.ts');
 
 const POSIX = process.platform !== 'win32';
 const STRIPPED_PATH = '/usr/bin:/bin:/usr/sbin:/sbin';
@@ -36,7 +37,7 @@ function isolatedHomes(t, prefix, root) {
   const base = tmpHome(prefix, root);
   const home = path.join(base, 'user');
   const harness = path.join(base, 'harness');
-  t.after(() => fs.rmSync(base, { recursive: true, force: true }));
+  t.after(() => removeHive(base));
 
   const realHome = process.env.HOME;
   const realProfile = process.env.USERPROFILE;
@@ -81,7 +82,11 @@ function hookCommandsUnder(home) {
   return found.filter((c) => shim.test(c));
 }
 
-const usesLauncher = (cmd, launcher) => cmd.startsWith(launcher) || cmd.startsWith(`"${launcher}"`);
+// A PowerShell-run command (Grok on Windows) leads with the call operator `& `.
+const usesLauncher = (cmd, launcher) => {
+  const c = cmd.replace(/^& /, '');
+  return c.startsWith(launcher) || c.startsWith(`"${launcher}"`) || c.startsWith(`'${launcher}'`);
+};
 
 async function run(cmd, env) {
   return new Promise((resolve) => {
@@ -107,7 +112,7 @@ async function run(cmd, env) {
 
 test('ensureHive writes an executable bundled-node launcher', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: home });
 
@@ -121,7 +126,7 @@ test('ensureHive writes an executable bundled-node launcher', async (t) => {
 
 test('the claude hook + statusLine commands run through the launcher', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: home });
 
@@ -138,7 +143,7 @@ test('the claude hook + statusLine commands run through the launcher', async (t)
 
 test('every hook installer routes through the launcher — none left on bare node', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: home });
 
@@ -171,6 +176,63 @@ test('every hook installer routes through the launcher — none left on bare nod
   }
 });
 
+test('grokHookCommand prefixes the PowerShell call operator on win32 only (#749)', () => {
+  assert.equal(grokHookCommand('C:\\h\\hive-node.cmd', 'C:\\h\\grok-hook.cjs', 'win32'), "& 'C:\\h\\hive-node.cmd' 'C:\\h\\grok-hook.cjs'");
+  assert.equal(grokHookCommand(null, 'C:\\h\\grok-hook.cjs', 'win32'), "& 'node' 'C:\\h\\grok-hook.cjs'");
+  for (const platform of ['darwin', 'linux']) {
+    assert.equal(grokHookCommand('/h/hive-node', '/h/grok-hook.cjs', platform), '"/h/hive-node" "/h/grok-hook.cjs"');
+    assert.equal(grokHookCommand(null, '/h/grok-hook.cjs', platform), 'node "/h/grok-hook.cjs"');
+  }
+});
+
+test('a folder name is a literal to PowerShell: $, a backtick and quotes do not expand or end it', () => {
+  const cmd = grokHookCommand('C:\\a $(calc) `b\\hive-node.cmd', "C:\\O'Neil\\it\u2019s\\grok-hook.cjs", 'win32');
+  assert.equal(cmd, "& 'C:\\a $(calc) `b\\hive-node.cmd' 'C:\\O''Neil\\it\u2019\u2019s\\grok-hook.cjs'");
+});
+
+function pwshPath() {
+  if (process.platform !== 'win32') return null;
+  const { spawnSync } = require('node:child_process');
+  const r = spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0'], { stdio: 'ignore' });
+  return r.status === 0 ? 'pwsh' : null;
+}
+
+test('Grok hook commands parse and run under PowerShell (#749)', { skip: !pwshPath() && 'needs pwsh on Windows', timeout: 20_000 }, async (t) => {
+  // Grok on Windows runs hooks via pwsh. Use a hive path with a space and a
+  // variable so the quoting matters as well as the call operator.
+  const { home, harness } = isolatedHomes(t, 'md-grok-pwsh-');
+  const root = `${harness} $HOME space`;
+  const hive = new HiveManager(() => root);
+  hive.ensureHive();
+  hive.installGrokHooks();
+
+  const config = JSON.parse(fs.readFileSync(path.join(home, '.grok', 'hooks', 'munder-hive.json'), 'utf8'));
+  const commands = Object.values(config.hooks).flatMap((ms) => ms.flatMap((m) => m.hooks.map((h) => h.command)));
+  assert.equal(commands.length, 8, 'every Grok lifecycle hook must be generated');
+  for (const c of commands) assert.ok(c.startsWith("& '"), c);
+
+  const runPwsh = (command) => new Promise((resolve) => {
+    // No AGENT_ID: the shim must exit 0 without touching any socket.
+    const env = { ...process.env };
+    delete env.AGENT_ID;
+    const child = spawn('pwsh', ['-NoProfile', '-NonInteractive', '-Command', command], { env, stdio: ['pipe', 'pipe', 'pipe'] });
+    let stderr = '';
+    child.stdout.resume();
+    child.stderr.on('data', (d) => { stderr += d; });
+    child.stdin.on('error', () => { /* shim may exit first */ });
+    child.stdin.end(JSON.stringify({ hookEventName: 'Stop', sessionId: 's1' }));
+    child.on('close', (code) => resolve({ code, stderr }));
+  });
+
+  // Negative control: the pre-fix shape is a PowerShell ParserError.
+  const before = await runPwsh(commands[0].slice(2));
+  assert.notEqual(before.code, 0, 'negative control: the unprefixed command must not parse');
+  assert.match(before.stderr, /Unexpected token|ParserError/);
+
+  const after = await runPwsh(commands[0]);
+  assert.equal(after.code, 0, `Grok hook failed under pwsh: ${after.stderr}`);
+});
+
 test('Codex hook commands survive a hive path containing spaces', { skip: !POSIX, timeout: 10_000 }, async (t) => {
   // Keep this root short enough for macOS's Unix-domain socket path limit while
   // putting the literal space after a unique component. The shell's first token
@@ -181,7 +243,7 @@ test('Codex hook commands survive a hive path containing spaces', { skip: !POSIX
   const hive = new HiveManager(() => harness);
   hive.ensureHive();
   const agentDir = path.join(harness, 'hive', 'agents', 'a1');
-  const codexHome = hive.installCodexHooks(agentDir, 'a1');
+  const { home: codexHome } = hive.installCodexHooks(agentDir, 'a1');
   const config = fs.readFileSync(path.join(codexHome, 'config.toml'), 'utf8');
   const commands = [...config.matchAll(/^command\s*=\s*(.+)$/gm)].map((m) => {
     const literal = m[1].trim();
@@ -224,7 +286,7 @@ test('POSIX Gemini and Antigravity hooks survive a hive path containing spaces',
   const base = fs.mkdtempSync('/tmp/md-provider-space-');
   const home = path.join(base, 'user');
   const harness = path.join(base, 'harness space');
-  t.after(() => fs.rmSync(base, { recursive: true, force: true }));
+  t.after(() => removeHive(base));
 
   const realHome = process.env.HOME;
   const realProfile = process.env.USERPROFILE;
@@ -392,7 +454,7 @@ test('reset cleanup removes only exposed Munder rollouts', (t) => {
 
 test('Gemini gets isolated lifecycle settings and an interactive protocol seed', async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   const injection = await hive.ensureAgent({
     id: 'gemini-1',
@@ -418,7 +480,7 @@ test('Gemini gets isolated lifecycle settings and an interactive protocol seed',
 
 test('a hook fires with NO node on PATH, and its payload reaches HIVE_SOCK', { skip: !POSIX }, async (t) => {
   const home = tmpHome();
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'a1', name: 'A', provider: 'claude', cwd: home });
 

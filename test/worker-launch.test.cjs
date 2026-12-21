@@ -115,15 +115,17 @@ test('an explicit stance wins for non-claude providers too (no doubled flag)', (
 });
 
 test('a provider whose preset declares no auto flag gets nothing appended', () => {
-  assert.deepEqual(launch({ requestCommand: 'opencode', autoMode: true }).args, []);
   assert.deepEqual(launch({ requestCommand: 'my-own-tool', autoMode: true }).args, []);
 });
 
 test('a multi-token auto flag appends whole, and the stance check is by token', () => {
-  // copilot's flag starts with `-s`; a substring check would read the `-s` inside
-  // --summarize as an explicit stance and skip the append.
-  const l = launch({ requestCommand: 'copilot --summarize', autoMode: true });
-  assert.deepEqual(l.args, ['--summarize', '-s', '--allow-all-tools', '--no-ask-user']);
+  // codex's flag is `-a never -s workspace-write`; a substring check would read the
+  // `-s` inside --search as an explicit sandbox stance and skip the append.
+  const l = launch({ requestCommand: 'codex --search', autoMode: true });
+  assert.deepEqual(l.args, ['--search', '-a', 'never', '-s', 'workspace-write']);
+  // copilot's flag has no short option any more (interactive mode): it appends whole too.
+  assert.deepEqual(launch({ requestCommand: 'copilot --summarize', autoMode: true }).args,
+    ['--summarize', '--allow-all-tools', '--no-ask-user']);
 });
 
 test("an explicit request provider picks that provider's flag for a custom binary", () => {
@@ -138,10 +140,10 @@ test('a missing command resolves from an explicit provider before the configured
   assert.deepEqual(l.args, ['-a', 'never', '-s', 'workspace-write']);
 });
 
-test('provider-only resolution honors providers whose auto-mode stance is config-based', () => {
+test('provider-only resolution starts OpenCode with its own auto flag', () => {
   const l = launch({ requestProvider: 'opencode', defaultCommand: 'claude', autoMode: true });
   assert.equal(l.bin, 'opencode');
-  assert.deepEqual(l.args, []);
+  assert.deepEqual(l.args, ['--auto']);
 });
 
 test('custom and invalid providers preserve the configured command fallback', () => {

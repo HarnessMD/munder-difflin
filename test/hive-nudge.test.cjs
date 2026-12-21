@@ -21,7 +21,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
-const { inboxNudgeText, isInboxNudge } = loadTs('src/shared/hiveNudge.ts');
+const { WAKE_BODY_MAX, inboxNudgeText, isInboxNudge, wakeIds } = loadTs('src/shared/hiveNudge.ts');
 
 // — the queue's one-pending-nudge invariant depends entirely on this predicate —
 
@@ -51,16 +51,21 @@ test('prose that merely mentions the inbox is NOT a nudge', () => {
 // — the payload —
 
 test('the nudge names the messages that prompted it', () => {
-  const text = inboxNudgeText(['2026-08-19T17-10-00-000Z-broadcast-retro-rule']);
+  const text = inboxNudgeText([{ id: '2026-08-19T17-10-00-000Z-broadcast-retro-rule', from: 'god', body: 'A short rule.' }]);
   assert.match(text, /2026-08-19T17-10-00-000Z-broadcast-retro-rule/);
+  assert.match(text, /A short rule\./, 'and prints them, so no turn is spent opening the file');
 });
 
-test('the nudge keeps the pending inbox authoritative, not the id list', () => {
-  // A nudge suppressed by the one-pending rule leaves its ids unnamed, so an
-  // agent that stopped at the list would miss that mail entirely.
-  const text = inboxNudgeText(['msg-1']);
-  assert.match(text, /authoritative/);
-  assert.match(text, /inbox\/\.done\//);
+test('the nudge says who files each message: the app, or the agent', () => {
+  // A message printed in full is filed by the app. One too long to print is
+  // named by its path, and the agent has to file it.
+  const inbox = '/hive/agents/a/inbox';
+  const short = inboxNudgeText([{ id: 'msg-1', from: 'god', body: 'short' }], inbox);
+  assert.deepEqual(wakeIds(short), { filed: ['msg-1'], yours: [] });
+  const long = inboxNudgeText([{ id: 'msg-2', from: 'god', body: 'x'.repeat(WAKE_BODY_MAX + 1) }], inbox);
+  assert.deepEqual(wakeIds(long), { filed: [], yours: ['msg-2'] });
+  assert.match(long, /\/hive\/agents\/a\/inbox\/msg-2\.json/);
+  assert.match(long, /inbox\/\.done\//);
 });
 
 test('a nudge with no ids is still a well-formed nudge', () => {

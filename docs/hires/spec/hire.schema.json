@@ -104,15 +104,19 @@
           "time",
           "fetch",
           "context7",
+          "terraform",
           "filesystem",
           "git",
-          "github-token",
-          "db",
-          "email-calendar",
-          "search-with-key"
+          "playwright",
+          "chrome-devtools",
+          "github",
+          "dbhub",
+          "mcp-toolbox-databases",
+          "brave-search",
+          "firecrawl"
         ]
       },
-      "description": "Default MCP catalog ids to enable for this agent. References into the MCP_CATALOG allowlist only — never raw specs. Safe-readonly entries (sequential-thinking, time, fetch, context7, filesystem, git) are pre-filled; write/secret entries (github-token, db, email-calendar, search-with-key) are surfaced for human consent at import and never auto-enabled."
+      "description": "Default MCP catalog ids to enable for this agent. References into the MCP_CATALOG allowlist only — never raw specs. Safe-readonly entries (sequential-thinking, time, fetch, context7) are pre-filled; write/secret entries (all others) are surfaced for human consent at import and never auto-enabled."
     }
   }
 }

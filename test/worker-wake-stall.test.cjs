@@ -23,6 +23,7 @@ const {
   activityEvidenceAt,
   isTurnHook,
   WORKER_WAKE_IDLE_MS,
+  WORKER_WAKE_OPEN_TURN_MS,
   WORKER_WAKE_STALL_MS,
   WORKER_WAKE_COOLDOWN_MS,
   WORKER_WAKE_HITL_REARM_MS
@@ -168,11 +169,17 @@ test('a hook-only engine whose hooks show no turn since the mail landed is stall
   assert.equal(w.explain(f, NOW), null, 'SessionStart and an idle Notification are not turns');
   assert.deepEqual(w.decide([f], NOW), ['kevin']);
   assert.deepEqual(w.decide([f], NOW + WORKER_WAKE_COOLDOWN_MS), ['kevin'], 'retried every cooldown until it acts');
-  // A turn hook BEFORE the mail does not count either.
-  const w2 = new WorkerWakeWatchdog();
-  w2.noteSpawn('pty-kevin', NOW - 20 * 60_000);
-  w2.noteHook('kevin', 'PostToolUse', undefined, mailAt - 1);
-  assert.equal(w2.explain(f, NOW), null);
+  // A turn that ended BEFORE the mail does not count either.
+  const before = (event, at) => {
+    const w2 = new WorkerWakeWatchdog();
+    w2.noteSpawn('pty-kevin', NOW - 60 * 60_000);
+    w2.noteHook('kevin', event, undefined, at);
+    return w2.explain(f, NOW);
+  };
+  assert.equal(before('Stop', mailAt - 1), null);
+  // One still open may be a long step, so it is left alone until it is old.
+  assert.equal(before('PostToolUse', mailAt - 1), 'mid-turn');
+  assert.equal(before('PostToolUse', NOW - WORKER_WAKE_OPEN_TURN_MS - 1), null);
 });
 
 test('a turn hook after the mail is activity: the worker is working it, not stalled (no repeated nudging)', () => {

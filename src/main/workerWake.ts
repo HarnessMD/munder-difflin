@@ -42,6 +42,9 @@
 
 import { OpenQuestionTracker } from '../shared/openQuestion';
 import { TURN_EVENTS } from './hookProof';
+import { classifyHook } from '../shared/hookClassify';
+
+export { classifyHook, type HookClass } from '../shared/hookClassify';
 
 /** The exact nudge the renderer's inbox-wake loop would have typed. */
 export const WORKER_WAKE_NUDGE =
@@ -81,28 +84,6 @@ export const WORKER_WAKE_STALL_MS = 90_000;
 export const WORKER_WAKE_OPEN_TURN_MS = 15 * 60_000;
 /** Minimum age of pending mail before a held worker is reported in the log. */
 export const WORKER_WAKE_REPORT_MS = 60_000;
-
-/** A hook event message that means "the agent needs the human" — permission /
- *  approve / confirm prompts (mirrors the renderer's needsHuman detection in
- *  useHive.ts). Anything matching the idle-waiting shape is NOT a HITL hold. */
-export type HookClass = 'needsHuman' | 'idle' | null;
-
-export function classifyHook(event: string | undefined, message: string | undefined): HookClass {
-  if (event === 'Notification') {
-    const msg = (message ?? '').toLowerCase();
-    const idleWaiting = !msg
-      || msg.includes('waiting for your input')
-      || msg.includes('is idle')
-      || msg.includes('waiting for input');
-    const needsHuman = msg.includes('permission')
-      || msg.includes('approve')
-      || msg.includes('confirm')
-      || msg.includes('needs your');
-    if (needsHuman && !idleWaiting) return 'needsHuman';
-    return 'idle';
-  }
-  return null;
-}
 
 /** A hook event that proves the CLI took a turn: the activity signal every
  *  engine the harness shims produces, unlike telemetry, which only Claude Code
@@ -239,7 +220,7 @@ export class WorkerWakeWatchdog {
   }
 
   /** Feed hook events (from HookServer) so a HITL prompt blocks nudges. */
-  noteHook(agentId: string | undefined, event: string | undefined, message: string | undefined, at = Date.now(), tool?: string): void {
+  noteHook(agentId: string | undefined, event: string | undefined, message: string | undefined, at = Date.now(), tool?: string, notificationType?: unknown): void {
     if (!agentId) return;
     this.questions.note(agentId, event, tool);
     this.hookSeenAt.set(agentId, at);
@@ -247,7 +228,7 @@ export class WorkerWakeWatchdog {
       this.lastTurnHookAt.set(agentId, at);
       this.lastTurnHookEvent.set(agentId, event as string);
     }
-    if (classifyHook(event, message) === 'needsHuman') this.lastHumanNeedsAt.set(agentId, at);
+    if (classifyHook(event, message, notificationType) === 'needsHuman') this.lastHumanNeedsAt.set(agentId, at);
     else if (event && TURN_EVENTS.has(event)) this.lastTurnAt.set(agentId, at);
   }
 

@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### 0.6.1: a community release
+
+- **33 community pull requests** from 15 contributors, each merged at the commit we reviewed,
+  with our patches on top. Thank you to @AhmedYousriSobhi, @Dannym-Packetloss, @DeryFerd, @donpaco13, @Elyar-Rose, @gpinkham, @Ha1baraA11, @HaningZS, @HsienW, @Raj-Vaghela, @rajpreetcodes, @RaphaelRaja, @snehithareddy28, @TTAWDTT and @ugurcany, and to @SuchitraSwain
+  for the repair from #999 that came in with #997.
+- **Windows:** Submit on consoles that drop the newer key codes, the sign in check through a
+  shell, Grok's hook command under PowerShell, and the app's name in Task Manager.
+- **The hive:** sessionless workers can be archived (no links followed, no file written over),
+  hook input reads have a time limit, one way breaker notices, approval prompts recognised
+  again, no temp restored at launch, archived outboxes skipped, no ledger write over an
+  unreadable tasks.json, and a temp whose first task fails is cleaned up.
+- **Agents:** the orchestrator card keeps its role after a restart, a manual /compact ends the
+  turn, Antigravity sends are no longer held, Codex double angle prompts are recognised, and
+  Copilot gets the hive paths for outside projects.
+- **Usage:** Qwen Code tokens are counted, and the limits chip asks every 15 minutes with one
+  meter per model group.
+- **Tests:** the whole suite runs on every push and pull request, and is green.
+
 ### 0.6.0: the engine catches up
 
 - **The engine of 0.5.10.** Mail and wake, temps, compaction by size, a clear when an agent

@@ -7,7 +7,7 @@
 > its own terminal, signed in with the plan or API key you already have. Michael, the
 > orchestrator, takes your request, hands each piece to the right agent and asks you only
 > when it matters (spend, deletions, a change of scope). Agents, memory and tasks are plain
-> files on your computer. It runs on macOS, Windows and Linux. Current version: 0.6.0 (the
+> files on your computer. It runs on macOS, Windows and Linux. Current version: 0.6.1 (the
 > source on the main branch of the GitHub repository). The app you download can be newer:
 > the download page names its version.
 
