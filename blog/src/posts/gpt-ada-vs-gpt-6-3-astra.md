@@ -28,7 +28,7 @@ This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=
 
 | Fact | GPT-Ada | GPT-6.3 Astra | Source, read 21 Dec 2026 |
 | --- | --- | --- | --- |
-| Access | Invitation only preview | Generally available | [GPT-Ada system card](https://deploymentsafety.openai.com/gpt-ada), [Astra launch post](https://openai.com/index/introducing-gpt-6-3-astra/) |
+| Access | Invitation only preview | Generally available | [GPT-Ada system card](https://deploymentsafety.openai.com/gpt-ada), [Azure blog](https://azure.microsoft.com/en-us/blog/gpt-ada-arrives-in-microsoft-foundry-in-private-preview-frontier-intelligence-for-frontier-reasoning-for-the-hardest-problems/) |
 | Where | Codex, the OpenAI API and partner platforms, for approved customers | ChatGPT, Codex and the API as `gpt-6.3-astra` | [OpenAI Voyager page](https://openai.com/index/voyager/), Astra launch post |
 | Price | None published | $8 input, $40 output per 1M tokens | [GDPx](https://gdpx.semianalysis.com/), Astra launch post |
 | RISC-V core throughput | 5.0x the reference core | 2.1x | Voyager page |
