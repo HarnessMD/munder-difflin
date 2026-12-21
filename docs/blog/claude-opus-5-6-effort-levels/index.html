@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Opus 5.6 Effort Levels: Low, Medium, High, Xhigh, Max</title>
+<meta name="description" content="Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026." />
+<link rel="canonical" href="https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Claude Opus 5.6 Effort Levels: Low, Medium, High, Xhigh, Max" />
+<meta property="og:description" content="Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026." />
+<meta property="og:url" content="https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. A yellow Concepts tag, Claude Opus 5.6 effort levels in large ink type, Anthropic, 21 Dec 2026, and a lilac round dial with five marks and its needle on the second mark." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-22T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="Claude API" />
+<meta property="article:tag" content="AI Agents" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Claude Opus 5.6 Effort Levels: Low, Medium, High, Xhigh, Max" />
+<meta name="twitter:description" content="Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. A yellow Concepts tag, Claude Opus 5.6 effort levels in large ink type, Anthropic, 21 Dec 2026, and a lilac round dial with five marks and its needle on the second mark." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude Opus 5.6 effort levels: low to max, and when to change them",
+  "description": "Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic's medium effort results and example settings. Checked 22 Dec 2026.",
+  "image": ["https://munderdiffl.in/blog/assets/media/claude-opus-5-6-effort-levels/hero.png"],
+  "datePublished": "2026-12-22T00:00:00.000Z",
+  "dateModified": "2026-12-22T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/" },
+  "keywords": "claude opus 5.6 effort levels, opus 5.6 default effort, opus 5.6 medium effort, opus 5.6 xhigh effort, opus 5.6 max effort, output_config effort",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Claude Opus 5.6 effort levels: low to max, and when to change them", "item": "https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What are the effort levels for Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Low, medium, high, xhigh and max, per Anthropic's migration guide read on 22 Dec 2026. You set them with output_config.effort." } },
+    { "@type": "Question", "name": "What is the default effort on Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Medium. Anthropic's model page lists the default effort as medium, the same as Sonnet 5.6. Fable 5.2 defaults to high." } },
+    { "@type": "Question", "name": "Can I turn thinking off on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "No. Thinking is adaptive and always on. Anthropic's launch post of 21 Dec 2026 says requests that turn it off will return an error. Use a lower effort level to get less thinking." } },
+    { "@type": "Question", "name": "Is medium effort good enough on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "On Anthropic's figures, medium effort Opus 5.6 scored 56% on FrontierCode 2.0 against 31% for Opus 5.5 at medium, at a lower cost per rollout. Test it on your own tasks before you decide." } },
+    { "@type": "Question", "name": "Do thinking tokens cost money?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's migration guide says thinking tokens count toward max_tokens and are billed as output tokens, even when their text is not returned. Opus 5.6 output costs $20 per million tokens as of 22 Dec 2026." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">Claude Opus 5.6 effort levels</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Claude Opus 5.6 effort levels: low to max, and when to change them</h1>
+    <p class="dek">Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-22">22 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-does-the-effort-level-change">What does the effort level change?</a></li>
+          <li><a href="#how-good-is-medium-effort-on-opus-56">How good is medium effort on Opus 5.6?</a></li>
+          <li><a href="#when-should-you-raise-the-effort">When should you raise the effort?</a></li>
+          <li><a href="#when-should-you-lower-it">When should you lower it?</a></li>
+          <li><a href="#example-settings-to-start-from">Example settings to start from</a></li>
+          <li><a href="#setting-effort-for-a-team-of-agents">Setting effort for a team of agents</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-does-the-effort-level-change">What does the effort level change?</a></li>
+            <li><a href="#how-good-is-medium-effort-on-opus-56">How good is medium effort on Opus 5.6?</a></li>
+            <li><a href="#when-should-you-raise-the-effort">When should you raise the effort?</a></li>
+            <li><a href="#when-should-you-lower-it">When should you lower it?</a></li>
+            <li><a href="#example-settings-to-start-from">Example settings to start from</a></li>
+            <li><a href="#setting-effort-for-a-team-of-agents">Setting effort for a team of agents</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A yellow Concepts tag, Claude Opus 5.6 effort levels in large ink type, Anthropic, 21 Dec 2026, and a lilac round dial with five marks and its needle on the second mark.">
+          </figure>
+        </div>
+
+        <p>Claude Opus 5.6 has five effort levels: low, medium, high, xhigh and max. Medium is the default. Thinking is always on, so effort is the one dial for how much the model thinks. Anthropic’s advice is to start at medium and test other levels on your own tasks. Checked 22 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+<p>The facts below come from Anthropic’s <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">model page</a>, <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">migration guide</a> and <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">launch post</a> of 21 Dec 2026. For the model itself, see our <a href="/blog/claude-opus-5-6/">Claude Opus 5.6 overview</a>.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+<th>Source, read 22 Dec 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effort levels</td>
+<td>low, medium, high, xhigh, max</td>
+<td>Migration guide</td>
+</tr>
+<tr>
+<td>Default effort</td>
+<td>medium (Sonnet 5.6 also medium, Fable 5.2 high)</td>
+<td>Model page</td>
+</tr>
+<tr>
+<td>Thinking</td>
+<td>“Adaptive (always on)”</td>
+<td>Model page</td>
+</tr>
+<tr>
+<td>Setting</td>
+<td><code>output_config.effort</code></td>
+<td>Migration guide</td>
+</tr>
+<tr>
+<td>Thinking tokens</td>
+<td>Count toward <code>max_tokens</code>, billed as output</td>
+<td>Migration guide</td>
+</tr>
+<tr>
+<td>Output price, 22 Dec 2026</td>
+<td>$20 per 1M tokens</td>
+<td>Model page</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+        <section class="sec" aria-labelledby="what-does-the-effort-level-change">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-does-the-effort-level-change" tabindex="-1">What does the effort level change? <a class="anchor" href="#what-does-the-effort-level-change" aria-hidden="true">#</a></h2>
+<p>It sets how much Opus 5.6 thinks. The model page says “Adaptive thinking is always on, and you control its depth with effort.” The migration guide adds: “For less thinking, lower the effort level.”</p>
+<p>That thinking costs tokens. The migration guide says thinking tokens “count toward <code>max_tokens</code>” and are billed as output tokens, “even when their text isn’t returned. To spend fewer, lower the effort level.”</p>
+<p>You cannot switch thinking off. The launch post says “requests that turn it off will return an error.” One more catch from the guide: “A level doesn’t mean the same amount of thinking on every model.” Medium on Opus 5.6 is not medium on Fable 5.2, so do not copy a setting across models and expect the same bill.</p>
+<figure class="mg" data-scene="dial"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/dial.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round dial with five marks reads low, medium, high, xhigh and max. The needle sweeps from low to max and back, then rests on medium, where a tag reads default. A line under the dial reads thinking is always on. Tapping a mark moves the needle there."><figcaption>Opus 5.6 effort levels, default medium, thinking always on. Anthropic model page and migration guide, read 22 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-good-is-medium-effort-on-opus-56">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="how-good-is-medium-effort-on-opus-56" tabindex="-1">How good is medium effort on Opus 5.6? <a class="anchor" href="#how-good-is-medium-effort-on-opus-56" aria-hidden="true">#</a></h2>
+<p>On Anthropic’s figures, medium Opus 5.6 beats Opus 5.5 at medium, often for less money. These are Anthropic’s figures from its 21 Dec 2026 post, not ours:</p>
+<ul>
+<li><strong>FrontierCode 2.0:</strong> “At Medium effort, Opus 5.6 scores 56% to Opus 5.5’s 31% at a lower cost per rollout.”</li>
+<li><strong>Artificial Analysis Intelligence Index v5.1:</strong> at medium, Opus 5.6 scores 59 to Opus 5.5’s 45, “at a lower cost per task”.</li>
+<li><strong>Computational materials science, internal:</strong> at medium, Opus 5.6 scores 46 to Opus 5.5’s 33, at about two thirds of the cost per task.</li>
+</ul>
+<p>The post also says that “At default effort, Opus 5.6 outperforms Opus 5.5 at a similar or lower cost per task.” One customer result points the same way. Igor Slutskii, Director of Engineering at Klarna, replayed nine past production investigations: “At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims.”</p>
+<p>Max is still the top of the chart. On the same index Opus 5.6 scores 65 at max effort, and at high it matches GPT-6.3 Astra’s best score of 61 for about a third of the cost, per Anthropic. For a model by model view, see <a href="/blog/claude-opus-5-6-vs-opus-5-5/">Opus 5.6 vs Opus 5.5</a>.</p>
+<figure class="mg" data-scene="bars"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/bars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three pairs of bars grow side by side under a heading that reads at medium effort. FrontierCode 2.0: Opus 5.6 56%, Opus 5.5 31%. Intelligence Index v5.1: Opus 5.6 59, Opus 5.5 45. Materials science: Opus 5.6 46, Opus 5.5 33. Tapping the scene plays it again."><figcaption>Medium effort scores, Opus 5.6 against Opus 5.5. Anthropic's figures, launch post of 21 Dec 2026.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="when-should-you-raise-the-effort">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="when-should-you-raise-the-effort" tabindex="-1">When should you raise the effort? <a class="anchor" href="#when-should-you-raise-the-effort" aria-hidden="true">#</a></h2>
+<p>When medium falls short on your own tests and the job is long or hard. Test the next level up and compare quality, cost and latency on the same tasks, as the guide asks.</p>
+<p>Higher effort needs room. The guide says to start <code>max_tokens</code> at 128,000 for agentic coding, or 64,000 for other work, at xhigh or max, and to stream the response. If you use compaction, set at least 64,000 at those levels.</p>
+<p>If even that is not enough, Anthropic’s <a href="https://platform.claude.com/docs/en/models/overview">models overview</a> says to use Fable 5.2 “when your evals on Claude Opus 5.6 at higher effort still fall short.” Our <a href="/blog/claude-fable-5-2/">Claude Fable 5.2 page</a> covers that model.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="when-should-you-lower-it">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="when-should-you-lower-it" tabindex="-1">When should you lower it? <a class="anchor" href="#when-should-you-lower-it" aria-hidden="true">#</a></h2>
+<p>When you once turned thinking off to save tokens. The guide’s words: “Where you disabled thinking to save tokens, use a lower effort level.” The launch post says the same for Sonnet 5.5 users without thinking: “set effort to Low and raise <code>max_tokens</code>”.</p>
+<p>Anthropic’s <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a> suggests the same order for cost: start with Opus 5.6, then “try a lower effort level” or a cheaper model, and compare the cost per completed task. Our <a href="/blog/claude-opus-5-6-pricing/">Opus 5.6 pricing page</a> has every rate.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="example-settings-to-start-from">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="example-settings-to-start-from" tabindex="-1">Example settings to start from <a class="anchor" href="#example-settings-to-start-from" aria-hidden="true">#</a></h2>
+<p>Each row is a starting point drawn from Anthropic’s guidance above, not a rule.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Effort</th>
+<th><code>max_tokens</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calls that used to run with thinking off</td>
+<td>low</td>
+<td>raise it, for example 16,000</td>
+</tr>
+<tr>
+<td>Most work, before you have test results</td>
+<td>medium</td>
+<td>revisit it; thinking counts toward it</td>
+</tr>
+<tr>
+<td>Code moving from Sonnet 5.5 that relied on its default</td>
+<td>high</td>
+<td>revisit it; thinking counts toward it</td>
+</tr>
+<tr>
+<td>Long agentic coding run</td>
+<td>xhigh or max</td>
+<td>128,000, streamed</td>
+</tr>
+<tr>
+<td>Other long work at the top levels</td>
+<td>xhigh or max</td>
+<td>64,000, streamed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The low row matches the guide’s own example request:</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"model"</span><span class="token operator">:</span> <span class="token string">"claude-opus-5-6"</span><span class="token punctuation">,</span>
+  <span class="token property">"max_tokens"</span><span class="token operator">:</span> <span class="token number">16000</span><span class="token punctuation">,</span>
+  <span class="token property">"output_config"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"effort"</span><span class="token operator">:</span> <span class="token string">"low"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"messages"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token property">"role"</span><span class="token operator">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token property">"content"</span><span class="token operator">:</span> <span class="token string">"..."</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<p>The high row comes from the guide’s note for Sonnet 5.5 code: the default “drops from <code>high</code> to <code>medium</code>”, so set <code>output_config.effort</code> to <code>high</code> to keep your current level. Moving code over? Our <a href="/blog/claude-opus-5-6-migration-guide/">Opus 5.6 migration guide</a> lists the other changes.</p>
+<figure class="mg" data-scene="budget"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/budget.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long bar reads max_tokens. As a slider steps from low to max, a lilac segment that reads thinking grows inside the bar and a green segment that reads answer sits after it. At xhigh and max, the bar stretches and a tag reads 128,000 for agentic coding. A line under the bar reads thinking is billed as output. Tapping the scene plays it again."><figcaption>Thinking counts toward max_tokens and is billed as output. Anthropic migration guide, read 22 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="setting-effort-for-a-team-of-agents">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="setting-effort-for-a-team-of-agents" tabindex="-1">Setting effort for a team of agents <a class="anchor" href="#setting-effort-for-a-team-of-agents" aria-hidden="true">#</a></h2>
+<p>Effort is a setting per request, so different jobs can run at different levels. <a href="https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job. The model and effort an engine uses stay that engine’s settings.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What are the effort levels for Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Low, medium, high, xhigh and max, per Anthropic&#39;s migration guide read on 22 Dec 2026. You set them with output_config.effort.</p></details>
+          <details><summary>What is the default effort on Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Medium. Anthropic&#39;s model page lists the default effort as medium, the same as Sonnet 5.6. Fable 5.2 defaults to high.</p></details>
+          <details><summary>Can I turn thinking off on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Thinking is adaptive and always on. Anthropic&#39;s launch post of 21 Dec 2026 says requests that turn it off will return an error. Use a lower effort level to get less thinking.</p></details>
+          <details><summary>Is medium effort good enough on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On Anthropic&#39;s figures, medium effort Opus 5.6 scored 56% on FrontierCode 2.0 against 31% for Opus 5.5 at medium, at a lower cost per rollout. Test it on your own tasks before you decide.</p></details>
+          <details><summary>Do thinking tokens cost money?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s migration guide says thinking tokens count toward max_tokens and are billed as output tokens, even when their text is not returned. Opus 5.6 output costs $20 per million tokens as of 22 Dec 2026.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">Claude Opus 5.6 model page</a>, read 22 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Claude Opus 5.6 migration guide</a>, read 22 Dec 2026</li>
+<li>Anthropic, <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a>, 21 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/models/overview">Models overview</a>, read 22 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a>, read 22 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/claude-opus-5-6-effort-levels/motion.css"><script defer src="/blog/assets/media/claude-opus-5-6-effort-levels/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-model-for-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-model-for-agents/">Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</a></h3>
+    <p>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-for-coding/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-for-coding/">Claude Opus 5.6 for coding: long running agents, computer use and security</a></h3>
+    <p>Claude Opus 5.6 coding results from Anthropic and its customers: long running agents, computer use, front end and security review. Checked 22 Dec 2026.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

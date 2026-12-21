@@ -8741,5 +8741,148 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "claude-opus-5-6": {
+    "inline": {},
+    "title": "Claude Opus 5.6: what is new, price, model IDs and who should use it",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 in large ink type, Anthropic, 21 Dec 2026, and a lilac name badge on a blue lanyard with a smiling yellow robot face and the ID claude-opus-5-6.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-sonnet-5-6": {
+    "inline": {},
+    "title": "Claude Sonnet 5.6: what is new, price and where you get it",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-sonnet-5-6/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Sonnet 5.6 in large ink type, Anthropic, 21 Dec 2026, and a mint stopwatch with a yellow wedge and a tag that reads Fast.",
+      "prompt": "Title card: the hero scene in assets/media/claude-sonnet-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-vs-opus-5-5": {
+    "inline": {},
+    "title": "Claude Opus 5.6 vs Opus 5.5: benchmarks, price and should you upgrade",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-vs-opus-5-5/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Opus 5.6 vs Opus 5.5 in large ink type, Anthropic, 21 Dec 2026, and a blue card labelled Opus 5.5 with an arrow to a mint card labelled Opus 5.6.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-vs-opus-5-5/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-sonnet-5-6-vs-opus-5-6": {
+    "inline": {},
+    "title": "Sonnet 5.6 vs Opus 5.6: which Claude model to pick, by job, price and speed",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-sonnet-5-6-vs-opus-5-6/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Sonnet 5.6 vs Opus 5.6 in large ink type, Anthropic, 21 Dec 2026, and two coin stacks: a tall blue one labelled Opus 5.6, $4 / $20, and a short mint one labelled Sonnet 5.6, $2 / $10.",
+      "prompt": "Title card: the hero scene in assets/media/claude-sonnet-5-6-vs-opus-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-pricing": {
+    "inline": {},
+    "title": "Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-pricing/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 pricing in large ink type, Anthropic, 21 Dec 2026, and a blue calculator whose screen reads $4 / $20.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-pricing/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-safeguards": {
+    "inline": {},
+    "title": "Claude Opus 5.6 safeguards: what gets redirected, and to which model",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-safeguards/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 safeguards in large ink type, Anthropic, 21 Dec 2026, and a striped barrier with an arrow curving down and around it.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-safeguards/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-migration-guide": {
+    "inline": {},
+    "title": "Migrate to Claude Opus 5.6: the 400 errors to fix first",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-migration-guide/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Migrate to Claude Opus 5.6 in large ink type, Anthropic, 21 Dec 2026, and a request card with a mint line reading claude-opus-5-6 and a lilac stamp reading 400.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-migration-guide/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-for-knowledge-work": {
+    "inline": {},
+    "title": "Claude Opus 5.6 for knowledge work: what it does well and how to use it",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-for-knowledge-work/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 for knowledge work in large ink type, Anthropic, 21 Dec 2026, and a stack of documents under a magnifying glass.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-for-knowledge-work/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-for-coding": {
+    "inline": {},
+    "title": "Claude Opus 5.6 for coding: long running agents, computer use and security",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-for-coding/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 for coding in large ink type, Anthropic, 21 Dec 2026, and a terminal window with three prompt lines and a cursor.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-for-coding/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-sonnet-5-6-free-plan": {
+    "inline": {},
+    "title": "Claude Sonnet 5.6 free: what the Free plan gets and what needs a paid plan",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-sonnet-5-6-free-plan/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Sonnet 5.6 on the Free plan in large ink type, Anthropic, 21 Dec 2026, and a mint gift tag on a string that reads $0.",
+      "prompt": "Title card: the hero scene in assets/media/claude-sonnet-5-6-free-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-effort-levels": {
+    "inline": {},
+    "title": "Claude Opus 5.6 effort levels: low to max, and when to change them",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-effort-levels/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Claude Opus 5.6 effort levels in large ink type, Anthropic, 21 Dec 2026, and a lilac round dial with five marks and its needle on the second mark.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-effort-levels/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "best-claude-model-for-agents": {
+    "inline": {},
+    "title": "Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/best-claude-model-for-agents/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Best Claude model for agents in large ink type, Anthropic, 21 Dec 2026, and four small robot badges in sky, mint, blue and lilac joined to a yellow dot in the middle.",
+      "prompt": "Title card: the hero scene in assets/media/best-claude-model-for-agents/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-opus-5-6-in-munder-difflin": {
+    "inline": {},
+    "title": "How to use Claude Opus 5.6 and Sonnet 5.6 in Munder Difflin",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-in-munder-difflin/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, Opus 5.6 in Munder Difflin in large ink type, Anthropic, 21 Dec 2026, and a model picker dropdown open with Opus 5.6 highlighted in mint and ticked.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-in-munder-difflin/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

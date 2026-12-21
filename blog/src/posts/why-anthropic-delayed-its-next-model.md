@@ -24,6 +24,8 @@ faq:
 
 Anthropic delayed pretraining its next model "by at least six weeks, from November to January", Dario Amodei writes in [We Must Pace the Frontier, Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2). The main reason: to improve "the security guarding its model weights and the quality of its alignment". He says no safety or security incident caused it. Checked 2 Dec 2026.
 
+Update 22 Dec 2026: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 Dec 2026. Our pages cover [the Opus 5.6 safeguards](/blog/claude-opus-5-6-safeguards/), [what Claude Sonnet 5.6 is](/blog/claude-sonnet-5-6/) and [Opus 5.6 for knowledge work](/blog/claude-opus-5-6-for-knowledge-work/).
+
 Who said what: Dario Amodei, who writes as Anthropic's CEO, published the essay on his own site, dated November 2026. Quotes below are the essay's unless marked. Anthropic's [news page](https://www.anthropic.com/news) listed no post about the delay at 03:40 UTC on 2 Dec 2026.
 
 ## What did Anthropic announce?

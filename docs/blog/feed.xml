@@ -16,6 +16,110 @@
     <summary>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</summary>
   </entry>
   <entry>
+    <title>Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</title>
+    <link href="https://munderdiffl.in/blog/best-claude-model-for-agents/" />
+    <id>https://munderdiffl.in/blog/best-claude-model-for-agents/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 effort levels: low to max, and when to change them</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-effort-levels/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 for coding: long running agents, computer use and security</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-for-coding/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-for-coding/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 coding results from Anthropic and its customers: long running agents, computer use, front end and security review. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 for knowledge work: what it does well and how to use it</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-for-knowledge-work/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-for-knowledge-work/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 for knowledge work: what Anthropic and its customers report on documents, legal, finance and reports, plus three tasks with example prompts.</summary>
+  </entry>
+  <entry>
+    <title>How to use Claude Opus 5.6 and Sonnet 5.6 in Munder Difflin</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-in-munder-difflin/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-in-munder-difflin/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Opus 5.6 and Sonnet 5.6 are in Munder Difflin&#39;s model pickers with no app update. Where to pick them, per agent or as the default. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Migrate to Claude Opus 5.6: the 400 errors to fix first</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-migration-guide/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-migration-guide/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Moving API code to Claude Opus 5.6 from Opus 5.5 or Sonnet 5.5: the 400 errors, data retention, effort and before and after requests. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-pricing/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-pricing/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 pricing on 22 Dec 2026: $4 input and $20 output per million tokens. Sonnet 5.6, batch, cache, fast mode, US only inference and worked costs.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 safeguards: what gets redirected, and to which model</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-safeguards/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-safeguards/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 safeguards in Anthropic&#39;s own words: which requests get redirected to an older model, why the release was held back, and trigger rates.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6 vs Opus 5.5: benchmarks, price and should you upgrade</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6-vs-opus-5-5/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6-vs-opus-5-5/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Opus 5.6 vs Opus 5.5: same $4 and $20 price on 22 Dec 2026, higher scores on Anthropic&#39;s figures, and a few behaviour changes to check before you switch.</summary>
+  </entry>
+  <entry>
+    <title>Claude Opus 5.6: what is new, price, model IDs and who should use it</title>
+    <link href="https://munderdiffl.in/blog/claude-opus-5-6/" />
+    <id>https://munderdiffl.in/blog/claude-opus-5-6/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Opus 5.6 came out on 21 Dec 2026 at $4 input and $20 output per million tokens. What changed, the model IDs and who should start with it.</summary>
+  </entry>
+  <entry>
+    <title>Claude Sonnet 5.6 free: what the Free plan gets and what needs a paid plan</title>
+    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6-free-plan/" />
+    <id>https://munderdiffl.in/blog/claude-sonnet-5-6-free-plan/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Sonnet 5.6 is the default model on the claude.ai Free plan. What free users get, what needs a paid plan, and the 2x holiday limits. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Sonnet 5.6 vs Opus 5.6: which Claude model to pick, by job, price and speed</title>
+    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6-vs-opus-5-6/" />
+    <id>https://munderdiffl.in/blog/claude-sonnet-5-6-vs-opus-5-6/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Sonnet 5.6 vs Opus 5.6: Opus for long running agents and the hardest work, Sonnet at half the price per token. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Sonnet 5.6: what is new, price and where you get it</title>
+    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6/" />
+    <id>https://munderdiffl.in/blog/claude-sonnet-5-6/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Claude Sonnet 5.6 came out on 21 Dec 2026 at $2 input and $10 output per million tokens, and it is the Free plan default. What changed and where to get it.</summary>
+  </entry>
+  <entry>
     <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
     <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
     <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
@@ -382,109 +486,5 @@
     <published>2026-12-15T00:00:00.000Z</published>
     <updated>2026-12-15T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>40C3 runs 27 to 30 Dec 2026 at Hamburg Messe, with five stages and live streams. Day times in Hamburg, UTC, India and New York, and a watchlist prompt.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-15/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-15/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI&#39;s Beal Conjecture Preprint: What It Claims (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/openai-beal-conjecture/" />
-    <id>https://munderdiffl.in/blog/openai-beal-conjecture/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal&#39;s conjecture, plus a Lean proof. What it says and what is still unchecked.</summary>
-  </entry>
-  <entry>
-    <title>What Is Context Mode? A Plugin That Keeps Tool Output Out of Context</title>
-    <link href="https://munderdiffl.in/blog/what-is-context-mode/" />
-    <id>https://munderdiffl.in/blog/what-is-context-mode/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Context Mode is a free plugin that keeps tool output out of a coding agent&#39;s context window. How it works, a pinned install and its limits, 15 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini Agent: What Google&#39;s New Agent Does, Who Gets It and the Price</title>
-    <link href="https://munderdiffl.in/blog/what-is-gemini-agent/" />
-    <id>https://munderdiffl.in/blog/what-is-gemini-agent/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini agent is Google&#39;s free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026).</summary>
-  </entry>
-  <entry>
-    <title>What Is OpenAI Skydive? ChatGPT&#39;s Fast Computer Use, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-openai-skydive/" />
-    <id>https://munderdiffl.in/blog/what-is-openai-skydive/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenAI Skydive drives your Mac by voice or text in the ChatGPT desktop app. Who gets it, hours per plan, speed claims and limits, checked 15 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Is Sculta? The Text to 3D Tool AI Agents Use, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-sculta/" />
-    <id>https://munderdiffl.in/blog/what-is-sculta/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Sculta turns a short text script into GLB, STL or STEP 3D files for AI agents. What it does, its limits, the GPL licence and how to try v0.4.7 safely.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 14 Dec 2026: AI Hulud, Qwen Code, Resolve MCP</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-14/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-14/</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 13 to 14 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>CES 2027: Follow Every Launch With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/ces-2027-agent-team/" />
-    <id>https://munderdiffl.in/blog/ces-2027-agent-team/</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>CES 2027 runs 6 to 9 Jan in Las Vegas, trade only. Show hours, keynote times in PT, UTC and IST, and a daily digest prompt for the launches you care about.</summary>
-  </entry>
-  <entry>
-    <title>DeepSeek V4.1 Flash 1214: What Changed, the Price and Agent Setup</title>
-    <link href="https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/" />
-    <id>https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>DeepSeek V4.1 Flash 1214, released 14 Dec 2026: parallel tool calls, computer use, DeepSeek&#39;s benchmarks, the unchanged API price and agent setup.</summary>
-  </entry>
-  <entry>
-    <title>What is Claude Tag? Claude in Slack, explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-claude-tag/" />
-    <id>https://munderdiffl.in/blog/what-is-claude-tag/</id>
-    <published>2026-12-14T00:00:00.000Z</published>
-    <updated>2026-12-14T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Tag is Claude in Slack: tag @Claude in a channel and hand it work. Plans, setup steps, billing and limits, from Anthropic&#39;s own pages.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 13 Dec 2026: GPT-6.3 Astra, Transcribe and Crush</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-13/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-13/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 10 to 13 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>What to Watch Before Dune: Part Three, Planned With AI Agents</title>
-    <link href="https://munderdiffl.in/blog/dune-part-three-catch-up-plan/" />
-    <id>https://munderdiffl.in/blog/dune-part-three-catch-up-plan/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Dune: Part Three opens in US cinemas Friday 18 December 2026. A five evening plan: rewatch both films, read Dune Messiah, pick IMAX or another format.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI&#39;s abc Conjecture Paper: What It Claims (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/openai-abc-conjecture/" />
-    <id>https://munderdiffl.in/blog/openai-abc-conjecture/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.</summary>
   </entry>
 </feed>
