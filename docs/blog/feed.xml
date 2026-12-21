@@ -24,6 +24,22 @@
     <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
   </entry>
   <entry>
+    <title>AI Agent Folder Permissions: Keep Temps to Your Own Folders</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-folder-permissions/" />
+    <id>https://munderdiffl.in/blog/ai-agent-folder-permissions/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</title>
+    <link href="https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/" />
+    <id>https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</summary>
+  </entry>
+  <entry>
     <title>GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</title>
     <link href="https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/" />
     <id>https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/</id>
@@ -62,6 +78,38 @@
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>xQc builds games by talking to swarms of AI agents. Here is his setup, the habits worth copying, the ones to skip, and how to run it as a calm agent team.</summary>
+  </entry>
+  <entry>
+    <title>How to Install Claude Code Without a Terminal</title>
+    <link href="https://munderdiffl.in/blog/install-claude-code-without-terminal/" />
+    <id>https://munderdiffl.in/blog/install-claude-code-without-terminal/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin 0.6.4: Run Several Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-0-6-4/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Story" />
+    <summary>Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</summary>
+  </entry>
+  <entry>
+    <title>Munder Difflin Talk: Ask Your Office Memory by Voice</title>
+    <link href="https://munderdiffl.in/blog/munder-difflin-talk-memory/" />
+    <id>https://munderdiffl.in/blog/munder-difflin-talk-memory/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer&#39;s notes behind it. How to ask, and what it says back.</summary>
+  </entry>
+  <entry>
+    <title>How to Run Multiple AI Agent Offices Side by Side</title>
+    <link href="https://munderdiffl.in/blog/run-multiple-ai-agent-offices/" />
+    <id>https://munderdiffl.in/blog/run-multiple-ai-agent-offices/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Run two or more Munder Difflin offices side by side from 0.6.4. Each folder opens in its own window, and closing one leaves the others working.</summary>
   </entry>
   <entry>
     <title>How to Build Like xQc Without Unlimited Tokens</title>
@@ -438,53 +486,5 @@
     <published>2026-12-13T00:00:00.000Z</published>
     <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
     <summary>On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI&#39;s Extended Riemann Hypothesis Proof Passes Lean Checks</title>
-    <link href="https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/" />
-    <id>https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/</id>
-    <published>2026-12-13T00:00:00.000Z</published>
-    <updated>2026-12-13T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Two outside checks say OpenAI&#39;s Lean proof of the extended Riemann hypothesis compiles with three standard axioms. What that means and what is still open.</summary>
-  </entry>
-  <entry>
-    <title>Do 10x work with your current AI subscriptions.</title>
-    <link href="https://munderdiffl.in/blog/10x/" />
-    <id>https://munderdiffl.in/blog/10x/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</summary>
-  </entry>
-  <entry>
-    <title>Crush 1.0: Real Terminals, New Compaction and Upgrade Notes</title>
-    <link href="https://munderdiffl.in/blog/crush-1-0/" />
-    <id>https://munderdiffl.in/blog/crush-1-0/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Gemini Transcribe 1: Google&#39;s New Speech to Text Model (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gemini-transcribe-1/" />
-    <id>https://munderdiffl.in/blog/gemini-transcribe-1/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Gemini Transcribe 1 is Google&#39;s new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gpt-6-3-astra/" />
-    <id>https://munderdiffl.in/blog/gpt-6-3-astra/</id>
-    <published>2026-12-12T00:00:00.000Z</published>
-    <updated>2026-12-12T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>A2A Protocol: Draft and Check an Agent Card With Two AI Agents</title>
-    <link href="https://munderdiffl.in/blog/a2a-protocol/" />
-    <id>https://munderdiffl.in/blog/a2a-protocol/</id>
-    <published>2026-12-11T00:00:00.000Z</published>
-    <updated>2026-12-11T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</summary>
   </entry>
 </feed>

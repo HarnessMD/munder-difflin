@@ -8675,5 +8675,71 @@
       "prompt": "Title card: the hero scene in assets/media/gpt-ada-vs-gpt-6-3-astra/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "munder-difflin-0-6-4": {
+    "title": "Munder Difflin 0.6.4: Run Several Offices Side by Side",
+    "category": "story",
+    "hero": {
+      "file": "assets/media/munder-difflin-0-6-4/hero.png",
+      "alt": "Title card on white. A pill reading Release, the title Munder Difflin 0.6.4 and the line Run several offices side by side. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof.",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-0-6-4/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "run-multiple-ai-agent-offices": {
+    "title": "How to Run Multiple AI Agent Offices Side by Side",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/run-multiple-ai-agent-offices/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Run two or more offices at once and the line Munder Difflin 0.6.4. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof.",
+      "prompt": "Title card: the hero scene in assets/media/run-multiple-ai-agent-offices/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agent-task-board-projects-and-due-dates": {
+    "title": "AI Agent Task Board: Add Projects and Due Dates in Munder Difflin",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-task-board-projects-and-due-dates/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Projects and due dates and the line On the Munder Difflin task board. Beside it, two paper cards drop into a blue folder marked Launch, next to a calendar leaf showing 23.",
+      "prompt": "Title card: the hero scene in assets/media/ai-agent-task-board-projects-and-due-dates/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "install-claude-code-without-terminal": {
+    "title": "How to Install Claude Code Without a Terminal",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/install-claude-code-without-terminal/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Install Claude Code without a terminal and the line Munder Difflin 0.6.4 does it for you. Beside it, a yellow parcel with a mint check mark at its corner.",
+      "prompt": "Title card: the hero scene in assets/media/install-claude-code-without-terminal/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "munder-difflin-talk-memory": {
+    "title": "Munder Difflin Talk: Ask Your Office Memory by Voice",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-talk-memory/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Talk answers from your memory and the line Munder Difflin 0.6.4. Beside it, a sky blue cloud above a yellow speech bubble that reads What did we decide?",
+      "prompt": "Title card: the hero scene in assets/media/munder-difflin-talk-memory/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agent-folder-permissions": {
+    "title": "AI Agent Folder Permissions: Keep Temps to Your Own Folders",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-folder-permissions/hero.png",
+      "alt": "Title card on white. A pill reading Guide, the title Keep temps to your own folders and the line Munder Difflin 0.6.4. Beside it, a mint folder marked Yours with a check, above a lilac folder marked Refused behind a small barrier.",
+      "prompt": "Title card: the hero scene in assets/media/ai-agent-folder-permissions/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }
