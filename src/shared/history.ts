@@ -17,7 +17,8 @@
 
 export type HistoryProvider = 'claude' | 'codex' | 'antigravity';
 
-export type HistoryItemKind = 'user' | 'assistant' | 'tool' | 'system';
+/** `thinking` is only ever sent to a request that asked for `detail: 'chat'`. */
+export type HistoryItemKind = 'user' | 'assistant' | 'tool' | 'system' | 'thinking';
 
 export interface HistoryItem {
   /** `<line offset>.<n>`: stable for the life of the file. */
@@ -31,6 +32,10 @@ export interface HistoryItem {
   truncated?: boolean;
   /** Byte offset of the line this item came from. */
   offset: number;
+  /** Chat detail only: the tool's own name, for a `tool` item. */
+  tool?: string;
+  /** Chat detail only: the file a `tool` item wrote or changed. */
+  path?: string;
 }
 
 export interface HistoryRequest {
@@ -41,6 +46,11 @@ export interface HistoryRequest {
   after?: number;
   /** Items wanted for a tail / older page (default HISTORY_PAGE_DEFAULT, max HISTORY_PAGE_MAX). */
   limit?: number;
+  /** `chat`: the Chat tab's fuller feed. Thinking is included (often with no
+   *  text: most engines do not save it), a tool item names its tool and the
+   *  file it changed, and a message is cut at HISTORY_CHAT_TEXT_MAX. Left out,
+   *  the page is exactly the History tab's. */
+  detail?: 'chat';
 }
 
 export type HistoryUnavailableReason =
@@ -75,6 +85,8 @@ export const HISTORY_PAGE_DEFAULT = 150;
 export const HISTORY_PAGE_MAX = 400;
 /** A message's text is cut here. */
 export const HISTORY_TEXT_MAX = 4000;
+/** A message's text is cut here for the Chat tab, which shows whole replies. */
+export const HISTORY_CHAT_TEXT_MAX = 60_000;
 /** A tool call is one line, cut here. */
 export const HISTORY_TOOL_MAX = 240;
 /** The renderer never holds more than this many items. */

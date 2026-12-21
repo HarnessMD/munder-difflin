@@ -250,8 +250,12 @@ export class HistoryService {
       fileName: path.basename(file)
     };
     try {
-      const clean = (items: HistoryItem[]): HistoryItem[] => (this.deps.redact ? items.map((i) => ({ ...i, text: this.deps.redact!(i.text) })) : items);
-      const toItems = (lines: LineRef[]): HistoryItem[] => clean(lines.flatMap((l) => normalizeLine(provider, l.text, l.offset)));
+      // The Chat tab's fuller feed, asked for by name; anything else is the History tab's.
+      const opts = { chat: r.detail === 'chat' };
+      const clean = (items: HistoryItem[]): HistoryItem[] => (this.deps.redact
+        ? items.map((i) => ({ ...i, text: this.deps.redact!(i.text), ...(i.path ? { path: this.deps.redact!(i.path) } : {}) }))
+        : items);
+      const toItems = (lines: LineRef[]): HistoryItem[] => clean(lines.flatMap((l) => normalizeLine(provider, l.text, l.offset, opts)));
       if (after !== undefined) {
         const size = statSync(file).size;
         // Smaller than where we were: truncated or replaced. The view reloads the tail.
@@ -267,7 +271,7 @@ export class HistoryService {
       const res = readLinesBackward(file, before ?? null, (newestFirst) => {
         while (seen < newestFirst.length) {
           const l = newestFirst[seen++];
-          const items = clean(normalizeLine(provider, l.text, l.offset));
+          const items = clean(normalizeLine(provider, l.text, l.offset, opts));
           groups.push(items);
           count += items.length;
         }

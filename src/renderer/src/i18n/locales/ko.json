@@ -161,6 +161,7 @@
     "restoreAll": "모두 복원 ({{count}})"
   },
   "sidebar": {
+    "chat": "채팅",
     "terminal": "터미널",
     "history": "기록",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "IDE 열기: 선택한 에이전트의 작업 공간에서 파일을 탐색하고 편집하며, 커밋하지 않은 변경 사항을 확인합니다.",
     "ide": "IDE",
     "tabs": {
+      "chat": "채팅",
       "terminal": "터미널",
       "floor": "모니터",
       "tasks": "작업",
@@ -1193,7 +1195,8 @@
     "readFailed": "기록을 읽을 수 없습니다. 잠시 후 앱이 다시 시도합니다."
   },
   "where": {
-    "history": "기록"
+    "history": "기록",
+    "chat": "채팅"
   },
   "setupPanel": {
     "versionNotice": "설치된 버전: {{installed}}. 이 앱은 {{pinned}} 버전으로 테스트되었습니다. 변경된 것은 없습니다.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "토큰 집계가 꺼져 있어 중지되었습니다. ~/.claude/settings.json의 env 블록과 이를 시작하는 명령에서 CLAUDE_CODE_ENABLE_TELEMETRY와 모든 OTEL_ 설정을 지운 뒤 다시 시작하세요. 조직에서 Claude Code 설정을 관리한다면 관리자에게 문의하세요.",
     "engineNotCounted": "무료 플랜에서는 앱이 이 엔진의 토큰을 집계할 수 없어 아직 시작할 수 없습니다. Claude, Codex, Antigravity, Grok, Qwen, Crush는 사용할 수 있으며, Pro 또는 Max에서는 모든 엔진을 사용할 수 있습니다."
+  },
+  "chat": {
+    "empty": "아직 메시지가 없습니다. 아래에서 {{name}}에게 인사해 보세요.",
+    "unsupported": "채팅에서 이 에이전트의 대화를 아직 읽을 수 없습니다. 터미널 탭에서 대화하세요.",
+    "readFailed": "대화를 읽지 못했습니다. 다시 시도하는 중…",
+    "loadEarlier": "이전 메시지 보기",
+    "start": "대화의 시작",
+    "jump": "최신으로 이동",
+    "thinking": "생각 중",
+    "working": "작업 중",
+    "compacting": "기억 정리 중",
+    "blocked": "{{name}}이(가) 답변을 기다리고 있습니다",
+    "blockedHint": "터미널 탭을 열어 답하세요.",
+    "openTerminal": "터미널 열기",
+    "workedFor": "작업 시간 {{time}}",
+    "steps": "단계: {{count}}",
+    "earlierSteps": "이전 단계: {{count}}",
+    "mailFrom": "{{from}}의 메시지",
+    "auto": "자동 업데이트",
+    "briefed": "세션이 시작되었습니다",
+    "openFile": "열기",
+    "showInFolder": "폴더에서 보기",
+    "openFailed": "그 파일을 열 수 없습니다.",
+    "imageAlt": "이미지: {{name}}",
+    "close": "닫기",
+    "sending": "보내는 중…",
+    "showMore": "더 보기",
+    "showLess": "접기",
+    "step": {
+      "thought": "생각함",
+      "read": "파일을 읽음",
+      "edit": "파일을 수정함",
+      "write": "파일을 작성함",
+      "command": "명령을 실행함",
+      "search": "파일을 검색함",
+      "web": "웹에서 찾아봄",
+      "helper": "도우미에게 요청함",
+      "todo": "할 일 목록을 업데이트함",
+      "message": "메시지를 보냄",
+      "wait": "대기함",
+      "tool": "도구를 사용함"
+    }
   }
 }

@@ -161,6 +161,7 @@
     "restoreAll": "restaurar todos ({{count}})"
   },
   "sidebar": {
+    "chat": "chat",
     "terminal": "terminal",
     "history": "historial",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "Abrir el IDE: explora y edita archivos en el espacio de trabajo del agente seleccionado y ve los cambios sin commit como diff.",
     "ide": "IDE",
     "tabs": {
+      "chat": "chat",
       "terminal": "terminal",
       "floor": "monitor",
       "tasks": "tareas",
@@ -1193,7 +1195,8 @@
     "readFailed": "No se pudo leer el historial. La app lo volverá a intentar en un momento."
   },
   "where": {
-    "history": "Historial"
+    "history": "Historial",
+    "chat": "Chat"
   },
   "setupPanel": {
     "versionNotice": "Versión instalada: {{installed}}. Esta app se prueba con {{pinned}}. No se cambió nada.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "Se detuvo porque su conteo de tokens está desactivado. Quita CLAUDE_CODE_ENABLE_TELEMETRY y cualquier ajuste OTEL_ del bloque env de ~/.claude/settings.json y del comando que lo inicia, y vuelve a iniciarlo. Si tu organización gestiona tus ajustes de Claude Code, pregunta a tu administrador.",
     "engineNotCounted": "En el plan gratuito este motor todavía no puede iniciarse, porque la app no puede contar sus tokens. Claude, Codex, Antigravity, Grok, Qwen y Crush funcionan, y Pro o Max desbloquea todos los motores."
+  },
+  "chat": {
+    "empty": "Aún no hay mensajes. Saluda a {{name}} abajo.",
+    "unsupported": "El chat todavía no puede leer la conversación de este agente. Usa la pestaña Terminal para hablar con él.",
+    "readFailed": "No se pudo leer la conversación. Reintentando…",
+    "loadEarlier": "Mostrar mensajes anteriores",
+    "start": "Inicio de la conversación",
+    "jump": "Ir a lo más reciente",
+    "thinking": "Pensando",
+    "working": "Trabajando",
+    "compacting": "Ordenando su memoria",
+    "blocked": "{{name}} necesita tu respuesta",
+    "blockedHint": "Abre la pestaña Terminal para responder.",
+    "openTerminal": "Abrir Terminal",
+    "workedFor": "Trabajó durante {{time}}",
+    "steps": "Pasos: {{count}}",
+    "earlierSteps": "Pasos anteriores: {{count}}",
+    "mailFrom": "Mensaje de {{from}}",
+    "auto": "Actualización automática",
+    "briefed": "Sesión iniciada",
+    "openFile": "Abrir",
+    "showInFolder": "Mostrar en la carpeta",
+    "openFailed": "No se pudo abrir ese archivo.",
+    "imageAlt": "Imagen: {{name}}",
+    "close": "Cerrar",
+    "sending": "Enviando…",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos",
+    "step": {
+      "thought": "Pensó",
+      "read": "Leyó un archivo",
+      "edit": "Editó un archivo",
+      "write": "Escribió un archivo",
+      "command": "Ejecutó un comando",
+      "search": "Buscó en los archivos",
+      "web": "Buscó en la web",
+      "helper": "Pidió ayuda a un asistente",
+      "todo": "Actualizó su lista de tareas",
+      "message": "Envió un mensaje",
+      "wait": "Esperó",
+      "tool": "Usó una herramienta"
+    }
   }
 }

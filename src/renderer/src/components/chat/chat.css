@@ -1,0 +1,36 @@
+/* The Chat tab. Pixel rules as everywhere (DESIGN.md): square corners, a 4px
+   grid, one-pixel ink edges. Only what an inline style cannot say lives here:
+   hover states, the working dots and the reduced-motion switch. */
+
+/* Three squares that light in turn while the agent works. Stepped, not eased:
+   a pixel either is lit or is not. */
+.cth-chat-dots { display: inline-flex; gap: 2px; align-items: center; flex-shrink: 0; }
+.cth-chat-dots i { width: 4px; height: 4px; background: var(--cth-ink-900); opacity: 0.2; animation: cth-chat-dot 1.2s steps(1, end) infinite; }
+.cth-chat-dots i:nth-child(2) { animation-delay: 0.4s; }
+.cth-chat-dots i:nth-child(3) { animation-delay: 0.8s; }
+@keyframes cth-chat-dot { 0%, 33% { opacity: 1; } 34%, 100% { opacity: 0.2; } }
+
+.cth-chat-toggle { cursor: pointer; border: none; background: transparent; }
+.cth-chat-toggle:hover { background: var(--cth-cream-200); }
+.cth-chat-toggle:focus-visible, .cth-chat-chip:focus-visible, .cth-chat-thumb:focus-visible { outline: 2px solid var(--cth-ink-900); outline-offset: 1px; }
+
+.cth-chat-chip { cursor: pointer; border: none; background: var(--cth-cream-100); box-shadow: inset 0 0 0 1px var(--cth-ink-300); }
+.cth-chat-chip:hover { background: var(--cth-cream-200); box-shadow: inset 0 0 0 1px var(--cth-ink-900); }
+
+.cth-chat-thumb { cursor: zoom-in; border: none; padding: 0; background: var(--cth-paper-100); box-shadow: 0 0 0 1px var(--cth-ink-300); }
+.cth-chat-thumb:hover { box-shadow: 0 0 0 1px var(--cth-ink-900); }
+
+.cth-chat-linkish { cursor: pointer; border: none; background: transparent; padding: 0; text-align: start; text-decoration: underline dotted; text-underline-offset: 2px; }
+.cth-chat-linkish:hover { text-decoration-style: solid; }
+
+/* A reply is read, not skimmed: the UI face at a comfortable size. The card
+   variant of the markdown view inherits both from here. */
+.cth-chat-reply { font-family: var(--cth-font-ui); font-size: 13px; line-height: 20px; color: var(--cth-ink-900); user-select: text; }
+.cth-chat-reply .cth-md-card p { margin: 0.6em 0; }
+.cth-chat-reply img { max-width: 100%; height: auto; }
+.cth-chat-reply pre { overflow-x: auto; }
+.cth-chat-reply table { display: block; overflow-x: auto; max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cth-chat-dots i { animation: none; opacity: 0.6; }
+}

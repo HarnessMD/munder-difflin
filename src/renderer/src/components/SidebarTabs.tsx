@@ -5,13 +5,16 @@ import { Icon, type IconName } from './Icon';
 
 // v0.3.4: the files tab is gone — the per-agent IDE button (header) opens the
 // full Monaco editor + file tree, which superseded the read-only browser.
-const TABS: { key: SidebarTab; labelKey: string; icon: IconName }[] = [
-  { key: 'terminal', labelKey: 'sidebar.terminal', icon: 'terminal' },
-  // The engine's own record of the conversation, read only.
-  { key: 'history',  labelKey: 'sidebar.history',  icon: 'clock' },
-  { key: 'git',      labelKey: 'sidebar.git',      icon: 'code' },
+// Chat first: it is how a person talks to the agent. The terminal is last, a
+// side door for whoever wants the raw session.
+const TABS: { key: SidebarTab; labelKey: string; icon: IconName; iconOnly?: boolean }[] = [
+  { key: 'chat',     labelKey: 'sidebar.chat',     icon: 'chat' },
   { key: 'messages', labelKey: 'sidebar.messages', icon: 'bell' },
-  { key: 'traces',   labelKey: 'sidebar.traces',   icon: 'web' }
+  { key: 'git',      labelKey: 'sidebar.git',      icon: 'code' },
+  { key: 'traces',   labelKey: 'sidebar.traces',   icon: 'web' },
+  // Its icon alone: five worded tabs do not fit the panel, and this is the one
+  // a person who wants it already knows by sight. The name is its tooltip.
+  { key: 'terminal', labelKey: 'sidebar.terminal', icon: 'terminal', iconOnly: true }
 ];
 
 export interface SidebarTabsProps {
@@ -36,10 +39,16 @@ export function SidebarTabs({ current, accent, onChange }: SidebarTabsProps) {
           <button
             key={tab.key}
             onClick={() => onChange(tab.key)}
+            title={tab.iconOnly ? t(tab.labelKey) : undefined}
+            aria-label={tab.iconOnly ? t(tab.labelKey) : undefined}
+            aria-pressed={active}
             style={{
-              flex: 1,
+              flex: tab.iconOnly ? '0 0 40px' : '1 1 auto',
+              minWidth: 0,
+              overflow: 'hidden',
+              whiteSpace: 'nowrap',
               height: 36,
-              padding: '0 10px',
+              padding: tab.iconOnly ? 0 : '0 8px',
               border: 'none',
               cursor: 'pointer',
               background: active ? 'var(--cth-cream-100)' : 'transparent',
@@ -56,7 +65,7 @@ export function SidebarTabs({ current, accent, onChange }: SidebarTabsProps) {
               gap: 6
             }}
           >
-            <Icon name={tab.icon} /> {t(tab.labelKey).toUpperCase()}
+            <Icon name={tab.icon} />{!tab.iconOnly && <> {t(tab.labelKey).toUpperCase()}</>}
           </button>
         );
       })}

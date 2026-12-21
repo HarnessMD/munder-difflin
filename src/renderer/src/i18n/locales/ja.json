@@ -161,6 +161,7 @@
     "restoreAll": "すべて復元（{{count}}）"
   },
   "sidebar": {
+    "chat": "チャット",
     "terminal": "ターミナル",
     "history": "履歴",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "IDE を開きます：選択したエージェントのワークスペースのファイルを閲覧・編集し、未コミットの変更を差分で確認できます。",
     "ide": "IDE",
     "tabs": {
+      "chat": "チャット",
       "terminal": "ターミナル",
       "floor": "モニター",
       "tasks": "タスク",
@@ -1193,7 +1195,8 @@
     "readFailed": "履歴を読み取れませんでした。まもなく再試行します。"
   },
   "where": {
-    "history": "履歴"
+    "history": "履歴",
+    "chat": "チャット"
   },
   "setupPanel": {
     "versionNotice": "インストール済み：{{installed}}。このアプリは {{pinned}} でテストされています。何も変更していません。",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "トークンの計測がオフになっているため停止しました。~/.claude/settings.json の env ブロックと、起動するコマンドから CLAUDE_CODE_ENABLE_TELEMETRY と OTEL_ の設定をすべて削除してから、もう一度起動してください。組織が Claude Code の設定を管理している場合は、管理者に確認してください。",
     "engineNotCounted": "無料プランでは、このエンジンはまだ起動できません。アプリがトークンを計測できないためです。Claude、Codex、Antigravity、Grok、Qwen、Crush は使えます。Pro または Max ではすべてのエンジンが使えます。"
+  },
+  "chat": {
+    "empty": "まだメッセージはありません。下から{{name}}に話しかけてみましょう。",
+    "unsupported": "このエージェントの会話はまだチャットで読めません。ターミナルタブから話しかけてください。",
+    "readFailed": "会話を読み込めませんでした。再試行しています…",
+    "loadEarlier": "以前のメッセージを表示",
+    "start": "会話の始まり",
+    "jump": "最新へ移動",
+    "thinking": "考え中",
+    "working": "作業中",
+    "compacting": "記憶を整理中",
+    "blocked": "{{name}}があなたの返事を待っています",
+    "blockedHint": "ターミナルタブを開いて返信してください。",
+    "openTerminal": "ターミナルを開く",
+    "workedFor": "作業時間 {{time}}",
+    "steps": "ステップ: {{count}}",
+    "earlierSteps": "以前のステップ: {{count}}",
+    "mailFrom": "{{from}}からのメッセージ",
+    "auto": "自動更新",
+    "briefed": "セッションを開始しました",
+    "openFile": "開く",
+    "showInFolder": "フォルダーで表示",
+    "openFailed": "そのファイルを開けませんでした。",
+    "imageAlt": "画像: {{name}}",
+    "close": "閉じる",
+    "sending": "送信中…",
+    "showMore": "もっと見る",
+    "showLess": "閉じる",
+    "step": {
+      "thought": "考えた",
+      "read": "ファイルを読んだ",
+      "edit": "ファイルを編集した",
+      "write": "ファイルを書いた",
+      "command": "コマンドを実行した",
+      "search": "ファイルを検索した",
+      "web": "ウェブで調べた",
+      "helper": "ヘルパーに依頼した",
+      "todo": "やることリストを更新した",
+      "message": "メッセージを送った",
+      "wait": "待機しました",
+      "tool": "ツールを使った"
+    }
   }
 }

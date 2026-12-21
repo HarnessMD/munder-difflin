@@ -161,6 +161,7 @@
     "restoreAll": "tümünü geri yükle ({{count}})"
   },
   "sidebar": {
+    "chat": "sohbet",
     "terminal": "terminal",
     "history": "geçmiş",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "IDE'yi açın: seçili ajanın çalışma alanındaki dosyalara göz atın ve onları düzenleyin, commit edilmemiş değişiklikleri fark olarak görün.",
     "ide": "IDE",
     "tabs": {
+      "chat": "sohbet",
       "terminal": "terminal",
       "floor": "izleme",
       "tasks": "görevler",
@@ -1193,7 +1195,8 @@
     "readFailed": "Geçmiş okunamadı. Uygulama birazdan yeniden dener."
   },
   "where": {
-    "history": "Geçmiş"
+    "history": "Geçmiş",
+    "chat": "Sohbet"
   },
   "setupPanel": {
     "versionNotice": "Yüklü sürüm: {{installed}}. Bu uygulama {{pinned}} sürümüyle test edildi. Hiçbir şey değiştirilmedi.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "Token sayımı kapalı olduğu için durduruldu. ~/.claude/settings.json dosyasındaki env bloğundan ve onu başlatan komuttan CLAUDE_CODE_ENABLE_TELEMETRY ve tüm OTEL_ ayarlarını kaldır, sonra yeniden başlat. Claude Code ayarlarını kuruluşun yönetiyorsa yöneticine sor.",
     "engineNotCounted": "Ücretsiz planda bu motor henüz başlayamaz, çünkü uygulama tokenlarını sayamıyor. Claude, Codex, Antigravity, Grok, Qwen ve Crush çalışır; Pro veya Max tüm motorların kilidini açar."
+  },
+  "chat": {
+    "empty": "Henüz mesaj yok. Aşağıdan {{name}} ile konuşmaya başla.",
+    "unsupported": "Sohbet bu ajanın konuşmasını henüz okuyamıyor. Onunla konuşmak için Terminal sekmesini kullan.",
+    "readFailed": "Konuşma okunamadı. Yeniden deneniyor…",
+    "loadEarlier": "Önceki mesajları göster",
+    "start": "Konuşmanın başı",
+    "jump": "En yeniye git",
+    "thinking": "Düşünüyor",
+    "working": "Çalışıyor",
+    "compacting": "Belleğini düzenliyor",
+    "blocked": "{{name}} yanıtını bekliyor",
+    "blockedHint": "Yanıtlamak için Terminal sekmesini aç.",
+    "openTerminal": "Terminali aç",
+    "workedFor": "{{time}} çalıştı",
+    "steps": "Adımlar: {{count}}",
+    "earlierSteps": "Önceki adımlar: {{count}}",
+    "mailFrom": "{{from}} tarafından mesaj",
+    "auto": "Otomatik güncelleme",
+    "briefed": "Oturum başladı",
+    "openFile": "Aç",
+    "showInFolder": "Klasörde göster",
+    "openFailed": "Bu dosya açılamadı.",
+    "imageAlt": "Görsel: {{name}}",
+    "close": "Kapat",
+    "sending": "Gönderiliyor…",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster",
+    "step": {
+      "thought": "Düşündü",
+      "read": "Bir dosya okudu",
+      "edit": "Bir dosyayı düzenledi",
+      "write": "Bir dosya yazdı",
+      "command": "Bir komut çalıştırdı",
+      "search": "Dosyalarda aradı",
+      "web": "Web’de aradı",
+      "helper": "Bir yardımcıya sordu",
+      "todo": "Yapılacaklar listesini güncelledi",
+      "message": "Bir mesaj gönderdi",
+      "wait": "Bekledi",
+      "tool": "Bir araç kullandı"
+    }
   }
 }

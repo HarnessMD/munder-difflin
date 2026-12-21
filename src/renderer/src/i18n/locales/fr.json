@@ -161,6 +161,7 @@
     "restoreAll": "tout restaurer ({{count}})"
   },
   "sidebar": {
+    "chat": "chat",
     "terminal": "terminal",
     "history": "historique",
     "git": "git",
@@ -753,6 +754,7 @@
     "ideTitle": "Ouvrir l'IDE : parcourir et modifier les fichiers de l'espace de travail de l'agent sélectionné, et voir les modifications non commitées sous forme de diff.",
     "ide": "IDE",
     "tabs": {
+      "chat": "chat",
       "terminal": "terminal",
       "floor": "supervision",
       "tasks": "tâches",
@@ -1193,7 +1195,8 @@
     "readFailed": "Impossible de lire l'historique. L'app réessaie dans un instant."
   },
   "where": {
-    "history": "Historique"
+    "history": "Historique",
+    "chat": "Chat"
   },
   "setupPanel": {
     "versionNotice": "Version installée : {{installed}}. Cette app est testée avec {{pinned}}. Rien n'a été modifié.",
@@ -2437,5 +2440,47 @@
   "usageNotice": {
     "telemetryOff": "Il a été arrêté car son comptage de tokens est désactivé. Retire CLAUDE_CODE_ENABLE_TELEMETRY et tout réglage OTEL_ du bloc env de ~/.claude/settings.json et de la commande qui le lance, puis relance-le. Si ton organisation gère tes réglages Claude Code, demande à ton administrateur.",
     "engineNotCounted": "Avec l'offre gratuite, ce moteur ne peut pas encore démarrer, car l'app ne peut pas compter ses tokens. Claude, Codex, Antigravity, Grok, Qwen et Crush fonctionnent, et Pro ou Max débloque tous les moteurs."
+  },
+  "chat": {
+    "empty": "Pas encore de messages. Dites bonjour à {{name}} ci-dessous.",
+    "unsupported": "Le chat ne peut pas encore lire la conversation de cet agent. Utilisez l’onglet Terminal pour lui parler.",
+    "readFailed": "La conversation n’a pas pu être lue. Nouvel essai…",
+    "loadEarlier": "Afficher les messages précédents",
+    "start": "Début de la conversation",
+    "jump": "Aller au plus récent",
+    "thinking": "Réfléchit",
+    "working": "Travaille",
+    "compacting": "Range sa mémoire",
+    "blocked": "{{name}} attend votre réponse",
+    "blockedHint": "Ouvrez l’onglet Terminal pour répondre.",
+    "openTerminal": "Ouvrir le Terminal",
+    "workedFor": "A travaillé {{time}}",
+    "steps": "Étapes : {{count}}",
+    "earlierSteps": "Étapes précédentes : {{count}}",
+    "mailFrom": "Message de {{from}}",
+    "auto": "Mise à jour automatique",
+    "briefed": "Session démarrée",
+    "openFile": "Ouvrir",
+    "showInFolder": "Afficher dans le dossier",
+    "openFailed": "Ce fichier n’a pas pu être ouvert.",
+    "imageAlt": "Image : {{name}}",
+    "close": "Fermer",
+    "sending": "Envoi…",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins",
+    "step": {
+      "thought": "A réfléchi",
+      "read": "A lu un fichier",
+      "edit": "A modifié un fichier",
+      "write": "A écrit un fichier",
+      "command": "A lancé une commande",
+      "search": "A cherché dans les fichiers",
+      "web": "A cherché sur le web",
+      "helper": "A demandé à un assistant",
+      "todo": "A mis à jour sa liste de tâches",
+      "message": "A envoyé un message",
+      "wait": "A attendu",
+      "tool": "A utilisé un outil"
+    }
   }
 }

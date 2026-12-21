@@ -993,6 +993,11 @@ const api = {
    *  agent output. */
   revealPath: (p: string): Promise<{ ok: boolean; error?: string }> =>
     ipcRenderer.invoke('fs:revealPath', p),
+  /** Open a document in the person's normal app. Main opens only passive
+   *  types (a PDF, a picture, a Word file) and refuses the rest, which a
+   *  caller then reveals in its folder instead. */
+  openDocument: (p: string): Promise<{ ok: boolean; error?: string }> =>
+    ipcRenderer.invoke('fs:openDocument', p),
 
   /** Repo-wide text search (0.4.9 phase 9). Root-confined and bounded four
    *  ways in main; `truncated` says the answer is partial rather than letting

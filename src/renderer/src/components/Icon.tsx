@@ -7,7 +7,7 @@ export type IconName =
   | 'gear' | 'plus' | 'x' | 'check' | 'arrow-right' | 'pause' | 'play'
   | 'bell' | 'folder' | 'terminal' | 'code' | 'web' | 'mcp' | 'sparkle'
   | 'expand' | 'minimize' | 'clock' | 'mic' | 'ledger' | 'info' | 'sidebar'
-  | 'image' | 'edit' | 'git';
+  | 'image' | 'edit' | 'git' | 'chat';
 
 interface IconDef {
   ink: string;     // primary color path d
@@ -17,6 +17,11 @@ interface IconDef {
 
 const paths: Record<IconName, IconDef> = {
   // 16x16 each, designed on pixel grid
+  // A speech bubble with its tail at the lower left; the inside is cut out.
+  chat: {
+    accentColor: 'var(--cth-sky)',
+    ink:   'M2 2h12v9H8v1H7v1H6v1H4v-3H2zM4 4h8v5H4z'
+  },
   // Cog with four teeth (N/S/E/W) + a square hub hole. The hole is a second
   // subpath cut out via fill-rule: evenodd (set on the <path> below).
   gear: {

@@ -13,6 +13,7 @@
  * Ported from Prozzta/guppyos 02d0d50b (MIT): src/main/historyNormalize.ts.
  */
 import {
+  HISTORY_CHAT_TEXT_MAX,
   HISTORY_TEXT_MAX,
   HISTORY_TOOL_MAX,
   type HistoryItem,
@@ -46,16 +47,56 @@ export function oneLine(s: string, max = HISTORY_TOOL_MAX): { text: string; trun
   return { text: t.slice(0, max - 1).trimEnd() + '…', truncated: true };
 }
 
+/** How a record is read. `chat` is the Chat tab's fuller feed (shared/history.ts). */
+export interface NormalizeOptions { chat?: boolean }
+
 class Out {
   readonly items: HistoryItem[] = [];
-  constructor(private readonly offset: number, private readonly at: number | null) {}
-  push(kind: HistoryItemKind, raw: string, tool = false): void {
-    const { text, truncated } = tool ? oneLine(raw) : capText(raw);
+  constructor(private readonly offset: number, private readonly at: number | null, readonly chat = false) {}
+  push(kind: HistoryItemKind, raw: string, tool = false, extra?: { tool?: string; path?: string }): void {
+    const { text, truncated } = tool ? oneLine(raw) : capText(raw, this.chat ? HISTORY_CHAT_TEXT_MAX : HISTORY_TEXT_MAX);
     if (!text) return;
     const item: HistoryItem = { id: `${this.offset}.${this.items.length}`, kind, at: this.at, text, offset: this.offset };
     if (truncated) item.truncated = true;
+    if (this.chat && tool && extra?.tool) item.tool = extra.tool.slice(0, 120);
+    if (this.chat && tool && extra?.path) item.path = extra.path.slice(0, 1024);
     this.items.push(item);
   }
+  /** A step of thinking, for the Chat tab only. Kept even with no text: most
+   *  engines save that the agent thought and not what, and the chat still
+   *  shows the step. */
+  thinking(raw: string): void {
+    if (!this.chat) return;
+    const { text, truncated } = capText(raw, HISTORY_TEXT_MAX);
+    const item: HistoryItem = { id: `${this.offset}.${this.items.length}`, kind: 'thinking', at: this.at, text, offset: this.offset };
+    if (truncated) item.truncated = true;
+    this.items.push(item);
+  }
+}
+
+/** The file a tool call wrote or changed, when its arguments name one. */
+const FILE_ARGS = ['file_path', 'filePath', 'TargetFile', 'AbsolutePath', 'notebook_path', 'path'];
+const FILE_TOOLS = /^(?:write|edit|multiedit|notebookedit|create_file|write_file|write_to_file|replace_file_content|str_replace_editor|apply_patch)$/i;
+function fileOf(name: string, args: unknown): string | undefined {
+  if (!FILE_TOOLS.test(name)) return undefined;
+  let a: unknown = args;
+  if (typeof a === 'string') { try { a = JSON.parse(a); } catch { return undefined; } }
+  if (!isRec(a)) return undefined;
+  for (const k of FILE_ARGS) {
+    let v = a[k];
+    if (typeof v === 'string' && v.length > 1 && v.startsWith('"') && v.endsWith('"')) {
+      try { const p = JSON.parse(v); if (typeof p === 'string') v = p; } catch { /* keep as is */ }
+    }
+    if (typeof v === 'string' && v) return v;
+  }
+  return undefined;
+}
+
+/** Text out of a thinking record, whichever of an engine's shapes it has. */
+function thoughtText(v: unknown): string {
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? x : isRec(x) ? str(x.text) : '')).filter(Boolean).join('\n\n');
+  return '';
 }
 
 /** Argument keys that name what a tool call is ABOUT, most telling first. */
@@ -100,9 +141,9 @@ function stripClaudeInjected(s: string): string {
   return s.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim();
 }
 
-export function normalizeClaude(rec: unknown, offset: number): HistoryItem[] {
+export function normalizeClaude(rec: unknown, offset: number, opts: NormalizeOptions = {}): HistoryItem[] {
   if (!isRec(rec)) return [];
-  const out = new Out(offset, toMs(rec.timestamp));
+  const out = new Out(offset, toMs(rec.timestamp), opts.chat === true);
   const type = rec.type;
   if (type === 'system') {
     if (rec.subtype === 'compact_boundary') out.push('system', 'Conversation compacted');
@@ -138,8 +179,13 @@ export function normalizeClaude(rec: unknown, offset: number): HistoryItem[] {
   for (const b of content) {
     if (!isRec(b)) continue;
     if (b.type === 'text') out.push('assistant', str(b.text));
-    else if (b.type === 'tool_use') out.push('tool', toolSummary(str(b.name) || 'tool', b.input), true);
-    // thinking / redacted_thinking: never shown.
+    else if (b.type === 'tool_use') {
+      const name = str(b.name) || 'tool';
+      out.push('tool', toolSummary(name, b.input), true, { tool: name, path: fileOf(name, b.input) });
+    }
+    // thinking / redacted_thinking: the Chat tab's feed only.
+    else if (b.type === 'thinking') out.thinking(str(b.thinking));
+    else if (b.type === 'redacted_thinking') out.thinking('');
   }
   return out.items;
 }
@@ -152,11 +198,11 @@ function joinContent(content: unknown): string {
   return content.map((c) => (isRec(c) ? str(c.text) : '')).filter(Boolean).join('\n');
 }
 
-export function normalizeCodex(rec: unknown, offset: number): HistoryItem[] {
+export function normalizeCodex(rec: unknown, offset: number, opts: NormalizeOptions = {}): HistoryItem[] {
   if (!isRec(rec)) return [];
   const p = isRec(rec.payload) ? rec.payload : null;
   if (!p) return [];
-  const out = new Out(offset, toMs(rec.timestamp));
+  const out = new Out(offset, toMs(rec.timestamp), opts.chat === true);
   if (rec.type === 'event_msg') {
     if (p.type === 'item_completed' && isRec(p.item)) {
       const it = p.item;
@@ -170,26 +216,30 @@ export function normalizeCodex(rec: unknown, offset: number): HistoryItem[] {
           const argv = Array.isArray(it.command) ? it.command.filter((x): x is string => typeof x === 'string') : [];
           const cmd = parsed || argv[argv.length - 1] || str(it.command);
           const code = typeof it.exit_code === 'number' && it.exit_code !== 0 ? ` (exit ${it.exit_code})` : '';
-          out.push('tool', `shell: ${cmd}${code}`, true);
+          out.push('tool', `shell: ${cmd}${code}`, true, { tool: 'shell' });
           break;
         }
         case 'FileChange': {
           const files = isRec(it.changes) ? Object.keys(it.changes) : [];
-          out.push('tool', `edit: ${files.join(', ') || '(files)'}`, true);
+          if (out.chat && files.length > 1) {
+            // One step per file, so each can be opened from the chat.
+            for (const f of files.slice(0, 20)) out.push('tool', `edit: ${f}`, true, { tool: 'edit', path: f });
+          } else out.push('tool', `edit: ${files.join(', ') || '(files)'}`, true, { tool: 'edit', path: files[0] });
           break;
         }
         case 'McpToolCall': {
           const name = [str(it.server), str(it.tool)].filter(Boolean).join('.') || 'mcp';
-          out.push('tool', toolSummary(name, it.arguments), true);
+          out.push('tool', toolSummary(name, it.arguments), true, { tool: name });
           break;
         }
         case 'Extension': {
-          if (it.kind === 'web.search') out.push('tool', `web search: ${str(it.query)}`, true);
-          else out.push('tool', str(it.kind) || 'extension', true);
+          if (it.kind === 'web.search') out.push('tool', `web search: ${str(it.query)}`, true, { tool: 'web search' });
+          else out.push('tool', str(it.kind) || 'extension', true, { tool: str(it.kind) || 'extension' });
           break;
         }
         case 'ContextCompaction': out.push('system', 'Context compacted'); break;
-        // Reasoning, and anything unknown: not shown.
+        // Reasoning: the Chat tab's feed only. Anything unknown: not shown.
+        case 'Reasoning': out.thinking(thoughtText(it.summary_text) || thoughtText(it.raw_content)); break;
       }
       return out.items;
     }
@@ -201,11 +251,14 @@ export function normalizeCodex(rec: unknown, offset: number): HistoryItem[] {
   if (rec.type === 'response_item') {
     // `message` items duplicate item_completed and carry injected developer/environment
     // context, so they are skipped. Legacy tool calls are kept as one line.
-    if (p.type === 'function_call') out.push('tool', toolSummary(str(p.name) || 'tool', p.arguments), true);
+    if (p.type === 'function_call') {
+      const name = str(p.name) || 'tool';
+      out.push('tool', toolSummary(name, p.arguments), true, { tool: name, path: fileOf(name, p.arguments) });
+    }
     else if (p.type === 'local_shell_call') {
       const action = isRec(p.action) ? p.action : {};
       const argv = Array.isArray(action.command) ? action.command.filter((x): x is string => typeof x === 'string') : [];
-      out.push('tool', `shell: ${argv.join(' ')}`, true);
+      out.push('tool', `shell: ${argv.join(' ')}`, true, { tool: 'shell' });
     }
     return out.items;
   }
@@ -222,9 +275,9 @@ function agyUserText(s: string): string {
     .replace(/<USER_SETTINGS_CHANGE>[\s\S]*?<\/USER_SETTINGS_CHANGE>/g, '');
 }
 
-export function normalizeAgy(rec: unknown, offset: number): HistoryItem[] {
+export function normalizeAgy(rec: unknown, offset: number, opts: NormalizeOptions = {}): HistoryItem[] {
   if (!isRec(rec)) return [];
-  const out = new Out(offset, toMs(rec.created_at));
+  const out = new Out(offset, toMs(rec.created_at), opts.chat === true);
   switch (rec.type) {
     case 'USER_INPUT': out.push('user', agyUserText(str(rec.content))); break;
     case 'PLANNER_RESPONSE': {
@@ -232,7 +285,8 @@ export function normalizeAgy(rec: unknown, offset: number): HistoryItem[] {
       if (Array.isArray(rec.tool_calls)) {
         for (const tc of rec.tool_calls) {
           if (!isRec(tc)) continue;
-          out.push('tool', toolSummary(str(tc.name) || 'tool', tc.args), true);
+          const name = str(tc.name) || 'tool';
+          out.push('tool', toolSummary(name, tc.args), true, { tool: name, path: fileOf(name, tc.args) });
         }
       }
       break;
@@ -243,16 +297,16 @@ export function normalizeAgy(rec: unknown, offset: number): HistoryItem[] {
   return out.items;
 }
 
-const BY_PROVIDER: Record<HistoryProvider, (rec: unknown, offset: number) => HistoryItem[]> = {
+const BY_PROVIDER: Record<HistoryProvider, (rec: unknown, offset: number, opts?: NormalizeOptions) => HistoryItem[]> = {
   claude: normalizeClaude,
   codex: normalizeCodex,
   antigravity: normalizeAgy
 };
 
 /** Parse and normalise one transcript line. A malformed line yields nothing. */
-export function normalizeLine(provider: HistoryProvider, line: string, offset: number): HistoryItem[] {
+export function normalizeLine(provider: HistoryProvider, line: string, offset: number, opts: NormalizeOptions = {}): HistoryItem[] {
   if (!line) return [];
   let rec: unknown;
   try { rec = JSON.parse(line); } catch { return []; }
-  return BY_PROVIDER[provider](rec, offset);
+  return BY_PROVIDER[provider](rec, offset, opts);
 }

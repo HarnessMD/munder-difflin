@@ -34,6 +34,7 @@ import { createContextTriggerTimer } from '../core/contextTriggerTimer';
 import { applyGraphicsModeAtStartup, appliedGraphicsMode, graphicsStatus, logGraphicsWhenKnown, watchGpuReports } from './graphics';
 import { codexFolderListing, codexFoldersNeedingOk, codexLayerLoads, codexLayers, setsProjectRootMarkers } from './codexLayers';
 import { HistoryService } from './historyService';
+import { openableDocument } from './openDocument';
 import { sessionTurnRead } from './sessionTurn';
 import { installSkill, listLocalSkills, loadCatalog, uninstallSkill, type LocalSkill } from './skills';
 import type { CodexHeldState, CodexWaitingFolder } from '../shared/codexFolders';
@@ -5516,6 +5517,20 @@ ipcMain.handle('fs:revealPath', async (_evt, p: unknown) => {
   try {
     shell.showItemInFolder(st.path);
     return { ok: true };
+  } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) }; }
+});
+
+/** Open a document in the person's normal app: the chat's one-click file
+ *  chips, and the only `shell.openPath` of a file in this app. The note above
+ *  is why it must not be widened; main/openDocument.ts is the gate (a passive
+ *  type only, judged by its real path, on this computer). Anything it refuses
+ *  the chat reveals in its folder instead. */
+ipcMain.handle('fs:openDocument', async (_evt, p: unknown) => {
+  const verdict = await openableDocument(p);
+  if (!verdict.ok) return verdict;
+  try {
+    const failed = await shell.openPath(verdict.path);
+    return failed ? { ok: false, error: failed } : { ok: true };
   } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) }; }
 });
 
