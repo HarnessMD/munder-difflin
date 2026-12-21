@@ -128,14 +128,16 @@ async function syncMemory(cfg, memoryFile, agentId) {
     }],
     async: false
   });
-  await waitForConsolidation(cfg, id);
+  if (!(await waitForConsolidation(cfg, id))) {
+    console.error('warning: Hindsight had not finished consolidating after 120 s; an answer may still reflect older text');
+  }
   return 'synced';
 }
 
 /** Ask the bank a question, answered from what memory.md holds now. */
 async function ask(cfg, question) {
   const out = await call(cfg, 'POST', '/reflect', { query: question, budget: 'low' });
-  return out.text;
+  return out.text || '(Hindsight returned no answer)';
 }
 
 /** Raw facts matching a query (no model answer), for debugging a sync. */
@@ -148,9 +150,10 @@ async function main(argv) {
   const [cmd, ...rest] = argv;
   const cfg = config();
   if (cmd === 'sync') {
-    const file = rest.find((a) => !a.startsWith('--'));
-    if (!file) throw new Error('usage: sync <memory.md> [--agent <id>]');
     const i = rest.indexOf('--agent');
+    const file = rest.find((a, n) => !a.startsWith('--') && n !== i + 1);
+    if (!file) throw new Error('usage: sync <memory.md> [--agent <id>]');
+    if (i >= 0 && !rest[i + 1]) throw new Error('--agent needs an id');
     const agent = i >= 0 ? rest[i + 1] : path.basename(path.dirname(path.resolve(file)));
     console.log(await syncMemory(cfg, file, agent));
   } else if (cmd === 'ask') {

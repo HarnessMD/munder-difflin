@@ -4,7 +4,10 @@
 a second semantic memory. It is off by default, it needs no change to the
 harness, and nothing happens for anyone who does not set it up.
 
-`memory.md` stays the source of truth. Hindsight only reads it.
+`memory.md` stays the source of truth. Hindsight only reads it. With the default
+Hindsight Cloud URL the whole file is uploaded to that service, so keep secrets
+out of `memory.md`; point `HINDSIGHT_API_URL` at a self-hosted server to keep
+the text on your machine. The `export` lines below are for a POSIX shell.
 
 ## How it works
 
@@ -60,11 +63,12 @@ session:
   agent's `memory.md`. The hive protocol has the agent read that section, and an
   agent picks up an edit there without a restart. A line added to `identity.md`
   is only seen by an agent that starts afterwards.
-- Use absolute paths. Agents run from the hive folder, not from your checkout:
+- Use absolute paths, in quotes if they contain spaces. Agents run from the hive
+  folder, not from your checkout:
 
   ```
-  - Before you answer ANY question about how the team works or what it has decided (deploy days, conventions, owners), run `node /path/to/munder-difflin/tools/hindsight-memory.cjs ask "<the question>"` first and answer from its output. Do this even when memory.md seems to answer it.
-  - After you write notes to memory.md, run `node /path/to/munder-difflin/tools/hindsight-memory.cjs sync /path/to/hive/agents/<id>/memory.md`.
+  - Before you answer ANY question about how the team works or what it has decided (deploy days, conventions, owners), run `node "/path/to/munder-difflin/tools/hindsight-memory.cjs" ask "<the question>"` first and answer from its output. Do this even when memory.md seems to answer it.
+  - After you write notes to memory.md, run `node "/path/to/munder-difflin/tools/hindsight-memory.cjs" sync "/path/to/hive/agents/<id>/memory.md"`.
   ```
 
 - Start the app from a shell that has `HINDSIGHT_API_KEY` (and `HINDSIGHT_BANK`)
