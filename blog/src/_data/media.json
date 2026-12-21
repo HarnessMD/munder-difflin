@@ -8631,5 +8631,49 @@
     },
     "inline": {},
     "youtube": []
+  },
+  "what-is-gpt-ada": {
+    "inline": {},
+    "title": "What Is GPT-Ada? OpenAI's Invite Only Model, Explained (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-gpt-ada/hero.png",
+      "alt": "Title card on white. A yellow Concepts tag, What is GPT-Ada? in large ink type, OpenAI, 21 Dec 2026, and a chip outline with a lilac core labelled Ada.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-gpt-ada/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-openai-voyager": {
+    "inline": {},
+    "title": "What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-openai-voyager/hero.png",
+      "alt": "Title card on white. A yellow Explainer tag, What is OpenAI Voyager? in large ink type, Invite only. First model: GPT-Ada, and a blue sailboat with a yellow flag.",
+      "prompt": "Title card: the hero scene in assets/media/what-is-openai-voyager/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "how-to-get-gpt-ada-access": {
+    "inline": {},
+    "title": "How to Get GPT-Ada Access: Voyager Form, Foundry and Price",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/how-to-get-gpt-ada-access/hero.png",
+      "alt": "Title card on white. A yellow Guide tag, How to get GPT-Ada access in large ink type, Invite only on 21 Dec 2026, and a large yellow key.",
+      "prompt": "Title card: the hero scene in assets/media/how-to-get-gpt-ada-access/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gpt-ada-vs-gpt-6-3-astra": {
+    "inline": {},
+    "title": "GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gpt-ada-vs-gpt-6-3-astra/hero.png",
+      "alt": "Title card on white. A yellow Comparison tag, GPT-Ada vs GPT-6.3 Astra in large ink type, Checked 21 Dec 2026, and two bars: a tall yellow bar labelled 5.0x for GPT-Ada and a short blue bar labelled 2.1x for Astra.",
+      "prompt": "Title card: the hero scene in assets/media/gpt-ada-vs-gpt-6-3-astra/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
