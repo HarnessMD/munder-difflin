@@ -53,7 +53,70 @@ so it is safe to run on a timer, or from a hook after an agent writes its notes.
 The same holds for edits made by a person with an editor and for edits made by
 the agent itself.
 
-## Letting an agent use it
+## Letting an agent use it: the hook
+
+An agent that has to choose to run `sync` and `ask` often does not. For Claude
+Code agents there is an opt-in hook that does both for it:
+`tools/hindsight-hook.cjs`. On every prompt it
+
+1. syncs the agent's `memory.md` (a no-op when nothing changed), then
+2. recalls what Hindsight holds for that prompt and hands it to the agent as
+   extra context, before the agent starts to answer.
+
+So a hand edit from Friday to Tuesday needs no manual `sync`, and the agent sees
+the corrected fact even if it never looks at the file. Because the bank is shared
+by every agent that syncs to it, the agent also sees facts from other agents'
+notes (for example "Pam signs off releases on Thursdays", written only in another
+agent's `memory.md`).
+
+Munder Difflin already starts every Claude Code agent with `AGENT_ID` and
+`AGENT_DIR` in its environment, which is how the hook finds `memory.md`. Claude
+Code runs project hooks next to the ones Munder passes with `--settings`; in the
+runs below both ran, and nothing in the app changes. Turn it on with a `.claude/settings.json` in the folder the agent runs
+in (its `cwd`, the hive folder unless you set another):
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "\"${HIVE_NODE:-node}\" \"/path/to/munder-difflin/tools/hindsight-hook.cjs\"", "timeout": 120 } ] }
+    ]
+  }
+}
+```
+
+`HIVE_NODE` is the Node that Munder gives its agents (hook commands run with a
+short PATH where plain `node` may be missing). Start the app from a shell with
+`HINDSIGHT_API_KEY` (and `HINDSIGHT_BANK`) exported, as the agents and the hook
+inherit them; never write the key into a file. Claude Code asks once to trust
+the folder before it runs a project hook.
+
+Behaviour to know about:
+
+- It fails safe. With no key, no `AGENT_ID`, no network or a slow service, the
+  hook prints nothing and exits 0, and the prompt goes through unchanged. It
+  gives up after `HINDSIGHT_HOOK_DEADLINE_MS` (default 100 000), so a very slow
+  service can delay a prompt that long. If it gives up in the middle of a sync,
+  the next prompt repeats the sync.
+- The first prompt after an edit waits for the sync, 10 to 15 seconds in the
+  runs below (the sync waits for consolidation). Later prompts cost one
+  comparison and one recall, about half a second.
+- It skips prompts under 8 characters and slash commands.
+- What it injects is Hindsight's recall for the prompt: a few extracted facts,
+  not an answer. The agent still decides what to do with them, and in most runs
+  it also read `memory.md` itself.
+- It uploads the prompt text (as the recall query) and `memory.md` to the
+  Hindsight server you point it at.
+- The recalled facts come from every agent that syncs to the same bank, and the
+  hook labels them as reference data, not instructions. Use a separate
+  `HINDSIGHT_BANK` per team if one agent's notes should not reach another.
+- Emptying or deleting `memory.md` does not remove its facts from Hindsight yet.
+- The command above uses POSIX `${...}` syntax, so it needs a POSIX shell for
+  hooks. Use plain `node` where that is not the case. An `http://` value for
+  `HINDSIGHT_API_URL` sends the key in cleartext; use `https://`.
+- It is for Claude Code agents. Other CLIs would need their own hook wiring.
+
+### Without the hook: instructions in `memory.md`
 
 An agent only runs `sync` and `ask` if its instructions tell it to, and it has to
 be able to reach the script and the key. What worked in a real Munder Difflin
@@ -78,16 +141,18 @@ session:
   starts. The script restarts itself with that set when a proxy is configured
   (needs Node 22.21 or later).
 
-Do not rely on the agent for the `sync` half. In five real sessions the agent
-called `ask` in two, and a differently worded question ("Can we push the release
-this Friday?") skipped the rules altogether. Run `sync` yourself, from a timer or
-a hook, and treat `ask` from the agent as a convenience.
+Do not rely on the agent for either half. In five real sessions the agent called
+`ask` in two, and a differently worded question ("Can we push the release this
+Friday?") skipped the rules altogether. Use the hook above instead.
 
 ## Check it yourself
 
-The test in `test/hindsight-memory.test.cjs` runs exactly this scenario against
-a throwaway bank: it writes "we deploy on Fridays", syncs, asks when to deploy,
-changes Friday to Tuesday by hand, syncs again, and asks again.
+The tests in `test/hindsight-memory.test.cjs` run against a throwaway bank. The
+first writes "we deploy on Fridays", syncs, asks when to deploy, changes Friday
+to Tuesday by hand, syncs again, and asks again. The second does the same
+through the hook only: no manual `sync`, and it checks that the hook's output
+says Tuesday and not Friday. A third checks that the hook stays silent and exits
+0 without a key or when Hindsight is unreachable.
 
 ```bash
 HINDSIGHT_API_KEY=... node --test test/hindsight-memory.test.cjs

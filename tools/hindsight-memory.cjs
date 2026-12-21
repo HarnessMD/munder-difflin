@@ -72,7 +72,7 @@ async function waitForConsolidation(cfg, documentId, timeoutMs = 120_000) {
     const pending = facts.some((m) => !m.consolidated_at && !m.consolidation_failed_at);
     // The operations list, not /stats: the stats counters lag behind it.
     const ops = await call(cfg, 'GET', '/operations');
-    const busy = (ops.operations || []).some((o) => o.status === 'pending' || o.status === 'processing');
+    const busy = ((ops && ops.operations) || []).some((o) => o.status === 'pending' || o.status === 'processing');
     if (!pending && !busy) return true;
     if (Date.now() > deadline) return false;
     await new Promise((r) => setTimeout(r, 1500));
@@ -143,7 +143,7 @@ async function ask(cfg, question) {
 /** Raw facts matching a query (no model answer), for debugging a sync. */
 async function recall(cfg, query) {
   const out = await call(cfg, 'POST', '/memories/recall', { query, budget: 'low', max_tokens: 2048 });
-  return out.results.map((r) => r.text);
+  return ((out && out.results) || []).map((r) => r.text);
 }
 
 async function main(argv) {
@@ -151,7 +151,7 @@ async function main(argv) {
   const cfg = config();
   if (cmd === 'sync') {
     const i = rest.indexOf('--agent');
-    const file = rest.find((a, n) => !a.startsWith('--') && n !== i + 1);
+    const file = rest.find((a, n) => !a.startsWith('--') && (i < 0 || n !== i + 1));
     if (!file) throw new Error('usage: sync <memory.md> [--agent <id>]');
     if (i >= 0 && !rest[i + 1]) throw new Error('--agent needs an id');
     const agent = i >= 0 ? rest[i + 1] : path.basename(path.dirname(path.resolve(file)));
@@ -164,7 +164,7 @@ async function main(argv) {
   }
 }
 
-module.exports = { config, syncMemory, waitForConsolidation, ask, recall, documentId };
+module.exports = { config, syncMemory, waitForConsolidation, ask, recall, documentId, needsProxyRestart };
 
 /**
  * An agent often runs in a sandbox that only reaches the network through
