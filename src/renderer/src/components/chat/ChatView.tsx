@@ -31,7 +31,7 @@ import {
   type ChatTurn,
   type StepCategory
 } from '@shared/chatTurns';
-import { fileGuessOf, fileGuessesIn } from '@shared/chatFiles';
+import { fileGuessOf, fileGuessesIn, linkFileRef, resolveFileRef } from '@shared/chatFiles';
 import { useStore, type Agent } from '@/store/store';
 import { useRtl } from '@/i18n/useDirection';
 import { MarkdownPreview } from '@/markdown/MarkdownPreview';
@@ -317,6 +317,11 @@ const TurnView = memo(function TurnView({ turn, running, label, elapsed, agentNa
     // The step count stands for the steps: they only ever grow.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reply?.text, turn.steps.length]);
+  // A link the agent wrote to a file opens the way the file buttons do.
+  const localLink = useCallback((href: string) => {
+    const ref = linkFileRef(href);
+    return ref && resolveFileRef(cwd, ref) ? () => { void openChatRef(cwd, ref); } : null;
+  }, [cwd]);
   const hasAgent = !!reply || turn.steps.length > 0 || running;
   const clock = clockOf(reply?.at ?? turn.endedAt);
   return (
@@ -334,7 +339,7 @@ const TurnView = memo(function TurnView({ turn, running, label, elapsed, agentNa
             <div className="cth-chat-reply">
               {reply.text.length > MARKDOWN_MAX
                 ? <Clamp text={reply.text} lines={40} style={{ fontFamily: 'var(--cth-font-ui)', fontSize: 13, lineHeight: '20px', color: 'var(--cth-ink-900)' }} />
-                : <MarkdownPreview source={reply.text} variant="card" root={cwd} />}
+                : <MarkdownPreview source={reply.text} variant="card" root={cwd} localLink={localLink} />}
               {reply.truncated && <small style={muted}>{t('history.cut')}</small>}
             </div>
           )}

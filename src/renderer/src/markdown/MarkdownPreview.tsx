@@ -11,10 +11,12 @@
  *
  * Links never navigate the window: http(s)/mailto go through the main-process
  * opener; relative *.md links surface through onOpenMarkdownLink so the host
- * (IDE tab / overlay) opens them in context; everything else is inert.
+ * (IDE tab / overlay) opens them in context; a host that passes `localLink`
+ * (the chat) decides which other links are local files and how they open;
+ * everything else is inert.
  */
 import { memo, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useWorkspaceImage } from '@/hooks/useWorkspaceImage';
 import { isExternal, isRelativeMd, resolveLocalImageRel, resolveRel } from './mdLinks';
@@ -40,6 +42,12 @@ const CARD_PLUGINS = [remarkGfm, remarkSoftBreaks];
 const AUTO_DIR_PLUGINS = [rehypeAutoDir];
 const NO_PLUGINS: never[] = [];
 
+/** With `localLink` only: keep the address of a link to a local file (a drive
+ *  path or `file:`), which the default transform empties as an unknown scheme.
+ *  It is never put on the element, only handed to the host. */
+const keepLocalHref = (url: string, key: string): string =>
+  key === 'href' && /^(?:file:|[A-Za-z]:(?:[\\/]|%5C))/i.test(url) ? url : defaultUrlTransform(url);
+
 export interface MarkdownPreviewProps {
   source: string;
   /** Repo-relative path of the file being previewed (for resolving relative links). */
@@ -50,12 +58,15 @@ export interface MarkdownPreviewProps {
   root?: string;
   /** Open a sibling markdown file (repo-relative path) in the host's context. */
   onOpenMarkdownLink?: (rel: string) => void;
+  /** For a link that is neither a web link nor handled above: what a click
+   *  does when the host reads it as a local file, or null to leave it inert. */
+  localLink?: (href: string) => (() => void) | null;
   /** Page vs in-card rendering. Defaults to `document`. */
   variant?: MarkdownVariant;
 }
 
 export const MarkdownPreview = memo(function MarkdownPreview({
-  source, baseRel, root, onOpenMarkdownLink, variant = 'document'
+  source, baseRel, root, onOpenMarkdownLink, localLink, variant = 'document'
 }: MarkdownPreviewProps) {
   const card = variant === 'card';
   // Per-block direction, gated on the APP LANGUAGE rather than on the text.
@@ -72,6 +83,7 @@ export const MarkdownPreview = memo(function MarkdownPreview({
       <ReactMarkdown
         remarkPlugins={card ? CARD_PLUGINS : DOC_PLUGINS}
         rehypePlugins={rtl ? AUTO_DIR_PLUGINS : NO_PLUGINS}
+        urlTransform={localLink ? keepLocalHref : undefined}
         components={{
           a: ({ href, children }) => {
             const h = href ?? '';
@@ -84,6 +96,20 @@ export const MarkdownPreview = memo(function MarkdownPreview({
               // anything else (file:, anchors into self, unknown schemes): inert
             };
             const clickable = isExternal(h) || (isRelativeMd(h) && !!onOpenMarkdownLink);
+            const openLocal = !clickable && h && localLink ? localLink(h) : null;
+            // A local file: no address on the element, so nothing but this click can follow it.
+            if (openLocal) return (
+              <a
+                role="link"
+                tabIndex={0}
+                title={h}
+                style={{ cursor: 'pointer', textDecoration: 'underline' }}
+                onClick={(e) => { e.preventDefault(); openLocal(); }}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); openLocal(); } }}
+              >
+                {children}
+              </a>
+            );
             return (
               <a
                 href={h || undefined}

@@ -320,3 +320,25 @@ test("a path that climbs out of the workspace is not handed to the app's viewer"
   assert.equal(viewerPath('C:\\', 'C:\\a.md'), 'C:\\/a.md');
   assert.equal(viewerPath('/', '/a.md'), '/a.md');
 });
+
+/* ---- links the agent writes in its reply ----------------------------------- */
+
+test('a Markdown link to a file is read as that file; a web link or another scheme is not', () => {
+  const { linkFileRef } = loadTs('src/shared/chatFiles.ts');
+  assert.equal(linkFileRef('notes/plan.md'), 'notes/plan.md');
+  assert.equal(linkFileRef('notes/my%20plan.md'), 'notes/my plan.md');
+  // A line number or an anchor is not part of the name.
+  assert.equal(linkFileRef('src/foo.ts:42'), 'src/foo.ts');
+  assert.equal(linkFileRef('foo.ts:42:7'), 'foo.ts');
+  assert.equal(linkFileRef('foo.ts#L12-L20'), 'foo.ts');
+  assert.equal(linkFileRef('README.md#usage'), 'README.md');
+  // A drive path, as the renderer hands it over, and a file: link.
+  assert.equal(linkFileRef('C:%5CUsers%5CPublic%5Cmy%20docs%5Ca.md'), 'C:\\Users\\Public\\my docs\\a.md');
+  assert.equal(linkFileRef('C:/w/a.md'), 'C:/w/a.md');
+  assert.equal(linkFileRef('file:///C:/w/a%20b.png'), 'C:/w/a b.png');
+  for (const no of ['', '#top', 'https://x.com/a.md', 'mailto:a@b.c', 'javascript:alert(1)', 'java%73cript:alert(1)', 'vscode://file/c:/x.ts', 'data:text/html,x', 'file://server/share/a.png', 'file:///%5Cserver/share/a.png'])
+    assert.equal(linkFileRef(no), null, no);
+  // A share gets through the reader as text and is refused where it is resolved.
+  assert.equal(resolveFileRef('C:\\work', linkFileRef('//server/share/a.png')), null);
+  assert.equal(resolveFileRef('C:\\work', linkFileRef('%5C%5Cserver%5Cshare%5Ca.png')), null);
+});

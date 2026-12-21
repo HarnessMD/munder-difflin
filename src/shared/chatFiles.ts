@@ -97,6 +97,24 @@ export function fileUrlPath(url: string): string | null {
   return /^[\\/]{2}/.test(p) ? null : p;
 }
 
+/**
+ * The file a Markdown link in a reply points at, as a reference for
+ * `resolveFileRef`; null for a web link, another scheme or a bare anchor.
+ * A line number (`a.ts:12`, `a.ts#L12`) and a heading anchor are dropped.
+ */
+export function linkFileRef(href: string): string | null {
+  const raw = href.trim();
+  if (!raw || raw.startsWith('#')) return null;
+  if (/^file:/i.test(raw)) return fileUrlPath(raw.replace(/#[^\\/]*$/, ''));
+  let p = raw;
+  if (p.includes('%')) { try { p = decodeURIComponent(p); } catch { /* as written */ } }
+  if (p.includes('\0')) return null;
+  p = p.replace(/^(.*\.[A-Za-z0-9]{1,8})#[^\\/]*$/, '$1').replace(/^(.{2,}?):\d+(?::\d+)?$/, '$1');
+  // `C:\x` is a drive, not a scheme; every real scheme is refused.
+  if (!/^[A-Za-z]:[\\/]/.test(p) && /^[a-z][a-z0-9+.-]*:/i.test(p)) return null;
+  return p || null;
+}
+
 /** One way to read part of a reply as a file, and where on its line it sits. */
 export interface FileGuess {
   ref: string;
