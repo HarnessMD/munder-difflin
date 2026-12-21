@@ -163,6 +163,24 @@ async function main(argv) {
 
 module.exports = { config, syncMemory, waitForConsolidation, ask, recall, documentId };
 
+/**
+ * An agent often runs in a sandbox that only reaches the network through
+ * HTTP(S)_PROXY. curl honours those variables, Node's fetch does not unless
+ * NODE_USE_ENV_PROXY=1 is set before Node starts (Node 22.21 and later). So the
+ * command line starts itself once more with that set when a proxy is configured.
+ */
+function needsProxyRestart(env = process.env) {
+  if (env.NODE_USE_ENV_PROXY) return false;
+  return Boolean(env.HTTPS_PROXY || env.https_proxy || env.HTTP_PROXY || env.http_proxy);
+}
+
 if (require.main === module) {
+  if (needsProxyRestart()) {
+    const again = require('node:child_process').spawnSync(process.execPath, [__filename, ...process.argv.slice(2)], {
+      stdio: 'inherit',
+      env: { ...process.env, NODE_USE_ENV_PROXY: '1', NODE_NO_WARNINGS: '1' }
+    });
+    process.exit(again.status === null ? 1 : again.status);
+  }
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }

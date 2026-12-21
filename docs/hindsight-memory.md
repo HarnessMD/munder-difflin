@@ -52,9 +52,32 @@ the agent itself.
 
 ## Letting an agent use it
 
-Give the agent two lines in its instructions: run `sync` on its own `memory.md`
-after it writes notes, and run `ask` before answering a question about team
-facts. The agent never has to know where the data lives.
+An agent only runs `sync` and `ask` if its instructions tell it to, and it has to
+be able to reach the script and the key. What worked in a real Munder Difflin
+session:
+
+- Put two lines at the top of the `## 📏 Rules (never moved)` section of the
+  agent's `memory.md`. The hive protocol has the agent read that section, and an
+  agent picks up an edit there without a restart. A line added to `identity.md`
+  is only seen by an agent that starts afterwards.
+- Use absolute paths. Agents run from the hive folder, not from your checkout:
+
+  ```
+  - Before you answer ANY question about how the team works or what it has decided (deploy days, conventions, owners), run `node /path/to/munder-difflin/tools/hindsight-memory.cjs ask "<the question>"` first and answer from its output. Do this even when memory.md seems to answer it.
+  - After you write notes to memory.md, run `node /path/to/munder-difflin/tools/hindsight-memory.cjs sync /path/to/hive/agents/<id>/memory.md`.
+  ```
+
+- Start the app from a shell that has `HINDSIGHT_API_KEY` (and `HINDSIGHT_BANK`)
+  exported. Agents inherit them. Do not write the key into `memory.md`.
+- An agent's shell may reach the network only through `HTTPS_PROXY`. `curl` uses
+  it; Node's `fetch` does not, unless `NODE_USE_ENV_PROXY=1` is set before Node
+  starts. The script restarts itself with that set when a proxy is configured
+  (needs Node 22.21 or later).
+
+Do not rely on the agent for the `sync` half. In five real sessions the agent
+called `ask` in two, and a differently worded question ("Can we push the release
+this Friday?") skipped the rules altogether. Run `sync` yourself, from a timer or
+a hook, and treat `ask` from the agent as a convenience.
 
 ## Check it yourself
 
