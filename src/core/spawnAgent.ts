@@ -25,6 +25,8 @@ import { analytics } from '../main/analytics';
 import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
 import { pickResumableSession } from '../shared/resumeKey';
+import { buildByokAndOpenCodeEnv, withOpenCodeStandaloneArg } from '../shared/opencodeConfig';
+import { supportsOpenCodeStandalone } from '../main/opencodeProbe';
 import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
 import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
@@ -715,49 +717,24 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // use their own login, so they skip this. Pam guardrails #3/#4/#5.
     if (opts.hive && (provider === 'opencode' || provider === 'crush' || provider === 'pi' || provider === 'qwen')) {
       const cfg = readConfig();
-      const extra: Record<string, string> = {};
-      // 1) BYOK keys — LEAST-PRIVILEGE (Pam/Jim NIT-2): inject ONLY the key for the
-      //    spawned model's provider prefix when we can identify it; fall back to all
-      //    stored keys when the model/prefix is unknown (default model, qwen slugs,
-      //    custom). Reduces the blast radius vs handing every CLI all keys.
-      const modelIdx = (opts.args ?? []).indexOf('--model');
-      const modelSlug = modelIdx >= 0 ? (opts.args?.[modelIdx + 1] ?? '') : '';
-      const prefix = modelSlug.includes('/') ? modelSlug.split('/')[0].toLowerCase() : '';
-      const PREFIX_BACKEND: Record<string, string> = {
-        anthropic: 'anthropic', openai: 'openai', google: 'google', gemini: 'google', groq: 'groq', openrouter: 'openrouter'
-      };
-      const scoped = PREFIX_BACKEND[prefix];
-      const backends = scoped ? [scoped] : Object.keys(BACKEND_KEY_ENV);
-      for (const backend of backends) {
-        const key = integrations.getSecret(providerKeyRef(backend), { kind: 'env' });
-        if (!key) continue;
-        extra[BACKEND_KEY_ENV[backend]] = key;
-        // OpenCode/AI-SDK's Google provider reads GOOGLE_GENERATIVE_AI_API_KEY, not
-        // GEMINI_API_KEY — inject both so google/* authenticates (Jim NIT #1).
-        if (backend === 'google') extra.GOOGLE_GENERATIVE_AI_API_KEY = key;
-      }
-      // 2) Floor auto-state for pi's bundled extension auto-allow (guardrail #5): it
-      //    only auto-approves tool calls when this is '1' (i.e. floor auto mode on).
-      extra.HIVE_AUTO_APPROVE = cfg.autoMode ? '1' : '0';
-      // 3) OpenCode's auto-approve + local provider live in its single config-injection
-      //    env var, built dynamically so permission:allow is GATED on autoMode (#2).
-      if (provider === 'opencode') {
-        const oc: Record<string, unknown> = { autoupdate: false };
-        if (cfg.autoMode) oc.permission = { edit: 'allow', bash: 'allow', webfetch: 'allow' };
-        const baseUrl = cfg.providerBaseUrls?.opencode;
-        if (baseUrl) {
-          // Register the model id the user actually selects (the part after 'local/')
-          // so `--model local/<id>` resolves; default to 'local'. Without this the
-          // dropdown's `local/llama3` failed against a config that only declared model
-          // 'local' (Jim verify-opencode MUST-FIX #2).
-          const localModel = (prefix === 'local' && modelSlug.slice(6)) || 'local';
-          oc.provider = {
-            local: { npm: '@ai-sdk/openai-compatible', name: 'Local (self-hosted)', options: { baseURL: baseUrl }, models: { [localModel]: { name: localModel } } }
-          };
-        }
-        extra.OPENCODE_CONFIG_CONTENT = JSON.stringify(oc);
-      }
+      const explicitModel = opts.hive.isGod ? cfg.godModel : undefined;
+      const { args: nextArgs, env: extra, subcommand } = buildByokAndOpenCodeEnv({
+        provider,
+        args: opts.args,
+        model: explicitModel,
+        autoMode: cfg.autoMode,
+        providerBaseUrl: provider === 'opencode' ? cfg.providerBaseUrls?.opencode : undefined,
+        backendKeyEnv: BACKEND_KEY_ENV,
+        getKey: (backend) => integrations.getSecret(providerKeyRef(backend), { kind: 'env' }) ?? undefined
+      });
       opts.env = { ...(opts.env ?? {}), ...extra };
+      if (provider === 'opencode') {
+        const probeEnv = ptyManager.childEnv(opts.env);
+        const standalone = await supportsOpenCodeStandalone(resolveCliCommand(opts.command), probeEnv);
+        opts.args = withOpenCodeStandaloneArg(nextArgs, standalone, subcommand);
+      } else {
+        opts.args = nextArgs;
+      }
     }
     // Custom secrets (Settings > Keys & Secrets): every agent,
     // whatever its CLI, gets each one as the env var of its name. Read MAIN ONLY
