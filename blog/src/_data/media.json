@@ -8884,5 +8884,49 @@
       "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-in-munder-difflin/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-grok-bot-with-meta-muse": {
+    "inline": {},
+    "title": "How to Connect Grok Bot with Meta Muse",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-grok-bot-with-meta-muse/hero.png",
+      "alt": "Pixel art title card. The Munder Difflin office, a brick building with a Munder Difflin sign on the roof and three agents at desks upstairs, stands on a street. A Grok Bot screen with the Grok mark on the left and a Meta Muse screen with the Meta infinity mark on the right each plug into the office by a cable. Title: Grok Bot + Meta Muse.",
+      "prompt": "Title card: the hero scene in assets/media/connect-grok-bot-with-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-claude-duet-with-meta-muse": {
+    "inline": {},
+    "title": "How to Connect Claude Duet with Meta Muse",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-claude-duet-with-meta-muse/hero.png",
+      "alt": "Pixel art title card. The Munder Difflin office, a brick building with a Munder Difflin sign on the roof and three agents at desks upstairs, stands on a street. A Claude Duet screen with the Claude spark on the left and a Meta Muse screen with the Meta infinity mark on the right each plug into the office by a cable. Title: Claude Duet + Meta Muse.",
+      "prompt": "Title card: the hero scene in assets/media/connect-claude-duet-with-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-claude-duet-with-grok-bot": {
+    "inline": {},
+    "title": "How to Connect Claude Duet With Grok Bot",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-claude-duet-with-grok-bot/hero.png",
+      "alt": "Pixel art title card. The Munder Difflin office, a brick building with a Munder Difflin sign on the roof and three agents at desks upstairs, stands on a street. A Claude Duet screen with the Claude spark on the left and a Grok Bot screen with the Grok mark on the right each plug into the office by a cable. Title: Claude Duet + Grok Bot.",
+      "prompt": "Title card: the hero scene in assets/media/connect-claude-duet-with-grok-bot/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "connect-claude-duet-grok-bot-and-meta-muse": {
+    "inline": {},
+    "title": "How to Connect Claude Duet, Grok Bot and Meta Muse Together",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png",
+      "alt": "Pixel art title card. The Munder Difflin office, a brick building with a Munder Difflin sign on the roof and three agents at desks upstairs, stands on a street. Claude Duet, Grok Bot and Meta Muse screens, with the Claude spark, the Grok mark and the Meta infinity, each plug into the office by a cable; Grok Bot stands at the door. Title: Claude Duet + Grok Bot + Meta Muse.",
+      "prompt": "Title card: the hero scene in assets/media/connect-claude-duet-grok-bot-and-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
