@@ -24,6 +24,8 @@ faq:
 
 To connect your AI to your Munder Difflin office, add the MCP address `https://mcp.harnessmd.com/mcp` as a custom connector in Claude, ChatGPT, Grok or Gemini, and sign in with your Munder Difflin account. Your AI app can then search what your office knows and, if you allow it, hand work to your agents. Checked 1 Dec 2026.
 
+Update 22 Dec 2026: one office can take several AI apps at once. See [how to connect Grok Bot with Meta Muse](/blog/connect-grok-bot-with-meta-muse/), [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/), [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/) and [all three together](/blog/connect-claude-duet-grok-bot-and-meta-muse/).
+
 [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. MCP is an open standard that lets an AI app use outside tools and data; [what an MCP server is](/blog/what-is-an-mcp-server/) explains it. One address serves every AI app:
 
 ```text

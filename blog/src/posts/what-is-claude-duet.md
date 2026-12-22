@@ -25,6 +25,8 @@ faq:
 
 Claude Duet is Anthropic's proactive agent app for work: it briefs you each morning, works on tasks on its own cloud computer and asks before important actions. Since 10 Dec 2026 it is out of research preview, with no waitlist, on Pro, Max, Ultra and Team plans in 153 countries, but not yet in the UK, Switzerland or the EEA.
 
+Update 22 Dec 2026: to use Claude Duet with other agent apps through one office, see [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/) and [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/).
+
 Updated 15 Dec 2026: this page used to describe the research preview.
 
 Sources, all checked on 15 Dec 2026: Anthropic's [launch post](https://claude.com/resources/articles/claude-duet), its [update of 10 Dec 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted), the [product page](https://claude.com/product/claude-duet) and the help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). Duet is one agent. For a team of agents instead, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.

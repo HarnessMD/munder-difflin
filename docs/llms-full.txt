@@ -1166,7 +1166,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-570 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+574 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### concepts
 
@@ -1317,6 +1317,10 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does](https://munderdiffl.in/blog/ai-agent-use-cases-our-office/) (14 Oct 2026): We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.
 - [How to Get the Most Out of Your Claude Code Max Plan](https://munderdiffl.in/blog/claude-code-max-plan-tips/) (14 Sep 2026): Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages.
 - [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [How to Connect Claude Duet, Grok Bot and Meta Muse Together](https://munderdiffl.in/blog/connect-claude-duet-grok-bot-and-meta-muse/) (22 Dec 2026): Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.
+- [How to Connect Claude Duet With Grok Bot](https://munderdiffl.in/blog/connect-claude-duet-with-grok-bot/) (22 Dec 2026): Claude Duet and Grok Bot don't talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.
+- [How to Connect Claude Duet with Meta Muse](https://munderdiffl.in/blog/connect-claude-duet-with-meta-muse/) (22 Dec 2026): Claude Duet and Meta Muse don't connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.
+- [How to Connect Grok Bot with Meta Muse](https://munderdiffl.in/blog/connect-grok-bot-with-meta-muse/) (22 Dec 2026): Grok Bot and Meta Muse don't talk directly. Add one Munder Difflin office to both, hand off work in Grok Bot, and find it in Muse if Muse accepts the address.
 - [AI Agent Folder Permissions: Keep Temps to Your Own Folders](https://munderdiffl.in/blog/ai-agent-folder-permissions/) (21 Dec 2026): AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.
 - [AI Agent Task Board: Add Projects and Due Dates in Munder Difflin](https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/) (21 Dec 2026): Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.
 - [How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side](https://munderdiffl.in/blog/how-to-build-an-agent-swarm/) (21 Dec 2026): How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.

@@ -120,6 +120,38 @@
     <summary>Claude Sonnet 5.6 came out on 21 Dec 2026 at $2 input and $10 output per million tokens, and it is the Free plan default. What changed and where to get it.</summary>
   </entry>
   <entry>
+    <title>How to Connect Claude Duet, Grok Bot and Meta Muse Together</title>
+    <link href="https://munderdiffl.in/blog/connect-claude-duet-grok-bot-and-meta-muse/" />
+    <id>https://munderdiffl.in/blog/connect-claude-duet-grok-bot-and-meta-muse/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Claude Duet With Grok Bot</title>
+    <link href="https://munderdiffl.in/blog/connect-claude-duet-with-grok-bot/" />
+    <id>https://munderdiffl.in/blog/connect-claude-duet-with-grok-bot/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Claude Duet with Meta Muse</title>
+    <link href="https://munderdiffl.in/blog/connect-claude-duet-with-meta-muse/" />
+    <id>https://munderdiffl.in/blog/connect-claude-duet-with-meta-muse/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</summary>
+  </entry>
+  <entry>
+    <title>How to Connect Grok Bot with Meta Muse</title>
+    <link href="https://munderdiffl.in/blog/connect-grok-bot-with-meta-muse/" />
+    <id>https://munderdiffl.in/blog/connect-grok-bot-with-meta-muse/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Grok Bot and Meta Muse don&#39;t talk directly. Add one Munder Difflin office to both, hand off work in Grok Bot, and find it in Muse if Muse accepts the address.</summary>
+  </entry>
+  <entry>
     <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
     <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
     <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
@@ -454,37 +486,5 @@
     <published>2026-12-16T00:00:00.000Z</published>
     <updated>2026-12-16T00:00:00.000Z</updated><category term="Concepts" />
     <summary>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</summary>
-  </entry>
-  <entry>
-    <title>Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/claude-widgets/" />
-    <id>https://munderdiffl.in/blog/claude-widgets/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-16T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</summary>
-  </entry>
-  <entry>
-    <title>What Is the Anthropic Economic Index? The Dec 2026 Report</title>
-    <link href="https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/" />
-    <id>https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-16T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</summary>
-  </entry>
-  <entry>
-    <title>YC Spring 2027 Application: Get Ready With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/yc-application-spring-2027/" />
-    <id>https://munderdiffl.in/blog/yc-application-spring-2027/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-16T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>The YC Spring 2027 application is due 15 Feb 2027 at 8pm PT. Dates, the standard deal, what partners read first, a checklist and an agent team.</summary>
-  </entry>
-  <entry>
-    <title>40C3 Schedule: Plan Your Congress Talks With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/40c3-schedule-watch-plan/" />
-    <id>https://munderdiffl.in/blog/40c3-schedule-watch-plan/</id>
-    <published>2026-12-15T00:00:00.000Z</published>
-    <updated>2026-12-15T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>40C3 runs 27 to 30 Dec 2026 at Hamburg Messe, with five stages and live streams. Day times in Hamburg, UTC, India and New York, and a watchlist prompt.</summary>
   </entry>
 </feed>
