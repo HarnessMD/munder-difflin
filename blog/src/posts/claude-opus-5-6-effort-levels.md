@@ -98,7 +98,7 @@ The low row matches the guide's own example request:
 }
 ```
 
-The high row comes from the guide's note for Sonnet 5.5 code: the default "drops from `high` to `medium`", so set `output_config.effort` to `high` to keep your current level. Moving code over? Our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/) lists the other changes.
+The high row comes from the guide's note for Sonnet 5.5 code: the default "drops from `high` to `medium`", so set `output_config.effort` to `high` to keep your current level. Moving code over? Our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/) lists the other changes, and our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/) pairs each common symptom with Anthropic's prompt fix.
 
 <figure class="mg" data-scene="budget"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/budget.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long bar reads max_tokens. As a slider steps from low to max, a lilac segment that reads thinking grows inside the bar and a green segment that reads answer sits after it. At xhigh and max, the bar stretches and a tag reads 128,000 for agentic coding. A line under the bar reads thinking is billed as output. Tapping the scene plays it again."><figcaption>Thinking counts toward max_tokens and is billed as output. Anthropic migration guide, read 22 Dec 2026.</figcaption></figure>
 

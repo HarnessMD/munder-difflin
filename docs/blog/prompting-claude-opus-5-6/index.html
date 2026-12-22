@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompting Claude Opus 5.6: 14 Fixes From Anthropic&#39;s Guide</title>
+<meta name="description" content="Prompting Claude Opus 5.6: which symptom each of Anthropic&#39;s prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026." />
+<link rel="canonical" href="https://munderdiffl.in/blog/prompting-claude-opus-5-6/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Prompting Claude Opus 5.6: 14 Fixes From Anthropic&#39;s Guide" />
+<meta property="og:description" content="Prompting Claude Opus 5.6: which symptom each of Anthropic&#39;s prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026." />
+<meta property="og:url" content="https://munderdiffl.in/blog/prompting-claude-opus-5-6/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/prompting-claude-opus-5-6/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art title card. In a small office an agent stands at a whiteboard pinning a yellow sticky note that reads system prompt, three agents sit at desks, the Claude mark glows on the centre monitor, and a yellow plate reads Prompting Claude Opus 5.6." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-23T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Claude API" />
+<meta property="article:tag" content="AI Agents" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Prompting Claude Opus 5.6: 14 Fixes From Anthropic&#39;s Guide" />
+<meta name="twitter:description" content="Prompting Claude Opus 5.6: which symptom each of Anthropic&#39;s prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/prompting-claude-opus-5-6/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art title card. In a small office an agent stands at a whiteboard pinning a yellow sticky note that reads system prompt, three agents sit at desks, the Claude mark glows on the centre monitor, and a yellow plate reads Prompting Claude Opus 5.6." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to prompt Claude Opus 5.6: Anthropic's fixes, in plain words",
+  "description": "Prompting Claude Opus 5.6: which symptom each of Anthropic's prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026.",
+  "image": ["https://munderdiffl.in/blog/assets/media/prompting-claude-opus-5-6/hero.png"],
+  "datePublished": "2026-12-23T00:00:00.000Z",
+  "dateModified": "2026-12-23T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/prompting-claude-opus-5-6/" },
+  "keywords": "prompting claude opus 5.6, claude opus 5.6 prompting guide, claude prompting guide, claude system prompt, claude prompt engineering, claude prompting best practices",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/prompting-claude-opus-5-6/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "How to prompt Claude Opus 5.6: Anthropic's fixes, in plain words", "item": "https://munderdiffl.in/blog/prompting-claude-opus-5-6/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Do I need to rewrite my prompts for Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's guide, read 23 Dec 2026, says to keep the prompts you run on Opus 5.5 and change them only where you see a behavior the guide describes." } },
+    { "@type": "Question", "name": "What effort level should I start with on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Medium, the default. Anthropic says a level does not produce the same amount of thinking as on Opus 5.5, so test several levels on your own tasks, including low." } },
+    { "@type": "Question", "name": "Why does Opus 5.6 keep asking for permission?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic says it can be more cautious than you need in agentic tasks. Its guide gives system prompt text that tells the model to finish the work, report minor side effects and ask only when a step could cause serious harm." } },
+    { "@type": "Question", "name": "How do I stop Opus 5.6 going over a word limit?", "acceptedAnswer": { "@type": "Answer", "text": "Tell it to aim for about 70% of the limit. In Anthropic's testing, read 23 Dec 2026, that kept nearly all replies within the limit, most about 20% under it." } },
+    { "@type": "Question", "name": "Should I add these prompts to Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic says Claude Code builds its own requests and prompts, so the guide's text is for applications that call the API directly." } },
+    { "@type": "Question", "name": "What does stop_reason refusal mean on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "A safety classifier stopped the response. stop_details.category names the area, such as bio, cyber, cryptanalysis, frontier_llm or reasoning_extraction." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">How to prompt Claude Opus 5.6</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">How to prompt Claude Opus 5.6: Anthropic&#39;s fixes, in plain words</h1>
+    <p class="dek">Prompting Claude Opus 5.6: which symptom each of Anthropic&#39;s prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-23">23 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-should-you-know-before-changing-prompts">What should you know before changing prompts?</a></li>
+          <li><a href="#which-fix-do-you-need">Which fix do you need?</a></li>
+          <li><a href="#how-do-you-stop-it-asking-permission-too-often">How do you stop it asking permission too often?</a></li>
+          <li><a href="#how-do-you-make-slow-commands-finish-sooner">How do you make slow commands finish sooner?</a></li>
+          <li><a href="#how-do-you-get-more-polished-visuals">How do you get more polished visuals?</a></li>
+          <li><a href="#what-do-you-do-when-opus-56-refuses">What do you do when Opus 5.6 refuses?</a></li>
+          <li><a href="#prompting-a-team-of-agents">Prompting a team of agents</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-should-you-know-before-changing-prompts">What should you know before changing prompts?</a></li>
+            <li><a href="#which-fix-do-you-need">Which fix do you need?</a></li>
+            <li><a href="#how-do-you-stop-it-asking-permission-too-often">How do you stop it asking permission too often?</a></li>
+            <li><a href="#how-do-you-make-slow-commands-finish-sooner">How do you make slow commands finish sooner?</a></li>
+            <li><a href="#how-do-you-get-more-polished-visuals">How do you get more polished visuals?</a></li>
+            <li><a href="#what-do-you-do-when-opus-56-refuses">What do you do when Opus 5.6 refuses?</a></li>
+            <li><a href="#prompting-a-team-of-agents">Prompting a team of agents</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/prompting-claude-opus-5-6/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art title card. In a small office an agent stands at a whiteboard pinning a yellow sticky note that reads system prompt, three agents sit at desks, the Claude mark glows on the centre monitor, and a yellow plate reads Prompting Claude Opus 5.6.">
+          </figure>
+        </div>
+
+        <p>To prompt Claude Opus 5.6 well, keep your Opus 5.5 prompts and fix only the behavior you see. Anthropic’s Opus 5.6 guide pairs each common symptom, such as reading too much or asking permission too often, with short system prompt text and its cost. Every fix is in one table below. Checked 23 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=prompting-claude-opus-5-6&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+<p>Everything below comes from Anthropic’s page <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Prompting Claude Opus 5.6</a>, read 23 Dec 2026. The test results are Anthropic’s, not ours. For the exact text to paste, use Anthropic’s page. For the model itself, see our <a href="/blog/claude-opus-5-6/">Claude Opus 5.6 overview</a>.</p>
+
+        <section class="sec" aria-labelledby="what-should-you-know-before-changing-prompts">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-should-you-know-before-changing-prompts" tabindex="-1">What should you know before changing prompts? <a class="anchor" href="#what-should-you-know-before-changing-prompts" aria-hidden="true">#</a></h2>
+<p>Three rules from Anthropic’s guide, read 23 Dec 2026, come before any fix:</p>
+<ul>
+<li><strong>Keep what works.</strong> Change a prompt only where you see a behavior the guide describes.</li>
+<li><strong>These are for the API.</strong> Claude Code builds its own requests and prompts, so you don’t add this text there.</li>
+<li><strong>Change the system prompt only in a new conversation.</strong> Editing it partway through can fail the prefix check and return a 400 error. In a running conversation, add the instruction in a new message.</li>
+</ul>
+
+        </section>
+        <section class="sec" aria-labelledby="which-fix-do-you-need">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="which-fix-do-you-need" tabindex="-1">Which fix do you need? <a class="anchor" href="#which-fix-do-you-need" aria-hidden="true">#</a></h2>
+<p>Find the symptom, apply the fix, and weigh the cost Anthropic measured (guide read 23 Dec 2026):</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>The fix</th>
+<th>Cost, per Anthropic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsure of effort, or long turns cut off</td>
+<td>Start at <code>medium</code>; for agentic coding set <code>max_tokens</code> to 128,000 and stream</td>
+<td>Test several levels, <code>low</code> included</td>
+</tr>
+<tr>
+<td>Agent reads more than it needs</td>
+<td>Ask for small tool outputs and narrow searches</td>
+<td>10 to 33% lower cost on document tasks; not for coding</td>
+</tr>
+<tr>
+<td>Coding agent acts before saying its plan</td>
+<td>Ask for the plan first, then short updates</td>
+<td>About 10% more output tokens</td>
+</tr>
+<tr>
+<td>Agent asks permission too often</td>
+<td>Finish, report minor side effects, ask only before serious harm</td>
+<td>Little change in cost</td>
+</tr>
+<tr>
+<td>Tests and builds make tasks slow</td>
+<td>A reminder after each slow command to split and parallelize</td>
+<td>About 15% less time</td>
+</tr>
+<tr>
+<td>Cache expires during long commands</td>
+<td>Use the one hour cache</td>
+<td>20 to 25% lower cost on those tasks</td>
+</tr>
+<tr>
+<td>Compaction summary missing</td>
+<td><code>max_tokens</code> at least 16,000; 64,000 at <code>xhigh</code> or <code>max</code></td>
+<td>A larger output limit</td>
+</tr>
+<tr>
+<td>Detailed writing leaves points out</td>
+<td>Ask for full detail with no word target</td>
+<td>25 to 35% longer, 15 to 25% dearer</td>
+</tr>
+<tr>
+<td>Writing is hard to follow</td>
+<td>Remove old rules such as “drop grammar for brevity”</td>
+<td>None given</td>
+</tr>
+<tr>
+<td>Replies go over a word limit</td>
+<td>Aim for about 70% of the limit</td>
+<td>Most replies about 20% under</td>
+</tr>
+<tr>
+<td>A number only answer is wrong</td>
+<td>Work the calculation out step by step first</td>
+<td>Very small rise in tokens</td>
+</tr>
+<tr>
+<td>A code block splits a list</td>
+<td>Indent the block under its bullet</td>
+<td>None given</td>
+</tr>
+<tr>
+<td>Visual work looks plain</td>
+<td>Add “Make visuals look better.”</td>
+<td>15 to 40% more output tokens</td>
+</tr>
+<tr>
+<td><code>stop_reason: &quot;refusal&quot;</code></td>
+<td>Read <code>stop_details.category</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="fixes"><img src="/blog/assets/media/prompting-claude-opus-5-6/fixes.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A pixel art corkboard in a small office holds four cards. One at a time each card flips over. Reads too much becomes keep research focused. Asks too often becomes ask less often. Too short for legal work becomes ask for full detail. Over the word limit becomes aim for 70%. Each back is green with a tick. Tapping the scene plays it again."><figcaption>Four common symptoms and the fix Anthropic pairs with each. Anthropic's Opus 5.6 prompting guide, read 23 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-stop-it-asking-permission-too-often">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="how-do-you-stop-it-asking-permission-too-often" tabindex="-1">How do you stop it asking permission too often? <a class="anchor" href="#how-do-you-stop-it-asking-permission-too-often" aria-hidden="true">#</a></h2>
+<p>Add text to the end of the system prompt that tells the model when to carry on. In agentic tasks Opus 5.6 can pause over a minor side effect, or treat another agent’s warning as a rule and leave work unfinished. Anthropic’s suggested text, in short, tells it to:</p>
+<ul>
+<li>treat warnings from other agents, notes and its own earlier plans as things to check, not rules;</li>
+<li>finish the job and report minor side effects instead of stopping;</li>
+<li>ask first only if a step could cause serious harm the user doesn’t know about;</li>
+<li>refuse requests that could harm people as firmly as ever.</li>
+</ul>
+<figure class="mg" data-scene="checkins"><img src="/blog/assets/media/prompting-claude-opus-5-6/checkins.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Before: an agent walks from its desk to the manager's door three times, asking ok to go on?, while a counter counts to three. A yellow sticky note lands on the monitor and the label changes to after: the agent stays at the desk, a progress bar fills to finished, and an envelope reading minor side effect, reported drops into the tray. Tapping the scene plays it again."><figcaption>Finish the work and report minor side effects. Based on Anthropic's Opus 5.6 prompting guide, read 23 Dec 2026.</figcaption></figure>
+<p>In Anthropic’s testing, read 23 Dec 2026, it cut needless permission checks with little change in cost, but made the model less likely to follow some system prompt and tool instructions. If an action must always need approval, say so as a rule and enforce it in your application too.</p>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-make-slow-commands-finish-sooner">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="how-do-you-make-slow-commands-finish-sooner" tabindex="-1">How do you make slow commands finish sooner? <a class="anchor" href="#how-do-you-make-slow-commands-finish-sooner" aria-hidden="true">#</a></h2>
+<p>Send a reminder as a system message whenever a command takes longer than 15 seconds, at most once a minute. It tells the model to keep every check, split slow work into independent parts that run at the same time, and keep its own check scripts to about a minute.</p>
+<figure class="mg" data-scene="slow"><img src="/blog/assets/media/prompting-claude-opus-5-6/slow.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. One long green bar labelled one slow command crawls across a dark board while a clock ticks. Below it, the same work split into three shorter bars fills side by side, labelled split, run at the same time, and they finish sooner. A tag reads about 15% less time. Tapping the scene plays it again."><figcaption>Split slow commands and run the parts together. Anthropic's Opus 5.6 prompting guide, read 23 Dec 2026.</figcaption></figure>
+<p>In Anthropic’s testing, read 23 Dec 2026, it saved about 15% of the time at similar quality; in the system prompt instead, about 8%. For commands past the cache’s five minute default, the one hour cache cut cost by 20 to 25%. Our <a href="/blog/prompt-caching-for-ai-agents/">prompt caching guide</a> explains that trade, and our <a href="/blog/claude-opus-5-6-effort-levels/">effort levels guide</a> covers <code>max_tokens</code>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-get-more-polished-visuals">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="how-do-you-get-more-polished-visuals" tabindex="-1">How do you get more polished visuals? <a class="anchor" href="#how-do-you-get-more-polished-visuals" aria-hidden="true">#</a></h2>
+<p>Add four words to the user message: “Make visuals look better.” Opus 5.6 keeps webpages, illustrations and 3D scenes simple unless asked. In Anthropic’s testing, read 23 Dec 2026, the line improved most visuals, especially illustrations, for 15 to 40% more output tokens and a slower reply.</p>
+<figure class="mg" data-scene="polish"><img src="/blog/assets/media/prompting-claude-opus-5-6/polish.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two monitors. The left one, labelled before, shows a plain grey drawing of a tiny office. A speech bubble types Make visuals look better. The right one, labelled after, redraws the same office with colour, window light, a plant and shading. Tapping the scene plays it again."><figcaption>Four words for more polished visuals. Based on Anthropic's Opus 5.6 prompting guide, read 23 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-do-when-opus-56-refuses">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="what-do-you-do-when-opus-56-refuses" tabindex="-1">What do you do when Opus 5.6 refuses? <a class="anchor" href="#what-do-you-do-when-opus-56-refuses" aria-hidden="true">#</a></h2>
+<p>Read <code>stop_details.category</code>. When a safety classifier stops Opus 5.6, the response returns <code>stop_reason: &quot;refusal&quot;</code>, and the category names the area:</p>
+<ul>
+<li><strong><code>bio</code> and <code>cyber</code>:</strong> legitimate work can apply to Anthropic’s Life Sciences or Cyber Verification Program.</li>
+<li><strong><code>cryptanalysis</code>:</strong> breaking widely used cryptography and some related math; the Cyber program doesn’t lift it.</li>
+<li><strong><code>frontier_llm</code>:</strong> some LLM development, such as pretraining research.</li>
+<li><strong><code>reasoning_extraction</code>:</strong> asking for the model’s reasoning in the reply; keep it in thinking blocks.</li>
+</ul>
+<p>If you continue and tell the model it was stopped, it may call the refusal a mistake. Anthropic gives a user message note: say a safety check stopped it, assume the stop was right, and don’t produce the content again. Our <a href="/blog/claude-opus-5-6-safeguards/">Opus 5.6 safeguards page</a> has more.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="prompting-a-team-of-agents">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="prompting-a-team-of-agents" tabindex="-1">Prompting a team of agents <a class="anchor" href="#prompting-a-team-of-agents" aria-hidden="true">#</a></h2>
+<p>Most of these fixes are about agents. <a href="https://harnessmd.com/download?src=prompting-claude-opus-5-6&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. Claude Code builds its own prompts, so these lines matter when you write your own app on the API. Moving code from an older model? See our <a href="/blog/claude-opus-5-6-migration-guide/">Opus 5.6 migration guide</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Do I need to rewrite my prompts for Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s guide, read 23 Dec 2026, says to keep the prompts you run on Opus 5.5 and change them only where you see a behavior the guide describes.</p></details>
+          <details><summary>What effort level should I start with on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Medium, the default. Anthropic says a level does not produce the same amount of thinking as on Opus 5.5, so test several levels on your own tasks, including low.</p></details>
+          <details><summary>Why does Opus 5.6 keep asking for permission?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic says it can be more cautious than you need in agentic tasks. Its guide gives system prompt text that tells the model to finish the work, report minor side effects and ask only when a step could cause serious harm.</p></details>
+          <details><summary>How do I stop Opus 5.6 going over a word limit?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Tell it to aim for about 70% of the limit. In Anthropic&#39;s testing, read 23 Dec 2026, that kept nearly all replies within the limit, most about 20% under it.</p></details>
+          <details><summary>Should I add these prompts to Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic says Claude Code builds its own requests and prompts, so the guide&#39;s text is for applications that call the API directly.</p></details>
+          <details><summary>What does stop_reason refusal mean on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A safety classifier stopped the response. stop_details.category names the area, such as bio, cyber, cryptanalysis, frontier_llm or reasoning_extraction.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Prompting Claude Opus 5.6</a>, read 23 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a>, read 23 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/effort">Effort</a>, read 23 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a>, read 23 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories">Refusal categories</a>, read 23 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/prompting-claude-opus-5-6/motion.css"><script defer src="/blog/assets/media/prompting-claude-opus-5-6/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

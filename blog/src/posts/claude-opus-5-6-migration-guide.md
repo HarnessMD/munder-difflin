@@ -142,6 +142,8 @@ Effort, `max_tokens`, your tool loop and your prompts.
 * **Refusals:** the guide says Opus 5.6 can decline more requests than Opus 5.5 in LLM development and in cryptography and math research. Our [Opus 5.6 safeguards page](/blog/claude-opus-5-6-safeguards/) has Anthropic's wording.
 * **Traffic:** it has its own ramp limit, so move heavy traffic gradually.
 
+Once it runs, our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/) lists the prompt fixes Anthropic pairs with each behavior you might see.
+
 
 ## Testing a switch without breaking live work
 

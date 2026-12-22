@@ -103,6 +103,8 @@ On every platform Anthropic sells through. The model page lists the Claude API, 
 
 In the Claude apps, the announcement says "both models are available on all paid plans and surfaces". Computer use is on Pro, Max and Ultra in the Claude desktop app and in Claude Code, and in beta on Team and Enterprise once the organization owner turns it on. For the holidays, Anthropic is "increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3."
 
+For prompt changes, see our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/).
+
 If your work needs more than one agent at a time, [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
