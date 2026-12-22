@@ -28,6 +28,7 @@ import { canReceiveInbox } from '@shared/agentProvider';
 import { isComposingKey } from '@shared/imeGuard';
 import { useRtl } from '@/i18n/useDirection';
 import { CommandField } from './CommandField';
+import { modelInCommand } from '@shared/liveModel';
 import { planAgentRestart } from '@shared/agentRestart';
 import { applyFloorDelivery } from './floorDelivery';
 
@@ -980,12 +981,13 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
                   {restarting === a.id ? t('common.restarting') : t('commandCenter.apply')}
                 </PixelButton>
                 {/* Redraw a garbled terminal without losing the thread (resume the
-                    SAME engine+model). Kept here since the god has no per-agent row above. */}
+                    SAME engine+model, including a model stored only in the command).
+                    Kept here since the god has no per-agent row above. */}
                 <PixelButton
                   variant="secondary"
                   size="sm"
                   disabled={restarting === a.id}
-                  onClick={() => restartWithModel(a, a.model, { resume: true })}
+                  onClick={() => restartWithModel(a, a.model || modelInCommand(a.command, agentProvider), { resume: true })}
                 >
                   <span title={t('commandCenter.restartContinueTitle', { name: a.name })}>
                     {t('commandCenter.restartContinue')}

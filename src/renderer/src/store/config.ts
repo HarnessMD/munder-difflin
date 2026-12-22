@@ -16,7 +16,7 @@ import type {
 } from '@shared/triggers';
 import type { TaskHygieneConfig } from '@shared/taskHygiene';
 import type { SlackMode, SlackTriage } from '@shared/slackMode';
-import { commandWithModel } from '@shared/liveModel';
+import { commandWithModel, commandWithoutModel } from '@shared/liveModel';
 import { modelLabel } from '@shared/engine';
 import modelCatalog from '@shared/modelCatalog.json';
 import type { CatalogModel, ModelCatalog } from '@shared/modelCatalogPayload';
@@ -500,7 +500,9 @@ export function rebuiltSpawnCommand(
   provider: AgentProvider
 ): string {
   if (previousProvider === provider && previousCommand?.trim()) {
-    return commandWithModel(previousCommand, model, provider);
+    return model.trim()
+      ? commandWithModel(previousCommand, model, provider)
+      : commandWithoutModel(previousCommand, provider);
   }
   return buildSpawnCommand(cfg, model, provider);
 }

@@ -108,6 +108,49 @@ export function modelInCommand(command: string | undefined, provider: AgentProvi
   return undefined;
 }
 
+/** Shared flag spans for both writers; stops at the positional separator. */
+function modelSpans(words: Word[], flag: string, short: string | undefined) {
+  // Spans of the text that ARE a model flag (with its value), in order.
+  const spans: { start: number; end: number; first: number; last: number }[] = [];
+  let positionalsFrom = words.length;
+  for (let i = 1; i < words.length; i++) {
+    const w = words[i];
+    if (w.quoted) continue;
+    if (w.value === '--') { positionalsFrom = i; break; }
+    if (w.value === flag || (short !== undefined && w.value === short)) {
+      const next = words[i + 1];
+      // The value is the next word unless that is itself a bare flag.
+      const takes = next !== undefined && (next.quoted || !next.value.startsWith('-'));
+      spans.push({ start: w.start, end: takes ? next.end : w.end, first: i, last: takes ? i + 1 : i });
+      if (takes) i++;
+    } else if (w.value.startsWith(`${flag}=`)) {
+      spans.push({ start: w.start, end: w.end, first: i, last: i });
+    }
+  }
+
+  return { spans, positionalsFrom };
+}
+
+/** Remove model flags and their preceding separators, preserving all other text.
+ * Like commandWithModel, validate against the original words before saving. */
+export function commandWithoutModel(command: string | undefined, provider: AgentProvider): string {
+  const line = command ?? '';
+  const preset = providerPreset(provider);
+  if (!line || !preset.supportsModel || !preset.modelFlag) return line;
+  const words = wordsOf(line);
+  const { spans } = modelSpans(words, preset.modelFlag, SHORT_MODEL_FLAG[provider]);
+  if (!spans.length) return line;
+  let result = '';
+  let cursor = 0;
+  for (const sp of spans) {
+    result += line.slice(cursor, sp.start).replace(/\s+$/, '');
+    cursor = sp.end;
+  }
+  result += line.slice(cursor);
+  const expected = words.filter((_, i) => !spans.some((sp) => i >= sp.first && i <= sp.last)).map((w) => w.value);
+  return sameWords(tokenizeCommand(result), expected) ? result : line;
+}
+
 export function commandWithModel(command: string | undefined, model: string | undefined, provider: AgentProvider): string {
   const line = (command ?? '').trim();
   const preset = providerPreset(provider);
@@ -130,23 +173,7 @@ export function commandWithModel(command: string | undefined, model: string | un
   }
 
   const words = wordsOf(line);
-  // Spans of the text that ARE a model flag (with its value), in order.
-  const spans: { start: number; end: number; first: number; last: number }[] = [];
-  let positionalsFrom = words.length;
-  for (let i = 1; i < words.length; i++) {
-    const w = words[i];
-    if (w.quoted) continue;
-    if (w.value === '--') { positionalsFrom = i; break; }
-    if (w.value === flag || (short !== undefined && w.value === short)) {
-      const next = words[i + 1];
-      // The value is the next word unless that is itself a bare flag.
-      const takes = next !== undefined && (next.quoted || !next.value.startsWith('-'));
-      spans.push({ start: w.start, end: takes ? next.end : w.end, first: i, last: takes ? i + 1 : i });
-      if (takes) i++;
-    } else if (w.value.startsWith(`${flag}=`)) {
-      spans.push({ start: w.start, end: w.end, first: i, last: i });
-    }
-  }
+  const { spans, positionalsFrom } = modelSpans(words, flag, short);
 
   let result: string;
   const expected: string[] = [];
