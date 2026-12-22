@@ -259,7 +259,7 @@
 <p>Here’s how to brief well.</p>
 
         <section class="sec" aria-labelledby="rule-one-state-the-goal-not-the-steps">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="rule-one-state-the-goal-not-the-steps" tabindex="-1">Rule one: state the goal, not the steps <a class="anchor" href="#rule-one-state-the-goal-not-the-steps" aria-hidden="true">#</a></h2>
 <p>The most common failure mode is treating the orchestrator like a very slow keyboard: “open file X, change function Y, then run Z.” That works, but you’ve just done the planning yourself and hired a manager to be your typist.</p>
 <p>Michael’s job is decomposition. He turns a goal into tasks on a dependency-aware kanban board, assigns them to agents (each in its own git worktree, so nobody collides), and adjudicates the results. When you pre-chew the steps, you get no parallelism, no routing, and full ownership of every mistake in your own plan.</p>
@@ -267,7 +267,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-four-parts-of-a-good-brief">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-four-parts-of-a-good-brief" tabindex="-1">The four parts of a good brief <a class="anchor" href="#the-four-parts-of-a-good-brief" aria-hidden="true">#</a></h2>
 <p><strong>1. The goal.</strong> One or two sentences describing the end state. “Users can reset their password over email” beats “add a route, then a token table, then a mailer.”</p>
 <p><strong>2. The constraints.</strong> What must not change, where the work lives, what conventions apply. Which repo (the floor works over your registered repos), which directories are off-limits, “follow the existing design tokens,” “don’t touch the migration history.” Constraints are cheap to write and expensive to omit — this is <a href="/blog/context-engineering-for-ai-agents/">context engineering</a> at the human layer.</p>
@@ -277,7 +277,7 @@
 
         </section>
         <section class="sec" aria-labelledby="bad-brief-good-brief">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="bad-brief-good-brief" tabindex="-1">Bad brief, good brief <a class="anchor" href="#bad-brief-good-brief" aria-hidden="true">#</a></h2>
 <p><strong>Bad:</strong> “Fix the login bug.”
 No goal state, no repro, no deliverable. Michael will staff <em>something</em>, and you’ll spend the review round discovering what he guessed.</p>
@@ -295,7 +295,7 @@ Three goals in a trench coat. Split them — the task board handles dependencies
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -304,14 +304,14 @@ Three goals in a trench coat. Split them — the task board handles dependencies
 
         </section>
         <section class="sec" aria-labelledby="let-it-staff">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="let-it-staff" tabindex="-1">Let it staff <a class="anchor" href="#let-it-staff" aria-hidden="true">#</a></h2>
 <p>Don’t specify which agent does what unless you have a real reason. Michael assigns work across the roster, and each hire can run a different engine — Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, or GitHub Copilot CLI — so routing is part of the value. If you <em>do</em> care (“use the cheap local-model worker for the boilerplate”), say it as a constraint, not by micromanaging assignments.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-talk-to-your-orchestrator/note-2.png" alt="Hand-drawn sketch from “How to Brief Your Orchestrator (So the Floor Actually Ships)”" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="mid-run-steering-status-approvals">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="mid-run-steering-status-approvals" tabindex="-1">Mid-run: steering, status, approvals <a class="anchor" href="#mid-run-steering-status-approvals" aria-hidden="true">#</a></h2>
 <p>A brief is not a launch-and-pray. Three controls matter while the floor runs:</p>
 <p><strong>Steering.</strong> Munder Difflin has a mid-run steer and a graceful stop driven through Claude Code hook returns — you redirect an agent without killing its session. You can also type into any agent’s terminal directly, or message Michael to re-plan: “drop the docs task, the API changed.”</p>
@@ -320,21 +320,21 @@ Three goals in a trench coat. Split them — the task board handles dependencies
 
         </section>
         <section class="sec" aria-labelledby="briefing-by-voice-talk-mode">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="briefing-by-voice-talk-mode" tabindex="-1">Briefing by voice: Talk mode <a class="anchor" href="#briefing-by-voice-talk-mode" aria-hidden="true">#</a></h2>
 <p>Everything above works typed into Michael’s terminal. Since v0.3.2 it also works spoken. Press <strong>Talk</strong> and Realtime Michael (OpenAI Realtime API over WebRTC, bring-your-own key) listens and <em>acts</em>: he reads the hive, creates and assigns tasks, dispatches agents, spawns and kills workers — with every destructive verb gated behind a spoken echo-back confirmation, never a bare “yes.” He speaks task completions the moment they land, and the session runs under a live cost meter with a hard spend cap and idle auto-disconnect.</p>
 <p>The same brief discipline applies out loud. “Michael, goal: the changelog is updated for the release. Constraint: docs only. Deliverable: a commit on the release branch” is a complete voice brief. (Full details in the <a href="/blog/launching-munder-difflin-v0-3-2/">v0.3.2 launch post</a>.)</p>
 
         </section>
         <section class="sec" aria-labelledby="the-habit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="the-habit" tabindex="-1">The habit <a class="anchor" href="#the-habit" aria-hidden="true">#</a></h2>
 <p>Goal, constraints, budget, deliverable. Say it once, let Michael staff it, steer when reality changes, and answer your approvals. That’s the whole skill — and it’s the difference between a floor that looks busy and a floor that ships.</p>
 <p><a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest">Download Munder Difflin</a> and brief your first floor — and if it ships something, <a href="https://github.com/chaitanyagiri/munder-difflin">a GitHub star</a> is appreciated.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What should a brief to an AI orchestrator contain?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Four things: the goal (the outcome you want, not the steps), the constraints (what the agents must not touch, which repo, what conventions to follow), the budget (token caps and rough time expectations), and the deliverable (what artifact proves the work is done — a PR, a passing test suite, a document). Everything else — task breakdown, staffing, sequencing — is the orchestrator&#39;s job.</p></details>
           <details><summary>Why shouldn&#39;t I tell the orchestrator the exact steps?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because step-by-step briefs turn a supervisor into a typist. Munder Difflin&#39;s GOD orchestrator exists to decompose work, assign it to the right agents, wire dependencies on the task board, and adjudicate results. If you pre-chew every step, you lose the parallelism and the routing — and you own every mistake in your own plan. State the goal and the definition of done; let it plan.</p></details>
@@ -352,26 +352,27 @@ Three goals in a trench coat. Split them — the task board handles dependencies
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -483,7 +484,7 @@ Three goals in a trench coat. Split them — the task board handles dependencies
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

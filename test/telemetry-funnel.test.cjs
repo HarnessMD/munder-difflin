@@ -78,22 +78,23 @@ test('the new events stay anonymous by construction', () => {
   assert.equal(props.$process_person_profile, false);
 });
 
-// ── index.ts wires the funnel at the four spawn sites ─────────────────────────
+// ── the spawn path (core/spawnAgent.ts) and index.ts wire the funnel ─────────
 
+const spawn = fs.readFileSync(path.resolve(__dirname, '..', 'src/core/spawnAgent.ts'), 'utf8');
 const main = fs.readFileSync(path.resolve(__dirname, '..', 'src/main/index.ts'), 'utf8');
 
 test('agent_spawn_attempted fires once per attempt, gated against the install relaunch', () => {
-  assert.match(main, /if \(!opts\.noAutoInstall\) analytics\.track\('agent_spawn_attempted', \{ provider \}\);/);
+  assert.match(spawn, /if \(!opts\.noAutoInstall\) analytics\.track\('agent_spawn_attempted', \{ provider \}\);/);
 });
 
 test('the real spawn reports both success and failure', () => {
-  assert.match(main, /if \(res\.ok\) analytics\.track\('agent_spawned', \{ provider \}\);/);
-  assert.match(main, /else analytics\.track\('agent_spawn_failed', \{ provider, reason: spawnFailReason\(res\.error\) \}\);/);
+  assert.match(spawn, /if \(res\.ok\) analytics\.track\('agent_spawned', \{ provider \}\);/);
+  assert.match(spawn, /else analytics\.track\('agent_spawn_failed', \{ provider, reason: spawnFailReason\(res\.error\) \}\);/);
 });
 
 test('the missing-CLI branch distinguishes installer-running, Mode 2, and spawn error', () => {
-  assert.match(main, /analytics\.track\('agent_install_started', \{ provider, rung: rung\.kind \}\);/);
-  assert.match(main, /analytics\.track\('agent_spawn_failed', \{ provider, reason: 'cli_missing' \}\);/);
+  assert.match(spawn, /analytics\.track\('agent_install_started', \{ provider, rung: rung\.kind \}\);/);
+  assert.match(spawn, /analytics\.track\('agent_spawn_failed', \{ provider, reason: 'cli_missing' \}\);/);
 });
 
 test('the install-PTY exit reports whether the auto-installer completed', () => {

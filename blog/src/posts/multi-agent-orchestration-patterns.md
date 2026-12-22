@@ -54,6 +54,8 @@ This is the catalog, when to reach for each, the honest caveats, and how the pat
 - **Blackboard.** Agents read and write a shared workspace rather than messaging directly; the shared
   state coordinates them. **Use when** many agents contribute to one evolving artifact.
 
+We call a swarm with roles, a lead and an approval step a team. [Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) explains why.
+
 ## A decision framework
 
 You can get most of the way with three rules:
@@ -112,6 +114,8 @@ mostly in orchestration model and ecosystem:
 
 The 2026 trend is convergence on common abstractions (graphs, roles, handoffs) with differentiation in
 ecosystem depth and ops tooling. Pick for the orchestration model you need, not the logo.
+
+See [how to build an agent swarm](/blog/how-to-build-an-agent-swarm/) for the code behind tool calls, handoffs and parallel workflows.
 
 ## How the patterns map onto a hive
 

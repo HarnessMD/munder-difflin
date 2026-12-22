@@ -141,3 +141,5 @@ rm -rf ~/.codex/packages/standalone
 Then delete the `# >>> Codex installer >>>` block from your shell profile if the script added one. On Windows, delete `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin` and `%USERPROFILE%\.codex\packages\standalone`, and take the bin folder out of your user `Path`. Leave the rest of `~/.codex` alone unless you want a clean slate: it holds your config, your login and your saved sessions.
 
 Once it runs, [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) explains the sandbox and approval flags you'll meet on your first task, and [running a mixed engine office](/blog/run-a-mixed-engine-office/) shows where a Codex agent fits next to other CLIs.
+
+Once signed in, you can also [ask a Codex agent to check two exports from Meta Muse](/blog/connect-meta-muse-to-codex/).

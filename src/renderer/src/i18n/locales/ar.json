@@ -2055,7 +2055,9 @@
       "resetsOn": "يُعاد الضبط {{day}} {{time}}",
       "resetPassed": "أُعيد الضبط عند {{time}}. لا رقم جديد منذ ذلك الحين.",
       "near": "قريب من الحد",
+      "nearIn": "قريب من الحد: {{groups}}",
       "reached": "بلغ الحد",
+      "reachedIn": "بلغ الحد: {{groups}}",
       "notUpdated": "لم يُحدَّث",
       "notAvailable": "غير متاح",
       "whyOpencode": "لا يقدّم OpenCode للتطبيق أي حدود لقراءتها. إذا كنت تستخدم OpenCode Go، فستجدها في وحدة التحكم الخاصة به.",
@@ -2437,5 +2439,13 @@
   "usageNotice": {
     "telemetryOff": "تم إيقافه لأن عدّ الرموز الخاص به متوقف. احذف CLAUDE_CODE_ENABLE_TELEMETRY وأي إعدادات OTEL_ من قسم env في ‎~/.claude/settings.json ومن الأمر الذي يشغّله، ثم شغّله مرة أخرى. إذا كانت مؤسستك تدير إعدادات Claude Code لديك، فاسأل المسؤول.",
     "engineNotCounted": "في الخطة المجانية لا يمكن تشغيل هذا المحرك بعد، لأن التطبيق لا يستطيع عدّ رموزه. تعمل Claude وCodex وAntigravity وGrok وQwen وCrush، وتفتح Pro أو Max كل المحركات."
+  },
+  "markdownImage": {
+    "untitled": "صورة",
+    "notImage": "ليس نوع صورة مدعومًا",
+    "malformedEncoding": "يحتوي المسار على ترميز % غير صالح",
+    "unsafeSegment": "يُرمّز المسار فاصلًا أو ..",
+    "loading": "جارٍ التحميل",
+    "decodeFailed": "تعذّر فك الترميز"
   }
 }

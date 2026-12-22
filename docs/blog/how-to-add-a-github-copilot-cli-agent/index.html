@@ -258,13 +258,13 @@
 <p>This guide walks the whole path: install, hire, model choice, what auto-mode changes, and the one behavioral caveat you should understand before you assign work.</p>
 
         <section class="sec" aria-labelledby="step-0-have-the-floor-running">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="step-0-have-the-floor-running" tabindex="-1">Step 0: have the floor running <a class="anchor" href="#step-0-have-the-floor-running" aria-hidden="true">#</a></h2>
 <p>You need Munder Difflin itself first — if you don’t, <a href="/blog/how-to-install-and-use-munder-difflin/">the install guide</a> covers it in a few minutes. Everything below assumes you’re looking at the office floor with Michael seated in his office.</p>
 
         </section>
         <section class="sec" aria-labelledby="step-1-install-copilot-cli-or-dont-the-harness-will-offer">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="step-1-install-copilot-cli-or-dont-the-harness-will-offer" tabindex="-1">Step 1: install Copilot CLI (or don’t — the harness will offer) <a class="anchor" href="#step-1-install-copilot-cli-or-dont-the-harness-will-offer" aria-hidden="true">#</a></h2>
 <p>The engine drives the official npm package:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span> <span class="token parameter variable">-g</span> @github/copilot</code></pre>
@@ -274,7 +274,7 @@
 
         </section>
         <section class="sec" aria-labelledby="step-2-add-agent-pick-copilot">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="step-2-add-agent-pick-copilot" tabindex="-1">Step 2: Add Agent, pick Copilot <a class="anchor" href="#step-2-add-agent-pick-copilot" aria-hidden="true">#</a></h2>
 <p>Click <strong>Add Agent</strong> on the floor. The visual provider picker now lists GitHub Copilot CLI alongside the other six engines. Pick it, name your hire, choose a working directory — and if you flip the git-isolation toggle, the agent gets its own dedicated worktree so it never collides with other agents on branches (more on why that matters in <a href="/blog/claude-code-git-worktrees-vs-hive/">worktrees vs the hive</a>).</p>
 <p>Here’s the whole hire flow in nineteen seconds:</p>
@@ -291,7 +291,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -300,7 +300,7 @@
 
         </section>
         <section class="sec" aria-labelledby="step-3-choose-a-model">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="step-3-choose-a-model" tabindex="-1">Step 3: choose a model <a class="anchor" href="#step-3-choose-a-model" aria-hidden="true">#</a></h2>
 <p>The Copilot engine ships with a model picker, <code>COPILOT_MODELS</code>, with three options:</p>
 <ul>
@@ -312,7 +312,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-auto-mode-gates">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-auto-mode-gates" tabindex="-1">What auto-mode gates <a class="anchor" href="#what-auto-mode-gates" aria-hidden="true">#</a></h2>
 <p>Under the hood, every turn a Copilot agent takes is Copilot CLI’s documented non-interactive <strong>print mode</strong>:</p>
 <pre class="language-bash"><code class="language-bash">copilot <span class="token parameter variable">-p</span> <span class="token string">"&lt;prompt>"</span> <span class="token parameter variable">-s</span> --allow-all-tools --no-ask-user <span class="token punctuation">[</span>--model <span class="token operator">&lt;</span>id<span class="token operator">></span><span class="token punctuation">]</span></code></pre>
@@ -322,7 +322,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-honest-inbox-caveat">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="the-honest-inbox-caveat" tabindex="-1">The honest inbox caveat <a class="anchor" href="#the-honest-inbox-caveat" aria-hidden="true">#</a></h2>
 <p>This is the part worth reading twice. Print mode <strong>exits per turn and exposes no hook bridge</strong>, which means a Copilot worker can’t do the thing hive-aware engines do: sit idle, notice mail in its inbox, and drain it. The engine is registered as non-hive-aware (<code>canReceiveInbox: false</code>) on purpose.</p>
 <p>So what happens when another agent routes a message to your Copilot worker? It <strong>bounces to the GOD orchestrator</strong> instead of silently dropping. Michael sees the bounced mail and handles or re-routes it — the message survives, it just doesn’t land in a mailbox nobody is checking. (If you’re new to how Michael adjudicates traffic, <a href="/blog/how-the-god-orchestrator-works/">the GOD orchestrator post</a> explains the routing model.)</p>
@@ -330,7 +330,7 @@
 
         </section>
         <section class="sec" aria-labelledby="recap">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="recap" tabindex="-1">Recap <a class="anchor" href="#recap" aria-hidden="true">#</a></h2>
 <ol>
 <li><code>npm install -g @github/copilot</code> — or let the missing-CLI installer offer it.</li>
@@ -343,13 +343,13 @@
 
         </section>
         <section class="sec" aria-labelledby="try-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="try-it" tabindex="-1">Try it <a class="anchor" href="#try-it" aria-hidden="true">#</a></h2>
 <p>Grab the latest build from <a href="https://github.com/chaitanyagiri/munder-difflin/releases/latest">the releases page</a> — and if the Copilot engine saves you a hire, a <a href="https://github.com/chaitanyagiri/munder-difflin">star on GitHub</a> is how community contributions like PR #101 keep coming.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Do I need a new API key to run a GitHub Copilot CLI agent in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The Copilot engine authenticates through your existing GitHub Copilot login — the same auth the copilot CLI uses in a plain terminal. There is no BYOK key to paste into Settings for this engine; if you can run copilot in your shell, you can hire it on the floor.</p></details>
           <details><summary>What models can a Copilot CLI agent use?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The Add Agent flow includes a model picker for the Copilot engine with three options: Claude Sonnet 4.5 (the default), GPT-5.4, and auto, which lets Copilot choose. Your selection is passed to the CLI via the --model flag on every turn.</p></details>
@@ -367,26 +367,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -498,7 +499,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

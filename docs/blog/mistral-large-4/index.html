@@ -243,9 +243,10 @@
 
         <p>Our view: Mistral Large 4, nicknamed Le Chonk, is now the open weight coding model to try first if you can host about 1 trillion parameters, and a cheap API model if you cannot. Mistral released the weights on 29 October 2026, three weeks after the 6 October preview, with a 1M token context window. Checked 29 Oct 2026.</p>
 <p>Open models can drive the agents you run. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our guide to <a href="/blog/run-munder-difflin-on-open-models/">running Munder Difflin on open models</a> covers the wiring, the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and the <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms.</p>
+<p>For a newer pair of models, compare <a href="/blog/mistral-5-nano-vs-flash/">Mistral 5 Nano and Flash on support replies</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-mistral-large-4">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-mistral-large-4" tabindex="-1">What is Mistral Large 4? <a class="anchor" href="#what-is-mistral-large-4" aria-hidden="true">#</a></h2>
 <p>Mistral Large 4 is Mistral’s largest model so far. The <a href="https://mistral.ai/news/mistral-large-4/">launch post</a> says the model is “unofficially ML4, very officially: le Chonk”. Yes, that is the vendor’s wording, not ours.</p>
 <p>The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">model card</a>, read 29 Oct 2026, describes a mixture of experts model that takes text and images and writes text, fluent in more than 160 languages. It unifies instruction following, reasoning, coding and agent work in one set of weights, with three reasoning efforts: low, medium and high, the default.</p>
@@ -253,7 +254,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-big-is-it-and-what-is-the-context-window">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="how-big-is-it-and-what-is-the-context-window" tabindex="-1">How big is it, and what is the context window? <a class="anchor" href="#how-big-is-it-and-what-is-the-context-window" aria-hidden="true">#</a></h2>
 <p>It has about 1 trillion parameters and a 1M token context window. The model card says “49 billion active parameters per token (52 billion including embeddings and output layers)”, from 128 routed experts with 4 active per token plus 1 shared expert. On 6 Oct 2026 Mistral’s model page listed 1.05T total and a 1.6B vision encoder.</p>
 <p>In plain words: the total sets how big the download is, and the active count sets how much work each token costs.</p>
@@ -261,7 +262,7 @@
 
         </section>
         <section class="sec" aria-labelledby="can-you-download-the-weights-and-what-is-the-licence">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="can-you-download-the-weights-and-what-is-the-licence" tabindex="-1">Can you download the weights, and what is the licence? <a class="anchor" href="#can-you-download-the-weights-and-what-is-the-licence" aria-hidden="true">#</a></h2>
 <p>Yes, since 29 October 2026. Mistral’s <a href="https://mistral.ai/news/mistral-large-4-oss/">release post</a> says to “download the open weights from Hugging Face and deploy on your own infrastructure with vLLM or SGLang”. GGUF files for llama.cpp followed the same day, and a quantized NVFP4 checkpoint targets Blackwell GPUs.</p>
 <p>The licence is the Mistral Ecosystem Open-Weight license, “a modified MIT license”. The post says the model “is free to use, modify, fine-tune, and commercialize”, with one condition: businesses that run a Model as a Service offering need a separate commercial licence from Mistral. The <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE">licence text</a> is in the repo.</p>
@@ -275,7 +276,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -284,7 +285,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-mistral-large-4-cost-on-the-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-does-mistral-large-4-cost-on-the-api" tabindex="-1">What does Mistral Large 4 cost on the API? <a class="anchor" href="#what-does-mistral-large-4-cost-on-the-api" aria-hidden="true">#</a></h2>
 <p>Input costs $0.70 per million tokens and output $2.10, in Mistral’s post of 29 Oct 2026. That is a little above the $0.68 and $2.09 the model page listed on 6 Oct 2026, when higher prices were shown struck through.</p>
 <div class="table-scroll">
@@ -320,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-mistral-large-4-score-on-benchmarks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-does-mistral-large-4-score-on-benchmarks" tabindex="-1">How does Mistral Large 4 score on benchmarks? <a class="anchor" href="#how-does-mistral-large-4-score-on-benchmarks" aria-hidden="true">#</a></h2>
 <p>Better than the preview, on Mistral’s own figures. Its post of 29 Oct 2026 gives 48% on the Artificial Analysis Coding Agent Index, “effectively tied with the leading open-weight model, GLM-5.3, while using 47% fewer tokens per task”. It gives 41% on Terminal-Bench 4.0, 13 points above the preview, and 19.7% on Cognition’s private FrontierCode 2.0 benchmark.</p>
 <p>The preview charts of 6 October showed a different picture; two rows we selected:</p>
@@ -361,20 +362,20 @@
 
         </section>
         <section class="sec" aria-labelledby="what-hardware-do-you-need-to-run-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-hardware-do-you-need-to-run-it" tabindex="-1">What hardware do you need to run it? <a class="anchor" href="#what-hardware-do-you-need-to-run-it" aria-hidden="true">#</a></h2>
 <p>Hundreds of gigabytes of memory. Unsloth’s smallest 1 bit GGUF is about 233 GB and, its guide says, fits on 256 GB including a Mac Studio. vLLM’s recipe, read 29 Oct 2026, validated it on 8 data center GPUs such as B300 (FP8 or NVFP4) or B200 (NVFP4).</p>
 <p>Our view: do not read 52B active as “fits on a workstation”; the file holds every parameter. <a href="/blog/how-to-run-mistral-large-4/">How to run Mistral Large 4 locally</a> has the sizes and commands, and <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding?</a> covers what runs on normal hardware.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-mistral-large-4-drive-a-coding-agent-today">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-mistral-large-4-drive-a-coding-agent-today" tabindex="-1">Can Mistral Large 4 drive a coding agent today? <a class="anchor" href="#can-mistral-large-4-drive-a-coding-agent-today" aria-hidden="true">#</a></h2>
 <p>Yes. The model card recommends Mistral Vibe, “our coding agent powered by Mistral Large 4”, and supports native function calling and strict JSON schema output. Any agent that accepts an OpenAI compatible base URL can point at the API or at your own vLLM server. For what else works, see our <a href="/blog/best-ai-coding-agents/">best AI coding agents</a> roundup.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Test it on your own work before you switch.</p>
 <ol>
@@ -387,7 +388,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Mistral Large 4 open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is open weight. Mistral released the weights on Hugging Face on 29 October 2026 under the Mistral Ecosystem Open-Weight license, which its post calls a modified MIT license. You may use, modify, fine tune and commercialize it; a business that runs a Model as a Service offering needs a separate commercial license from Mistral.</p></details>
           <details><summary>What is the Mistral Large 4 context window?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>1M tokens. Mistral&#39;s model card, read 29 Oct 2026, lists a 1M context length, and vLLM&#39;s recipe says it validated serving up to 256K. Mistral&#39;s model page defines the context window as the maximum number of input plus output tokens the model can process at once.</p></details>
@@ -404,27 +405,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-model-for-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-work/">ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)</a></h3>
-    <p>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-model-for-agents/">Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</a></h3>
+    <p>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-the-anthropic-economic-index/">What Is the Anthropic Economic Index? The Dec 2026 Report</a></h3>
-    <p>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-effort-levels/">Claude Opus 5.6 effort levels: low to max, and when to change them</a></h3>
+    <p>Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</p>
   </div>
 </div>
 
@@ -536,7 +537,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

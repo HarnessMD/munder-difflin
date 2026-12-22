@@ -45,7 +45,7 @@ Paying Gemini API developers and Google AI Ultra subscribers, since 10 Nov 2026.
 
 On 14 Nov 2026 the Gemini API [models page](https://ai.google.dev/gemini-api/docs/models) listed it as `gemini-4-carbon`, marked Stable on [its own page](https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon). Google's [Antigravity post](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) of 12 Nov 2026 adds that "Orchestrator is rolling out as Orchestrator (Carbon) and Orchestrator (Argon) for Google AI Ultra subscribers".
 
-Before that, Google's post of 28 Oct 2026 gave Carbon first to "a subset of cyber defenders" and planned to "gradually phase access to additional trusted partners" through its [Fairwind Program](https://deepmind.google/fairwind-program/). Google says it takes part in the U.S. government's voluntary process for testing models before release.
+Before that, Google's post of 28 Oct 2026 gave Carbon first to "a subset of cyber defenders" and planned to "gradually phase access to additional trusted partners" through its [Fairwind Program](https://deepmind.google/fairwind-program/). Google says it takes part in the U.S. government's voluntary process for testing models before release. The program gained a stricter tier on 16 Dec 2026, covered in our [Gemini Titanium](/blog/gemini-titanium/) guide.
 
 Argon opened the same way Carbon did on 10 Nov 2026. Google's [developer post](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/) of 13 October 2026 opened it on the paid tier of the Gemini API in Google AI Studio and Android Studio, and to Google AI Ultra subscribers in AI Studio and Google Antigravity.
 

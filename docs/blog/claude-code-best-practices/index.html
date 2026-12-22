@@ -249,16 +249,17 @@
 
         <p>The core Claude Code best practices, from Anthropic’s own docs, are to give Claude a check it can run, plan before coding, keep <code>CLAUDE.md</code> short and clear context between unrelated tasks. Checked 15 Oct 2026.</p>
 <p>To run several sessions at once, you can also use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers it. New to the tool itself? Read <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a> first, or browse the <a href="/blog/topics/guides/">Guides hub</a>.</p>
+<p>Anthropic’s December playbook moves many of these habits into your setup: <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
 <p>Every tip below comes from <a href="https://code.claude.com/docs/en/best-practices">Anthropic’s best practices page</a> unless it names another Anthropic page or says “Our view”.</p>
 
         <section class="sec" aria-labelledby="why-does-the-context-window-shape-every-tip">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-does-the-context-window-shape-every-tip" tabindex="-1">Why does the context window shape every tip? <a class="anchor" href="#why-does-the-context-window-shape-every-tip" aria-hidden="true">#</a></h2>
 <p>Because Claude gets worse as its context fills. Anthropic’s best practices page says “Claude’s context window fills up fast, and performance degrades as it fills”, and calls the context window “the most important resource to manage”. Most of the habits below either save context or replace your attention with a check.</p>
 
         </section>
         <section class="sec" aria-labelledby="1-give-claude-a-way-to-verify-its-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="1-give-claude-a-way-to-verify-its-work" tabindex="-1">1. Give Claude a way to verify its work <a class="anchor" href="#1-give-claude-a-way-to-verify-its-work" aria-hidden="true">#</a></h2>
 <p>Give Claude a check it can run: tests, a build, or a screenshot to compare. Anthropic’s best practices page puts it as “the difference between a session you watch and one you walk away from.” Put the check in the prompt, as in the page’s example:</p>
 <pre class="language-txt"><code class="language-txt">write a validateEmail function. example test cases: user@example.com is true, invalid is false, user@.com is false. run the tests after implementing</code></pre>
@@ -267,7 +268,7 @@
 
         </section>
         <section class="sec" aria-labelledby="2-explore-first-then-plan-then-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="2-explore-first-then-plan-then-code" tabindex="-1">2. Explore first, then plan, then code <a class="anchor" href="#2-explore-first-then-plan-then-code" aria-hidden="true">#</a></h2>
 <p>Separate research and planning from implementation, so Claude does not solve the wrong problem. Anthropic’s best practices page gives four phases: explore, plan, implement, commit. Enter plan mode by pressing <code>Shift+Tab</code> until the status bar shows plan mode on, or start with:</p>
 <pre class="language-bash"><code class="language-bash">claude --permission-mode plan</code></pre>
@@ -276,14 +277,14 @@
 
         </section>
         <section class="sec" aria-labelledby="3-be-specific-in-your-prompts">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="3-be-specific-in-your-prompts" tabindex="-1">3. Be specific in your prompts <a class="anchor" href="#3-be-specific-in-your-prompts" aria-hidden="true">#</a></h2>
 <p>Reference specific files, mention constraints and point to example patterns. Anthropic’s best practices page contrasts “fix the login bug” with a prompt that names the symptom, the likely location in <code>src/auth/</code> and a failing test to write first. Use <code>@</code> to reference files, paste screenshots, or pipe data in:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">cat</span> error.log <span class="token operator">|</span> claude <span class="token parameter variable">-p</span> <span class="token string">"explain this error"</span></code></pre>
 
         </section>
         <section class="sec" aria-labelledby="4-what-should-go-in-claudemd">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="4-what-should-go-in-claudemd" tabindex="-1">4. What should go in <code>CLAUDE.md</code>? <a class="anchor" href="#4-what-should-go-in-claudemd" aria-hidden="true">#</a></h2>
 <p>Only what Claude can’t infer from code and needs in every session: Bash commands, code style that differs from defaults, testing instructions, repo etiquette. Run <code>/init</code> for a starter file and <code>/context</code> to confirm Claude loaded it. For each line, Anthropic’s best practices page asks “Would removing this cause Claude to make mistakes?” If not, cut it. Anthropic’s <a href="https://code.claude.com/docs/en/memory">memory docs</a> say to target under 200 lines per file. Our view: a <code>CLAUDE.md</code> that reads like a policy manual gets read like one. See <a href="/blog/give-claude-code-long-term-memory/">give Claude Code long term memory</a>. Our <a href="/blog/claude-md-best-practices/">CLAUDE.md best practices</a> page covers where each file lives and how <code>AGENTS.md</code> loads.</p>
 <figure class="mg" data-scene="clipboard"><img src="/blog/assets/media/claude-code-best-practices/clipboard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A clipboard holds a short checklist of four lines. Each box ticks itself in turn, and a fifth, longer line fades out and is struck through before it can be ticked."><figcaption>Short beats long: Anthropic's memory docs say to target under 200 lines per file.</figcaption></figure>
@@ -296,7 +297,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -305,25 +306,25 @@
 
         </section>
         <section class="sec" aria-labelledby="5-set-permissions-once-not-per-prompt">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="5-set-permissions-once-not-per-prompt" tabindex="-1">5. Set permissions once, not per prompt <a class="anchor" href="#5-set-permissions-once-not-per-prompt" aria-hidden="true">#</a></h2>
 <p>Pre-approve the tools you trust with <code>/permissions</code> and let sandboxed commands run without asking with <code>/sandbox</code>. Anthropic’s best practices page notes that with Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, where a classifier model blocks only what looks risky. On earlier versions that applies only on Pro, Max and Team plans. See <a href="/blog/why-does-claude-code-keep-asking-for-permission/">why Claude Code keeps asking for permission</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="6-use-hooks-for-rules-with-zero-exceptions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="6-use-hooks-for-rules-with-zero-exceptions" tabindex="-1">6. Use hooks for rules with zero exceptions <a class="anchor" href="#6-use-hooks-for-rules-with-zero-exceptions" aria-hidden="true">#</a></h2>
 <p>Use hooks for anything that must happen every time. Anthropic’s best practices page says “Unlike <code>CLAUDE.md</code> instructions which are advisory, hooks are deterministic and guarantee the action happens.” Ask Claude to “Write a hook that runs eslint after every file edit”, edit <code>.claude/settings.json</code> by hand, and run <code>/hooks</code> to see what is set. Our <a href="/blog/claude-code-hooks-explained/">hooks explainer</a> goes further.</p>
 
         </section>
         <section class="sec" aria-labelledby="7-send-research-to-subagents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="7-send-research-to-subagents" tabindex="-1">7. Send research to subagents <a class="anchor" href="#7-send-research-to-subagents" aria-hidden="true">#</a></h2>
 <p>Delegate investigation to subagents so the reading happens outside your main context. Anthropic’s best practices page says subagents “run in separate context windows and report back summaries”, and suggests prompts like “use subagents to investigate X”. Custom subagents live in <code>.claude/agents/</code>. The same page suggests a subagent review of the diff in a fresh context before you call a task done.</p>
 
         </section>
         <section class="sec" aria-labelledby="8-clear-context-between-tasks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="8-clear-context-between-tasks" tabindex="-1">8. Clear context between tasks <a class="anchor" href="#8-clear-context-between-tasks" aria-hidden="true">#</a></h2>
 <p>Run <code>/clear</code> between unrelated tasks. Anthropic’s best practices page says that if you have corrected Claude more than twice on the same issue in one session, the context is cluttered with failed approaches, so clear it and write a better prompt. For finer control:</p>
 <pre class="language-txt"><code class="language-txt">/compact Focus on the API changes</code></pre>
@@ -331,13 +332,13 @@
 
         </section>
         <section class="sec" aria-labelledby="9-run-several-sessions-side-by-side">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="9-run-several-sessions-side-by-side" tabindex="-1">9. Run several sessions side by side <a class="anchor" href="#9-run-several-sessions-side-by-side" aria-hidden="true">#</a></h2>
 <p>Run several sessions in parallel. Anthropic’s best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because “a fresh context improves code review”. Our <a href="/blog/manage-multiple-claude-code-sessions/">multiple sessions guide</a> covers the setups. On GitHub, <a href="/blog/what-is-claude-ship/">Claude Ship</a> (Anthropic, 23 Nov 2026) reviews pull requests.</p>
 
         </section>
         <section class="sec" aria-labelledby="claude-code-best-practices-at-a-glance-from-anthropics-docs-checked-15-oct-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="claude-code-best-practices-at-a-glance-from-anthropics-docs-checked-15-oct-2026" tabindex="-1">Claude Code best practices at a glance, from Anthropic’s docs, checked 15 Oct 2026 <a class="anchor" href="#claude-code-best-practices-at-a-glance-from-anthropics-docs-checked-15-oct-2026" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -400,7 +401,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-mistakes-does-anthropic-warn-about">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i></p>
           <h2 id="what-mistakes-does-anthropic-warn-about" tabindex="-1">What mistakes does Anthropic warn about? <a class="anchor" href="#what-mistakes-does-anthropic-warn-about" aria-hidden="true">#</a></h2>
 <p>Anthropic’s best practices page names five failure patterns:</p>
 <ul>
@@ -414,7 +415,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/meredith.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Meredith</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are the most important Claude Code best practices?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page opens with giving Claude a way to verify its work, then exploring and planning before coding. It says most best practices are based on one constraint: the context window fills up fast and performance degrades as it fills. So keep `CLAUDE.md` short and run /clear between unrelated tasks.</p></details>
           <details><summary>How long should `CLAUDE.md` be?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Short. Anthropic&#39;s memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not.</p></details>
@@ -431,26 +432,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -562,7 +564,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

@@ -1141,6 +1141,15 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 .sec.office-shot{padding:0 0 clamp(8px,2vw,24px)}
 .oshot{margin:0 auto;max-width:1180px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--raise);box-shadow:var(--sh2)}
 .oshot video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;background:var(--raise)}
+.oshot-demo{position:relative;max-width:1040px;aspect-ratio:1280/800}
+.oshot-demo .oshot-shot{display:block;width:100%;height:100%;object-fit:cover}
+.oshot-demo .oshot-shot.d,html[data-theme="dark"] .oshot-demo .oshot-shot.l{display:none}
+html[data-theme="dark"] .oshot-demo .oshot-shot.d{display:block}
+.oshot-demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s ease;background:transparent}
+.oshot-demo.ready iframe{opacity:1}
+.oshot-open{display:none}
+.oshot-hint{margin:12px auto 0;text-align:center;font-size:14px;color:var(--ink3)}
+@media (max-width:700px){.oshot-demo iframe{pointer-events:none}.oshot-open{display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0;padding:0 0 14px;font-weight:600;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}.oshot-hint{display:none}}
 .foot-dev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:center;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid #34312A}
 .foot-dev p{color:#CFC9BC;font-size:15px;line-height:1.55;max-width:44ch}
 .foot .foot-dev a.foot-gh{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 16px;border:1px solid #4A463D;border-radius:999px;color:#fff}
@@ -1310,14 +1319,12 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 
 </section>
 
-<!-- ===== OFFICE (founder, 2 Dec): the app recorded on our computer, cut to a 15 second loop (work/office-loop/make.sh) ===== -->
+<!-- ===== OFFICE (19 Dec): a clickable demo of the Pro app in docs/demo/. Plain HTML and CSS captured from the running app, no app source. ===== -->
 <section class="sec office-shot" id="office">
   <div class="wrap">
-    <figure class="oshot"><video id="officeShot" muted loop playsinline preload="none" poster="media/hero-sims-poster.webp?v=1796218478" width="1600" height="1000" aria-label="Recorded in the Munder Difflin app: the same team of agents at work in six simulations, the Off-white House, a pirate ship, a starship, a school of magic, a startup house and the original office.">
-      <source src="media/hero-sims-960.mp4?v=1796218478" type='video/mp4; codecs="avc1.64001F"' media="(max-width: 700px)">
-      <source src="media/hero-sims-1600-av1.mp4?v=1796218474" type='video/mp4; codecs="av01.0.08M.08"'>
-      <source src="media/hero-sims-1600.mp4?v=1796218460" type='video/mp4; codecs="avc1.640028"'>
-    </video></figure>
+    <figure class="oshot oshot-demo" id="officeDemoBox"><img class="oshot-shot l" src="demo/shots/home-light.webp" width="1280" height="800" alt="The Munder Difflin app: a pixel art office with Michael and the team at their desks, the sidebar of agents on the left" fetchpriority="high"><img class="oshot-shot d" src="demo/shots/home-dark.webp" width="1280" height="800" alt="" loading="lazy"><iframe id="officeDemo" data-src="demo/" title="A working demo of the Munder Difflin app. Click around: open tasks, read the inbox, add an agent, send Michael a message." width="1280" height="800" tabindex="-1"></iframe>
+      <a class="oshot-open" href="demo/" target="_blank" rel="noopener">Open the demo full screen</a></figure>
+    <p class="oshot-hint">This is a live demo of the app. Click around, add an agent, or send Michael a message.</p>
 
     <!-- Remote Office strip (founder, 4 Dec, M30-809): phone app, then the MCP (Pro), then the office on the computer.
          Facts: hive/shared/eng/kb-pro-supermemory/MCP-DESIGN.md (Pro: memory search and hand offs to the computer,
@@ -1643,10 +1650,10 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 <div class="sheet2" id="sendSheet" role="dialog" aria-modal="true" aria-labelledby="sendT">
   <div class="in">
     <h4 id="sendT">Send it to your computer</h4>
-    <p>Open this link on your Mac, Windows or Linux computer to download.</p>
+    <p>It runs on your Mac, Windows or Linux computer. Create your account now, then download it there.</p>
     <div class="rows">
-      <a class="btn btn-acc" id="mailMe" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload">Email the link to myself</a>
-      <button class="btn btn-line" id="copyLink">Copy the link</button>
+      <a class="btn btn-acc" id="signUp" href="https://harnessmd.com/signup">Create an account</a>
+      <button class="btn btn-line" id="copyLink">Copy the download link</button>
       <button class="btn btn-line" id="sendClose">Not now</button>
     </div>
   </div>
@@ -1766,6 +1773,7 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
         if (el.closest('.mddl-note')) return 'install_note';
         if (el.closest('#top')) return 'hero';
         if (el.closest('#buddy')) return 'stapler';
+        if (el.closest('#sendSheet')) return 'send_sheet';
         if (el.closest('footer')) return 'footer';
         var sec = el.closest('section[id]');
         return sec ? sec.id : 'other';
@@ -1785,6 +1793,8 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
           if (where === 'pricing') ph('plan_clicked', { plan: 'free', action: 'download' });
         } else if (host === 'harnessmd.com' && path.indexOf('/signin') === 0) {
           ph('signin_clicked', { button: where });
+        } else if (host === 'harnessmd.com' && path.indexOf('/signup') === 0) {
+          ph('signup_clicked', { button: where });
         } else if (host === 'harnessmd.com' && path.indexOf('/pro') === 0) {
           ph('plan_clicked', { plan: 'pro', action: 'checkout', button: where });
         } else if (path.indexOf('/pricing') === 0) {
@@ -1842,7 +1852,6 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
     document.head.appendChild(s);
   })();
 </script>
-<script>(function(){var v=document.getElementById('officeShot');if(!v)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=navigator.connection;if(c&&c.saveData)return;v.muted=true;var vis=!('IntersectionObserver' in window),go=false;var tick=function(){if(!go)return;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()};if(!vis)new IntersectionObserver(function(e){vis=e[0].isIntersecting;tick()},{threshold:0.15}).observe(v);var start=function(){go=true;tick()};if(document.readyState==='complete')start();else addEventListener('load',start)})();</script>
 <script>
 (function(){
   var still = /[?&]still/.test(location.search);
@@ -1871,7 +1880,7 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
   if(!arts.length||!('IntersectionObserver' in window))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return; /* posters only */
   var list=arts.map(function(a){var f=a.querySelector('iframe');return{a:a,f:f,id:f.getAttribute('data-id'),live:0,vis:0,asked:0}});
-  var by={};list.forEach(function(x){by[x.id]=x});
+  var by=Object.create(null);list.forEach(function(x){by[x.id]=x});
   function say(x,m){try{x.f.contentWindow.postMessage({md:m},'*')}catch(e){}}
   list.forEach(function(x){x.a.querySelector('.px-replay').addEventListener('click',function(){say(x,'restart')})});
   addEventListener('message',function(e){
@@ -1891,5 +1900,6 @@ html[data-theme="dark"] .rs-floor{background:linear-gradient(180deg,var(--sky) 0
 </script>
 <script>/* M30-809: the MCP pill card. Hover or keyboard focus shows it; a tap toggles it on a phone; a tap elsewhere or Escape closes it. */
 (function(){var c=document.querySelector('.mcp-chip');if(!c)return;var t=c.querySelector('.mcp-card');function place(){c.style.setProperty('--dx','0px');var r=t.getBoundingClientRect(),m=12,w=document.documentElement.clientWidth,dx=0;if(r.left<m)dx=m-r.left;else if(r.right>w-m)dx=w-m-r.right;c.style.setProperty('--dx',Math.round(dx)+'px')}c.addEventListener('pointerenter',place);c.addEventListener('focus',place);c.addEventListener('click',function(e){if(t.contains(e.target)&&c.classList.contains('on'))return;var on=!c.classList.contains('on');if(on)place();c.classList.toggle('on',on);if(!on)c.blur()});document.addEventListener('click',function(e){if(!c.contains(e.target))c.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape'){c.classList.remove('on');c.blur()}});addEventListener('resize',function(){c.classList.remove('on')})})();</script>
+<script>(function(){var box=document.getElementById('officeDemoBox'),f=document.getElementById('officeDemo');if(!box||!f)return;var go=function(){if(f.src)return;f.src='demo/'};addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.type==='md-demo-ready'){box.classList.add('ready');f.removeAttribute('tabindex')}});if(matchMedia('(max-width:700px)').matches)return;if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'900px 0px'}).observe(box);var idle=window.requestIdleCallback||function(c){setTimeout(c,1200)};if(document.readyState==='complete')idle(go);else addEventListener('load',function(){idle(go)})})();</script>
 </body>
 </html>

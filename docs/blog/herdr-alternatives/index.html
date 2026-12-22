@@ -241,7 +241,7 @@
 <p>Herdr is good at its job, so this post sorts the options by why you are leaving. For the wider field, see our roundup of <a href="/blog/best-claude-code-multi-agent-tools/">multi-agent tools built around Claude Code</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-herdr-exactly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-herdr-exactly" tabindex="-1">What is herdr, exactly? <a class="anchor" href="#what-is-herdr-exactly" aria-hidden="true">#</a></h2>
 <p>Herdr is an open source terminal multiplexer, written in Rust, that runs coding agents such as Claude Code, Codex and OpenCode in panes and labels each pane with the agent’s state. It is one binary that runs inside the terminal you already use. A background server owns the terminals, so closing the client or dropping an SSH connection does not stop the work: <code>ctrl+b q</code> detaches and <code>herdr</code> reattaches, per the <a href="https://github.com/herdrdev/herdr">herdr README</a>.</p>
 <p>Search results mix in forks such as codeaudit/herdr; the upstream project is herdrdev/herdr. We pulled its latest release on 14 Sep 2026:</p>
@@ -258,7 +258,7 @@ herdr-windows-x86_64.zip
 
         </section>
         <section class="sec" aria-labelledby="why-look-for-a-herdr-alternative">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-look-for-a-herdr-alternative" tabindex="-1">Why look for a herdr alternative? <a class="anchor" href="#why-look-for-a-herdr-alternative" aria-hidden="true">#</a></h2>
 <p>You might leave herdr for one of four reasons: you want a desktop window, memory shared between agents, a built-in orchestrator, or simply less software. None of the 21 English doc pages for herdr 0.9.0 covers shared memory, a task board or scheduling (checked 14 Sep 2026). Coordination comes as primitives: a script or an agent can run <code>herdr agent prompt reviewer &quot;Review the current diff&quot; --wait</code> and then <code>herdr agent wait reviewer --until blocked</code>. That is flexible if you enjoy writing the glue, and a weekend you won’t get back if you don’t.</p>
 <p>The real split is terminal tools versus task tools. In herdr, tmux or Claude Squad the unit is a terminal, and you read every one and decide what happens next. In a desktop app with an orchestrator the unit is a task: something assigns it, tracks it and asks you when it is stuck. Herdr’s own <a href="https://herdr.dev/compare/">compare page</a> argues the other side, and fairly: “quit their app and the agents stop; detach every Herdr client and they don’t.”</p>
@@ -272,7 +272,7 @@ herdr-windows-x86_64.zip
     <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -281,7 +281,7 @@ herdr-windows-x86_64.zip
 
         </section>
         <section class="sec" aria-labelledby="is-plain-tmux-enough-instead-of-herdr">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="is-plain-tmux-enough-instead-of-herdr" tabindex="-1">Is plain tmux enough instead of herdr? <a class="anchor" href="#is-plain-tmux-enough-instead-of-herdr" aria-hidden="true">#</a></h2>
 <p>Plain tmux is enough if you run two or three agents and check on them often. It keeps sessions alive over SSH, it is one package install away on any Linux or macOS machine, and it adds nothing between you and your shells. Zellij sits in the same category. Neither knows what runs inside a pane, so a Claude Code session that is thinking looks the same as one parked on a permission prompt. Where a hand built tmux setup starts to creak is covered in <a href="/blog/tmux-and-scripts-vs-an-agent-harness/">running agents in tmux vs an agent harness</a>.</p>
 <p>What herdr adds is knowing which agent needs you right now. Herdr’s <a href="https://herdr.dev/docs/concepts/">concepts docs</a> define the states: blocked means the agent needs input, approval or a decision; working means it is running; done means it finished and you have not looked yet; idle means finished and seen; unknown means herdr cannot tell. For agents it reads from the screen, the <a href="https://herdr.dev/docs/agents/">supported agents page</a> calls blocked detection deliberately strict: when no rule matches a prompt, herdr falls back to idle rather than guessing. Any replacement should answer that as fast, or you are back to cycling panes.</p>
@@ -289,7 +289,7 @@ herdr-windows-x86_64.zip
 
         </section>
         <section class="sec" aria-labelledby="which-herdr-alternatives-are-worth-trying">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-herdr-alternatives-are-worth-trying" tabindex="-1">Which herdr alternatives are worth trying? <a class="anchor" href="#which-herdr-alternatives-are-worth-trying" aria-hidden="true">#</a></h2>
 <p>Seven are active, each checked on its own repo or site on 14 Sep 2026. Pick by your reason for leaving.</p>
 <ul>
@@ -305,13 +305,13 @@ herdr-windows-x86_64.zip
 
         </section>
         <section class="sec" aria-labelledby="when-should-you-stay-on-herdr">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="when-should-you-stay-on-herdr" tabindex="-1">When should you stay on herdr? <a class="anchor" href="#when-should-you-stay-on-herdr" aria-hidden="true">#</a></h2>
 <p>Stay on herdr if you live in the terminal, work on remote machines over SSH, or want agents running after you close the client. Its 0.9.0 release manages local and saved SSH machines from one window, and its docs show it running from an ordinary SSH client on a phone with no mobile app. If what you really want is a crew that plans, remembers and asks before it guesses, a task tool saves you writing that layer yourself.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is herdr open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Herdr is licensed under Apache 2.0, per its GitHub repository checked on 14 Sep 2026. It launched under AGPL 3.0 in March 2026, added a commercial license option on 26 May 2026, and was relicensed to Apache 2.0 on 22 Jul 2026, so reviews that still call it AGPL are out of date.</p></details>
           <details><summary>Does herdr work on Windows?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Herdr&#39;s changelog marks Windows support as generally available in 0.8.2 on 19 Aug 2026, and the 0.9.0 release on 7 Sep 2026 ships a Windows x86_64 build next to the Linux and macOS builds. Early August posts that call Windows a beta predate that change.</p></details>
@@ -328,6 +328,14 @@ herdr-windows-x86_64.zip
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Comparisons</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-skydive-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/openai-skydive-alternatives/">OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</a></h3>
+    <p>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
@@ -341,14 +349,6 @@ herdr-windows-x86_64.zip
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
     <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
-    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
 </div>
 
@@ -460,7 +460,7 @@ herdr-windows-x86_64.zip
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

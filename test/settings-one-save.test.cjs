@@ -60,40 +60,32 @@ test('the footer offers Save, and it is the only Save left in the modal', () => 
   assert.doesNotMatch(MODAL, /onBlur=\{\(\) => void saveMaxTurns\(\)\}/, 'maxTurns saves on blur again');
 });
 
-// --- the two deliberate exceptions ------------------------------------------
-
-test('API keys still save immediately: there is no staged value to hold', () => {
-  // The broker is write-only — nothing can read a key back to diff it — so a
-  // key cannot participate in a staged form.
-  const engines = read('src/renderer/src/components/AiEnginesSettings.tsx');
-  assert.match(engines, /saveKey\(/, 'the per-provider key save was removed');
-  assert.match(MODAL, /saveOpenAiVoiceKey/, 'the voice key save was folded into saveAll');
-});
-
-test('Free Flow still saves immediately: it arms a global hotkey', () => {
-  // Staging it would leave main's hotkey and the checkbox disagreeing until
-  // someone pressed Save.
-  assert.match(MODAL, /window\.cth\.freeflowSetConfig\(/, 'freeflow no longer persists on its own');
+test('keys and connections go through the same Save, as tasks after the config', () => {
+  const i = MODAL.indexOf('const saveAll');
+  const body = MODAL.slice(i, MODAL.indexOf('\n  };', i));
+  assert.match(body, /await draft\.commit\(base, \(patch\) => window\.cth\.updateConfig\(patch\)\)/);
+  // A key is write-only, so a failed one is said, never shown as saved.
+  assert.match(body, /if \(!result\.ok\) \{ setSaveBad\(true\);/);
 });
 
 // --- A2: Connections tidying -------------------------------------------------
 
-test('the section heading is defined once, not written out seventeen times', () => {
-  assert.match(MODAL, /const sectionHead = \{/);
-  const inline = MODAL.match(/fontFamily: 'var\(--cth-font-display\)', fontSize: 8, lineHeight: '12px',/g) ?? [];
-  assert.equal(inline.length, 1, `${inline.length} inline copies remain — only the const should define it`);
+test('the section heading and the divider are defined once, in the Settings kit', () => {
+  const kit = read('src/renderer/src/components/settings/classicChrome.ts');
+  assert.match(kit, /sectionHead: CLASSIC_HEAD,/);
+  assert.match(kit, /rule: \{ height: 2, background: 'var\(--cth-ink-300\)' \}/);
+  assert.match(MODAL, /\} = settingsKit;/, 'the modal must read its styles off the kit');
+  assert.doesNotMatch(MODAL, /fontFamily: 'var\(--cth-font-display\)', fontSize: 8, lineHeight: '12px',/,
+    'an inline heading style is back');
+  assert.doesNotMatch(MODAL, /\{\{ height: 2, background: 'var\(--cth-ink-300\)' \}\}/,
+    'an inline divider is back');
 });
 
-test('the divider between Connections sections is defined once too', () => {
-  assert.match(MODAL, /const sectionRule = \{/);
-  const inline = MODAL.match(/\{\{ height: 2, background: 'var\(--cth-ink-300\)' \}\}/g) ?? [];
-  assert.equal(inline.length, 0, 'an inline divider survived the extraction');
-});
-
-test('no integration was removed from Connections', () => {
-  // The founder was explicit: nothing is deleted from this tab.
-  for (const key of ['settings.connections.slack', 'settings.connections.webhooks']) {
-    assert.ok(MODAL.includes(key), `${key} vanished from the Connections tab`);
-  }
-  assert.match(MODAL, /slackStart|slackStop/, 'the Slack lifecycle controls are gone');
+test('Slack and webhooks can still be set up', () => {
+  // The founder was explicit: nothing is deleted. Slack is in Connections,
+  // webhooks are in Triggers.
+  const slack = read('src/renderer/src/components/settings/ConnectionsSection.tsx');
+  assert.match(slack, /window\.cth\.slackStart\(\)/);
+  assert.match(slack, /window\.cth\.slackStop\(\)/);
+  assert.match(read('src/renderer/src/components/triggers/TriggersTab.tsx'), /<WebhooksSection /);
 });

@@ -248,7 +248,7 @@
 <p>New to the tool? <a href="/blog/what-is-opencode/">What is OpenCode</a> covers the basics, the <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms, and <a href="/blog/opencode-2-0/">OpenCode 2.0</a> covers the rewrite this release builds on. If you run Claude Code subagents too, our <a href="/blog/claude-code-max-plan-tips/">Max plan guide</a> covers that side.</p>
 
         <section class="sec" aria-labelledby="what-is-new-in-opencode-23">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-new-in-opencode-23" tabindex="-1">What is new in OpenCode 2.3? <a class="anchor" href="#what-is-new-in-opencode-23" aria-hidden="true">#</a></h2>
 <p>Three highlights: background subagents by default, quieter transcripts by default, and Jump to message in the desktop app. The table is our selection from the <a href="https://github.com/anomalyco/opencode/releases/tag/v2.3.0">v2.3.0 notes</a> and, for the last row, the <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.6">v2.2.6 notes</a>, both read on 13 Nov 2026.</p>
 <div class="table-scroll">
@@ -304,7 +304,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-do-background-subagents-change-for-the-parent-session">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-do-background-subagents-change-for-the-parent-session" tabindex="-1">What do background subagents change for the parent session? <a class="anchor" href="#what-do-background-subagents-change-for-the-parent-session" aria-hidden="true">#</a></h2>
 <p>The parent no longer waits: a subagent hands back its session ID straight away and reports in when it goes idle. The v2.3.0 notes put it this way: “Subagents now return immediately, continue in the background, and report back whenever they become idle. You can keep working in the parent session while multiple subagents run concurrently.”</p>
 <p>OpenCode’s <a href="https://opencode.ai/docs/agents/">agents docs</a>, read on 13 Nov 2026, add: “the parent receives a report when a child goes idle, and again after each later round of work.”</p>
@@ -313,7 +313,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-see-every-step-in-the-transcript-again">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-see-every-step-in-the-transcript-again" tabindex="-1">How do you see every step in the transcript again? <a class="anchor" href="#how-do-you-see-every-step-in-the-transcript-again" aria-hidden="true">#</a></h2>
 <p>Set Verbosity to <code>medium</code> or <code>high</code> in settings, or set <code>session.verbosity</code> in your TUI config, per the v2.3.0 notes. The new default is <code>low</code>, which “summarizes each run of tools and thoughts into one activity row”, and the notes add: “A <code>session.verbosity</code> you already set is kept.”</p>
 <p>OpenCode’s <a href="https://opencode.ai/docs/cli/config">settings docs</a> say terminal settings live in one global file, <code>~/.config/opencode/cli.json</code>, and that you can press <code>Ctrl+P</code>, then select <strong>Open settings</strong>, from the TUI. Following the <code>session</code> block on that page, the key looks like this:</p>
@@ -327,7 +327,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-jump-to-message">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-is-jump-to-message" tabindex="-1">What is Jump to message? <a class="anchor" href="#what-is-jump-to-message" aria-hidden="true">#</a></h2>
 <p>It is a desktop app command that searches the prompts in your current session and jumps straight to one. The v2.3.0 notes say to open <strong>Jump to message</strong> from the command palette or press <code>Cmd+Alt+G</code> (<code>Ctrl+Alt+G</code> on Windows and Linux). The notes add that it finds “prompts not yet loaded in the timeline”.</p>
 <figure class="mg" data-scene="elevator"><img src="/blog/assets/media/opencode-2-3/elevator.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. An elevator car rides up a glass shaft past floors, each labelled prompt, then stops at one and its doors slide open. A panel beside the shaft reads Jump to message and Cmd Alt G. A tap on a floor sends the car there."><figcaption>Jump to message opens with Cmd+Alt+G or Ctrl+Alt+G, per the v2.3.0 notes of 13 Nov 2026.</figcaption></figure>
@@ -340,7 +340,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -349,7 +349,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-else-changed-in-23">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-else-changed-in-23" tabindex="-1">What else changed in 2.3? <a class="anchor" href="#what-else-changed-in-23" aria-hidden="true">#</a></h2>
 <p>Mostly experiments and fixes. Our picks from the v2.3.0 notes:</p>
 <ul>
@@ -362,7 +362,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-upgrade-to-opencode-23">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-you-upgrade-to-opencode-23" tabindex="-1">How do you upgrade to OpenCode 2.3? <a class="anchor" href="#how-do-you-upgrade-to-opencode-23" aria-hidden="true">#</a></h2>
 <p>Use one of the install commands in OpenCode’s <a href="https://github.com/anomalyco/opencode">README</a>. On 13 Nov 2026 the <a href="https://registry.npmjs.org/@opencode/cli">npm registry</a> gave 2.3.0 as the <code>latest</code> tag for <code>@opencode/cli</code>. The README lists these, and calls the Homebrew tap “recommended, always up to date”:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> i <span class="token parameter variable">-g</span> @opencode/cli@latest
@@ -374,7 +374,7 @@ brew <span class="token function">install</span> anomalyco/tap/opencode-v2</code
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-watch-for-when-upgrading">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-should-you-watch-for-when-upgrading" tabindex="-1">What should you watch for when upgrading? <a class="anchor" href="#what-should-you-watch-for-when-upgrading" aria-hidden="true">#</a></h2>
 <p>Two defaults changed: subagents always run in the background, and transcripts default to <code>low</code>. Details from the notes:</p>
 <ol>
@@ -388,21 +388,21 @@ brew <span class="token function">install</span> anomalyco/tap/opencode-v2</code
 
         </section>
         <section class="sec" aria-labelledby="how-does-23-relate-to-opencode-20">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-does-23-relate-to-opencode-20" tabindex="-1">How does 2.3 relate to OpenCode 2.0? <a class="anchor" href="#how-does-23-relate-to-opencode-20" aria-hidden="true">#</a></h2>
 <p>It finishes an idea 2.0 started: background subagents went from one option to the only mode. Anomaly’s 2.0 post, dated 12 Oct 2026, introduced them and said “This happens automatically but you can also trigger it manually”. In 2.3 the agents docs say subagents “always run in the background”.</p>
 <p>Our <a href="/blog/opencode-2-0/">OpenCode 2.0 guide</a> covers the service, Code Mode and the plugin break that came first. On the <a href="https://github.com/anomalyco/opencode/releases">GitHub releases page</a>, v2.2.0 (27 Oct 2026) through v2.2.7 (10 Nov 2026) sit between them. Unlike v2.2.0, the v2.3.0 notes have no breaking changes section, so we think 2.3 is a defaults release, not a migration.</p>
 
         </section>
         <section class="sec" aria-labelledby="munder-difflin-and-opencode">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="munder-difflin-and-opencode" tabindex="-1">Munder Difflin and OpenCode <a class="anchor" href="#munder-difflin-and-opencode" aria-hidden="true">#</a></h2>
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read on 13 Nov 2026, names OpenCode among the agent CLIs it “Wraps”. For other options, see <a href="/blog/opencode-alternatives/">OpenCode alternatives</a> and <a href="/blog/opencode-vs-claude-code/">OpenCode vs Claude Code</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/opencode-2-3/motion.css"><script defer src="/blog/assets/media/opencode-2-3/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is new in OpenCode 2.3?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The v2.3.0 release notes, published on GitHub on 13 Nov 2026, list three highlights: background subagents by default, quieter transcripts by default, and Jump to message in the desktop app. The notes also add experimental MCP events behind the mcp_events flag, client certificates for providers, and a long list of fixes.</p></details>
           <details><summary>Can I stop OpenCode 2.3 subagents from running in the background?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The v2.3.0 notes name no setting for that. They say subagents now always run in the background, return their session ID immediately and report to their parent whenever they become idle. OpenCode&#39;s agents docs, read on 13 Nov 2026, also say subagents always run in the background.</p></details>
@@ -419,27 +419,27 @@ brew <span class="token function">install</span> anomalyco/tap/opencode-v2</code
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-model-for-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-work/">ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)</a></h3>
-    <p>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-model-for-agents/">Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</a></h3>
+    <p>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-the-anthropic-economic-index/">What Is the Anthropic Economic Index? The Dec 2026 Report</a></h3>
-    <p>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-effort-levels/">Claude Opus 5.6 effort levels: low to max, and when to change them</a></h3>
+    <p>Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</p>
   </div>
 </div>
 
@@ -551,7 +551,7 @@ brew <span class="token function">install</span> anomalyco/tap/opencode-v2</code
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

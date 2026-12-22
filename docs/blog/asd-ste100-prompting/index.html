@@ -241,11 +241,11 @@
 
         <p>Add “explain this in ASD-STE100, about 80% of the way” to a prompt and the answer comes back in short, plain sentences. Verdict: it is a cheap prompting upgrade, and it is only the first of four. Checked 5 Oct 2026.</p>
 <figure class="mg" data-scene="ladder"><img src="/blog/assets/media/asd-ste100-prompting/ladder.png" width="1360" height="765" loading="lazy" decoding="async" alt="Animation. Five grey lines of messy text shrink into five short clean lines, turn into the boxes of a diagram, then into a web page with a bar chart and a slider, then into a video player."><figcaption>The four tricks in order: clean writing, a diagram, a web page, a video.</figcaption></figure>
-<p>The trick comes from <a href="https://x.com/karpathy/status/2105819303471976479">a post by Andrej Karpathy</a> on 2 Oct 2026. Karpathy helped start OpenAI and <a href="https://www.searchenginejournal.com/karpathy-llm-aircraft-manual-writing/591813/">joined Anthropic’s pretraining team</a> in May 2026. His post had more than 6.7 million views when we checked.</p>
-<p>If your AI work is code, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. More how to posts sit in our <a href="/blog/topics/guides/">Guides hub</a>.</p>
+<p>The trick comes from a post Andrej Karpathy wrote on 2 Oct 2026. Karpathy helped start OpenAI and <a href="https://www.searchenginejournal.com/karpathy-llm-aircraft-manual-writing/591813/">joined Anthropic’s pretraining team</a> in May 2026. His post had more than 6.7 million views when we checked.</p>
+<p><a href="https://harnessmd.com/download?src=asd-ste100-prompting&amp;cta=intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. More how to posts sit in our <a href="/blog/topics/guides/">Guides hub</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-asd-ste100">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-asd-ste100" tabindex="-1">What is ASD-STE100? <a class="anchor" href="#what-is-asd-ste100" aria-hidden="true">#</a></h2>
 <p>ASD-STE100 is <a href="https://en.wikipedia.org/wiki/Simplified_Technical_English">Simplified Technical English</a>, a rule book for writing aircraft maintenance manuals so that a mechanic anywhere reads each step the same way. AECMA, the European aerospace industry association, released the first version in 1985. Issue 9 came out in January 2025, and the standard has been free of charge since 2013.</p>
 <p>The rules are strict:</p>
@@ -260,7 +260,7 @@
 
         </section>
         <section class="sec" aria-labelledby="why-ask-for-80-and-not-all-of-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-ask-for-80-and-not-all-of-it" tabindex="-1">Why ask for 80% and not all of it? <a class="anchor" href="#why-ask-for-80-and-not-all-of-it" aria-hidden="true">#</a></h2>
 <p>Because the full standard is very strict. Karpathy wrote that he sometimes softens the request to “80% of the way to ASD-STE100” because the specification is quite stringent. Our view: it was built for repair steps, and an answer held to its dictionary can sound robotic and lose some natural tone.</p>
 <p>The prompt:</p>
@@ -271,7 +271,7 @@ Follow ASD-STE100 about 80% of the way.
 
         </section>
         <section class="sec" aria-labelledby="what-does-an-asd-ste100-answer-look-like">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-an-asd-ste100-answer-look-like" tabindex="-1">What does an ASD-STE100 answer look like? <a class="anchor" href="#what-does-an-asd-ste100-answer-look-like" aria-hidden="true">#</a></h2>
 <p>Shorter, with one idea per sentence. We gave Claude Opus 5.5 a typical chatbot paragraph on 5 Oct 2026 and asked for the same content at 80%.</p>
 <div class="table-scroll">
@@ -308,7 +308,7 @@ Follow ASD-STE100 about 80% of the way.
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -317,7 +317,7 @@ Follow ASD-STE100 about 80% of the way.
 
         </section>
         <section class="sec" aria-labelledby="trick-2-ask-for-a-diagram">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="trick-2-ask-for-a-diagram" tabindex="-1">Trick 2: ask for a diagram <a class="anchor" href="#trick-2-ask-for-a-diagram" aria-hidden="true">#</a></h2>
 <p>Even clean writing still has to be read. Karpathy’s second tip is to skip the writing: ask your model to create a diagram, which can be much easier to process and understand.</p>
 <pre><code>Do not explain this in text.
@@ -328,7 +328,7 @@ Draw a diagram of how a request moves through our login flow.
 
         </section>
         <section class="sec" aria-labelledby="trick-3-ask-for-the-output-in-html">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="trick-3-ask-for-the-output-in-html" tabindex="-1">Trick 3: ask for the output in HTML <a class="anchor" href="#trick-3-ask-for-the-output-in-html" aria-hidden="true">#</a></h2>
 <p>Add “in HTML” and you get a web page you can click, not a block of text. Karpathy says language models are getting really good at front end work and can create interactive pages with animations.</p>
 <p>A prompt to try:</p>
@@ -342,7 +342,7 @@ the return and the number of years.
 
         </section>
         <section class="sec" aria-labelledby="trick-4-ask-for-an-explainer-video">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="trick-4-ask-for-an-explainer-video" tabindex="-1">Trick 4: ask for an explainer video <a class="anchor" href="#trick-4-ask-for-an-explainer-video" aria-hidden="true">#</a></h2>
 <p>This is the format Karpathy is most bullish on: a fully custom explainer video on any topic. His example prompt:</p>
 <pre><code>Create a 3b1b style video explainer on X.
@@ -353,7 +353,7 @@ Use my ElevenLabs API key for audio narration.
 
         </section>
         <section class="sec" aria-labelledby="the-four-tricks-side-by-side">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="the-four-tricks-side-by-side" tabindex="-1">The four tricks side by side <a class="anchor" href="#the-four-tricks-side-by-side" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -392,7 +392,7 @@ Use my ElevenLabs API key for audio narration.
 
         </section>
         <section class="sec" aria-labelledby="why-do-these-tricks-matter-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="why-do-these-tricks-matter-now" tabindex="-1">Why do these tricks matter now? <a class="anchor" href="#why-do-these-tricks-matter-now" aria-hidden="true">#</a></h2>
 <p>Because reading the output is becoming the job. Karpathy’s summary has two parts:</p>
 <ol>
@@ -401,12 +401,13 @@ Use my ElevenLabs API key for audio narration.
 </ol>
 <p>His advice is to push the boundaries and be surprised.</p>
 <p>The same holds when agents write code for you: the limit is how fast you can check their work. <a href="/blog/how-to-use-claude-code-plan-mode/">Plan mode in Claude Code</a> helps before the work starts, and <a href="/blog/context-engineering-for-ai-agents/">context engineering</a> decides what the agent reads. These four tricks help at the other end, when the answer comes back.</p>
-<p>Start with the 80% line today. It costs seven words.</p>
+<p>Karpathy’s notes on coding agents also led to a rules file that he did not write himself: see <a href="/blog/karpathy-claude-md/">the Karpathy CLAUDE.md</a>. For drafts that read like a chatbot wrote them, see <a href="/blog/make-chatgpt-sound-more-human/">how to make ChatGPT sound more human</a>.</p>
+<p>Start with the 80% line today. It costs seven words. To have ChatGPT apply a line like this in every chat, put it in your <a href="/blog/chatgpt-custom-instructions/">custom instructions</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/asd-ste100-prompting/motion.css"><script defer src="/blog/assets/media/asd-ste100-prompting/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is ASD-STE100?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>ASD-STE100 is Simplified Technical English, a controlled language first written for aircraft maintenance manuals. It has about 900 approved words and 53 writing rules, such as short sentences and the active voice. The ASD, the European aerospace and defence industry group, maintains it, and it has been free of charge since 2013.</p></details>
           <details><summary>What prompt do I use for ASD-STE100?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Add one line to your request: explain this in ASD-STE100, about 80% of the way. Andrej Karpathy suggested the 80% version on 2 Oct 2026 because the full specification is quite strict.</p></details>
@@ -423,26 +424,27 @@ Use my ElevenLabs API key for audio narration.
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -554,7 +556,7 @@ Use my ElevenLabs API key for audio narration.
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

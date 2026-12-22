@@ -75,7 +75,7 @@
     "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/context-engineering-for-ai-agents/" },
-  "keywords": "context engineering, context engineering for ai agents, context window management, agent context window, context rot",
+  "keywords": "context engineering, context engineering for ai agents, context window management, agent context window",
   "articleSection": "Guides",
   "inLanguage": "en-US",
   "url": "https://munderdiffl.in/blog/context-engineering-for-ai-agents/"
@@ -100,7 +100,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What is context engineering?", "acceptedAnswer": { "@type": "Answer", "text": "Context engineering is the discipline of deciding exactly what tokens occupy a model's finite context window at each step — instructions, tools, retrieved memory, and history — so the model has what it needs and nothing it doesn't. It's the system-level successor to prompt engineering: prompt engineering tunes the wording of one message, context engineering curates the whole window over a long-running, multi-turn agent." } },
     { "@type": "Question", "name": "How is context engineering different from prompt engineering?", "acceptedAnswer": { "@type": "Answer", "text": "Prompt engineering optimizes a single static prompt. Context engineering manages a dynamic, growing window across many turns and often many agents — what to load, what to retrieve just-in-time, what to summarize, and what to keep out of the window entirely. For agents that run for hours and call dozens of tools, the prompt is the smallest part of the problem." } },
-    { "@type": "Question", "name": "What is context rot?", "acceptedAnswer": { "@type": "Answer", "text": "Context rot is the degradation in answer quality as a context window fills up. More tokens isn't strictly better: irrelevant history, stale tool output, and contradictory notes distract the model and crowd out what matters. A large window is a budget to spend carefully, not a bucket to fill." } },
+    { "@type": "Question", "name": "What is context rot?", "acceptedAnswer": { "@type": "Answer", "text": "Context rot is the drop in answer quality as a context window fills up. Our context rot guide covers the signs and the handoff fix for long chats." } },
     { "@type": "Question", "name": "Why does context engineering matter more in a multi-agent system?", "acceptedAnswer": { "@type": "Answer", "text": "Because every agent has its own finite window and they must coordinate. If you pour all shared state into every agent's context, you pay for it in tokens, latency, and confusion. The fix is to give each agent a small, role-scoped window and keep the shared state — mailboxes, logs, the plan — in files the agent reads on demand." } }
     
   ]
@@ -261,14 +261,14 @@ exact phrasing of any one message is a rounding error. What decides whether the 
 you design. That design discipline is <strong>context engineering</strong>.</p>
 
         <section class="sec" aria-labelledby="the-window-is-a-budget-not-a-bucket">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-window-is-a-budget-not-a-bucket" tabindex="-1">The window is a budget, not a bucket <a class="anchor" href="#the-window-is-a-budget-not-a-bucket" aria-hidden="true">#</a></h2>
 <p>Every model has a finite context window, and that window is the agent’s entire working memory. Newer
 models advertise enormous windows — hundreds of thousands of tokens, sometimes a million — and the
 intuitive conclusion is “great, I’ll just put everything in.” That intuition is wrong, and it’s the
 single most expensive mistake in agent design.</p>
 <p>Quality does not increase monotonically with tokens. Past a certain fill level, answers get <em>worse</em> —
-a phenomenon now widely called <strong>context rot</strong>. Irrelevant history distracts the model; stale tool
+a phenomenon now widely called <strong><a href="/blog/context-rot/">context rot</a></strong>. Irrelevant history distracts the model; stale tool
 output gets mistaken for current state; two notes that contradict each other pull the model in two
 directions. The window is a budget you spend, and every token you add has a cost in attention even
 when it’s free in dollars. The job of context engineering is to spend that budget on the
@@ -289,7 +289,7 @@ context as something to curate, not accumulate.</p>
 
         </section>
         <section class="sec" aria-labelledby="multi-agent-makes-it-sharper">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="multi-agent-makes-it-sharper" tabindex="-1">Multi-agent makes it sharper <a class="anchor" href="#multi-agent-makes-it-sharper" aria-hidden="true">#</a></h2>
 <p>In a single-agent setup you can sometimes get away with a messy window. In a hive you can’t. Every
 agent has its own window, and they have to coordinate. The naive design — one giant shared context that
@@ -309,7 +309,7 @@ the slice it needs.</p>
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -318,7 +318,7 @@ the slice it needs.</p>
 
         </section>
         <section class="sec" aria-labelledby="four-moves-that-keep-the-window-lean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="four-moves-that-keep-the-window-lean" tabindex="-1">Four moves that keep the window lean <a class="anchor" href="#four-moves-that-keep-the-window-lean" aria-hidden="true">#</a></h2>
 <h3 id="1-isolation-one-small-window-per-agent" tabindex="-1">1. Isolation — one small window per agent <a class="anchor" href="#1-isolation-one-small-window-per-agent" aria-hidden="true">#</a></h3>
 <p>The first and biggest lever is to give each agent its <strong>own</strong> context, scoped to its <strong>own</strong> role.
@@ -368,7 +368,7 @@ you no longer need for window you do.</p>
 
         </section>
         <section class="sec" aria-labelledby="a-practical-checklist">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="a-practical-checklist" tabindex="-1">A practical checklist <a class="anchor" href="#a-practical-checklist" aria-hidden="true">#</a></h2>
 <p>When an agent underperforms, resist the urge to rewrite its prompt first. Audit its window instead:</p>
 <ol>
@@ -390,7 +390,7 @@ better sentence; it’s a cleaner window.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-is-the-durable-skill">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="why-this-is-the-durable-skill" tabindex="-1">Why this is the durable skill <a class="anchor" href="#why-this-is-the-durable-skill" aria-hidden="true">#</a></h2>
 <p>Models will keep getting bigger windows, and every jump tempts people to stop curating. Don’t. A bigger
 window raises the ceiling on what you <em>can</em> hold; it does nothing to change the fact that signal beats
@@ -404,11 +404,11 @@ it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is context engineering?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context engineering is the discipline of deciding exactly what tokens occupy a model&#39;s finite context window at each step — instructions, tools, retrieved memory, and history — so the model has what it needs and nothing it doesn&#39;t. It&#39;s the system-level successor to prompt engineering: prompt engineering tunes the wording of one message, context engineering curates the whole window over a long-running, multi-turn agent.</p></details>
           <details><summary>How is context engineering different from prompt engineering?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Prompt engineering optimizes a single static prompt. Context engineering manages a dynamic, growing window across many turns and often many agents — what to load, what to retrieve just-in-time, what to summarize, and what to keep out of the window entirely. For agents that run for hours and call dozens of tools, the prompt is the smallest part of the problem.</p></details>
-          <details><summary>What is context rot?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context rot is the degradation in answer quality as a context window fills up. More tokens isn&#39;t strictly better: irrelevant history, stale tool output, and contradictory notes distract the model and crowd out what matters. A large window is a budget to spend carefully, not a bucket to fill.</p></details>
+          <details><summary>What is context rot?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Context rot is the drop in answer quality as a context window fills up. Our context rot guide covers the signs and the handoff fix for long chats.</p></details>
           <details><summary>Why does context engineering matter more in a multi-agent system?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because every agent has its own finite window and they must coordinate. If you pour all shared state into every agent&#39;s context, you pay for it in tokens, latency, and confusion. The fix is to give each agent a small, role-scoped window and keep the shared state — mailboxes, logs, the plan — in files the agent reads on demand.</p></details>
         </section>
 
@@ -420,26 +420,27 @@ it’s free and open source.</p>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -551,7 +552,7 @@ it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

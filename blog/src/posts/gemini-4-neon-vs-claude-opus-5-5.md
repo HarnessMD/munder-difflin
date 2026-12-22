@@ -21,6 +21,8 @@ faq:
 
 Gemini 4 Neon is the cheaper model, at $18.00 against $24.00 for 1M input plus 1M output tokens on 19 Nov 2026, while Claude Opus 5.5 has the larger default output limit and is what Claude Code runs by default. Both take a context of about 1M tokens.
 
+Update 22 Dec 2026: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 Dec 2026. Our pages cover [Opus 5.6 vs Opus 5.5](/blog/claude-opus-5-6-vs-opus-5-5/), [moving API code to Opus 5.6](/blog/claude-opus-5-6-migration-guide/) and [Opus 5.6 for coding agents](/blog/claude-opus-5-6-for-coding/).
+
 Our [Gemini 4 Neon page](/blog/gemini-4-neon/) covers the launch; [Gemini 4 Argon vs Claude Opus 5.5](/blog/gemini-4-argon-vs-claude-opus-5-5/) covers Argon.
 
 ## Gemini 4 Neon vs Claude Opus 5.5 at a glance (checked 19 Nov 2026)

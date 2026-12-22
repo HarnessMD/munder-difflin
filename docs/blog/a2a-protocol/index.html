@@ -245,28 +245,28 @@
 <p>This guide is on the blog of <a href="https://harnessmd.com/download?src=a2a-protocol&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to the app? Its <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-the-a2a-protocol">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-a2a-protocol" tabindex="-1">What is the A2A protocol? <a class="anchor" href="#what-is-the-a2a-protocol" aria-hidden="true">#</a></h2>
 <p>It is a shared language for agents that do not share code or a vendor. The <a href="https://a2a-protocol.org/latest/specification/">spec</a> calls it “an open standard designed to facilitate communication and interoperability between independent, potentially opaque AI agent systems”. The <a href="https://github.com/a2aproject/A2A">repo README</a> lists “JSON-RPC 2.0 over HTTP(S)”.</p>
 <p>Our view: agents in one office on one computer rarely need it. <a href="/blog/when-do-agents-need-an-agent-protocol/">When Do AI Agents Actually Need an Agent Protocol?</a> puts the line at a boundary: another team, vendor or network.</p>
 
         </section>
         <section class="sec" aria-labelledby="who-governs-a2a-and-which-version-is-current">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="who-governs-a2a-and-which-version-is-current" tabindex="-1">Who governs A2A, and which version is current? <a class="anchor" href="#who-governs-a2a-and-which-version-is-current" aria-hidden="true">#</a></h2>
 <p>The Linux Foundation hosts it. The README says it is “an open source project under the Linux Foundation, contributed by Google”, which the Foundation <a href="https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents">announced</a> on 23 June 2025.</p>
 <p>The spec site reads “Latest Released Version 1.0.0”; the repo’s <a href="https://github.com/a2aproject/A2A/releases/tag/v1.0.1">latest release</a> is v1.0.1, a fix release from 28 May 2026. <a href="https://a2a-protocol.org/latest/whats-new-v1/">What’s New in v1.0</a> says <code>protocolVersion</code> “moved from AgentCard to individual AgentInterface objects”, and the top level <code>url</code> and <code>preferredTransport</code> now live in <code>supportedInterfaces</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-is-an-agent-card">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-is-an-agent-card" tabindex="-1">What is an Agent Card? <a class="anchor" href="#what-is-an-agent-card" aria-hidden="true">#</a></h2>
 <p>It is the public JSON file that tells other agents how to call yours. The spec defines it as “A JSON metadata document published by an A2A Server, describing its identity, capabilities, skills, service endpoint, and authentication requirements.” Clients find it at <code>https://{server_domain}/.well-known/agent-card.json</code>.</p>
 <p>Section 4.4.1 marks eight fields required: <code>name</code>, <code>description</code>, <code>supportedInterfaces</code>, <code>version</code>, <code>capabilities</code>, <code>defaultInputModes</code>, <code>defaultOutputModes</code> and <code>skills</code>. Each skill needs <code>id</code>, <code>name</code>, <code>description</code> and <code>tags</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-does-a2a-relate-to-mcp">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-a2a-relate-to-mcp" tabindex="-1">How does A2A relate to MCP? <a class="anchor" href="#how-does-a2a-relate-to-mcp" aria-hidden="true">#</a></h2>
 <p>They do different jobs. The spec’s Appendix B says MCP is how agents “connect to and interact with tools, APIs, data sources, and other external resources”, while A2A is “about how agents partner or delegate work”. <a href="/blog/mcp-and-skills-in-a-hive/">Bringing Your MCP Servers and Skills Into a Hive of Agents</a> covers the MCP side.</p>
 
@@ -278,7 +278,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -287,7 +287,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-two-agents-draft-and-check-an-agent-card">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-two-agents-draft-and-check-an-agent-card" tabindex="-1">How do two agents draft and check an Agent Card? <a class="anchor" href="#how-do-two-agents-draft-and-check-an-agent-card" aria-hidden="true">#</a></h2>
 <p>One agent drafts <code>agent-card.json</code> from a brief, and a second checks it against the spec.</p>
 <p><strong>Sample input</strong>, saved as <code>agent-brief.md</code> (Puddleby Supply Co. is fictional):</p>
@@ -359,31 +359,31 @@ For a person: the endpoint is a placeholder. Confirm the server checks the JWT.<
 
         </section>
         <section class="sec" aria-labelledby="what-must-a-person-check">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-must-a-person-check" tabindex="-1">What must a person check? <a class="anchor" href="#what-must-a-person-check" aria-hidden="true">#</a></h2>
 <p>A person reads the public card before it goes live. Look for a real HTTPS URL, auth the server enforces, no skill that overpromises, and no internal host name or token. For question 3, the spec offers a more detailed card to authenticated clients when <code>capabilities.extendedAgentCard</code> is true.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-run-the-check-again">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-you-run-the-check-again" tabindex="-1">How do you run the check again? <a class="anchor" href="#how-do-you-run-the-check-again" aria-hidden="true">#</a></h2>
 <p>With a weekly schedule, so the card keeps up with your agent. Open <strong>Automations</strong>, press <strong>New automation</strong>, then <strong>Schedule</strong>. <strong>Label</strong>: A2A card check. <strong>When</strong>: <strong>Weekly</strong>; pick the days and the time. <strong>Sends to</strong>: Card Checker. <strong>Message</strong>: the Card Checker brief above. Turn the switch on and press <strong>Save</strong>. <a href="/blog/munder-difflin-automations/">Munder Difflin Automations: Run Your Agents on a Schedule</a> covers the rest.</p>
 
         </section>
         <section class="sec" aria-labelledby="where-next">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="where-next" tabindex="-1">Where next? <a class="anchor" href="#where-next" aria-hidden="true">#</a></h2>
 <p>For open weights models, read <a href="/blog/run-munder-difflin-on-open-models/">Run Munder Difflin on Open Source Models: Fully Local or Through a Provider</a>. For a ready kit, see <a href="/blog/local-llm-agent-team/">Local LLM: Run a Two Agent Research Team on Your Own Computer</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="get-the-app">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="get-the-app" tabindex="-1">Get the app <a class="anchor" href="#get-the-app" aria-hidden="true">#</a></h2>
 <p>Two agents, one folder, one checked card. <a href="https://harnessmd.com/download?src=a2a-protocol&amp;cta=end">Download Munder Difflin</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the A2A protocol?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Agent2Agent (A2A) is an open protocol for AI agents to talk to each other. Its spec calls it &quot;an open standard designed to facilitate communication and interoperability between independent, potentially opaque AI agent systems&quot;.</p></details>
           <details><summary>Is A2A a Google protocol?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Google created it. The Linux Foundation announced the A2A project on 23 June 2025, and the repo README says it is &quot;an open source project under the Linux Foundation, contributed by Google&quot;.</p></details>
@@ -392,7 +392,7 @@ For a person: the endpoint is a placeholder. Confirm the server checks the JWT.<
           <details><summary>What is the difference between A2A and MCP?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The spec calls them complementary. MCP connects an agent to tools, APIs and data. A2A is about &quot;how agents partner or delegate work&quot;. An A2A server agent may use MCP to do the task it was given.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>Sources</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>Sources</span></p>
           <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
 <ul>
 <li><a href="https://a2a-protocol.org/latest/specification/">A2A Protocol Specification</a>, read 11 Dec 2026</li>
@@ -412,26 +412,27 @@ For a person: the endpoint is a placeholder. Confirm the server checks the JWT.<
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/lm-studio-vs-ollama/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/lm-studio-vs-ollama/">LM Studio vs Ollama: Which to Install, and the First Commands</a></h3>
-    <p>LM Studio vs Ollama from their own docs: interface, model formats, server port, free terms and platforms, then two agents write a decision note for your laptop.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -543,7 +544,7 @@ For a person: the endpoint is a placeholder. Confirm the server checks the JWT.<
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

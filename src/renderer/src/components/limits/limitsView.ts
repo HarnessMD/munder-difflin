@@ -30,11 +30,31 @@ export function groupsOf(e: EngineLimits): MeterGroup[] {
   }));
 }
 
-/** The window that stops this engine first: the fullest live one; on a tie, the one that resets soonest. */
-export function fullestWindow(e: EngineLimits, now: number): LimitWindow | null {
-  if (e.state !== 'ok') return null;
+/** The fullest live window; on a tie, the one that resets soonest. */
+function fullestOf(windows: LimitWindow[], now: number): LimitWindow | null {
   const soon = (w: LimitWindow) => w.resetsAt ?? Infinity;
-  return [...e.windows].filter((w) => live(w, now)).sort((a, b) => b.usedPercent - a.usedPercent || soon(a) - soon(b))[0] ?? null;
+  return windows.filter((w) => live(w, now)).sort((a, b) => b.usedPercent - a.usedPercent || soon(a) - soon(b))[0] ?? null;
+}
+
+/** The window closest to stopping work on this engine. */
+export function fullestWindow(e: EngineLimits, now: number): LimitWindow | null {
+  return e.state === 'ok' ? fullestOf(e.windows, now) : null;
+}
+
+/** A model group as the chip names it: "Gemini Models" is "Gemini", "Claude and GPT models" is "Claude/GPT". */
+export function groupShortName(name: string): string {
+  return name.replace(/\s+models?$/i, '').replace(/\s+and\s+/gi, '/');
+}
+
+/** An engine's meters on the chip. Each model group has its own limits, so an engine with several gets one per
+ *  group, by name; any other gets one with no name. A group with no live window has none. */
+export function chipMeters(e: EngineLimits, now: number): Array<{ group: string | null; w: LimitWindow }> {
+  if (e.state !== 'ok') return [];
+  const groups = windowGroups(e);
+  return groups.flatMap((g) => {
+    const w = fullestOf(g.windows, now);
+    return w ? [{ group: groups.length > 1 ? g.group : null, w }] : [];
+  });
 }
 
 /** The engine closest to a limit, with that window. An engine whose last ask failed is left out: its figure is old. */
@@ -53,6 +73,14 @@ export function statusOf(e: EngineLimits, now: number): 'reached' | 'near' | nul
   if (ws.some((w) => wholePct(w.usedPercent) >= 100)) return 'reached';
   if (ws.some((w) => isHot(w.usedPercent))) return 'near';
   return null;
+}
+
+/** The model groups that put the row in that status, by short name. None for an engine without several groups. */
+export function statusGroups(e: EngineLimits, now: number): string[] {
+  const status = statusOf(e, now);
+  const groups = windowGroups(e);
+  if (!status || groups.length < 2) return [];
+  return groups.flatMap((g) => (g.group && statusOf({ ...e, windows: g.windows }, now) === status ? [groupShortName(g.group)] : []));
 }
 
 /** Whole minutes from `from` to `to`, at least 1. */

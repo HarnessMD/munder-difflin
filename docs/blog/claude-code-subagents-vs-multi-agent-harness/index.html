@@ -253,7 +253,7 @@
 <p>You can do all of this by hand with the files below, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source, when what you need is several long running agents rather than helpers inside one session. The second half of this post shows where that line falls; the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="how-do-you-create-a-claude-code-subagent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="how-do-you-create-a-claude-code-subagent" tabindex="-1">How do you create a Claude Code subagent? <a class="anchor" href="#how-do-you-create-a-claude-code-subagent" aria-hidden="true">#</a></h2>
 <p>You save a Markdown file with YAML front matter in <code>.claude/agents/</code> for one project, or in <code>~/.claude/agents/</code> for every project on your machine. Only <code>name</code> and <code>description</code> are required, and the body under the front matter becomes the subagent’s system prompt. This one runs tests on Haiku and has no Edit or Write tool:</p>
 <pre class="language-markdown"><code class="language-markdown"><span class="token front-matter-block"><span class="token punctuation">---</span>
@@ -272,7 +272,7 @@ the assertion that failed and the first lines of the error. Do not try to fix an
 
         </section>
         <section class="sec" aria-labelledby="what-happened-to-the-agents-command">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-happened-to-the-agents-command" tabindex="-1">What happened to the /agents command? <a class="anchor" href="#what-happened-to-the-agents-command" aria-hidden="true">#</a></h2>
 <p>It no longer opens a wizard. Claude Code 2.1.198 (1 July 2026) removed the interactive creator, so typing <code>/agents</code> only tells you to ask Claude or edit <code>.claude/agents/</code> yourself. The fastest route now is a sentence:</p>
 <pre class="language-text"><code class="language-text">Create a test-runner subagent in .claude/agents/ that runs our tests and
@@ -282,14 +282,14 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="which-built-in-subagents-does-claude-code-have">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-built-in-subagents-does-claude-code-have" tabindex="-1">Which built-in subagents does Claude Code have? <a class="anchor" href="#which-built-in-subagents-does-claude-code-have" aria-hidden="true">#</a></h2>
 <p>Three do most of the work: Explore, Plan and general-purpose. Explore is a read-only searcher that Claude calls with a thoroughness level of quick, medium or very thorough. Plan is the read-only researcher Claude uses in plan mode. General-purpose gets every tool available to subagents and handles tasks that need both reading and editing.</p>
 <p>Two details changed this year. Since 2.1.198, Explore inherits your session’s model (capped at Opus on the Claude API) instead of always running on Haiku; define your own subagent named <code>Explore</code> with <code>model: haiku</code> if you want the cheap version back. Explore and Plan also skip your <code>CLAUDE.md</code> files and the git status snapshot to stay fast.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-does-claude-decide-when-to-use-a-subagent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-claude-decide-when-to-use-a-subagent" tabindex="-1">How does Claude decide when to use a subagent? <a class="anchor" href="#how-does-claude-decide-when-to-use-a-subagent" aria-hidden="true">#</a></h2>
 <p>It reads the <code>description</code> field. When your request matches a description, Claude hands off the task with a delegation prompt it writes itself. Put “use proactively” in the description if you want it to delegate without being asked.</p>
 <p>You can also force it: name the subagent in plain words, @-mention it with <code>@agent-test-runner</code>, or run a whole session as that agent with <code>claude --agent test-runner</code>. The subagent starts fresh: it sees its own prompt, your <code>CLAUDE.md</code> files and the delegation message, not your conversation history.</p>
@@ -302,7 +302,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -311,26 +311,26 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-set-a-subagents-model-and-tools">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-set-a-subagents-model-and-tools" tabindex="-1">How do you set a subagent’s model and tools? <a class="anchor" href="#how-do-you-set-a-subagents-model-and-tools" aria-hidden="true">#</a></h2>
 <p>Use <code>model</code> and <code>tools</code> in the front matter. The model is resolved in this order: a model Claude passes when it spawns the subagent, then the <code>model</code> field, then the <code>CLAUDE_CODE_SUBAGENT_MODEL</code> variable, then your session’s model. Since 2.1.251 that variable is only a default. To force one model on every subagent, also set <code>CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1</code> (2.1.257 and later). Run <code>/tasks</code> to see which model each subagent is on. The newest Haiku is <a href="/blog/claude-haiku-5-5/">Claude Haiku 5.5</a>.</p>
 <p><code>tools</code> is an allowlist and <code>disallowedTools</code> a denylist. A <code>disallowedTools</code> entry such as <code>Bash(git push *)</code> removes the whole Bash tool, so block single commands with a deny rule in settings instead. The Task tool was renamed Agent in 2.1.63, and old <code>Task(...)</code> rules still work.</p>
 
         </section>
         <section class="sec" aria-labelledby="do-claude-code-subagents-run-in-the-background">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="do-claude-code-subagents-run-in-the-background" tabindex="-1">Do Claude Code subagents run in the background? <a class="anchor" href="#do-claude-code-subagents-run-in-the-background" aria-hidden="true">#</a></h2>
 <p>Yes, by default in an interactive session. Background became the default in 2.1.198, so the subagents Claude spawns run while you keep typing. Since 2.1.232 (13 Aug 2026) fork mode is on, so Claude can no longer ask for the foreground. A background subagent gets a smaller built-in tool set, and its permission prompts appear in your main session with its name on them. <code>/subtask</code> starts a fork, which is a subagent that inherits your whole conversation. Up to 20 subagents can run at once; <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> changes that.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-claude-code-subagents-spawn-subagents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-claude-code-subagents-spawn-subagents" tabindex="-1">Can Claude Code subagents spawn subagents? <a class="anchor" href="#can-claude-code-subagents-spawn-subagents" aria-hidden="true">#</a></h2>
 <p>Yes, up to three layers below your main conversation. That default arrived in 2.1.219 (24 July 2026), after two releases where nesting was off. Set <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> to change the depth, or leave <code>Agent</code> out of a subagent’s <code>tools</code> to stop that one from delegating. From 2.1.172 to 2.1.216 the limit was a fixed five layers; 2.1.217 and 2.1.218 turned nesting off.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-claude-code-subagents-talk-to-each-other">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="can-claude-code-subagents-talk-to-each-other" tabindex="-1">Can Claude Code subagents talk to each other? <a class="anchor" href="#can-claude-code-subagents-talk-to-each-other" aria-hidden="true">#</a></h2>
 <p>Named ones can (since 2.1.206). When Claude gives a subagent a name, other agents in the session can reach it with the <code>SendMessage</code> tool, which also resumes a finished subagent with its full history. Subagents can keep notes between sessions too: <code>memory: project</code> gives one a folder at <code>.claude/agent-memory/&lt;name&gt;/</code>. For how this compares with separate sessions, see <a href="/blog/can-claude-code-agents-talk-to-each-other/">can Claude Code agents talk to each other</a>.</p>
 <h3 id="what-changed-for-subagents-in-the-last-six-months" tabindex="-1">What changed for subagents in the last six months <a class="anchor" href="#what-changed-for-subagents-in-the-last-six-months" aria-hidden="true">#</a></h3>
@@ -374,7 +374,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="claude-code-subagents-vs-agent-teams-what-is-the-difference">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="claude-code-subagents-vs-agent-teams-what-is-the-difference" tabindex="-1">Claude Code subagents vs agent teams: what is the difference? <a class="anchor" href="#claude-code-subagents-vs-agent-teams-what-is-the-difference" aria-hidden="true">#</a></h2>
 <p>Subagents work inside one session and report to whoever spawned them, while agent teams run several full Claude Code sessions that coordinate with each other. <a href="https://code.claude.com/docs/en/agent-teams">Agent teams</a> are experimental and off until you set <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>. The main session becomes the lead, teammates share a task list and message each other through mailbox files under <code>~/.claude/teams/</code>, and you can talk to any teammate directly.</p>
 <p>The documented limits: one team per session, no nested teams, a fixed lead, and <code>/resume</code> does not bring back in-process teammates. Every teammate is a separate Claude instance, so teams cost more tokens. With teams on, a subagent Claude names launches as a teammate, so a team can form unasked.</p>
@@ -382,7 +382,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="when-do-you-need-a-multi-agent-harness-instead">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="when-do-you-need-a-multi-agent-harness-instead" tabindex="-1">When do you need a multi agent harness instead? <a class="anchor" href="#when-do-you-need-a-multi-agent-harness-instead" aria-hidden="true">#</a></h2>
 <p>When the agents should outlive a session. Subagents and agent teams both hang off one lead session: close it and the team goes with it, and a subagent comes back only if you resume that same session. A <a href="/blog/what-is-a-multi-agent-harness/">multi agent harness</a> runs each agent as its own long lived session and coordinates them from outside.</p>
 <p>Munder Difflin is one, and as of v0.5.3 (the ref we read for this) it works like this:</p>
@@ -396,7 +396,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec" aria-labelledby="which-should-you-pick">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="which-should-you-pick" tabindex="-1">Which should you pick? <a class="anchor" href="#which-should-you-pick" aria-hidden="true">#</a></h2>
 <p><strong>Pick subagents if</strong> one task has side work (searching, running tests, reading logs) that would flood your main context, and you only need the answer back.</p>
 <p><strong>Pick agent teams if</strong> a few Claude Code sessions need to argue about one problem for an afternoon, and you are fine with an experimental feature that lives and dies with the lead session.</p>
@@ -404,7 +404,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are Claude Code subagents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A subagent is a separate Claude worker that takes one task in its own context window and returns only a summary to your main conversation. You define custom ones as Markdown files in .claude/agents/ or ~/.claude/agents/, and Claude Code also ships built-ins such as Explore, Plan and general-purpose.</p></details>
           <details><summary>Can Claude Code subagents spawn subagents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. By default a subagent can spawn its own, up to three layers below the main conversation (default since Claude Code 2.1.219, 24 July 2026). Set CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH to change the limit, or to 1 to turn nesting off.</p></details>
@@ -421,26 +421,27 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -552,7 +553,7 @@ reports only failures. No Edit or Write tools, and use Haiku.</code></pre>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

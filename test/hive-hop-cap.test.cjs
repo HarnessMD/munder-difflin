@@ -23,6 +23,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -33,7 +34,7 @@ const RELAYS = 30;
 
 async function floor(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-hop-cap-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   // hopless-1 runs kimi — no hook bridge, canReceiveInbox:false, so every
   // direct mail to it bounces to god (the hookless path). No PTY, no sidecar,
@@ -69,11 +70,14 @@ test('a god↔hookless-worker relay loop is bounded and hops climbs to the cap',
   });
 
   const hopsSeen = [];
+  const answered = new Set();
   for (let i = 1; i <= RELAYS; i++) {
     hive.routeOnce();
     const bounces = hive.inbox('god-1').filter((m) => m.subject.startsWith('[undeliverable'));
-    const bounce = bounces[bounces.length - 1] ?? null;
     if (bounces.length < i) break; // post-fix: the fuse dropped the relay — loop is bounded
+    // The new one, not the last: two bounces in one millisecond have no order between them.
+    const bounce = bounces.find((m) => !answered.has(m.id));
+    answered.add(bounce.id);
     hopsSeen.push(bounce.hops);
     writeOutbox(outbox('god-1'), `relay-${String(i).padStart(3, '0')}.json`, {
       to: 'hopless-1',

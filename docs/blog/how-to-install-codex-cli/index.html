@@ -249,7 +249,7 @@
 <p>You can do all of this by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source, a desktop app that runs Codex agents next to Claude Code and other CLIs on one screen. As of Munder Difflin 0.5.3, onboarding marks Codex as INSTALLED or INSTALLS ON FIRST RUN. If <code>codex</code> is missing when a Codex agent starts, the app runs <code>npm install -g @openai/codex</code> in that agent’s terminal, installing Node first when npm is absent and a Node installer is available (otherwise it falls back to a manual step), then relaunches the agent. Each Codex agent gets its own <code>CODEX_HOME</code> that links your <code>~/.codex/auth.json</code> and seeds its settings from your <code>config.toml</code>, so your terminal login carries over and your own <code>~/.codex</code> stays as it was. The <a href="/blog/how-to-install-and-use-munder-difflin/">Munder Difflin install guide</a> covers that setup.</p>
 
         <section class="sec" aria-labelledby="what-is-codex-cli">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-codex-cli" tabindex="-1">What is Codex CLI? <a class="anchor" href="#what-is-codex-cli" aria-hidden="true">#</a></h2>
 <p>Codex CLI is OpenAI’s coding agent that runs locally in your terminal: you describe a change, and it reads your repository, edits files and runs commands within the permissions you give it.</p>
 <p>The source lives at <a href="https://github.com/openai/codex">openai/codex on GitHub</a> under the Apache-2.0 licence. It’s written in Rust, so the standalone install is a native binary rather than a Node app. Plain <code>codex</code> opens the interactive terminal UI, and the same binary scripts well: <code>codex exec</code> runs a task non interactively (handy in CI), <code>codex review</code> reviews your changes, <code>codex resume</code> picks up an earlier session, and <code>codex mcp</code> connects outside tools over MCP.</p>
@@ -263,7 +263,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-codex-cli-install-method-should-i-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-codex-cli-install-method-should-i-use" tabindex="-1">Which Codex CLI install method should I use? <a class="anchor" href="#which-codex-cli-install-method-should-i-use" aria-hidden="true">#</a></h2>
 <p>Use the standalone installer unless you already manage your tools with Homebrew or npm. It needs no Node, and updating is just running it again. Checked on 29 Sep 2026, when the current stable release was <a href="https://github.com/openai/codex/releases/tag/rust-v0.158.0">0.158.0, published on GitHub on 28 Sep 2026 (UTC)</a>; npm and Homebrew both served 0.158.0 the same day.</p>
 <div class="table-scroll">
@@ -313,7 +313,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-install-codex-cli-on-mac-or-linux">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-i-install-codex-cli-on-mac-or-linux" tabindex="-1">How do I install Codex CLI on Mac or Linux? <a class="anchor" href="#how-do-i-install-codex-cli-on-mac-or-linux" aria-hidden="true">#</a></h2>
 <p>Run OpenAI’s standalone installer, which downloads a prebuilt binary, so there’s nothing to set up first:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://chatgpt.com/codex/install.sh <span class="token operator">|</span> <span class="token function">sh</span></code></pre>
@@ -328,7 +328,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-install-codex-cli-on-windows">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-i-install-codex-cli-on-windows" tabindex="-1">How do I install Codex CLI on Windows? <a class="anchor" href="#how-do-i-install-codex-cli-on-windows" aria-hidden="true">#</a></h2>
 <p>Open PowerShell and run OpenAI’s Windows installer, which installs a native <code>codex.exe</code> with no WSL needed:</p>
 <pre class="language-powershell"><code class="language-powershell">powershell <span class="token operator">-</span>ExecutionPolicy ByPass <span class="token operator">-</span>c <span class="token string">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></code></pre>
@@ -342,7 +342,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -351,7 +351,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-sign-in-to-codex-cli">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-i-sign-in-to-codex-cli" tabindex="-1">How do I sign in to Codex CLI? <a class="anchor" href="#how-do-i-sign-in-to-codex-cli" aria-hidden="true">#</a></h2>
 <p>Run <code>codex</code> in a project folder and pick Sign in with ChatGPT, which opens a browser and hands the login back to the terminal. OpenAI’s <a href="https://learn.chatgpt.com/docs/auth">authentication docs</a> say the credentials are cached in <code>~/.codex/auth.json</code> by default, or in your OS credential store if you set <code>cli_auth_credentials_store</code>. Treat that file like a password. <code>codex login status</code> shows which method is active.</p>
 <p>For CI, or to pay per use at API rates, pipe an API key in:</p>
@@ -361,13 +361,13 @@
 
         </section>
         <section class="sec" aria-labelledby="is-codex-cli-free">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="is-codex-cli-free" tabindex="-1">Is Codex CLI free? <a class="anchor" href="#is-codex-cli-free" aria-hidden="true">#</a></h2>
 <p>The CLI itself is free and open source, but the model calls behind it need a ChatGPT plan or an API key. OpenAI’s <a href="https://learn.chatgpt.com/docs/pricing">Codex pricing page</a> lists Free, Go, Plus and Pro (in 5x and 20x usage tiers) for individuals, Business, Enterprise and Edu for teams, and API key billing for pay per use (checked 29 Sep 2026). The same page carries a notice worth knowing before you settle on a model: GPT-5.5 retires from ChatGPT and Codex on all plans on 14 Oct 2026, while the API is not affected.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-update-codex-cli">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="how-do-i-update-codex-cli" tabindex="-1">How do I update Codex CLI? <a class="anchor" href="#how-do-i-update-codex-cli" aria-hidden="true">#</a></h2>
 <p>Rerun the command you installed with, except on Homebrew, where it’s <code>brew upgrade --cask codex</code>. <code>codex --help</code> also lists an <code>update</code> command, described as “Update Codex to the latest version”.</p>
 <p>This is the step people skip. Here is the Mac this post was written on, on 29 Sep 2026:</p>
@@ -380,13 +380,13 @@ $ ls ~/.codex/packages/standalone/releases
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-check-which-codex-cli-version-i-have">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-do-i-check-which-codex-cli-version-i-have" tabindex="-1">How do I check which Codex CLI version I have? <a class="anchor" href="#how-do-i-check-which-codex-cli-version-i-have" aria-hidden="true">#</a></h2>
 <p>Run <code>codex --version</code>, which prints <code>codex-cli</code> followed by the version number. If the shell can’t find <code>codex</code> right after installing, open a new terminal so the updated <code>PATH</code> loads. If the version looks stale after an update, you probably have two installs: <code>which -a codex</code> lists them in the order your shell tries them. For anything stranger, <code>codex doctor</code> checks the installation, config, auth and runtime health in one report.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-i-uninstall-codex-cli">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="how-do-i-uninstall-codex-cli" tabindex="-1">How do I uninstall Codex CLI? <a class="anchor" href="#how-do-i-uninstall-codex-cli" aria-hidden="true">#</a></h2>
 <p>Uninstall with the tool you installed with: <code>npm uninstall -g @openai/codex</code> or <code>brew uninstall --cask codex</code>. The standalone script has no uninstall option, so remove what it created (paths from the script, read on 29 Sep 2026):</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">rm</span> ~/.local/bin/codex
@@ -394,10 +394,11 @@ $ ls ~/.codex/packages/standalone/releases
 <span class="token function">rm</span> <span class="token parameter variable">-rf</span> ~/.codex/packages/standalone</code></pre>
 <p>Then delete the <code># &gt;&gt;&gt; Codex installer &gt;&gt;&gt;</code> block from your shell profile if the script added one. On Windows, delete <code>%LOCALAPPDATA%\Programs\OpenAI\Codex\bin</code> and <code>%USERPROFILE%\.codex\packages\standalone</code>, and take the bin folder out of your user <code>Path</code>. Leave the rest of <code>~/.codex</code> alone unless you want a clean slate: it holds your config, your login and your saved sessions.</p>
 <p>Once it runs, <a href="/blog/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</a> explains the sandbox and approval flags you’ll meet on your first task, and <a href="/blog/run-a-mixed-engine-office/">running a mixed engine office</a> shows where a Codex agent fits next to other CLIs.</p>
+<p>Once signed in, you can also <a href="/blog/connect-meta-muse-to-codex/">ask a Codex agent to check two exports from Meta Muse</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Codex CLI free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The CLI is free and open source under the Apache-2.0 licence, but the model calls behind it need a ChatGPT plan or an OpenAI API key. OpenAI&#39;s Codex pricing page lists Free, Go, Plus and Pro for individuals, checked 29 Sep 2026, so a free ChatGPT account can sign in. An API key bills per use instead.</p></details>
           <details><summary>Do I need Node.js to install Codex CLI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you install it with npm. The @openai/codex package declares Node 16 or newer in its engines field, checked on the npm registry on 29 Sep 2026. The standalone script, the Windows PowerShell installer and the Homebrew cask all download a prebuilt binary, so they need no Node at all.</p></details>
@@ -414,26 +415,27 @@ $ ls ~/.codex/packages/standalone/releases
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -545,7 +547,7 @@ $ ls ~/.codex/packages/standalone/releases
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

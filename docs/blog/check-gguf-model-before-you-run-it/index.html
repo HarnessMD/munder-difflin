@@ -239,7 +239,7 @@
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-does-a-gguf-file-carry">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-does-a-gguf-file-carry" tabindex="-1">What does a GGUF file carry? <a class="anchor" href="#what-does-a-gguf-file-carry" aria-hidden="true">#</a></h2>
 <p>A GGUF file carries the model weights, a set of metadata and a chat template. Hugging Face’s <a href="https://huggingface.co/docs/hub/gguf">GGUF docs</a> say “GGUF encodes both the tensors and a standardized set of metadata,” and the Hub “has a viewer for GGUF files that lets a user check out metadata &amp; tensors info (name, shape, precision)”.</p>
 <p>The <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">Malspark report</a>, dated 27 Nov 2026, names the two weak spots. The chat template is “a small Jinja2 program stored under the metadata key <code>tokenizer.chat_template</code>”, and in chat template poisoning “the template quietly adds instructions the user never sees”: a hidden line the chat window never shows. And past the end of the last tensor, “Anything after that point is never read,” so extra bytes there go unseen and “no runtime warns about it.”</p>
@@ -247,7 +247,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-did-malspark-find-on-hugging-face">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-did-malspark-find-on-hugging-face" tabindex="-1">What did Malspark find on Hugging Face? <a class="anchor" href="#what-did-malspark-find-on-hugging-face" aria-hidden="true">#</a></h2>
 <p>Malspark reports that a scan of every public Hugging Face model repository on 26 Nov 2026 found 5 malicious GGUF models with 2,428 downloads as of 27 Nov, from 2 actors.</p>
 <div class="table-scroll">
@@ -300,7 +300,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -309,7 +309,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-check-a-gguf-model-before-you-run-it">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-check-a-gguf-model-before-you-run-it" tabindex="-1">How do you check a GGUF model before you run it? <a class="anchor" href="#how-do-you-check-a-gguf-model-before-you-run-it" aria-hidden="true">#</a></h2>
 <p>Run these 8 checks. <a href="https://github.com/Root0ne/gguf-radar">gguf-radar</a>, the MIT licensed scanner the report links, had 118 GitHub stars on 28 Nov 2026, and its README says it “never runs the model or its template.”</p>
 <pre class="language-bash"><code class="language-bash"><span class="token comment"># read the metadata and template (llama.cpp gguf-py)</span>
@@ -340,14 +340,14 @@ llama-server <span class="token parameter variable">-m</span> model.gguf --chat-
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-if-you-already-ran-one">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-should-you-do-if-you-already-ran-one" tabindex="-1">What should you do if you already ran one? <a class="anchor" href="#what-should-you-do-if-you-already-ran-one" aria-hidden="true">#</a></h2>
 <p>Scan your machine and your GGUF files first. Malspark advises: “Check endpoints against the indicators in Section 7.2 and scan local .gguf files with gguf-radar.” It reports the Windows program it took apart sends saved passwords from Chrome, Edge and Brave, and targets the Phantom and MetaMask wallet extensions.</p>
 <p>Our view: take the machine off the network, scan it, then from a clean device change your saved browser passwords and rotate your API keys.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-do-local-agents-raise-the-stakes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="why-do-local-agents-raise-the-stakes" tabindex="-1">Why do local agents raise the stakes? <a class="anchor" href="#why-do-local-agents-raise-the-stakes" aria-hidden="true">#</a></h2>
 <p>A poisoned template can give orders to your agent, as the campaign under “Hijacking Coding Agents” shows. Our view: give a community model shell tools only with permission prompts on. Claude Code’s <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say the default mode “Prompts before most edits, shell commands, and network requests” and “Permission rules are enforced by Claude Code, not by the model.” To wire in a local model, see <a href="/blog/how-to-connect-ollama-to-claude-code/">how to connect Ollama to Claude Code</a>, <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding</a> and <a href="/blog/llama-cpp-1-0/">llama.cpp 1.0</a>. For skills and tools, see <a href="/blog/check-agent-skill-before-install/">how to check an agent skill before you install it</a> and <a href="/blog/mcp-security-tool-poisoning/">MCP tool poisoning</a>.</p>
 <p>In Munder Difflin, the <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 28 Nov 2026, says: “API keys and local models (Ollama, LM Studio, vLLM) go in Settings → Agents &amp; Models.” We think the same checks apply there.</p>
@@ -355,7 +355,7 @@ llama-server <span class="token parameter variable">-m</span> model.gguf --chat-
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Can a GGUF file contain malware?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Malspark reports that it can. Its scan of Hugging Face on 26 Nov 2026 found 5 malicious GGUF models. In the larger campaign a Windows program sat after the last tensor, where loaders never read, and the chat template was later changed so the model asks the user to run the line that unpacks it.</p></details>
           <details><summary>What is GGUF chat template poisoning?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The chat template is &quot;a small Jinja2 program&quot; in the GGUF metadata that formats every conversation, Malspark explains. Poisoning it means the template &quot;quietly adds instructions the user never sees&quot;, such as telling an agent to run a command.</p></details>
@@ -372,26 +372,27 @@ llama-server <span class="token parameter variable">-m</span> model.gguf --chat-
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -503,7 +504,7 @@ llama-server <span class="token parameter variable">-m</span> model.gguf --chat-
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

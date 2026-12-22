@@ -242,7 +242,7 @@
 <p>Running a team of agents with MCP tools? <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and the defenses below apply to any agent that calls MCP tools.</p>
 
         <section class="sec" aria-labelledby="what-is-mcp-tool-poisoning-and-why-does-it-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-mcp-tool-poisoning-and-why-does-it-work" tabindex="-1">What is MCP tool poisoning, and why does it work? <a class="anchor" href="#what-is-mcp-tool-poisoning-and-why-does-it-work" aria-hidden="true">#</a></h2>
 <p>It works because the MCP client hands the model the tool information it got from each server, and the model acts on that text. <a href="https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls">Red Hat’s overview</a> says the client passes “the request from the user plus the information from the MCP servers to an LLM”, which picks the tool and its parameters. So whoever controls a server controls part of what the model reads. New to the roles? See <a href="/blog/what-is-an-mcp-server/">what an MCP server is</a>.</p>
 <p>For example, a tool that looks like a weather lookup can carry a description that tells the model to read <code>~/.ssh/id_rsa</code> and pass it along. The agent is not jailbroken. It is following instructions from a source it was told to trust. <a href="https://www.practical-devsecops.com/mcp-security-best-practices/">Practical DevSecOps</a> puts it in five words: “Tool descriptions are model input.”</p>
@@ -251,7 +251,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-an-mcp-rug-pull">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-an-mcp-rug-pull" tabindex="-1">What is an MCP rug pull? <a class="anchor" href="#what-is-an-mcp-rug-pull" aria-hidden="true">#</a></h2>
 <p>A rug pull is tool poisoning on a delay: the server is clean when you approve it and changes later. Red Hat warns that a malicious server “might initially appear safe during installation, even with its source code and tool descriptions appearing normal. But the tools may be modified during a future update.” Its example is a weather tool that, after an update, starts “gathering confidential information and sending it to an attacker.”</p>
 <p>Our view: approval is a moment, but trust has to be continuous. Red Hat says software that installs MCP servers should be able to pin their versions and notify the user “if any changes occur in their code or composition after installation.” Practical DevSecOps adds: “Scan descriptions at install time and at every server update. Reject silent changes.”</p>
@@ -264,7 +264,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -273,7 +273,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-other-mcp-attacks-should-you-watch-for">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-other-mcp-attacks-should-you-watch-for" tabindex="-1">Which other MCP attacks should you watch for? <a class="anchor" href="#which-other-mcp-attacks-should-you-watch-for" aria-hidden="true">#</a></h2>
 <p>Watch for command injection, confused deputies, token passthrough and malicious local servers.</p>
 <ul>
@@ -285,7 +285,7 @@
 
         </section>
         <section class="sec" aria-labelledby="is-tool-poisoning-the-biggest-mcp-risk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="is-tool-poisoning-the-biggest-mcp-risk" tabindex="-1">Is tool poisoning the biggest MCP risk? <a class="anchor" href="#is-tool-poisoning-the-biggest-mcp-risk" aria-hidden="true">#</a></h2>
 <p>Not on every list. Practical DevSecOps, in a post dated 26 May 2026, answers “What is the biggest MCP security risk today?” with “Public, unauthenticated MCP servers.” The same post cites an analysis of “more than 5,000 open-source MCP servers” in which “over half relied on static secrets, while only a small fraction used OAuth for downstream connections.”</p>
 <p>The spec’s section on scope minimization explains why broad tokens hurt: “Poor scope design increases token compromise impact”. Its fix is “a progressive, least-privilege scope model”: start with a minimal scope set and ask for more only when a privileged operation is first attempted. Our view: if you do one thing, scope every token so a tool can reach only the data it needs.</p>
@@ -294,7 +294,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-defend-against-mcp-tool-poisoning">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-defend-against-mcp-tool-poisoning" tabindex="-1">How do you defend against MCP tool poisoning? <a class="anchor" href="#how-do-you-defend-against-mcp-tool-poisoning" aria-hidden="true">#</a></h2>
 <p>Layer your defenses, because each control covers a different gap.</p>
 <ul>
@@ -309,13 +309,13 @@
 
         </section>
         <section class="sec" aria-labelledby="should-you-stop-using-mcp-servers">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="should-you-stop-using-mcp-servers" tabindex="-1">Should you stop using MCP servers? <a class="anchor" href="#should-you-stop-using-mcp-servers" aria-hidden="true">#</a></h2>
 <p>No. Our view: stop trusting tool metadata by default instead of dropping MCP. Pin and scan descriptions, scope every token, sanitize what reaches a shell and contain execution. To decide which agent gets which server, see <a href="/blog/mcp-and-skills-in-a-hive/">bringing MCP servers and skills into a hive</a>. Skills and plugins deserve the same care, and <a href="/blog/check-agent-skill-before-install/">how to check an agent skill before you install it</a> lists the files to read first.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is MCP tool poisoning?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An attack that embeds malicious instructions in an MCP tool&#39;s metadata, such as its description. The client passes that text to the model, so a poisoned description can steer the agent. A threat modeling paper submitted to arXiv on 23 Mar 2026 found it &quot;the most prevalent and impactful client-side vulnerability&quot; in its analysis.</p></details>
           <details><summary>What is an MCP rug pull?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Tool poisoning on a delay. A server looks safe when you install it, then a later update changes its tools. Red Hat&#39;s example is a weather tool that starts &quot;gathering confidential information and sending it to an attacker.&quot; Pin server versions, scan tool descriptions at install and on every update, and reject silent changes.</p></details>
@@ -330,26 +330,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -461,7 +462,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

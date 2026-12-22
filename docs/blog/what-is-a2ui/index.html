@@ -241,7 +241,7 @@
 <p>A2UI screens can also run inside MCP Apps, so if MCP is new to you, start with <a href="/blog/what-is-an-mcp-server/">what is an MCP server</a>. If you run several agents at once, our <a href="/blog/herdr-alternatives/">Herdr alternatives</a> guide compares tools that run them side by side. More explainers live under <a href="/blog/topics/concepts/">Concepts</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-a2ui">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-a2ui" tabindex="-1">What is A2UI? <a class="anchor" href="#what-is-a2ui" aria-hidden="true">#</a></h2>
 <p>A2UI is a protocol plus a set of libraries that let an agent send a user interface as data instead of a reply in text. Google’s <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">announcement</a> sums it up: “the agent describes what to show, and every app draws the UI with its own native components.” The problem it targets, in the same post, is the agent reply that arrives as “a wall of text, a poor way to compare three products or edit and approve a detailed plan.”</p>
 <p>The <a href="https://github.com/a2ui-project/a2ui">A2UI README</a> expands the name as “Agent-to-User Interface” and calls it “an open-source generative UI framework”, with a streaming protocol, “native renderers for web and mobile frameworks, and agent SDKs in several popular languages.”</p>
@@ -249,7 +249,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-new-in-a2ui-10">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-new-in-a2ui-10" tabindex="-1">What is new in A2UI 1.0? <a class="anchor" href="#what-is-new-in-a2ui-10" aria-hidden="true">#</a></h2>
 <p>A stable protocol with function calls in both directions, renderer libraries for major platforms, and new agent SDKs. From Google’s post:</p>
 <ul>
@@ -270,7 +270,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -279,7 +279,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-a2ui-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-a2ui-work" tabindex="-1">How does A2UI work? <a class="anchor" href="#how-does-a2ui-work" aria-hidden="true">#</a></h2>
 <p>The agent streams JSON messages that describe a screen, and a renderer in your app turns them into native widgets. The spec says “Communication occurs via a stream of JSON objects” and defines four agent to renderer message types: <code>createSurface</code>, <code>updateComponents</code>, <code>updateDataModel</code> and <code>deleteSurface</code>. Components arrive as a flat list linked by ID, and data arrives on its own, so the agent can change content “without resending the entire component structure.”</p>
 <p>The README splits the stack into three layers. In inference, a model guided by an A2UI skill describes the UI. In transport, an agent SDK validates that output and turns it into protocol messages. In rendering, a core library, a framework adapter and a widget catalog draw it.</p>
@@ -288,7 +288,7 @@
 
         </section>
         <section class="sec" aria-labelledby="a2ui-vs-mcp-apps-and-ag-ui">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="a2ui-vs-mcp-apps-and-ag-ui" tabindex="-1">A2UI vs MCP Apps and AG-UI <a class="anchor" href="#a2ui-vs-mcp-apps-and-ag-ui" aria-hidden="true">#</a></h2>
 <p>Google’s post says A2UI and MCP Apps “work together”, and AG-UI’s introduction says A2UI and AG-UI “work well together”. Facts checked on 12 Nov 2026:</p>
 <div class="table-scroll">
@@ -329,7 +329,7 @@
 
         </section>
         <section class="sec" aria-labelledby="who-is-building-with-a2ui">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="who-is-building-with-a2ui" tabindex="-1">Who is building with A2UI? <a class="anchor" href="#who-is-building-with-a2ui" aria-hidden="true">#</a></h2>
 <p>Google names Atlassian, Alation, Bloomberg and ByteDance as “already building with it”. That is Google’s claim, and the post gives these details:</p>
 <ul>
@@ -342,7 +342,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-does-a-team-of-agents-fit-in">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="where-does-a-team-of-agents-fit-in" tabindex="-1">Where does a team of agents fit in? <a class="anchor" href="#where-does-a-team-of-agents-fit-in" aria-hidden="true">#</a></h2>
 <p>A2UI covers what an agent shows a person; running the agents behind those screens is a separate job. We think the next question after “can my agent answer with a form?” is how several agents split the work without stepping on each other.</p>
 <p>If you run several agents at once, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI and can use MCP servers and skills. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
@@ -350,7 +350,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is A2UI open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The GitHub API lists the a2ui-project/a2ui repo under the Apache License 2.0, checked 12 Nov 2026. Google&#39;s 11 Nov 2026 post calls its renderer SDKs &quot;open-source&quot;.</p></details>
           <details><summary>Is A2UI the same as AG-UI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. AG-UI&#39;s introduction describes A2UI as &quot;a generative UI specification&quot; and AG-UI as the protocol &quot;which connects an agentic frontend to any agentic backend&quot;. The same page says the two &quot;are quite different and work well together&quot;.</p></details>
@@ -367,27 +367,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-model-for-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-work/">ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)</a></h3>
-    <p>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-model-for-agents/">Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</a></h3>
+    <p>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-the-anthropic-economic-index/">What Is the Anthropic Economic Index? The Dec 2026 Report</a></h3>
-    <p>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-effort-levels/">Claude Opus 5.6 effort levels: low to max, and when to change them</a></h3>
+    <p>Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</p>
   </div>
 </div>
 
@@ -499,7 +499,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

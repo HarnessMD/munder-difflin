@@ -2,6 +2,7 @@
  * Blog click tracking (download attribution, Gate 0 of the blog plan).
  *
  * The blog's buttons already say what they are: data-event="download_clicked"
+ * (or "signup_clicked" for the phone buttons that open the sign up page)
  * and data-placement="nav|footer|inline|popup" in the Corkboard templates. Until
  * this file nothing read those marks, so a download click on the blog sent no
  * event at all. This file does two things:
@@ -21,7 +22,7 @@
 (function (root) {
   'use strict';
 
-  var EVENTS = ['download_clicked', 'landing_clicked', 'feature_clicked'];
+  var EVENTS = ['download_clicked', 'landing_clicked', 'feature_clicked', 'signup_clicked'];
   var DOWNLOAD = 'https://harnessmd.com/download';
   var SAFE = /[^a-z0-9/_-]+/g;
 

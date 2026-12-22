@@ -242,14 +242,14 @@
         <p>Codex hooks are scripts or MCP tools that Codex runs at fixed points in a session, such as <code>PreToolUse</code> before a tool call, and a hook there can deny the call. Since <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0</a>, released 2 Dec 2026, a hook with <code>onFailure</code> set to <code>block</code> also stops the tool when the check itself fails. Checked 2 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-are-codex-hooks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-are-codex-hooks" tabindex="-1">What are Codex hooks? <a class="anchor" href="#what-are-codex-hooks" aria-hidden="true">#</a></h2>
 <p>A Codex hook is a rule that says “when this event fires, run this handler”. OpenAI’s <a href="https://learn.chatgpt.com/docs/hooks">hooks docs</a> call hooks “an extensibility framework for Codex” that let you “run scripts or MCP tools during the agentic loop”. Only <code>command</code> and <code>mcp_tool</code> handlers run; <code>prompt</code> and <code>agent</code> handlers “are parsed but skipped”. New to Codex? Start with <a href="/blog/what-is-codex/">what Codex is</a>.</p>
 <p>Hooks are on by default, and matching command hooks for one event start at the same time. Hooks that no admin policy manages “must be reviewed and trusted before they run”, so a new or changed hook is skipped until you trust it in <code>/hooks</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-events-can-a-codex-hook-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-events-can-a-codex-hook-use" tabindex="-1">Which events can a Codex hook use? <a class="anchor" href="#which-events-can-a-codex-hook-use" aria-hidden="true">#</a></h2>
 <p>The hooks docs list 14 events, checked 2 Dec 2026. For tool events, the matcher filters on the tool name.</p>
 <div class="table-scroll">
@@ -342,7 +342,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-do-codex-hooks-go">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="where-do-codex-hooks-go" tabindex="-1">Where do Codex hooks go? <a class="anchor" href="#where-do-codex-hooks-go" aria-hidden="true">#</a></h2>
 <p>Codex reads a <code>hooks.json</code> file, or the same hooks inline under <code>[hooks]</code> in <code>config.toml</code>, in each of these places:</p>
 <ul>
@@ -371,7 +371,7 @@
     <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -380,7 +380,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-block-a-tool-call-with-a-codex-hook">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-block-a-tool-call-with-a-codex-hook" tabindex="-1">How do you block a tool call with a Codex hook? <a class="anchor" href="#how-do-you-block-a-tool-call-with-a-codex-hook" aria-hidden="true">#</a></h2>
 <p>A <code>PreToolUse</code> hook blocks a call in one of three documented ways: print JSON with <code>hookSpecificOutput.permissionDecision</code> set to <code>&quot;deny&quot;</code> and a <code>permissionDecisionReason</code>, print the older <code>decision: &quot;block&quot;</code> shape with a <code>reason</code>, or exit with code 2 and write the reason to stderr. The hook gets <code>tool_name</code> and <code>tool_input</code> on stdin; for Bash and <code>apply_patch</code>, the command is in <code>tool_input.command</code>.</p>
 <p>By default a hook that fails does not stop the action. The docs page, checked 2 Dec 2026, says MCP hook errors “don’t block the operation” and does not mention <code>onFailure</code>. The <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">rust-v0.173.0 release notes</a>, published 2 Dec 2026 at 02:16 UTC, say: “Supported synchronous command and MCP tool hooks can set <code>onFailure</code> to <code>block</code>. A failed <code>PreToolUse</code> check then prevents the tool from running.”</p>
@@ -389,7 +389,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-codex-hook-that-guards-secrets-look-like">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-does-a-codex-hook-that-guards-secrets-look-like" tabindex="-1">What does a Codex hook that guards secrets look like? <a class="anchor" href="#what-does-a-codex-hook-that-guards-secrets-look-like" aria-hidden="true">#</a></h2>
 <p>Our example: this is the <code>check_secrets.sh</code> script that the config above points to. It reads the event JSON on stdin and blocks any Bash command that mentions a <code>.env</code> file:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
@@ -407,7 +407,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-codex-hooks-compare-with-claude-code-hooks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-do-codex-hooks-compare-with-claude-code-hooks" tabindex="-1">How do Codex hooks compare with Claude Code hooks? <a class="anchor" href="#how-do-codex-hooks-compare-with-claude-code-hooks" aria-hidden="true">#</a></h2>
 <p>Both use events such as <code>PreToolUse</code> and <code>Stop</code>, three levels of event, matcher group and handler, and exit code 2 to block. The differences, from the Codex docs and the <a href="https://code.claude.com/docs/en/hooks">Claude Code hooks reference</a>, both checked 2 Dec 2026:</p>
 <div class="table-scroll">
@@ -447,14 +447,14 @@
 
         </section>
         <section class="sec" aria-labelledby="where-does-munder-difflin-fit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="where-does-munder-difflin-fit" tabindex="-1">Where does Munder Difflin fit? <a class="anchor" href="#where-does-munder-difflin-fit" aria-hidden="true">#</a></h2>
 <p>We think it fits if you run Codex next to Claude Code or Gemini CLI. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 2 Dec 2026, says of engines: “Each agent picks its own, so one office can mix them.” The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 <link rel="stylesheet" href="/blog/assets/media/codex-hooks/motion.css"><script defer src="/blog/assets/media/codex-hooks/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are Codex hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Scripts or MCP tools that Codex runs at fixed points in a session, such as before a tool call or when a turn stops. OpenAI&#39;s hooks docs, checked 2 Dec 2026, list 14 events, from SessionStart to SessionEnd. Command and mcp_tool handlers run; prompt and agent handlers are parsed but skipped.</p></details>
           <details><summary>Where do I put Codex hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a hooks.json file, or inline under [hooks] in config.toml. The user file is $CODEX_HOME/hooks.json, which is ~/.codex/hooks.json on macOS and Linux when CODEX_HOME is unset. A trusted project uses .codex/hooks.json, and the system file on macOS and Linux is /etc/codex/hooks.json. A new or changed hook is skipped until you trust it in /hooks.</p></details>
@@ -471,26 +471,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-widgets/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/claude-widgets/">Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-grok-bot/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-12">12 Dec 2026</time></p>
-    <h3><a href="/blog/10x/">Do 10x work with your current AI subscriptions.</a></h3>
-    <p>Ten copy and paste prompts that turn Munder Difflin into an office of AI coworkers running on the Claude Code or Codex plan you already pay for.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-grok-bot/">How to Connect Claude Duet With Grok Bot</a></h3>
+    <p>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/a2a-protocol/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-11">11 Dec 2026</time></p>
-    <h3><a href="/blog/a2a-protocol/">A2A Protocol: Draft and Check an Agent Card With Two AI Agents</a></h3>
-    <p>What the A2A protocol is in its 1.0 spec, how it relates to MCP, and how two AI agents draft and check an Agent Card for an agent you already run.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-with-meta-muse/">How to Connect Claude Duet with Meta Muse</a></h3>
+    <p>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</p>
   </div>
 </div>
 
@@ -602,7 +603,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

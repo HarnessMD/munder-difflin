@@ -5,6 +5,7 @@ import { homedir } from 'node:os';
 import { claudeConfigDir, claudeConfigDirUsable, claudeJsonPath } from '../shared/claudeConfigDir';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
+import type { SubmitKeyFallbackMode } from '../shared/consoleInput';
 import { providerPreset, type AgentProvider } from '../shared/agentProvider';
 import { MCP_CATALOG, defaultMcpDefaults } from '../shared/mcpCatalog';
 import { sanitizeAgentCustomMcp, sanitizeAgentMcp, withAgentCustomMcp, withAgentMcp, type AgentCustomMcpMap } from '../shared/agentMcp';
@@ -382,6 +383,10 @@ export interface HarnessConfig {
   /** Settings, Graphics: 'auto' (absent), 'gpu' or 'cpu'. Read once before the
    *  window opens (src/main/graphics.ts), so a change applies on the next start. */
   graphicsMode?: GraphicsMode;
+  /** The submit key fallback (shared/consoleInput.ts): 'auto' (absent), 'on' or 'off'. MD_SUBMIT_KEY_FALLBACK wins
+   *  over it. Read once per run, so a change applies on the next start; it forgets the learned submit keys at once
+   *  (shared/submitKeyMemory.ts). */
+  submitKeyFallback?: SubmitKeyFallbackMode;
   /** The project `.codex` folders a person allowed to load into a
    *  hive Codex agent (src/main/codexLayers.ts), spelled as in the main checkout. */
   codexLayerOptIns?: string[];

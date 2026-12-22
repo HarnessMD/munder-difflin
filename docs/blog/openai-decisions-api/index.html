@@ -246,7 +246,7 @@
 <p>Agents need sorting and routing too, which is why we looked. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup and the <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms.</p>
 
         <section class="sec" aria-labelledby="what-is-the-openai-decisions-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-openai-decisions-api" tabindex="-1">What is the OpenAI Decisions API? <a class="anchor" href="#what-is-the-openai-decisions-api" aria-hidden="true">#</a></h2>
 <p>It is an OpenAI endpoint, <code>POST /v1/decisions</code>, that reads text, images and JSON and returns a typed answer. OpenAI’s <a href="https://developers.openai.com/api/docs/guides/decisions">Decisions guide</a> says it “returns typed answers about 10x faster than the Responses API”, and names three uses: classify content, route requests and prioritize work. The speed figure is OpenAI’s own.</p>
 <p>The <a href="https://developers.openai.com/api/docs/changelog">API changelog</a> dates the beta release Oct 6, 2026, and its Oct 22 entry reads: “The Decisions API is now generally available with gpt-6-luna.” The guide’s <a href="https://developers.openai.com/api/docs/guides/decisions#whats-new">changes since public beta</a> include prompt caching, JSON input (<code>input_json</code>), hosted image URLs and up to 400 questions per request, “up from 200 during the public beta”.</p>
@@ -284,7 +284,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-a-decision-model-and-how-is-it-different-from-a-chat-model-call">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-a-decision-model-and-how-is-it-different-from-a-chat-model-call" tabindex="-1">What is a decision model, and how is it different from a chat model call? <a class="anchor" href="#what-is-a-decision-model-and-how-is-it-different-from-a-chat-model-call" aria-hidden="true">#</a></h2>
 <p>A decision model picks from options you supply and attaches a number, where a chat model writes free text. OpenAI’s guide does not use the term. This definition is from <a href="https://strandsagents.com/blog/introducing-strands-decider/">Strands’ post</a> of 1 October 2026: “Unlike LLMs that can generate arbitrary output, decision models are designed to pick between sets of options” and “assign simple numerical scores”.</p>
 <p>OpenAI’s guide describes an endpoint, not a new kind of model. The <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">gpt-6-luna model page</a> calls it OpenAI’s “most efficient model for focused, high-volume tasks” and lists the Responses endpoint as supported too. See also <a href="/blog/gpt-6-intelligent-ui/">GPT-6 Luna in ChatGPT</a>.</p>
@@ -293,7 +293,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-decisions-api-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-the-decisions-api-cost" tabindex="-1">What does the Decisions API cost? <a class="anchor" href="#what-does-the-decisions-api-cost" aria-hidden="true">#</a></h2>
 <p>Uncached input costs $0.10 per 1M tokens on 12 Nov 2026, and output is not charged. OpenAI’s <a href="https://developers.openai.com/api/docs/guides/decisions">guide</a> says: “Prompt cache hits receive discounted input pricing; cache writes are charged.” OpenAI’s <a href="https://developers.openai.com/api/docs/pricing">pricing page</a> lists gpt-6-luna Standard short context cached input at $0.01 per 1M tokens on 12 Nov 2026. The guide says caching needs a shared prefix of at least 1,024 tokens. The pricing page lists more tiers.</p>
 <div class="table-scroll">
@@ -330,7 +330,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -339,7 +339,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-limits">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-are-the-limits" tabindex="-1">What are the limits? <a class="anchor" href="#what-are-the-limits" aria-hidden="true">#</a></h2>
 <p>One model, up to 400 questions and typed answers. From OpenAI’s <a href="https://developers.openai.com/api/docs/guides/decisions">guide</a>, 12 Nov 2026:</p>
 <ul>
@@ -353,7 +353,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-call-the-decisions-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-call-the-decisions-api" tabindex="-1">How do you call the Decisions API? <a class="anchor" href="#how-do-you-call-the-decisions-api" aria-hidden="true">#</a></h2>
 <p>You send a POST with a model, an input and a list of questions. This request is trimmed from the guide’s routing example, which lists four choices:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> https://api.openai.com/v1/decisions <span class="token punctuation">\</span>
@@ -377,21 +377,21 @@
 
         </section>
         <section class="sec" aria-labelledby="is-there-an-open-alternative">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="is-there-an-open-alternative" tabindex="-1">Is there an open alternative? <a class="anchor" href="#is-there-an-open-alternative" aria-hidden="true">#</a></h2>
 <p>Yes, Strands Decider 2B is one you can run yourself. The <a href="https://strandsagents.com/blog/introducing-strands-decider/">Strands post</a> of 1 October 2026 describes “a 2 billion parameter model, suitable for running on a local CPU or GPU”, with weights on Hugging Face. GitHub listed the <a href="https://github.com/strands-labs/strands-decider">repo</a> as Apache 2.0 on 7 Oct 2026.</p>
 <p>The vendor’s own figures: a median of around 115ms on an Nvidia RTX3090, and “3rd of 33 in the 2B class” on JevBench’s public set. No source we opened compares it with OpenAI’s endpoint.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-does-it-mean-if-you-run-coding-agents">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-does-it-mean-if-you-run-coding-agents" tabindex="-1">What does it mean if you run coding agents? <a class="anchor" href="#what-does-it-mean-if-you-run-coding-agents" aria-hidden="true">#</a></h2>
 <p>Little for the code writing itself, because the endpoint returns answers, not code. Strands says of this class of model that its “lack of ability to generate text makes it unsuited for coding”. No source we opened says the Decisions API works with Codex or any other coding agent.</p>
 <p>Our view: the fit is the small jobs around an agent, such as <a href="/blog/do-more-with-less-model-routing/">model routing</a> or scoring a bug report’s severity. Strands lists model routing, tool selection, evaluations and guardrails among early uses. These are ideas, not results.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-should-you-do-now">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Our view: try it on one narrow labelling job first, especially if you already use the OpenAI API.</p>
 <ol>
@@ -404,7 +404,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is the OpenAI Decisions API generally available?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenAI&#39;s API changelog entry dated Oct 22, 2026 says the Decisions API &quot;is now generally available&quot; with gpt-6-luna. It was released in beta on Oct 6, 2026. Checked 12 Nov 2026.</p></details>
           <details><summary>How much does the OpenAI Decisions API cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI&#39;s guide says that with gpt-6-luna, uncached input costs $0.10 per 1M tokens and &quot;Output tokens are not charged.&quot; Prompt cache hits get discounted input pricing and cache writes are charged; OpenAI&#39;s pricing page lists gpt-6-luna Standard short context cached input at $0.01 per 1M tokens. The guide adds that &quot;Regional processing premiums and long-context input pricing multipliers apply.&quot; Checked 12 Nov 2026.</p></details>
@@ -421,27 +421,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-swarms-without-tests/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-usage-limits/">ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</a></h3>
-    <p>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-swarms-without-tests/">AI Agent Swarms for Work Without Tests: Who Checks the Result?</a></h3>
+    <p>How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-work/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-model-for-agents/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-work/">ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)</a></h3>
-    <p>ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-model-for-agents/">Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5</a></h3>
+    <p>The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic&#39;s advice, speed and price. Checked 22 Dec 2026.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-the-anthropic-economic-index/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-16">16 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-the-anthropic-economic-index/">What Is the Anthropic Economic Index? The Dec 2026 Report</a></h3>
-    <p>The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-effort-levels/">Claude Opus 5.6 effort levels: low to max, and when to change them</a></h3>
+    <p>Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic&#39;s medium effort results and example settings. Checked 22 Dec 2026.</p>
   </div>
 </div>
 
@@ -553,7 +553,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>
