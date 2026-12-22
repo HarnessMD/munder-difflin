@@ -8939,5 +8939,38 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-claude-opus-5-6-good-at/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "gpt-ada-system-card": {
+    "inline": {},
+    "title": "GPT-Ada System Card, Explained in Plain Words (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/gpt-ada-system-card/hero.png",
+      "alt": "Title card. On a white background, a yellow Concepts tag sits above the title GPT-Ada system card in plain words, with OpenAI, 21 Dec 2026 below. On the right, a clipboard holds a pale yellow sheet with three ruled lines and a small sky blue shield in the top corner.",
+      "prompt": "Title card: the hero scene in assets/media/gpt-ada-system-card/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-can-gpt-ada-do": {
+    "inline": {},
+    "title": "What Can GPT-Ada Do? 7 Things From OpenAI's Own Demos (Dec 2026)",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-can-gpt-ada-do/hero.png",
+      "alt": "Title card. On a white background, a yellow Concepts tag sits above the title What can GPT-Ada do? 7 things from OpenAI's demos, with OpenAI, 21 Dec 2026 below. On the right, a white card holds a row of seven coloured dots.",
+      "prompt": "Title card: the hero scene in assets/media/what-can-gpt-ada-do/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "should-you-apply-to-openai-voyager": {
+    "inline": {},
+    "title": "Should You Apply to OpenAI Voyager? A Quick Gut Check",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/should-you-apply-to-openai-voyager/hero.png",
+      "alt": "Title card. On a white background, a yellow Concepts tag sits above the title Should you apply to OpenAI Voyager?, with OpenAI, 21 Dec 2026 below. On the right, a pale yellow clipboard holds one large mint tick box.",
+      "prompt": "Title card: the hero scene in assets/media/should-you-apply-to-openai-voyager/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

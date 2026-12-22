@@ -24,6 +24,8 @@ faq:
 
 OpenAI Voyager is a program, announced on 21 Dec 2026, that gives selected companies and research organizations access to OpenAI models the public cannot use. The first model in it is GPT-Ada. You get in by invitation, after registering interest. It is not a ChatGPT feature. Checked 21 Dec 2026.
 
+Update 22 Dec 2026: wondering if your team should try? See [should you apply to OpenAI Voyager](/blog/should-you-apply-to-openai-voyager/), a six point gut check.
+
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=what-is-openai-voyager&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | Fact | Value | Source, read 21 Dec 2026 |

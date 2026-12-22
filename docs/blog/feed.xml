@@ -160,6 +160,30 @@
     <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
   </entry>
   <entry>
+    <title>GPT-Ada System Card, Explained in Plain Words (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/gpt-ada-system-card/" />
+    <id>https://munderdiffl.in/blog/gpt-ada-system-card/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI&#39;s GPT-Ada system card rates it Critical for cybersecurity and High for bio, chem and AI self improvement. What that means, checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Should You Apply to OpenAI Voyager? A Quick Gut Check</title>
+    <link href="https://munderdiffl.in/blog/should-you-apply-to-openai-voyager/" />
+    <id>https://munderdiffl.in/blog/should-you-apply-to-openai-voyager/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Who OpenAI Voyager is for, who should skip it, and what to use today instead. Six checks from OpenAI&#39;s own pages, checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>What Can GPT-Ada Do? 7 Things From OpenAI&#39;s Own Demos (Dec 2026)</title>
+    <link href="https://munderdiffl.in/blog/what-can-gpt-ada-do/" />
+    <id>https://munderdiffl.in/blog/what-can-gpt-ada-do/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Seven demos from OpenAI&#39;s Voyager page: a CPU core, faster GPU code, a game, a piano robot, a laptop, forecasts and a JavaScript engine. Checked 22 Dec 2026.</summary>
+  </entry>
+  <entry>
     <title>What is Claude Opus 5.6 really good at? 9 things, with receipts</title>
     <link href="https://munderdiffl.in/blog/what-is-claude-opus-5-6-good-at/" />
     <id>https://munderdiffl.in/blog/what-is-claude-opus-5-6-good-at/</id>
@@ -462,29 +486,5 @@
     <published>2026-12-17T00:00:00.000Z</published>
     <updated>2026-12-17T00:00:00.000Z</updated><category term="Use Cases" />
     <summary>NVIDIA GTC 2027 runs 15 to 18 Mar in San Jose. Early bird passes end 15 Jan. Pass prices, a sample trip budget, the free keynote and an agent team.</summary>
-  </entry>
-  <entry>
-    <title>OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</title>
-    <link href="https://munderdiffl.in/blog/openai-skydive-alternatives/" />
-    <id>https://munderdiffl.in/blog/openai-skydive-alternatives/</id>
-    <published>2026-12-17T00:00:00.000Z</published>
-    <updated>2026-12-17T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today-2026-12-16/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today-2026-12-16/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-16T00:00:00.000Z</updated><category term="News" />
-    <summary>The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.</summary>
-  </entry>
-  <entry>
-    <title>ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/chatgpt-usage-limits/" />
-    <id>https://munderdiffl.in/blog/chatgpt-usage-limits/</id>
-    <published>2026-12-16T00:00:00.000Z</published>
-    <updated>2026-12-16T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.</summary>
   </entry>
 </feed>

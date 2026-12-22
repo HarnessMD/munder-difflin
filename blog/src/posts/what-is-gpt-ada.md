@@ -24,6 +24,8 @@ faq:
 
 GPT-Ada is a new OpenAI model that the public cannot use. OpenAI announced it on 21 Dec 2026 as the first model in its Voyager program, open only to approved companies and research organizations. It is named after Ada Lovelace. No price or context window is published. Checked 21 Dec 2026.
 
+Update 22 Dec 2026: go deeper with [what GPT-Ada can do](/blog/what-can-gpt-ada-do/), seven demos from OpenAI, and the [GPT-Ada system card in plain words](/blog/gpt-ada-system-card/).
+
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=what-is-gpt-ada&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | Fact | Value | Source, read 21 Dec 2026 |
