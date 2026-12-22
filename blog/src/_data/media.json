@@ -1340,8 +1340,8 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/how-much-does-claude-code-cost/hero.png",
-      "alt": "Illustration: How Much Does Claude Code Cost?",
-      "prompt": "Hero image for a blog post titled \"How Much Does Claude Code Cost?\". The post is about: What Claude Code actually costs: free plan access, Claude Pro and Max pricing, per token API rates, and what running several agents does to the bill.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading How much does Claude Code cost?. A monitor with the Claude mark, a yellow price tag with a question mark, a coin stack and a calculator.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {
@@ -1515,8 +1515,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/how-to-install-and-use-munder-difflin/hero.png",
-      "alt": "Pixel drawing under the title Install Munder Difflin 0.6.0, in three numbered cards joined by dotted lines. One: a laptop downloading, Mac, Windows or Linux, free. Two: Pick an engine, with Claude Code ticked green above Codex and Gemini CLI, your own subscription. Three: the orchestrator at its desk in the office, first job to the orchestrator.",
-      "prompt": "",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Install Munder Difflin. A big monitor with a download arrow and progress bar; an agent pops out of a cardboard box; two agents walk in through a lit door.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {
@@ -3378,8 +3378,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/antigravity-alternatives/hero.png",
-      "alt": "Title card on white. A pill reading Alternatives, the title Antigravity alternatives, the line 6 picks by why you are leaving and a Checked 4 Nov 2026 line. Six small tiles named Claude Code, Munder Difflin, Codex, Cursor, Cline and Zed slide in under a grey tile labelled Antigravity.",
-      "prompt": "Title card: the hero scene in assets/media/antigravity-alternatives/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Antigravity alternatives. A laptop, books, a mug, a chair and a plant float above the floor; an agent reaches up.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -4966,8 +4966,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/asd-ste100-prompting/hero.png",
-      "alt": "Four cards on a dark panel under the words Four ways to ask for a clearer answer: 1 writing, 2 diagram, 3 web page, 4 video",
-      "prompt": "Code drawn motion still (assets/media/asd-ste100-prompting/motion.js, hero scene).",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading ASD-STE100 prompting. A whiteboard with four numbered sticky notes, 1 to 4; an agent points at the first with a pointer.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -5479,8 +5479,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/opencode-alternatives/hero.png",
-      "alt": "Title card on white. \"OpenCode Alternatives\" in large ink type under the kicker \"7 coding agents to switch to\", a \"Checked 15 Oct 2026\" pill, and a snow globe holding a tiny terminal window and two pine trees while snow falls.",
-      "prompt": "Code drawn title card, motion standard (15 Oct 2026).",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading OpenCode alternatives. A big terminal on the wall with a prompt and coloured code lines; two agents code at desks either side.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -5749,8 +5749,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/claude-duet-waitlist/hero.png",
-      "alt": "Title card on white. A pill reading Access, the title Claude Duet waitlist, the line The waitlist is over: how to get it now and a Checked 14 Dec 2026 line. Envelopes move along a rail; one lifts out and opens to a card reading You're in.",
-      "prompt": "Title card: the hero scene in assets/media/claude-duet-waitlist/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Claude Duet waitlist. An open, glowing door under the Claude mark; a queue of five agents walks in, the first holding a ticket.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -5783,8 +5783,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/ai-agent-office-github/hero.png",
-      "alt": "Title card on white. A pill reading GitHub, the title AI agent office apps, the line Open source, on GitHub and a Checked 23 Oct 2026 line. An office floor plan seen from above, with desks labelled Research, Write and Review, sends small cards to a board in turn.",
-      "prompt": "Title card: the hero scene in assets/media/ai-agent-office-github/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading AI agent office apps. A model office building with two agents on a table, a branch graph poster and gold stars on the wall.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6411,8 +6411,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/gta-6-download-size/hero.png",
-      "alt": "Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 download size in large ink type with a short yellow underline, the line How many GB, and how long it takes in muted text, and on the right an isometric plate on which blocks stack into a tower with a chip reading 212 GB.",
-      "prompt": "Title card: the hero scene in assets/media/gta-6-download-size/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading GTA 6 download size. A TV showing a download arrow and progress bar over a console, a tall stack of drives, an agent waiting on a beanbag.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6455,8 +6455,8 @@
     "category": "news",
     "hero": {
       "file": "assets/media/gta-6-review-scores/hero.png",
-      "alt": "Title card on white: a yellow pill reading News at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 review scores in large ink type with a short yellow underline, the line Metacritic, OpenCritic and what critics said in muted text, and on the right a small HIGH SCORES panel where a counter ticks up to 99 and a NEW HIGH SCORE tag blinks.",
-      "prompt": "Title card: the hero scene in assets/media/gta-6-review-scores/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading GTA 6 review scores. Three critic cards with a star each on a corkboard, a gold trophy on a shelf, two agents looking on.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6466,8 +6466,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/gta-6-how-long-to-beat/hero.png",
-      "alt": "Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 how long to beat in large ink type with a short yellow underline, the line Story length in hours, every source in muted text, and on the right a row of square Isotype cells filling one by one up to a chip reading 80 h, with a small clock icon ticking.",
-      "prompt": "Title card: the hero scene in assets/media/gta-6-how-long-to-beat/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading GTA 6 how long to beat. A big wall clock, a calendar of crossed off days, an agent on a blue couch with a controller in front of a TV.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6499,8 +6499,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/gta-6-map/hero.png",
-      "alt": "Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 map in large ink type with a short yellow underline, the line Leonida, Vice City and how big it is in muted text, and on the right an abstract transit diagram drawing on, three lines meeting at an interchange capsule reading Leonida, with white stops.",
-      "prompt": "Title card: the hero scene in assets/media/gta-6-map/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading GTA 6 map. A wall map of a sunny coast with islands, a yellow route and a pin; an agent points at it, another works at a desk.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6521,8 +6521,8 @@
     "category": "guides",
     "hero": {
       "file": "assets/media/gta-6-refund/hero.png",
-      "alt": "Title card on white: a yellow pill reading Guides at top left, a Checked 19 Nov 2026 line at top right in muted text, the title GTA 6 refund in large ink type with a short yellow underline, the line How to get your money back on PS5 and Xbox in muted text, and on the right a small Swiss flowchart: a dot travels from a diamond reading Where did you pay? to two boxes, PS Store and Xbox, ending at a yellow box reading The store decides.",
-      "prompt": "Title card: the hero scene in assets/media/gta-6-refund/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading GTA 6 refund. A returns counter with a game case, a coin stack and a till; a sign shows a coin with an arrow coming back; one agent hands over at the counter.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     },
     "inline": {}
@@ -6555,8 +6555,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/gemini-4-neon-vs-claude-opus-5-5/hero.png",
-      "alt": "Title card on white. A pill reading Comparisons, the title Gemini 4 Neon vs Claude Opus 5.5, the line Price, limits and scores and a Checked 19 Nov 2026 line. A sky card reading Gemini 4 Neon $18.00 and a lilac card reading Claude Opus 5.5 $24.00 slide in side by side above a small label, 1M input plus 1M output.",
-      "prompt": "Title card: the hero scene in assets/media/gemini-4-neon-vs-claude-opus-5-5/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Gemini 4 Neon vs Claude Opus 5.5. Two monitors on one desk, a neon ring labelled Gemini 4 Neon and the Claude mark labelled Claude Opus 5.5, with vs between.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -6566,8 +6566,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/orca-alternatives/hero.png",
-      "alt": "Title card on white. A pill reading Alternatives, the title Orca alternatives, the line 6 picks for parallel coding agents and a Checked 19 Nov 2026 line. Tiles named T3 Code, Munder Difflin, Emdash, Paradev, Herdr and Conductor slide in under a soft Orca tile.",
-      "prompt": "Title card: the hero scene in assets/media/orca-alternatives/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Orca alternatives. An office aquarium with an orca, seaweed and bubbles; two agents watch.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -6632,8 +6632,8 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/inkling-2-mini/hero.png",
-      "alt": "Title card on white. A pill reading Concepts, the title Inkling 2 Mini, the line Open weights, about 20GB and a Checked 21 Nov 2026 line. A small yellow car rides a sky blue rollercoaster loop three times and stops beside three cards: 26.4B total, 3.4B active and Apache 2.0.",
-      "prompt": "Title card: the hero scene in assets/media/inkling-2-mini/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Inkling 2 Mini. A small laptop with an ink drop on screen beside a tall server rack, an ink pot and a quill.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -6654,8 +6654,8 @@
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today-2026-11-24/hero.png",
-      "alt": "Title card on white. A yellow pill reading Daily Brief, the title Agent Tools Today, the line 24 Nov 2026 and a muted line GLM 5.4, OpenCode and Shirudo. A yellow windmill with blue sails turns slowly beside three lilac cards: GLM 5.4, OpenCode and Shirudo.",
-      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-11-24/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Agent Tools Today, 24 Nov. A news corkboard with pinned papers and a windmill poster; an agent reads the paper at a desk.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -7127,8 +7127,8 @@
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today-2026-11-29/hero.png",
-      "alt": "Title card on white. A yellow pill reading Daily brief, the title Agent Tools Today, 29 Nov 2026, the line Claude Code, GGUF, Knuth, and a Checked 29 Nov line, beside a small blue beam with three lilac bells, the first one mint.",
-      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-11-29/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Agent Tools Today, 29 Nov. A news corkboard with pinned papers and a poster of three bells; an agent reads the paper at a desk.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -8139,8 +8139,8 @@
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today-2026-12-14/hero.png",
-      "alt": "Title card on a soft white background: the words Agent Tools Today, 14 Dec 2026 on two lines, the line AI Hulud, Qwen Code, Resolve MCP, and a small blue lighthouse on a yellow rock.",
-      "prompt": "Title card: the hero scene in assets/media/agent-tools-today-2026-12-14/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Agent Tools Today, 14 Dec. A news corkboard with pinned papers and a lighthouse poster; an agent reads the paper at a desk.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -8359,8 +8359,8 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/openai-skydive-alternatives/hero.png",
-      "alt": "Title card on white. A soft white card shows OpenAI Skydive Alternatives on two lines in large ink type, the line 7 picks for Mac, Windows and Linux in muted text, and a small yellow parachute carrying a white crate.",
-      "prompt": "Title card: the hero scene in assets/media/openai-skydive-alternatives/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading OpenAI Skydive alternatives. A window where a striped parachute drops a crate; seven small boxes on a shelf; agents at a desk and standing.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
@@ -8770,8 +8770,8 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/claude-opus-5-6-vs-opus-5-5/hero.png",
-      "alt": "Title card on white. A yellow Concepts tag, Opus 5.6 vs Opus 5.5 in large ink type, Anthropic, 21 Dec 2026, and a blue card labelled Opus 5.5 with an arrow to a mint card labelled Opus 5.6.",
-      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-vs-opus-5-5/motion.js, shot at 1600 by 900.",
+      "alt": "A pixel art office room, warm wall and wooden floor, with a category chip at top left and a yellow title plate at the bottom reading Opus 5.6 vs Opus 5.5. Two monitors with the Claude mark labelled Opus 5.5 and Opus 5.6, an arrow between them, the newer one glowing.",
+      "prompt": "Pixel office title card by Pam, top20-heroes set, 1600 by 900.",
       "status": "ready"
     }
   },
