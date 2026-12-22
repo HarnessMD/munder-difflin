@@ -1166,7 +1166,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-574 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+575 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### concepts
 
@@ -1185,6 +1185,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Sonnet 5.6 vs Opus 5.6: which Claude model to pick, by job, price and speed](https://munderdiffl.in/blog/claude-sonnet-5-6-vs-opus-5-6/) (22 Dec 2026): Claude Sonnet 5.6 vs Opus 5.6: Opus for long running agents and the hardest work, Sonnet at half the price per token. Checked 22 Dec 2026.
 - [Claude Sonnet 5.6: what is new, price and where you get it](https://munderdiffl.in/blog/claude-sonnet-5-6/) (22 Dec 2026): Claude Sonnet 5.6 came out on 21 Dec 2026 at $2 input and $10 output per million tokens, and it is the Free plan default. What changed and where to get it.
 - [Do Agent Swarms Work? What 2026's Biggest Experiments Actually Found](https://munderdiffl.in/blog/do-agent-swarms-work/) (22 Dec 2026): Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.
+- [What is Claude Opus 5.6 really good at? 9 things, with receipts](https://munderdiffl.in/blog/what-is-claude-opus-5-6-good-at/) (22 Dec 2026): What Claude Opus 5.6 is really good at: checking its own work, reading charts, using a computer, design, long runs and more. Every point from Anthropic.
 - [GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)](https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/) (21 Dec 2026): GPT-Ada beats GPT-6.3 Astra in OpenAI's own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.
 - [How to Get GPT-Ada Access: Voyager Form, Foundry and Price](https://munderdiffl.in/blog/how-to-get-gpt-ada-access/) (21 Dec 2026): GPT-Ada is invite only and not in ChatGPT. How the Voyager form and the Microsoft Foundry preview work, and what to use today. Checked 21 Dec 2026.
 - [What Is GPT-Ada? OpenAI's Invite Only Model, Explained (Dec 2026)](https://munderdiffl.in/blog/what-is-gpt-ada/) (21 Dec 2026): GPT-Ada is OpenAI's invite only model, announced 21 Dec 2026 for approved Voyager partners. What it can do, who gets it and what is still unknown.
