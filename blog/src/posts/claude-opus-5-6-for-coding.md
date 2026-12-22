@@ -24,6 +24,8 @@ faq:
 
 Claude Opus 5.6 is Anthropic's model for long running agentic coding, released 21 Dec 2026. On Anthropic's figures it beats Opus 5.5 on FrontierCode 2.0 and Terminal-Bench 4.1, uses a computer better, and finds more security bugs, at the same $4 and $20 per million tokens in Dec 2026. Checked 22 Dec 2026.
 
+For the short list of everything it does well, coding and beyond, see [what Claude Opus 5.6 is really good at](/blog/what-is-claude-opus-5-6-good-at/).
+
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-for-coding&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | Fact | Value | Source, read 22 Dec 2026 |

@@ -24,6 +24,8 @@ faq:
 
 Claude Opus 5.6 is Anthropic's newest Opus model, released 21 Dec 2026. On 22 Dec 2026 it costs $4 per million input tokens and $20 per million output tokens, the same as Opus 5.5, and Anthropic calls it "the model to start with for most workloads". The API ID is `claude-opus-5-6`. Checked 22 Dec 2026.
 
+Just want the highlights? See [what Claude Opus 5.6 is really good at](/blog/what-is-claude-opus-5-6-good-at/), nine strengths in one short list.
+
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | Fact | Value | Source (read 22 Dec 2026) |
