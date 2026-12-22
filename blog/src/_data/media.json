@@ -8972,5 +8972,16 @@
       "prompt": "Title card: the hero scene in assets/media/should-you-apply-to-openai-voyager/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "prompting-claude-opus-5-6": {
+    "inline": {},
+    "title": "How to prompt Claude Opus 5.6: Anthropic's fixes, in plain words",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/prompting-claude-opus-5-6/hero.png",
+      "alt": "Pixel art title card. In a small office an agent stands at a whiteboard pinning a yellow sticky note that reads system prompt, three agents sit at desks, the Claude mark glows on the centre monitor, and a yellow plate reads Prompting Claude Opus 5.6.",
+      "prompt": "Title card: the hero scene in assets/media/prompting-claude-opus-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
