@@ -24,6 +24,8 @@ faq:
 
 You cannot buy GPT-Ada access or switch it on in a plan. On 21 Dec 2026 it is invite only: OpenAI approves organizations through its Voyager program, and Microsoft Foundry runs a private preview for selected customers. It is not in ChatGPT. Checked 21 Dec 2026.
 
+Update 22 Dec 2026: before you register interest, read [should you apply to OpenAI Voyager](/blog/should-you-apply-to-openai-voyager/) and the [GPT-Ada system card in plain words](/blog/gpt-ada-system-card/).
+
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=how-to-get-gpt-ada-access&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | Fact | Value | Source, read 21 Dec 2026 |
