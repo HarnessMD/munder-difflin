@@ -28,6 +28,7 @@ require.cache[electron] = {
 const { claudeConfigDir, claudeJsonPath } = loadTs('src/shared/claudeConfigDir.ts');
 const { ensureClaudePermissionsAccepted } = loadTs('src/main/config.ts');
 const { projectDir, seedSessionTranscript, resolveSessionCwd, readAgentUsage } = loadTs('src/main/transcript.ts');
+const { HistoryService } = loadTs('src/main/historyService.ts');
 
 // A dir with a space in it: paths with spaces are real (CONTRIBUTING).
 const cfg = path.join(home, 'my accounts', 'work');
@@ -114,6 +115,51 @@ test('usage is read from the config dir (it reads zero, silently, when it looks 
   try {
     const u = readAgentUsage(cwd);
     assert.ok(u && u.inputTokens + u.outputTokens > 0, 'readAgentUsage found no tokens in the config dir');
+  } finally {
+    delete process.env.CLAUDE_CONFIG_DIR;
+  }
+});
+
+test('a relative or unexpanded ~ config dir writes nothing into the app\'s own cwd', () => {
+  const sid = 'eeeeeeee-0000-4000-8000-000000000005';
+  const before = process.cwd();
+  for (const value of ['~/.claude-work', 'relative/cfg']) {
+    const appCwd = fs.mkdtempSync(path.join(home, 'app-cwd-'));
+    process.chdir(appCwd);
+    try {
+      const env = { CLAUDE_CONFIG_DIR: value };
+      ensureClaudePermissionsAccepted(cwd, env);
+      assert.deepEqual(fs.readdirSync(appCwd), [], `pre-accept wrote into the app cwd for ${value}`);
+      // Even with a session to copy, nothing is seeded into that tree.
+      const other = path.join(appCwd, value, 'projects', '-elsewhere');
+      fs.mkdirSync(other, { recursive: true });
+      fs.writeFileSync(path.join(other, `${sid}.jsonl`), JSON.stringify({ cwd: '/elsewhere' }) + '\n');
+      assert.equal(seedSessionTranscript(cwd, sid, env), false);
+      assert.deepEqual(fs.readdirSync(path.join(appCwd, value, 'projects')), ['-elsewhere']);
+    } finally {
+      process.chdir(before);
+    }
+  }
+  assert.equal(fs.existsSync(path.join(home, '.claude')), false, 'wrote under ~/.claude');
+  assert.equal(fs.existsSync(path.join(home, '.claude.json')), false, 'wrote ~/.claude.json');
+});
+
+// Windows drops a trailing space from a folder name, so there is no such folder there.
+test('history finds a transcript when the config dir ends in a space', { skip: process.platform === 'win32' }, () => {
+  const sid = 'ffffffff-0000-4000-8000-000000000006';
+  const dir = path.join(home, 'spaced cfg ');
+  const proj = path.join(dir, 'projects', cwd.replace(/[^A-Za-z0-9]/g, '-'));
+  fs.mkdirSync(proj, { recursive: true });
+  const file = path.join(proj, `${sid}.jsonl`);
+  fs.writeFileSync(file, JSON.stringify({ cwd }) + '\n');
+  process.env.CLAUDE_CONFIG_DIR = dir;
+  try {
+    const history = new HistoryService({
+      agent: () => ({ provider: 'claude', sessionId: sid, cwd }),
+      transcriptPath: () => undefined,
+      codexHomeFor: () => null
+    });
+    assert.deepEqual(history.resolve('a1'), { provider: 'claude', file: fs.realpathSync(file) });
   } finally {
     delete process.env.CLAUDE_CONFIG_DIR;
   }

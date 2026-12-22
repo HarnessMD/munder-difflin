@@ -6,17 +6,24 @@
  *
  * The value is used exactly as the CLI uses it: not trimmed, and `~` is not
  * expanded (the CLI creates a directory literally named `~`). A relative value is
- * unsupported: the CLI resolves it against the agent's cwd, the app cannot.
+ * unsupported: the CLI resolves it against the agent's cwd, but here it would
+ * resolve against the app's. Check `claudeConfigDirUsable` before writing.
  *
  * `env` is the environment the agent will actually run with: pass the agent's own
  * where there is one. The default is the app's.
  */
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 
 export function claudeConfigDir(env: NodeJS.ProcessEnv = process.env, home: string = homedir()): string {
   const cfg = env.CLAUDE_CONFIG_DIR;
   return cfg ? cfg : join(home, '.claude');
+}
+
+/** False for a relative CLAUDE_CONFIG_DIR (an unexpanded `~/x` included): a write
+ *  there would land in the app's own cwd, where the CLI never looks. */
+export function claudeConfigDirUsable(env: NodeJS.ProcessEnv = process.env): boolean {
+  return !env.CLAUDE_CONFIG_DIR || isAbsolute(env.CLAUDE_CONFIG_DIR);
 }
 
 /**

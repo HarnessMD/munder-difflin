@@ -3,7 +3,7 @@ import { openGuarded } from '../core/guardedFile';
 import { open } from 'node:fs/promises';
 import path from 'node:path';
 import { estimateCostUsd, normalizeModel } from './pricing';
-import { claudeConfigDir } from '../shared/claudeConfigDir';
+import { claudeConfigDir, claudeConfigDirUsable } from '../shared/claudeConfigDir';
 
 /** Claude Code's project key: the absolute cwd with EVERY non-alphanumeric
  *  character turned into a dash — the leading slash and any dots included.
@@ -69,6 +69,7 @@ export function projectDir(cwd: string, env: NodeJS.ProcessEnv = process.env): s
  *  - Already present in the target project dir → no-op, returns true.
  *  - Found under a DIFFERENT project dir (resumed from another cwd — the Add
  *    Agent "resume session" flow, #2) → copied across, returns true.
+ *  - CLAUDE_CONFIG_DIR is relative → returns false, nothing is copied.
  *  - Not found anywhere → returns false, so the caller can fall back to a fresh
  *    session instead of launching a broken `--resume`.
  *
@@ -81,6 +82,7 @@ const VALID_SESSION_ID = /^[A-Za-z0-9_-]+$/;
 export function seedSessionTranscript(cwd: string, sessionId: string, env: NodeJS.ProcessEnv = process.env): boolean {
   try {
     if (!sessionId || !VALID_SESSION_ID.test(sessionId)) return false;
+    if (!claudeConfigDirUsable(env)) return false;
     const target = path.join(projectDir(cwd, env), `${sessionId}.jsonl`);
     if (existsSync(target)) return true;
     const projectsRoot = sessionFilesRoot(env);

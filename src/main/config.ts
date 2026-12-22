@@ -2,7 +2,7 @@ import { officePaths } from '../core/paths';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { homedir } from 'node:os';
-import { claudeConfigDir, claudeJsonPath } from '../shared/claudeConfigDir';
+import { claudeConfigDir, claudeConfigDirUsable, claudeJsonPath } from '../shared/claudeConfigDir';
 import { DamagedFiles, type DamagedFile } from './damagedFile';
 import { parseGraphicsMode, type GraphicsMode } from '../shared/graphicsMode';
 import { providerPreset, type AgentProvider } from '../shared/agentProvider';
@@ -1340,6 +1340,10 @@ export function ensureClaudePermissionsAccepted(cwd?: string, env: NodeJS.Proces
   let home: string;
   try { home = homedir(); } catch { return; }
   if (!home) return;
+  if (!claudeConfigDirUsable(env)) {
+    console.warn('[config] CLAUDE_CONFIG_DIR is not an absolute path, so Claude\'s first-run prompts were not pre-accepted');
+    return;
+  }
 
   ensureClaudeGlobalPermissions(home, env);
   if (cwd) {
