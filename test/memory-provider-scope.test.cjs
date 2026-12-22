@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'md-memory-scope-config-'));
 const { setOfficePaths } = loadTs('src/core/paths.ts');
@@ -46,7 +47,7 @@ function writeRawConfig(value) {
 
 function tmpHome(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-memory-scope-hive-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   return home;
 }
 
@@ -195,7 +196,7 @@ test('Codex user-config fallback scopes Palace access without replacing upstream
   fs.mkdirSync(process.env.CODEX_HOME, { recursive: true });
   const configPath = path.join(process.env.CODEX_HOME, 'config.toml');
   fs.writeFileSync(configPath, 'sandbox_workspace_write.writable_roots = ["user-root"]\n');
-  t.after(() => fs.rmSync(configPath, { force: true }));
+  t.after(() => fs.promises.rm(configPath, { force: true }));
   const home = tmpHome(t);
   const hive = new HiveManager(() => home);
   const palace = path.join(home, 'palace');
