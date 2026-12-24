@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Structured Outputs on 5.6: Handle schema_enforcement_failed</title>
+<meta name="description" content="Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add." />
+<link rel="canonical" href="https://munderdiffl.in/blog/claude-structured-outputs-5-6/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Claude Structured Outputs on 5.6: Handle schema_enforcement_failed" />
+<meta property="og:description" content="Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add." />
+<meta property="og:url" content="https://munderdiffl.in/blog/claude-structured-outputs-5-6/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/claude-structured-outputs-5-6/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art title card. A large blue envelope carries a green stamp that reads 200, and the sheet inside it, which starts with a curly bracket, is torn down one side. A worker on a step ladder holds the envelope&#39;s edge, the Claude mark is on a monitor, and a yellow plate reads Claude structured outputs on 5.6." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-24T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Claude API" />
+<meta property="article:tag" content="Python" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Claude Structured Outputs on 5.6: Handle schema_enforcement_failed" />
+<meta name="twitter:description" content="Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/claude-structured-outputs-5-6/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art title card. A large blue envelope carries a green stamp that reads 200, and the sheet inside it, which starts with a curly bracket, is torn down one side. A worker on a step ladder holds the envelope&#39;s edge, the Claude mark is on a monitor, and a yellow plate reads Claude structured outputs on 5.6." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude structured outputs on 5.6: JSON can miss your schema, and what to change",
+  "description": "Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add.",
+  "image": ["https://munderdiffl.in/blog/assets/media/claude-structured-outputs-5-6/hero.png"],
+  "datePublished": "2026-12-24T00:00:00.000Z",
+  "dateModified": "2026-12-24T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/claude-structured-outputs-5-6/" },
+  "keywords": "claude structured outputs, schema_enforcement_failed, claude json schema, claude opus 5.6 json, claude sonnet 5.6 structured outputs",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/claude-structured-outputs-5-6/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Claude structured outputs on 5.6: JSON can miss your schema, and what to change", "item": "https://munderdiffl.in/blog/claude-structured-outputs-5-6/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What does schema_enforcement_failed mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is a stop reason on Claude models later than 5.5. Anthropic's docs, read 24 Dec 2026, say that in rare cases a response might not match your schema, and this value can tell you when. The HTTP status is still 200 on the Claude API." } },
+    { "@type": "Question", "name": "Am I billed when Claude misses my schema?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's troubleshooting page, read 24 Dec 2026, says you're billed for the response, even though the content can be empty or the JSON cut short." } },
+    { "@type": "Question", "name": "Does this affect Claude Opus 5.5 or Sonnet 5.5?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic says models with a version number of 5.5 or lower don't return schema_enforcement_failed. They can still return max_tokens or refusal, so check the stop reason there too." } },
+    { "@type": "Question", "name": "Does the Anthropic SDK retry schema_enforcement_failed for me?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic says the SDK doesn't retry the request, so your own code has to send it again and stop after a limited number of tries." } },
+    { "@type": "Question", "name": "Should I raise max_tokens when the schema fails?", "acceptedAnswer": { "@type": "Answer", "text": "Raise it when the stop reason is max_tokens. For schema_enforcement_failed, Anthropic's steps are to send the request again, then check that the prompt and the schema ask for the same keys and values." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Claude structured outputs on 5.6</li>
+      </ol>
+    </nav>
+    <h1 id="post-title" class="long">Claude structured outputs on 5.6: JSON can miss your schema, and what to change</h1>
+    <p class="dek">Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-24">24 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a>
+      <a class="chip c-plain" href="/blog/tags/python/">Python</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-changed-in-claude-structured-outputs-on-56">What changed in Claude structured outputs on 5.6?</a></li>
+          <li><a href="#what-does-a-failed-reply-look-like">What does a failed reply look like?</a></li>
+          <li><a href="#what-should-your-code-do">What should your code do?</a></li>
+          <li><a href="#what-about-strict-tools-and-streaming">What about strict tools and streaming?</a></li>
+          <li><a href="#can-valid-json-still-be-wrong">Can valid JSON still be wrong?</a></li>
+          <li><a href="#how-do-you-trigger-the-failure-on-purpose">How do you trigger the failure on purpose?</a></li>
+          <li><a href="#if-a-team-of-agents-reads-the-json">If a team of agents reads the JSON</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-changed-in-claude-structured-outputs-on-56">What changed in Claude structured outputs on 5.6?</a></li>
+            <li><a href="#what-does-a-failed-reply-look-like">What does a failed reply look like?</a></li>
+            <li><a href="#what-should-your-code-do">What should your code do?</a></li>
+            <li><a href="#what-about-strict-tools-and-streaming">What about strict tools and streaming?</a></li>
+            <li><a href="#can-valid-json-still-be-wrong">Can valid JSON still be wrong?</a></li>
+            <li><a href="#how-do-you-trigger-the-failure-on-purpose">How do you trigger the failure on purpose?</a></li>
+            <li><a href="#if-a-team-of-agents-reads-the-json">If a team of agents reads the JSON</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/claude-structured-outputs-5-6/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art title card. A large blue envelope carries a green stamp that reads 200, and the sheet inside it, which starts with a curly bracket, is torn down one side. A worker on a step ladder holds the envelope&#39;s edge, the Claude mark is on a monitor, and a yellow plate reads Claude structured outputs on 5.6.">
+          </figure>
+        </div>
+
+        <p>Engineers who parse Claude structured outputs should check the stop reason before the JSON. On Opus 5.6 and Sonnet 5.6, a reply can, in rare cases, miss your schema. It still returns HTTP 200, with <code>stop_reason: &quot;schema_enforcement_failed&quot;</code>, and you pay for it. Discard it, retry a few times, then fail loudly. Checked 24 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=claude-structured-outputs-5-6&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="what-changed-in-claude-structured-outputs-on-56">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-changed-in-claude-structured-outputs-on-56" tabindex="-1">What changed in Claude structured outputs on 5.6? <a class="anchor" href="#what-changed-in-claude-structured-outputs-on-56" aria-hidden="true">#</a></h2>
+<p>There is a new stop reason that older models never return. This table compares Anthropic’s page for <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models">Claude 5.5 and earlier</a> with its <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">schema rules</a> and its migration guides for <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus 5.6</a> and <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">Sonnet 5.6</a>, all read 24 Dec 2026.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Claude 5.5 and earlier</th>
+<th>Opus 5.6 and Sonnet 5.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema miss</td>
+<td>Never returns the new stop reason</td>
+<td>Can return <code>schema_enforcement_failed</code></td>
+</tr>
+<tr>
+<td>Enum values</td>
+<td>Capitals can differ from your schema</td>
+<td>Match exactly</td>
+</tr>
+<tr>
+<td><code>nullable</code> and most nonstandard keywords</td>
+<td>Accepted</td>
+<td>400 error</td>
+</tr>
+<tr>
+<td>Strict tools per request</td>
+<td>20</td>
+<td>256</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>Smaller pieces</td>
+<td>Larger pieces, up to 30 seconds between events</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The page for older models covers every version number of 5.5 or lower, Haiku 5.5 included. Update your SDK to the latest version before you move. The rest of the move is in our <a href="/blog/claude-opus-5-6-migration-guide/">Opus 5.6 migration guide</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-a-failed-reply-look-like">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="what-does-a-failed-reply-look-like" tabindex="-1">What does a failed reply look like? <a class="anchor" href="#what-does-a-failed-reply-look-like" aria-hidden="true">#</a></h2>
+<p>It looks like a success. Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">troubleshooting page</a>, read 24 Dec 2026, describes it:</p>
+<ul>
+<li><strong>Status and details:</strong> HTTP 200, and <code>stop_details</code> is null.</li>
+<li><strong>Content:</strong> it can be empty, and the JSON can be cut short or absent.</li>
+<li><strong>Python SDK:</strong> no automatic retry. <code>messages.parse()</code> raises <code>pydantic.ValidationError</code> on cut JSON without naming the stop reason. With no text block, <code>parsed_output</code> is <code>None</code>.</li>
+<li><strong>Amazon Bedrock:</strong> a 400 error instead, or a stream that ends with an error.</li>
+<li><strong>Batches:</strong> the result type is still <code>succeeded</code>.</li>
+<li><strong>OpenAI SDK compatibility:</strong> <code>finish_reason</code> is <code>length</code>, the same as at the token limit.</li>
+</ul>
+<p>Outside Bedrock, an alert on HTTP errors won’t see it. Count stop reasons, and unless a JSON reply ends with <code>end_turn</code>, do not parse it.</p>
+<figure class="mg" data-scene="gate"><img src="/blog/assets/media/claude-structured-outputs-5-6/gate.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Three envelopes ride a conveyor belt, each stamped 200. At a gate each one turns to show its stop reason. The end_turn envelope goes on into a box labelled parse, which lights up green. The schema_enforcement_failed and max_tokens envelopes drop into a grey tray labelled do not parse. Tapping the scene plays it again."><figcaption>Every envelope says 200. Only the stop reason says which one to parse. Based on Anthropic's docs, read 24 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-should-your-code-do">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-should-your-code-do" tabindex="-1">What should your code do? <a class="anchor" href="#what-should-your-code-do" aria-hidden="true">#</a></h2>
+<p>Discard the reply, send the same request again a limited number of times, then log it or give it to a person. This is a pattern to adapt, using the parameters in Anthropic’s docs:</p>
+<pre class="language-python"><code class="language-python"><span class="token keyword">import</span> anthropic
+<span class="token keyword">from</span> pydantic <span class="token keyword">import</span> BaseModel<span class="token punctuation">,</span> ConfigDict<span class="token punctuation">,</span> ValidationError
+
+<span class="token keyword">class</span> <span class="token class-name">Lead</span><span class="token punctuation">(</span>BaseModel<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    model_config <span class="token operator">=</span> ConfigDict<span class="token punctuation">(</span>extra<span class="token operator">=</span><span class="token string">"forbid"</span><span class="token punctuation">)</span>
+    name<span class="token punctuation">:</span> <span class="token builtin">str</span>
+    plan<span class="token punctuation">:</span> <span class="token builtin">str</span> <span class="token operator">|</span> <span class="token boolean">None</span>  <span class="token comment"># required, but null is allowed</span>
+
+<span class="token keyword">class</span> <span class="token class-name">NoUsableOutput</span><span class="token punctuation">(</span>RuntimeError<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">pass</span>
+
+client <span class="token operator">=</span> anthropic<span class="token punctuation">.</span>Anthropic<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">extract_lead</span><span class="token punctuation">(</span>email<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> tries<span class="token punctuation">:</span> <span class="token builtin">int</span> <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> Lead<span class="token punctuation">:</span>
+    max_tokens <span class="token operator">=</span> <span class="token number">4096</span>
+    reason <span class="token operator">=</span> <span class="token string">"no attempt made"</span>
+    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>tries<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+            model<span class="token operator">=</span><span class="token string">"claude-opus-5-6"</span><span class="token punctuation">,</span>
+            max_tokens<span class="token operator">=</span>max_tokens<span class="token punctuation">,</span>
+            messages<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span>
+                <span class="token string">"Extract the lead. Use null if no plan is named.\n\n"</span> <span class="token operator">+</span> email<span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            output_config<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"format"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+                <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"json_schema"</span><span class="token punctuation">,</span> <span class="token string">"schema"</span><span class="token punctuation">:</span> Lead<span class="token punctuation">.</span>model_json_schema<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        reason <span class="token operator">=</span> response<span class="token punctuation">.</span>stop_reason
+        <span class="token keyword">if</span> reason <span class="token operator">==</span> <span class="token string">"end_turn"</span><span class="token punctuation">:</span>
+            texts <span class="token operator">=</span> <span class="token punctuation">[</span>b<span class="token punctuation">.</span>text <span class="token keyword">for</span> b <span class="token keyword">in</span> response<span class="token punctuation">.</span>content <span class="token keyword">if</span> b<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"text"</span><span class="token punctuation">]</span>
+            <span class="token keyword">try</span><span class="token punctuation">:</span>
+                <span class="token keyword">return</span> Lead<span class="token punctuation">.</span>model_validate_json<span class="token punctuation">(</span>texts<span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+            <span class="token keyword">except</span> <span class="token punctuation">(</span>IndexError<span class="token punctuation">,</span> ValidationError<span class="token punctuation">)</span><span class="token punctuation">:</span>
+                reason <span class="token operator">=</span> <span class="token string">"end_turn, but the JSON failed validation"</span>
+        <span class="token keyword">elif</span> reason <span class="token operator">==</span> <span class="token string">"max_tokens"</span><span class="token punctuation">:</span>
+            max_tokens <span class="token operator">*=</span> <span class="token number">2</span>
+        <span class="token keyword">elif</span> reason <span class="token operator">!=</span> <span class="token string">"schema_enforcement_failed"</span><span class="token punctuation">:</span>
+            <span class="token keyword">break</span>  <span class="token comment"># a refusal, for example: the same request won't help</span>
+    <span class="token keyword">raise</span> NoUsableOutput<span class="token punctuation">(</span>reason<span class="token punctuation">)</span></code></pre>
+<p>Four choices matter here:</p>
+<ul>
+<li><strong>The failed reply never enters the history.</strong> Each try sends the original request.</li>
+<li><strong>It reads the last text block.</strong> An earlier one can hold unfinished JSON.</li>
+<li><strong>More tokens only for <code>max_tokens</code>.</strong> Anthropic says to leave room for about twice the output you expect, thinking included.</li>
+<li><strong>It raises at the end.</strong> Catch <code>NoUsableOutput</code>, log the request and send it to a person.</li>
+</ul>
+<p>Keep your usual retries for 429 and 529 errors: the API can return them while it compiles a JSON schema. If <code>schema_enforcement_failed</code> keeps coming back, check that the prompt and the schema ask for the same keys and values. Anthropic’s steps for this stop reason don’t include switching model.</p>
+<figure class="mg" data-scene="retry"><img src="/blog/assets/media/claude-structured-outputs-5-6/retry.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An office worker sends the same paper plane to Claude three times, labelled try 1, try 2 and try 3. Each comes back blank and drops into a basket labelled discard. After the third, the worker rings a desk bell and the request lands in a colleague's tray labelled log it, ask a person. Tapping the scene plays it again."><figcaption>Try 1, try 2, try 3, then log it, ask a person. The limit of three is our choice; Anthropic says only to limit retries.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-about-strict-tools-and-streaming">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="what-about-strict-tools-and-streaming" tabindex="-1">What about strict tools and streaming? <a class="anchor" href="#what-about-strict-tools-and-streaming" aria-hidden="true">#</a></h2>
+<p>The same rule applies: run a tool call only when the stop reason is <code>tool_use</code>. Anthropic’s <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">strict tool use page</a> and its troubleshooting page, both read 24 Dec 2026, add three details:</p>
+<ul>
+<li>A call that doesn’t match is left out, along with the calls after it. You can get fewer calls than you expect, with no error.</li>
+<li>On a stream, the stop reason arrives in <code>message_delta</code>. Wait for <code>message_stop</code> before you run anything.</li>
+<li>A tool block with no <code>content_block_stop</code> event is unfinished. Don’t run it or send it back.</li>
+</ul>
+<p>Set idle timeouts above 30 seconds, or a slow stream will look dead.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="can-valid-json-still-be-wrong">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="can-valid-json-still-be-wrong" tabindex="-1">Can valid JSON still be wrong? <a class="anchor" href="#can-valid-json-still-be-wrong" aria-hidden="true">#</a></h2>
+<p>Yes, because a schema checks the shape, not the truth. If a field is required and your input lacks it, Claude might make up a value, Anthropic’s troubleshooting page warns. Say the email reads “Sam wants a demo.” With null not allowed, <code>plan</code> could come back as a made up “Free”. Keep the field required and allow null, as the sample does. Asking for null in the prompt isn’t enough, says the Sonnet 5.6 migration guide: the schema must allow it.</p>
+<figure class="mg" data-scene="gap"><img src="/blog/assets/media/claude-structured-outputs-5-6/gap.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An email card reads Sam wants a demo. Below it Claude fills in two forms with a field named plan. In the form headed null not allowed, the field fills with Free and a yellow tag pops up that reads made up. In the form headed null allowed, the field fills with null and a green tick appears. Tapping the scene plays it again."><figcaption>An illustration, not model output: null allowed gives Claude an honest answer. Based on Anthropic's docs, read 24 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-trigger-the-failure-on-purpose">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="how-do-you-trigger-the-failure-on-purpose" tabindex="-1">How do you trigger the failure on purpose? <a class="anchor" href="#how-do-you-trigger-the-failure-on-purpose" aria-hidden="true">#</a></h2>
+<p>Send a schema that nothing can satisfy. Anthropic’s troubleshooting page gives one: an object with <code>additionalProperties: false</code> whose required <code>next</code> property is <code>{&quot;$ref&quot;: &quot;#&quot;}</code>. Use <code>max_tokens</code> of at least 1,024. You’re billed, and it covers only the empty case, not cut JSON or strict tools.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="if-a-team-of-agents-reads-the-json">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="if-a-team-of-agents-reads-the-json" tabindex="-1">If a team of agents reads the JSON <a class="anchor" href="#if-a-team-of-agents-reads-the-json" aria-hidden="true">#</a></h2>
+<p>One bad reply can feed the next agent. <a href="https://harnessmd.com/download?src=claude-structured-outputs-5-6&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. For the wider habit, read <a href="/blog/building-reliable-ai-agents/">building reliable AI agents</a> or our <a href="/blog/topics/guides/">guides</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What does schema_enforcement_failed mean?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is a stop reason on Claude models later than 5.5. Anthropic&#39;s docs, read 24 Dec 2026, say that in rare cases a response might not match your schema, and this value can tell you when. The HTTP status is still 200 on the Claude API.</p></details>
+          <details><summary>Am I billed when Claude misses my schema?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s troubleshooting page, read 24 Dec 2026, says you&#39;re billed for the response, even though the content can be empty or the JSON cut short.</p></details>
+          <details><summary>Does this affect Claude Opus 5.5 or Sonnet 5.5?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic says models with a version number of 5.5 or lower don&#39;t return schema_enforcement_failed. They can still return max_tokens or refusal, so check the stop reason there too.</p></details>
+          <details><summary>Does the Anthropic SDK retry schema_enforcement_failed for me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic says the SDK doesn&#39;t retry the request, so your own code has to send it again and stop after a limited number of tries.</p></details>
+          <details><summary>Should I raise max_tokens when the schema fails?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Raise it when the stop reason is max_tokens. For schema_enforcement_failed, Anthropic&#39;s steps are to send the request again, then check that the prompt and the schema ask for the same keys and values.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">Troubleshooting structured outputs</a>, read 24 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models">Structured outputs on Claude 5.5 and earlier</a>, read 24 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">Structured outputs schema rules</a>, read 24 Dec 2026</li>
+<li>Anthropic, migration guides for <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Opus 5.6</a> and <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">Sonnet 5.6</a>, read 24 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">Strict tool use</a>, read 24 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/claude-structured-outputs-5-6/motion.css"><script defer src="/blog/assets/media/claude-structured-outputs-5-6/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-api/">Claude API</a><a class="chip c-plain" href="/blog/tags/python/">Python</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-opus-5-6-keeps-stopping/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-24">24 Dec 2026</time></p>
+    <h3><a href="/blog/claude-opus-5-6-keeps-stopping/">Why Claude Opus 5.6 stops or switches model, and what to do</a></h3>
+    <p>Claude Opus 5.6 stops for five common reasons: a safety check, a usage limit, a long chat, a permission request or a cut off reply. How to tell, and the fix.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/prompting-claude-opus-5-6/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-23">23 Dec 2026</time></p>
+    <h3><a href="/blog/prompting-claude-opus-5-6/">How to prompt Claude Opus 5.6: Anthropic&#39;s fixes, in plain words</a></h3>
+    <p>Prompting Claude Opus 5.6: which symptom each of Anthropic&#39;s prompt fixes solves, what each costs, and the settings to change first. Checked 23 Dec 2026.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-claude-duet-grok-bot-and-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-22">22 Dec 2026</time></p>
+    <h3><a href="/blog/connect-claude-duet-grok-bot-and-meta-muse/">How to Connect Claude Duet, Grok Bot and Meta Muse Together</a></h3>
+    <p>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

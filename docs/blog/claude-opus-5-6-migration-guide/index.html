@@ -306,7 +306,7 @@
 <li><strong>Batch output:</strong> <code>max_tokens</code> above 128,000 returns an error, even with the <code>output-300k-2026-03-24</code> beta header.</li>
 <li><strong>MCP server names:</strong> names such as <code>localhost:8080</code> are rejected. Short names of ASCII letters, digits, hyphens and underscores are fine.</li>
 <li><strong>Computer use on Amazon Bedrock:</strong> <code>computer_20251124</code> returns a 400 error; declare <code>computer_toolset_20260801</code>.</li>
-<li><strong>Structured outputs:</strong> with structured outputs or strict tool use, the response can end without matching your schema. Check the stop reason first and handle <code>schema_enforcement_failed</code>.</li>
+<li><strong>Structured outputs:</strong> with structured outputs or strict tool use, the response can end without matching your schema. Check the stop reason first and handle <code>schema_enforcement_failed</code>. Our page on <a href="/blog/claude-structured-outputs-5-6/">Claude structured outputs on 5.6</a> has the Python to add.</li>
 <li><strong>Nonstandard schema keywords:</strong> most keywords outside JSON Schema return a 400 error. Replace <code>nullable</code> with an <code>anyOf</code> that includes <code>{&quot;type&quot;: &quot;null&quot;}</code>.</li>
 </ul>
 <p>The guide’s fast mode fix, before on Opus 5.5:</p>
