@@ -119,6 +119,9 @@ export interface HiveRegistry {
     lastSeen: number;
     archived?: boolean;
     sessionId?: string;
+    /** The keys `sessionId` displaced, newest first, and the ids the CLI refused to reopen (main/hive.ts). */
+    sessionHistory?: string[];
+    refusedSessions?: string[];
   }>;
 }
 

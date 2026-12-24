@@ -29,6 +29,7 @@ import { isComposingKey } from '@shared/imeGuard';
 import { useRtl } from '@/i18n/useDirection';
 import { CommandField } from './CommandField';
 import { planAgentRestart } from '@shared/agentRestart';
+import { resumeSessionsFor } from '@shared/resumeStore';
 import { applyFloorDelivery } from './floorDelivery';
 
 /** Michael's control surface. Shown instead of the plain terminal/files panel
@@ -440,10 +441,13 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
           resumeSessionId = undefined;
         };
         const registry = await window.cth.hiveRegistry();
+        // Only the check before the stop. The spawn gets the saved key itself: an id it accepts is the only one it
+        // tries, so handing it an earlier key would switch off its own walk over the rest (#651).
+        const usable = resumeSessionsFor(provider, registry.agents[a.id]);
         resumeSessionId = registry.agents[a.id]?.sessionId;
-        if (!resumeSessionId) {
+        if (!usable.length) {
           giveUpOnResume('No recorded session ID; current process was left running.');
-        } else if (provider === 'claude' && !(await window.cth.resolveSessionCwd(resumeSessionId))) {
+        } else if (provider === 'claude' && !(await Promise.all(usable.map((sid) => window.cth.resolveSessionCwd(sid)))).some(Boolean)) {
           giveUpOnResume('Session transcript not found; current process was left running.');
         }
       }

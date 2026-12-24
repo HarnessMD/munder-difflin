@@ -402,7 +402,7 @@ test('with the proxy live, its proxy- id never becomes a Qwen agent\'s resume ke
   assert.equal(sessions(), 1, 'registry.json written once, not on every flip');
   assert.equal(sessionIdFits('qwen', PROXY), false);
   assert.equal(sessionIdFits('qwen', SID_A), true);
-  assert.equal(sessionIdFits('crush', PROXY), true, 'other engines unchanged');
+  assert.equal(sessionIdFits('crush', PROXY), false, 'nor any other engine\'s (#651)');
 });
 
 test('a character split across two reads is decoded whole', async () => {
