@@ -8,6 +8,38 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>Agency Agents: what it is and which 6 roles to pick when you work alone</title>
+    <link href="https://munderdiffl.in/blog/agency-agents/" />
+    <id>https://munderdiffl.in/blog/agency-agents/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Agency Agents is a free GitHub repo of 284 AI role files. The six a one person business should pick, and how to check each file before you use it.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT sound generation: what your business can make and use</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-sound-generation/" />
+    <id>https://munderdiffl.in/blog/chatgpt-sound-generation/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>ChatGPT sound generation makes effects, ambience, instrumental music and speech. Which plans have it, what it can&#39;t do, and whether a business may use it.</summary>
+  </entry>
+  <entry>
+    <title>Claude certification: who can take it, what it costs, what your team should do</title>
+    <link href="https://munderdiffl.in/blog/claude-certification/" />
+    <id>https://munderdiffl.in/blog/claude-certification/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude certification for teams: five exams from $99 to $175, open only to Claude Partner Network firms, plus the free study path. Checked 24 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude for Teachers: who gets it free, until when, and how to start</title>
+    <link href="https://munderdiffl.in/blog/claude-for-teachers/" />
+    <id>https://munderdiffl.in/blog/claude-for-teachers/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude for Teachers is free for verified US K-12 educators through 30 July 2028. Who qualifies, how to sign up, and three classroom prompts to copy.</summary>
+  </entry>
+  <entry>
     <title>Why Claude Opus 5.6 stops or switches model, and what to do</title>
     <link href="https://munderdiffl.in/blog/claude-opus-5-6-keeps-stopping/" />
     <id>https://munderdiffl.in/blog/claude-opus-5-6-keeps-stopping/</id>
@@ -22,6 +54,22 @@
     <published>2026-12-24T00:00:00.000Z</published>
     <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
     <summary>Claude structured outputs on Opus 5.6 and Sonnet 5.6 can miss your JSON schema and still return HTTP 200. How to detect it, and the Python handling to add.</summary>
+  </entry>
+  <entry>
+    <title>Gemini API pricing in 2027: what doubles, and when</title>
+    <link href="https://munderdiffl.in/blog/gemini-api-pricing-2027/" />
+    <id>https://munderdiffl.in/blog/gemini-api-pricing-2027/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Gemini API pricing changes on 1 and 12 January 2027. What doubles, what your bill does, and what a founder should change first. Checked 24 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude SEO: how to run an SEO audit with Claude, step by step</title>
+    <link href="https://munderdiffl.in/blog/seo-audit-with-claude/" />
+    <id>https://munderdiffl.in/blog/seo-audit-with-claude/</id>
+    <published>2026-12-24T00:00:00.000Z</published>
+    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude SEO for marketers: one prompt to copy for an SEO audit, the steps to run it, and which findings to check by hand in Google&#39;s own tools.</summary>
   </entry>
   <entry>
     <title>How to prompt Claude Opus 5.6: Anthropic&#39;s fixes, in plain words</title>
@@ -438,53 +486,5 @@
     <published>2026-12-18T00:00:00.000Z</published>
     <updated>2026-12-18T00:00:00.000Z</updated><category term="News" />
     <summary>Dictate a reply with Claude Quick Write, compare Mistral 5 Nano and Flash, and catch up on new agent skills and releases for 18 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>ChatGPT Custom Instructions: What to Write, With Examples</title>
-    <link href="https://munderdiffl.in/blog/chatgpt-custom-instructions/" />
-    <id>https://munderdiffl.in/blog/chatgpt-custom-instructions/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Write ChatGPT custom instructions in three short blocks: who you are, how to answer, what never to do. Copy the template, see a real before and after.</summary>
-  </entry>
-  <entry>
-    <title>Context Rot: Why Long AI Chats Get Worse and the Handoff Fix</title>
-    <link href="https://munderdiffl.in/blog/context-rot/" />
-    <id>https://munderdiffl.in/blog/context-rot/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Context rot is why a long AI chat starts forgetting your rules. Copy the handoff prompt, carry a short note into a fresh chat, and know when it does not help.</summary>
-  </entry>
-  <entry>
-    <title>Karpathy CLAUDE.md: The 4 Rules and Who Really Wrote Them</title>
-    <link href="https://munderdiffl.in/blog/karpathy-claude-md/" />
-    <id>https://munderdiffl.in/blog/karpathy-claude-md/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The Karpathy CLAUDE.md is four rules for coding agents. Karpathy wrote the notes; a repo author wrote the rules. The file, the install line and one real run.</summary>
-  </entry>
-  <entry>
-    <title>How to Make ChatGPT Sound More Human: Wikipedia&#39;s AI Signs</title>
-    <link href="https://munderdiffl.in/blog/make-chatgpt-sound-more-human/" />
-    <id>https://munderdiffl.in/blog/make-chatgpt-sound-more-human/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Make ChatGPT sound more human by naming the patterns Wikipedia lists as signs of AI writing. The prompt to copy, a real before and after, and its limits.</summary>
-  </entry>
-  <entry>
-    <title>Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team</title>
-    <link href="https://munderdiffl.in/blog/mistral-5-nano-vs-flash/" />
-    <id>https://munderdiffl.in/blog/mistral-5-nano-vs-flash/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Use Cases" />
-    <summary>Compare Mistral 5 Nano and Flash preview prices. Copy a support email test and count editing time to see which model costs less per reply you can send.</summary>
-  </entry>
-  <entry>
-    <title>OpenCode 2.6: should you upgrade now, and what breaks?</title>
-    <link href="https://munderdiffl.in/blog/opencode-2-6/" />
-    <id>https://munderdiffl.in/blog/opencode-2-6/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.</summary>
   </entry>
 </feed>

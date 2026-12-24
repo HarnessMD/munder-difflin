@@ -90,7 +90,8 @@ Three additions turn parallel sessions into something that behaves like a team:
 - **Coordination** — agents message each other and an orchestrator routes work, so you're not the bus.
 
 When you wrap your agents in that layer, you've got a [multi-agent harness](/blog/what-is-a-multi-agent-harness/)
-— the concept that turns "five chat windows" into "one office."
+— the concept that turns "five chat windows" into "one office." If you want ready made roles to start
+from, see [which Agency Agents to pick](/blog/agency-agents/) and how to check each file first.
 
 ## Where to go next
 
