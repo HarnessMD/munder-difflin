@@ -39,7 +39,7 @@ the app yourself (it takes a few minutes, see [Build from source](#build-from-so
 
 ## Engines
 
-Twelve engines work side by side in one office, plus any command of your own. Each agent picks its
+Thirteen engines work side by side in one office, plus any command of your own. Each agent picks its
 own, so one office can mix them.
 
 <p>
@@ -55,6 +55,7 @@ own, so one office can mix them.
   <a href="https://pi.dev/docs/latest"><kbd>Pi</kbd></a>
   <a href="https://docs.github.com/copilot/concepts/agents/about-copilot-cli"><kbd>GitHub Copilot</kbd></a>
   <a href="https://cursor.com/docs/cli/install"><kbd>Cursor</kbd></a>
+  <a href="https://maki.sh/docs"><kbd>Maki</kbd></a>
   <kbd>+ any custom command</kbd>
 </p>
 

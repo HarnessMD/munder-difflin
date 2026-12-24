@@ -23,9 +23,9 @@ much cheaper than finding out in review.
   helpers, never a hand-built `"a/b"` string.
 - **Paths with spaces are real.** Several shipped bugs came from a hive folder
   living under a directory with a space in its name. Quote, and test one.
-- **We support twelve agent CLIs and counting.** Keep shared behaviour provider
+- **We support thirteen agent CLIs and counting.** Keep shared behaviour provider
   neutral and put provider specific logic behind an explicit check. Anything
-  that assumes Claude Code specifically will break the other eleven.
+  that assumes Claude Code specifically will break the other twelve.
 - **Do not assume the local machine.** Agents run against their own working
   directories and their own environments; a process, file, credential or shell
   that exists on yours may not exist on theirs.

@@ -34,6 +34,7 @@ export type AgentProvider =
   | 'pi'
   | 'copilot'
   | 'cursor'
+  | 'maki'
   | 'custom';
 
 /** Structured descriptor for how a NON-hiveAware provider gets hive lifecycle
@@ -628,6 +629,46 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     docsUrl: 'https://cursor.com/docs/cli/install'
   },
   {
+    // Maki (`maki`, https://maki.sh), a terminal coding agent that runs on the
+    // person's own provider keys and sign ins. Flags and behaviour checked
+    // against maki 0.8.2.
+    id: 'maki',
+    label: 'Maki',
+    defaultCommand: 'maki',
+    commandGroups: [],
+    // --yolo skips every permission prompt. Its question tool is not one, so it
+    // is turned off by name: a question nobody answers holds the turn for good.
+    // NOT --trust: that loads a project's own `.maki` config, Lua included,
+    // without asking. A project that ships one gets Maki's trust question in the
+    // agent's terminal instead.
+    autoModeFlag: '--yolo --disallowed-tools question',
+    autoFlag: '--yolo --disallowed-tools question',
+    // Maki's other spelling of --yolo. Given both, it exits 2.
+    autoStanceTokens: ['--dangerously-skip-permissions'],
+    supportsModel: true,
+    modelFlag: '--model', // value form: provider/model, e.g. anthropic/claude-sonnet-5
+    hiveAware: false,
+    // No hook bridge yet: like Cursor, it gets mail typed in once its terminal
+    // is quiet. Maki prints nothing at an idle prompt and redraws a spinner all
+    // through a turn, a permission prompt included, so quiet does mean idle
+    // (its trust and login screens are quiet too: promptOnScreen knows them).
+    canReceiveInbox: true,
+    // `maki -- "<brief>"` runs the brief and stays open. Without the `--`, a
+    // prompt that is one word such as `update` runs that Maki subcommand.
+    initialPromptFlag: '--',
+    // Maki's own top pick for Anthropic. Without that key it does not quietly
+    // run another model, as OpenCode does: it exits at launch and prints why.
+    recommendedOrchestratorModel: 'anthropic/claude-opus-5',
+    resumeFlag: '--resume',
+    // Maki's own installer, a standalone binary into ~/.local/bin, or
+    // %LOCALAPPDATA%\maki on Windows (shellEnv.ts). No npm package.
+    nativeInstallCommand: {
+      posix: 'curl -fsSL https://maki.sh/install.sh | sh',
+      win32: 'powershell -c irm https://maki.sh/install.ps1 ^| iex'
+    },
+    docsUrl: 'https://maki.sh/docs'
+  },
+  {
     id: 'custom',
     label: 'Custom',
     defaultCommand: '',
@@ -654,6 +695,7 @@ export function isAgentProvider(value: unknown): value is AgentProvider {
     value === 'pi' ||
     value === 'copilot' ||
     value === 'cursor' ||
+    value === 'maki' ||
     value === 'custom'
   );
 }
@@ -708,6 +750,7 @@ export function inferAgentProvider(command: string | undefined, explicit?: unkno
   // Cursor ships as `cursor-agent`; `agent` is a shorter alias (generic name — check last).
   if (bin === 'cursor-agent') return 'cursor';
   if (bin === 'agent') return 'cursor';
+  if (bin === 'maki') return 'maki';
   if (bin === 'claude' || !bin) return 'claude';
   return 'custom';
 }

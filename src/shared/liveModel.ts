@@ -57,8 +57,8 @@ function wordsOf(line: string): Word[] {
 }
 
 /** CLIs whose help documents a short form of the model flag (checked:
- *  `codex --help`, `kimi --help`). Claude Code has none. */
-const SHORT_MODEL_FLAG: Partial<Record<AgentProvider, string>> = { codex: '-m', kimi: '-m' };
+ *  `codex --help`, `kimi --help`, `maki --help`). Claude Code has none. */
+const SHORT_MODEL_FLAG: Partial<Record<AgentProvider, string>> = { codex: '-m', kimi: '-m', maki: '-m' };
 
 const sameWords = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((w, i) => w === b[i]);
 

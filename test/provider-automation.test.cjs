@@ -9,6 +9,7 @@ const {
   compactionCommandForProvider,
   contextCommandsForProvider,
   isCompactionCommand,
+  promptOnScreen,
   remoteControlCommandForProvider,
   terminalReadySettleMs,
   terminalReadyToReceive
@@ -58,7 +59,7 @@ test('each provider receives only its supported compaction syntax', () => {
   assert.equal(compactionCommandForProvider('pi', ''), '/compact');
 
   // No command we can trust → no keystrokes at all.
-  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'custom']) {
+  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'maki', 'custom']) {
     assert.equal(compactionCommandForProvider(p), null, p);
   }
 });
@@ -96,8 +97,8 @@ test('clearing uses each CLI own verb, not a hardcoded /clear', () => {
   assert.equal(clearCommandForProvider('grok'), '/new');
   assert.equal(clearCommandForProvider('opencode'), '/new');
   assert.equal(clearCommandForProvider('pi'), '/new');
-  // Palette-only TUI, print-mode CLI, Cursor (unverified slash surface), unknown binary.
-  for (const p of ['crush', 'copilot', 'cursor', 'custom']) {
+  // Palette-only TUI, print-mode CLI, Cursor (unverified slash surface), Maki (no bridge), unknown binary.
+  for (const p of ['crush', 'copilot', 'cursor', 'maki', 'custom']) {
     assert.equal(clearCommandForProvider(p), null, p);
   }
 });
@@ -139,4 +140,24 @@ test('continuous TUI repainting cannot block terminal readiness', () => {
   assert.equal(terminalReadyToReceive(true, 499, 'codex'), false);
   assert.equal(terminalReadyToReceive(true, 500, 'codex'), true);
   assert.equal(terminalReadyToReceive(undefined, 500, 'codex'), true);
+});
+
+test('a Maki screen that asks the person something is never typed into', () => {
+  // Rows from maki 0.8.2 at 100 columns, cut to 60. The box takes the place of the input box.
+  const status = ' ⠸ [BUILD]            ~/proj  anthropic/claude-opus-5  10/200.0k';
+  const bottom = `╰${'─'.repeat(58)}╯`;
+  const box = (title, ...rows) => [`╭ ${title} ${'─'.repeat(56 - title.length)}╮`, ...rows, bottom, status];
+  const asks = {
+    permission: box('Permission Required', '│  tool  bash', '│  scope touch made.txt', '│  y Allow  a Project (this session)', '│  n Deny   d Deny project (this session)'),
+    question: box('Question', '│ Which color should the button be?', '│▸ ○ Red - Bright', `│${'─'.repeat(57)} │`, '│  ○ Blue - Calm'),
+    'folder trust': box('Folder Trust', '│  This project ships .maki/init.lua', '│  > Not now: stay restricted this run, ask again next start').slice(0, -1),
+    login: ['some transcript', `          ╭ Login ${'─'.repeat(30)}╮`, '          │❯                                    │', `          ╰${'─'.repeat(37)}╯`, '─'.repeat(60), '❯', '─'.repeat(60), ' [BUILD] no provider configured']
+  };
+  for (const [name, screen] of Object.entries(asks)) assert.equal(promptOnScreen(screen), true, name);
+
+  // Its prompt, idle and mid turn, and the box of messages it has queued.
+  const rule = '─'.repeat(60);
+  assert.equal(promptOnScreen(['maki> Ready.', rule, '❯', rule, ' [BUILD]            ~/proj  anthropic/claude-opus-5']), false, 'idle');
+  assert.equal(promptOnScreen([`╭ Queue ${'─'.repeat(51)}╮`, '│next task - Ctrl+Q to delete', bottom, rule, '❯ Queue another prompt...', rule, status]), false, 'working');
+  assert.equal(promptOnScreen(['you> Is the Question box titled Login?', rule, '❯', rule, status]), false, 'the words alone');
 });

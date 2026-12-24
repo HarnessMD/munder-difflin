@@ -52,6 +52,13 @@ test('fallbacks do not map agy to the unverified antigravity.cmd launcher', () =
   );
 });
 
+test('maki adds the folder its own Windows installer uses', () => {
+  assert.deepEqual(windowsFallbackCandidates('maki', WINDOWS_ENV), [
+    ...genericCandidates('maki'),
+    'C:\\Users\\Tester\\AppData\\Local\\maki\\maki.exe'
+  ]);
+});
+
 test('Codex, OpenCode, and Claude retain the existing generic fallback order', () => {
   for (const command of ['codex', 'opencode', 'claude']) {
     assert.deepEqual(windowsFallbackCandidates(command, WINDOWS_ENV), genericCandidates(command));

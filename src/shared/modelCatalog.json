@@ -117,6 +117,15 @@
       { "id": "claude-opus-4-8-high", "label": "Opus 4.8 1M", "minAppVersion": null, "maxAppVersion": null },
       { "id": "claude-sonnet-5-thinking-high", "label": "Sonnet 5 1M Thinking", "minAppVersion": null, "maxAppVersion": null }
     ],
+    "maki": [
+      { "label": "CLI default", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "anthropic/claude-opus-5", "label": "Claude Opus 5 (Anthropic)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "anthropic/claude-sonnet-5", "label": "Claude Sonnet 5 (Anthropic)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "openai/gpt-5.6-sol", "label": "GPT-5.6 Sol (OpenAI)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "openai/gpt-5.6-terra", "label": "GPT-5.6 Terra (OpenAI)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "google/gemini-2.5-pro", "label": "Gemini 2.5 Pro (Google)", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "google/gemini-2.5-flash", "label": "Gemini 2.5 Flash (Google)", "minAppVersion": null, "maxAppVersion": null }
+    ],
     "custom": []
   }
 }
