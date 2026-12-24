@@ -123,7 +123,7 @@ Usually a usage limit, an unclear question or the phone app.
 * **No "Mind Map" chip.** You are probably in the phone app. Use a browser.
 * **Not offered.** It is for users "above the age of consent" in listed countries ([help page](https://support.google.com/gemininotebook/answer/16164461?hl=en)).
 
-Also on this blog: [How to use Upscayl to make a small photo sharp again](/blog/upscayl-make-a-small-photo-sharp/) and [Gemini Spark: what it is, what it costs and who can get it](/blog/what-is-gemini-spark/).
+Also on this blog: [How to use Upscayl to make a small photo sharp again](/blog/upscayl-make-a-small-photo-sharp/) and [Gemini Spark Is Now Tasks in Gemini: What It Is, What It Costs and Who Gets It](/blog/what-is-gemini-spark/).
 
 ## Sources
 

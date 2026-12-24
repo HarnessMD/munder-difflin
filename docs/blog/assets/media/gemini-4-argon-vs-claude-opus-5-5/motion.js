@@ -278,7 +278,7 @@
       ["Gemini 4 Argon", "vs Claude Opus 5.5", "vs GPT-6 Astra"].forEach((s, i) => { last = fit(txt(svg, 62, 176 + i * 72, s, { "font-size": 60, "font-weight": 700 }), 630, 60); });
       el("path", { d: `M68 352 H${Math.round(56 + last.getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       el("rect", { x: 62, y: 388, width: 312, height: 56, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 218, 425, "Checked 13 Oct 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
+      txt(svg, 218, 425, "Checked 24 Dec 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
       el("path", { d: "M70 498 C190 462 300 522 420 492 S600 486 676 452", stroke: LIL, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "1 16" }, svg);
       el("circle", { cx: 70, cy: 498, r: 11, fill: MINT, stroke: INK, "stroke-width": 3 }, svg);
       /* a telescope on a tripod, pointed at three stars */

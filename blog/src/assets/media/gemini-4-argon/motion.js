@@ -171,25 +171,26 @@
   SC.doors = {
     dur: 12, still: 10,
     build(svg, api) {
-      head(svg, "Where can you use Gemini 4 Argon?", "tap a door");
+      head(svg, "Where can you use Gemini 4 Argon now?", "tap a door");
       const D = [
-        ["Gemini API", ["Paid tier"], BLUE, "Gemini API: Paid tier"],
-        ["Google AI Studio", ["Paid tier", "or Ultra"], MINT, "Google AI Studio: Paid tier, or Google AI Ultra subscribers"],
-        ["Android Studio", ["Paid tier"], LIL, "Android Studio: Paid tier of the Gemini API"],
-        ["Antigravity", ["Ultra"], SKY, "Antigravity desktop app and CLI: Google AI Ultra subscribers"],
-        ["Gemini app", ["Ultra", "and Pro"], BLUE, "Gemini app and AI Mode in Search: Ultra and Pro subscribers"],
-        ["Free tier", ["not", "available"], SOFT, "Google's pricing page: “not available on the Free tier”"],
+        /* last value: 0 the door stays open, 1 it swings shut, 2 it was never open */
+        ["New API projects", ["closed", "15 Dec"], BLUE, "New API projects: closed since 15 Dec 2026", 1],
+        ["Google AI Studio", ["closed", "15 Dec"], MINT, "Google AI Studio: closed since 15 Dec 2026", 1],
+        ["Google Cloud", ["still", "open"], LIL, "Google Cloud: still offers Gemini 4 Argon", 0],
+        ["Old API projects", ["Carbon", "answers"], SKY, "Old API projects: Gemini 4 Carbon answers calls to Argon", 0],
+        ["Antigravity", ["Enterprise", "only"], BLUE, "Antigravity: still listed, for Enterprise only", 0],
+        ["Free tier", ["not", "available"], SOFT, "Free tier: this door was shut from the start", 2],
       ];
       const S = [1.2, 2.5, 3.8, 5.1, 6.4, 7.8];
       let pinned = -1;
-      const doors = D.map(([name, sign, col, line], i) => {
-        const cx = 150 + (i % 3) * 250, R = i < 3 ? 108 : 302, x0 = cx - 110, y0 = R + 48, y1 = R + 182, free = i === 5;
+      const doors = D.map(([name, sign, col, line, state], i) => {
+        const cx = 150 + (i % 3) * 250, R = i < 3 ? 108 : 302, x0 = cx - 110, y0 = R + 48, y1 = R + 182, free = state > 0;
         const g = el("g", {}, svg);
         el("rect", { x: cx - 118, y: R - 6, width: 236, height: 196, rx: 16, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, g);
         el("rect", { x: cx - 112, y: R, width: 224, height: 36, rx: 10, fill: SOFT, stroke: INK, "stroke-width": 2.5 }, g);
         txt(g, cx, R + 25, name, { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
         el("path", { d: `M${cx - 114} ${y1} H${cx + 114}`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, g);
-        el("rect", { x: x0, y: y0, width: 92, height: y1 - y0, fill: free ? SOFT : YEL, stroke: INK, "stroke-width": 3 }, g);
+        el("rect", { x: x0, y: y0, width: 92, height: y1 - y0, fill: state === 2 ? SOFT : YEL, stroke: INK, "stroke-width": 3 }, g);
         const leaf = el("path", { fill: col, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g);
         const pan = el("path", { fill: "none", stroke: INK, "stroke-width": 2, "stroke-linejoin": "round" }, g);
         const knob = el("circle", { r: 4.5, fill: "#fff", stroke: INK, "stroke-width": 2 }, g);
@@ -205,9 +206,9 @@
         if (!free) el("path", { d: "M0 0 L-44 20 M0 0 L44 20", stroke: INK, "stroke-width": 2, "stroke-linecap": "round" }, sg);
         el("rect", { x: -58, y: 20, width: 116, height: sh, rx: 8, fill: free ? "#fff" : YEL, stroke: INK, "stroke-width": 3 }, sg);
         sign.forEach((s, j) => txt(sg, 0, 20 + (free ? 26 : sign.length > 1 ? 27 : 29) + j * 25, s, { "text-anchor": "middle", "font-size": 20, "font-weight": 700 }));
-        /* the one sign that is nailed down at all four corners */
+        /* the sign of a shut door is nailed down at all four corners */
         const nails = free ? [[-49, 29], [49, 29], [-49, 83], [49, 83]].map(([x, y]) => el("circle", { cx: x, cy: y, r: 0, fill: INK }, sg)) : [];
-        const d = { set, sg, nails, nx, ny, free, kt: -99 };
+        const d = { set, sg, nails, nx, ny, free, state, kt: -99 };
         button(g, line, () => { d.kt = api.now(); pinned = i; api.poke(); });
         return d;
       });
@@ -223,13 +224,13 @@
           d.sg.setAttribute("transform", `translate(${d.nx} ${(d.ny - 54 * (1 - fall * fall) + (d.free && tau > 0 ? -5 * Math.exp(-7 * tau) * Math.abs(Math.sin(14 * tau)) : 0)).toFixed(2)}) rotate(${rot.toFixed(3)})`);
           d.sg.setAttribute("opacity", seg(t, s, s + 0.08) * (1 - out));
           d.nails.forEach((n, j) => n.setAttribute("r", (3.6 * cl(bk(seg(t, s + 0.5 + j * 0.17, s + 0.68 + j * 0.17), 3.2), 0, 1.6)).toFixed(2)));
-          const open = d.free ? 0 : 0.9 * bk(seg(t, s + 0.5, s + 1.15), 1.7) * (1 - io(seg(t, 11.2, 11.75)));
+          const open = d.state === 2 ? 0 : d.state ? 0.9 * (1 - io(seg(t, s - 0.45, s)) + io(seg(t, 11.2, 11.75))) : 0.9 + (tau > 0 ? 0.1 * Math.exp(-3 * tau) * Math.sin(9 * tau) : 0);
           const k = open > 0.3 ? open + (hit ? 0.13 * Math.exp(-2.6 * w) * Math.sin(12 * w) : 0) - knock * 0.05 : open;
           d.set(cl(k, 0, 1.2), open > 0.3 ? 0 : knock * 2.4);
           if (t >= s && !out) cur = i;
         });
         const pw = pinned >= 0 ? now - doors[pinned].kt : 99;
-        cap.textContent = pw < 4 ? D[pinned][3] : cur < 0 ? "Google's launch post and pricing page, read 13 Oct 2026" : t >= 9.4 ? "The free door is shut" : D[cur][3];
+        cap.textContent = pw < 4 ? D[pinned][3] : cur < 0 ? "Argon left the Gemini API on 15 Dec 2026" : t >= 9.4 ? "Google Cloud still offers Argon. Antigravity lists it for Enterprise only." : D[cur][3];
       };
     },
   };
@@ -321,7 +322,7 @@
       const ti = txt(svg, 62, 220, "Gemini 4 Argon", { "font-size": 78, "font-weight": 700 });
       el("path", { d: `M68 252 H${Math.round(56 + ti.getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       el("rect", { x: 62, y: 296, width: 312, height: 56, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 218, 333, "Checked 13 Oct 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
+      txt(svg, 218, 333, "Checked 24 Dec 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
       el("path", { d: "M70 452 C190 396 300 492 420 436 S584 420 652 344", stroke: LIL, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "1 16" }, svg);
       el("circle", { cx: 70, cy: 452, r: 11, fill: MINT, stroke: INK, "stroke-width": 3 }, svg);
       const c = el("g", { transform: "translate(796 258)" }, svg);

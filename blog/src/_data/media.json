@@ -3192,11 +3192,11 @@
     "youtube": []
   },
   "gemini-4-carbon": {
-    "title": "Gemini 4 Carbon: Price, Access and How It Compares to Argon (Nov 2026)",
+    "title": "Gemini 4 Carbon: Price, Access, Scores vs Argon (Dec 2026)",
     "category": "concepts",
     "hero": {
       "file": "assets/media/gemini-4-carbon/hero.png",
-      "alt": "Title card on white. Gemini 4 Carbon in large ink type, a Concepts pill, the line Open now, Argon's price, Checked 14 Nov 2026, and two blocks labelled Argon and Carbon on a two step podium",
+      "alt": "Title card on white. Gemini 4 Carbon in large ink type, a Concepts pill, the line Open now. Argon left the Gemini API, Checked 24 Dec 2026, and two blocks labelled Argon and Carbon on a two step podium",
       "prompt": "Still of the hero scene in assets/media/gemini-4-carbon/motion.js.",
       "status": "ready"
     },
@@ -4654,24 +4654,24 @@
     "youtube": []
   },
   "how-to-install-gemini-cli": {
-    "title": "How to Install Gemini CLI, and Who Can Still Use It in 2026",
+    "title": "How to Install Gemini CLI, and Can It Use Gemini 4 Yet?",
     "category": "guides",
     "hero": {
       "file": "assets/media/how-to-install-gemini-cli/hero.png",
-      "alt": "Illustration: How to Install Gemini CLI, and Who Can Still Use It in 2026",
+      "alt": "Hand drawn sketch: a yellow character at a table pointing into a window with three lines, labelled npm install -g @google/gemini-cli, and install, then check who google still serves",
       "prompt": "Hero image for a blog post titled \"How to Install Gemini CLI, and Who Can Still Use It in 2026\". The post is about: Install Google's Gemini CLI with npm on Mac, Windows or Linux, why Homebrew is stuck on 0.46.0, and which sign in still works after 18 Jun 2026.",
       "status": "ready"
     },
     "inline": {
       "note-1": {
         "file": "assets/media/how-to-install-gemini-cli/note-1.png",
-        "alt": "Hand-drawn sketch from “How to Install Gemini CLI, and Who Can Still Use It in 2026”",
+        "alt": "Hand-drawn sketch from “How to Install Gemini CLI, and Can It Use Gemini 4 Yet?”",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
         "file": "assets/media/how-to-install-gemini-cli/note-2.png",
-        "alt": "Hand-drawn sketch from “How to Install Gemini CLI, and Who Can Still Use It in 2026”",
+        "alt": "Hand-drawn sketch from “How to Install Gemini CLI, and Can It Use Gemini 4 Yet?”",
         "prompt": "",
         "status": "ready"
       }
@@ -4912,7 +4912,7 @@
     "youtube": []
   },
   "what-is-gemini-spark": {
-    "title": "Gemini Spark: what it is, what it costs and who can get it",
+    "title": "Gemini Spark Is Now Tasks in Gemini: What It Is, What It Costs and Who Gets It",
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-gemini-spark/hero.png",
@@ -5346,11 +5346,11 @@
     "inline": {}
   },
   "gemini-4-argon": {
-    "title": "Gemini 4 Argon: Google's Flagship Model Shares a Name With a Gas That Barely Reacts",
+    "title": "Gemini 4 Argon Left the Gemini API: What to Use Instead",
     "category": "concepts",
     "hero": {
       "file": "assets/media/gemini-4-argon/hero.png",
-      "alt": "Title card on white. Gemini 4 Argon in large ink type over a yellow underline, with a kicker reading Release date, price, access and scores, a pill reading Checked 13 Oct 2026, and a paper pinwheel on a stick.",
+      "alt": "Title card on white. Gemini 4 Argon in large ink type over a yellow underline, with a kicker reading Release date, price, access and scores, a pill reading Checked 24 Dec 2026, and a paper pinwheel on a stick.",
       "prompt": "Still of the hero scene in assets/media/gemini-4-argon/motion.js.",
       "status": "ready"
     },
@@ -5361,7 +5361,7 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/gemini-4-argon-vs-claude-opus-5-5/hero.png",
-      "alt": "Title card on white. Gemini 4 Argon vs Claude Opus 5.5 vs GPT-6 Astra in large ink type, Checked 13 Oct 2026, and a telescope on a tripod pointed at three stars.",
+      "alt": "Title card on white. Gemini 4 Argon vs Claude Opus 5.5 vs GPT-6 Astra in large ink type, Checked 24 Dec 2026, and a telescope on a tripod pointed at three stars.",
       "prompt": "Still of the hero scene in assets/media/gemini-4-argon-vs-claude-opus-5-5/motion.js.",
       "status": "ready"
     },
@@ -5379,11 +5379,11 @@
     "inline": {}
   },
   "how-to-use-gemini-4-argon": {
-    "title": "How to Use Gemini 4 Argon: Five Ways In, and Free Is Not One of Them",
+    "title": "How to Use Gemini 4 Now: Move From Argon to Gemini 4 Carbon",
     "category": "guides",
     "hero": {
       "file": "assets/media/how-to-use-gemini-4-argon/hero.png",
-      "alt": "Title card on white. The title How to Use Gemini 4 Argon in large ink type, with the kicker Five ways in, and free is not one of them, a Checked 13 Oct 2026 pill and a striped spinning top.",
+      "alt": "Title card on white. The title How to Use Gemini 4 Now in large ink type, with the line Argon left the Gemini API: move to Gemini 4 Carbon above it, a Checked 24 Dec 2026 pill and a striped spinning top.",
       "prompt": "Still of the hero scene in assets/media/how-to-use-gemini-4-argon/motion.js.",
       "status": "ready"
     },
@@ -5394,7 +5394,7 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/gemini-4-argon-inside-google/hero.png",
-      "alt": "Title card on white. Gemini 4 Argon Inside Google in large ink type with a kicker, a line reading Checked 13 Oct 2026 and a folded paper boat riding three wavy lines of water.",
+      "alt": "Title card on white. Gemini 4 Argon Inside Google in large ink type with a kicker, a line reading Checked 24 Dec 2026 and a folded paper boat riding three wavy lines of water.",
       "prompt": "Still of the hero scene in assets/media/gemini-4-argon-inside-google/motion.js.",
       "status": "ready"
     },
@@ -6011,11 +6011,11 @@
     "inline": {}
   },
   "gemini-4-hydrogen": {
-    "title": "Gemini 4 Hydrogen: Price vs Argon, Where to Use It and When to Pick It (Nov 2026)",
+    "title": "Gemini 4 Hydrogen: Price, Where to Use It and When to Pick It (Dec 2026)",
     "category": "concepts",
     "hero": {
       "file": "assets/media/gemini-4-hydrogen/hero.png",
-      "alt": "Title card on white. A pill reading New model, the title Gemini 4 Hydrogen, the line Price vs Argon, where to use it, when to pick it and a Checked 13 Nov 2026 line. Three tiles slide in: Hydrogen $1.50 in, Argon $2.00 in and Carbon $2.00 in.",
+      "alt": "Title card on white. A mint pill reading Concepts, the title Gemini 4 Hydrogen over a yellow underline, the line Price, where to use it, when to pick it, and Checked 24 Dec 2026, beside a tilted sky blue can. Three tiles read Hydrogen $1.50 in, Helium $1.50 in and Carbon $4.00 in.",
       "prompt": "Title card: the hero scene in assets/media/gemini-4-hydrogen/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -6276,11 +6276,11 @@
   },
   "gemini-4-neon": {
     "inline": {},
-    "title": "Gemini 4 Neon: Price, API and How It Compares (Nov 2026)",
+    "title": "Gemini 4 Neon: Price, API and How It Compares (Dec 2026)",
     "category": "concepts",
     "hero": {
       "file": "assets/media/gemini-4-neon/hero.png",
-      "alt": "Title card on white. A pill reading Concepts, the title Gemini 4 Neon, the line Price, API and how it compares and a Checked 19 Nov 2026 line. Three yellow price tags slide in on a thin line: Input $3.00, Output $15.00 and Caching $0.15, per 1M tokens.",
+      "alt": "Title card on white. A pill reading Concepts, the title Gemini 4 Neon, the line Price, API and how it compares and a Checked 24 Dec 2026 line. Three yellow price tags slide in on a thin line: Input $3.00, Output $15.00 and Caching $0.15, per 1M tokens.",
       "prompt": "Title card: the hero scene in assets/media/gemini-4-neon/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }

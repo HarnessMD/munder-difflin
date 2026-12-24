@@ -3,7 +3,7 @@ title: "Meta Muse Alternatives: 7 Picks If Muse Isn't in Your Country or You Wan
 seoTitle: "7 Best Meta Muse Alternatives (Oct 2026): Free and Open Source"
 description: "Meta Muse is in the US and Canada and trains on your chats by default. Seven alternatives, open source and hosted, with access and plans checked 30 Oct 2026."
 date: 2026-09-26
-updated: 2026-10-30
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -48,7 +48,7 @@ Seven, checked on 30 Oct 2026.
 | OpenClaw | A personal assistant you own | Your computer | Free, open source |
 | Munder Difflin | A team of agents for your work | Your computer | Free, open source |
 | Grok Bot | Hosted bots that keep working | One cloud computer per account | Premium, Super or Ultra on The X Subscription |
-| Gemini tasks | Gmail, Drive and Calendar users | Google's cloud and your Chrome | Google AI Pro or Ultra |
+| Gemini tasks | Gmail, Drive and Calendar users | Google's cloud and your Chrome | Free with limits in six countries, 24 Dec 2026 |
 | Claude Cowork | Documents, files and research | Anthropic's cloud, with local files on desktop | Paid Claude plan |
 | Hermes Agent | Memory that learns | Your laptop, a server or a sandbox | Free, open source |
 | OpenMausBot | A chat app of local bots | Your computer | Free, open source |
@@ -67,7 +67,7 @@ Seven, checked on 30 Oct 2026.
 
 ## 4. Gemini tasks: for people who live in Google
 
-Google renamed Gemini Spark. Its [help page](https://support.google.com/gemini/answer/17094507), read 30 Oct 2026, says: "we renamed it Task to make it easier to understand." Tasks need a Google AI Pro or Ultra plan, a personal Google Account and an age of 18 or over, Keep Activity on and Personal Intelligence turned on, and for now are not available in the European Economic Area, Nigeria, Switzerland or the United Kingdom.
+Google renamed Gemini Spark. Its [help page](https://support.google.com/gemini/answer/17094507), read 24 Dec 2026, says: "we renamed it Task to make it easier to understand." Tasks have been free, with limits, in the US, India, Canada, Australia, Japan and Korea since 17 Nov 2026, per Google's [release notes](https://gemini.google/us/release-notes/). They need a personal Google Account, an age of 18 or over and History on, and for now are not available in the European Economic Area, Nigeria, Switzerland or the United Kingdom.
 
 ## 5. Claude Cowork: for documents, files and research
 
