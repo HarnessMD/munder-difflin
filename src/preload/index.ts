@@ -305,6 +305,9 @@ export interface HarnessConfig {
   /** May the orchestrator start agents on its own? Default false. Mirrors
    *  src/main/config.ts; written by Settings and the orchestrator's screen. */
   orchestratorMaySpawn?: boolean;
+  /** Type `/remote-control` into the Claude orchestrator at start-up. Default
+   *  true. Mirrors src/main/config.ts. */
+  orchestratorRemoteControl?: boolean;
   /** How many ephemeral workers may run at once. Default 4. Mirrors
    *  src/main/config.ts; written by the orchestrator's Budget & breaker tab. */
   maxConcurrentWorkers?: number;

@@ -215,6 +215,13 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
     setOrchLastingOn(next);
     stage({ orchestratorMayAddLasting: next } as Partial<HarnessConfig>);
   };
+  // Default ON so existing behavior stays the same; off skips startup /remote-control.
+  const [orchRemoteControlOn, setOrchRemoteControlOn] = useState<boolean>(cfgX.orchestratorRemoteControl !== false);
+  const toggleOrchRemoteControl = (): void => {
+    const next = !orchRemoteControlOn;
+    setOrchRemoteControlOn(next);
+    stage({ orchestratorRemoteControl: next } as Partial<HarnessConfig>);
+  };
   const [defaultModelSel, setDefaultModelSel] = useState<string>(cfgX.defaultModel ?? 'claude-opus-5-5');
   const saveDefaultModel = (id: string): void => {
     setDefaultModelSel(id);
@@ -876,6 +883,24 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
                             style={{ ...slackInputStyle, width: 120 }}
                           />
                           <span style={{ fontSize: 12, color: 'var(--cth-ink-500)' }}>{t('settings.agentsModels.blankUnlimited')}</span>
+                        </div>
+                        <div style={{ height: 12 }} />
+                        <div data-orchestrator-remote-control style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                            <span style={{ fontSize: 13, lineHeight: '20px', color: 'var(--cth-ink-900)' }}>
+                              {t('settings.agentsModels.orchestratorRemoteControl', {
+                                defaultValue: 'Connect the orchestrator to Remote Control at start'
+                              })}
+                            </span>
+                            <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--cth-ink-500)' }}>
+                              {t('settings.agentsModels.orchestratorRemoteControlDesc', {
+                                defaultValue: "Types /remote-control into the orchestrator's terminal when starting on Claude so you can approve prompts from your phone. Turn off if your organization disables Remote Control."
+                              })}
+                            </span>
+                          </div>
+                          <PixelButton variant={orchRemoteControlOn ? 'primary' : 'secondary'} size="sm" onClick={toggleOrchRemoteControl}>
+                            {orchRemoteControlOn ? t('common.on') : t('common.off')}
+                          </PixelButton>
                         </div>
                       </div>
                       {/* The project Codex folders allowed so far, with withdraw. */}
