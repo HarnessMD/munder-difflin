@@ -8994,5 +8994,27 @@
       "prompt": "Title card: pixel art still, 1600 by 900.",
       "status": "ready"
     }
+  },
+  "claude-opus-5-6-keeps-stopping": {
+    "inline": {},
+    "title": "Why Claude Opus 5.6 stops or switches model, and what to do",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-opus-5-6-keeps-stopping/hero.png",
+      "alt": "Pixel art title card. A big office printer has a printed sheet standing half out of the top, with two blue blocks on it like a pause sign. A worker leans over the desk with a magnifying glass to read the printer's small screen, the Claude mark is on a monitor, and a yellow plate reads Why Claude Opus 5.6 stops.",
+      "prompt": "Title card: the hero scene in assets/media/claude-opus-5-6-keeps-stopping/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-structured-outputs-5-6": {
+    "inline": {},
+    "title": "Claude structured outputs on 5.6: JSON can miss your schema, and what to change",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-structured-outputs-5-6/hero.png",
+      "alt": "Pixel art title card. A large blue envelope carries a green stamp that reads 200, and the sheet inside it, which starts with a curly bracket, is torn down one side. A worker on a step ladder holds the envelope's edge, the Claude mark is on a monitor, and a yellow plate reads Claude structured outputs on 5.6.",
+      "prompt": "Title card: the hero scene in assets/media/claude-structured-outputs-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
