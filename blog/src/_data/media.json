@@ -3162,7 +3162,7 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/chatgpt-dots-vs-claude-cowork/hero.png",
-      "alt": "Title card on white. A pill reading Comparisons, the title ChatGPT Dots vs Claude Cowork, the line Ongoing jobs or finished files? and a Checked 28 Oct 2026 line, beside a lilac ribbon bookmark and a yellow index card with a small vs chip between them.",
+      "alt": "Title card on white. A pill reading Comparisons, the title ChatGPT Dots vs Claude Cowork, the line Ongoing jobs or finished files? and a Checked 24 Dec 2026 line, beside a lilac ribbon bookmark and a yellow index card with a small vs chip between them.",
       "prompt": "Title card: the hero scene in assets/media/chatgpt-dots-vs-claude-cowork/motion.js, shot at 1600 by 900.",
       "status": "ready"
     },
@@ -6819,7 +6819,7 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/glm-5-4/hero.png",
-      "alt": "Title card on white. A pill reading Launch, the title GLM 5.4, the line Z.ai's first loop transformer model and a Checked 24 Nov 2026 line. A lilac tile reads 28 layers, run twice, under a small loop arrow, and a sky tile reads API coming soon, under a small yellow star.",
+      "alt": "Title card on white. A pill reading Launch, the title GLM 5.4, the line Z.ai's first loop transformer model and a Checked 24 Dec 2026 line. A lilac tile reads 28 layers, run twice, under a small loop arrow, and a sky tile reads Open weights and API, under a small yellow star.",
       "prompt": "Title card: the hero scene in assets/media/glm-5-4/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
@@ -8981,6 +8981,17 @@
       "file": "assets/media/prompting-claude-opus-5-6/hero.png",
       "alt": "Pixel art title card. In a small office an agent stands at a whiteboard pinning a yellow sticky note that reads system prompt, three agents sit at desks, the Claude mark glows on the centre monitor, and a yellow plate reads Prompting Claude Opus 5.6.",
       "prompt": "Title card: the hero scene in assets/media/prompting-claude-opus-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "chatgpt-dots-alternatives": {
+    "inline": {},
+    "title": "ChatGPT Dots Alternatives: 7 Always On Agents, Local and Cloud",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/chatgpt-dots-alternatives/hero.png",
+      "alt": "Pixel art title card. A smiling yellow dot sits on a cloud next to an office worker. Two shelves hold name cards under the label 7 always on agents: OpenClaw, Munder Difflin and Hermes Agent on the shelf marked your computer, and Claude Cowork, Gemini, Grok Bot and Meta Muse on the shelf marked cloud. A yellow plate reads ChatGPT dots alternatives.",
+      "prompt": "Title card: pixel art still, 1600 by 900.",
       "status": "ready"
     }
   }

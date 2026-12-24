@@ -2,7 +2,7 @@
 title: "Grok Bot Alternatives: 9 Picks, Hosted or on Your Computer"
 description: "Grok Bot runs every Bot on one shared cloud computer in the US. Nine alternatives checked on 30 Sep 2026, from ChatGPT dots to open source agents you run."
 date: 2026-09-14
-updated: 2026-11-12
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -17,7 +17,7 @@ faq:
   - q: "What is the best free alternative to Grok Bot?"
     a: "OpenClaw for a personal assistant in your chat apps, Munder Difflin for a team of AI agents for all kinds of knowledge work, coding included, and Hermes Agent for memory that learns. All three are free and open source and run on hardware you control, but you still pay for the AI model or use a subscription you already have. Meta Muse has a free hosted tier in the US and Canada."
   - q: "Is Gemini Spark better than Grok Bot?"
-    a: "Only if your work lives in Gmail, Drive and Calendar and you are outside Europe. Spark needs Google AI Pro or Ultra and a personal Google account, and Google excludes the EEA, Switzerland, the UK and Nigeria. Grok Bot has its own always on cloud computer and several Bots, and it comes with Premium, Super or Ultra on The X Subscription or a legacy paid Cursor plan."
+    a: "Only if your work lives in Gmail, Drive and Calendar and you are outside Europe. Spark, now called Tasks in Gemini, needs a personal Google account, and Google excludes the EEA, Switzerland, the UK and Nigeria. Grok Bot has its own always on cloud computer and several Bots, and it comes with Premium, Super or Ultra on The X Subscription or a legacy paid Cursor plan."
   - q: "Can you choose which model Grok Bot uses?"
     a: "No. SpaceXAI's security FAQ, read 12 Nov 2026, says \"Grok Bot manages model selection, and there is no customer-facing model picker\", and that the team model allowlist \"does not govern Grok Bot\"."
   - q: "Is Grok Bot the same as Grok on X?"
@@ -75,11 +75,11 @@ The split: does work carry on with your laptop shut? Versions read on 30 Sep 202
 | Agent | Runs on | Laptop shut | Models | Access | Price |
 | --- | --- | --- | --- | --- | --- |
 | Grok Bot | Cursor's cloud, US | Yes | Grok Bot picks | Premium or higher, legacy Cursor, linked SuperGrok | Premium, $30/month on 12 Nov 2026. |
-| ChatGPT dots | OpenAI's cloud | Yes | OpenAI | Pro (not EEA, Switzerland, UK), Business Premium | ChatGPT Pro, $100/month on 30 Sep 2026. |
+| ChatGPT dots | OpenAI's cloud | Yes | OpenAI | Plus, Pro and Business, 18+ | ChatGPT Plus, checked 24 Dec 2026. |
 | Munder Difflin | Your computer or its Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | Free and open source. |
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
 | Claude Cowork | Anthropic's cloud | Yes | Claude | Paid Claude plans | Claude Pro, $20/month on 30 Sep 2026. |
-| Gemini Spark | Google's cloud, your device | Partly | Google | AI Pro or Ultra; not EEA, Switzerland, UK, Nigeria | Google AI Pro, varies by country. |
+| Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free in six countries, checked 24 Dec 2026. |
 | Meta Muse | Meta's cloud VM | Yes | Meta | US and Canada | Free tier. |
 | OpenClaw | Your computer | If on | Any, local too | Anyone | Free, MIT. |
 | Hermes Agent | Your computer or server | On a server | Any provider | Anyone | Free, MIT. |
