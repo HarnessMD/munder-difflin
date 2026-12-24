@@ -1,49 +1,43 @@
 ---
 title: "ChatGPT Dots Alternatives: 7 Always On Agents, Local and Cloud"
 seoTitle: "7 ChatGPT Dots Alternatives in 2026: Free, Local and Cloud"
-description: "Personal ChatGPT dots need Pro from $100 a month and skip the UK and EU. Seven alternatives, sorted by where they run: your computer or a vendor's cloud."
+description: "ChatGPT dots need a paid plan and give you one agent on OpenAI's cloud. Seven alternatives, sorted by where they run: your computer or a vendor's cloud."
 date: 2026-09-30
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
 primaryKeyword: "chatgpt dots alternatives"
-secondaryKeywords: ["chatgpt dots alternative", "open source chatgpt dots alternative", "free chatgpt dots alternative", "chatgpt dots not available in uk", "apps like chatgpt dots"]
+secondaryKeywords: ["chatgpt dots alternative", "open source chatgpt dots alternative", "free chatgpt dots alternative", "chatgpt dots uk", "apps like chatgpt dots"]
 tags: ["Comparisons", "AI Agents", "Open Source", "Local-First"]
-ogImage: "https://munderdiffl.in/blog/assets/media/chatgpt-dots-alternatives/lead-still.png"
 faq:
   - q: "Is there a free alternative to ChatGPT dots?"
-    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. Meta Muse has a free hosted tier, but only in the US and Canada as of 29 Sep 2026."
+    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. Meta Muse has a free hosted tier in the US and Canada as of 29 Sep 2026, and Tasks in Gemini is free in six countries, India included."
   - q: "Can I use ChatGPT dots in the UK or EU?"
-    a: "Not on a personal Pro plan. At launch OpenAI excludes Pro users in the EEA, Switzerland and the UK, while Business Premium covers all supported ChatGPT regions. Gemini Spark has the same gap, so the open source picks are the simplest route there."
+    a: "Yes, since December 2026. OpenAI's announcement, updated 14 Dec, says dots are available globally on Plus, Pro and all Business plans, the EEA, UK and Switzerland included. Gemini's tasks still skip those countries."
   - q: "What is the best open source alternative to ChatGPT dots?"
     a: "OpenClaw for a personal assistant in your chat apps, Munder Difflin for a team of work agents on your computer, and Hermes Agent for memory that learns over time. All three are open source and run on your own machine or server."
   - q: "Which ChatGPT dots alternatives keep working when my laptop is off?"
     a: "Claude Cowork runs scheduled tasks on Anthropic's servers, Munder Difflin's Cloud Office runs agents in the cloud, always on, with your computer off, Grok Bot works on a persistent cloud computer, and Gemini Spark might finish a task in a remote browser. OpenClaw and Hermes Agent need a machine that stays on."
   - q: "Can I run more than one agent instead of a single dot?"
-    a: "Not with dots yet: at launch each person gets one primary dot. Munder Difflin runs several named agents with separate roles on your computer today, each on the CLI engine you pick."
-thumb: "/blog/assets/media/chatgpt-dots-alternatives/lead-still.png"
+    a: "Not with dots yet: each person starts with one primary dot. Munder Difflin runs several named agents with separate roles on your computer today, each on the CLI engine you pick."
 ---
 
 The best ChatGPT dots alternatives are OpenClaw, Munder Difflin and Hermes Agent if you want agents on your own computer, and Claude Cowork, Gemini Spark, Grok Bot or Meta Muse if you want another hosted agent.
 
-Perplexity Teammates, launched on 4 Nov 2026 for Perplexity Max, is a newer hosted option, and our [Perplexity Teammates vs Munder Difflin](/blog/perplexity-teammates-vs-munder-difflin/) page compares it with a team of agents on your own computer.
+A newer hosted option is Perplexity Teammates: see [Perplexity Teammates vs Munder Difflin](/blog/perplexity-teammates-vs-munder-difflin/).
 
 <div class="callout tldr"><span class="ic">TL;DR</span><p>A free personal assistant you own: OpenClaw. A team of work agents on your computer: Munder Difflin. Memory that learns and a cron you control: Hermes Agent. Work that keeps going with your laptop shut: Claude Cowork or Grok Bot. Life in Google apps: Gemini Spark. A free hosted agent in the US or Canada: Meta Muse.</p></div>
-
-<figure class="lead-loop"><video autoplay muted loop playsinline preload="metadata" width="1360" height="764" poster="/blog/assets/media/chatgpt-dots-alternatives/lead-still.png" aria-label="A looping sketch. A ChatGPT dots card reads Pro or Business Premium only, Pro not in the EEA, UK or Switzerland, Pro starts at $100 a month. Seven cards deal in beside it: OpenClaw, Munder Difflin and Hermes Agent tagged your computer, and Claude Cowork, Gemini Spark, Grok Bot and Meta Muse tagged cloud."><source src="/blog/assets/media/chatgpt-dots-alternatives/lead.mp4" type="video/mp4"><img src="/blog/assets/media/chatgpt-dots-alternatives/lead.gif" width="1360" height="764" alt="A looping sketch. A ChatGPT dots card reads Pro or Business Premium only, Pro not in the EEA, UK or Switzerland, Pro starts at $100 a month. Seven cards deal in beside it: OpenClaw, Munder Difflin and Hermes Agent tagged your computer, and Claude Cowork, Gemini Spark, Grok Bot and Meta Muse tagged cloud."></video><figcaption>Three run on your computer, four in a cloud.</figcaption></figure>
 
 New to dots? Read [What is ChatGPT dots?](/blog/what-is-chatgpt-dots/).
 
 ## Why look for a ChatGPT dots alternative?
 
-Dots are pricey, regional and single at launch. From [OpenAI's launch post](https://openai.com/index/introducing-dots/) and help pages, as of 30 Sep 2026:
+You need a paid ChatGPT plan, you get one dot, and it lives on OpenAI's computer. From [OpenAI's launch post](https://openai.com/index/introducing-dots/), its [dots page](https://learn.chatgpt.com/docs/dots) and its [pricing page](https://chatgpt.com/pricing), read 24 Dec 2026:
 
-- **Price.** Your first dot needs ChatGPT Pro, from $100 a month, or Business Premium. Free, Go and Plus get none.
-- **Region.** Launch skips Pro users in the EEA, Switzerland and the UK.
+- **Plan.** Dots come with Plus, Pro and Business. Free and Go do not list them. On Plus the rollout is gradual, so your account may not have one yet.
 - **One dot.** One primary dot each. OpenAI writes "over time, we envision teams of dots working together": a plan, not a feature.
 - **Where the work lives.** A dot works on its own OpenAI cloud computer. Access to your computer is optional, off by default.
-
-Dots still have strengths: zero setup, a mobile app, voice calls and 4,000+ app plugins.
 
 ## Does it run on your computer or in the cloud?
 
@@ -61,24 +55,26 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 ### Runs in the cloud
 
-**4. Claude Cowork.** [Cowork](/blog/what-is-claude-cowork/) is Anthropic's agent for longer work, now cloud based. Its [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) says "Claude's work runs on Anthropic's servers, in an isolated environment" and scheduled tasks don't need your computer awake. Since 16 Sep 2026 Anthropic has been [folding Cowork into the main Claude app](https://claude.com/blog/cowork-is-now-claude), Pro and Max first. Claude Pro was $20 a month, billed monthly, on 30 Sep 2026. Best for: reports, files and research by task.
+**4. Claude Cowork.** [Cowork](/blog/what-is-claude-cowork/) is Anthropic's agent for longer work, now cloud based. Its [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) says "Claude's work runs on Anthropic's servers, in an isolated environment" and scheduled tasks don't need your computer awake. Claude Pro was $20 a month, billed monthly, on 30 Sep 2026. Best for: reports, files and research by task.
 
-**5. Gemini Spark.** [Spark](/blog/what-is-gemini-spark/) is Google's personal agent in the Gemini app. It works from your Connected Apps and chats and can drive your local Chrome. If your device goes off mid task, Google's [help page](https://support.google.com/gemini/answer/17094507) says it "might use a remote browser" in the cloud. It needs Google AI Pro or Ultra and age 18+. Like dots on Pro, it skips the EEA, Switzerland and the UK, plus Nigeria. Best for: Google app users outside Europe.
+**5. Gemini Spark.** [Spark](/blog/what-is-gemini-spark/) is Google's personal agent in the Gemini app. It works from your Connected Apps and chats and can drive your local Chrome. If your device goes off mid task, Google's [help page](https://support.google.com/gemini/answer/17094507) says it "might use a remote browser" in the cloud. Google now calls it Tasks in Gemini, and its release notes say it has been free in the US, India, Canada, Australia, Japan and Korea since 17 Nov 2026. It needs age 18+ and skips the EEA, Switzerland, the UK and Nigeria. Best for: Google app users outside Europe.
 
 **6. Grok Bot.** SpaceXAI's docs say Bots run on "a persistent cloud computer with a browser, filesystem, and terminal", and closing your laptop or phone does not stop routines. It comes with paid Cursor plans or SuperGrok. Cursor Individual was $20 a month on 30 Sep 2026. [Grok Bot pricing](/blog/grok-bot-pricing/) has the rest. Best for: hosted work agents that never sleep.
 
 **7. Meta Muse.** [Meta's help centre](https://www.meta.com/help/artificial-intelligence/1047255454427887/) says Muse runs on "a cloud-based environment called a virtual machine". On 29 Sep 2026 Meta said Muse is "available in the US and Canada" and free for most use; its [subscriptions page](https://www.meta.com/help/subscriptions/1021145227643680/) lists Power at $20 a month and Max at $100. Best for: a free hosted agent in North America. Elsewhere: [Meta Muse alternatives](/blog/meta-muse-alternatives/).
 
-## ChatGPT dots alternatives, checked 30 Sep 2026
+## ChatGPT dots alternatives, compared
+
+Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 Dec 2026.
 
 | Agent | Runs on | Always on or tasks | Who gets it | Starting price |
 | --- | --- | --- | --- | --- |
-| ChatGPT dots | OpenAI's cloud computer | Always on | Pro outside EEA, Switzerland, UK; Business Premium | Pro, $100/month. |
+| ChatGPT dots | OpenAI's cloud computer | Always on | Plus, Pro and Business in supported regions, 18+ | ChatGPT Plus. |
 | OpenClaw | Your computer | Always on daemon | Anyone | Free and open source. |
 | Munder Difflin | Your computer or its Cloud Office | Always on in its Cloud Office, plus schedules | Anyone on Mac, Windows, Linux | Free and open source. |
 | Hermes Agent | Your computer or server | Always on, cron jobs | Anyone | Free and open source. |
 | Claude Cowork | Anthropic's cloud | Tasks and schedules | Paid Claude plans | Claude Pro, $20/month. |
-| Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Google AI Pro or Ultra; not EEA, Switzerland, UK, Nigeria | Google AI Pro, price by country. |
+| Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Not EEA, Switzerland, UK, Nigeria | Free in six countries. |
 | Grok Bot | SpaceXAI's cloud computer | Always on, routines | Paid Cursor plans or SuperGrok | Cursor Individual, $20/month. |
 | Meta Muse | Meta's cloud VM | Tasks | US and Canada | Free tier. |
 
@@ -86,9 +82,7 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 Yes: OpenClaw, Munder Difflin and Hermes Agent are free and open source. The model still costs money. OpenClaw and Hermes Agent take API keys, local models or a provider login. Munder Difflin drives the CLIs you already have, so the Claude or ChatGPT subscription you pay for today does the work.
 
-<figure class="fig fig-inline"><video autoplay muted loop playsinline preload="metadata" width="960" height="540" poster="/blog/assets/media/chatgpt-dots-alternatives/note-2-still.png" aria-label="A looping sketch. A yellow character tries a locked door marked for ChatGPT Pro at $100 a month or more, then walks through an open door marked free and open source."><source src="/blog/assets/media/chatgpt-dots-alternatives/note-2.mp4" type="video/mp4"><img src="/blog/assets/media/chatgpt-dots-alternatives/note-2.gif" width="960" height="540" alt="A looping sketch. A yellow character tries a locked door marked for ChatGPT Pro at $100 a month or more, then walks through an open door marked free and open source."></video></figure>
-
-Only Meta Muse has a free hosted tier, US and Canada only. Dots start at $100 a month on Pro (30 Sep 2026). OpenAI has not said how usage counts against your plan after month one.
+Two hosted picks have a free tier: Meta Muse in the US and Canada, and Gemini's tasks in the six countries above. Dots need at least ChatGPT Plus (24 Dec 2026).
 
 ## What is the best open source alternative to ChatGPT dots?
 
@@ -98,4 +92,4 @@ OpenClaw and Hermes Agent need a server or an always on machine; Munder Difflin'
 
 ## Is there an open source copy of ChatGPT dots?
 
-Yes: [OpenDots](https://github.com/CopilotKit/OpenDots) from CopilotKit is an open source template for similar agents. Created on 29 Sep 2026, it is MIT licensed and had about 3,850 stars on 6 Oct 2026. The README describes always on AI coworkers that move between text, calls and Slack. It is not among the seven: the README calls it "A template, not a hosted product." You run it with Node 24, and the README says conversations require CopilotKit Intelligence: a hosted service, a local Docker evaluation or a licensed self-hosted deployment. It carries an alpha badge.
+Yes: [OpenDots](https://github.com/CopilotKit/OpenDots) from CopilotKit is an open source template for similar agents. Created on 29 Sep 2026, it is MIT licensed and had about 3,850 stars on 6 Oct 2026. It is not among the seven: the README calls it "A template, not a hosted product." You run it with Node 24, and the README says conversations require CopilotKit Intelligence: a hosted service, a local Docker evaluation or a licensed self-hosted deployment. It carries an alpha badge.

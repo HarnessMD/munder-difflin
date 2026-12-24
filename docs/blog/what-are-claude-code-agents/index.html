@@ -67,7 +67,7 @@
   "description": "Claude Code agents explained in plain English — what an agent actually is, how subagents differ, and the leap from one agent to a coordinated team.",
   "image": ["https://munderdiffl.in/blog/assets/media/what-are-claude-code-agents/hero.png"],
   "datePublished": "2026-06-02T00:00:00.000Z",
-  "dateModified": "2026-06-02T00:00:00.000Z",
+  "dateModified": "2026-12-24T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -99,7 +99,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "What are Claude Code agents?", "acceptedAnswer": { "@type": "Answer", "text": "A Claude Code agent is a running Claude session with a goal and a set of tools — it can read and edit files, run commands, and work toward a task in a loop. Each terminal you start a Claude session in is an agent." } },
-    { "@type": "Question", "name": "What's the difference between an agent and a subagent in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks but don't persist or share memory across your whole workflow." } },
+    { "@type": "Question", "name": "What's the difference between an agent and a subagent in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks. They can keep their own notes between runs if you turn on the memory setting, but those notes belong to that one subagent, not your other agents." } },
     { "@type": "Question", "name": "How do I use multiple Claude Code agents at once?", "acceptedAnswer": { "@type": "Answer", "text": "Open several sessions, give each a clear role, and coordinate them — ideally with shared memory and messaging so they don't collide or forget. A multi-agent harness like Munder Difflin automates that coordination so the sessions act as one team." } }
     
   ]
@@ -184,6 +184,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-02">2 Jun 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-24">24 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>3 min read</span>
     </div>
     <div class="head-chips">
@@ -202,7 +204,7 @@ running Claude session with a goal and tools — it reads files, edits code, and
 loop. <strong>Subagents</strong> are short-lived helpers an agent spawns for fan-out. The real leap
 isn't more agents; it's getting several to act as a <strong>coordinated team</strong> with roles,
 shared memory, and messaging.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-02">2 Jun 2026</time></p>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-24">24 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -275,8 +277,10 @@ directly.</p>
 <h3 id="subagent" tabindex="-1">Subagent <a class="anchor" href="#subagent" aria-hidden="true">#</a></h3>
 <p>A helper the main agent <strong>spawns inside its own run</strong> to fan out a chunk of work — “go research these
 five files in parallel,” for example. Subagents are powerful for parallelism, but they’re
-<strong>short-lived and scoped to that one parent</strong>: they don’t persist after the run, and they don’t share
-memory across your whole workflow. For the deeper trade-offs, the difference between <a href="/#what">subagents and a
+<strong>short-lived and scoped to that one parent</strong>. By default each run starts fresh. Claude can resume a
+subagent, and an optional <code>memory</code> setting gives it a notes folder that
+<a href="https://code.claude.com/docs/en/sub-agents#enable-persistent-memory">survives across conversations</a>, per
+Anthropic’s docs, read 24 Dec 2026. Those notes belong to that one subagent, not to your other agents. For the deeper trade-offs, the difference between <a href="/#what">subagents and a
 full harness</a> is worth understanding before you lean on either.</p>
 <p>The short version: subagents help <em>one</em> agent do more at once; they don’t make <em>many</em> agents into a
 team.</p>
@@ -348,7 +352,7 @@ into an office; it’s free and open source.</p>
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are Claude Code agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A Claude Code agent is a running Claude session with a goal and a set of tools — it can read and edit files, run commands, and work toward a task in a loop. Each terminal you start a Claude session in is an agent.</p></details>
-          <details><summary>What&#39;s the difference between an agent and a subagent in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks but don&#39;t persist or share memory across your whole workflow.</p></details>
+          <details><summary>What&#39;s the difference between an agent and a subagent in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks. They can keep their own notes between runs if you turn on the memory setting, but those notes belong to that one subagent, not your other agents.</p></details>
           <details><summary>How do I use multiple Claude Code agents at once?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Open several sessions, give each a clear role, and coordinate them — ideally with shared memory and messaging so they don&#39;t collide or forget. A multi-agent harness like Munder Difflin automates that coordination so the sessions act as one team.</p></details>
         </section>
 

@@ -2,6 +2,7 @@
 title: "What Are Claude Code Agents? And How to Use Many at Once"
 description: "Claude Code agents explained in plain English — what an agent actually is, how subagents differ, and the leap from one agent to a coordinated team."
 date: 2026-06-02
+updated: 2026-12-24
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -15,7 +16,7 @@ faq:
   - q: "What are Claude Code agents?"
     a: "A Claude Code agent is a running Claude session with a goal and a set of tools — it can read and edit files, run commands, and work toward a task in a loop. Each terminal you start a Claude session in is an agent."
   - q: "What's the difference between an agent and a subagent in Claude Code?"
-    a: "An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks but don't persist or share memory across your whole workflow."
+    a: "An agent is a top-level session you drive. A subagent is a helper the main agent spawns inside its own run to fan out a piece of work — short-lived and scoped to that parent. Subagents are great for parallel sub-tasks. They can keep their own notes between runs if you turn on the memory setting, but those notes belong to that one subagent, not your other agents."
   - q: "How do I use multiple Claude Code agents at once?"
     a: "Open several sessions, give each a clear role, and coordinate them — ideally with shared memory and messaging so they don't collide or forget. A multi-agent harness like Munder Difflin automates that coordination so the sessions act as one team."
 ---
@@ -54,8 +55,10 @@ directly.
 ### Subagent
 A helper the main agent **spawns inside its own run** to fan out a chunk of work — "go research these
 five files in parallel," for example. Subagents are powerful for parallelism, but they're
-**short-lived and scoped to that one parent**: they don't persist after the run, and they don't share
-memory across your whole workflow. For the deeper trade-offs, the difference between [subagents and a
+**short-lived and scoped to that one parent**. By default each run starts fresh. Claude can resume a
+subagent, and an optional `memory` setting gives it a notes folder that
+[survives across conversations](https://code.claude.com/docs/en/sub-agents#enable-persistent-memory), per
+Anthropic's docs, read 24 Dec 2026. Those notes belong to that one subagent, not to your other agents. For the deeper trade-offs, the difference between [subagents and a
 full harness](/#what) is worth understanding before you lean on either.
 
 The short version: subagents help *one* agent do more at once; they don't make *many* agents into a
