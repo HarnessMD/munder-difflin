@@ -288,7 +288,7 @@
       const ti = txt(svg, 62, 292, "Pricing", { "font-size": 80, "font-weight": 700 });
       el("path", { d: `M68 322 H${Math.round(56 + ti.getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       el("rect", { x: 62, y: 362, width: 312, height: 56, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 218, 399, "Checked 13 Oct 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
+      txt(svg, 218, 399, "Checked 24 Dec 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
       el("path", { d: "M70 474 C190 438 300 500 420 464 S610 462 700 402", stroke: LIL, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "1 16" }, svg);
       el("circle", { cx: 70, cy: 474, r: 11, fill: MINT, stroke: INK, "stroke-width": 3 }, svg);
       /* a wind chime: four tubes, a striker and a sail */

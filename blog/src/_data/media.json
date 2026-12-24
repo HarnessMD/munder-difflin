@@ -5368,11 +5368,11 @@
     "inline": {}
   },
   "gemini-4-argon-pricing": {
-    "title": "Gemini 4 Argon Pricing: Half Price Until 30 November, Then the Real Bill Arrives",
+    "title": "Gemini 4 Argon Pricing: Now Billed as Gemini 4 Carbon",
     "category": "guides",
     "hero": {
       "file": "assets/media/gemini-4-argon-pricing/hero.png",
-      "alt": "Title card on white. The words Gemini 4 Argon Pricing in large ink type above a Checked 13 Oct 2026 pill, beside a wind chime with four coloured tubes.",
+      "alt": "Title card on white. The words Gemini 4 Argon Pricing in large ink type above a Checked 24 Dec 2026 pill, beside a wind chime with four coloured tubes.",
       "prompt": "Still of the hero scene in assets/media/gemini-4-argon-pricing/motion.js.",
       "status": "ready"
     },
@@ -9014,6 +9014,72 @@
       "file": "assets/media/claude-structured-outputs-5-6/hero.png",
       "alt": "Pixel art title card. A large blue envelope carries a green stamp that reads 200, and the sheet inside it, which starts with a curly bracket, is torn down one side. A worker on a step ladder holds the envelope's edge, the Claude mark is on a monitor, and a yellow plate reads Claude structured outputs on 5.6.",
       "prompt": "Title card: the hero scene in assets/media/claude-structured-outputs-5-6/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-certification": {
+    "inline": {},
+    "title": "Claude certification: who can take it, what it costs, what your team should do",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-certification/hero.png",
+      "alt": "Pixel art title card. Two office doors: a closed grey one under a sign that reads partners only, with a card reader, and an open one full of yellow light under a sign that reads free courses. A person with a blue folder stands between them, the Claude mark hangs on the wall, and a yellow plate reads Claude certification.",
+      "prompt": "Title card: the hero scene in assets/media/claude-certification/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gemini-api-pricing-2027": {
+    "inline": {},
+    "title": "Gemini API pricing in 2027: what doubles, and when",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/gemini-api-pricing-2027/hero.png",
+      "alt": "Pixel art title card. A long printed bill runs from a printer across a desk and down to the floor, where a surprised founder holds its end. A wall calendar reads 1 January 2027, the Gemini mark is on a monitor, and a yellow plate reads Gemini Flash prices double.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-api-pricing-2027/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-for-teachers": {
+    "inline": {},
+    "title": "Claude for Teachers: who gets it free, until when, and how to start",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-for-teachers/hero.png",
+      "alt": "Pixel art title card. A teacher at a desk holds up one page beside a monitor with the Claude mark and three tall stacks of handouts, the last with a green apple on top. The chalkboard behind reads free, and a yellow plate reads Claude for Teachers.",
+      "prompt": "Title card: the hero scene in assets/media/claude-for-teachers/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "chatgpt-sound-generation": {
+    "inline": {},
+    "title": "ChatGPT sound generation: what your business can make and use",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-sound-generation/hero.png",
+      "alt": "Pixel art title card. A big wooden radio with the ChatGPT mark on its front sends four coloured sound waves across an office. A film clapper and a microphone stand beside it, two workers hold on to their mugs, and a yellow plate reads ChatGPT now makes sound.",
+      "prompt": "Title card: the hero scene in assets/media/chatgpt-sound-generation/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "seo-audit-with-claude": {
+    "inline": {},
+    "title": "Claude SEO: how to run an SEO audit with Claude, step by step",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/seo-audit-with-claude/hero.png",
+      "alt": "Pixel art title card. A marketer on a step stool holds a big magnifying glass over one highlighted line of a web page, next to a sticky note that reads show me where. The Claude mark is on a desk monitor, and a yellow plate reads SEO audit with Claude.",
+      "prompt": "Title card: the hero scene in assets/media/seo-audit-with-claude/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "agency-agents": {
+    "inline": {},
+    "title": "Agency Agents: what it is and which 6 roles to pick when you work alone",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/agency-agents/hero.png",
+      "alt": "Pixel art title card. A wall of small filing drawers under a sign that reads 284 roles, with six drawers open and lit green. A business owner sits at a desk with one green folder and a sign that reads pick 6, and a yellow plate reads Agency Agents.",
+      "prompt": "Title card: the hero scene in assets/media/agency-agents/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
   }

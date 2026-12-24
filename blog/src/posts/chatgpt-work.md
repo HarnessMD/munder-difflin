@@ -37,7 +37,7 @@ The same entry made ChatGPT and Codex share one usage allowance. That part has i
 
 ## What does ChatGPT Work do?
 
-**Work lets ChatGPT produce files and take action, not only answer**. OpenAI's help article lists it in one sentence: "With medium reasoning or higher, any model can make slides, build sites, create or edit files in the cloud, and use ChatGPT's built-in browser to take action on the web."
+**Work lets ChatGPT produce files and take action, not only answer**. OpenAI's help article lists it in one sentence: "With medium reasoning or higher, any model can make slides, build sites, create or edit files in the cloud, and use ChatGPT's built-in browser to take action on the web." Since 23 Dec 2026 it can also make sound effects, instrumental music and speech: see [ChatGPT sound generation](/blog/chatgpt-sound-generation/).
 
 The web part runs in what OpenAI calls the [cloud browser](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt), which "runs on a separate computer and can read pages and click buttons on supported public and signed-in websites." It "pauses when it needs your input, sign-in, or confirmation," and it is "designed to request confirmation" before actions such as "confirming a booking or making a payment."
 

@@ -161,6 +161,8 @@ Each run lands in **Inbox**; swap the outline first. [Munder Difflin Automations
 
 The same pattern fills a report in [Weekly Report Template: Copy It, Then Let Two AI Agents Fill It](/blog/weekly-report-template/).
 
+If you work in a US K-12 school, our [Claude for Teachers guide](/blog/claude-for-teachers/) explains who gets Claude free and how to sign up.
+
 ## Ready to plan your next unit?
 
 Write your outline, then [Download Munder Difflin](https://harnessmd.com/download?src=ai-for-teachers&cta=end) and add the two agents.
