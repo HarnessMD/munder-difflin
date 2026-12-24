@@ -93,7 +93,7 @@
     },
   };
 
-  /* ---- 2. a thermometer of input prices; the Carbon and Argon tag is lifted to $4.00 ---- */
+  /* ---- 2. a thermometer of input prices; the Carbon tag is lifted to $4.00 ---- */
   SC.thermometer = {
     dur: 10, still: 9.4,
     build(svg, api) {
@@ -117,10 +117,10 @@
         tf(g, x, y);
         return { g, t, W, x, y, s };
       };
-      const hy = tag("Hydrogen $1.50", -1, 350, Y(1.5)), ca = tag("Carbon and Argon $2.00", 1, 450, Y(2));
-      const ne = tag("Neon $3.00", -1, 350, Y(3)), de = tag("From 1 Dec 2026 $4.00", -1, 350, Y(4));
-      const cw = width(ca.t, 17) / 22, px = 30 + 17 * cw, pa = { "font-family": MONO, "font-size": 17, "font-weight": 700 };
-      ca.t.textContent = "Carbon and Argon";
+      const hy = tag("Hydrogen $1.50", -1, 350, Y(1.5)), ca = tag("Carbon $2.00", 1, 450, Y(2));
+      const ne = tag("Neon $3.00", -1, 350, Y(3)), de = tag("Since 1 Dec 2026 $4.00", -1, 350, Y(4));
+      const cw = width(ca.t, 17) / 12, px = 30 + 7 * cw, pa = { "font-family": MONO, "font-size": 17, "font-weight": 700 };
+      ca.t.textContent = "Carbon";
       const p2 = txt(ca.g, px, 6, "$2.00", pa), p4 = txt(ca.g, px, 6, "$4.00", pa);
       const gh = el("g", {}); svg.insertBefore(gh, ca.g); tf(gh, 450, Y(2));
       el("path", { d: "M0 0 H-26", stroke: LIL, "stroke-width": 2.5, "stroke-dasharray": "4 5", "stroke-linecap": "round" }, gh);
@@ -223,7 +223,7 @@
       const title = txt(svg, 66, 186, "Gemini 4 Neon", { "font-size": 88, "font-weight": 700 });
       const ul = el("path", { d: "M72 214 H330", stroke: YEL, "stroke-width": 12, "stroke-linecap": "round", "stroke-dasharray": "258 300" }, svg);
       const sub = txt(svg, 70, 268, "Price, API and how it compares", { "font-size": 32, "font-weight": 500 });
-      const chk = txt(svg, 72, 308, "Checked 19 Nov 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
+      const chk = txt(svg, 72, 308, "Checked 24 Dec 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
       const line = el("path", { d: "M72 364 H888", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-dasharray": "816 900" }, svg);
       const tags = ["Input $3.00", "Output $15.00", "Caching $0.15"].map((s, i) => {
         const g = el("g", {}, svg), t = txt(g, 0, 95, s, { "text-anchor": "middle", "font-family": MONO, "font-size": 22, "font-weight": 700 });

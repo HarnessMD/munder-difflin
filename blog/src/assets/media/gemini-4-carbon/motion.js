@@ -41,7 +41,7 @@
       el("rect", { x: 130, y: 380, width: 260, height: 120, fill: SOFT, stroke: INK, "stroke-width": 3 }, stage);
       el("rect", { x: 390, y: 260, width: 260, height: 240, fill: SOFT, stroke: INK, "stroke-width": 3 }, stage);
       const blocks = [
-        { x: 160, top: 270, fill: SKY, name: "Argon", tag: "Open now", tagFill: MINT, tagW: 150, fall: 0.6 },
+        { x: 160, top: 270, fill: SKY, name: "Argon", tag: "Off the Gemini API", tagFill: SOFT, tagW: 238, fall: 0.6 },
         { x: 420, top: 150, fill: LIL, name: "Carbon", tag: "Open now", tagFill: MINT, tagW: 150, fall: 2.2 },
       ].map((b) => {
         const g = el("g", {}, stage);
@@ -171,8 +171,8 @@
       txt(svg, 64, 214, "Gemini 4", { "font-size": 88, "font-weight": 700 });
       txt(svg, 64, 306, "Carbon", { "font-size": 88, "font-weight": 700 });
       el("path", { d: "M66 334 H330", stroke: LIL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 392, "Open now, Argon's price", { "font-size": 30, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 452, "Checked 14 Nov 2026", { "font-size": 20, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 392, "Open now. Argon left the Gemini API", { "font-size": 27, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 452, "Checked 24 Dec 2026", { "font-size": 20, "font-weight": 500, fill: MUTE });
       el("path", { d: "M540 470 H910", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       el("rect", { x: 560, y: 380, width: 160, height: 90, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
       el("rect", { x: 720, y: 270, width: 160, height: 200, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
