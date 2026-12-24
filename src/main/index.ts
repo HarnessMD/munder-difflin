@@ -65,6 +65,7 @@ import { removeCodexMemory } from './codexMemory';
 import { codexMemoryOnFor } from '../shared/codexMemory';
 import { KnowledgeManager } from './knowledge';
 import { MemoryReflector, type ReflectSettings } from './reflect';
+import { MEMORY_MIN_BYTES } from '../shared/memoryShape';
 import { HandoffJob } from './handoffJob';
 import { PersistStore } from './db';
 import { readAgentUsage, readContextTokens, resolveSessionCwd } from './transcript';
@@ -1284,7 +1285,7 @@ function reflectSettings(): ReflectSettings {
     byteTriggerPct: c.reflectByteTriggerPct ?? 50,
     sectionTrigger: c.reflectSectionTrigger ?? 50,
     recentKeep: c.reflectRecentKeep ?? 12,
-    minBytes: c.reflectMinBytes ?? 16_384
+    minBytes: c.reflectMinBytes ?? MEMORY_MIN_BYTES
   };
 }
 // Bounds each agent's memory.md so it never grows unbounded. 0.5.6: plain file
@@ -7964,6 +7965,7 @@ function bootstrapHiveServices(): void {
   hive.setIntegrationsNow((agentId) => integrationList(integrations.enabledIds().map((id) => integrations.getRecord(id)), webhookListNow()));
   hive.setOrchestratorMaySpawn(readConfig().orchestratorMaySpawn !== false);
   hive.setTicketPrefix(readConfig().ticketPrefix);
+  hive.setMemoryMinBytes(() => reflectSettings().minBytes);
   // An app-start marker in the event log. log.jsonl had twelve event kinds and
   // none of them meant "the app restarted", so a relaunch, and more importantly a
   // switch between a packaged build and a local one, was invisible to every agent

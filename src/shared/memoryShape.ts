@@ -1,6 +1,6 @@
 /**
- * The shape of an agent's memory.md, and its two archive files. No imports, so
- * the prompt builder (hive.ts) and the memory job (reflect.ts) share one
+ * The shape of an agent's memory.md, and its two archive files. Pure, so the
+ * prompt builder (hive.ts) and the memory job (reflect.ts) share one
  * definition and a test loads it as is.
  *
  * memory.md regions, top to bottom (0.5.6: a plain job in the app keeps them,
@@ -31,6 +31,8 @@
  *   of the older names stay where they are.
  */
 
+import { byLine, scanSections, type Doubt, type LineSpan } from './markdownSections';
+
 export const RULES_HEADING = '## 📏 Rules (never moved)';
 /** Any `## ` heading starting with this is the Rules region. */
 export const RULES_HEADING_PREFIX = '## 📏';
@@ -44,8 +46,13 @@ export const PINNED_NOTES_CAP_BYTES = 48 * 1024;
  *  to the raw archive, until the index is back under ARCHIVE_DRAIN_TO_BYTES. */
 export const ARCHIVE_CAP_BYTES = 32 * 1024;
 export const ARCHIVE_DRAIN_TO_BYTES = 16 * 1024;
-/** At most this much moves in one batch (one index line). The pinned notes
- *  move one batch a tick, so a large block catches up over several ticks. */
+/** A smaller file keeps all its sections, unless config.reflectMinBytes says
+ *  otherwise. */
+export const MEMORY_MIN_BYTES = 16 * 1024;
+/** What moves in one batch (one index line), and what the pinned notes move in
+ *  one tick, so many of them catch up over several ticks. More goes when a
+ *  smaller part cannot: one line over it is a batch of its own, and a code block
+ *  over it leaves in one tick, in several batches. */
 export const MOVE_STEP_BYTES = 32 * 1024;
 /** A batch of whole sections closes at this many, so its index line can name
  *  every heading. */
@@ -75,6 +82,60 @@ export const PINNED_PLACEHOLDER = '_(none yet)_';
 /** Any `## ` heading starting with this is the summary region a model wrote
  *  until 0.5.6. The job moves it to the raw archive once. */
 export const CONDENSED_HEADING_PREFIX = '## 🗜';
+
+/** Is this line the heading of the region `prefix` names? Any space may stand
+ *  after the `##` of a region that stays. The old summary leaves whatever the
+ *  file's size, so its heading must be one to every reader of markdown: only
+ *  spaces and tabs. */
+export function isRegionHeading(line: string, prefix: string): boolean {
+  const gap = prefix === CONDENSED_HEADING_PREFIX ? /^##[ \t]+/ : /^##\s+/;
+  return line.replace(gap, '## ').startsWith(prefix);
+}
+
+/** Is this line the heading of a region the job promises to keep (Rules, the
+ *  pinned notes)? */
+export function isKeptRegionHeading(line: string): boolean {
+  return isRegionHeading(line, RULES_HEADING_PREFIX) || isRegionHeading(line, PINNED_HEADING_PREFIX);
+}
+
+/**
+ * The lines that leave it open where a section begins or ends. They can make
+ * real headings read as code and examples read as headings, so nothing may move
+ * out of such a file until the agent mends it:
+ *   - a block holds a Rules or pinned heading (an example, or a real one behind
+ *     a stray fence: the text does not say which);
+ *   - a `## ` line may be a heading or not, by who reads it (`doubts`);
+ *   - a fence has no partner, and Rules or the pinned notes end below the first
+ *     fence. With none above, nothing further down can change where they end.
+ */
+export function structureDoubts(text: string): Doubt[] {
+  const lines = text.split('\n');
+  const { sections, blocks, doubts, strays } = scanSections(lines);
+  const asFence = (line: number): Doubt => ({ line, cause: 'fence' });
+  const quoted: Doubt[] = [];
+  for (const block of blocks) {
+    for (let i = block.start; i < block.end; i++) if (isKeptRegionHeading(lines[i])) quoted.push(asFence(i));
+  }
+  const keptEnd = sections.reduce((end, s) => (isKeptRegionHeading(s.heading) ? s.end : end), 0);
+  const firstFence = Math.min(strays[0] ?? Infinity, blocks[0]?.start ?? Infinity);
+  return [...quoted, ...doubts, ...(firstFence < keptEnd ? strays.map(asFence) : [])].sort(byLine);
+}
+
+/** Those of `doubts` the agent is asked to mend. A file under `minBytes`, and too
+ *  small for its pinned notes to be over their cap, is left alone unless an old
+ *  summary waits in it or its Rules look too long: that notice waits for a clear file. */
+export function doubtsToMend(text: string, doubts: readonly Doubt[], minBytes: number): readonly Doubt[] {
+  const small = utf8Bytes(text) < Math.min(minBytes, PINNED_NOTES_CAP_BYTES) && !rulesOverLimit(text);
+  // A byte order mark is no part of the first line.
+  return small && !text.replace(/^\uFEFF/, '').split('\n').some((l) => isRegionHeading(l, CONDENSED_HEADING_PREFIX)) ? [] : doubts;
+}
+
+/** The lines under every heading of the region `prefix` names, as they stand in
+ *  the file, one array for each heading. */
+export function regionLinesOf(text: string, prefix: string): string[][] {
+  const lines = text.split('\n');
+  return scanSections(lines).sections.filter((s) => isRegionHeading(s.heading, prefix)).map((s) => lines.slice(s.start + 1, s.end));
+}
 
 export const ARCHIVE_FILE = 'memory-archive.md';
 export const RAW_ARCHIVE_BASE = 'memory-archive-raw';
@@ -152,19 +213,21 @@ export function mergeBodies(a: string | null, b: string): string {
   return `${a}\n${b}`;
 }
 
-/** The body under every `## ` heading that starts with `prefix`, merged in
+/** The body under every heading of the region `prefix` names, merged in
  *  file order, or null when there is no such heading. */
 function regionBodyOf(text: string, prefix: string): string | null {
+  const lines = text.split('\n');
   let body: string | null = null;
-  let cur: string[] | null = null;
-  const close = () => { if (cur) body = mergeBodies(body, cur.join('\n').replace(/\s+$/, '')); cur = null; };
-  for (const l of text.split('\n')) {
-    if (/^##\s/.test(l)) { close(); if (l.trim().startsWith(prefix)) cur = []; }
-    // Blank lines before a body's first text are not part of it (as parseMemory).
-    else if (cur && (cur.length > 0 || l !== '')) cur.push(l);
+  for (const s of scanSections(lines).sections) {
+    if (isRegionHeading(s.heading, prefix)) body = mergeBodies(body, sectionBody(lines, s).trimEnd());
   }
-  close();
   return body;
+}
+
+/** The text under a section's heading. Blank lines before its first text are
+ *  not part of it. */
+export function sectionBody(lines: string[], s: LineSpan): string {
+  return lines.slice(s.start + 1, s.end).join('\n').replace(/^\n+/, '');
 }
 
 /** UTF-8 size of the pinned notes: their non-empty trimmed lines, one per line,

@@ -79,9 +79,10 @@ import {
 } from '../shared/hiveRepo';
 import { HiveCommitQueue, spawnHiveGit, type RootGit } from './hiveCommitQueue';
 import { gitInitSync } from '../core/gitSafe';
-import { archiveFileName, PINNED_NOTES_CAP_BYTES, RAW_ARCHIVE_BASE, RULES_CAP_BYTES, RULES_HEADING, noticeDue, pinnedNeedsSort, rulesOverLimit } from '../shared/memoryShape';
+import { archiveFileName, doubtsToMend, MEMORY_MIN_BYTES, PINNED_NOTES_CAP_BYTES, RAW_ARCHIVE_BASE, RULES_CAP_BYTES, RULES_HEADING, noticeDue, pinnedNeedsSort, rulesOverLimit, structureDoubts } from '../shared/memoryShape';
+import { MAX_LIST_DEPTH, type Doubt, type DoubtCause } from '../shared/markdownSections';
 import { sectionsNeedSort } from './reflect';
-import { HANDOFF_FILE, HANDOFF_MAX_SECTIONS, handoffSeed } from '../shared/handoff';
+import { HANDOFF_FILE, HANDOFF_MAX_SECTIONS, handoffSeed, planHandoffTrim } from '../shared/handoff';
 import { HIVE_COMPACT_SCRIPT } from '../shared/hiveCompact';
 import { MD_LIMITS_SCRIPT, MD_MODELS_SCRIPT } from '../shared/mdLimitsScript';
 import { limitsSummary } from '../shared/limitsText';
@@ -605,6 +606,24 @@ function userDataDeny(writable: string[]): string[] {
  *  folder. */
 const USER_DATA_KEPT = ['config.json', 'integration-secrets.json', join('git-private', '**'), 'harness.db*'];
 
+/** What makes a file clear again, by what makes it unclear. */
+const MEND_ADVICE: Record<DoubtCause, string> = {
+  fence: 'give every opening ``` or ~~~ line a closing one at the same indent, indent the code at least as far, leave a blank line above each code block, and in an example indent a quoted "## " line by two spaces',
+  html: 'close every HTML comment and tag that is open ("<!--" with "-->", "<pre>" with "</pre>"), leave a blank line under any other HTML tag, take code fences out of "<pre>", and indent a "## " line inside a comment or a tag by two spaces',
+  'carriage-return': 'put a newline in place of every carriage return that has none after it',
+  depth: `nest lists at most ${MAX_LIST_DEPTH} levels deep`
+};
+
+/** The notice for the files whose sections are not certain, or '' when all are. */
+function mendNotice(files: ReadonlyArray<readonly [name: string, doubts: readonly Doubt[]]>): string {
+  const unclear = files.filter(([, doubts]) => doubts.length > 0);
+  if (unclear.length === 0) return '';
+  const where = unclear.map(([name, doubts]) => `${name} (near line ${doubts[0].line + 1})`).join(' AND ');
+  const causes = new Set(unclear.flatMap(([, doubts]) => doubts.map((doubt) => doubt.cause)));
+  const advice = [...causes].map((cause) => MEND_ADVICE[cause]).join('; ');
+  return `MEND YOUR ${where}: it is not clear there which "## " lines are headings, so nothing moves to the archive. This task, ${advice}. Leave the real headings as they are.`;
+}
+
 /** God's roster asks the host for new usage limits at most this often (the snapshot is in memory; no engine is asked). */
 const LIMITS_ROSTER_MAX_AGE_MS = 20_000;
 
@@ -779,6 +798,12 @@ export class HiveManager {
   private _ticketPrefix: string | null = null;
   setTicketPrefix(prefix: string | null | undefined): void {
     this._ticketPrefix = isTicketPrefix(prefix) ? prefix : null;
+  }
+  /** config.reflectMinBytes: the memory job leaves the sections of a smaller
+   *  memory.md alone, so the agent is not asked to mend one. */
+  private _memoryMinBytes: () => number = () => MEMORY_MIN_BYTES;
+  setMemoryMinBytes(read: () => number): void {
+    this._memoryMinBytes = read;
   }
   /** The ticket meta for a tasks.json object: its own, the chosen prefix over it. */
   ticketMeta(file: unknown): TicketMeta {
@@ -2770,13 +2795,32 @@ export class HiveManager {
     const memoryShapeLine = `5. Durable facts go to memory.md, rules under "${RULES_HEADING}". When notes pass the cap the oldest move word for word to ${RAW_ARCHIVE_BASE}*.md; ${archiveFileName()} indexes what moved.`;
     let memoryText = '';
     try { memoryText = readFileSync(inDir('memory.md'), 'utf8'); } catch { memoryText = ''; }
-    const rulesTooLong = rulesOverLimit(memoryText) && this.memoryNoticeDue(`${meta.id}:rules`);
-    const needsSort = pinnedNeedsSort(memoryText) && this.memoryNoticeDue(`${meta.id}:sort`);
+    let handoffText = '';
+    try { handoffText = readFileSync(inDir(HANDOFF_FILE), 'utf8'); } catch { /* none yet */ }
+    // While it is not certain where Rules or the pinned notes end, nothing moves,
+    // and what the other notices read may be wrong.
+    let unclear = false;
+    let mendLine = '';
+    try {
+      const doubts = structureDoubts(memoryText);
+      unclear = doubts.length > 0;
+      mendLine = mendNotice([
+        ['memory.md', doubtsToMend(memoryText, doubts, this._memoryMinBytes())],
+        [HANDOFF_FILE, planHandoffTrim(handoffText).doubts]
+      ]);
+    } catch (e) {
+      // The agent starts without the notices when a file cannot be read into sections.
+      memoryText = '';
+      this.appendLog({ kind: 'memory-notices-failed', agentId: meta.id, detail: String(e) });
+    }
+    const mendFiles = mendLine !== '' && this.memoryNoticeDue(`${meta.id}:mend`);
+    const rulesTooLong = !unclear && rulesOverLimit(memoryText) && this.memoryNoticeDue(`${meta.id}:rules`);
+    const needsSort = !unclear && pinnedNeedsSort(memoryText) && this.memoryNoticeDue(`${meta.id}:sort`);
     const needsSortLine = `SORT YOUR PINNED NOTES: the pinned notes in your memory.md are over ${Math.round(PINNED_NOTES_CAP_BYTES / 1024)} KB, and none of them moves to the archive until the file has a "${RULES_HEADING}" heading. This task, add that heading above your pinned notes and move every rule under it, word for word. A line is a rule when it says what to do or never do, and breaking it causes harm that is hard to undo or goes against the person's word; in doubt it is a rule. Leave everything else as pinned notes; the oldest of those then move to the archive.`;
     // 0.5.6: the whole sections of a file with no Rules heading wait as the
     // pinned notes do (reflect.ts, sectionsNeedSort). When they are what
     // waits, the same notice is given in their words, on the same daily key.
-    const sectionsWait = !pinnedNeedsSort(memoryText) && sectionsNeedSort(memoryText) && this.memoryNoticeDue(`${meta.id}:sort`);
+    const sectionsWait = !unclear && !pinnedNeedsSort(memoryText) && sectionsNeedSort(memoryText) && this.memoryNoticeDue(`${meta.id}:sort`);
     const sectionsWaitLine = `SORT YOUR PINNED NOTES: the sections of your memory.md are over their limit, and no whole section moves to the archive until the file has a "${RULES_HEADING}" heading. This task, add that heading above your first section and move every rule under it, word for word. A line is a rule when it says what to do or never do, and breaking it causes harm that is hard to undo or goes against the person's word; in doubt it is a rule. Leave everything else where it is; the oldest sections then move to the archive.`;
     const rulesTooLongLine = `YOUR RULES LIST IS TOO LONG: the "${RULES_HEADING}" part of your memory.md is over ${Math.round(RULES_CAP_BYTES / 1024)} KB. Trim it this task: keep only what you must always or never do, and move the rest into your pinned notes.`;
     return [
@@ -2794,6 +2838,7 @@ export class HiveManager {
       `4. ${HANDOFF_FILE}: a section per piece of work: \`## <work id> | <title>\`, a \`_touched: <ISO time>_\` line, then State, Next, Files, Open. Update the section for your current work before you stop and when the app asks you to hand off. The app keeps the newest ${HANDOFF_MAX_SECTIONS}.`,
       memoryShapeLine,
       ...(rulesTooLong ? [rulesTooLongLine] : []),
+      ...(mendFiles ? [mendLine] : []),
       ...(needsSort ? [needsSortLine] : []),
       ...(sectionsWait ? [sectionsWaitLine] : []),
       guardrailsLine,

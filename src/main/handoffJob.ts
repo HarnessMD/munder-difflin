@@ -48,6 +48,7 @@ export function trimHandoff(agentDir: string, isoTime: string): HandoffTrimResul
   let text: string;
   try { text = readFileSync(path, 'utf8'); } catch { return { trimmed: false, reason: 'no-file' }; }
   const plan = planHandoffTrim(text);
+  if (plan.doubts.length) return { trimmed: false, reason: 'structure-unclear', detail: `line ${plan.doubts[0].line + 1}: ${plan.doubts[0].cause}` };
   if (plan.moved.length === 0) return { trimmed: false, reason: 'nothing-to-move' };
   const sections = plan.moved.length;
   const oldBytes = Buffer.byteLength(text, 'utf8');
@@ -59,15 +60,15 @@ export function trimHandoff(agentDir: string, isoTime: string): HandoffTrimResul
   if (!swap.ok) return { trimmed: false, reason: swap.reason, ...(swap.detail ? { detail: swap.detail } : {}), sections, oldBytes };
   return {
     trimmed: true, reason: 'trimmed', sections, oldBytes,
-    newBytes: Buffer.byteLength(plan.keep, 'utf8') + swap.appendedBytes,
+    newBytes: Buffer.byteLength(plan.keep, 'utf8'),
     rawPart: basename(raw.part)
   };
 }
 
 export class HandoffJob {
   private timer: NodeJS.Timeout | null = null;
-  /** Per agent: handoff.md's size and time when a run found nothing to move.
-   *  Until the file changes the job does not read it again. */
+  /** Per agent: handoff.md's size and time when a run found nothing to move, or
+   *  text it cannot trim. Until the file changes the job does not read it again. */
   private quietAt = new Map<string, string>();
 
   /**
@@ -104,10 +105,15 @@ export class HandoffJob {
       let stamp: string;
       try { const st = statSync(join(dir, HANDOFF_FILE)); stamp = `${st.size}:${st.mtimeMs}`; } catch { continue; }
       if (this.quietAt.get(id) === stamp) continue;
-      const r = trimHandoff(dir, new Date(this.now()).toISOString());
+      let r: HandoffTrimResult;
+      // One agent's file must not stop the run for the agents after it.
+      try { r = trimHandoff(dir, new Date(this.now()).toISOString()); }
+      catch (e) { r = { trimmed: false, reason: 'step-failed', detail: String(e) }; }
       if (r.reason === 'no-file') continue;
       // The stat taken before the read, so a write after it is read next run.
       if (r.reason === 'nothing-to-move') { this.quietAt.set(id, stamp); continue; }
+      // The same text would stop the next run too.
+      if (r.reason === 'structure-unclear' || r.reason === 'step-failed') this.quietAt.set(id, stamp);
       results.push({ id, ...r });
       try { this.appendLog({ kind: r.trimmed ? 'handoff-trim' : 'handoff-trim-abort', agentId: id, ...r }); }
       catch { /* best-effort */ }

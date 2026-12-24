@@ -9,21 +9,23 @@
  * the job MOVES the oldest text word for word into the raw archive
  * (memory-archive-raw*.md) and writes one index line per batch into
  * memory-archive.md:
- *   - pinned notes over their cap: the oldest lines, one batch a tick;
+ *   - pinned notes over their cap: the oldest lines, one step a tick;
  *   - a recent region over the budget: whole oldest sections first, then the
  *     oldest lines of a section that is over the cap alone;
- *   - once per agent: the summaries a model wrote before 0.5.6.
+ *   - a summary a model wrote before 0.5.6, when the file holds one.
  * The Rules region never moves.
  *
  * Why in-process (Electron main), NOT launchd: launchd-spawned shells are blocked
  * by macOS TCC from `~/Documents`; only this process has the folder grant. So the
  * loop lives alongside `memory.start()`, never a cron.
  *
- * Nothing is lost on any path: memory.md is backed up first, every batch is
+ * What moves is never lost: memory.md is backed up first, every batch is
  * appended to the raw archive and read back from disk, a gate checks that
  * memory.md loses only whole lines and that each of them was read back, and
- * only then is memory.md swapped atomically. When a step fails the file is left
- * byte for byte as it was and the only trace is a `memory-move-abort` log line.
+ * only then is memory.md swapped atomically. When a step fails memory.md is left
+ * byte for byte as it was, with a `memory-move-abort` log line; the backup and
+ * the batches written so far stay. A line an agent writes in the moment between
+ * the last read of memory.md and the swap is lost (swapOver).
  * The miner re-indexes the changed files on its next tick because their mtime
  * changed (memory.ts).
  *
@@ -31,7 +33,7 @@
  */
 import {
   existsSync, statSync, readdirSync, readFileSync, writeFileSync,
-  mkdirSync, copyFileSync, renameSync, openSync, fsyncSync, closeSync, appendFileSync, constants as fsConstants
+  mkdirSync, copyFileSync, renameSync, rmSync, openSync, fsyncSync, closeSync, appendFileSync, constants as fsConstants
 } from 'node:fs';
 import { join, dirname, basename, extname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -39,9 +41,11 @@ import {
   ARCHIVE_CAP_BYTES, ARCHIVE_DRAIN_TO_BYTES, archiveFileName, ARCHIVE_INDEX_HEADING, ARCHIVE_INDEX_NOTE, BATCH_SECTIONS_MAX,
   CONDENSED_HEADING_PREFIX, KEPT_SECTIONS_CAP_BYTES, KEPT_SECTIONS_MIN, MEMORY_NOTICE_WINDOW_MS, MOVE_STEP_BYTES,
   PINNED_HEADING_PREFIX, PINNED_NOTES_CAP_BYTES, PINNED_PLACEHOLDER, RAW_PART_BYTES, RULES_CAP_BYTES, RULES_HEADING_PREFIX,
-  SECTION_TRIM_TO_BYTES, archiveIndexLine, indexDates, isArchiveIndex, mergeBodies, noticeDue, pinnedNeedsSort,
-  pinnedNotesBytesOf, rawPartName, rawPartNumber, rulesBodyOf, rulesBytesOf
+  SECTION_TRIM_TO_BYTES, archiveIndexLine, indexDates, isArchiveIndex, isKeptRegionHeading, isRegionHeading, mergeBodies, noticeDue,
+  pinnedNeedsSort, pinnedNotesBytesOf, rawPartName, rawPartNumber, rulesBodyOf, rulesBytesOf, sectionBody,
+  doubtsToMend, regionLinesOf, structureDoubts
 } from '../shared/memoryShape';
+import { scanSections, type BlockSpan, type Doubt, type LineSpan, type MarkdownScan, type SectionSpan } from '../shared/markdownSections';
 
 /** Total memory.md budget — mirrors the janitor's CONTEXT_BUDGET_BYTES (128 KB). */
 const BUDGET_BYTES = 131_072;
@@ -128,6 +132,7 @@ export interface ReflectResult {
   reason: string;            // `moved`, `nothing-to-move`, or why the step stopped
   oldBytes?: number;         // memory.md before the step
   newBytes?: number;         // and after it
+  refused?: boolean;         // the gate turned the plan down: the same text gives the same plan
 }
 
 export class MemoryReflector {
@@ -140,14 +145,14 @@ export class MemoryReflector {
   private rulesWarnedAt = new Map<string, number>();
   /** Per agent: when the last `pinned-needs-sort` line was logged. */
   private sortWarnedAt = new Map<string, number>();
+  /** Per agent: when the last `memory-structure-unclear` line was logged. */
+  private structureWarnedAt = new Map<string, number>();
+  /** Per agent: when the last `step-failed` line was logged. */
+  private failureWarnedAt = new Map<string, number>();
   /** Per agent: memory.md's size and time when a tick found nothing to do in
    *  it. Until the file changes (or a day passes, for the daily lines) the
    *  loop does not read it again. */
   private quietAt = new Map<string, { size: number; mtimeMs: number; at: number }>();
-  /** Agents whose files this app run has looked through for the summaries a
-   *  model wrote before 0.5.6. Each memory.md is read once for that, whatever
-   *  its size; after it a small file is not read again. */
-  private summariesLooked = new Set<string>();
 
   /**
    * @param getHome      Lazily resolve harnessHome so reflection follows config.
@@ -200,7 +205,12 @@ export class MemoryReflector {
     try {
       for (const id of ids) {
         const before = results.length;
-        this.reflectOne(home, id, settings, !!onlyId, results);
+        // One agent's file must not stop the pass for the agents after it.
+        try { this.reflectOne(home, id, settings, !!onlyId, results); }
+        catch (e) {
+          this.warnStepFailed(id, e);
+          results.push({ id, moved: false, reason: 'step-failed' });
+        }
         // Plain file work on the main process: after an agent that had a step
         // run, the app takes a turn before the next agent.
         if (results.length > before) await new Promise<void>((resolve) => { setImmediate(resolve); });
@@ -216,18 +226,12 @@ export class MemoryReflector {
    *  next tick starts again from the file as it is then. */
   private reflectOne(home: string, id: string, settings: ReflectSettings, manual: boolean, results: ReflectResult[]): void {
     const mem = join(home, 'hive', 'agents', id, 'memory.md');
-    // The size first: a file this small has nothing to move or warn about, so
-    // the loop does not read it (most agents, every tick) once it has been
-    // looked through for the old summaries. A file that has not changed since
-    // a tick found nothing to do in it is not read again either, until a day
-    // passes.
+    // A file that has not changed since a tick found nothing to do in it is not
+    // read again (most agents, every tick), until a day passes.
     let st: { size: number; mtimeMs: number };
     try { const s0 = statSync(mem); st = { size: s0.size, mtimeMs: s0.mtimeMs }; } catch { return; }
-    const size = st.size;
-    const looked = this.summariesLooked.has(id);
-    if (!manual && looked && size <= RULES_CAP_BYTES && size < settings.minBytes) return;
     const q = this.quietAt.get(id);
-    if (!manual && looked && q && q.size === st.size && q.mtimeMs === st.mtimeMs && this.now() - q.at < MEMORY_NOTICE_WINDOW_MS) return;
+    if (!manual && q && q.size === st.size && q.mtimeMs === st.mtimeMs && this.now() - q.at < MEMORY_NOTICE_WINDOW_MS) return;
     this.quietAt.delete(id);
     // The stat taken before the read, so a write after it is read next tick.
     const quiet = () => { this.quietAt.set(id, { ...st, at: this.now() }); };
@@ -241,6 +245,16 @@ export class MemoryReflector {
       try { text = readFileSync(mem, 'utf8'); bytes = Buffer.byteLength(text, 'utf8'); return true; } catch { return false; }
     };
 
+    // Where Rules or the pinned notes end is not certain: nothing moves until
+    // the agent mends the file (it is told at its next start).
+    const doubts = structureDoubts(text);
+    if (doubts.length) {
+      if (doubtsToMend(text, doubts, settings.minBytes).length) this.warnStructureUnclear(id, bytes, doubts[0]);
+      results.push({ id, moved: false, reason: 'structure-unclear', oldBytes: bytes });
+      quiet();
+      return;
+    }
+
     // A Rules list over its limit is the agent's to trim (it is told at its
     // next start); nothing in it ever moves.
     const rulesBytes = rulesBytesOf(text);
@@ -253,15 +267,14 @@ export class MemoryReflector {
     // Quiet is recorded only when this tick wrote nothing to the file.
     let wrote = false;
 
-    // Once per agent: the summaries a model wrote before 0.5.6 leave, whatever
-    // the file's size.
+    // The summaries a model wrote before 0.5.6 leave, whatever the file's size.
     const summaries = this.moveSummaries(home, id, mem, text);
     if (summaries) {
       results.push(summaries);
+      if (summaries.refused) quiet();
       if (!summaries.moved || !reread()) return;
       wrote = true;
     }
-    this.summariesLooked.add(id);
 
     // Pinned notes over their cap: the oldest lines move to the archive, one
     // step per tick, before and apart from the recent sections (no trigger:
@@ -269,6 +282,7 @@ export class MemoryReflector {
     const pinned = this.movePinned(home, id, mem, text);
     if (pinned) {
       results.push(pinned);
+      if (pinned.refused) quiet();
       if (!pinned.moved || !reread()) return;
       wrote = true;
     }
@@ -278,20 +292,20 @@ export class MemoryReflector {
     // autonomous loop honors the threshold.
     if (!manual && !overBudget(text, bytes, settings)) { markQuiet(); return; }
     const recent = this.moveRecent(home, id, mem, text, settings);
-    if (recent) { results.push(recent); return; }
+    if (recent) { if (recent.refused) markQuiet(); results.push(recent); return; }
     // Over the trigger with nothing that may move: the newest sections stay
     // whatever their size, and none of them is over the cap alone.
     results.push({ id, moved: false, reason: 'nothing-to-move', oldBytes: bytes });
     markQuiet();
   }
 
-  // ─── once per agent: the summaries a model wrote before 0.5.6 ───
+  // ─── the summaries a model wrote before 0.5.6 ───
 
   /**
    * Two texts a model wrote leave for the raw archive, word for word: the
    * `## 🗜 Condensed history` region of memory.md, and the summary that was
    * memory-archive.md. That file then starts again as the index. Null when the
-   * agent has neither, which is every run after the first.
+   * agent has neither, as after its first run unless a summary comes back.
    */
   private moveSummaries(home: string, id: string, mem: string, text: string): ReflectResult | null {
     const agentDir = dirname(mem);
@@ -338,16 +352,21 @@ export class MemoryReflector {
 
   /**
    * One step: when the pinned notes are over PINNED_NOTES_CAP_BYTES, take lines
-   * from the top (oldest) until they are under it, at most MOVE_STEP_BYTES.
+   * from the top (oldest) until they are under it, at most MOVE_STEP_BYTES (a
+   * line or a code block over that leaves whole).
    * Returns null when there is nothing to move.
    */
   private movePinned(home: string, id: string, mem: string, text: string): ReflectResult | null {
     const plan = planPinnedMove(text, { needsRules: MOVE_NEEDS_RULES_REGION });
     if (!plan) return null;
-    const n = plan.exact.length;
+    let at = 0;
     return this.applyMove(home, id, mem, text, {
       after: plan.after,
-      batches: [{ lines: plan.exact, what: `pinned notes: ${n} ${n === 1 ? 'line' : 'lines'}`, dates: datesOf(plan.exact) }]
+      // One batch, but for a code block over the step: it leaves whole, in parts.
+      batches: chunkLines(plan.exact, MOVE_STEP_BYTES).map((lines): MoveBatch => ({
+        lines, what: `pinned notes: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`,
+        dates: plan.dates.slice(at, at += lines.length).filter(isDate)
+      }))
     }, 'pinned', {
       movedBytes: plan.movedBytes, pinnedBytesBefore: plan.pinnedBytesBefore, pinnedBytesAfter: plan.pinnedBytesAfter
     });
@@ -389,6 +408,11 @@ export class MemoryReflector {
       return { id, moved: false, what, reason, oldBytes };
     };
 
+    // The gate once over the plan itself: one it would refuse is refused before
+    // it leaves a backup, or every tick would add one.
+    const sound = verifyMove(text, plan.after, plan.batches.flatMap((b) => b.lines), what);
+    if (!sound.ok) return { ...fail(sound.reason), refused: true };
+
     const backupDir = join(home, 'hive', 'backups', utcStamp(), id);
     let backup: string;
     try { backup = backupCopy(mem, backupDir); } catch (e) { return fail('backup-failed', String(e)); }
@@ -397,7 +421,7 @@ export class MemoryReflector {
     const raw = archiveBatches(agentDir, plan.batches, iso);
     if (!raw.ok) return fail(raw.reason, raw.detail);
 
-    const verdict = verifyMove(text, plan.after, raw.held);
+    const verdict = verifyMove(text, plan.after, raw.held, what);
     if (!verdict.ok) return fail(verdict.reason);
 
     const index = writeIndex(agentDir, raw.done, iso, backupDir);
@@ -405,15 +429,13 @@ export class MemoryReflector {
 
     const swap = swapOver(mem, text, plan.after);
     if (!swap.ok) return fail(swap.reason, swap.detail);
-    const afterBytes = Buffer.byteLength(plan.after, 'utf8');
-    const newBytes = afterBytes + swap.appendedBytes;
+    const newBytes = Buffer.byteLength(plan.after, 'utf8');
     try {
       this.appendLog({
         kind: 'memory-move', agentId: id, what, batches: raw.done.length, lines: verdict.removed,
-        movedBytes: oldBytes - afterBytes, rawParts: partNames(raw.done),
+        movedBytes: oldBytes - newBytes, rawParts: partNames(raw.done),
         ...(raw.done.some((d) => d.already) ? { rawAlreadyThere: true } : {}),
-        ...extra, oldBytes, newBytes, backup,
-        ...(swap.appendedBytes ? { appendedDuringRun: swap.appendedBytes } : {})
+        ...extra, oldBytes, newBytes, backup
       });
     } catch { /* best-effort */ }
     // The miner re-indexes within its next cycle: mtime changed, no extra wiring.
@@ -440,7 +462,24 @@ export class MemoryReflector {
     catch { /* best-effort */ }
   }
 
-  private logAbort(id: string, what: MoveKind, reason: string, detail?: string, extra?: Record<string, unknown>): void {
+  /** One `memory-structure-unclear` line per agent per MEMORY_NOTICE_WINDOW_MS. */
+  private warnStructureUnclear(id: string, bytes: number, doubt: Doubt): void {
+    const now = this.now();
+    if (!noticeDue(this.structureWarnedAt.get(id), now)) return;
+    this.structureWarnedAt.set(id, now);
+    try { this.appendLog({ kind: 'memory-structure-unclear', agentId: id, bytes, line: doubt.line + 1, cause: doubt.cause }); }
+    catch { /* best-effort */ }
+  }
+
+  /** One `step-failed` line per agent per MEMORY_NOTICE_WINDOW_MS. */
+  private warnStepFailed(id: string, error: unknown): void {
+    const now = this.now();
+    if (!noticeDue(this.failureWarnedAt.get(id), now)) return;
+    this.failureWarnedAt.set(id, now);
+    this.logAbort(id, undefined, 'step-failed', String(error));
+  }
+
+  private logAbort(id: string, what: MoveKind | undefined, reason: string, detail?: string, extra?: Record<string, unknown>): void {
     try { this.appendLog({ kind: 'memory-move-abort', agentId: id, what, reason, ...(detail ? { detail } : {}), ...extra }); }
     catch { /* best-effort */ }
   }
@@ -450,45 +489,30 @@ export class MemoryReflector {
 
 /** Count level-2 (`## `) headings — `# ` H1 and `### ` deeper headings excluded. */
 export function countSections(text: string): number {
-  return (text.match(/^##\s/gm) ?? []).length;
+  return scanSections(text.split('\n')).sections.length;
 }
 
 /** Split a memory.md into header + its regions. A legacy flat file (no pinned
  *  heading) parses with `pinned` null and every `## ` section in `recent`. */
 export function parseMemory(text: string): Parsed {
   const lines = text.split('\n');
-  let firstSection = lines.findIndex((l) => /^##\s/.test(l));
-  if (firstSection === -1) firstSection = lines.length;
-  const header = lines.slice(0, firstSection).join('\n').replace(/\s+$/, '');
-
-  // Carve the remaining lines into `## ` sections (heading + body until next `##`).
-  const sections: Section[] = [];
-  let cur: Section | null = null;
-  for (let i = firstSection; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^##\s/.test(line)) {
-      if (cur) sections.push(cur);
-      cur = { heading: line, body: '' };
-    } else if (cur) {
-      cur.body += (cur.body ? '\n' : '') + line;
-    }
-  }
-  if (cur) sections.push(cur);
+  const spans = scanSections(lines).sections;
+  const header = lines.slice(0, spans[0]?.start ?? lines.length).join('\n').trimEnd();
+  const sections = spans.map((s): Section => ({ heading: s.heading, body: sectionBody(lines, s) }));
 
   let rules: string | null = null;
   let pinned: string | null = null;
   let condensed: string | null = null;
   const recent: Section[] = [];
   for (const s of sections) {
-    const h = s.heading.trim();
     // The Rules region (0.5.5) must be known here, or the job would take it
     // for a recent section and move it out.
     // A region's heading can appear twice: every body counts, merged in file
     // order (a later one used to replace the earlier, and its lines were lost).
-    if (h.startsWith(RULES_HEADING_PREFIX)) rules = mergeBodies(rules, s.body.replace(/\s+$/, ''));
-    else if (h.startsWith(PINNED_HEADING_PREFIX)) pinned = mergeBodies(pinned, s.body.replace(/\s+$/, ''));
-    else if (h.startsWith(CONDENSED_HEADING_PREFIX)) condensed = mergeBodies(condensed, s.body.replace(/\s+$/, ''));
-    else if (h === RECENT_HEADING) { /* divider — its siblings ARE the recent list */ }
+    if (isRegionHeading(s.heading, RULES_HEADING_PREFIX)) rules = mergeBodies(rules, s.body.trimEnd());
+    else if (isRegionHeading(s.heading, PINNED_HEADING_PREFIX)) pinned = mergeBodies(pinned, s.body.trimEnd());
+    else if (isRegionHeading(s.heading, CONDENSED_HEADING_PREFIX)) condensed = mergeBodies(condensed, s.body.trimEnd());
+    else if (s.heading.trim() === RECENT_HEADING) { /* divider — its siblings ARE the recent list */ }
     else recent.push(s);
   }
   return { header, rules, pinned, condensed, recent };
@@ -503,12 +527,15 @@ export function pinnedBytesOf(text: string): number {
 /**
  * The gate before a swap. memory.md may change only by losing whole lines, and
  * every line it loses must be among `held`, the lines read back from the raw
- * archive. The Rules region must come back byte for byte. A plan that fails
- * here is never written.
+ * archive. The Rules region must come back word for word, in a file whose code
+ * fences leave no doubt where it is. So must the pinned notes, but for their own
+ * step: then only the oldest leave, and no more than `pinnedCap` asks for. A plan
+ * that fails here is never written.
  */
 export function verifyMove(
-  before: string, after: string, held: string[]
+  before: string, after: string, held: string[], what: MoveKind, pinnedCap = PINNED_NOTES_CAP_BYTES
 ): { ok: true; removed: number } | { ok: false; reason: string } {
+  if (structureDoubts(before).length) return { ok: false, reason: 'structure-unclear' };
   const have = new Map<string, number>();
   for (const line of held) have.set(line, (have.get(line) ?? 0) + 1);
   const kept = after.split('\n');
@@ -521,10 +548,85 @@ export function verifyMove(
     have.set(line, n - 1);
     removed += 1;
   }
-  if (k !== kept.length) return { ok: false, reason: 'text-altered' };
+  // An empty file is no line at all, though split() gives one.
+  if (k !== kept.length && after !== '') return { ok: false, reason: 'text-altered' };
   if (removed === 0) return { ok: false, reason: 'nothing-removed' };
-  if (rulesBodyOf(after) !== rulesBodyOf(before)) return { ok: false, reason: 'rules-altered' };
+  if (!sameReading(before, after)) return { ok: false, reason: 'reading-changed' };
+  const region = (text: string, prefix: string): string => JSON.stringify(regionLinesOf(text, prefix).map((regionLines) => regionLines.join('\n').trimEnd()));
+  if (region(after, RULES_HEADING_PREFIX) !== region(before, RULES_HEADING_PREFIX)) return { ok: false, reason: 'rules-altered' };
+  if (what !== 'pinned') {
+    if (region(after, PINNED_HEADING_PREFIX) !== region(before, PINNED_HEADING_PREFIX)) return { ok: false, reason: 'pinned-altered' };
+  } else if (!onlyOldestPinnedLeft(before, after, pinnedCap)) return { ok: false, reason: 'pinned-altered' };
   return { ok: true, removed };
+}
+
+/** How one line reads: what it is, and the heading it stands under. */
+interface LineReading { kind: 'heading' | 'text' | 'code' | 'stray fence'; under: string }
+
+/** How every line of a file reads, in file order; null for a blank one. */
+function readingOf(lines: string[]): Array<LineReading | null> {
+  const { sections, blocks, strays } = scanSections(lines);
+  const out: Array<LineReading | null> = new Array(lines.length);
+  const read = (span: LineSpan, under: string): void => {
+    out.fill({ kind: 'text', under }, span.start, span.end);
+  };
+  read({ start: 0, end: sections[0]?.start ?? lines.length }, '');
+  for (const s of sections) { read(s, s.heading); out[s.start] = { kind: 'heading', under: '' }; }
+  // No block crosses the edge of a section, so its lines share one heading.
+  for (const b of blocks) if (b.kind === 'fence') out.fill({ kind: 'code', under: out[b.start]!.under }, b.start, b.end);
+  for (const i of strays) out[i] = { kind: 'stray fence', under: out[i]!.under };
+  lines.forEach((line, i) => { if (!line.trim()) out[i] = null; });
+  return out;
+}
+
+/** Taking lines out can change how the ones below them read. Is every line that
+ *  stays still what it was, under the same heading? */
+function sameReading(before: string, after: string): boolean {
+  if (after === '') return true;
+  if (structureDoubts(after).length) return false;
+  const was = before.split('\n');
+  const left = after.split('\n');
+  const wasRead = readingOf(was);
+  const leftRead = readingOf(left);
+  let k = 0;
+  for (let i = 0; i < left.length; i++) {
+    const now = leftRead[i];
+    if (!now) continue;
+    while (k < was.length && !(was[k] === left[i] && wasRead[k]?.kind === now.kind && wasRead[k]?.under === now.under)) k += 1;
+    if (k === was.length) return false;
+    k += 1;
+  }
+  return true;
+}
+
+/** Did the pinned notes lose only what the cap asks for: whole notes from the
+ *  oldest, no more than bring the rest under it, and never the newest? More may
+ *  go while the file would read differently without them. */
+function onlyOldestPinnedLeft(before: string, after: string, cap: number): boolean {
+  const notes = (text: string): string[] => regionLinesOf(text, PINNED_HEADING_PREFIX).flat()
+    .map((l) => l.trim()).filter((l) => l && l !== PINNED_PLACEHOLDER);
+  const was = notes(before);
+  const left = notes(after);
+  const gone = was.length - left.length;
+  if (gone <= 0 || !left.length || !left.every((l, i) => l === was[gone + i])) return false;
+  // Put the last one back, with its code block whole: the notes must be over the cap.
+  const lines = before.split('\n');
+  const { sections, units } = memorySpans(lines);
+  const out = new Set<number>();
+  for (const s of sections.filter((x) => isRegionHeading(x.heading, PINNED_HEADING_PREFIX))) {
+    for (let i = s.start + 1; i < s.end; i++) {
+      const t = lines[i].trim();
+      if (!t || t === PINNED_PLACEHOLDER) continue;
+      out.add(i);
+      if (out.size < gone) continue;
+      const unit = units.find((u) => u.start <= i && i < u.end) ?? { start: i, end: i + 1 };
+      if (lines.slice(i + 1, unit.end).some((l) => l.trim())) return false;
+      const last = lines.slice(unit.start, unit.end).map((l) => l.trim()).filter(Boolean);
+      if (Buffer.byteLength([...last, ...left].join('\n'), 'utf8') > cap) return true;
+      return !sameReading(before, lines.filter((_, k) => k >= unit.start || !out.has(k)).join('\n'));
+    }
+  }
+  return false;
 }
 
 /**
@@ -555,40 +657,39 @@ function utcStamp(): string {
  *
  * The run reads the file, writes the archive, then writes the file. Agents
  * append to memory.md all day (prompt rules 2 and 4), and a rename over the
- * file would lose every line appended in between. So:
- *  - unchanged: swap;
- *  - only appended to: swap, with the new tail after `next`, where the agent
- *    wrote it (inside the newest kept section);
- *  - anything else: do nothing (`changed-during-condense`, the name it has had
- *    since 0.5.5); the next tick tries again from the new text.
- * The window left is the few milliseconds between this read and the rename.
+ * file would lose every line appended in between. So a file that changed at all
+ * is left alone (`changed-during-condense`, the name it has had since 0.5.5),
+ * and the next tick plans again from the new text: one more line can close a
+ * code block and change what the plan's lines were. A batch already in the
+ * archive is not written twice. The window left is between this read and the
+ * rename right after it: the new text is on the disk before the read.
  */
 export function swapOver(
   path: string, read: string, next: string
-): { ok: true; appendedBytes: number } | { ok: false; reason: string; detail?: string } {
-  let current: string;
-  try { current = readFileSync(path, 'utf8'); } catch (e) { return { ok: false, reason: 'swap-failed', detail: String(e) }; }
-  let body = next;
-  let appendedBytes = 0;
-  if (current !== read) {
-    if (!current.startsWith(read)) return { ok: false, reason: 'changed-during-condense' };
-    const tail = current.slice(read.length);
-    appendedBytes = Buffer.byteLength(tail, 'utf8');
-    body = (next.endsWith('\n') || tail.startsWith('\n') ? next : `${next}\n`) + tail;
-  }
-  try { atomicWrite(path, body); } catch (e) { return { ok: false, reason: 'swap-failed', detail: String(e) }; }
-  return { ok: true, appendedBytes };
+): { ok: true } | { ok: false; reason: string; detail?: string } {
+  try {
+    const swapped = atomicWrite(path, next, () => readFileSync(path, 'utf8') === read);
+    return swapped ? { ok: true } : { ok: false, reason: 'changed-during-condense' };
+  } catch (e) { return { ok: false, reason: 'swap-failed', detail: String(e) }; }
 }
 
-/** Write `text` to `path` atomically: temp sibling → fsync → rename over target. */
-function atomicWrite(path: string, text: string): void {
+/** Write `text` to `path` atomically: temp sibling → fsync → rename over target,
+ *  unless `still` says no just before the rename. */
+function atomicWrite(path: string, text: string, still: () => boolean = () => true): boolean {
   const tmp = `${path}.tmp-${Math.random().toString(36).slice(2, 10)}`;
-  writeFileSync(tmp, text, 'utf8');
   try {
-    const fd = openSync(tmp, 'r+');
-    try { fsyncSync(fd); } finally { closeSync(fd); }
-  } catch { /* fsync best-effort; rename is the durability guarantee */ }
-  renameSync(tmp, path);
+    writeFileSync(tmp, text, 'utf8');
+    try {
+      const fd = openSync(tmp, 'r+');
+      try { fsyncSync(fd); } finally { closeSync(fd); }
+    } catch { /* fsync best-effort; rename is the durability guarantee */ }
+    if (!still()) return false;
+    renameSync(tmp, path);
+    return true;
+  } finally {
+    // A temp file that cannot be removed must not hide what happened above.
+    try { rmSync(tmp, { force: true }); } catch { /* best-effort */ }
+  }
 }
 
 /**
@@ -606,7 +707,7 @@ export function overBudget(text: string, bytes: number, s: ReflectSettings): boo
 
 /** A section as it stands in the file, trailing space trimmed. */
 function sectionText(s: Section): string {
-  return `${s.heading}\n${s.body}`.replace(/\s+$/, '');
+  return `${s.heading}\n${s.body}`.trimEnd();
 }
 
 /**
@@ -633,23 +734,14 @@ export function splitRecent(
   return { keep: recent.slice(start), evict: recent.slice(0, start), bySize: recent.slice(byCount, start) };
 }
 
-/** A `## ` section as lines of the file: [start, end), the heading line first. */
-interface Span { start: number; end: number; heading: string }
-
-/** Every `## ` section of a file split into lines. The piece after a final
- *  newline is not a line of any section, so it never moves. */
-function sectionSpans(lines: string[]): Span[] {
-  const stop = lines.length > 0 && lines[lines.length - 1] === '' ? lines.length - 1 : lines.length;
-  const spans: Span[] = [];
-  for (let i = 0; i < stop; i++) {
-    if (!/^##\s/.test(lines[i])) continue;
-    if (spans.length) spans[spans.length - 1].end = i;
-    spans.push({ start: i, end: stop, heading: lines[i] });
-  }
-  return spans;
+/** Every `## ` section and code block of a file split into lines. The piece
+ *  after a final newline is not a line of any section, so it never moves. */
+function memorySpans(lines: string[]): MarkdownScan {
+  const scan = scanSections(lines);
+  if (lines[lines.length - 1] !== '') return scan;
+  const last = lines.length - 1;
+  return { ...scan, sections: scan.sections.map((x) => ({ ...x, end: Math.min(x.end, last) })) };
 }
-
-const isRegion = (heading: string, prefix: string): boolean => heading.trim().startsWith(prefix);
 
 const linesBytes = (lines: string[]): number => lines.reduce((n, l) => n + Buffer.byteLength(l, 'utf8') + 1, 0);
 
@@ -676,15 +768,15 @@ const HEADING_DATE = new RegExp(`(?:^|\\D)${DATE}(?!\\d)`);
 /** A date a note starts with, after its bullet and any emphasis mark. */
 const LINE_DATE = new RegExp(`^\\s*(?:[-*+]\\s+)?[*_\\[(]*${DATE}(?!\\d)`);
 
-/** Every date the text carries: in a heading, or at the start of a line. */
-function datesOf(lines: string[]): string[] {
-  const out: string[] = [];
-  for (const line of lines) {
-    const m = (/^#{2,}\s/.test(line) ? HEADING_DATE : LINE_DATE).exec(line);
-    if (m) out.push(m[1]);
-  }
+/** The date each line of a file carries, in a heading or at the start of the
+ *  line, or null. Asked of the whole file: a line of a code block dates nothing,
+ *  and a part of the file does not show where its blocks begin. */
+function lineDates(lines: string[], blocks: readonly BlockSpan[]): Array<string | null> {
+  const out = lines.map((line) => (/^#{2,}\s/.test(line) ? HEADING_DATE : LINE_DATE).exec(line)?.[1] ?? null);
+  for (const b of blocks) out.fill(null, b.start, b.end);
   return out;
 }
+const isDate = (d: string | null): d is string => d !== null;
 
 /** A heading as an index line names it: no `## `, one line, no `|`, at most
  *  60 characters. */
@@ -694,14 +786,14 @@ function indexHeading(heading: string): string {
 }
 
 /**
- * The one time move (0.5.6): every `## 🗜` region, heading and body, leaves
- * memory.md. Null when the file has none.
+ * The move of the old summary (0.5.6): every `## 🗜` region, heading and body,
+ * leaves memory.md. Null when the file has none.
  */
 export function planSummaryMove(text: string): MovePlan | null {
   const lines = text.split('\n');
   const drop = new Set<number>();
-  for (const s of sectionSpans(lines)) {
-    if (!isRegion(s.heading, CONDENSED_HEADING_PREFIX)) continue;
+  for (const s of memorySpans(lines).sections) {
+    if (!isRegionHeading(s.heading, CONDENSED_HEADING_PREFIX)) continue;
     for (let i = s.start; i < s.end; i++) drop.add(i);
   }
   if (drop.size === 0) return null;
@@ -714,23 +806,52 @@ export function planSummaryMove(text: string): MovePlan | null {
   };
 }
 
+/** How many cuts are tried before a section or the pinned notes stay as they are. */
+const CUT_TRIES = 20;
+
 /**
  * Where a section starts once it is cut to size: the index of its first body
  * line that stays. A section within `cap` keeps every line. One over it loses
  * lines from the top, the oldest, until it is under `target`. The cut lands on
  * the start of a note (not a blank or an indented line), and the newest line
- * always stays.
+ * always stays. A cut that would change how the rest of the section reads moves
+ * on to the next note, or past the HTML block it is in, and a section with no
+ * good cut keeps every line. A code block leaves or stays whole: half of one
+ * would leave a fence that pairs with the next block's and hides the headings
+ * between.
  */
-function oversizeCut(lines: string[], s: Span, cap: number, target: number): number {
+function oversizeCut(lines: string[], s: SectionSpan, scan: MarkdownScan, cap: number, target: number): number {
   const first = s.start + 1;
-  let size = Buffer.byteLength(lines.slice(s.start, s.end).join('\n').replace(/\s+$/, ''), 'utf8');
+  let size = Buffer.byteLength(lines.slice(s.start, s.end).join('\n').trimEnd(), 'utf8');
   if (size <= cap) return first;
   let newest = s.end - 1;
   while (newest > s.start && !lines[newest].trim()) newest -= 1;
   let cut = first;
   while (cut < newest && size > target) { size -= Buffer.byteLength(lines[cut], 'utf8') + 1; cut += 1; }
-  while (cut < newest && (!lines[cut].trim() || /^\s/.test(lines[cut]))) cut += 1;
-  return cut;
+  /** The first line from `at` on where a note starts, in no block. In the block
+   *  that holds the newest line: where that block starts. */
+  const inSection = (span: LineSpan): boolean => span.end > cut && span.start < s.end;
+  const units = scan.units.filter(inSection);
+  const html = scan.html.filter(inSection);
+  const noteFrom = (at: number): number => {
+    for (;;) {
+      while (at < newest && (!lines[at].trim() || /^\s/.test(lines[at]))) at += 1;
+      const block = units.find((u) => u.start < at && at < u.end);
+      if (!block) return at;
+      if (block.end > newest) return block.start;
+      at = block.end;
+    }
+  };
+  const text = lines.slice(s.start, s.end).join('\n');
+  const reads = (at: number): boolean => sameReading(text, [lines[s.start], ...lines.slice(at, s.end)].join('\n'));
+  cut = noteFrom(cut);
+  for (let tries = 0; cut > first && !reads(cut); tries++) {
+    const inside = html.find((h) => h.start < cut && cut < h.end && h.end <= newest);
+    const next = noteFrom(inside ? inside.end : Math.min(cut + 1, newest));
+    if (tries >= CUT_TRIES || next <= cut) return first;
+    cut = next;
+  }
+  return Math.max(cut, first);
 }
 
 /** One planned move of the recent region. */
@@ -772,27 +893,51 @@ export function planRecentMove(
   // The `## Recent` divider with nothing under it is not a section. With text
   // under it (an agent wrote straight below it) that text moves like any
   // other; the divider's own line stays.
-  const recent = sectionSpans(lines)
-    .filter((s) => !isRegion(s.heading, RULES_HEADING_PREFIX) && !isRegion(s.heading, PINNED_HEADING_PREFIX))
+  const scan = memorySpans(lines);
+  const { sections: spans, blocks } = scan;
+  const recent = spans
+    .filter((s) => !isKeptRegionHeading(s.heading))
     .map((s) => ({ ...s, divider: s.heading.trim() === RECENT_HEADING }))
     .filter((s) => !s.divider || lines.slice(s.start + 1, s.end).some((l) => l.trim()));
   if (recent.length === 0) return null;
 
-  const cuts = recent.map((s) => oversizeCut(lines, s, capBytes, trimTo));
+  // Each cut is judged by its own section, which is quick, and then all of them
+  // by the whole file, where a line can be a doubt that is none in its section.
+  // When they fail together, they go in one at a time, and one that fails on top
+  // of those before it is left out: its section keeps every line.
+  const uncut = recent.map((s) => s.start + 1);
+  const wanted = recent.map((s) => oversizeCut(lines, s, scan, capBytes, trimTo));
+  const fits = (tried: number[]): boolean => {
+    const out = new Set<number>();
+    recent.forEach((_, k) => { for (let i = uncut[k]; i < tried[k]; i++) out.add(i); });
+    return out.size === 0 || sameReading(text, lines.filter((_, i) => !out.has(i)).join('\n'));
+  };
+  let cuts = wanted;
+  if (!fits(wanted)) {
+    cuts = [...uncut];
+    // Each try reads the whole file, so their number is limited.
+    const over = recent.flatMap((_, k) => (wanted[k] > uncut[k] ? [k] : []));
+    for (const k of over.slice(0, CUT_TRIES)) {
+      cuts[k] = wanted[k];
+      if (!fits(cuts)) cuts[k] = uncut[k];
+    }
+  }
   const sized = recent.map((s, k): Section => ({ heading: s.heading, body: lines.slice(cuts[k], s.end).join('\n') }));
   const wait = opts.needsRules === true && rulesBodyOf(text) === null;
   const gone = wait ? 0 : splitRecent(sized, keepCount, capBytes, minKeep).evict.length;
 
   const drop = new Set<number>();
   const batches: MoveBatch[] = [];
-  let run: Array<{ heading: string; lines: string[] }> = [];
+  const dates = lineDates(lines, blocks);
+  const datesIn = (from: number, to: number): string[] => dates.slice(from, to).filter(isDate);
+  let run: Array<{ heading: string; lines: string[]; dates: string[] }> = [];
   let runBytes = 0;
   const flush = (): void => {
     if (run.length === 0) return;
     const moved = run.flatMap((u) => u.lines);
     batches.push({
       lines: moved, what: `sections: ${run.map((u) => indexHeading(u.heading)).join('; ')}`,
-      dates: datesOf(moved), source: 'older sections'
+      dates: run.flatMap((u) => u.dates), source: 'older sections'
     });
     run = [];
     runBytes = 0;
@@ -810,19 +955,20 @@ export function planRecentMove(
     if (whole) sections += 1; else trimmed += 1;
     if (whole && size <= batchBytes) {
       if (run.length >= BATCH_SECTIONS_MAX || (run.length > 0 && runBytes + size > batchBytes)) flush();
-      run.push({ heading: s.heading, lines: moved });
+      run.push({ heading: s.heading, lines: moved, dates: datesIn(from, to) });
       runBytes += size;
       return;
     }
     flush();
+    let at = from;
     chunkLines(moved, batchBytes).forEach((chunk, n) => {
       const part = whole && n === 0 ? chunk : [s.heading, ...chunk];
       // The heading's date is when the section began: it dates the first
       // batch, and a later one only when its own lines carry no date.
-      const own = datesOf(chunk);
+      const own = datesIn(at, at += chunk.length);
       batches.push({
         lines: part, what: `lines of: ${indexHeading(s.heading)}`,
-        dates: n === 0 || own.length === 0 ? [...datesOf([s.heading]), ...own] : own,
+        dates: n === 0 || own.length === 0 ? [...datesIn(s.start, s.start + 1), ...own] : own,
         source: whole ? 'an older section, in parts' : 'the oldest lines of one section'
       });
     });
@@ -851,6 +997,8 @@ export interface PinnedMove {
   moved: string[];
   /** The same lines as they stand in the file, for the raw archive. */
   exact: string[];
+  /** The date each of those carries, or null. */
+  dates: Array<string | null>;
   movedBytes: number;
   /** memory.md with exactly those lines removed; every other byte as it was. */
   after: string;
@@ -862,8 +1010,9 @@ export interface PinnedMove {
  * Plan one move step. Null when the pinned notes are within the cap (or, with
  * `needsRules`, when the file has no Rules region). Lines leave from the top,
  * the oldest, until the notes are under the cap, at most `step` bytes of them,
- * always at least one. The edit is on the text itself, so nothing else in the
- * file changes by a byte.
+ * and never the newest: null as well when no other note may leave. A code block
+ * counts as one line with its list item: it leaves whole. The edit is on the
+ * text itself, so nothing else in the file changes by a byte.
  */
 export function planPinnedMove(
   text: string,
@@ -874,37 +1023,54 @@ export function planPinnedMove(
   if (opts.needsRules && rulesBodyOf(text) === null) return null;
   const lines = text.split('\n');
   // Notes under every pinned heading, in file order (as parseMemory reads them).
-  const notes: Array<{ index: number; text: string }> = [];
-  let inPinned = false;
-  for (let i = 0; i < lines.length; i++) {
-    if (/^##\s/.test(lines[i])) { inPinned = lines[i].trim().startsWith(PINNED_HEADING_PREFIX); continue; }
-    if (!inPinned) continue;
-    const t = lines[i].trim();
-    if (t && t !== PINNED_PLACEHOLDER) notes.push({ index: i, text: t });
+  const notes: Array<LineSpan & { text: string }> = [];
+  const { sections, blocks, units } = memorySpans(lines);
+  const unitEnd = new Map(units.map((u) => [u.start, u.end]));
+  for (const s of sections) {
+    if (!isRegionHeading(s.heading, PINNED_HEADING_PREFIX)) continue;
+    for (let start = s.start + 1, end; start < s.end; start = end) {
+      end = unitEnd.get(start) ?? start + 1;
+      const t = lines.slice(start, end).map((l) => l.trim()).filter((l) => l && l !== PINNED_PLACEHOLDER).join('\n');
+      if (t) notes.push({ start, end, text: t });
+    }
   }
   if (notes.length === 0) return null;
-  const sizeOf = (xs: Array<{ text: string }>) => Buffer.byteLength(xs.map((x) => x.text).join('\n'), 'utf8');
-  const before = sizeOf(notes);
+  const before = Buffer.byteLength(notes.map((x) => x.text).join('\n'), 'utf8');
   if (before <= cap) return null;
-  const take: Array<{ index: number; text: string }> = [];
+  const take: typeof notes = [];
   let movedBytes = 0;
-  while (take.length < notes.length) {
+  let left = before;
+  while (take.length < notes.length - 1) {
     const next = notes[take.length];
     const add = Buffer.byteLength(next.text, 'utf8') + (take.length ? 1 : 0);
     if (take.length > 0 && movedBytes + add > step) break;
     take.push(next);
     movedBytes += add;
-    if (sizeOf(notes.slice(take.length)) <= cap) break;
+    left = Math.max(0, left - Buffer.byteLength(next.text, 'utf8') - 1);
+    if (left <= cap) break;
   }
-  const drop = new Set(take.map((x) => x.index));
-  const after = lines.filter((_, i) => !drop.has(i)).join('\n');
+  if (!take.length) return null;
+  const drop = new Set<number>();
+  const dropLines = (x: LineSpan): void => { for (let i = x.start; i < x.end; i++) drop.add(i); };
+  const without = (): string => lines.filter((_, i) => !drop.has(i)).join('\n');
+  take.forEach(dropLines);
+  // The rest must read as it did: until it does, the next note leaves too.
+  for (let tries = 0; !sameReading(text, without()); tries++) {
+    const next = notes[take.length];
+    if (tries >= CUT_TRIES || take.length >= notes.length - 1) return null;
+    take.push(next);
+    dropLines(next);
+    movedBytes += Buffer.byteLength(next.text, 'utf8') + 1;
+    left = Math.max(0, left - Buffer.byteLength(next.text, 'utf8') - 1);
+  }
   return {
-    moved: take.map((x) => x.text),
-    exact: take.map((x) => lines[x.index]),
+    moved: take.flatMap((x) => x.text.split('\n')),
+    exact: lines.filter((_, i) => drop.has(i)),
+    dates: lineDates(lines, blocks).filter((_, i) => drop.has(i)),
     movedBytes,
-    after,
+    after: without(),
     pinnedBytesBefore: before,
-    pinnedBytesAfter: sizeOf(notes.slice(take.length))
+    pinnedBytesAfter: left
   };
 }
 
@@ -940,14 +1106,16 @@ function countBatch(partText: string, sha: string, lines: string[]): number {
 export function writeRawBatch(
   agentDir: string, lines: string[], isoTime: string, source?: string
 ): { ok: true; part: string; already: boolean } | { ok: false; error: string } {
-  return putRawBatch(agentDir, lines, isoTime, source, 1);
+  return putRawBatch(agentDir, lines, isoTime, source, 1, new Map());
 }
 
 /** writeRawBatch for a batch the archive must hold `copies` times. One plan
  *  can carry the same lines twice (an agent that wrote one line a thousand
- *  times), and each copy that leaves memory.md must be in the archive. */
+ *  times), and each copy that leaves memory.md must be in the archive. `texts`
+ *  keeps what this run has read of each part, so a plan of many batches does
+ *  not read the whole archive once for each. */
 function putRawBatch(
-  agentDir: string, lines: string[], isoTime: string, source: string | undefined, copies: number
+  agentDir: string, lines: string[], isoTime: string, source: string | undefined, copies: number, texts: Map<string, string>
 ): { ok: true; part: string; already: boolean } | { ok: false; error: string } {
   try {
     const { sha, text } = rawBatch(lines, isoTime, source);
@@ -955,22 +1123,27 @@ function putRawBatch(
       .map((name) => ({ name, n: rawPartNumber(name) }))
       .filter((p): p is { name: string; n: number } => p.n !== null)
       .sort((a, b) => a.n - b.n);
+    const textOf = (path: string): string => {
+      if (!texts.has(path)) texts.set(path, readFileSync(path, 'utf8'));
+      return texts.get(path)!;
+    };
     let have = 0;
     for (const p of parts) {
-      have += countBatch(readFileSync(join(agentDir, p.name), 'utf8'), sha, lines);
+      have += countBatch(textOf(join(agentDir, p.name)), sha, lines);
       if (have >= copies) return { ok: true, part: join(agentDir, p.name), already: true };
     }
     let n = parts.length ? parts[parts.length - 1].n : 1;
     let path = join(agentDir, rawPartName(n));
     const size = existsSync(path) ? statSync(path).size : 0;
     if (size > 0 && size + Buffer.byteLength(text, 'utf8') > RAW_PART_BYTES) { n += 1; path = join(agentDir, rawPartName(n)); }
-    const lead = existsSync(path) && statSync(path).size > 0 && !readFileSync(path, 'utf8').endsWith('\n') ? '\n' : '';
+    const lead = existsSync(path) && statSync(path).size > 0 && !textOf(path).endsWith('\n') ? '\n' : '';
     appendFileSync(path, lead + text, 'utf8');
     try {
       const fd = openSync(path, 'r+');
       try { fsyncSync(fd); } finally { closeSync(fd); }
     } catch { /* fsync best-effort */ }
-    if (!readFileSync(path, 'utf8').includes(text)) return { ok: false, error: `read back of ${basename(path)} did not find the batch` };
+    texts.delete(path); // read back from the disk
+    if (!textOf(path).includes(text)) return { ok: false, error: `read back of ${basename(path)} did not find the batch` };
     return { ok: true, part: path, already: false };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };
@@ -990,6 +1163,7 @@ const partNames = (done: Archived[]): string[] => [...new Set(done.map((d) => ba
 function archiveBatches(
   agentDir: string, batches: MoveBatch[], isoTime: string
 ): { ok: true; done: Archived[]; held: string[] } | { ok: false; reason: string; detail?: string } {
+  const texts = new Map<string, string>();
   const done: Archived[] = [];
   // How many batches of this plan carry the same lines, by sha.
   const need = new Map<string, { lines: string[]; copies: number }>();
@@ -998,7 +1172,7 @@ function archiveBatches(
     const same = need.get(sha) ?? { lines: batch.lines, copies: 0 };
     same.copies += 1;
     need.set(sha, same);
-    const raw = putRawBatch(agentDir, batch.lines, isoTime, batch.source, same.copies);
+    const raw = putRawBatch(agentDir, batch.lines, isoTime, batch.source, same.copies, texts);
     if (!raw.ok) return { ok: false, reason: 'raw-write-failed', detail: raw.error };
     done.push({ batch, sha, part: raw.part, already: raw.already });
   }
