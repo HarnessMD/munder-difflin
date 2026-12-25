@@ -1557,6 +1557,8 @@
     "idle": "ocioso há {{age}}",
     "tokensTitle": "tokens acumulados (entrada+saída+cache)",
     "tokens": "tokens {{value}}",
+    "workTokensTitle": "tokens de trabalho em relação ao limite (entrada+saída+gravações de cache, sem leituras de cache)",
+    "workTokens": "tokens de trabalho {{value}} / {{cap}}",
     "uncapped": "sem limite",
     "preserved": "Worktrees preservados ({{count}})",
     "preservedIntro": "Temporários finalizados cujo worktree tinha trabalho não integrado. Ficam guardados, nunca são descartados automaticamente e são liberados quando o trabalho chega ao branch base.",

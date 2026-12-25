@@ -1557,6 +1557,8 @@
     "idle": "inaktiv seit {{age}}",
     "tokensTitle": "Tokens insgesamt (Eingabe+Ausgabe+Cache)",
     "tokens": "Tokens {{value}}",
+    "workTokensTitle": "Arbeits-Tokens gegen das Limit (Eingabe+Ausgabe+Cache-Schreibzugriffe, ohne Cache-Lesezugriffe)",
+    "workTokens": "Arbeits-Tokens {{value}} / {{cap}}",
     "uncapped": "ohne Limit",
     "preserved": "Aufbewahrte Worktrees ({{count}})",
     "preservedIntro": "Fertige Aushilfen, deren Worktree noch nicht integrierte Arbeit enthielt. Sie werden aufbewahrt, nie automatisch verworfen und erst aufgeräumt, sobald die Arbeit in ihrem Basis-Branch angekommen ist.",

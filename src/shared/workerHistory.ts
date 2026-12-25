@@ -13,7 +13,7 @@
  */
 export type WorkerResult =
   | 'done'       // the worker signalled done (replied in-thread); the only `ok`
-  | 'token-cap'  // reaped: cumulative tokens exceeded its cap
+  | 'token-cap'  // reaped: cumulative work tokens exceeded its cap
   | 'idle'       // reaped: no output for longer than the idle cap
   | 'stopped'    // a person pressed Stop
   | 'exited';    // the PTY ended on its own without signalling done (crash, quit)
@@ -42,8 +42,10 @@ export interface WorkerHistoryEntry {
   hasSlack: boolean;
   spawnedAt: number;
   endedAt: number;
+  /** All kinds, cache reads included. */
   tokensUsed: number;
-  /** The effective cap at teardown, or null when uncapped. */
+  /** The effective cap at teardown, in work tokens (no cache reads), or null
+   *  when uncapped. */
   tokenCap: number | null;
   result: WorkerResult;
   ok: boolean;
