@@ -3141,6 +3141,8 @@ export class HiveManager {
       if (!fullSweep && archived.ids.has(id)) continue;
       const outbox = join(agentsDir, id, 'outbox');
       if (!existsSync(outbox)) continue;
+      // An outbox made outside ensureAgent may lack .sent; a failed archive rename redelivers on every tick.
+      mkdirSync(join(outbox, '.sent'), { recursive: true });
       for (const f of readdirSync(outbox)) {
         if (!f.endsWith('.json')) continue;
         const full = join(outbox, f);
