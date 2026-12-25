@@ -268,7 +268,7 @@ export function useRestoreTeam(config?: HarnessConfig | null): RestoreTeamState 
             // by another path) — the agent isn't actually missing, so retire it from
             // the restorable list rather than reporting a phantom failure.
             alreadyLive++;
-            useStore.getState().removeRestorableAgent(a.id);
+            useStore.getState().removeRestorableAgent(a.id, { archiveRegistry: false });
           } else {
             // Leave it restorable so the user can retry — but record WHY so the
             // outcome is shown on the floor, not buried in the devtools console.
