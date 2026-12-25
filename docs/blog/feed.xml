@@ -4,9 +4,33 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-24T00:00:00.000Z</updated>
+  <updated>2026-12-25T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Kimi K3.2 Flash: price, what it costs a month, and how to get it</title>
+    <link href="https://munderdiffl.in/blog/kimi-k3-2-flash/" />
+    <id>https://munderdiffl.in/blog/kimi-k3-2-flash/</id>
+    <published>2026-12-25T00:00:00.000Z</published>
+    <updated>2026-12-25T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens, but its API isn&#39;t open yet. A sample month beside Claude, DeepSeek and Gemini.</summary>
+  </entry>
+  <entry>
+    <title>Real Estate Agent Business Plan for 2027: Template and AI Prompt</title>
+    <link href="https://munderdiffl.in/blog/real-estate-agent-business-plan/" />
+    <id>https://munderdiffl.in/blog/real-estate-agent-business-plan/</id>
+    <published>2026-12-25T00:00:00.000Z</published>
+    <updated>2026-12-25T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>A one page real estate agent business plan for 2027 to copy, an AI prompt that fills it with your numbers, and the sum from income to weekly conversations.</summary>
+  </entry>
+  <entry>
+    <title>What Is Graphify? What It Does, Is It Safe, and When It Is Worth It</title>
+    <link href="https://munderdiffl.in/blog/what-is-graphify/" />
+    <id>https://munderdiffl.in/blog/what-is-graphify/</id>
+    <published>2026-12-25T00:00:00.000Z</published>
+    <updated>2026-12-25T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Graphify maps a codebase into a graph your coding agent can query. How to install it, what goes to a model, what it writes, and when to skip it.</summary>
+  </entry>
   <entry>
     <title>Agency Agents: what it is and which 6 roles to pick when you work alone</title>
     <link href="https://munderdiffl.in/blog/agency-agents/" />
@@ -462,29 +486,5 @@
     <published>2026-12-19T00:00:00.000Z</published>
     <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
     <summary>Connect OpenClaw to Claude Code through your office, send a policy review from chat, or choose Remote Control to continue a session you already have.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect OpenClaw (Clawdbot) to Codex</title>
-    <link href="https://munderdiffl.in/blog/connect-openclaw-to-codex/" />
-    <id>https://munderdiffl.in/blog/connect-openclaw-to-codex/</id>
-    <published>2026-12-19T00:00:00.000Z</published>
-    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect OpenClaw to a Codex agent on your computer. Set both approvals, check the MCP server and ask for a failing test you can reproduce locally.</summary>
-  </entry>
-  <entry>
-    <title>MCP Connectors: Where You Can Use MCP, What For, and How to Connect</title>
-    <link href="https://munderdiffl.in/blog/mcp-connectors/" />
-    <id>https://munderdiffl.in/blog/mcp-connectors/</id>
-    <published>2026-12-19T00:00:00.000Z</published>
-    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Compare MCP connectors in 12 apps. Find the server settings, check plan limits and copy commands for Claude Code, Codex and Antigravity.</summary>
-  </entry>
-  <entry>
-    <title>Agent Tools Today: Claude Quick Write, 18 Dec 2026</title>
-    <link href="https://munderdiffl.in/blog/agent-tools-today/" />
-    <id>https://munderdiffl.in/blog/agent-tools-today/</id>
-    <published>2026-12-18T00:00:00.000Z</published>
-    <updated>2026-12-18T00:00:00.000Z</updated><category term="News" />
-    <summary>Dictate a reply with Claude Quick Write, compare Mistral 5 Nano and Flash, and catch up on new agent skills and releases for 18 Dec 2026.</summary>
   </entry>
 </feed>

@@ -200,7 +200,7 @@
   SC.bumpercars = {
     dur: 8.6, still: 8.6,
     build(svg, api) {
-      const NAME = ["OpenHands", "Munder Difflin", "Codex", "Copilot", "Jules", "OpenComputer"];
+      const NAME = ["OpenHands", "Munder Difflin", "Codex", "Copilot", "Antigravity", "OpenComputer"];
       const SUIT = ["Open source", "Team of agents", "ChatGPT", "GitHub", "Gemini", "Slack"];
       const FILL = [SKY, YEL, SKY, SKY, SKY, LIL];
       const POS = [[175, 280], [400, 280], [625, 280], [175, 502], [400, 502], [625, 502]];
@@ -273,7 +273,7 @@
   SC.hero = {
     w: 960, h: 540, dur: 6, still: 6,
     build(svg) {
-      const NAME = ["OpenHands", "Munder Difflin", "Codex", "Copilot", "Jules", "OpenComputer"], FILL = [SKY, YEL, SKY, SKY, SKY, LIL];
+      const NAME = ["OpenHands", "Munder Difflin", "Codex", "Copilot", "Antigravity", "OpenComputer"], FILL = [SKY, YEL, SKY, SKY, SKY, LIL];
       const ul = el("path", { stroke: YEL, "stroke-width": 12, "stroke-linecap": "round", fill: "none" }, svg);
       const pill = el("g", {}, svg);
       el("rect", { x: 64, y: 102, width: 162, height: 40, rx: 20, fill: LIL, stroke: INK, "stroke-width": 2.5 }, pill);
@@ -281,7 +281,7 @@
       const t1 = txt(svg, 64, 224, "Devin", { "font-size": 72, "font-weight": 700 });
       const t2 = fit(txt(svg, 64, 300, "alternatives", { "font-size": 72, "font-weight": 700 }), 490);
       const l1 = txt(svg, 64, 384, "6 agents that take a task", { "font-size": 28, "font-weight": 500 });
-      const l2 = txt(svg, 64, 424, "Checked 21 Nov 2026", { "font-size": 22, "font-weight": 500, fill: MUTE });
+      const l2 = txt(svg, 64, 424, "Updated 25 Dec 2026", { "font-size": 22, "font-weight": 500, fill: MUTE });
       const rz = el("g", {}, svg);
       el("rect", { x: 568, y: 62, width: 212, height: 14, rx: 7, fill: SOFT, stroke: INK, "stroke-width": 2.5 }, rz);
       el("rect", { x: 552, y: 474, width: 228, height: 12, rx: 6, fill: SOFT, stroke: INK, "stroke-width": 2.5 }, rz);

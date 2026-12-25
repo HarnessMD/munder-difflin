@@ -93,7 +93,7 @@ Other edges the README names:
 
 On telemetry, the project's own words are "Zero telemetry" and "It uses the network for four calls, each one started by you or your agent."
 
-Our view: Context Mode puts into code the ideas in [Context Engineering for AI Agents: Budgeting the Window](/blog/context-engineering-for-ai-agents/). Since it installs an MCP server, [Claude Code MCP Servers: How to Add One, Scopes and .mcp.json](/blog/how-to-add-an-mcp-server-to-claude-code/) explains where that server lives. More explainers sit in the [Concepts hub](/blog/topics/concepts/).
+Our view: Context Mode puts into code the ideas in [Context Engineering for AI Agents: Budgeting the Window](/blog/context-engineering-for-ai-agents/). Since it installs an MCP server, [Claude Code MCP Servers: How to Add One, Scopes and .mcp.json](/blog/how-to-add-an-mcp-server-to-claude-code/) explains where that server lives. To cut how many files an agent reads in the first place, see [what Graphify is and when a code graph is worth it](/blog/what-is-graphify/). More explainers sit in the [Concepts hub](/blog/topics/concepts/).
 
 ## Sources
 
