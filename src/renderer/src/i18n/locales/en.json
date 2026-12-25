@@ -1557,6 +1557,8 @@
     "idle": "idle {{age}}",
     "tokensTitle": "cumulative tokens (input+output+cache)",
     "tokens": "tokens {{value}}",
+    "workTokensTitle": "work tokens against the cap (input+output+cache writes, no cache reads)",
+    "workTokens": "work tokens {{value}} / {{cap}}",
     "uncapped": "uncapped",
     "preserved": "Preserved worktrees ({{count}})",
     "preservedIntro": "Finished temps whose worktree held unintegrated work. Kept, never discarded automatically, and reclaimed once the work lands in its base branch.",

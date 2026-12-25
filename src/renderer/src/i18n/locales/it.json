@@ -1557,6 +1557,8 @@
     "idle": "inattivo da {{age}}",
     "tokensTitle": "token cumulativi (input+output+cache)",
     "tokens": "token {{value}}",
+    "workTokensTitle": "token di lavoro rispetto al limite (input+output+scritture della cache, senza letture della cache)",
+    "workTokens": "token di lavoro {{value}} / {{cap}}",
     "uncapped": "senza limite",
     "preserved": "Worktree conservati ({{count}})",
     "preservedIntro": "Agenti temporanei terminati il cui worktree conteneva lavoro non integrato. Conservati, mai scartati in automatico, e liberati quando il lavoro arriva nel branch base.",
