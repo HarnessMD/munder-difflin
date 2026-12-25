@@ -3225,11 +3225,11 @@
     "inline": {}
   },
   "what-is-kimi-k3-1-pro": {
-    "title": "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Oct 2026)",
+    "title": "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Dec 2026)",
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-kimi-k3-1-pro/hero.png",
-      "alt": "Title card on white. Kimi K3.1 Pro in large ink type with the line 1M context, weights by 4 Nov, three high jump bars, and Checked 29 Oct 2026",
+      "alt": "Title card on white. Kimi K3.1 Pro in large ink type with the line 1M context, open weights, three high jump bars, and Checked 25 Dec 2026",
       "prompt": "Still of the hero scene in assets/media/what-is-kimi-k3-1-pro/motion.js.",
       "status": "ready"
     },
@@ -6639,11 +6639,11 @@
   },
   "devin-alternatives": {
     "inline": {},
-    "title": "Devin Alternatives: 6 Picks for Autonomous Coding (Nov 2026)",
+    "title": "Devin Alternatives: 6 Picks for Autonomous Coding (Dec 2026)",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/devin-alternatives/hero.png",
-      "alt": "Title card on white. A pill reading Comparisons, the title Devin alternatives, the line 6 agents that take a task and a Checked 21 Nov 2026 line. A sky blue crane game claw drops a yellow card into a tray, then cards named OpenHands, Munder Difflin, Codex, Copilot, Jules and OpenComputer stack beside it.",
+      "alt": "Title card on white. A pill reading Comparisons, the title Devin alternatives, the line 6 agents that take a task and an Updated 25 Dec 2026 line. A sky blue crane game claw drops a yellow card into a tray, then cards named OpenHands, Munder Difflin, Codex, Copilot, Antigravity and OpenComputer stack beside it.",
       "prompt": "Title card: the hero scene in assets/media/devin-alternatives/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
@@ -9080,6 +9080,39 @@
       "file": "assets/media/agency-agents/hero.png",
       "alt": "Pixel art title card. A wall of small filing drawers under a sign that reads 284 roles, with six drawers open and lit green. A business owner sits at a desk with one green folder and a sign that reads pick 6, and a yellow plate reads Agency Agents.",
       "prompt": "Title card: the hero scene in assets/media/agency-agents/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "real-estate-agent-business-plan": {
+    "inline": {},
+    "title": "Real Estate Agent Business Plan for 2027: Template and AI Prompt",
+    "category": "use",
+    "hero": {
+      "file": "assets/media/real-estate-agent-business-plan/hero.png",
+      "alt": "Pixel art title card. An agent draws on a big clipboard where a dashed path links a house, four plan cards and a green SOLD sign. A wall calendar shows 2027, and a yellow plate reads Real estate business plan 2027.",
+      "prompt": "Title card: the hero scene in assets/media/real-estate-agent-business-plan/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-graphify": {
+    "inline": {},
+    "title": "What Is Graphify? What It Does, Is It Safe, and When It Is Worth It",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-graphify/hero.png",
+      "alt": "Pixel art title card. A pile of code files and folders sits beside a dark board of dots joined by lines. An engineer on a step stool traces one bright line from a dot labelled UserService to a dot labelled DatabasePool. A yellow plate reads What is Graphify?",
+      "prompt": "Title card: the hero scene in assets/media/what-is-graphify/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "kimi-k3-2-flash": {
+    "inline": {},
+    "title": "Kimi K3.2 Flash: price, what it costs a month, and how to get it",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/kimi-k3-2-flash/hero.png",
+      "alt": "Pixel art title card. A courier rides a blue scooter past city buildings, with a white box marked with a lightning bolt on the back, a blank price tag hanging from it and a big yellow lightning bolt streaming behind. A yellow plate reads Kimi K3.2 Flash.",
+      "prompt": "Title card: the hero scene in assets/media/kimi-k3-2-flash/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
   }

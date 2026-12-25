@@ -1,8 +1,9 @@
 ---
-title: "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Oct 2026)"
+title: "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Dec 2026)"
 seoTitle: "Kimi K3.1 Pro (2026): Price, Weights, Codex and Claude Code"
-description: "Kimi K3.1 Pro is Moonshot's 1M context coding model, weights due by 4 Nov. Price, Terminal-Bench score and setup in Kimi Code, Codex and Claude Code."
+description: "Kimi K3.1 Pro is Moonshot's 1M context coding model, now with open weights. Price, Terminal-Bench score and setup in Kimi Code, Codex and Claude Code."
 date: 2026-10-29
+updated: 2026-12-25
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -11,9 +12,9 @@ secondaryKeywords: ["what is kimi k3.1 pro", "kimi k3.1 pro price", "kimi k3.1 p
 tags: ["Concepts", "Open Source", "AI Agents", "Codex"]
 faq:
   - q: "Is Kimi K3.1 Pro open source?"
-    a: "Not yet. Kimi's launch post calls it its most capable 3T class open weight model and says the full weights will be released by 4 November 2026. Until then it is available on Kimi's apps, Kimi Work, Kimi Code, the Kimi API and OpenRouter. Checked 29 Oct 2026."
+    a: "It is open weights. The files are on Hugging Face under Moonshot's own Kimi K3.1-Pro License, read 25 Dec 2026. You may use, change and sell it, with extra terms for large companies: one that sells model access and earns over 20 million US dollars in any 12 months, affiliates included, needs a separate agreement with Moonshot before commercial use."
   - q: "How much does Kimi K3.1 Pro cost?"
-    a: "OpenRouter listed moonshotai/kimi-k3.1-pro at $2 per million input tokens, $10 per million output tokens and $0.20 per million cached input tokens on 29 Oct 2026. Kimi's own pricing page says its API is pay as you go with no subscription and no tiering by context length."
+    a: "Kimi's pricing page, read 25 Dec 2026, lists $2 per million input tokens, $10 per million output tokens and $0.20 per million cached input tokens, before tax, pay as you go. On OpenRouter the same day, one host, KT, charged less: $0.30 in and $8 out."
   - q: "Can I use Kimi K3.1 Pro in Codex?"
     a: "Yes. Kimi's Codex guide, read 29 Oct 2026, says Codex can use kimi-k3.1-pro directly through Kimi's Responses API, with no proxy. You add a kimi provider in ~/.codex/config.toml with base_url https://api.moonshot.ai/v1 and wire_api set to responses."
   - q: "What is the difference between Kimi K3.1 Pro and K3.1 Pro Highspeed?"
@@ -22,11 +23,11 @@ faq:
     a: "No. Kimi's quickstart says K3.1 Pro always has thinking mode on. You set reasoning_effort to low, high or max, and max is the default."
 ---
 
-Kimi K3.1 Pro is Moonshot AI's coding and agent model with a 1M token context window, available through Kimi's apps, Kimi Code and the Kimi API, with open weights promised by 4 November 2026. On Kimi's own Terminal-Bench 4.0 table it sits 0.7 points behind Claude Opus 5.5. Checked 29 Oct 2026.
+Kimi K3.1 Pro is Moonshot AI's coding and agent model with a 1M token context window, available through Kimi's apps, Kimi Code and the Kimi API, and as open weights on Hugging Face. On Kimi's own Terminal-Bench 4.0 table from October it sits 0.7 points behind Claude Opus 5.5. Price and weights checked 25 Dec 2026.
 
 Alibaba's Qwen team released its own 1M token flagship on 16 Nov 2026: see [Qwen4-Max](/blog/qwen4-max/) for its price and Claude Code setup.
 
-For a team of agents on your own work, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. For another open model released this week, see [Mistral Large 4](/blog/mistral-large-4/). This page sits in our [Concepts hub](/blog/topics/concepts/).
+For a team of agents on your own work, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. For another open model from the same month, see [Mistral Large 4](/blog/mistral-large-4/). This page sits in our [Concepts hub](/blog/topics/concepts/).
 
 <figure class="mg" data-scene="highjump"><img src="/blog/assets/media/what-is-kimi-k3-1-pro/highjump.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three high jump bars rise to 58.2, 65.7 and 66.4 on a scale titled Terminal-Bench 4.0, labelled GPT-6 Astra, Kimi K3.1 Pro and Claude Opus 5.5. A small ruler slides between the two highest bars and reads 0.7 points. Tapping a bar shows its source."><figcaption>Terminal-Bench 4.0 figures from Kimi's launch post: Claude Opus 5.5 66.4%, Kimi K3.1 Pro 65.7%, GPT-6 Astra 58.2%.</figcaption></figure>
 
@@ -46,15 +47,22 @@ On Kimi Code Bench 3.0 Long-horizon, an internal test, it scores 61.2% against K
 
 ## How much does it cost?
 
-On 29 Oct 2026, OpenRouter listed it at $2 per million input tokens, $10 per million output tokens and $0.20 per million cached input tokens, with a 1,048,576 token context. Kimi's [pricing page](https://platform.kimi.ai/docs/pricing/chat.md) says the API is pay as you go, "with no subscription plan", and the quickstart says there is "no tiering by context length".
+Kimi's [pricing page](https://platform.kimi.ai/docs/pricing/chat), read 25 Dec 2026, lists $2 per million input tokens, $10 per million output tokens and $0.20 per million cached input tokens, before tax, with a 1,048,576 token context. On [OpenRouter](https://openrouter.ai/moonshotai/kimi-k3.1-pro) the same day, one host, KT, charged less: $0.30 in, $8 out and $0.15 cached. Moonshot's own price there was the same as on its site. Prices there can change, so look before you budget. Kimi says its API is pay as you go, "with no subscription plan", and the quickstart says there is "no tiering by context length".
 
-Because thinking is always on, output tokens include reasoning. Setting `reasoning_effort` to low is the lever Kimi gives for cost and speed.
+Because thinking is always on, output tokens include reasoning. Setting `reasoning_effort` to low is the lever Kimi gives for cost and speed. Moonshot launched a cheaper model on 22 Dec 2026, and our [Kimi K3.2 Flash page](/blog/kimi-k3-2-flash/) covers its price and where you can use it.
 
-<figure class="mg" data-scene="route"><img src="/blog/assets/media/what-is-kimi-k3-1-pro/route.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a parcel tracking line draws three stops: Launched 23 Oct with a tick, API and apps today with a tick, and Weights by 4 Nov with an empty circle. A small parcel labelled Kimi K3.1 Pro moves along the line and waits at the last stop."><figcaption>Launch on 23 Oct 2026 and weights promised by 4 Nov 2026, from Kimi's launch post and OpenRouter's listing.</figcaption></figure>
+<figure class="mg" data-scene="route"><img src="/blog/assets/media/what-is-kimi-k3-1-pro/route.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a parcel tracking line draws three stops: Launched 23 Oct, API and apps, and Open weights. A small parcel labelled Kimi K3.1 Pro moves along the line, and each stop gets a tick as it arrives."><figcaption>Launched on 23 Oct 2026, and the open weights are out. OpenRouter's listing and Moonshot's Hugging Face page, read 25 Dec 2026.</figcaption></figure>
 
-## When are the weights out?
+## Are the weights out?
 
-By 4 November 2026, Kimi says: "Full model weights will be released by Nov 4, 2026." Until then you rent it. The post also says Kimi removed cyber related data from training for the open release, and that its offensive cyber skill "remains behind that of frontier proprietary models".
+Yes. They are on [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) in a repository created on 2 Nov 2026. The files come to about 1.56 TB, for a model with 2.8 trillion parameters and 104 billion active, so this is a job for a server cluster, not a laptop.
+
+The [licence](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE), read 25 Dec 2026, is Moonshot's own. It lets you use, change and sell the model if you keep the notice. Two extra terms apply when outside users get the model or its output, unless you use Moonshot's official products or certified partners:
+
+* **Selling model access:** a company that earns over 20 million US dollars in any 12 months, affiliates included, needs a separate agreement with Moonshot before commercial use.
+* **Very large products:** above 100 million monthly active users, or 20 million US dollars in monthly revenue, the product must show the name Kimi K3.1-Pro prominently on screen.
+
+The launch post also says Kimi removed cyber related data from training for the open release, and that its offensive cyber skill "remains behind that of frontier proprietary models".
 
 ## How do you use it for coding?
 
@@ -75,7 +83,7 @@ env_key = "KIMI_API_KEY"
 wire_api = "responses"
 ```
 
-3. **Claude Code.** Kimi's [Claude Code guide](https://platform.kimi.ai/docs/guide/claude-code-kimi.md) points Claude Code at its Anthropic compatible endpoint, `https://api.moonshot.ai/anthropic`, through `ANTHROPIC_BASE_URL` in `~/.claude/settings.json`. Its example sets the model to `kimi-k3[1m]`, and its test call uses `kimi-k3.1-pro`.
+3. **Claude Code.** Kimi's [Claude Code guide](https://platform.kimi.ai/docs/guide/claude-code-kimi.md) points Claude Code at its Anthropic compatible endpoint, `https://api.moonshot.ai/anthropic`, through `ANTHROPIC_BASE_URL` in `~/.claude/settings.json`. Read 25 Dec 2026, its example sets every model to `kimi-k3[1m]` and its test call uses `kimi-k3`, so the guide itself sets up K3, not K3.1 Pro. For K3.1 Pro, set `kimi-k3.1-pro` as the model instead: Kimi's [Messages API reference](https://platform.kimi.ai/docs/api/messages.md) lists it for this endpoint.
 
 Both guides need a key from the Kimi API Platform. Our [Codex CLI install guide](/blog/how-to-install-codex-cli/) covers Codex itself.
 
@@ -83,7 +91,7 @@ Both guides need a key from the Kimi API Platform. Our [Codex CLI install guide]
 
 ## Should you switch to it?
 
-Try it if you want a cheaper model close to Claude Opus 5.5 on terminal coding, and if open weights matter to you later. Wait for independent scores and the weights if you plan to self host. Amazon released another open weights model for coding and agents on 1 Dec 2026; [what Amazon Ergo is](/blog/what-is-amazon-ergo/) covers it, with Amazon's own scores next to Kimi K3.1 Pro.
+Try it if you want a cheaper model close to Claude Opus 5.5 on terminal coding, by Kimi's own figures, or if open weights matter to you. Read the licence and size your servers before you plan to self host. Amazon released another open weights model for coding and agents on 1 Dec 2026; [what Amazon Ergo is](/blog/what-is-amazon-ergo/) covers it, with Amazon's own scores next to Kimi K3.1 Pro.
 
 Munder Difflin runs a team of agents for research, writing, ops and coding on engines such as Claude Code, Codex and Gemini CLI, takes work in from Slack and webhooks, and connects tools through MCP servers, skills and plugins. The agents run on your computer, or in its Cloud Office, always on, with your computer off; a mobile app is coming soon. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) walks through setup, and [Mistral Large 4 vs Claude Opus 5.5](/blog/mistral-large-4-vs-claude-opus-5-5/) compares another open model with Opus.
 

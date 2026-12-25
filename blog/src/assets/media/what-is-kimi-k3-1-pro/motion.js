@@ -88,7 +88,7 @@
       el("rect", { x: 0, y: 0, width: 800, height: 600, fill: "#fff", "fill-opacity": 0 }, all);
       el("rect", { x: 10, y: 10, width: 780, height: 580, rx: 16, fill: "none", stroke: INK, "stroke-width": 2, "stroke-dasharray": "3 7", class: "mg-ring" }, all);
       const LY = 350, X = [140, 400, 660];
-      const STOPS = [["Launched 23 Oct", true], ["API and apps today", true], ["Weights by 4 Nov", false]];
+      const STOPS = [["Launched 23 Oct", true], ["API and apps", true], ["Open weights", true]];
       el("path", { d: `M${X[0]} ${LY} H${X[2]}`, stroke: SOFT, "stroke-width": 18, "stroke-linecap": "round" }, all);
       el("path", { d: `M${X[0]} ${LY} H${X[2]}`, stroke: INK, "stroke-width": 2, "stroke-dasharray": "2 12", "stroke-linecap": "round" }, all);
       const done = el("path", { d: "", stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, all);
@@ -118,7 +118,7 @@
           const k = ob(seg(t, arrive[i], arrive[i] + 0.4)), on = t >= arrive[i];
           if (s.tick) { s.c.setAttribute("fill", on ? MINT : "#fff"); s.mark.setAttribute("opacity", on ? 1 : 0); s.mark.setAttribute("transform", `translate(${X[i]} ${LY}) scale(${0.4 + 0.6 * cl(k, 0, 1.2)}) translate(${-X[i]} ${-LY})`); }
         });
-        const w = seg(t, 5.4, 6.0), pulse = 1 + 0.08 * Math.sin((t - 5.4) * 4) * (t > 6 ? 1 : w);
+        const w = 0, pulse = 1 + 0.08 * Math.sin((t - 5.4) * 4) * (t > 6 ? 1 : w);
         wait.setAttribute("opacity", w); wait.setAttribute("transform", `translate(${X[2]} ${LY}) scale(${pulse}) translate(${-X[2]} ${-LY})`);
       };
     },
@@ -175,8 +175,8 @@
       txt(svg, 130, 123, "Concepts", { "text-anchor": "middle", "font-size": 20, "font-weight": 700 });
       txt(svg, 64, 240, "Kimi K3.1 Pro", { "font-size": 80, "font-weight": 700 });
       el("path", { d: "M66 268 H500", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 330, "1M context, weights by 4 Nov", { "font-size": 28, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 466, "Checked 29 Oct 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 330, "1M context, open weights", { "font-size": 28, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 466, "Checked 25 Dec 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
       const BASE = 470, Y = (v) => BASE - (v - 50) * 16;
       el("rect", { x: 606, y: BASE, width: 328, height: 12, rx: 6, fill: SOFT }, svg);
       [[58.2, SKY, 660], [65.7, YEL, 770], [66.4, LIL, 880]].forEach(([v, col, cx]) => standard(svg, cx, BASE, Y(70) - 6, 38, col, 3.5).set(Y(v)));
