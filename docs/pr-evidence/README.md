@@ -6,6 +6,8 @@ Before/after screenshots for pull request evidence, served to the PR body via
 
 - `before-en.png` — the UI in English before the change.
 - `after-zh.png` — the same screen with 简体中文 selected in Settings → General.
+- `wsl-picker-before.png` — the Windows folder dialog on main: only "This PC", no way into a WSL2 distro.
+- `wsl-picker-after.png` — Add-Agent with the WSL button, and an agent running in a project under the wsl.localhost share.
 - `before-task-id.png` / `after-task-id.png` — the Tasks kanban DOING column
   without and with the task id on each card (#352). Rendered off the real
   `TaskCard` component with the real design tokens and bundled fonts, at one

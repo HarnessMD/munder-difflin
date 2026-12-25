@@ -1584,6 +1584,10 @@ export class HiveManager {
        *  MemPalace dir, which `mempalace` mutates). Absolute paths; ignored
        *  for providers without a sandbox. */
       extraWritableDirs?: string[];
+      /** Skip the per-session `--settings` (hooks, status line, MCP bundle, sandbox).
+       *  Set for Windows → WSL2 spawns: HIVE_SOCK is a host named pipe and the hook
+       *  shim runs on host node, neither reachable from inside the distro. */
+      noHooks?: boolean;
       /** 0.5.5 perf, item 6: how this Claude agent's hooks reach the HookServer,
        *  decided by the caller (hookTransport.ts chooseHookTransport). Undefined
        *  means nobody decided, so the command hooks are written as before. */
@@ -1919,7 +1923,7 @@ export class HiveManager {
     // user's repo) so the agent reports activity and drains its inbox on Stop.
     const sock = this.sockPath();
     const shim = this.shimPath();
-    if (sock && shim) {
+    if (sock && shim && !opts.noHooks) {
       env.HIVE_SOCK = sock;
       // Claude Code routes an http hook through HTTP_PROXY / HTTPS_PROXY like any
       // other request, token header included. Loopback always bypasses the proxy;

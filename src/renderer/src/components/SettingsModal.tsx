@@ -166,6 +166,7 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
     setKeepAwake(next);
     stage({ strongKeepalive: next } as Partial<HarnessConfig>);
   };
+  const [wslDistro, setWslDistro] = useState<string>(cfgX.wslDistro ?? '');
   // Skip the launch picker (#605, issue #595): default OFF, on the same draft,
   // so it takes effect on Save.
   const openLastHiveSaved = cfgX.openLastHiveOnLaunch === true;
@@ -663,6 +664,24 @@ export function SettingsModal({ config, onClose, initialSection }: SettingsModal
                               {keepAwake ? t('common.on') : t('common.off')}
                             </PixelButton>
                           </div>
+                          {window.cth.platform === 'win32' && (
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                                <span style={{ fontSize: 13, lineHeight: '20px', color: 'var(--cth-ink-900)' }}>{t('settings.general.wslDistro')}</span>
+                                <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--cth-ink-500)' }}>
+                                  {t('settings.general.wslDistroDesc')}
+                                </span>
+                              </div>
+                              <input
+                                type="text" value={wslDistro} placeholder="Ubuntu"
+                                onChange={(e) => {
+                                  setWslDistro(e.target.value);
+                                  stage({ wslDistro: e.target.value.trim() || undefined } as Partial<HarnessConfig>);
+                                }}
+                                style={{ ...slackInputStyle, width: 160 }}
+                              />
+                            </div>
+                          )}
                           <label style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                             Sleep agents after inactivity (minutes)
                             <input aria-label="Agent sleep timeout in minutes" type="number" min={1} step={1} value={idleMinutes}
