@@ -9115,5 +9115,16 @@
       "prompt": "Title card: the hero scene in assets/media/kimi-k3-2-flash/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "what-is-dsh-go": {
+    "inline": {},
+    "title": "What Is DSH Go? What Runs on Your Phone, and Is It Safe",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-dsh-go/hero.png",
+      "alt": "Pixel art title card. A giant phone stands on an office floor like a doll's house, with two floors of tiny desks inside. Two small agents work upstairs. Downstairs a third agent waves at a person beside the phone who points a finger at the screen. A yellow plate reads What is DSH Go?",
+      "prompt": "Title card: the hero scene in assets/media/what-is-dsh-go/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

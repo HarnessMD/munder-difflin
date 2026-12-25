@@ -28,7 +28,7 @@ Our view: Claude Code is the first DeepSeek Harness alternative to try if you wa
 
 ## What is DeepSeek Harness?
 
-DeepSeek Harness (`dsh`) is an open source agent harness from DeepSeek, MIT licensed, built on what its [README](https://github.com/deepseek-ai/deepseek-harness), read 2 Nov 2026, calls an "everything-is-a-plugin" architecture. You start it with `npx @deepseek-ai/dsh web`, which serves a local Web UI.
+DeepSeek Harness (`dsh`) is an open source agent harness from DeepSeek, MIT licensed, built on what its [README](https://github.com/deepseek-ai/deepseek-harness), read 2 Nov 2026, calls an "everything-is-a-plugin" architecture. You start it with `npx @deepseek-ai/dsh web`, which serves a local Web UI. To use it from a phone, see [what DSH Go is and what it sends](/blog/what-is-dsh-go/).
 
 The README says: "DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**" READMEs rarely shout, so take that one at its word. The [safety notice](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) adds: "It has not undergone a security audit and must not be treated as secure or production-ready." The newest release, dsh-v0.2.1-rc.5 of 30 Oct 2026, is a prerelease.
 

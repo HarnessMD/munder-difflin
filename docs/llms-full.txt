@@ -1166,11 +1166,12 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-590 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+591 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### concepts
 
 - [Kimi K3.2 Flash: price, what it costs a month, and how to get it](https://munderdiffl.in/blog/kimi-k3-2-flash/) (25 Dec 2026): Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens, but its API isn't open yet. A sample month beside Claude, DeepSeek and Gemini.
+- [What Is DSH Go? What Runs on Your Phone, and Is It Safe](https://munderdiffl.in/blog/what-is-dsh-go/) (25 Dec 2026): DSH Go puts DeepSeek Harness, Claude Code and Codex in one phone and desktop app. What runs where, how to install it, what it sends, and what to switch off.
 - [What Is Graphify? What It Does, Is It Safe, and When It Is Worth It](https://munderdiffl.in/blog/what-is-graphify/) (25 Dec 2026): Graphify maps a codebase into a graph your coding agent can query. How to install it, what goes to a model, what it writes, and when to skip it.
 - [AI Agent Swarms for Work Without Tests: Who Checks the Result?](https://munderdiffl.in/blog/ai-agent-swarms-without-tests/) (22 Dec 2026): How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.
 - [Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5](https://munderdiffl.in/blog/best-claude-model-for-agents/) (22 Dec 2026): The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic's advice, speed and price. Checked 22 Dec 2026.
