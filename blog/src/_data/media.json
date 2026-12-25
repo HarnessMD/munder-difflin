@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: Claude Quick Write, 18 Dec 2026",
+    "title": "Agent Tools Today: Kimi K3.2 Flash, 25 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 18 Dec 2026. A white card lists Quick Write, Mistral 5 and Claude Conjectures beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 25 Dec 2026. A white card lists Kimi K3.2 Flash, GLM-5.4 and Neutrino-2 beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -3169,7 +3169,7 @@
     "inline": {}
   },
   "codex-vs-chatgpt": {
-    "title": "Codex vs ChatGPT: What Is the Difference? (Oct 2026)",
+    "title": "Codex vs ChatGPT: What Is the Difference? (Dec 2026)",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/codex-vs-chatgpt/hero.png",
@@ -5259,7 +5259,7 @@
     "category": "comparisons",
     "hero": {
       "file": "assets/media/codex-vs-claude-code-usage-limits/hero.png",
-      "alt": "Title card on white. The words Codex vs Claude Code usage limits in large ink type with the kicker Comparisons, the line Checked 10 Oct 2026 and a yellow tape measure pulled out with no numbers on it.",
+      "alt": "Title card on white. The words Codex vs Claude Code usage limits in large ink type with the kicker Comparisons, the line Checked 25 Dec 2026 and a yellow tape measure pulled out with no numbers on it.",
       "prompt": "Still of the hero scene in assets/media/codex-vs-claude-code-usage-limits/motion.js.",
       "status": "ready"
     },
@@ -9124,6 +9124,39 @@
       "file": "assets/media/what-is-dsh-go/hero.png",
       "alt": "Pixel art title card. A giant phone stands on an office floor like a doll's house, with two floors of tiny desks inside. Two small agents work upstairs. Downstairs a third agent waves at a person beside the phone who points a finger at the screen. A yellow plate reads What is DSH Go?",
       "prompt": "Title card: the hero scene in assets/media/what-is-dsh-go/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "google-jules-shutdown": {
+    "inline": {},
+    "title": "Google Jules Shuts Down 31 Dec: Export Your Data and Where to Move",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/google-jules-shutdown/hero.png",
+      "alt": "Pixel art title card. Under a half closed shutter, the owner of a small office unit moves a box of files labelled jules-export. A yellow calendar on the wall shows 31, and a yellow plate reads Google Jules closes 31 Dec.",
+      "prompt": "Title card: the hero scene in assets/media/google-jules-shutdown/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-artifacts-desktop-app": {
+    "inline": {},
+    "title": "Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-artifacts-desktop-app/hero.png",
+      "alt": "Pixel art title card. A small app window with eyes has stepped out of a computer screen, leaving a dashed outline behind. It reaches for a ring of three giant keys, green, blue and yellow, that a person holds out over a reception desk. A yellow plate reads Claude artifacts as desktop apps.",
+      "prompt": "Title card: the hero scene in assets/media/claude-artifacts-desktop-app/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "can-claude-edit-videos": {
+    "inline": {},
+    "title": "Can Claude Edit Videos? What It Does Alone, What Needs a Connector, and What It Costs",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/can-claude-edit-videos/hero.png",
+      "alt": "Pixel art title card. A long filmstrip of a presenter runs right across an office floor. A small agent in a tall director's chair calls through a megaphone, and two people hold a giant pair of scissors open over the film. A yellow plate reads Can Claude edit videos?",
+      "prompt": "Title card: the hero scene in assets/media/can-claude-edit-videos/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
   }

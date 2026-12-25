@@ -1,7 +1,8 @@
 ---
 title: "What Is OpenAI Skydive? ChatGPT's Fast Computer Use, Explained"
-description: "OpenAI Skydive drives your Mac by voice or text in the ChatGPT desktop app. Who gets it, hours per plan, speed claims and limits, checked 15 Dec 2026."
+description: "OpenAI Skydive drives your Mac or Windows PC by voice or text in the ChatGPT desktop app. Who gets it, hours per plan and limits, checked 25 Dec 2026."
 date: 2026-12-15
+updated: 2026-12-25
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -10,18 +11,18 @@ secondaryKeywords: ["what is openai skydive", "chatgpt skydive", "skydive chatgp
 tags: ["Concepts", "AI Agents", "OpenAI"]
 faq:
   - q: "Who can use OpenAI Skydive?"
-    a: "Pro users outside the European Economic Area, the United Kingdom and Switzerland, and Business Premium users everywhere, in the ChatGPT desktop app for macOS. That is OpenAI's list on 14 Dec 2026. OpenAI says it is working on the excluded regions and on Windows, without a date."
+    a: "Pro users outside the European Economic Area, the United Kingdom and Switzerland, and Business Premium users wherever ChatGPT is available. It runs in the ChatGPT desktop app on macOS 26 or later and, since 18 Dec 2026, on Windows 10 version 2004 or later. Eligible Plus and Business Standard users can try it until 2 Jan 2027. Checked 25 Dec 2026."
   - q: "Does Skydive cost extra?"
-    a: "No separate price is listed. OpenAI says Skydive draws from your existing ChatGPT and Codex usage limits while it acts or listens. Spending the whole allowance on it gives about 5 hours a week on Pro 100 and 25 hours on Pro 500 at Default speed."
+    a: "Not while you have plan allowance left: Skydive draws from your existing ChatGPT and Codex usage limits while it acts or listens. After that it can use credits, at 50 per minute on Default speed, per OpenAI's help page on 25 Dec 2026. Spending the whole allowance on it gives about 5 hours a week on Pro 100 and 25 hours on Pro 500 at Default speed."
   - q: "Does Skydive record my screen?"
     a: "OpenAI says it does not save images or video of your screen, or audio from your microphone, for any reason. It may keep a transcript, a text summary of what was on screen and a record of actions if its safety checks flag a concern."
   - q: "How do I stop Skydive?"
-    a: "Click the on screen stop button, press Escape twice, or use the same keyboard shortcut that starts a session. Moving your own mouse also takes control, because OpenAI says Skydive always puts your input ahead of its own."
+    a: "Select Stop, or press Escape twice within one second. On Windows, press it outside the Skydive text box. Moving your mouse or typing can pause Skydive, but OpenAI's help page says some actions may continue, so use Stop when it matters."
   - q: "Is Skydive the same as Codex computer use?"
     a: "No. OpenAI compares Skydive with the existing ChatGPT computer use feature and says Skydive watches a live video feed of the desktop instead of taking a screenshot after each step. Our Codex computer use guide covers the older feature."
 ---
 
-OpenAI Skydive is a mode in the ChatGPT desktop app for Mac that operates your computer while you watch: you speak or type, and it clicks and types across your apps in real time. OpenAI launched it on 14 Dec 2026 for Pro and Business Premium users. Verdict: good for screen work you watch. Checked 15 Dec 2026.
+OpenAI Skydive is a mode in the ChatGPT desktop app for Mac and Windows that operates your computer while you watch: you speak or type, and it clicks in real time. It launched on 14 Dec 2026 for Pro and Business Premium, with Windows added on 18 Dec. Verdict: good for screen work you watch. Checked 25 Dec 2026.
 
 Our [Concepts hub](/blog/topics/concepts/) explains the ideas behind agents like this. For work that should run without you at the screen, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Start with [your first hour with Munder Difflin](/blog/your-first-hour-with-munder-difflin/).
 
@@ -34,7 +35,7 @@ Two details set it apart from earlier computer use:
 * **It talks back on screen.** Skydive can draw an overlay with text, simple drawings and annotations, such as circling the button you should click next.
 * **It starts early.** OpenAI says it often begins the first step while you are still describing the rest of the request.
 
-To open it the first time, click the new icon in the bottom left corner of the ChatGPT desktop app, to the right of your profile. After that, the Skydive icon in your Dock or a keyboard shortcut starts a session.
+To open it the first time, select **Skydive** next to your profile at the bottom of the ChatGPT desktop app's sidebar. On Windows, OpenAI says you might not see the button until the rollout reaches your account. After that, a keyboard shortcut or, on a Mac, the icon in your Dock starts a session.
 
 <figure class="mg" data-scene="words"><img src="/blog/assets/media/what-is-openai-skydive/words.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a sky speech bubble types the words turns words into actions. Each word drops out of the bubble and becomes a small yellow pointer that flies to one of three app windows on a lilac desktop, clicking a button, typing in a field and opening a menu. The last pointer draws a blue ring around the next button, labelled overlay. Tap the bubble to send it again."><figcaption>You say it, Skydive clicks it, and it can circle what comes next. Illustration, not OpenAI's app.</figcaption></figure>
 
@@ -50,9 +51,11 @@ The speed comes from a rebuild. Older computer use ran a loop: take a screenshot
 
 ## Who can get Skydive, and how many hours do you get?
 
-**Pro users outside the EEA, the UK and Switzerland, and Business Premium users everywhere, on a Mac**. OpenAI says it is working to bring it to the excluded regions and to Windows. Update the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) to the latest version to try it.
+**Pro users outside the EEA, the UK and Switzerland, and Business Premium users wherever ChatGPT is available**. OpenAI's [Skydive docs](https://learn.chatgpt.com/docs/features/skydive), read 25 Dec 2026, ask for macOS 26 or later, or Windows 10 version 2004 (build 19041) or later, Windows 11 included. Update the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) to the latest version to try it.
 
-Skydive has no separate price on the launch page. It draws on your existing ChatGPT and Codex usage limits while it acts or listens. OpenAI's own estimate of weekly time if you spend the whole allowance on Skydive:
+**On Plus or a Business Standard seat?** OpenAI is rolling out a holiday trial to eligible users: up to 60 minutes a week at Default speed. For Plus, the EEA, the UK and Switzerland are left out. Its [help page](https://help.openai.com/en/articles/20001745) says access ends on 2 Jan 2027 at 10 a.m. Pacific time unless you upgrade.
+
+Skydive has no separate price on the launch page. It draws on your existing ChatGPT and Codex usage limits while it acts or listens, and background listening counts even when you say nothing. If the allowance runs out and you have credits, OpenAI's help page says your task can keep running on them, at 50 credits a minute on Default speed. OpenAI's own estimate of weekly time if you spend the whole allowance on Skydive:
 
 | Plan | Weekly Skydive time (OpenAI, 14 Dec 2026) |
 | --- | --- |
@@ -66,24 +69,24 @@ Everyone with access gets Default speed. Only Pro 500 gets Fastest, which OpenAI
 
 <figure class="mg" data-scene="hours"><img src="/blog/assets/media/what-is-openai-skydive/hours.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, five water glasses on a yellow shelf fill to different levels, labelled Pro 100 with 5 hours, Pro 200 with 10 hours, Pro 500 Default with 25 hours, Pro 500 Fastest with 2.7 hours and Business Premium with 5 hours. The Pro 500 Fastest glass fills in a blink but stays low. A sign reads hours a week, from your usage limits. Tap a glass to pour it again."><figcaption>OpenAI's weekly estimates if you spend your whole allowance on Skydive.</figcaption></figure>
 
-## Is Skydive safe to let loose on your Mac?
+## Is Skydive safe to let loose on your computer?
 
-**It is built for you to watch, and you can take over by moving your mouse**. OpenAI says Skydive always puts your input ahead of its own. It also pauses for a few seconds and asks for review before certain actions, such as sending a message or permanently deleting files. To stop it, click the on screen stop button, press Escape twice, or press the start shortcut again.
+**It is built for you to watch, and Stop is the control to learn first**. Moving your mouse or typing can pause it, but OpenAI's help page says some actions may continue, and Skydive may take the pointer back once your mouse is still. It also pauses for a few seconds and asks for review before certain actions, such as sending a message or permanently deleting files. To end a task, select **Stop** or press Escape twice within one second.
 
 On privacy, OpenAI says it does not save screen images, video or microphone audio from Skydive. If a safety check flags a concern, it may keep a transcript, a text summary of the screen and a record of actions. Details are in the Skydive appendix of the [GPT-6.1 Terra system card](https://deploymentsafety.openai.com/gpt-6-1-terra/skydive). Our [GPT-6.1 Terra guide](/blog/gpt-6-1-terra/) covers the model.
 
 One limit OpenAI names: Skydive still waits for slow pages and apps, like you do. Fast agent, same spinning wheel.
 
-<figure class="mg" data-scene="takeover"><img src="/blog/assets/media/what-is-openai-skydive/takeover.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a yellow agent pointer glides to a button reading send in an app window. It stops while a card reads asks for review, sending a message, and a timer ring fills. Then a blue pointer labelled your mouse slides in and the yellow pointer steps aside. Two keycaps reading Escape press down in turn and a stop chip lights. Tap the keycaps to press them again."><figcaption>It pauses before risky steps, and your mouse always wins. Illustration, not OpenAI's app.</figcaption></figure>
+<figure class="mg" data-scene="takeover"><img src="/blog/assets/media/what-is-openai-skydive/takeover.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a yellow agent pointer glides to a button reading send in an app window. It stops while a card reads asks for review, sending a message, and a timer ring fills. Then a blue pointer labelled your mouse slides in and the yellow pointer steps aside. Two keycaps reading Escape press down in turn and a stop chip lights. Tap the keycaps to press them again."><figcaption>It asks before some risky steps, moving your mouse can pause it, and Stop ends the task. Illustration, not OpenAI's app.</figcaption></figure>
 
 ## Skydive or agents that work without you?
 
-**Skydive is for work you want to watch on one screen; a team of agents is for work you hand off and check later**. It shares one Mac with you and drives your cursor.
+**Skydive is for work you want to watch on one screen; a team of agents is for work you hand off and check later**. Skydive works on the computer you are sitting at.
 
-* **Pick Skydive** to learn new software, edit with someone driving, or finish quick screen chores on a Mac.
+* **Pick Skydive** to learn new software, edit with someone driving, or finish quick screen chores.
 * **Pick [Munder Difflin](https://harnessmd.com/download)** for a team of agents on research, writing, analysis, ops and code, running on your own computer with engines such as Claude Code, Codex and Gemini CLI. Its Cloud Office keeps agents working in the cloud with your computer off.
 * **Pick [ChatGPT dots](/blog/what-is-chatgpt-dots/)** for an always on OpenAI agent with its own cloud computer.
 
-For the older feature Skydive is measured against, see our [Codex computer use guide](/blog/codex-computer-use/). No Mac, or no Pro plan? Compare the [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
+For the older feature Skydive is measured against, see our [Codex computer use guide](/blog/codex-computer-use/). On Linux, or no Pro plan? Compare the [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-openai-skydive/motion.css"><script defer src="/blog/assets/media/what-is-openai-skydive/motion.js"></script>

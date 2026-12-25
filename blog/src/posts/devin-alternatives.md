@@ -62,7 +62,7 @@ GitHub Copilot takes work from a chat or an issue and runs it in a cloud sandbox
 
 Antigravity Remote Agents work on a task in Google's cloud, not on your computer. [Google's docs](https://antigravity.google/docs/remote-agents/), read 25 Dec 2026, say they keep working when you close the browser or put your laptop to sleep. You attach a GitHub repository, then review and commit the changes. Personal Google accounts have them on every plan: Free, AI Plus, AI Pro and AI Ultra. On a personal account, scheduled cloud automations need AI Pro or AI Ultra. By default the agent runs commands in that cloud environment without asking you first.
 
-Google's earlier coding agent, Jules, closes on 31 Dec 2026. If you used it, see [Google's export steps](https://jules.google/docs/changelog/2026-10-29/) first.
+Google's earlier coding agent, Jules, closes on 31 Dec 2026. If you used it, see [how to export your Google Jules data](/blog/google-jules-shutdown/) first.
 
 ## 6. OpenComputer: new, and built as a Devin alternative
 
