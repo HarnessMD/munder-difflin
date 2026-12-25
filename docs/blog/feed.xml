@@ -4,9 +4,33 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-25T00:00:00.000Z</updated>
+  <updated>2026-12-26T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Can Claude Edit Videos? What It Does Alone, What Needs a Connector, and What It Costs</title>
+    <link href="https://munderdiffl.in/blog/can-claude-edit-videos/" />
+    <id>https://munderdiffl.in/blog/can-claude-edit-videos/</id>
+    <published>2026-12-26T00:00:00.000Z</published>
+    <updated>2026-12-26T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Can Claude edit videos for marketing? Which plan Claude Motion, Descript and OpusClip need, what each uses up, and a prompt to paste. Checked 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?</title>
+    <link href="https://munderdiffl.in/blog/claude-artifacts-desktop-app/" />
+    <id>https://munderdiffl.in/blog/claude-artifacts-desktop-app/</id>
+    <published>2026-12-26T00:00:00.000Z</published>
+    <updated>2026-12-26T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What an installed Claude artifacts app can do: how it stays in sync, what counts toward your limits, and which permission to allow. Checked 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <title>Google Jules Shuts Down 31 Dec: Export Your Data and Where to Move</title>
+    <link href="https://munderdiffl.in/blog/google-jules-shutdown/" />
+    <id>https://munderdiffl.in/blog/google-jules-shutdown/</id>
+    <published>2026-12-26T00:00:00.000Z</published>
+    <updated>2026-12-26T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Google Jules shuts down on 31 Dec 2026. What stays in GitHub, how to export your Jules data in six steps, what to delete after, and five places to move.</summary>
+  </entry>
   <entry>
     <title>Kimi K3.2 Flash: price, what it costs a month, and how to get it</title>
     <link href="https://munderdiffl.in/blog/kimi-k3-2-flash/" />
@@ -462,29 +486,5 @@
     <published>2026-12-19T00:00:00.000Z</published>
     <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
     <summary>Ask Meta Muse to send a writing task to an Antigravity agent. Set up agy, check the office permissions and see where the draft comes back.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Meta Muse to Claude Code</title>
-    <link href="https://munderdiffl.in/blog/connect-meta-muse-to-claude-code/" />
-    <id>https://munderdiffl.in/blog/connect-meta-muse-to-claude-code/</id>
-    <published>2026-12-19T00:00:00.000Z</published>
-    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Ask Meta Muse for a custom connector to reach a Claude Code agent on your computer. See when to use Remote Control for an open session instead.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Meta Muse to Codex</title>
-    <link href="https://munderdiffl.in/blog/connect-meta-muse-to-codex/" />
-    <id>https://munderdiffl.in/blog/connect-meta-muse-to-codex/</id>
-    <published>2026-12-19T00:00:00.000Z</published>
-    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Give a Codex agent a spreadsheet check from Meta Muse. See where to sign in, how to approve the task and what to do if Muse can’t use the MCP address.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect OpenClaw (Clawdbot) to Antigravity</title>
-    <link href="https://munderdiffl.in/blog/connect-openclaw-to-antigravity/" />
-    <id>https://munderdiffl.in/blog/connect-openclaw-to-antigravity/</id>
-    <published>2026-12-19T00:00:00.000Z</published>
-    <updated>2026-12-19T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect OpenClaw to Google Antigravity through MCP, check event registrations on your computer and learn when to run Antigravity inside OpenClaw instead.</summary>
   </entry>
 </feed>

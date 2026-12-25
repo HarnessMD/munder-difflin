@@ -205,7 +205,7 @@
       txt(svg, 62, 184, "Codex vs Claude Code", { "font-size": 72, "font-weight": 700 });
       txt(svg, 62, 268, "usage limits", { "font-size": 72, "font-weight": 700 });
       el("path", { d: "M66 294 H476", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 350, "Checked 10 Oct 2026", { "font-size": 25, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 350, "Checked 25 Dec 2026", { "font-size": 25, "font-weight": 500, fill: MUTE });
       /* a tape measure pulled out, with no numbers on it */
       el("rect", { x: 78, y: 430, width: 700, height: 34, fill: "#fff", stroke: INK, "stroke-width": 3 }, svg);
       for (let i = 0; i < 44; i++) { const x = 96 + i * 14.5; el("path", { d: `M${x} 430 v${i % 4 === 0 ? 20 : 11}`, stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, svg); }
