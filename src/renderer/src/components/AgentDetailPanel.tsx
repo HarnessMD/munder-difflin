@@ -17,6 +17,7 @@ import { ToolWaterfall } from './ToolWaterfall';
 import { AgentControlStrip } from './AgentControlStrip';
 import { EditAgentModal } from './EditAgentModal';
 import { GitTab } from './GitTab';
+import { ChatView } from './ChatView';
 import { Icon } from './Icon';
 import { AgentNameEditor } from './AgentNameEditor';
 import { useStore, type Agent } from '@/store/store';
@@ -284,6 +285,10 @@ export function AgentDetailPanel({ agent }: AgentDetailPanelProps) {
           <ErrorBoundary key={agent.id} where={t('where.history')} recover="remount" button={pixelAction}>
             <HistoryView agentId={agent.id} />
           </ErrorBoundary>
+        )}
+
+        {sidebarTab === 'chat' && (
+          <ChatView agent={agent} />
         )}
 
         {sidebarTab === 'git' && (
