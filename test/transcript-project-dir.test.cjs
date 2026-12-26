@@ -12,6 +12,7 @@ const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
 const { projectDir } = loadTs('src/main/transcript.ts');
+delete process.env.CLAUDE_CONFIG_DIR; // a developer's own config dir must not redirect this test
 
 /** Give projectDir() a throwaway home so no case touches the real ~/.claude.
  *  os.homedir() reads HOME on POSIX and USERPROFILE on Windows. */
