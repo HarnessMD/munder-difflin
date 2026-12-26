@@ -39,6 +39,8 @@ import {
 import { normalizeLine } from './historyNormalize';
 import { readLinesBackward, readLinesForward, type LineRef, type TailLimits } from './historyTail';
 import { projectDir } from './transcript';
+import { claudeConfigDir } from '../shared/claudeConfigDir';
+import { claudeEnvForAgent } from '../core/boundAccounts';
 
 export interface HistoryAgentFacts {
   provider?: string;
@@ -94,8 +96,8 @@ const NEWEST_GUESS_MS = 3_000;
  */
 export function claudeProjectRoots(env: NodeJS.ProcessEnv = process.env): string[] {
   const roots = [path.join(os.homedir(), '.claude', 'projects')];
-  const cfg = env.CLAUDE_CONFIG_DIR?.trim();
-  if (cfg) roots.push(path.join(cfg, 'projects'));
+  // The same untrimmed value projectDir() uses, or a transcript it finds is refused here.
+  if (env.CLAUDE_CONFIG_DIR) roots.push(path.join(claudeConfigDir(env), 'projects'));
   return roots;
 }
 
@@ -188,11 +190,12 @@ export class HistoryService {
   private locate(agentId: string, provider: HistoryProvider, sid: string, hookPath: string, cwd: string): { file: string; guess?: boolean } | null {
     const hookOk = hookPath.endsWith('.jsonl') && isFile(hookPath);
     if (provider === 'claude') {
-      const roots = claudeProjectRoots();
+      const env = claudeEnvForAgent(agentId);
+      const roots = claudeProjectRoots(env);
       const hook = hookOk ? realInside(roots, hookPath) : null;
       if (hook) return { file: hook };
       if (sid && cwd && path.isAbsolute(cwd)) {
-        const p = path.join(projectDir(cwd), `${sid}.jsonl`);
+        const p = path.join(projectDir(cwd, env), `${sid}.jsonl`);
         const real = isFile(p) ? realInside(roots, p) : null;
         if (real) return { file: real };
       }
