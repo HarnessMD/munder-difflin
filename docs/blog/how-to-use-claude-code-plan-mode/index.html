@@ -402,7 +402,7 @@
         <section class="sec" aria-labelledby="does-plan-mode-work-with-munder-difflin">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="does-plan-mode-work-with-munder-difflin" tabindex="-1">Does plan mode work with Munder Difflin? <a class="anchor" href="#does-plan-mode-work-with-munder-difflin" aria-hidden="true">#</a></h2>
-<p>Yes, once you stop Munder Difflin from skipping permissions for that agent. In the app source on main, read 27 Oct 2026, Auto Mode is on by default (<code>autoMode: true</code> in <code>src/main/config.ts</code>), and with it on, Claude Code agents launch with <code>--permission-mode bypassPermissions</code> (<code>src/shared/agentProvider.ts</code>). Each agent is an interactive <code>claude</code> in its own terminal, which is exactly the case where Claude Code doesn’t enforce plan mode’s blocks.</p>
+<p>Yes, once you stop Munder Difflin from skipping permissions for that agent. In the app source on main, read 27 Oct 2026, Auto Mode is on by default (<code>autoMode: true</code> in <code>src/main/config.ts</code>), and with it on, Claude Code agents launch with <code>--permission-mode bypassPermissions</code> (<code>src/shared/agentProvider.ts</code>). Each agent is an interactive <code>claude</code> in its own terminal, which is exactly the case where Claude Code doesn’t enforce plan mode’s blocks. For what bypass mode turns off and what stays on, see <a href="/blog/is-claude-dangerously-skip-permissions-safe/">is Claude’s dangerously skip permissions flag safe?</a></p>
 <p>Two ways around it. In the Add Agent dialog the command field is editable, so replace the prefilled flag with <code>--permission-mode plan</code> for the agents you want planning first. Or switch Auto Mode off in Settings, add a new agent, and cycle into plan mode with Shift+Tab in its terminal. Approval happens in Claude Code’s own prompt, inside the agent’s terminal. For running several sessions at once, see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>.</p>
 
         </section>
@@ -433,19 +433,19 @@
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-3d-builds/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
+    <h3><a href="/blog/claude-3d-builds/">Claude 3D Builds: which plans, what it exports, and what it can&#39;t do</a></h3>
+    <p>Claude 3D Builds designs parts you can print. Which plans have it, STL, 3MF and STEP exports, a prompt to copy, and what to check before you sell one.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-artifacts-desktop-app/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
     <h3><a href="/blog/claude-artifacts-desktop-app/">Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?</a></h3>
     <p>What an installed Claude artifacts app can do: how it stays in sync, what counts toward your limits, and which permission to allow. Checked 25 Dec 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-jules-shutdown/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
-    <h3><a href="/blog/google-jules-shutdown/">Google Jules Shuts Down 31 Dec: Export Your Data and Where to Move</a></h3>
-    <p>Google Jules shuts down on 31 Dec 2026. What stays in GitHub, how to export your Jules data in six steps, what to delete after, and five places to move.</p>
   </div>
 </div>
 

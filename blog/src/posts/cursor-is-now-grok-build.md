@@ -68,7 +68,7 @@ The announcement lists five names under the Grok brand, and it calls only Grok B
 
 <figure class="mg" data-scene="signpost"><img src="/blog/assets/media/cursor-is-now-grok-build/signpost.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background a blue signpost swings out five sky arms one by one, reading Grok, Grok Build, Grok Bot, Grok API and Grok Origin, then a yellow arrow points at the Grok Build arm. Tap the signpost to swing the arms out again."><figcaption>grok.com's announcement, 30 Nov 2026: five names under the Grok brand, with Grok Build as the coding app.</figcaption></figure>
 
-Grok Bot and Grok Build are different products: one for general knowledge work, one for code.
+Grok Bot and Grok Build are different products: one for general knowledge work, one for code. For the next model under the Grok name, see [what is known about Grok 4.8](/blog/grok-4-8/) as of 26 Dec 2026.
 
 ## What is new in this Grok Build release?
 

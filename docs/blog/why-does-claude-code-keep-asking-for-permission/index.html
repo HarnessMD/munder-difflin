@@ -68,7 +68,7 @@
   "description": "Claude Code keeps asking because Manual mode gates edits, shell commands and web requests. The fixes, safest first: modes, allow rules, sandboxing, then bypass.",
   "image": ["https://munderdiffl.in/blog/assets/media/why-does-claude-code-keep-asking-for-permission/hero.png"],
   "datePublished": "2026-09-14T00:00:00.000Z",
-  "dateModified": "2026-09-14T00:00:00.000Z",
+  "dateModified": "2026-12-25T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,10 +100,10 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Why does Claude Code keep asking for permission in VS Code?", "acceptedAnswer": { "@type": "Answer", "text": "The VS Code extension chooses its starting mode from its own list: the claudeCode.initialPermissionMode setting first, then the mode you last picked from the mode indicator, then your user or managed settings and your plan's default. It never reads a project's .claude/settings.json for the starting mode, so a defaultMode set there does nothing in the extension. Click the mode indicator at the bottom of the prompt box to switch." } },
-    { "@type": "Question", "name": "How do I make Claude Code allow all commands?", "acceptedAnswer": { "@type": "Answer", "text": "Start it with --dangerously-skip-permissions, which is the same as --permission-mode bypassPermissions. Claude Code's docs say to use it only in isolated containers or VMs, because it skips prompts for edits, shell commands and writes to protected paths such as .git. On your own machine, auto mode or the Bash sandbox cuts prompts with a safety layer still in place." } },
+    { "@type": "Question", "name": "How do I make Claude Code allow all commands?", "acceptedAnswer": { "@type": "Answer", "text": "Start it with --dangerously-skip-permissions, which is the same as --permission-mode bypassPermissions. Claude Code's docs say to use it only in isolated containers or VMs without internet access. It skips prompts for edits, shell commands and writes to protected paths such as .git. On your own machine, auto mode or the Bash sandbox cuts prompts with a safety layer still in place." } },
     { "@type": "Question", "name": "Where do Claude Code permission rules go in settings.json?", "acceptedAnswer": { "@type": "Answer", "text": "Under a permissions key, as allow, ask and deny lists. Personal rules for every project go in ~/.claude/settings.json, team rules in the project's .claude/settings.json, and your own rules for one project in .claude/settings.local.json. Run /permissions to see every rule and the file it came from." } },
     { "@type": "Question", "name": "Does auto mode still ask for permission?", "acceptedAnswer": { "@type": "Answer", "text": "Sometimes. Explicit ask rules still force a prompt, and if the classifier blocks actions 3 times in a row or 20 times in a session, auto mode pauses and Claude Code prompts again until you approve an action. Auto mode also needs a supported model, and an administrator can turn it off." } },
-    { "@type": "Question", "name": "Does Munder Difflin stop Claude Code agents asking for permission?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, by default. As of Munder Difflin 0.5.2, Auto Mode is on and starts each Claude Code agent with --permission-mode bypassPermissions, which is Claude Code's bypass mode, not its classifier based auto mode. Switch Autonomy to ask-first under Settings, Autonomy & Budgets, and agents you add after that ask in their own terminal." } }
+    { "@type": "Question", "name": "Does Munder Difflin stop Claude Code agents asking for permission?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, by default. Its Auto Mode is on and starts each Claude Code agent with --permission-mode bypassPermissions, which is Claude Code's bypass mode, not its classifier based auto mode. Switch Autonomy to ask-first under Settings, Autonomy & Budgets, and agents you add after that start with no permission flag, so Claude Code uses its own starting mode, which can be auto." } }
     
   ]
 }
@@ -187,6 +187,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
     </div>
     <div class="head-chips">
@@ -202,7 +204,7 @@
       <div class="answer">
         <p class="lbl">The short answer</p>
         <div class="a"><p>Claude Code asks because the session is in <strong>Manual</strong> mode, or because a saved rule doesn't match the exact command. Fix it in order of safety: check the mode with <code>Shift+Tab</code>, add narrow allow rules, turn on the Bash sandbox with <code>/sandbox</code>, and save <code>--dangerously-skip-permissions</code> for a container.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-09-14">14 Sep 2026</time></p>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-25">25 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -212,7 +214,7 @@
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#what-does-claude-code-ask-about-by-default">What does Claude Code ask about by default?</a></li>
+          <li><a href="#what-does-manual-mode-ask-about">What does Manual mode ask about?</a></li>
           <li><a href="#which-permission-mode-are-you-in-and-how-do-you-switch">Which permission mode are you in, and how do you switch?</a></li>
           <li><a href="#how-do-you-stop-claude-code-asking-for-the-same-command">How do you stop Claude Code asking for the same command?</a></li>
           <li><a href="#why-doesnt-my-allow-rule-match">Why doesn’t my allow rule match?</a></li>
@@ -233,7 +235,7 @@
         <details class="toc-m">
           <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#what-does-claude-code-ask-about-by-default">What does Claude Code ask about by default?</a></li>
+            <li><a href="#what-does-manual-mode-ask-about">What does Manual mode ask about?</a></li>
             <li><a href="#which-permission-mode-are-you-in-and-how-do-you-switch">Which permission mode are you in, and how do you switch?</a></li>
             <li><a href="#how-do-you-stop-claude-code-asking-for-the-same-command">How do you stop Claude Code asking for the same command?</a></li>
             <li><a href="#why-doesnt-my-allow-rule-match">Why doesn’t my allow rule match?</a></li>
@@ -252,20 +254,20 @@
 
         
 <p>Claude Code keeps asking for permission because the session is in Manual mode, which stops before file edits, most shell commands and web requests, or because your saved rule doesn’t match the command Claude actually wrote. Stop it by switching modes with Shift+Tab, adding narrow allow rules, turning on the Bash sandbox, and bypassing checks only inside a container.</p>
-<p>If a saved rule with a secret in it or your email address is the worry, <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a> covers the November 2026 reports and what to change.</p>
-<p>Run four sessions and you have four queues of approvals, and by the fortieth <code>npm test</code> the prompt is mostly guarding your Enter key. If several terminals are already the problem, <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a> covers the rest of it. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270.</p>
-<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs several Claude Code agents, each in its own terminal. As of 0.5.2, its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that ask in their own terminal. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a> shows how to give one agent auto mode.</p>
+<p>Worried about a secret saved in a rule? See <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a>.</p>
+<p>Run four sessions and you have four queues of approvals: see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270; starting modes, bypass mode and sandboxing were checked again on 25 Dec 2026.</p>
+<p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs a team of AI agents for all kinds of knowledge work. Its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that start with no permission flag, so Claude Code uses its own starting mode, which can be auto. To approve most edits and commands yourself, put <code>--permission-mode default</code> in the agent’s Command field. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a> shows how to give one agent auto mode.</p>
 
-        <section class="sec" aria-labelledby="what-does-claude-code-ask-about-by-default">
+        <section class="sec" aria-labelledby="what-does-manual-mode-ask-about">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="what-does-claude-code-ask-about-by-default" tabindex="-1">What does Claude Code ask about by default? <a class="anchor" href="#what-does-claude-code-ask-about-by-default" aria-hidden="true">#</a></h2>
+          <h2 id="what-does-manual-mode-ask-about" tabindex="-1">What does Manual mode ask about? <a class="anchor" href="#what-does-manual-mode-ask-about" aria-hidden="true">#</a></h2>
 <p>In Manual mode it asks before file edits, shell commands outside a short read-only list, web fetches and web searches. Reads inside your working directory run freely, and so do commands like <code>ls</code>, <code>cat</code>, <code>grep</code> and read-only <code>git</code> (<a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>). One reason prompts repeat: “Yes, and don’t ask again” on a Bash command saves a rule to <code>.claude/settings.local.json</code> at the repository root, but a file edit approval lasts only until the session ends. Start a new session and the edit prompts come back.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-permission-mode-are-you-in-and-how-do-you-switch">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-permission-mode-are-you-in-and-how-do-you-switch" tabindex="-1">Which permission mode are you in, and how do you switch? <a class="anchor" href="#which-permission-mode-are-you-in-and-how-do-you-switch" aria-hidden="true">#</a></h2>
-<p>Check the status bar, then press Shift+Tab to cycle. Manual (config value <code>default</code>) prompts for edits and commands; <code>acceptEdits</code> approves file edits and common file commands such as <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code> and <code>sed</code> in your working directory; <code>plan</code> reads and proposes without editing (<a href="/blog/how-to-use-claude-code-plan-mode/">plan mode in practice</a>); <code>auto</code> hands approvals to a classifier model; <code>dontAsk</code> denies anything that would prompt; <code>bypassPermissions</code> skips the checks. On Pro, Max and Team plans, a terminal or VS Code session starts in <code>auto</code> on Claude Code 2.1.228 or later, but <code>claude -p</code>, Enterprise plans, Console API keys, Bedrock and often your first session after an install or upgrade start in Manual (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>). Pass <code>--permission-mode</code> for one session, or set <code>permissions.defaultMode</code> in a settings file. A project’s <code>.claude/settings.json</code> can’t set <code>auto</code> or <code>bypassPermissions</code>.</p>
+<p>Check the status bar, then press Shift+Tab to cycle. Manual (config value <code>default</code>) prompts for edits and commands; <code>acceptEdits</code> approves file edits and common file commands such as <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code> and <code>sed</code> in your working directory; <code>plan</code> reads and proposes without editing (<a href="/blog/how-to-use-claude-code-plan-mode/">plan mode in practice</a>); <code>auto</code> hands approvals to a classifier model; <code>dontAsk</code> denies anything that would prompt; <code>bypassPermissions</code> skips most checks. On Claude Code 2.1.283 or later, a terminal or VS Code session starts in <code>auto</code> by default on every plan and provider, or in Manual if auto mode is unavailable. <code>claude -p</code> starts in Manual too (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>, read 25 Dec 2026). Pass <code>--permission-mode</code> for one session, or set <code>permissions.defaultMode</code> in a settings file. A project’s <code>.claude/settings.json</code> can’t set <code>auto</code> or <code>bypassPermissions</code>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/why-does-claude-code-keep-asking-for-permission/note-1.png" alt="Hand drawn sketch: a shield with a check mark stopping a lightning bolt" loading="lazy" decoding="async" /></figure>
 
         </section>
@@ -314,7 +316,7 @@
         <section class="sec" aria-labelledby="can-sandboxing-cut-the-prompts">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="can-sandboxing-cut-the-prompts" tabindex="-1">Can sandboxing cut the prompts? <a class="anchor" href="#can-sandboxing-cut-the-prompts" aria-hidden="true">#</a></h2>
-<p>Yes, for shell commands. Run <code>/sandbox</code> and choose auto-allow, and Bash commands that can run inside the sandbox go ahead without a prompt, because the operating system limits what they can write and which hosts they can reach (Seatbelt on macOS, bubblewrap on Linux and WSL2; native Windows isn’t supported). Anthropic said sandboxing cut permission prompts by 84% in its internal usage, in <a href="https://www.anthropic.com/engineering/claude-code-sandboxing">Beyond permission prompts</a> on 20 Oct 2025, and named the problem it targets “approval fatigue”. Deny rules still apply, and an ask rule like <code>Bash(git push *)</code> still prompts. A command that fails in the sandbox can be retried outside it through the normal permission flow; set <code>allowUnsandboxedCommands</code> to <code>false</code> under <code>sandbox</code> to close that door (<a href="https://code.claude.com/docs/en/sandboxing">Configure the sandboxed Bash tool</a>).</p>
+<p>Yes, for shell commands. Run <code>/sandbox</code> and choose auto-allow, and most sandboxed Bash commands go ahead without a prompt outside auto mode, because the operating system limits what they can write and which hosts they can reach (Seatbelt on macOS, bubblewrap on Linux and WSL2; native Windows isn’t supported). It isn’t a security boundary. Anthropic said sandboxing cut permission prompts by 84% in its internal usage, in <a href="https://www.anthropic.com/engineering/claude-code-sandboxing">Beyond permission prompts</a> on 20 Oct 2025, and named the problem it targets “approval fatigue”. Deny rules still apply, and an ask rule like <code>Bash(git push *)</code> still prompts. A command that fails in the sandbox can be retried outside it through the normal permission flow; set <code>allowUnsandboxedCommands</code> to <code>false</code> under <code>sandbox</code> to close that door (<a href="https://code.claude.com/docs/en/sandboxing">Configure the sandboxed Bash tool</a>).</p>
 
         </section>
         <section class="sec" aria-labelledby="can-a-hook-approve-tool-calls-for-you">
@@ -326,23 +328,23 @@
         <section class="sec" aria-labelledby="is-dangerously-skip-permissions-safe">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="is-dangerously-skip-permissions-safe" tabindex="-1">Is <code>--dangerously-skip-permissions</code> safe? <a class="anchor" href="#is-dangerously-skip-permissions-safe" aria-hidden="true">#</a></h2>
-<p>Only inside a container or VM you can throw away. The flag is equivalent to <code>--permission-mode bypassPermissions</code>, and <code>claude --help</code> recommends it only for sandboxes with no internet access:</p>
+<p>Only inside a throwaway container or VM without internet access. The flag is equivalent to <code>--permission-mode bypassPermissions</code>, and <code>claude --help</code> recommends it only for sandboxes with no internet access:</p>
 <pre><code>$ claude --help
   --dangerously-skip-permissions        Bypass all permission checks.
                                         Recommended only for sandboxes with no
                                         internet access.
 </code></pre>
-<p>Bypass mode skips prompts for edits, shell commands and writes to protected paths like <code>.git</code>. Deny rules still block, explicit ask rules and <code>rm</code> on critical paths such as your home directory still prompt, and on Linux and macOS it refuses to start as root. The docs warn it “offers no protection against prompt injection or unintended actions” (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>). If you want fewer prompts on your own laptop, auto mode or the sandbox is the better trade; if you do run bypass unattended, <a href="/blog/agent-security-and-sandboxing/">contain it first</a>.</p>
+<p>Bypass mode skips prompts for edits, shell commands and writes to protected paths like <code>.git</code>. Deny rules still block, explicit ask rules still prompt, recognized <code>rm</code> on critical paths such as your home directory is asked about or denied by default, and on Linux and macOS it refuses to start as root. The docs warn that in this mode “prompt injection or unintended actions can go unchecked” (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>, read 25 Dec 2026). If you want fewer prompts on your own laptop, auto mode or the sandbox is the better trade; if you do run bypass unattended, <a href="/blog/agent-security-and-sandboxing/">contain it first</a>. The table: <a href="/blog/is-claude-dangerously-skip-permissions-safe/">is Claude’s dangerously skip permissions flag safe</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Why does Claude Code keep asking for permission in VS Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The VS Code extension chooses its starting mode from its own list: the claudeCode.initialPermissionMode setting first, then the mode you last picked from the mode indicator, then your user or managed settings and your plan&#39;s default. It never reads a project&#39;s .claude/settings.json for the starting mode, so a defaultMode set there does nothing in the extension. Click the mode indicator at the bottom of the prompt box to switch.</p></details>
-          <details><summary>How do I make Claude Code allow all commands?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start it with --dangerously-skip-permissions, which is the same as --permission-mode bypassPermissions. Claude Code&#39;s docs say to use it only in isolated containers or VMs, because it skips prompts for edits, shell commands and writes to protected paths such as .git. On your own machine, auto mode or the Bash sandbox cuts prompts with a safety layer still in place.</p></details>
+          <details><summary>How do I make Claude Code allow all commands?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start it with --dangerously-skip-permissions, which is the same as --permission-mode bypassPermissions. Claude Code&#39;s docs say to use it only in isolated containers or VMs without internet access. It skips prompts for edits, shell commands and writes to protected paths such as .git. On your own machine, auto mode or the Bash sandbox cuts prompts with a safety layer still in place.</p></details>
           <details><summary>Where do Claude Code permission rules go in settings.json?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Under a permissions key, as allow, ask and deny lists. Personal rules for every project go in ~/.claude/settings.json, team rules in the project&#39;s .claude/settings.json, and your own rules for one project in .claude/settings.local.json. Run /permissions to see every rule and the file it came from.</p></details>
           <details><summary>Does auto mode still ask for permission?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Sometimes. Explicit ask rules still force a prompt, and if the classifier blocks actions 3 times in a row or 20 times in a session, auto mode pauses and Claude Code prompts again until you approve an action. Auto mode also needs a supported model, and an administrator can turn it off.</p></details>
-          <details><summary>Does Munder Difflin stop Claude Code agents asking for permission?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, by default. As of Munder Difflin 0.5.2, Auto Mode is on and starts each Claude Code agent with --permission-mode bypassPermissions, which is Claude Code&#39;s bypass mode, not its classifier based auto mode. Switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets, and agents you add after that ask in their own terminal.</p></details>
+          <details><summary>Does Munder Difflin stop Claude Code agents asking for permission?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, by default. Its Auto Mode is on and starts each Claude Code agent with --permission-mode bypassPermissions, which is Claude Code&#39;s bypass mode, not its classifier based auto mode. Switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets, and agents you add after that start with no permission flag, so Claude Code uses its own starting mode, which can be auto.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/security/">Security</a><a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a></p>
@@ -361,19 +363,19 @@
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-3d-builds/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
+    <h3><a href="/blog/claude-3d-builds/">Claude 3D Builds: which plans, what it exports, and what it can&#39;t do</a></h3>
+    <p>Claude 3D Builds designs parts you can print. Which plans have it, STL, 3MF and STEP exports, a prompt to copy, and what to check before you sell one.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-artifacts-desktop-app/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
     <h3><a href="/blog/claude-artifacts-desktop-app/">Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?</a></h3>
     <p>What an installed Claude artifacts app can do: how it stays in sync, what counts toward your limits, and which permission to allow. Checked 25 Dec 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-jules-shutdown/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
-    <h3><a href="/blog/google-jules-shutdown/">Google Jules Shuts Down 31 Dec: Export Your Data and Where to Move</a></h3>
-    <p>Google Jules shuts down on 31 Dec 2026. What stays in GitHub, how to export your Jules data in six steps, what to delete after, and five places to move.</p>
   </div>
 </div>
 
