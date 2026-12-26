@@ -126,7 +126,8 @@ export function toolCatalog(): ToolSpec[] {
     .filter((p) => p.id !== 'custom' && !!p.defaultCommand)
     .map((p) => ({
       id: `engine:${p.id}`,
-      bin: p.defaultCommand,
+      // The program alone: a default command may carry its subcommand (`rovo run`).
+      bin: p.defaultCommand.trim().split(/\s+/)[0],
       label: p.label,
       kind: 'engine' as const,
       why: `Agent engine — ${p.defaultCommand}.`,

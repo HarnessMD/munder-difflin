@@ -138,6 +138,12 @@ const CONTEXT_COMMANDS: Record<AgentProvider, ProviderContextCommands> = {
   // auto-compact. Revisit when a shipped command table is transcribed.
   cursor: NO_CONTEXT_COMMANDS,
 
+  // Rovo CLI's bundled release notes name `/prune` (with `more`, `most`,
+  // `images`) for shrinking the context, `/compact` only for models with
+  // native compaction, and `/new` for a fresh session. None was run here
+  // against a live session, so nothing is typed until one is.
+  rovo: NO_CONTEXT_COMMANDS,
+
   // An arbitrary user binary. We cannot know its command surface, and guessing
   // means typing slashes into someone's unknown REPL.
   custom: NO_CONTEXT_COMMANDS

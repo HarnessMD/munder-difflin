@@ -1,8 +1,8 @@
 /**
  * Agent providers — the CLI a worker runs on. The app is no longer Claude-only:
  * a worker can run Claude Code, the OpenAI Codex CLI (`codex`), Kimi Code
- * (`kimi`), xAI Grok (`grok`), the Antigravity CLI (`agy`, Gemini models), or
- * any custom command.
+ * (`kimi`), xAI Grok (`grok`), the Antigravity CLI (`agy`, Gemini models),
+ * Atlassian's Rovo CLI (`rovo run`), or any custom command.
  * Each provider declares how to build its spawn command (model/auto-mode flags) and
  * whether it accepts the hive's Claude-specific identity injection
  * (`--append-system-prompt` + `--settings`).
@@ -34,6 +34,7 @@ export type AgentProvider =
   | 'pi'
   | 'copilot'
   | 'cursor'
+  | 'rovo'
   | 'custom';
 
 /** Structured descriptor for how a NON-hiveAware provider gets hive lifecycle
@@ -628,6 +629,55 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     docsUrl: 'https://cursor.com/docs/cli/install'
   },
   {
+    // Atlassian's Rovo CLI (`rovo`). `rovo run` is its interactive TUI, and the
+    // top-level `rovo` takes no options but --version and --help, so the
+    // subcommand is part of the default command and every flag follows it:
+    // `rovo run --model auto --yolo`. Flags checked against `rovo run --help`
+    // and a TUI launch with them, Rovo CLI 202612.18.1.
+    id: 'rovo',
+    label: 'Rovo CLI',
+    defaultCommand: 'rovo run',
+    commandGroups: [],
+    // `--yolo` (alias `--disable-permission-checks`) runs file edits and shell
+    // commands without asking. Gated by config.autoMode like every engine.
+    autoModeFlag: '--yolo',
+    autoFlag: '--yolo',
+    autoStanceTokens: ['--disable-permission-checks'],
+    supportsModel: true,
+    modelFlag: '--model', // a model id from Rovo's /models, or `auto` to let the CLI choose
+    hiveAware: false,
+    // Rovo's event hooks live in the user's own ~/.rovo/config.yml and only
+    // notify: none can hand the turn a prompt the way Claude's Stop does, so
+    // there is no inbox drain to wire. No bridge, and routed mail bounces to
+    // the god, as for Kimi and Copilot.
+    canReceiveInbox: false,
+    // The hive protocol is typed into the TUI after boot (Crush, Cursor), never
+    // passed as `rovo run [MESSAGE]`: with a message Rovo runs its legacy
+    // non-interactive mode, which answers once and exits, and refuses any tool
+    // call that needs approval because there is no one to ask. With no billing
+    // site saved yet Rovo first asks which site's credits to use (seen in the
+    // legacy mode); a seed's Enter would answer that picker, so start Rovo once
+    // by hand first.
+    initialPromptFlag: undefined,
+    seedDelivery: 'type-into-tui',
+    // `rovo run --restore <id>` (alias `--resume`) continues a saved session;
+    // the ids are the folder names under ~/.rovo/sessions. An id it lacks
+    // stays open on a new session ("Session ID '<id>' not found. Starting new
+    // session."), as Grok and Antigravity do. With no hook bridge nothing
+    // records an id, so only one typed into Add Agent is resumed.
+    resumeFlag: '--restore',
+    // Atlassian's own installers, a standalone binary with a `rovo` launcher in
+    // ~/.local/bin (or %LOCALAPPDATA%\Programs\rovo\bin), no Node. Both
+    // answered 200 on 26 Dec 2026; the POSIX script names the PowerShell one
+    // for Windows. No npm package, so the native rung is the only rung.
+    // Trusted, hardcoded, no double quotes (win32 is wrapped in `cmd /d /s /c "…"`).
+    nativeInstallCommand: {
+      posix: 'curl -fsSL https://teamwork-graph.atlassian.com/cli/rovo-install | bash',
+      win32: 'powershell -c irm https://acli.atlassian.com/plugins/rovodev/install.ps1 ^| iex'
+    },
+    docsUrl: 'https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta'
+  },
+  {
     id: 'custom',
     label: 'Custom',
     defaultCommand: '',
@@ -654,6 +704,7 @@ export function isAgentProvider(value: unknown): value is AgentProvider {
     value === 'pi' ||
     value === 'copilot' ||
     value === 'cursor' ||
+    value === 'rovo' ||
     value === 'custom'
   );
 }
@@ -705,6 +756,7 @@ export function inferAgentProvider(command: string | undefined, explicit?: unkno
   if (bin === 'crush') return 'crush';
   if (bin === 'pi') return 'pi';
   if (bin === 'copilot') return 'copilot';
+  if (bin === 'rovo') return 'rovo';
   // Cursor ships as `cursor-agent`; `agent` is a shorter alias (generic name — check last).
   if (bin === 'cursor-agent') return 'cursor';
   if (bin === 'agent') return 'cursor';

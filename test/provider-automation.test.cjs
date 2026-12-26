@@ -58,7 +58,7 @@ test('each provider receives only its supported compaction syntax', () => {
   assert.equal(compactionCommandForProvider('pi', ''), '/compact');
 
   // No command we can trust → no keystrokes at all.
-  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'custom']) {
+  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'rovo', 'custom']) {
     assert.equal(compactionCommandForProvider(p), null, p);
   }
 });
@@ -96,8 +96,8 @@ test('clearing uses each CLI own verb, not a hardcoded /clear', () => {
   assert.equal(clearCommandForProvider('grok'), '/new');
   assert.equal(clearCommandForProvider('opencode'), '/new');
   assert.equal(clearCommandForProvider('pi'), '/new');
-  // Palette-only TUI, print-mode CLI, Cursor (unverified slash surface), unknown binary.
-  for (const p of ['crush', 'copilot', 'cursor', 'custom']) {
+  // Palette-only TUI, print-mode CLI, Cursor and Rovo (unverified slash surface), unknown binary.
+  for (const p of ['crush', 'copilot', 'cursor', 'rovo', 'custom']) {
     assert.equal(clearCommandForProvider(p), null, p);
   }
 });
