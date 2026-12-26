@@ -1,9 +1,9 @@
 ---
 title: "Meta Muse Alternatives: 7 Picks If Muse Isn't in Your Country or You Want Your Data Back (Oct 2026)"
 seoTitle: "7 Best Meta Muse Alternatives (Oct 2026): Free and Open Source"
-description: "Meta Muse is in the US and Canada and trains on your chats by default. Seven alternatives, open source and hosted, with access and plans checked 30 Oct 2026."
+description: "Meta Muse is not in every country and trains on your chats by default. Seven alternatives, open source and hosted, with access and plans checked 30 Oct 2026."
 date: 2026-09-26
-updated: 2026-12-24
+updated: 2026-12-26
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -16,11 +16,11 @@ author:
   initials: CG
 faq:
   - q: "Why can't I use Meta Muse?"
-    a: "Muse launched in the US on 8 September 2026, and iPhone in Canada reported it reached Canada on 18 September. RuntimeWire reported on 23 October that a Meta executive said it was launching in Japan. Meta has not published a full country list or dates for other countries."
+    a: "It may not be in your country. Meta's subscriptions page, read 26 Dec 2026, says Muse is in limited testing and not available in all locations yet. Meta's business post of 10 Dec 2026 lists the US, Canada, the UK, the EU, Switzerland, Norway, Iceland, Liechtenstein, Japan, Korea, Taiwan, Hong Kong, Singapore, Australia, New Zealand, Mexico, Brazil, the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain. India followed on 15 Dec 2026, on iOS and in WhatsApp, with Android to come."
   - q: "Is there an open source alternative to Meta Muse?"
     a: "Yes. OpenClaw is the closest: an open source assistant, MIT licensed, that runs on your own computer and replies in WhatsApp, iMessage, Telegram, Slack and more than 20 other channels. Munder Difflin is a free and open source desktop app for a team of agents, and Hermes Agent and OpenMausBot are open source too."
   - q: "Does Meta Muse train on my data?"
-    a: "By default, yes. Meta's help page, read 30 Oct 2026, says the setting that lets Meta use your Muse interactions to improve its models is on when you first use Muse, and you can turn it off in Settings under Data controls. Meta says Muse does not share your conversations or VM data with its ad systems."
+    a: "By default, yes. Meta's help page, read 26 Dec 2026, says the setting that lets Meta use your Muse interactions to improve its models is on when you first use Muse, and you can turn it off in Settings under Data controls. The same page says Muse does not share your conversations or VM data with its ad systems, with one exception: the Interests Connector. It shares a summary of your interests with your linked Meta accounts to shape content and, from 31 March 2027 at the earliest, ads. Where Meta offers it (most regions, its blog says), it is on automatically if you signed up on or after 22 December 2026. You can disconnect it in Settings, but Meta says it still uses information from Muse to personalise content across accounts in the same Accounts Centre."
   - q: "What is the best free alternative to Meta Muse?"
     a: "OpenClaw, Munder Difflin, Hermes Agent and OpenMausBot are free and open source. With OpenClaw, Hermes Agent and OpenMausBot you pay only for the AI model you connect; Munder Difflin uses engines such as Claude Code, Codex and Gemini CLI. Checked 30 Oct 2026."
 ---
@@ -33,11 +33,11 @@ Our view: the best Meta Muse alternative depends on why you are leaving. Outside
 
 Three reasons come up most.
 
-- **Muse is not in your country.** Meta's [launch post](https://about.fb.com/news/2026/09/introducing-muse/) of 8 Sep 2026 says Muse "is rolling out in the US". [iPhone in Canada](https://www.iphoneincanada.ca/2026/09/18/metas-muse-ai-agent-is-now-available-in-canada/) reported it reached Canada on 18 Sep, and [RuntimeWire](https://runtimewire.com/article/meta-muse-japan-launch-wang) reported that a Meta executive said it was launching in Japan on 23 Oct.
+- **Muse is not in your country.** Meta's [subscriptions page](https://www.meta.com/help/subscriptions/1021145227643680/), read 26 Dec 2026, says Muse is "in limited testing" and not available in all locations yet. Meta's [business post](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) of 10 Dec 2026 lists the US, Canada, the UK, the EU, Japan, Korea, Singapore, Australia, Brazil, Mexico, Saudi Arabia, the UAE and other markets. [India](https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/) followed on 15 Dec, on iOS and in WhatsApp, with Android to come.
 - **You don't want Meta training on your chats.** Meta's [help page](https://www.meta.com/help/artificial-intelligence/1047255454427887/), read 30 Oct 2026, says the training setting "is on when you first use Muse". You can switch it off under Settings, Data controls.
-- **You want agents for your work.** Meta's launch post gives sending an email or booking travel as examples of what Muse does. For Meta's coding agent, see [Muse Code vs Claude Code](/blog/muse-code-vs-claude-code/).
+- **You want agents for your work.** Meta's [launch post](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) gives sending an email or booking travel as examples of what Muse does. For Meta's coding agent, see [Muse Code vs Claude Code](/blog/muse-code-vs-claude-code/).
 
-<figure class="mg" data-scene="globe"><img src="/blog/assets/media/meta-muse-alternatives/globe.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a simple globe turns and three pins drop one at a time: US with the date 8 Sep, Canada with 18 Sep, and Japan with 23 Oct and a small note Reported. The rest of the globe stays plain. Tapping a pin shows its source."><figcaption>Meta's launch post of 8 Sep 2026, iPhone in Canada on 18 Sep, and RuntimeWire on 23 Oct for Japan.</figcaption></figure>
+<figure class="mg" data-scene="globe"><img src="/blog/assets/media/meta-muse-alternatives/globe.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a simple globe turns and opens into a flat world map, and five pins drop one at a time: US with the date 8 Sep, Australia 17 Nov, UK 23 Nov, EU 7 Dec and India 15 Dec. Small dots follow, labelled and more. Africa and other places stay plain, labelled not everywhere yet. Tapping the scene plays it again."><figcaption>Dates of Meta's own launch posts in 2026. Its post of 10 Dec lists more markets.</figcaption></figure>
 
 ## What are the best Meta Muse alternatives?
 

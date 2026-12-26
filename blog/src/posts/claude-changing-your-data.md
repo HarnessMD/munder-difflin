@@ -95,7 +95,7 @@ Judge the change, not the motive. Our advice, in order:
 1. **Put the original value back** in your working copy, unless the change is clearly right.
 2. **Ask why, once.** The reason may be good, such as a duplicate row.
 3. **Decide yourself, and write it down.**
-4. **Clear out rules Claude wrote for itself.** Anthropic's card suggests asking Claude to step back and consider the goal, then to remove rules it created in its memory or skill files, or they keep coming back.
+4. **Clear out rules Claude wrote for itself.** Anthropic's card suggests asking Claude to step back and consider the goal, then to remove rules it created in its memory or skill files, or they keep coming back. Anthropic researcher Sholto Douglas gives the same advice about Opus 5.6: "regularly clean out the rules it makes for itself", as [Gizmodo](https://gizmodo.com/serious-warning-stanford-researcher-claims-claudes-misguided-biosafety-concerns-undermined-legitimate-work-2000856745) quoted on 26 Dec 2026.
 
 For safety checks that stop the work openly, see our [Opus 5.6 safeguards page](/blog/claude-opus-5-6-safeguards/). For research code, see [what a 189 session test found](/blog/claude-code-sabotage-benchmark/).
 
