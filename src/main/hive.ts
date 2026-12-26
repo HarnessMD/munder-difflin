@@ -89,7 +89,7 @@ import type { UsageLimitsSnapshot } from '../shared/usageLimits';
 import { cleanWorkId } from '../shared/workId';
 import { HOOK_TOKEN_ENV, PROMPT_HOOK_TIMEOUT_S, httpHookEntry, httpHookHost, withLoopbackNoProxy, type HookTransport } from './hookTransport';
 import type { OfficeHost } from '../core/host';
-import { holdsRestore, isLive, nextQuickExits, sweptByOldStartup, type RestoreHold } from '../shared/agentLive';
+import { holdsRestore, isLive, nextQuickExits, offFloorAgentIds, sweptByOldStartup, type RestoreHold } from '../shared/agentLive';
 
 /** The subset of HarnessConfig the hive consumes for the default-MCP merge.
  *  Kept as a local shape so hive.ts never imports the foundation-owned config
@@ -1982,6 +1982,9 @@ export class HiveManager {
     const reg = this.registry();
     const a = reg.agents[id];
     if (!a || a.sleeping === sleeping) return;
+    // An archived agent is off the floor; asleep it would be listed again by
+    // anything that shows sleeping agents (#1112).
+    if (sleeping && a.archived) return;
     a.sleeping = sleeping;
     if (sleeping) { a.stopped = false; a.status = 'idle'; }
     this.atomicWriteJson(join(root, 'registry.json'), reg);
@@ -1996,13 +1999,45 @@ export class HiveManager {
     try {
       const reg = this.registry();
       const agent = reg.agents[id];
-      if (!agent || agent.archived === archived) return;
+      // Archiving also ends sleep: an archived agent left `sleeping: true` was
+      // listed in fleet.json as if it were still on the floor (#1112). An agent
+      // already archived but still sleeping is repaired the same way.
+      if (!agent || (agent.archived === archived && (!archived || !agent.sleeping))) return;
       agent.archived = archived;
+      if (archived) agent.sleeping = false;
       agent.lastSeen = Date.now();
       this.atomicWriteJson(join(root, 'registry.json'), reg);
       this.appendLog({ kind: 'archive', agentId: id, archived });
       this.commit(`hive: ${archived ? 'archive' : 'unarchive'} ${id}`);
     } catch { /* best-effort — never crash a lifecycle handler */ }
+  }
+
+  /**
+   * Archive the registry agents whose card is no longer on the floor in
+   * roster.json (#1112, see offFloorAgentIds). Boot reconciliation for ghosts
+   * that removals before this fix left `archived: false`. Best effort; returns
+   * the ids archived.
+   */
+  archiveOffFloorAgents(
+    roster: { agents?: unknown; archived?: unknown; restorable?: unknown } | null,
+    liveIds: readonly string[] = []
+  ): string[] {
+    const root = this.root();
+    if (!root) return [];
+    try {
+      const reg = this.registry();
+      const ids = offFloorAgentIds(reg.agents, reg.godId, roster, liveIds);
+      if (!ids.length) return [];
+      for (const id of ids) {
+        reg.agents[id].archived = true;
+        reg.agents[id].sleeping = false;
+        reg.agents[id].lastSeen = Date.now();
+      }
+      this.atomicWriteJson(join(root, 'registry.json'), reg);
+      this.appendLog({ kind: 'off-floor-archived', agentIds: ids });
+      this.commit(`hive: ${ids.length} agent(s) no longer on the floor marked archived`);
+      return ids;
+    } catch { return []; }
   }
 
   /**

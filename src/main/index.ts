@@ -2341,6 +2341,11 @@ function captureBootGate(): void {
     if (bootGate.captured && bootGate.home === home) return;
     const moved = hive.migrateArchivedMeaning([], floorCardIds(roster.read()));
     if (moved) console.log('[restore] 0.5.7 swept agents marked stopped, not archived:', moved);
+    // #1112: agents removed from the floor without a live terminal stayed
+    // archived:false in registry.json. Archive the ones roster.json no longer
+    // shows, before the archived-at-boot snapshot and markStoppedAtBoot.
+    const offFloor = hive.archiveOffFloorAgents(roster.read(), [...ptyToAgent.values()]);
+    if (offFloor.length) console.log('[restore] agents no longer on the floor marked archived:', offFloor.join(', '));
     const reg = hive.registry();
     const rows = Object.entries(reg.agents).filter(([id]) => id !== reg.godId);
     bootGate.captured = true;
