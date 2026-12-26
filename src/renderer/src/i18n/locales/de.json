@@ -2447,5 +2447,22 @@
     "unsafeSegment": "der Pfad kodiert ein Trennzeichen oder ..",
     "loading": "wird geladen",
     "decodeFailed": "konnte nicht dekodiert werden"
+  },
+  "claudeAccounts": {
+    "label": "Claude-Konto",
+    "default": "Standardkonto",
+    "defaultTitle": "Das Konto, mit dem die claude-CLI auf diesem Computer angemeldet ist",
+    "new": "+ Neues Konto",
+    "namePlaceholder": "Name, zum Beispiel Arbeit",
+    "create": "Erstellen",
+    "cancel": "Abbrechen",
+    "createFailed": "Das Konto konnte nicht erstellt werden.",
+    "signedIn": "angemeldet",
+    "signedInPlan": "angemeldet, {{plan}}",
+    "signedOut": "abgemeldet",
+    "other": "auf andere Weise angemeldet",
+    "note": "Jedes Konto behält seine eigene Anmeldung in einem Ordner, den die App verwaltet. Agents mit verschiedenen Konten sind in Identität und Abrechnung getrennt, nicht in dem, was sie auf diesem Computer erreichen können. Ein Agent mit Konto sieht Ihre eigenen Claude-Skills, CLAUDE.md oder Einstellungen des Standardkontos nicht.",
+    "signedOutNote": "Dieses Konto ist noch nicht angemeldet. Der Agent zeigt beim Start die eigene Anmeldung von Claude.",
+    "otherNote": "Die CLI meldet eine Anmeldung, die nicht zu diesem Konto gehört (ein exportierter Schlüssel oder ein anderer Konfigurationsordner). Der Agent startet nicht, bis das entfernt ist."
   }
 }
