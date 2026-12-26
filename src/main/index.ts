@@ -2,7 +2,7 @@
 // other module here is evaluated (src/core/paths.ts).
 import './electronPaths';
 import { AgentDemand } from '../core/agentDemand';
-import { localDemandAllowed } from '../shared/localDemand';
+import { localDemandAllowed, localDemandBlock, type DemandBlock } from '../shared/localDemand';
 import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
 import { commandWithModel } from '../shared/liveModel';
 import { officePaths } from '../core/paths';
@@ -1536,7 +1536,9 @@ const worktreeFinalizing = new Map<string, Promise<unknown>>();
 // default of "a person ended it" is what let three callers that are not a
 // person keep force removing uncommitted work after the fix that was meant to
 // stop it. Leaving the reason out is a compile error.
-function teardownPty(id: string, reason: TeardownReason): void {
+/** `comesBack`: the app itself starts this agent again right away, so its mail
+ *  waits. False for a revive that a person has to start. */
+function teardownPty(id: string, reason: TeardownReason, comesBack = RESPAWNING.includes(reason)): void {
   loginWatcher.forget(id); ptyOwners.delete(id); // I2 part 2: nothing to read from a dead pty
   // Ephemeral-worker flag, read BEFORE the cleanup below deletes the entry. All
   // worker deaths (done-release, idle/token reap, manual stop, crash) funnel
@@ -1608,6 +1610,7 @@ function teardownPty(id: string, reason: TeardownReason): void {
           hive.setSleeping(agentId, true);
         } else {
           hive.setStopped(agentId, true, reason === 'guardrail' ? 'guardrail' : undefined);
+          if (comesBack) hive.expectBack(agentId);
         }
       } catch (e) { console.error('[hive] archive or stop failed:', e); }
     }
@@ -2070,7 +2073,7 @@ ptyManager.setExitHandler((id, exitCode, info) => {
   // so its worktree is kept and still tracked, as for a revive.
   // Read before the teardown, which forgets both.
   const endedOnItsOwn = liveWorkers.has(id) ? undefined : ptyToAgent.get(id);
-  if (signInOffer || freshResume) teardownPty(id, 'revive');
+  if (signInOffer || freshResume) teardownPty(id, 'revive', freshResume);
   else teardownPty(id, 'exit');
   // 0.5.8: a run that ended on its own soon after starting counts toward the
   // crash loop guard (src/shared/agentLive.ts). Not for a temp or a revive.
@@ -4574,7 +4577,7 @@ function stopMainWindowTerminals(win: BrowserWindow): void {
       if (temp) temp.result = 'stopped';
       keepDemandScreen(id);
       ptyManager.kill(id);
-      teardownPty(id, temp ? 'worker' : 'revive');
+      teardownPty(id, temp ? 'worker' : 'revive', false);
       pendingInstallRelaunch.delete(id);
       endCliSetup(id);
       agentRuns.delete(id);
@@ -4774,9 +4777,14 @@ const agentDemand = new AgentDemand({
     writeFleetSnapshot();
   }
 });
-function wakeDemand(id: string): void {
+/** Why mail cannot wake this agent, or null. Waking and mail routing both ask
+ *  here, so a sender is told exactly when its mail wakes nobody (#1112). */
+function wakeBlock(id: string): DemandBlock | null {
   const reg = hive.registry();
-  if (!localDemandAllowed(id, reg.agents[id], roster.read(), reg.godId)) return;
+  return localDemandBlock(id, reg.agents[id], roster.read(), reg.godId);
+}
+function wakeDemand(id: string): void {
+  if (wakeBlock(id)) return;
   void agentDemand.wake(id).catch((e) => console.warn('[agent-demand]', id, String(e)));
 }
 function demandBeat(): void {
@@ -8009,7 +8017,7 @@ function bootstrapHiveServices(): void {
   // does not wait. Before the router, whose first beats would otherwise be the
   // first commit.
   hive.scanCommitsAtStart();
-  hive.setDemandWake(wakeDemand);
+  hive.setDemandWake(wakeDemand, wakeBlock);
   hive.startRouter();
   startConnectionRequests();
   // W-A (0.4.9): archive old cards and cap the board, once now and then hourly.
