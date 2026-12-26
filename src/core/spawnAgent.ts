@@ -145,6 +145,10 @@ export interface SpawnDeps<O extends PtyOwner> {
   /** 0.5.6: the skill folders an agent was started with turned off, told at its start (the app keeps them
    *  for the capabilities sheet). */
   startedWithSkillsOff?: (agentId: string, folders: string[]) => void;
+  /** Resolves once the app's telemetry collector has tried to start, or after a short limit (#932). Absent: no wait. */
+  collectorTried?: () => Promise<void>;
+  /** Whether the agent starting now was given the app's telemetry settings (#932). Absent: nothing to note. */
+  noteTelemetry?: (agentId: string, given: boolean) => void;
 }
 
 /** The spawn path bound to its host. Returns the 0.5.5 `spawnAgentCore`. */
@@ -429,9 +433,13 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // seedDelivery:'type-into-tui') rather than passed on argv. Surfaced in the spawn
     // result so the renderer types it through the per-pty write-chain. (ondev-b)
     let seedPrompt: string | undefined;
+    // Whether the app gave this start its telemetry settings (#932).
+    let telemetryGiven = false;
     if (opts.hive && hive.enabled()) {
       try {
         const hookTransport = claudeProvider ? await claudeHookTransport(opts.command, opts.cwd) : undefined;
+        // The telemetry settings are written just below, and only when the collector is listening (#932).
+        if (claudeProvider) await d.collectorTried?.();
         const inj = await hive.ensureAgent(
           { ...opts.hive, cwd: opts.cwd, provider },
           {
@@ -463,6 +471,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
         seedPrompt = inj.seedPrompt;
+        telemetryGiven = !!inj.env.OTEL_EXPORTER_OTLP_ENDPOINT;
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
         // setting. The hive already logged it and pushed hive:degraded to the floor.
@@ -796,6 +805,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     if (res.ok) analytics.track('agent_spawned', { provider });
     else analytics.track('agent_spawn_failed', { provider, reason: spawnFailReason(res.error) });
     if (res.ok) { loginWatcher.track(opts.id, provider); ptyOwners.set(opts.id, owner); }
+    // After the spawn: a refused one leaves the agent already running as it was started.
+    if (res.ok && opts.hive?.id) d.noteTelemetry?.(opts.hive.id, telemetryGiven);
     if (res.ok) {
       // Started again in the SAME folder: a worktree made above is reused, not
       // made twice (the renderer's revive does the same, isolate off).
