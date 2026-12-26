@@ -2,7 +2,7 @@
 title: "Gemini Spark Is Now Tasks in Gemini: What It Is, What It Costs and Who Gets It"
 description: "Google renamed Gemini Spark to Tasks in Gemini and made it free in six countries on 17 Nov 2026. Plans, US prices, limits and what it can do."
 date: 2026-10-03
-updated: 2026-12-24
+updated: 2026-12-27
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -106,7 +106,7 @@ Turning task mode off stops schedules and deletes the remote browser and remote 
 
 ## Gemini Spark vs Grok Bot: which is better?
 
-Tasks in Gemini is better if your work lives in Google apps, and Grok Bot is better if you want several agents with a computer of their own. Tasks in Gemini is one personal agent tied to your Google account. Grok Bot gives you several Bots on a persistent cloud computer and comes bundled with SuperGrok and paid Cursor plans, as our [Grok Bot pricing](/blog/grok-bot-pricing/) breakdown shows.
+Tasks in Gemini is better if your work lives in Google apps, and Grok Bot is better if you want several agents with a computer of their own. Tasks in Gemini is one personal agent tied to your Google account. Grok Bot gives you several Bots on a persistent cloud computer and comes with Premium, Super and Ultra on The X Subscription, and with older paid Cursor plans, as our [Grok Bot pricing](/blog/grok-bot-pricing/) breakdown shows.
 
 * **Pick Tasks in Gemini** for inbox, calendar and document chores, if you are 18 or over and outside the excluded regions.
 * **Pick [Munder Difflin](https://harnessmd.com/download?src=what-is-gemini-spark&cta=intro)** for a team of agents. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. See the [install guide](/blog/how-to-install-and-use-munder-difflin/).

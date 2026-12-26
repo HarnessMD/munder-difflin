@@ -149,7 +149,7 @@ Update the dates in `product-sheet.md` and send the same brief from **Home**, or
 
 Each run lands in **Inbox**. **When** has no every two weeks option, so update the sheet's dates before each Friday run. [Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/) says a schedule on your computer "runs while the app is open".
 
-The same writer and checker pattern fills a report in [Weekly Report Template: Copy It, Then Let Two AI Agents Fill It](/blog/weekly-report-template/).
+The same writer and checker pattern fills a report in [Weekly Report Template: Copy It, Then Let Two AI Agents Fill It](/blog/weekly-report-template/). For the whole week, see [How to Automate Your Content With Muse + an Office of Agents](/blog/automate-content-with-meta-muse/).
 
 ## Ready to plan your first two weeks?
 

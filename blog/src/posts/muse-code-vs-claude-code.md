@@ -52,7 +52,7 @@ Both sell usage in 5 hour windows. Anthropic's pricing page says every plan's li
 
 ## Which models do they use?
 
-Muse Code uses Meta's Muse models, and Claude Code uses Claude models. Every Muse Code plan lists Muse Spark, Muse Wonder and Muse Image, and Power Usage adds "the most powerful Muse models, including Muse Wonder Full". Meta's page also claims Muse Code is "Co-trained" with those models for "Better tool use, fewer retries and higher-quality output than a generic wrapper."
+Muse Code uses Meta's Muse models, and Claude Code uses Claude models. Every Muse Code plan lists Muse Spark, Muse Wonder and Muse Image, and Power Usage adds "the most powerful Muse models, including Muse Wonder Full". Meta's page also claims Muse Code is "Co-trained" with those models for "Better tool use, fewer retries and higher-quality output than a generic wrapper. Where Muse Code sits in Meta's wider plan is in [Meta's AI strategy, with dates](/blog/meta-ai-strategy/)."
 
 <figure class="mg" data-scene="umbrellas"><img src="/blog/assets/media/muse-code-vs-claude-code/umbrellas.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two umbrella stands stand side by side. Umbrellas tagged Muse Spark, Muse Wonder and Muse Image drop into the stand marked Muse Code, and umbrellas tagged Claude models drop into the stand marked Claude Code."><figcaption>Muse models in Muse Code, Claude models in Claude Code. Meta's Muse Code page and Anthropic's pricing page, 14 Oct 2026.</figcaption></figure>
 

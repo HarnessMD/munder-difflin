@@ -3,7 +3,7 @@ title: "What Is Claude Duet? Anthropic's Proactive Agent App, Now Out of Preview
 seoTitle: "Claude Duet: What It Is, Who Can Get It and How It Works (Dec 2026)"
 description: "Claude Duet is Anthropic's proactive agent app, out of research preview since 10 Dec 2026 on Pro, Max, Ultra and Team: who gets it, how it works, its limits."
 date: 2026-10-22
-updated: 2026-12-15
+updated: 2026-12-27
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -25,22 +25,20 @@ faq:
 
 Claude Duet is Anthropic's proactive agent app for work: it briefs you each morning, works on tasks on its own cloud computer and asks before important actions. Since 10 Dec 2026 it is out of research preview, with no waitlist, on Pro, Max, Ultra and Team plans in 153 countries, but not yet in the UK, Switzerland or the EEA.
 
-Update 22 Dec 2026: to use Claude Duet with other agent apps through one office, see [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/) and [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/).
+Update 22 Dec 2026, on using it with other agent apps: [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/) and [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/).
 
-Updated 15 Dec 2026: this page used to describe the research preview.
-
-Sources, all checked on 15 Dec 2026: Anthropic's [launch post](https://claude.com/resources/articles/claude-duet), its [update of 10 Dec 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted), the [product page](https://claude.com/product/claude-duet) and the help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). Duet is one agent. For a team of agents instead, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+Sources, checked on 15 Dec 2026 and again on 26 Dec 2026: Anthropic's [launch post](https://claude.com/resources/articles/claude-duet), its [update of 10 Dec 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted), the [product page](https://claude.com/product/claude-duet) and the help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). Duet is one agent. For a team of agents instead, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is Claude Duet?
 
 Claude Duet is an agent that comes to you, in its own app. The product page says: "Claude Duet is a proactive AI agent for work. It sends you a brief each morning, prepares you for meetings, catches what you might have missed, and starts first drafts of the work you hand over."
 
-| Claude Duet, checked 15 Dec 2026 | What Anthropic says |
+| Claude Duet, checked 26 Dec 2026 | What Anthropic says |
 | --- | --- |
 | Status | Out of research preview since 10 Dec 2026, no waitlist |
 | Plans | Pro, Max, Ultra and Team, "at no additional cost"; Enterprise by private beta |
 | Countries | "available in 153 countries"; not plans billed in the UK, Switzerland or the EEA |
-| Model | Claude Opus 5.5 by default; Claude Fable 5.2 on Max, Ultra and most Team Premium seats |
+| Model | Claude Opus by default (Opus 5.5 on 10 Dec 2026; Opus 5.6 and Sonnet 5.6 are [rolling out](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)); Claude Fable 5.2 on Max, Ultra and most Team Premium seats |
 | Where | iOS, Android, Mac, and the web at claude.ai/duet |
 | Apps it can use | "over 15,000 connectors and plugins in the Claude Marketplace" |
 
@@ -48,13 +46,13 @@ Claude Duet is an agent that comes to you, in its own app. The product page says
 
 Yes, since 10 Dec 2026. Anthropic's update opens with: "Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist."
 
-Where your plan is billed decides access. The help article says "Whether you can use Claude Duet depends on the country your paid plan is billed in," and for the UK, Switzerland and the EEA: "We're working to bring Claude Duet to these regions." Team plans in supported countries switch on by default on 17 Dec 2026 unless an owner keeps Duet off; some organizations, such as those with network egress turned off, are not switched on automatically.
+Where your plan is billed decides access. The help article says "Whether you can use Claude Duet depends on the country your paid plan is billed in," and for the UK, Switzerland and the EEA: "We're working to bring Claude Duet to these regions." Duet is now on by default for most Team plans in supported countries, and an owner can turn it off; some organizations, such as those with network egress turned off, are not switched on automatically.
 
-It opened on 21 Oct as a waitlist preview, at first for Pro and Max subscribers in the US (Anthropic's pages, 22 Oct 2026), and later widened to more users and countries before ending on 10 Dec. Still waiting for that invitation email? You can stop refreshing. See our [Claude Duet waitlist](/blog/claude-duet-waitlist/) page.
+It opened on 21 Oct as a [waitlist](/blog/claude-duet-waitlist/) preview.
 
 ## How do you get Claude Duet?
 
-Download the app from the product page, or open claude.ai/duet in a browser, then sign in with your Claude account. The help article adds that "Apps you've already connected to Claude carry over." The Mac app's [help article](https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac) asks for "A Mac with Apple silicon and macOS 26.5 or later." Our [Claude Duet app guide](/blog/claude-duet-app/) covers devices and setup.
+Download the app from the product page, or open claude.ai/duet in a browser, then sign in with your Claude account. The help article adds that "Apps you've already connected to Claude carry over." The Mac app's [help article](https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac) asks for "A Mac with Apple silicon and macOS 26.5 or later." See our [app guide](/blog/claude-duet-app/).
 
 ## How does Claude Duet work?
 
@@ -72,7 +70,7 @@ There are exceptions. The product page says "There are times it won't always ask
 
 <figure class="mg" data-scene="gate"><img src="/blog/assets/media/what-is-claude-duet/gate.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three lanes. In the top lane, labelled Works on its own, tokens reading Read, Draft and Prepare pass straight through. In the middle lane, Send a message, Make a payment and Delete anything wait at a closed gate labelled Your approval. In the bottom lane, Trade securities and Move money stop at a wall labelled Off limits. Tap Approve to let one waiting token through."><figcaption>What Claude Duet does alone, what waits for you, and what it never does, from Anthropic's launch post (21 Oct 2026) and update (10 Dec 2026).</figcaption></figure>
 
-Purchases use Link or Shop Pay (Pro, Max and Ultra in the US), with a card that works once, up to the amount you approved. The update says "Claude Duet's browser and secure form are also designed not to see your credentials."
+Purchases use Link or Shop Pay (Pro, Max and Ultra; Link in the US, Brazil, Canada, Japan, Mexico and Singapore, Shop Pay in the US), with a card that works once, up to the amount you approved. The update says "Claude Duet's browser and secure form are also designed not to see your credentials."
 
 ## How does Claude Duet use your plan's limits?
 
@@ -94,8 +92,8 @@ They connect: "You can now start a project or Claude Code session from the app,"
 
 ## What are Claude Duet's known limits?
 
-Anthropic's help article lists them. It "checks your accounts at set intervals, so it might not see something urgent right away." It "doesn't make phone calls or send text messages to other people," and on Pro plans and Team Standard seats you can't choose a model. It can also misread a thread or misjudge what is urgent.
+Anthropic's help article lists them. It "checks your accounts at set intervals, so it might not see something urgent right away." It "doesn't make phone calls or send text messages to other people," and its briefs, check ins and scheduled tasks use Duet's defaults, though you can choose a model for chats and tasks you start on Pro, Max and Ultra. It can also misread a thread or misjudge what is urgent.
 
-Two preview limits are gone, per the update of 10 Dec 2026: you can now watch its browser and take over, and in eligible countries it can sign in with logins saved in 1Password.
+Since the update of 10 Dec 2026 you can watch its browser and take over, and in eligible countries it can sign in with logins saved in 1Password.
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-claude-duet/motion.css"><script defer src="/blog/assets/media/what-is-claude-duet/motion.js"></script>
