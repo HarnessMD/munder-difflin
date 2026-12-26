@@ -101,6 +101,20 @@ test('every stack falls through to a system CJK face and an Arabic face', () => 
   }
 });
 
+test('every stack names a system Korean face before its generic family', () => {
+  // Without a Korean face, Windows showed Korean labels in a generic face,
+  // tiny and widely spaced (#1081).
+  for (const [name, stack] of Object.entries(stacks())) {
+    const faces = stack.split(',').map((f) => f.trim().replace(/^"|"$/g, ''));
+    const generic = faces.length - 1;
+    for (const face of ['Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR']) {
+      const at = faces.indexOf(face);
+      assert.ok(at >= 0, `${name} does not name ${face}`);
+      assert.ok(at < generic, `${name} names ${face} after its generic family`);
+    }
+  }
+});
+
 test('tokens.css and tokens.ts do not drift apart', () => {
   // tokens.ts says "mirrors tokens.css — update both together". Nothing enforced
   // that, so a stack could be widened in one file and not the other.
