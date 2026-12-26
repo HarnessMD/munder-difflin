@@ -29,6 +29,8 @@ import {
   submitKeyName,
   submitStillPending,
   submitTextEndsBox,
+  terminalReadyLine,
+  terminalReadySettleMs,
   terminalReadyToReceive,
   typeAndSubmit,
   withSubmitKeyPolicy,
@@ -691,7 +693,9 @@ export class PtySubmitter {
    * readable screen, or, when the screen cannot be read, SessionStart arrived
    * 500 ms ago (never for a queued send, see needsBox). The bracketed paste mode switch is NOT a signal: it comes 0.3
    * to 0.5 s after start and the box 0.85 to 3.4 s. Other providers keep the
-   * old rule (first output plus a settle). Known ready per process id. At the
+   * old rule (first output plus a settle), except one with a ready line on a
+   * readable screen (terminalReadyLine, Rovo CLI), which waits for that line
+   * the way Claude waits for its box. Known ready per process id. At the
    * 30 s limit a terminal that has printed anything is taken as ready, as
    * before this change, rather than never delivering; a Claude screen we can
    * read and that has no box yet gets until READY_BOX_LIMIT_MS first. The
@@ -736,7 +740,15 @@ export class PtySubmitter {
 
   private async readyNow(req: PtySubmitRequest, info: PtyInfo, elapsed: number): Promise<string | null> {
     if (req.provider !== 'claude') {
-      return terminalReadyToReceive(info.hasOutput, elapsed, req.provider) ? 'settle' : null;
+      if (!terminalReadyToReceive(info.hasOutput, elapsed, req.provider)) return null;
+      // An engine whose first output comes long before its input (terminalReadyLine, Rovo CLI) is typed into
+      // once its own TUI has shown that line for the settle. A screen that cannot be read keeps the old rule.
+      const line = terminalReadyLine(req.provider);
+      if (!line) return 'settle';
+      const p = await this.deps.probe(req.ptyId, { cols: info.cols, rows: info.rows }).catch(() => null);
+      if (!p?.lines) return 'settle';
+      if (!p.lines.some((l) => line.test(l))) { this.boxSince.delete(req.ptyId); return null; }
+      return this.boxStableFor(req.ptyId, info.pid, 'ready-line') >= terminalReadySettleMs(req.provider) ? 'screen' : null;
     }
     const p = await this.deps.probe(req.ptyId, { cols: info.cols, rows: info.rows }).catch(() => null);
     if (p?.lines) {
@@ -814,9 +826,14 @@ export class PtySubmitter {
   }
 
   private async boxStillDue(req: PtySubmitRequest, info: PtyInfo): Promise<boolean> {
-    if (req.provider !== 'claude') return false;
+    // Rovo CLI's launcher can sit on an upgrade question past READY_TIMEOUT_MS: its Enter must not answer that.
+    const line = terminalReadyLine(req.provider);
+    if (req.provider !== 'claude' && !line) return false;
     const p = await this.deps.probe(req.ptyId, { cols: info.cols, rows: info.rows }).catch(() => null);
-    return !!p?.lines && inputBoxText(p.lines) === null;
+    if (!p?.lines) return false;
+    if (!line) return inputBoxText(p.lines) === null;
+    // Due until the line has been up for the settle, so a TUI that comes up late is not typed into mid-draw.
+    return !p.lines.some((l) => line.test(l)) || this.boxStableFor(req.ptyId, info.pid, 'ready-line') < terminalReadySettleMs(req.provider);
   }
 
   /**

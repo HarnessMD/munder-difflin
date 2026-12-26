@@ -654,10 +654,12 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     // The hive protocol is typed into the TUI after boot (Crush, Cursor), never
     // passed as `rovo run [MESSAGE]`: with a message Rovo runs its legacy
     // non-interactive mode, which answers once and exits, and refuses any tool
-    // call that needs approval because there is no one to ask. With no billing
-    // site saved yet Rovo first asks which site's credits to use (seen in the
-    // legacy mode); a seed's Enter would answer that picker, so start Rovo once
-    // by hand first.
+    // call that needs approval because there is no one to ask. The `rovo`
+    // launcher runs an upgrade check before the TUI starts, so the seed waits
+    // for Rovo's own footer, not its first output (terminalReadyLine). With no
+    // billing site saved yet Rovo first asks which site's credits to use (seen
+    // in the legacy mode); a seed's Enter would answer that picker, so start
+    // Rovo once by hand first.
     initialPromptFlag: undefined,
     seedDelivery: 'type-into-tui',
     // `rovo run --restore <id>` (alias `--resume`) continues a saved session;

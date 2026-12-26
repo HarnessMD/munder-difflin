@@ -969,3 +969,15 @@ export function terminalReadyToReceive(
   }
   return hasOutput !== false && elapsedMs >= terminalReadySettleMs(provider);
 }
+
+/**
+ * A line an engine's own TUI draws only once it takes input, for an engine
+ * that prints long before then; null for the rest (first output plus a
+ * settle). Rovo CLI: its `rovo` launcher first runs an upgrade check, and may
+ * upgrade or ask, then the TUI sets up the terminal and draws its input. Keys
+ * sent before that are lost: a hive seed typed 13.5 s after spawn was, while a
+ * paste 0.4 s after this footer was taken (Rovo CLI 202612.18.1).
+ */
+export function terminalReadyLine(provider: AgentProvider): RegExp | null {
+  return provider === 'rovo' ? /Uses AI\. Verify results/ : null;
+}
