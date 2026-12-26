@@ -31,6 +31,17 @@ test('an installed engine is installed, whatever its installer story', () => {
   assert.equal(classifyEngineAvailability(s, 'grok').path, '/usr/local/bin/grok');
 });
 
+test('an engine whose default command carries a subcommand is probed by its program', () => {
+  // Rovo CLI starts as `rovo run`; the PATH probe must look for `rovo`, not a
+  // program literally named "rovo run".
+  const row = toolCatalog().find((spec) => spec.id === 'engine:rovo');
+  assert.equal(row.bin, 'rovo');
+  assert.equal(classifyEngineAvailability(statusesFor(['rovo']), 'rovo').state, 'installed');
+  const missing = classifyEngineAvailability(statusesFor([]), 'rovo');
+  assert.equal(missing.state, 'installs-on-first-run');
+  assert.equal(engineBlocksOnboarding(missing), false);
+});
+
 test('a missing engine with an installer installs on first run and does not block', () => {
   const s = statusesFor([]);
   for (const id of ['claude', 'codex', 'opencode', 'crush', 'pi', 'copilot']) {

@@ -284,6 +284,8 @@ export type { CatalogModel, ModelCatalog } from '@shared/modelCatalogPayload';
  *    quick-picks and the command field stays editable for any live slug.
  *  - grok: the models reported by the installed Grok CLI (`grok models`).
  *  - kimi: managed Kimi Code aliases accepted by `kimi --model <alias>`.
+ *  - rovo: `rovo run --model` takes an id from Rovo's in-session /models list.
+ *    Besides CLI default only `auto` ships, the one value `rovo run --help` names.
  *  - custom: no presets at all; the command field is the whole interface.
  */
 const BAKED: ModelCatalog = modelCatalog;

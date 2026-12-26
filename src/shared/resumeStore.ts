@@ -35,7 +35,8 @@
  *
  * No spec, so attach-only: OpenCode (1.x keeps sessions in opencode.db, a
  * SQLite file, not a directory per session), Gemini, Antigravity, Crush,
- * Copilot (stores not verifiable on the machine this was written on).
+ * Copilot (stores not verifiable on the machine this was written on), Rovo
+ * (~/.rovo/sessions/<id>, which `sessions.persistenceDir` in its config moves).
  */
 import type { AgentProvider } from './agentProvider';
 

@@ -72,6 +72,39 @@ test('Pi is a first-class inferred provider with hooks, positional bootstrap, an
   assert.equal(preset.resumeFlag, '--session');
 });
 
+test('Rovo CLI is a first-class inferred provider: run subcommand, seed typed into the TUI, --restore, --yolo', () => {
+  assert.equal(isAgentProvider('rovo'), true);
+  assert.equal(inferAgentProvider('rovo run --yolo'), 'rovo');
+  assert.equal(inferAgentProvider('/Users/test/.local/bin/rovo run --model auto'), 'rovo');
+  assert.equal(inferAgentProvider('C:\\Users\\me\\AppData\\Local\\Programs\\rovo\\bin\\rovo.cmd run'), 'rovo');
+
+  const preset = providerPreset('rovo');
+  // Top-level `rovo` takes no options, so the subcommand rides in the default command.
+  assert.equal(preset.defaultCommand, 'rovo run');
+  assert.equal(preset.autoFlag, '--yolo');
+  assert.equal(preset.autoModeFlag, '--yolo');
+  assert.equal(preset.supportsModel, true);
+  assert.equal(preset.modelFlag, '--model');
+  assert.equal(preset.hiveAware, false);
+  // No hook bridge, so no inbox drain: mail bounces to the god.
+  assert.equal(preset.canReceiveInbox, false);
+  assert.equal(preset.bridge, undefined);
+  assert.equal(preset.hookBridge, undefined);
+  assert.equal(preset.initialPromptFlag, undefined);
+  // `rovo run <message>` is Rovo's one-shot legacy mode (it answers and exits),
+  // so the protocol is typed into the TUI and never rides on argv.
+  assert.equal(preset.seedDelivery, 'type-into-tui');
+  assert.equal(preset.positionalInitialPrompt, undefined);
+  assert.equal(preset.resumeFlag, '--restore');
+  assert.equal(preset.resumeSubcommand, undefined);
+  assert.equal(preset.installCommand, undefined);
+  assert.equal(preset.nativeInstallCommand.posix, 'curl -fsSL https://teamwork-graph.atlassian.com/cli/rovo-install | bash');
+  assert.equal(preset.nativeInstallCommand.win32, 'powershell -c irm https://acli.atlassian.com/plugins/rovodev/install.ps1 ^| iex');
+  // The win32 form is wrapped verbatim in `cmd /d /s /c "…"`.
+  assert.ok(!preset.nativeInstallCommand.win32.includes('"'));
+  assert.ok(!preset.nativeInstallCommand.posix.includes('"'));
+});
+
 test('every non-hive-aware inbox provider declares exactly one bootstrap delivery path', () => {
   for (const preset of AGENT_PROVIDER_PRESETS) {
     if (preset.hiveAware || !preset.canReceiveInbox) continue;
@@ -111,6 +144,15 @@ test('provider commands use matching models and equivalent bypass modes', () => 
     buildSpawnCommand(autoConfig, 'pro', 'gemini'),
     'gemini --model pro --approval-mode=yolo'
   );
+  // Rovo's flags follow its `run` subcommand.
+  assert.equal(
+    buildSpawnCommand(autoConfig, 'auto', 'rovo'),
+    'rovo run --model auto --yolo'
+  );
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'claude', autoMode: false }, undefined, 'rovo'),
+    'rovo run'
+  );
 });
 
 test('model picker options stay provider-specific', () => {
@@ -146,6 +188,11 @@ test('model picker options stay provider-specific', () => {
     modelsForProvider('gemini').map((model) => model.id),
     [undefined, 'auto', 'pro', 'flash', 'flash-lite']
   );
+  // Not the Claude list an unknown provider falls back to.
+  assert.deepEqual(
+    modelsForProvider('rovo').map((model) => model.id),
+    [undefined, 'auto']
+  );
   assert.deepEqual(modelsForProvider('custom'), []);
 });
 
@@ -174,13 +221,13 @@ test('onboarding lists every engine — orchestrator-capable first, workers-only
     modelProvidersForAgent(true).map((preset) => preset.id),
     'selectable rows are exactly the god-eligible engines, same order'
   );
-  assert.deepEqual(workersOnly.map((preset) => preset.id), ['kimi', 'copilot']);
+  assert.deepEqual(workersOnly.map((preset) => preset.id), ['kimi', 'copilot', 'rovo']);
   assert.ok(!eligible.concat(workersOnly).some((preset) => preset.id === 'custom'));
 });
 
 test('God only sees providers that can drain hive inbox messages', () => {
-  // God-eligible = supportsModel && canReceiveInbox: kimi and copilot are
-  // excluded (no inbox drain path), custom is excluded (no model picker).
+  // God-eligible = supportsModel && canReceiveInbox: kimi, copilot and rovo
+  // are excluded (no inbox drain path), custom is excluded (no model picker).
   // Cursor is interactive (no -p) so it IS god-eligible.
   assert.deepEqual(
     modelProvidersForAgent(true).map((preset) => preset.id),
@@ -188,6 +235,6 @@ test('God only sees providers that can drain hive inbox messages', () => {
   );
   assert.deepEqual(
     modelProvidersForAgent(false).map((preset) => preset.id),
-    ['claude', 'codex', 'grok', 'kimi', 'gemini', 'antigravity', 'qwen', 'opencode', 'crush', 'pi', 'copilot', 'cursor']
+    ['claude', 'codex', 'grok', 'kimi', 'gemini', 'antigravity', 'qwen', 'opencode', 'crush', 'pi', 'copilot', 'cursor', 'rovo']
   );
 });
