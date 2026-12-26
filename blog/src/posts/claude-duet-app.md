@@ -2,7 +2,7 @@
 title: "Claude Duet App: Out Now on iPhone, Android, Mac and Web, How to Get It"
 description: "The Claude Duet app is out of preview with no waitlist: get it on iPhone, Android or Mac, or use claude.ai/duet. Who can get it, setup, and the cost."
 date: 2026-10-23
-updated: 2026-12-14
+updated: 2026-12-27
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -90,7 +90,7 @@ No. The help article says Duet is available on Pro, Max, Ultra, and Team plans "
 
 ## What does the app do once you are in?
 
-It messages you first. It runs on "Claude Opus 5.5 by default," sends a morning brief, and checks your connected apps every few hours. The product page says it "is designed to check with you before actions like sending a sensitive message or making a payment," though "There are times it won't always ask, for example when it runs a task you've scheduled." It can also hand work to Claude Code: the help article says "you can ask it to start a Claude Code session or to post an update in a project." The [explainer](/blog/what-is-claude-duet/) covers the approval rules in full.
+It messages you first. It runs on Claude Opus by default (Opus 5.5 on 10 Dec 2026; Opus 5.6 and Sonnet 5.6 are [rolling out](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)), sends a morning brief, and checks your connected apps every few hours. The product page says it "is designed to check with you before actions like sending a sensitive message or making a payment," though "There are times it won't always ask, for example when it runs a task you've scheduled." It can also hand work to Claude Code: the help article says "you can ask it to start a Claude Code session or to post an update in a project." The [explainer](/blog/what-is-claude-duet/) covers the approval rules in full.
 
 ## What if you cannot get it yet?
 

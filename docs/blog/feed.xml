@@ -8,12 +8,28 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
+    <title>How to Automate Your Content With Muse + an Office of Agents</title>
+    <link href="https://munderdiffl.in/blog/automate-content-with-meta-muse/" />
+    <id>https://munderdiffl.in/blog/automate-content-with-meta-muse/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</summary>
+  </entry>
+  <entry>
     <title>How to Connect Meta Muse to Your Munder Difflin Office Over MCP</title>
     <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/" />
     <id>https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/</id>
     <published>2026-12-27T00:00:00.000Z</published>
     <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
     <summary>Connect Munder Difflin to Meta Muse with a private custom connector: the address, what you need first, the steps, the 20 tools and how approvals work.</summary>
+  </entry>
+  <entry>
+    <title>Meta&#39;s Real AI Strategy: Personal Superintelligence, Not Another Chatbot</title>
+    <link href="https://munderdiffl.in/blog/meta-ai-strategy/" />
+    <id>https://munderdiffl.in/blog/meta-ai-strategy/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Meta&#39;s AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.</summary>
   </entry>
   <entry>
     <title>What Is Meta Muse? An AI Agent With Its Own Computer</title>
@@ -470,21 +486,5 @@
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>xQc&#39;s AI game streams ran into thousands of dollars of tokens. Here is how much he has spent, why swarms burn tokens, and how to build the same way for less.</summary>
-  </entry>
-  <entry>
-    <title>What Is GPT-Ada? OpenAI&#39;s Invite Only Model, Explained (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/what-is-gpt-ada/" />
-    <id>https://munderdiffl.in/blog/what-is-gpt-ada/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-Ada is OpenAI&#39;s invite only model, announced 21 Dec 2026 for approved Voyager partners. What it can do, who gets it and what is still unknown.</summary>
-  </entry>
-  <entry>
-    <title>What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In</title>
-    <link href="https://munderdiffl.in/blog/what-is-openai-voyager/" />
-    <id>https://munderdiffl.in/blog/what-is-openai-voyager/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenAI Voyager gives selected companies and research groups models the public cannot use, starting with GPT-Ada. Partners and access, checked 21 Dec 2026.</summary>
   </entry>
 </feed>

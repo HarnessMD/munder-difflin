@@ -24,7 +24,19 @@
   <url><loc>https://munderdiffl.in/blog/topics/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://munderdiffl.in/blog/about/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url>
+    <loc>https://munderdiffl.in/blog/automate-content-with-meta-muse/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/meta-ai-strategy/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2167,7 +2179,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-duet-app/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2191,7 +2203,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-duet-alternatives/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2215,7 +2227,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-claude-duet/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2611,7 +2623,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-gemini-spark/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2641,7 +2653,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/chatgpt-dots-alternatives/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2665,7 +2677,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/grok-bot-pricing/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2683,7 +2695,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/meta-muse-vs-grok-bot/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

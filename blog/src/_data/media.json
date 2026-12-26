@@ -9236,5 +9236,27 @@
       "prompt": "Title card: the hero scene in assets/media/what-is-meta-muse/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "automate-content-with-meta-muse": {
+    "inline": {},
+    "title": "How to Automate Your Content With Muse + an Office of Agents",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/automate-content-with-meta-muse/hero.png",
+      "alt": "Pixel art title card. A toy train with a wagon of sheets, one with a framed picture and one with film cans has stopped on a round track in a bright room. Six agents stand around the track with sheets, a picture and film cans. In the middle one person sits on a stool in front of a film camera, and a phone labelled Muse stands beside the track like a station sign. Title: Your content, on a loop.",
+      "prompt": "Title card: the hero scene in assets/media/automate-content-with-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "meta-ai-strategy": {
+    "inline": {},
+    "title": "Meta's Real AI Strategy: Personal Superintelligence, Not Another Chatbot",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/meta-ai-strategy/hero.png",
+      "alt": "Pixel art title card. A big pale blue plan covers the back wall, with two rows of small houses in white lines and a helper at each door. In front, only the first two houses are built in full colour. A small helper waves outside one of them, an office worker with a coffee cup stands beside them, and planks and a paint pot lie at the right. Title: Meta's real AI plan.",
+      "prompt": "Title card: the hero scene in assets/media/meta-ai-strategy/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }
