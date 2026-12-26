@@ -114,6 +114,15 @@ const SHIPPED = {
     ["claude-opus-4-8-high", "Opus 4.8 1M"],
     ["claude-sonnet-5-thinking-high", "Sonnet 5 1M Thinking"]
   ],
+  maki: [
+    [undefined, "CLI default"],
+    ["anthropic/claude-opus-5", "Claude Opus 5 (Anthropic)"],
+    ["anthropic/claude-sonnet-5", "Claude Sonnet 5 (Anthropic)"],
+    ["openai/gpt-5.6-sol", "GPT-5.6 Sol (OpenAI)"],
+    ["openai/gpt-5.6-terra", "GPT-5.6 Terra (OpenAI)"],
+    ["google/gemini-2.5-pro", "Gemini 2.5 Pro (Google)"],
+    ["google/gemini-2.5-flash", "Gemini 2.5 Flash (Google)"]
+  ],
 };
 
 /** A stand-in catalog: the real one is deliberately all-unbounded (the port had
@@ -157,7 +166,7 @@ test('the catalog is the schema config.ts expects', () => {
   assert.deepEqual(
     Object.keys(catalog.providers).sort(),
     ['antigravity', 'claude', 'copilot', 'codex', 'crush', 'cursor', 'custom',
-      'gemini', 'grok', 'kimi', 'opencode', 'pi', 'qwen'].sort()
+      'gemini', 'grok', 'kimi', 'maki', 'opencode', 'pi', 'qwen'].sort()
   );
 });
 

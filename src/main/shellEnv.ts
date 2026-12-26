@@ -271,6 +271,11 @@ const WINDOWS_FALLBACK_LOCATIONS: readonly WindowsFallbackLocation[] = [
     commands: ['agy'],
     root: 'LOCALAPPDATA',
     segments: ['agy', 'bin', 'agy.exe']
+  },
+  {
+    commands: ['maki'],
+    root: 'LOCALAPPDATA',
+    segments: ['maki', 'maki.exe']
   }
 ];
 

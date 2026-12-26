@@ -93,6 +93,35 @@ test('cursor preset is interactive (no -p), uses force+trust auto flags, types s
   assert.strictEqual(ap.bridgeOf('cursor'), undefined, 'no hook/proxy bridge yet');
 });
 
+test('maki is a recognized, selectable, god-eligible provider', () => {
+  assert.ok(ap.isAgentProvider('maki'), 'isAgentProvider("maki")');
+  assert.ok(ap.AGENT_PROVIDER_PRESETS.some((p) => p.id === 'maki'), 'preset registered');
+  assert.strictEqual(ap.canReceiveInbox('maki'), true, 'interactive TUI can receive inbox');
+  assert.strictEqual(ap.inferAgentProvider('maki'), 'maki');
+  assert.strictEqual(ap.inferAgentProvider('/Users/me/.local/bin/maki --model anthropic/claude-sonnet-5'), 'maki');
+});
+
+test('maki preset stays interactive and takes the hive brief after `--`', () => {
+  const p = ap.providerPreset('maki');
+  assert.strictEqual(p.defaultCommand, 'maki', 'default command binary');
+  assert.strictEqual(p.initialPromptFlag, '--', 'a prompt behind `--` is never read as a subcommand');
+  assert.strictEqual(ap.autoModeFlagForProvider('maki'), '--yolo --disallowed-tools question', 'never stops to ask');
+  assert.strictEqual(p.autoFlag, p.autoModeFlag, 'autoFlag mirrors autoModeFlag');
+  assert.ok(p.supportsModel && p.modelFlag === '--model', 'model picker + --model');
+  assert.strictEqual(p.recommendedOrchestratorModel, 'anthropic/claude-opus-5');
+  assert.strictEqual(p.resumeFlag, '--resume', 'session resume flag');
+  assert.strictEqual(p.hiveAware, false, 'no Claude-only identity injection');
+  assert.strictEqual(ap.bridgeOf('maki'), undefined, 'no hook/proxy bridge yet');
+});
+
+test('maki never gets --yolo next to its own alias, which it refuses to start with', () => {
+  assert.deepStrictEqual(ap.argsWithAutoModeFlag([], true, 'maki'), ['--yolo', '--disallowed-tools', 'question']);
+  assert.deepStrictEqual(ap.argsWithAutoModeFlag([], false, 'maki'), []);
+  for (const flag of ['--yolo', '--dangerously-skip-permissions']) {
+    assert.deepStrictEqual(ap.argsWithAutoModeFlag([flag], true, 'maki'), [flag], flag);
+  }
+});
+
 test('codex preset still resolves (no regression)', () => {
   assert.strictEqual(ap.inferAgentProvider('codex'), 'codex');
   assert.strictEqual(ap.providerPreset('codex').defaultCommand, 'codex');

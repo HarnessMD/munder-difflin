@@ -107,6 +107,17 @@ export interface ResumeForm {
 }
 
 /**
+ * The argv that resumes `sid` with the engine's own flag. It goes last, except
+ * for an engine that takes its prompt after `--` (Maki): behind the `--` the
+ * flag is one more positional and the CLI refuses to start, so it goes in front.
+ * Any other `--` is a wrapper's (`mise exec -- opencode`) and is left alone.
+ */
+export function withResume(args: readonly string[], flag: string, sid: string, promptFlag?: string): string[] {
+  const end = promptFlag === '--' && args[args.length - 2] === '--' ? args.length - 2 : args.length;
+  return [...args.slice(0, end), flag, sid, ...args.slice(end)];
+}
+
+/**
  * The same argv as a FRESH start, for any engine: Codex's `resume <id>`
  * subcommand, or the engine's own resume flag with the id after it
  * (`--resume <id>`, `--session <id>`, `--conversation=<id>`). Every other

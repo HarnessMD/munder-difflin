@@ -146,6 +146,8 @@ export function sessionIdFits(provider: AgentProvider | undefined, sid: string):
   // session: `qwen --resume` cannot open it, and recorded it flipped the key against Qwen's own id from the usage
   // reader (qwenUsage.ts) on every response, rewriting registry.json each time (Dwight, PR #985 F1).
   if (provider === 'qwen') return !sid.startsWith('proxy-');
+  // Maki names a session by the base58 of 16 bytes. Another engine's id gets "not found" and exit 1 (0.8.2).
+  if (provider === 'maki') return /^[1-9A-HJ-NP-Za-km-z]{16,22}$/.test(sid);
   return true;
 }
 

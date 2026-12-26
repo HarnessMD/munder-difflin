@@ -87,6 +87,8 @@ export const LOGIN_HOSTS: Record<AgentProvider, readonly string[]> = {
   pi: ['claude.ai', 'auth.openai.com', 'github.com', 'accounts.google.com'],
   copilot: ['github.com'],
   cursor: ['cursor.com', 'authenticator.cursor.sh'],
+  // Maki signs in to whichever provider the person picks from its own list, so no host is vouched for.
+  maki: [],
   custom: []
 };
 /** Hosts matched as THEMSELVES ONLY, never a subdomain, and only under ONE

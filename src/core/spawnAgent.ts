@@ -26,6 +26,7 @@ import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
 import { pickResumableSession } from '../shared/resumeKey';
 import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
+import { withResume } from '../shared/resumeRetry';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
 import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
 import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from '../main/cliInstall';
@@ -646,7 +647,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           resumeNotFound = true;
         } else {
           const args = opts.args ?? [];
-          if (!args.includes(rf)) { args.push(rf, sid); opts.args = args; didResume = true; resumedSession = sid; }
+          if (!args.includes(rf)) { opts.args = withResume(args, rf, sid, preset.initialPromptFlag); didResume = true; resumedSession = sid; }
         }
       } else if (sid && rsub) {
         // Subcommand form (Codex): `codex resume [OPTIONS] [SESSION_ID]` — the
