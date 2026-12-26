@@ -67,7 +67,7 @@
   "description": "How to run autonomous AI agents safely: permission modes and the bypassPermissions foot-gun, workspace isolation, and what to gate vs. allow.",
   "image": ["https://munderdiffl.in/blog/assets/media/agent-security-and-sandboxing/hero.png"],
   "datePublished": "2026-06-04T00:00:00.000Z",
-  "dateModified": "2026-06-04T00:00:00.000Z",
+  "dateModified": "2026-12-25T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -98,9 +98,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is the safest way to run autonomous AI coding agents?", "acceptedAnswer": { "@type": "Answer", "text": "Defense in depth, not a single switch. The per-action permission prompt is one gate; once you turn it off for unattended speed (bypassPermissions / 'auto mode'), safety has to come from structure: run each agent in an isolated workspace, scope its filesystem and credentials, keep destructive operations out of reach, observe every action, and audit. Gate the few genuinely dangerous things; let the rest flow." } },
-    { "@type": "Question", "name": "Is it safe to run Claude Code with --permission-mode bypassPermissions?", "acceptedAnswer": { "@type": "Answer", "text": "It's the right default for unattended, control-room workflows — but it's a foot-gun on production repos, because the agent won't pause before file edits or shell commands. Make it safe by containing it: a throwaway git worktree, no production credentials in the environment, and an audit log. Reserve un-sandboxed bypass mode for repos where the worst case is acceptable." } },
-    { "@type": "Question", "name": "How do you sandbox an AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "Layer constraints: isolate its workspace (a per-agent git worktree so changes are a throwaway branch), limit what it can reach (scoped filesystem, no prod secrets), keep a single committer so agents can't rewrite history, use a PreToolUse hook as a programmable policy gate, and validate any untrusted input at the boundary before the agent acts on it." } }
+    { "@type": "Question", "name": "What is the safest way to run autonomous AI coding agents?", "acceptedAnswer": { "@type": "Answer", "text": "Defense in depth, not a single switch. The per-action permission prompt is one gate; once you turn it off for unattended speed (bypassPermissions), safety has to come from structure: run each agent in a container or VM, scope its filesystem and credentials, keep destructive operations out of reach, observe every action, and audit. Gate the few genuinely dangerous things; let the rest flow." } },
+    { "@type": "Question", "name": "Is it safe to run Claude Code with --permission-mode bypassPermissions?", "acceptedAnswer": { "@type": "Answer", "text": "Not on your own computer without isolation. Anthropic's docs, read 25 Dec 2026, say to use it only in isolated environments such as containers or VMs without internet access. A git worktree gives the agent its own branch and folder, but it doesn't limit what the agent can read, change, delete or send elsewhere on your computer. For fewer prompts with a safety check, use Claude Code's auto mode." } },
+    { "@type": "Question", "name": "How do you sandbox an AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "Run the whole agent in a container or VM with limited network access and no production secrets. A git worktree only gives the agent its own branch and folder; it is not a sandbox. Add deny rules and a PreToolUse hook as policy gates, and validate untrusted input before the agent acts on it." } }
     
   ]
 }
@@ -184,6 +184,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-04">4 Jun 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -200,11 +202,10 @@
         <p class="lbl">The short answer</p>
         <div class="a long"><p>Security for autonomous agents isn't one
 switch — it's <strong>defense in depth</strong>. The per-action <strong>permission prompt</strong> is one
-gate, but the moment you turn it off for unattended speed (<code>bypassPermissions</code>, a.k.a. "auto
-mode"), you've removed the last interactive check — so safety has to become <strong>structural</strong>:
-isolate the workspace, scope the filesystem and credentials, keep destructive ops out of reach, observe
+gate, but the moment you turn it off for unattended speed (<code>bypassPermissions</code>), you've removed most of the interactive checks — so safety has to become <strong>structural</strong>:
+run it in a container or VM, scope the filesystem and credentials, keep destructive ops out of reach, observe
 every action, and audit. <strong>Gate the few genuinely dangerous things; let the rest flow.</strong></p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-04">4 Jun 2026</time></p>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-25">25 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -247,7 +248,7 @@ every action, and audit. <strong>Gate the few genuinely dangerous things; let th
         </div>
 
         
-<p>An AI agent that can edit files and run shell commands is, by design, holding a loaded tool. The whole
+<p>The whole
 point of an agent is that it acts without asking you about every step — which is also exactly what makes
 security a real design question, not an afterthought. This post is a practical map of the layers that
 keep autonomous agents safe, grounded in how a <a href="/#what">multi-agent harness</a> actually wires them.</p>
@@ -255,20 +256,16 @@ keep autonomous agents safe, grounded in how a <a href="/#what">multi-agent harn
         <section class="sec" aria-labelledby="the-core-tension-autonomy-vs-a-gate">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-core-tension-autonomy-vs-a-gate" tabindex="-1">The core tension: autonomy vs. a gate <a class="anchor" href="#the-core-tension-autonomy-vs-a-gate" aria-hidden="true">#</a></h2>
-<p>Coding agents ship with a built-in gate: the <strong>permission prompt</strong>. By default Claude Code pauses before
-a sensitive action and asks. That’s great when a human is watching — and useless when the entire premise
+<p>Coding agents ship with a built-in gate: the <strong>permission prompt</strong>. In Manual mode Claude Code
+asks before most edits, shell commands and network requests. That’s great when a human is watching — and useless when the entire premise
 is “run a hive of agents unattended overnight.” You can’t approve a prompt you’re asleep for. If the prompts are wearing you down in the daytime too, see <a href="/blog/why-does-claude-code-keep-asking-for-permission/">why Claude Code keeps asking for permission</a>.</p>
-<p>So autonomous setups reach for the other end of the dial. In Munder Difflin that’s <strong>auto mode</strong>, which
-spawns each agent with <code>--permission-mode bypassPermissions</code>. The onboarding flow says it plainly:</p>
-<blockquote>
-<p>Agents in the harness run <strong>unattended</strong>. By default, every agent is spawned with
-<code>--permission-mode bypassPermissions</code> — meaning claude won’t pause to ask you before file edits or
-shell commands. This is the right default for the “control room” experience; it’s also a loaded
-foot-gun on production repos.</p>
-</blockquote>
-<p>That honesty is the right framing. Bypass mode isn’t reckless — it’s the <em>correct</em> default for an
-unattended control room. But it removes the last interactive gate, so the safety has to live somewhere
-else. The rest of this post is “somewhere else.” One side effect worth knowing: a bypass session also skips plan mode’s edit block, as <a href="/blog/how-to-use-claude-code-plan-mode/">how to use Claude Code plan mode</a> explains. To swap bypass for Claude Code’s classifier based auto mode on one agent, see <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
+<p>So autonomous setups reach for the other end of the dial. In Munder Difflin that’s its own <strong>Auto Mode</strong>, which is
+on by default and starts each Claude Code agent with <code>--permission-mode bypassPermissions</code>. It is not Claude Code’s auto mode.</p>
+<p>Know what that default means. Anthropic’s <a href="https://code.claude.com/docs/en/permission-modes">permission modes page</a>,
+read 25 Dec 2026, says to use bypass mode only in isolated environments such as containers or VMs without
+internet access, and your own computer is not one. <a href="/blog/is-claude-dangerously-skip-permissions-safe/">Is Claude’s dangerously skip permissions flag
+safe?</a> lists what still holds and how to switch the default
+off. If you do run it, the safety has to live somewhere else: the rest of this post. In an interactive terminal, a bypass session can also make edits that plan mode would block, as <a href="/blog/how-to-use-claude-code-plan-mode/">how to use Claude Code plan mode</a> explains. To swap bypass for Claude Code’s classifier based auto mode on one agent, see <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/agent-security-and-sandboxing/note-1.png" alt="Hand-drawn sketch from “Running AI Agents Safely: Permission Modes and Sandboxing”" loading="lazy" decoding="async" /></figure>
 
         </section>
@@ -278,32 +275,25 @@ else. The rest of this post is “somewhere else.” One side effect worth knowi
 <p>If you can’t rely on a human clicking “approve,” you make the dangerous things structurally hard to
 reach. Five layers do most of the work.</p>
 <p><strong>1. Isolate the workspace.</strong> Run each agent in its own <a href="/blog/claude-code-git-worktrees-vs-hive/">git worktree</a>,
-so its changes are a throwaway branch in a separate directory — never your main checkout. An agent that
-goes off the rails overnight has made a mess you can delete, not a mess you have to untangle. Isolation
-turns “the agent broke something” into “the agent’s branch is wrong,” which is a much smaller problem.</p>
-<p><strong>2. Shrink the blast radius.</strong> In a hive, <strong>agents never call git</strong> — only the coordinating main
-process commits, the <a href="/blog/single-committer-git-pattern/">single-committer pattern</a>. That alone removes
-a whole class of damage: an agent can’t force-push, rewrite history, or stomp another agent’s branch,
-because it doesn’t hold the git hammer at all. The same instinct applies to everything sharp: keep
-production credentials out of the agent’s environment, and scope its filesystem access. (Munder Difflin’s
-own file IPC is sandboxed to a root path — operations take a root plus a relative path, so a request
-can’t wander outside it.)</p>
+so its changes go to a throwaway branch in a separate directory. If the agent stays in that folder, a bad night is a branch you can delete. But a worktree doesn’t lock the agent in. It shares one Git repository with your main checkout, so a bypass agent can still delete or force push your other branches, and it can reach files outside its folder. Unattended bypass sessions also need a container or VM.</p>
+<p><strong>2. Shrink the blast radius.</strong> In the hive’s own folder, only the coordinating main process
+commits, the <a href="/blog/single-committer-git-pattern/">single-committer pattern</a>. In your project repos an agent
+can run git, and in bypass mode a force push can run without asking, so protect your branches on the remote. The same instinct applies to everything sharp: keep
+production credentials out of the agent’s environment, and scope its filesystem access.</p>
 <p><strong>3. Keep a programmable gate.</strong> Turning off the <em>prompt</em> doesn’t mean turning off <em>policy</em>. Claude
 Code’s <strong>PreToolUse hook</strong> fires before every tool call — Munder Difflin already wires one on every tool
 (it uses it to animate the live office floor), and that exact hook point is where you can inspect a tool
 call and allow, ask, or <strong>deny</strong> it. A few lines of policy at PreToolUse — “never let <code>rm -rf</code> outside
-the worktree,” “block writes to <code>.env</code>” — is a gate that works even when no human is watching. (More on
+the worktree,” “block writes to <code>.env</code>” — is a gate that works even when no human is watching. By default a hook that crashes lets the call through, so set <code>&quot;onFailure&quot;: &quot;block&quot;</code> (Claude Code v2.1.295 or later). (More on
 the lifecycle in <a href="/blog/claude-code-hooks-explained/">Claude Code hooks, explained</a>.)</p>
 <p><strong>4. Don’t trust input from outside.</strong> The moment an agent acts on input from beyond its own session —
 a webhook, a Slack message, an issue body — that input is untrusted. The harness’s Slack integration is
-the model to copy: every inbound request is HMAC-verified against a signing secret, replay-guarded to a
-five-minute window, and size-capped <em>before a single byte is parsed</em>. Anything that fails gets a <code>403</code>.
+the model to copy: every inbound request is size-capped, HMAC-verified against a signing secret and replay-guarded to a five-minute window <em>before it is parsed</em>. An oversized request gets a <code>413</code>; a bad signature or an old timestamp gets a <code>403</code>.
 Validate at the boundary, then let the agent act.</p>
 <p><strong>5. Observe and audit.</strong> You can’t secure what you can’t see. An <a href="/blog/append-only-event-log-agents/">append-only event
-log</a> records every action in order, so “what did the agent do at
-2 a.m.?” has a precise, timestamped answer — and the genuinely critical calls can still pause for a human
-through <a href="/blog/human-in-the-loop-approving-ai-agents/">native approvals</a>. Bypass mode and a human gate
-aren’t mutually exclusive: most actions flow, the few that matter still wait.</p>
+log</a> records events in order, each with a timestamp. Munder Difflin’s log covers coordination, such as messages, task changes and agent starts and exits, not every command an agent runs. For that, read the agent’s own session transcript. In bypass mode critical calls don’t wait by themselves: write an
+ask rule for each one, and matching calls still prompt. See <a href="/blog/human-in-the-loop-approving-ai-agents/">native
+approvals</a>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/agent-security-and-sandboxing/note-2.png" alt="Hand-drawn sketch from “Running AI Agents Safely: Permission Modes and Sandboxing”" loading="lazy" decoding="async" /></figure>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
@@ -334,10 +324,10 @@ The goal is a <em>narrow</em> gate. A reasonable default policy:</p>
 <li>Touching secrets or production — reading credentials, writing to a prod database, deploying.</li>
 <li>Network calls to systems of record outside the sandbox.</li>
 </ul>
-<p><strong>Allow (let it flow):</strong></p>
+<p><strong>Allow (let it flow; in bypass mode, only inside a container or VM):</strong></p>
 <ul>
 <li>Reads — inspecting code, running searches, reading docs.</li>
-<li>Edits <strong>inside an isolated worktree</strong>, where the worst case is a bad branch.</li>
+<li>Edits <strong>inside the agent’s own worktree</strong>, where a mistake is usually a bad branch.</li>
 <li>Running the test suite and build — in fact, <a href="/blog/claude-code-automation-while-you-sleep/">make tests the agent’s bar</a> for “done.”</li>
 </ul>
 <p>The dividing line is <em>reversibility</em>. If a mistake is a <code>git checkout</code> away from undone, let the agent
@@ -353,23 +343,22 @@ move; if it isn’t, gate it.</p>
 <li><strong>No production credentials</strong> in the agent’s environment — dev/sandbox only.</li>
 <li>A <strong>PreToolUse policy</strong> for the handful of actions you never want to happen.</li>
 <li>An <strong>audit log</strong> you can read in the morning.</li>
-<li><strong>Bypass mode only where the worst case is acceptable</strong> — keep prompts on for any repo where it isn’t.</li>
-<li>The genuinely critical still routed to a <strong>human gate</strong>.</li>
+<li><strong>Bypass mode only inside a container or VM</strong>, with little or no internet access. Elsewhere, use Claude Code’s auto mode or keep prompts on.</li>
+<li>The genuinely critical routed to a <strong>human gate</strong>. In bypass mode that takes an explicit ask rule for each action.</li>
 </ol>
-<p>Get those in place and unattended agents are a force multiplier, not a liability. The pattern is always
+<p>The pattern is always
 the same: autonomy where mistakes are cheap, gates where they’re not, and isolation so “cheap” stays
-cheap. A good <a href="/#how">harness orchestrator</a> bakes most of this in — isolated worktrees, single-committer
-git, lifecycle hooks, and an audit trail — so safe-by-default is the path of least resistance.</p>
-<p>Want to see unattended agents that are isolated, observable, and auditable by default? You can
-<a href="/#install">download Munder Difflin</a> free — it’s open source.</p>
+cheap. <a href="/#how">Munder Difflin</a> gives you lifecycle hooks, an event log and optional git
+worktrees. It doesn’t give you a container or VM, and it starts Claude Code agents in bypass mode by default, so
+sort out both before an unattended run. It is a free and open source desktop app that runs a team of AI agents for all kinds of knowledge work: <a href="/#install">download it</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What is the safest way to run autonomous AI coding agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Defense in depth, not a single switch. The per-action permission prompt is one gate; once you turn it off for unattended speed (bypassPermissions / &#39;auto mode&#39;), safety has to come from structure: run each agent in an isolated workspace, scope its filesystem and credentials, keep destructive operations out of reach, observe every action, and audit. Gate the few genuinely dangerous things; let the rest flow.</p></details>
-          <details><summary>Is it safe to run Claude Code with --permission-mode bypassPermissions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s the right default for unattended, control-room workflows — but it&#39;s a foot-gun on production repos, because the agent won&#39;t pause before file edits or shell commands. Make it safe by containing it: a throwaway git worktree, no production credentials in the environment, and an audit log. Reserve un-sandboxed bypass mode for repos where the worst case is acceptable.</p></details>
-          <details><summary>How do you sandbox an AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Layer constraints: isolate its workspace (a per-agent git worktree so changes are a throwaway branch), limit what it can reach (scoped filesystem, no prod secrets), keep a single committer so agents can&#39;t rewrite history, use a PreToolUse hook as a programmable policy gate, and validate any untrusted input at the boundary before the agent acts on it.</p></details>
+          <details open><summary>What is the safest way to run autonomous AI coding agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Defense in depth, not a single switch. The per-action permission prompt is one gate; once you turn it off for unattended speed (bypassPermissions), safety has to come from structure: run each agent in a container or VM, scope its filesystem and credentials, keep destructive operations out of reach, observe every action, and audit. Gate the few genuinely dangerous things; let the rest flow.</p></details>
+          <details><summary>Is it safe to run Claude Code with --permission-mode bypassPermissions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not on your own computer without isolation. Anthropic&#39;s docs, read 25 Dec 2026, say to use it only in isolated environments such as containers or VMs without internet access. A git worktree gives the agent its own branch and folder, but it doesn&#39;t limit what the agent can read, change, delete or send elsewhere on your computer. For fewer prompts with a safety check, use Claude Code&#39;s auto mode.</p></details>
+          <details><summary>How do you sandbox an AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run the whole agent in a container or VM with limited network access and no production secrets. A git worktree only gives the agent its own branch and folder; it is not a sandbox. Add deny rules and a PreToolUse hook as policy gates, and validate untrusted input before the agent acts on it.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/security/">Security</a><a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a><a class="chip c-plain" href="/blog/tags/autonomous/">Autonomous</a><a class="chip c-plain" href="/blog/tags/internals/">Internals</a></p>
@@ -388,19 +377,19 @@ git, lifecycle hooks, and an audit trail — so safe-by-default is the path of l
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-3d-builds/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
+    <h3><a href="/blog/claude-3d-builds/">Claude 3D Builds: which plans, what it exports, and what it can&#39;t do</a></h3>
+    <p>Claude 3D Builds designs parts you can print. Which plans have it, STL, 3MF and STEP exports, a prompt to copy, and what to check before you sell one.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-artifacts-desktop-app/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
     <h3><a href="/blog/claude-artifacts-desktop-app/">Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?</a></h3>
     <p>What an installed Claude artifacts app can do: how it stays in sync, what counts toward your limits, and which permission to allow. Checked 25 Dec 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/google-jules-shutdown/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-26">26 Dec 2026</time></p>
-    <h3><a href="/blog/google-jules-shutdown/">Google Jules Shuts Down 31 Dec: Export Your Data and Where to Move</a></h3>
-    <p>Google Jules shuts down on 31 Dec 2026. What stays in GitHub, how to export your Jules data in six steps, what to delete after, and five places to move.</p>
   </div>
 </div>
 
