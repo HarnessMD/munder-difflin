@@ -184,6 +184,7 @@ import { isFloorState, type FloorState } from '../shared/hivePicker';
 import { freshAfterFailedResume, freshOrSignIn, resumeRefusal, withoutResume } from '../shared/resumeRetry';
 import { loadHero } from './hero';
 import { loadModelCatalog } from './modelCatalog';
+import { askToasts, type AskToastCard } from '../shared/askToast';
 import {
   CODEX_REMOTE_SOCKET_RELATIVE,
   codexRemoteAliasPath,
@@ -920,6 +921,15 @@ const hookServer = new HookServer(
 hookServer.setNotifier((title, body) => {
   if (!Notification.isSupported()) return;
   new Notification({ title, body }).show();
+});
+// Issue #264: a question waiting in Ask Me is what should reach the person, so
+// each new open ask toasts once, under the same `notifications` setting.
+let askToastSeen: Set<string> | null = null;
+hive.setTasksRead((cards) => {
+  const r = askToasts(cards as AskToastCard[], askToastSeen);
+  askToastSeen = r.seen;
+  if (!r.toasts.length || !readConfig().notifications || !Notification.isSupported()) return;
+  for (const t of r.toasts) new Notification(t).show();
 });
 // 0.5.6: the wake carries the mail, and the app files it when the turn that
 // read it ends (wakeFiling.ts). Every typed wake is reported here by the two
