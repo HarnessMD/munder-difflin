@@ -16,6 +16,7 @@ import type {
 } from '@shared/triggers';
 import type { TaskHygieneConfig } from '@shared/taskHygiene';
 import type { SlackMode, SlackTriage } from '@shared/slackMode';
+import { commandWithModel, commandWithoutModel } from '@shared/liveModel';
 import { modelLabel } from '@shared/engine';
 import modelCatalog from '@shared/modelCatalog.json';
 import type { CatalogModel, ModelCatalog } from '@shared/modelCatalogPayload';
@@ -488,4 +489,20 @@ export function buildSpawnCommand(
   // auto, or agy's skip flag.
   if (config.autoMode && preset.autoFlag) cmd = `${cmd} ${preset.autoFlag}`;
   return cmd;
+}
+
+/** Rebuild with only the model changed; new providers use their default command. */
+export function rebuiltSpawnCommand(
+  previousCommand: string | undefined,
+  previousProvider: AgentProvider,
+  cfg: HarnessConfig,
+  model: string,
+  provider: AgentProvider
+): string {
+  if (previousProvider === provider && previousCommand?.trim()) {
+    return model.trim()
+      ? commandWithModel(previousCommand, model, provider)
+      : commandWithoutModel(previousCommand, provider);
+  }
+  return buildSpawnCommand(cfg, model, provider);
 }

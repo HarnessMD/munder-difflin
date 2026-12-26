@@ -22,12 +22,13 @@ import { roleForHiveSpawn } from '@shared/agentRole';
 import { useStore, triggerHistoryVisible, type Agent } from '@/store/store';
 import { usePtyParser } from '@/hooks/usePtyParser';
 import { useReopenAgent } from '@/hooks/useReopenAgent';
-import { AGENT_PROVIDER_PRESETS, type AgentProvider, buildSpawnCommand, type HarnessConfig, decodeProviderModel, encodeProviderModel, inferAgentProvider, isClaudeProvider, modelProvidersForAgent, modelsForProvider, modelWord, providerPreset, tokenizeCommand } from '@/store/config';
+import { AGENT_PROVIDER_PRESETS, type AgentProvider, buildSpawnCommand, rebuiltSpawnCommand, type HarnessConfig, decodeProviderModel, encodeProviderModel, inferAgentProvider, isClaudeProvider, modelProvidersForAgent, modelsForProvider, modelWord, providerPreset, tokenizeCommand } from '@/store/config';
 import { orchestratorEngineOptions } from '../../../shared/engineOptions';
 import { canReceiveInbox } from '@shared/agentProvider';
 import { isComposingKey } from '@shared/imeGuard';
 import { useRtl } from '@/i18n/useDirection';
 import { CommandField } from './CommandField';
+import { modelInCommand } from '@shared/liveModel';
 import { planAgentRestart } from '@shared/agentRestart';
 import { applyFloorDelivery } from './floorDelivery';
 
@@ -485,7 +486,7 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
       // The box, not a rebuild from the picks: a rebuild threw a hand edit away
       // (founder, 24 Sep). Stored BEFORE the spawn, so an app restart starts on
       // the same line even if this one fails half way.
-      const command = opts.command ?? buildSpawnCommand(cfg, model, provider);
+      const command = opts.command ?? rebuiltSpawnCommand(a.command, previousProvider, cfg, model ?? '', provider);
       if (opts.command) updateAgent(a.id, { command: command.trim(), model });
       const [exe, ...args] = tokenizeCommand(command.trim());
       const hive = {
@@ -980,12 +981,13 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
                   {restarting === a.id ? t('common.restarting') : t('commandCenter.apply')}
                 </PixelButton>
                 {/* Redraw a garbled terminal without losing the thread (resume the
-                    SAME engine+model). Kept here since the god has no per-agent row above. */}
+                    SAME engine+model, including a model stored only in the command).
+                    Kept here since the god has no per-agent row above. */}
                 <PixelButton
                   variant="secondary"
                   size="sm"
                   disabled={restarting === a.id}
-                  onClick={() => restartWithModel(a, a.model, { resume: true })}
+                  onClick={() => restartWithModel(a, a.model || modelInCommand(a.command, agentProvider), { resume: true })}
                 >
                   <span title={t('commandCenter.restartContinueTitle', { name: a.name })}>
                     {t('commandCenter.restartContinue')}
