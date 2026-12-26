@@ -966,7 +966,7 @@ Yes, and that is where a Pro allowance goes fastest. Worktrees, cloud chats and 
 ### Grok Bot Alternatives: 9 Picks, Hosted or on Your Computer
 
 Page: https://munderdiffl.in/blog/grok-bot-alternatives/
-Published: 14 Sep 2026. Updated: 24 Dec 2026
+Published: 14 Sep 2026. Updated: 26 Dec 2026
 Summary: Grok Bot runs every Bot on one shared cloud computer in the US. Nine alternatives checked on 30 Sep 2026, from ChatGPT dots to open source agents you run.
 
 The best Grok Bot alternatives are ChatGPT dots for another always on agent with its own cloud computer, [Munder Difflin](https://harnessmd.com/download) or OpenClaw for agents on your own computer, and Claude Cowork, Gemini Spark or Meta Muse if you live in those apps. Every pick was rechecked on vendor pages on 30 Sep 2026.
@@ -1001,7 +1001,7 @@ Nine, each tagged with where it runs.
 
 **5. Gemini Spark (Google's cloud and your Chrome).** Google's [Spark help page](https://support.google.com/gemini/answer/17094507) says it might finish in a remote browser if your device goes off.
 
-**6. Meta Muse (Meta's cloud).** On 29 Sep 2026 [Meta called Muse](https://about.fb.com/news/2026/09/introducing-muse-small-business/) "a personal AI agent available in the US and Canada". Meta's subscriptions page listed Power at $20 a month and Max at $100 on 30 Sep 2026. See [Meta Muse vs Grok Bot](https://munderdiffl.in/blog/meta-muse-vs-grok-bot/).
+**6. Meta Muse (Meta's cloud).** Meta's [post of 10 Dec 2026](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) lists the US, Canada, UK, EU, Japan, Australia and more, and [India](https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/) followed on 15 Dec. Meta's subscriptions page listed Power at $20 a month and Max at $100 on 30 Sep 2026. See [Meta Muse vs Grok Bot](https://munderdiffl.in/blog/meta-muse-vs-grok-bot/).
 
 **7. OpenClaw (your computer).** [OpenClaw](https://github.com/openclaw/openclaw) is a personal assistant you own, answering in WhatsApp, Telegram, Slack, iMessage and 20+ other channels. The catch: tools run on your machine in the main session unless you set up sandboxing.
 
@@ -1021,7 +1021,7 @@ The split: does work carry on with your laptop shut? Versions read on 30 Sep 202
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
 | Claude Cowork | Anthropic's cloud | Yes | Claude | Paid Claude plans | Claude Pro, $20/month on 30 Sep 2026. |
 | Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free in six countries, checked 24 Dec 2026. |
-| Meta Muse | Meta's cloud VM | Yes | Meta | US and Canada | Free tier. |
+| Meta Muse | Meta's cloud VM | Yes | Meta | US, Canada, UK, EU, India and more | Free tier, checked 26 Dec 2026. |
 | OpenClaw | Your computer | If on | Any, local too | Anyone | Free, MIT. |
 | Hermes Agent | Your computer or server | On a server | Any provider | Anyone | Free, MIT. |
 | NanoClaw | Containers on your computer | If on | Claude by default | Docker users | Free, MIT. |
@@ -1042,7 +1042,7 @@ Grok Bot is worth it if you want almost no setup and are fine with the cloud. Lo
 - **Pick Munder Difflin** if you want a team of agents for research, writing, ops or code, each on the engine that suits it, on your own computer.
 - **Pick Claude Cowork** for cloud reports, files and research.
 - **Pick Gemini Spark** if you live in Google apps, outside Europe.
-- **Pick Meta Muse** for a free hosted agent in the US or Canada.
+- **Pick Meta Muse** for a free hosted agent, where Meta offers it.
 - **Pick OpenClaw, Hermes Agent or NanoClaw** to keep everything on your own hardware.
 
 Grok Bot's shared computer is a bit like Dunder Mifflin's shared fridge: fine until someone labels nothing and eats your lunch.
@@ -1156,12 +1156,13 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-599 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+601 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### concepts
 
+- [What Is Meta Muse? An AI Agent With Its Own Computer](https://munderdiffl.in/blog/what-is-meta-muse/) (27 Dec 2026): What is Meta Muse? Meta's AI agent with its own cloud computer: how it differs from a chatbot, its price, where it works and three first tasks to type.
 - [Grok 4.8: Release Date, What Musk Has Said, and What Is Still Unknown](https://munderdiffl.in/blog/grok-4-8/) (26 Dec 2026): Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 26 Dec 2026.
-- [Kimi K3.2 Flash: price, what it costs a month, and how to get it](https://munderdiffl.in/blog/kimi-k3-2-flash/) (25 Dec 2026): Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens, but its API isn't open yet. A sample month beside Claude, DeepSeek and Gemini.
+- [Kimi K3.2 Flash: price, what it costs a month, and how to get it](https://munderdiffl.in/blog/kimi-k3-2-flash/) (25 Dec 2026): Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi's own API isn't open yet, but OpenRouter lists it. A sample month beside its rivals.
 - [What Is DSH Go? What Runs on Your Phone, and Is It Safe](https://munderdiffl.in/blog/what-is-dsh-go/) (25 Dec 2026): DSH Go puts DeepSeek Harness, Claude Code and Codex in one phone and desktop app. What runs where, how to install it, what it sends, and what to switch off.
 - [What Is Graphify? What It Does, Is It Safe, and When It Is Worth It](https://munderdiffl.in/blog/what-is-graphify/) (25 Dec 2026): Graphify maps a codebase into a graph your coding agent can query. How to install it, what goes to a model, what it writes, and when to skip it.
 - [AI Agent Swarms for Work Without Tests: Who Checks the Result?](https://munderdiffl.in/blog/ai-agent-swarms-without-tests/) (22 Dec 2026): How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.
@@ -1315,6 +1316,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does](https://munderdiffl.in/blog/ai-agent-use-cases-our-office/) (14 Oct 2026): We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.
 - [How to Get the Most Out of Your Claude Code Max Plan](https://munderdiffl.in/blog/claude-code-max-plan-tips/) (14 Sep 2026): Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages.
 - [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [How to Connect Meta Muse to Your Munder Difflin Office Over MCP](https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/) (27 Dec 2026): Connect Munder Difflin to Meta Muse with a private custom connector: the address, what you need first, the steps, the 20 tools and how approvals work.
 - [Can Claude Edit Videos? What It Does Alone, What Needs a Connector, and What It Costs](https://munderdiffl.in/blog/can-claude-edit-videos/) (26 Dec 2026): Can Claude edit videos for marketing? Which plan Claude Motion, Descript and OpusClip need, what each uses up, and a prompt to paste. Checked 25 Dec 2026.
 - [Claude 3D Builds: which plans, what it exports, and what it can't do](https://munderdiffl.in/blog/claude-3d-builds/) (26 Dec 2026): Claude 3D Builds designs parts you can print. Which plans have it, STL, 3MF and STEP exports, a prompt to copy, and what to check before you sell one.
 - [Claude Artifacts as Desktop Apps: Do They Stay in Sync, and What Can They Touch?](https://munderdiffl.in/blog/claude-artifacts-desktop-app/) (26 Dec 2026): What an installed Claude artifacts app can do: how it stays in sync, what counts toward your limits, and which permission to allow. Checked 25 Dec 2026.
@@ -1538,7 +1540,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [ChatGPT Dots Alternatives: 7 Always On Agents, Local and Cloud](https://munderdiffl.in/blog/chatgpt-dots-alternatives/) (30 Sep 2026): ChatGPT dots need a paid plan and give you one agent on OpenAI's cloud. Seven alternatives, sorted by where they run: your computer or a vendor's cloud.
 - [ChatGPT Dots vs Munder Difflin: One Cloud Agent or a Team on Your Computer](https://munderdiffl.in/blog/munder-difflin-vs-chatgpt-dots/) (30 Sep 2026): ChatGPT dots vs Munder Difflin: one hosted agent on OpenAI's cloud, or a free, open source team of agents on your own computer. Plans checked 24 Dec 2026.
 - [Grok Bot Pricing in Dec 2026: Included With Premium, Super, Ultra](https://munderdiffl.in/blog/grok-bot-pricing/) (26 Sep 2026): Grok Bot comes with Premium, Super and Ultra, xAI says on 12 Dec 2026; Plus and Free don't include it. On 16 Nov x.ai listed $30, $100 and $200 a month.
-- [Meta Muse Alternatives: 7 Picks If Muse Isn't in Your Country or You Want Your Data Back (Oct 2026)](https://munderdiffl.in/blog/meta-muse-alternatives/) (26 Sep 2026): Meta Muse is in the US and Canada and trains on your chats by default. Seven alternatives, open source and hosted, with access and plans checked 30 Oct 2026.
+- [Meta Muse Alternatives: 7 Picks If Muse Isn't in Your Country or You Want Your Data Back (Oct 2026)](https://munderdiffl.in/blog/meta-muse-alternatives/) (26 Sep 2026): Meta Muse is not in every country and trains on your chats by default. Seven alternatives, open source and hosted, with access and plans checked 30 Oct 2026.
 - [Muse and Grok Bot Want Your Passwords. Here Is Who Can See Them](https://munderdiffl.in/blog/meta-muse-grok-bot-privacy/) (26 Sep 2026): Meta Muse and Grok Bot both ask for your logins. We read both companies' security docs: who sees your passwords, what trains on your chats, and how to keep AI agents on your own computer instead.
 - [Meta Muse vs Grok Bot: Same Blueprint, Different Locks](https://munderdiffl.in/blog/meta-muse-vs-grok-bot/) (26 Sep 2026): Meta Muse runs personal errands. Grok Bot is a team of work agents. Compare price, security and platforms, and see which one fits you.
 - [Top 10 Indian open source projects that are giving US big tech a tough time](https://munderdiffl.in/blog/indian-open-source-ai-projects-vs-big-tech/) (25 Sep 2026): Ten open source AI projects from Indian developers, each lined up against the big tech product it takes on. Laya vs Jev, Munder Difflin vs Muse and Grok Bot.

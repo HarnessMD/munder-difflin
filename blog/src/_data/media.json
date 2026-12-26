@@ -9214,5 +9214,27 @@
       "prompt": "Title card: the hero scene in assets/media/claude-3d-builds/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "connect-munder-difflin-to-meta-muse": {
+    "inline": {},
+    "title": "How to Connect Meta Muse to Your Munder Difflin Office Over MCP",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-meta-muse/hero.png",
+      "alt": "Pixel art title card. A sheet of paper with eyes and legs walks out of a tall phone marked Muse and into a bright office, where six agents at their desks look up. An empty corkboard with one yellow pin hangs on the wall. Title: Connect Muse to your office.",
+      "prompt": "Title card: the hero scene in assets/media/connect-munder-difflin-to-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "what-is-meta-muse": {
+    "inline": {},
+    "title": "What Is Meta Muse? An AI Agent With Its Own Computer",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-meta-muse/hero.png",
+      "alt": "Pixel art title card. In a bright evening sky, a small lit office sits inside a cloud, where an agent works at a computer beside a calendar and a filing cabinet. Below, a laptop lies closed on a desk at home while its owner, in a coat and scarf, stands outside the open door and looks up. Title: What is Meta Muse?",
+      "prompt": "Title card: the hero scene in assets/media/what-is-meta-muse/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
   }
 }

@@ -40,67 +40,73 @@
 
   const SC = {};
 
-  /* ---- 1. a globe turns, then three launch pins drop ---- */
+  /* ---- 1. a globe turns, opens into a flat map, then five launch pins drop ---- */
   SC.globe = {
-    dur: 11, still: 10.5,
+    dur: 10.8, still: 10.2,
     build(svg, api) {
-      const C = [400, 290], R = 185;
-      const clip = el("clipPath", { id: "mg-globe-clip" }, el("defs", {}, svg));
-      el("circle", { cx: C[0], cy: C[1], r: R }, clip);
-      el("circle", { cx: C[0], cy: C[1], r: R, fill: SKY }, svg);
-      const sph = el("g", { "clip-path": "url(#mg-globe-clip)" }, svg);
-      const land = el("g", {}, sph);
-      const blobs = [
-        "M262 158 Q300 128 352 144 Q384 156 378 196 Q372 232 342 248 Q330 276 304 284 Q282 270 286 238 Q262 214 252 190 Q248 170 262 158 Z",
-        "M330 302 Q362 296 380 318 Q392 352 372 392 Q356 428 340 434 Q330 404 332 370 Q318 336 330 302 Z",
-        "M440 286 Q480 272 506 292 Q520 326 500 360 Q482 398 464 402 Q450 372 452 340 Q430 312 440 286 Z",
-        "M450 150 Q500 128 556 146 Q584 166 572 196 Q546 214 512 210 Q480 224 458 206 Q438 178 450 150 Z",
-        "M548 236 Q560 232 566 244 Q568 262 556 276 Q546 284 542 272 Q540 252 548 236 Z",
-      ];
-      [-400, 0, 400].forEach((dx) => { const g = el("g", { transform: `translate(${dx} 0)` }, land); blobs.forEach((d) => el("path", { d, fill: MINT, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, g)); });
-      el("ellipse", { cx: C[0], cy: C[1], rx: R, ry: 26, fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-opacity": 0.8 }, sph);
-      const mer = [0, 1].map(() => el("ellipse", { cx: C[0], cy: C[1], rx: R, ry: R, fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-opacity": 0.8 }, sph));
-      el("circle", { cx: C[0], cy: C[1], r: R, fill: "none", stroke: INK, "stroke-width": 3 }, svg);
+      /* land as rough [longitude, latitude] outlines */
+      const LAND = [
+        [[-166, 62], [-157, 71], [-128, 70], [-108, 73], [-84, 73], [-80, 64], [-94, 60], [-88, 55], [-79, 51], [-77, 62], [-64, 60], [-54, 50], [-66, 44], [-75, 36], [-81, 31], [-80, 24], [-85, 30], [-96, 29], [-97, 21], [-91, 18], [-87, 21], [-87, 15], [-82, 8], [-78, 8], [-88, 12], [-105, 19], [-112, 27], [-118, 33], [-125, 42], [-125, 50], [-136, 58], [-150, 60], [-162, 55]],
+        [[-72, 77], [-55, 82], [-28, 83], [-18, 75], [-26, 68], [-43, 59], [-53, 66], [-58, 75]],
+        [[-79, 8], [-72, 12], [-60, 9], [-50, 1], [-34, -6], [-39, -17], [-48, -27], [-58, -37], [-65, -43], [-68, -55], [-75, -50], [-72, -34], [-70, -18], [-82, -5]],
+        [[-18, 15], [-11, 30], [-5, 36], [10, 38], [20, 32], [33, 31], [37, 20], [43, 11], [52, 12], [42, -2], [41, -14], [34, -25], [27, -35], [17, -35], [12, -17], [9, -1], [8, 5], [-9, 4]],
+        [[43, -17], [50, -11], [48, -26], [43, -25]],
+        [[-10, 36], [-10, 44], [-1, 44], [-5, 48], [3, 51], [8, 55], [4, 60], [13, 67], [25, 72], [42, 67], [56, 69], [70, 74], [102, 78], [130, 72], [160, 70], [180, 68], [178, 63], [164, 60], [157, 50], [152, 59], [136, 54], [141, 47], [130, 42], [129, 34], [124, 39], [118, 39], [122, 31], [116, 22], [107, 20], [110, 11], [104, 9], [100, 14], [104, 1], [98, 8], [95, 17], [90, 22], [85, 20], [80, 14], [78, 6], [73, 17], [67, 24], [57, 26], [50, 30], [52, 24], [60, 22], [52, 15], [43, 12], [38, 22], [35, 30], [36, 36], [27, 36], [23, 36], [19, 41], [14, 45], [17, 39], [10, 44], [3, 43], [-1, 37]],
+        [[-6, 49], [2, 51], [0, 54], [-2, 59], [-7, 58], [-4, 54]], [[-11, 51], [-6, 52], [-6, 56], [-10, 54]], [[-25, 64], [-18, 67], [-12, 65], [-19, 62]],
+        [[129, 31], [137, 33], [142, 36], [143, 41], [147, 44], [141, 46], [139, 38], [132, 36]],
+        [[95, 6], [100, 3], [107, -6], [101, -3]], [[108, 1], [117, 8], [119, 1], [115, -5], [110, -4]], [[105, -6], [115, -7], [116, -9], [106, -9]], [[130, 0], [141, -2], [152, -10], [142, -10], [133, -5]], [[120, 19], [124, 14], [127, 7], [121, 8], [119, 14]],
+        [[112, -22], [122, -16], [130, -11], [136, -11], [140, -18], [142, -10], [147, -19], [154, -26], [150, -38], [140, -39], [131, -32], [115, -36]],
+        [[172, -33], [180, -38], [172, -45], [165, -47], [171, -41]],
+      ].map((q) => { const xs = q.map((p) => p[0]); return { q, c: (Math.min(...xs) + Math.max(...xs)) / 2 }; });
+      const D = Math.PI / 180, C = [400, 300], wrap = (x) => ((((x + 180) % 360) + 360) % 360) - 180;
+      /* a = 1 is a round globe, smaller a opens it out; lon is counted from the middle of the picture */
+      let a = 1, S = 185, mid = 0, L = 90;
+      const xy = (lon, lat) => { const l = cl(lon, -L, L) * a * D, f = lat * a * D; return [C[0] + (S * Math.sin(l) * Math.cos(f)) / a, C[1] - (S * Math.sin(f)) / a]; };
+      const n1 = (v) => v.toFixed(1), pt = (p) => `${n1(p[0])} ${n1(p[1])}`;
+      /* a soft closed line: corners become curves, as on the other scenes */
+      const soft = (P) => { const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; let d = `M${pt(m(P[P.length - 1], P[0]))}`; P.forEach((p, i) => { d += ` Q${pt(p)} ${pt(m(p, P[(i + 1) % P.length]))}`; }); return d + "Z"; };
+      const edge = () => { const A = [], B = []; for (let f = -90; f <= 90; f += 6) { A.push(pt(xy(L, f))); B.unshift(pt(xy(-L, f))); } return `M${A.join(" L")} L${B.join(" L")} Z`; };
+      const clip = el("path", {}, el("clipPath", { id: "mg-globe-clip" }, el("defs", {}, svg)));
+      const sea = el("path", { fill: SKY }, svg), sph = el("g", { "clip-path": "url(#mg-globe-clip)" }, svg);
+      const grid = el("path", { fill: "none", stroke: "#fff", "stroke-width": 2.5, "stroke-opacity": 0.8 }, sph);
+      const land = el("path", { fill: MINT, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, sph);
+      const rim = el("path", { fill: "none", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, svg);
+      const MID = 10, set = (t) => {
+        const k = io(seg(t, 2, 3.1)); a = 1 - 0.6 * k; S = 185 - 46 * k; L = Math.min(180, 90 / a); mid = MID + 140 * (1 - io(seg(t, 0, 2.9)));
+        const e = edge(); [clip, sea, rim].forEach((n) => n.setAttribute("d", e));
+        let g = `M${pt(xy(-L, 0))} L${pt(xy(L, 0))}`; for (let m = -180; m < 180; m += 60) { const l = wrap(m + 20 - mid); if (Math.abs(l) < L) { g += " M"; for (let f = -90; f <= 90; f += 10) g += (f > -90 ? " L" : "") + pt(xy(l, f)); } } grid.setAttribute("d", g);
+        land.setAttribute("d", LAND.map(({ q, c }) => [-360, 0, 360].map((o) => { const w = wrap(c - mid) + o, X = q.map((p) => p[0] - c + w); return Math.max(...X) <= -L || Math.min(...X) >= L ? "" : soft(q.map((p, i) => xy(X[i], p[1]))); }).join("")).join(""));
+      };
+      set(9); const at = (lon, lat) => xy(lon - MID, lat);
+      const dash = (p, d) => el("path", { d, stroke: INK, "stroke-width": 2, "stroke-dasharray": "3 6", "stroke-linecap": "round", fill: "none" }, p);
+      /* places on Meta's market list that have no pin of their own */
+      const dots = [[-71, 53], [-102, 24], [-50, -11], [-18, 65], [46, 23], [104, 2], [121, 24], [127, 37], [139, 37], [174, -41]].map(([o, f]) => { const [x, y] = at(o, f), g = el("g", {}, svg); el("circle", { r: 6.5, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, g); return { g, x, y }; });
       const P = [
-        { name: "US", date: "8 Sep", src: "Meta launch post", col: YEL, at: [318, 252], card: [40, 252, 150, 78], d: 3.0 },
-        { name: "Canada", date: "18 Sep", src: "iPhone in Canada", col: BLUE, at: [332, 186], card: [40, 132, 150, 78], d: 4.2 },
-        { name: "Japan", date: "23 Oct", src: "RuntimeWire", col: LIL, at: [554, 262], card: [612, 196, 156, 116], d: 5.4, note: "Reported" },
-      ];
-      const pins = P.map((p, i) => {
-        const g = el("g", {}, svg), [x, y] = p.at, [cx, cy, cw, ch] = p.card;
+        { name: "US", date: "8 Sep", col: YEL, at: [-98, 39], card: [44, 14, 118] },
+        { name: "Australia", date: "17 Nov", col: LIL, at: [134, -26], card: [606, 516, 154], low: 1 },
+        { name: "UK", date: "23 Nov", col: BLUE, at: [-2, 53], card: [228, 14, 118] },
+        { name: "EU", date: "7 Dec", col: YEL, at: [21, 46], card: [400, 14, 118] },
+        { name: "India", date: "15 Dec", col: LIL, at: [79, 21], card: [590, 14, 118] },
+      ].map((p, i) => {
+        const [x, y] = at(...p.at), [cx, cy, cw] = p.card, ch = 72, g = el("g", {}, svg);
         const shadow = el("ellipse", { cx: x, cy: y, rx: 12, ry: 4, fill: INK, "fill-opacity": 0.25 }, g);
-        const ex = cx + (cx < 400 ? cw : 0), ey = cy + 36;
-        const lead = el("path", { d: `M${x} ${y - 30} L${ex} ${ey}`, stroke: INK, "stroke-width": 2, "stroke-dasharray": "3 6", "stroke-linecap": "round", fill: "none" }, g);
-        const card = el("g", {}, g);
-        el("rect", { x: cx - 6, y: cy - 6, width: cw + 12, height: ch + 12, rx: 20, fill: "none", stroke: INK, "stroke-width": 2, "stroke-dasharray": "4 6", class: "mg-ring" }, card);
-        const face = el("rect", { x: cx, y: cy, width: cw, height: ch, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 3 }, card);
-        txt(card, cx + 18, cy + 34, p.name, { "font-size": 26, "font-weight": 700 });
-        txt(card, cx + 18, cy + 62, p.date, { "font-family": MONO, "font-size": 20, "font-weight": 500 });
-        if (p.note) { el("rect", { x: cx + 14, y: cy + 76, width: 110, height: 28, rx: 14, fill: SOFT, stroke: INK, "stroke-width": 1.5 }, card); txt(card, cx + 69, cy + 96, p.note, { "text-anchor": "middle", "font-size": 16, "font-weight": 600, fill: MUTE }); }
+        const lead = dash(g, p.low ? `M${x} ${y + 8} L${cx + cw / 2} ${cy}` : `M${x} ${y - 50} L${cx + cw / 2} ${cy + ch}`), card = el("g", {}, g);
+        el("rect", { x: cx, y: cy, width: cw, height: ch, rx: 16, fill: "#fff", stroke: INK, "stroke-width": 3 }, card);
+        txt(card, cx + 18, cy + 32, p.name, { "font-size": 26, "font-weight": 700 }); txt(card, cx + 18, cy + 58, p.date, { "font-family": MONO, "font-size": 20, "font-weight": 500 });
         const pin = el("g", {}, g);
         el("path", { d: "M0 0 C-6 -10 -16 -20 -16 -32 A16 16 0 1 1 16 -32 C16 -20 6 -10 0 0 Z", fill: p.col, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, pin);
         el("circle", { cx: 0, cy: -32, r: 6, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, pin);
-        button(g, `${p.name}, ${p.date}${p.note ? ", " + p.note : ""}: ${p.src}`, () => { pinned = i; api.seek(6.4); });
-        return { g, pin, shadow, lead, card, face, x, y };
+        return { pin, shadow, lead, card, x, y, d: 3.2 + i * 0.8 };
       });
-      let pinned = -1, last = 0;
-      const tip = strip(svg, 528, 560);
+      const tag = (s, x, y, w, fill, from) => { const g = el("g", {}, svg); dash(g, `M${from[0]} ${from[1]} L${x} ${y}`); el("rect", { x: x - w / 2, y, width: w, height: 48, rx: 24, fill, stroke: INK, "stroke-width": 3 }, g); txt(g, x, y + 32, s, { "text-anchor": "middle", "font-size": 24, "font-weight": 700 }); return g; };
+      const br = at(-50, -11), af = at(24, -8), more = tag("and more", 122, 528, 156, "#fff", [br[0] - 6, br[1] + 9]), rest = tag("not everywhere yet", 400, 528, 270, SOFT, af);
+      const hit = el("g", {}, svg); el("rect", { width: 800, height: 600, fill: "#fff", "fill-opacity": 0 }, hit); el("rect", { x: 5, y: 5, width: 790, height: 590, rx: 14, fill: "none", stroke: INK, "stroke-width": 2, "stroke-dasharray": "4 6", class: "mg-ring" }, hit);
+      button(hit, "Play the animation again", () => api.seek(0));
       return (t) => {
-        if (t < last) pinned = -1; last = t;
-        const spin = io(seg(t, 0, 2.8)), shift = (700 * (1 - spin)) % 400;
-        land.setAttribute("transform", `translate(${shift} 0)`);
-        mer.forEach((m, i) => { const ph = (shift / 400) * Math.PI + Math.PI / 4 + i * Math.PI / 2; m.setAttribute("rx", Math.max(2, Math.abs(Math.cos(ph)) * R)); });
-        let show = -1;
-        pins.forEach((p, i) => {
-          const k = seg(t, P[i].d, P[i].d + 0.55), drop = ob(k), c = oc(seg(t, P[i].d + 0.4, P[i].d + 0.9));
-          tf(p.pin, p.x, p.y - 140 * (1 - drop)); p.pin.setAttribute("opacity", k > 0 ? 1 : 0);
-          p.shadow.setAttribute("opacity", k); p.lead.setAttribute("opacity", c);
-          p.card.setAttribute("opacity", c); p.card.setAttribute("transform", `translate(0 ${12 * (1 - c)})`);
-          p.face.setAttribute("fill", pinned === i ? P[i].col : "#fff");
-          if (t >= P[i].d) show = i;
-        });
-        if (pinned >= 0) show = pinned;
-        tip.textContent = show < 0 ? "Tapping a pin shows its source" : `${P[show].name}: ${P[show].src}`;
+        set(t);
+        P.forEach((p) => { const k = seg(t, p.d, p.d + 0.5), c = oc(seg(t, p.d + 0.3, p.d + 0.7)); tf(p.pin, p.x, p.y - 140 * (1 - ob(k))); p.pin.setAttribute("opacity", k > 0 ? 1 : 0); p.shadow.setAttribute("opacity", k); p.lead.setAttribute("opacity", c); p.card.setAttribute("opacity", c); p.card.setAttribute("transform", `translate(0 ${12 * (1 - c)})`); });
+        dots.forEach((d, i) => { const k = seg(t, 7.3 + i * 0.07, 7.6 + i * 0.07); tf(d.g, d.x, d.y, Math.max(0.01, ob(k))); d.g.setAttribute("opacity", k > 0 ? 1 : 0); });
+        more.setAttribute("opacity", oc(seg(t, 7.9, 8.3))); rest.setAttribute("opacity", oc(seg(t, 8.7, 9.1)));
       };
     },
   };

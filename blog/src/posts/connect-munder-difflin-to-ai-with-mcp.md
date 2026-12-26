@@ -53,7 +53,7 @@ Each AI app has its own screen and its own plan rules. These come from each vend
 | Grok | grok.com/connectors, New Connector, Custom | "all Grok users"; on Business and Enterprise an admin adds it first ([xAI](https://docs.x.ai/grok/connectors.md)) | [Grok guide](/blog/connect-munder-difflin-to-grok/) |
 | Gemini | gemini.google.com, Settings, Connected Apps | No paid plan named; a personal account, 18 or over, in the US, in English ([Google](https://support.google.com/gemini/answer/17209137)) | [Gemini guide](/blog/connect-munder-difflin-to-gemini/) |
 
-If Google's rules leave you out, the Gemini guide covers Gemini CLI, which the app can add for you.
+If Google's rules leave you out, the Gemini guide covers Gemini CLI, which the app can add for you. If you use Meta Muse, see [how to connect Muse to your office](/blog/connect-munder-difflin-to-meta-muse/) with a private custom connector.
 
 ## Which account goes where?
 

@@ -67,7 +67,7 @@
   "description": "Design human-in-the-loop AI agents that stay autonomous: an approvals queue that escalates only spend, destructive ops, and scope changes.",
   "image": ["https://munderdiffl.in/blog/assets/media/human-in-the-loop-ai-agents/hero.png"],
   "datePublished": "2026-06-02T00:00:00.000Z",
-  "dateModified": "2026-06-02T00:00:00.000Z",
+  "dateModified": "2026-12-26T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,7 +100,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What does human-in-the-loop mean for AI agents?", "acceptedAnswer": { "@type": "Answer", "text": "It means a human stays in control of the decisions that matter, while the agents handle everything routine on their own. The skill is in drawing the line: escalate the few critical calls (spend, destructive ops, scope changes) and let the rest run autonomously." } },
     { "@type": "Question", "name": "Doesn't requiring approvals make agents slow?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you approve everything. A good design escalates a small, explicit set of critical actions and resolves the rest automatically, so you're tapped on the shoulder a few times a day, not a few times a minute." } },
-    { "@type": "Question", "name": "How does the human's answer get back to the agent?", "acceptedAnswer": { "@type": "Answer", "text": "The escalated item waits in an approvals queue. When you approve or reject — optionally with a note like 'yes, but cap it at $5' — that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance." } }
+    { "@type": "Question", "name": "How does the human's answer get back to the agent?", "acceptedAnswer": { "@type": "Answer", "text": "The escalated item waits in an approvals queue. When you approve or reject, with a note like 'yes, but cap it at $5' if you want, that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance." } }
     
   ]
 }
@@ -184,6 +184,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-02">2 Jun 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-26">26 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -197,13 +199,10 @@
     <div class="band-in">
       <div class="answer">
         <p class="lbl">The short answer</p>
-        <div class="a long"><p>Good
-<strong>human-in-the-loop AI agents</strong> don't ask permission for everything — they escalate only
-the <strong>critical few</strong> (spending money, destructive operations, scope changes,
-unresolvable conflicts) to an <strong>approvals queue</strong>, and resolve the rest themselves. Your
-answer, with an optional note, is <strong>relayed back</strong> to the agent that asked. The result:
-autonomy by default, human judgment exactly where it matters.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-02">2 Jun 2026</time></p>
+        <div class="a"><p>Good
+<strong>human in the loop AI agents</strong> don't ask permission for everything. They send only
+the <strong>critical few</strong> (spending money, deleting things, scope changes, conflicts they can't settle, details only you know) to an <strong>approvals queue</strong>. Your answer, with a note if you like, is <strong>relayed back</strong> to the agent that asked.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-26">26 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -213,11 +212,12 @@ autonomy by default, human judgment exactly where it matters.</p></div>
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#the-trap-approval-fatigue">The trap: approval fatigue</a></li>
-          <li><a href="#draw-the-line-explicitly">Draw the line explicitly</a></li>
+          <li><a href="#what-is-approval-fatigue">What is approval fatigue?</a></li>
+          <li><a href="#which-decisions-should-reach-a-human">Which decisions should reach a human?</a></li>
           <li><a href="#how-escalation-actually-works">How escalation actually works</a></li>
           <li><a href="#the-answer-round-trips">The answer round-trips</a></li>
           <li><a href="#guardrails-that-keep-the-queue-honest">Guardrails that keep the queue honest</a></li>
+          <li><a href="#when-should-an-agent-stop-and-ask-you">When should an agent stop and ask you?</a></li>
           <li><a href="#why-this-beats-approve-everything-and-approve-nothing">Why this beats “approve everything” and “approve nothing”</a></li>
           <li><a href="#designing-your-own-escalation-policy">Designing your own escalation policy</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -233,13 +233,14 @@ autonomy by default, human judgment exactly where it matters.</p></div>
     <div class="cb-flow">
       <div class="sheet prose">
         <details class="toc-m">
-          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#the-trap-approval-fatigue">The trap: approval fatigue</a></li>
-            <li><a href="#draw-the-line-explicitly">Draw the line explicitly</a></li>
+            <li><a href="#what-is-approval-fatigue">What is approval fatigue?</a></li>
+            <li><a href="#which-decisions-should-reach-a-human">Which decisions should reach a human?</a></li>
             <li><a href="#how-escalation-actually-works">How escalation actually works</a></li>
             <li><a href="#the-answer-round-trips">The answer round-trips</a></li>
             <li><a href="#guardrails-that-keep-the-queue-honest">Guardrails that keep the queue honest</a></li>
+            <li><a href="#when-should-an-agent-stop-and-ask-you">When should an agent stop and ask you?</a></li>
             <li><a href="#why-this-beats-approve-everything-and-approve-nothing">Why this beats “approve everything” and “approve nothing”</a></li>
             <li><a href="#designing-your-own-escalation-policy">Designing your own escalation policy</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -254,38 +255,35 @@ autonomy by default, human judgment exactly where it matters.</p></div>
         </div>
 
         
-<p>“Human-in-the-loop” gets misread as “human approves every step.” That version is miserable — it turns
-a team of agents into a clicking exercise and throws away the whole point of autonomy. The version
-that works is the opposite: agents run on their own, and a human is pulled in <em>only</em> for the decisions
-that genuinely require a person. This post is about designing that line well.</p>
+<p>“Human in the loop” gets misread as “human approves every step.” That version is miserable: it turns
+a team of agents into a clicking exercise. The version that works is the opposite: agents run on their own and pull a human in <em>only</em> for decisions that
+need a person. This post is about drawing that line well.</p>
+<p>New to agent teams? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 
-        <section class="sec" aria-labelledby="the-trap-approval-fatigue">
+        <section class="sec" aria-labelledby="what-is-approval-fatigue">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="the-trap-approval-fatigue" tabindex="-1">The trap: approval fatigue <a class="anchor" href="#the-trap-approval-fatigue" aria-hidden="true">#</a></h2>
-<p>If every file write, every command, every message needs your sign-off, two things happen. First, you
-become the bottleneck — the agents are only as fast as your reaction time. Second, you stop reading
+          <h2 id="what-is-approval-fatigue" tabindex="-1">What is approval fatigue? <a class="anchor" href="#what-is-approval-fatigue" aria-hidden="true">#</a></h2>
+<p>If every file write, every command, every message needs your sign-off, two things happen. First, you become the bottleneck: the agents are only as fast as your reaction time. Second, you stop reading
 the approvals; after the hundredth “can I edit this file?”, you click yes on autopilot, which means the
-<em>one</em> approval that mattered slips through. Asking for everything is functionally the same as asking
-for nothing.</p>
-<p>So the goal isn’t “more approvals.” It’s <strong>fewer, better</strong> approvals — a queue that stays empty except
-when something real needs you.</p>
+<em>one</em> approval that mattered slips through. Asking for everything works like asking for nothing.</p>
+<p>So the goal isn’t “more approvals.” It’s <strong>fewer, better</strong> approvals, in a queue that stays empty until something
+real needs you.</p>
 
         </section>
-        <section class="sec" aria-labelledby="draw-the-line-explicitly">
+        <section class="sec" aria-labelledby="which-decisions-should-reach-a-human">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
-          <h2 id="draw-the-line-explicitly" tabindex="-1">Draw the line explicitly <a class="anchor" href="#draw-the-line-explicitly" aria-hidden="true">#</a></h2>
+          <h2 id="which-decisions-should-reach-a-human" tabindex="-1">Which decisions should reach a human? <a class="anchor" href="#which-decisions-should-reach-a-human" aria-hidden="true">#</a></h2>
 <p>The core design decision is a written list of what counts as <strong>critical</strong>. Everything on the list
 escalates to a human; everything else the agents handle. A solid default:</p>
 <ul>
-<li><strong>Destructive operations</strong> — deleting data, force-pushing, anything hard to undo.</li>
-<li><strong>Spending real money</strong> — actions with a dollar cost.</li>
-<li><strong>Scope changes</strong> — work drifting from what you actually asked for.</li>
-<li><strong>Unresolvable conflicts</strong> — two agents at an impasse that can’t be settled internally.</li>
+<li><strong>Destructive operations:</strong> deleting data, force-pushing, anything hard to undo.</li>
+<li><strong>Spending real money:</strong> actions with a dollar cost.</li>
+<li><strong>Scope changes:</strong> work drifting from what you actually asked for.</li>
+<li><strong>Unresolvable conflicts:</strong> two agents at an impasse that can’t be settled internally.</li>
 </ul>
 <p>The power of making this <em>explicit</em> is that it becomes a control surface you can tune. Too many
-interruptions? Tighten the list. Agents doing things that scare you? Loosen what they’re allowed to
-decide alone. In a hive, this policy lives in the <a href="/blog/how-the-god-orchestrator-works/">orchestrator’s</a>
-instructions — so you adjust behavior by editing a prompt, not by shipping code.</p>
+interruptions? Shorten the list. Agents doing things that scare you? Add those things to it. In a hive, this policy lives in the <a href="/blog/how-the-god-orchestrator-works/">orchestrator’s</a>
+instructions, so you adjust behavior by editing a prompt, not by shipping code.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-ai-agents/note-1.png" alt="Hand-drawn sketch from “Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down”" loading="lazy" decoding="async" /></figure>
 
         </section>
@@ -293,12 +291,25 @@ instructions — so you adjust behavior by editing a prompt, not by shipping cod
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-escalation-actually-works" tabindex="-1">How escalation actually works <a class="anchor" href="#how-escalation-actually-works" aria-hidden="true">#</a></h2>
 <p>When an agent (or the orchestrator on its behalf) hits something critical, it doesn’t act. It addresses
-a message to the human — or flags the item as needing human attention — and the coordinating process
+a message to the human, or flags the item as needing human attention, and the coordinating process
 diverts it into an <strong>approvals queue</strong> instead of delivering it normally. Mechanically it’s the same
 messaging fabric agents use for each other (<a href="/blog/atomic-file-mailboxes-for-agents/">atomic file mailboxes</a>),
 with one rule: anything marked for the human lands in the queue, not in another agent’s inbox.</p>
 <p>The queue surfaces in the UI as a short list of “I need your call on these.” Each item carries enough
 context to decide: who’s asking, what they want to do, and why it’s critical.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="the-answer-round-trips">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="the-answer-round-trips" tabindex="-1">The answer round-trips <a class="anchor" href="#the-answer-round-trips" aria-hidden="true">#</a></h2>
+<p>Approval isn’t a dead end. It’s a conversation. When you resolve an item, two things can travel back:</p>
+<ol>
+<li><strong>The decision.</strong> Approve, and the held action proceeds. Reject, and it doesn’t.</li>
+<li><strong>A note.</strong> You can attach guidance, such as “yes, but cap it at $5” or “no, use the staging DB
+instead”, and that note is relayed back to the agent that asked, as a message from the human.</li>
+</ol>
+<p>That round trip feels like <em>delegation</em>, not <em>gatekeeping</em>. You’re not blocking the work, you’re steering
+it at the one fork that needed a person.</p>
 
           <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -316,20 +327,6 @@ context to decide: who’s asking, what they want to do, and why it’s critical
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="the-answer-round-trips">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="the-answer-round-trips" tabindex="-1">The answer round-trips <a class="anchor" href="#the-answer-round-trips" aria-hidden="true">#</a></h2>
-<p>Approval isn’t a dead end — it’s a conversation. When you resolve an item, two things can travel back:</p>
-<ol>
-<li><strong>The decision.</strong> Approve, and the held action proceeds. Reject, and it doesn’t.</li>
-<li><strong>A note.</strong> You can attach guidance — “yes, but cap it at $5,” “no, use the staging DB instead” —
-and that note is relayed back to the agent that asked, as a message from the human.</li>
-</ol>
-<p>That round-trip is what makes human-in-the-loop feel like <em>delegation</em> rather than <em>gatekeeping</em>. The
-agent asked a real question; you answered it; it continues with your answer in hand. You’re not
-blocking the work, you’re steering it at the one fork that needed a person.</p>
-
-        </section>
         <section class="sec" aria-labelledby="guardrails-that-keep-the-queue-honest">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="guardrails-that-keep-the-queue-honest" tabindex="-1">Guardrails that keep the queue honest <a class="anchor" href="#guardrails-that-keep-the-queue-honest" aria-hidden="true">#</a></h2>
@@ -338,33 +335,47 @@ blocking the work, you’re steering it at the one fork that needed a person.</p
 <li><strong>A hop cap.</strong> If two agents bounce a question back and forth past a limit, the system stops the
 ping-pong and escalates to the human instead of letting it loop forever. The cap is a fuse: when
 agents can’t resolve something between themselves, a person breaks the tie.</li>
-<li><strong>Fail toward asking.</strong> When the system is unsure whether something is critical — an edge case, an
-addressing ambiguity — the safe default is to route it to the human rather than to act. “Ask” is a
-better failure mode than “guess.”</li>
+<li><strong>Fail toward asking.</strong> When the system is unsure whether something is critical (an edge case, an
+unclear address), the safe default is to route it to the human rather than to act.</li>
 </ul>
-<p>These mean the queue catches the things that <em>should</em> reach you even when the agents don’t explicitly
-flag them.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-ai-agents/note-2.png" alt="Hand-drawn sketch from “Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down”" loading="lazy" decoding="async" /></figure>
 
         </section>
-        <section class="sec" aria-labelledby="why-this-beats-approve-everything-and-approve-nothing">
+        <section class="sec" aria-labelledby="when-should-an-agent-stop-and-ask-you">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="when-should-an-agent-stop-and-ask-you" tabindex="-1">When should an agent stop and ask you? <a class="anchor" href="#when-should-an-agent-stop-and-ask-you" aria-hidden="true">#</a></h2>
+<p>When it needs something only you know. Agents often don’t. In <a href="https://arxiv.org/abs/2611.37957">MultiVerse</a>, a
+test by Google DeepMind researchers and others published on 27 November 2026, twelve models did jobs across 35
+simulated services such as email and chat. In one of the two parts built so that the user held a missing detail, 29.5% of
+attempts ended without the agent asking for it.</p>
+<p>Paste this stricter version of the list above into your agent’s instructions, then shorten it as trust grows:</p>
+<pre class="language-text"><code class="language-text">Stop and ask me before you go on when:
+1. A detail is missing that only I know, such as a name, a date, an amount or an account.
+2. Two sources disagree and the job depends on which one is right.
+3. The next step spends money, deletes something or reaches someone outside.
+4. The job has grown beyond what I asked for.
+Ask one question at a time. Say what you would do if I had no preference. Then wait.</code></pre>
+<p>Test it once: leave a detail out of a small job on purpose and see whether the agent asks.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="why-this-beats-approve-everything-and-approve-nothing">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="why-this-beats-approve-everything-and-approve-nothing" tabindex="-1">Why this beats “approve everything” and “approve nothing” <a class="anchor" href="#why-this-beats-approve-everything-and-approve-nothing" aria-hidden="true">#</a></h2>
 <ul>
-<li><strong>vs. approve everything:</strong> you keep autonomy and your attention. The agents do the 95% that’s
-routine without you, and the queue stays short enough that you actually read it.</li>
-<li><strong>vs. approve nothing (full autonomy):</strong> you keep control of the dangerous 5%. Money, destructive
-ops, and scope drift don’t happen behind your back — they wait for you.</li>
+<li><strong>vs. approve everything:</strong> you keep autonomy and your attention. The agents do the routine
+work without you, and the queue stays short enough that you actually read it.</li>
+<li><strong>vs. approve nothing (full autonomy):</strong> you keep control of the dangerous part. Money, destructive
+ops and scope drift wait for you.</li>
 </ul>
 <p>The selective-escalation model is what lets a hive run unattended for long stretches and still be
 safe, which is the foundation of <a href="/blog/claude-code-automation-while-you-sleep/">letting agents build while you sleep</a>:
 you wake up to progress plus a short approvals list, not a pile of irreversible actions. It’s also the
-core of <a href="/blog/coordinating-ai-coding-agents/">coordinating AI coding agents</a> — the orchestrator
-adjudicates the routine traffic and escalates only what it should.</p>
+core of <a href="/blog/coordinating-ai-coding-agents/">coordinating AI coding agents</a>: the orchestrator
+settles the routine traffic and escalates only what it should.</p>
 
         </section>
         <section class="sec" aria-labelledby="designing-your-own-escalation-policy">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="designing-your-own-escalation-policy" tabindex="-1">Designing your own escalation policy <a class="anchor" href="#designing-your-own-escalation-policy" aria-hidden="true">#</a></h2>
 <p>If you’re building this, a few principles:</p>
 <ul>
@@ -380,26 +391,25 @@ guidance, not just a yes/no.</li>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>What if I’m away when something escalates?</strong> It waits. The held item sits in the queue until you
-resolve it — the agent that asked is blocked on that one decision but the rest of the team keeps
-working. Nothing critical happens without you.</p>
-<p><strong>Can the agents escalate too much?</strong> They can, early on — which is exactly why the critical list is
-tunable. If the queue is noisy, tighten the policy so more decisions are handled autonomously.</p>
+resolve it. The agent that asked is blocked on that one decision, but the rest of the team keeps
+working.</p>
+<p><strong>Can the agents escalate too much?</strong> They can, early on, which is why the critical list is
+tunable. If the queue is noisy, shorten the list so the agents settle more on their own.</p>
 <hr>
-<p>Munder Difflin ships human-in-the-loop the right way: a <a href="https://munderdiffl.in/#how">GOD orchestrator</a> that resolves routine traffic
-itself and an approvals queue that escalates only the critical few — with your notes relayed straight
-back. <a href="https://munderdiffl.in/#install">Download Munder Difflin</a> to run agents that stay autonomous
-and ask only when they should; it’s free and open source.</p>
+<p>Munder Difflin works this way: an <a href="https://munderdiffl.in/#how">orchestrator</a> resolves routine traffic
+itself, and an approvals queue brings you only the critical few, with your notes relayed straight back. <a href="https://munderdiffl.in/#install">Download Munder Difflin</a> to try it: it’s free and open source, a desktop app that
+runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What does human-in-the-loop mean for AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It means a human stays in control of the decisions that matter, while the agents handle everything routine on their own. The skill is in drawing the line: escalate the few critical calls (spend, destructive ops, scope changes) and let the rest run autonomously.</p></details>
           <details><summary>Doesn&#39;t requiring approvals make agents slow?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you approve everything. A good design escalates a small, explicit set of critical actions and resolves the rest automatically, so you&#39;re tapped on the shoulder a few times a day, not a few times a minute.</p></details>
-          <details><summary>How does the human&#39;s answer get back to the agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The escalated item waits in an approvals queue. When you approve or reject — optionally with a note like &#39;yes, but cap it at $5&#39; — that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance.</p></details>
+          <details><summary>How does the human&#39;s answer get back to the agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The escalated item waits in an approvals queue. When you approve or reject, with a note like &#39;yes, but cap it at $5&#39; if you want, that decision is relayed back to the agent that asked, as a message from the human, and it continues with your guidance.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-orchestration" href="/blog/topics/orchestration/">Orchestration</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="chip c-plain" href="/blog/tags/guardrails/">Guardrails</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a></p>

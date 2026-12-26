@@ -1,8 +1,9 @@
 ---
 title: "Kimi K3.2 Flash: price, what it costs a month, and how to get it"
 seoTitle: "Kimi K3.2 Flash: Price, Monthly Cost and How to Get It"
-description: "Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens, but its API isn't open yet. A sample month beside Claude, DeepSeek and Gemini."
+description: "Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi's own API isn't open yet, but OpenRouter lists it. A sample month beside its rivals."
 date: 2026-12-25
+updated: 2026-12-26
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -13,7 +14,7 @@ faq:
   - q: "How much does Kimi K3.2 Flash cost?"
     a: "Kimi's pricing page, read 25 Dec 2026, lists $0.30 per million input tokens, $1.20 per million output tokens and $0.006 per million cached input tokens, before tax. The price is the same across the full 1M token context window."
   - q: "Is the Kimi K3.2 Flash API available?"
-    a: "Not on the public Kimi API Platform. Kimi's quickstart and pricing page, read 25 Dec 2026, both say to contact sales for access. The launch post of 22 Dec 2026 says API access will come in the coming weeks."
+    a: "Not on the public Kimi API Platform. Kimi's quickstart and pricing page, read 26 Dec 2026, both say to contact sales for access. OpenRouter has listed the model since 25 Dec 2026, at the same price, with Moonshot AI as the provider. The launch post of 22 Dec 2026 says API access will come in the coming weeks."
   - q: "Can I use Kimi K3.2 Flash in Kimi Code?"
     a: "Yes, on Plus and above among the new plans, or Andante and above among the legacy plans, according to Kimi Code's docs, read 25 Dec 2026. Type /model in the CLI and pick K3.2 Flash."
   - q: "Is Kimi K3.2 Flash open weights?"
@@ -22,19 +23,19 @@ faq:
     a: "No. Kimi's quickstart, read 25 Dec 2026, says it always thinks. You set reasoning_effort to low, medium, high, xhigh or max, and the API default is max."
 ---
 
-Kimi K3.2 Flash is priced at $0.30 per million input tokens and $1.20 per million output tokens, but its public API isn't open yet. You can use it today in Kimi's apps and Kimi Code. If you're a founder who wants it inside your product, contact Moonshot's sales team or wait. Checked 25 Dec 2026.
+Kimi K3.2 Flash is priced at $0.30 per million input tokens and $1.20 per million output tokens. You can use it in Kimi's apps and Kimi Code. If you're a founder who wants it inside your product, Kimi's own API isn't open yet, but OpenRouter lists the model at the same price. Checked 26 Dec 2026.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=kimi-k3-2-flash&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 ## Where can you use Kimi K3.2 Flash today?
 
-In Kimi's own products. Moonshot's [launch post](https://www.kimi.ai/blog/kimi-k3-2-flash) of 22 Dec 2026 names Kimi.ai, the Kimi app, Kimi Work and Kimi Code. It promises the API and open weights "in the coming weeks", with no date.
+In Kimi's own products, and through OpenRouter. Moonshot's [launch post](https://www.kimi.ai/blog/kimi-k3-2-flash) of 22 Dec 2026 names Kimi.ai, the Kimi app, Kimi Work and Kimi Code. It promises the API and open weights "in the coming weeks", with no date.
 
-| You want it for | On 25 Dec 2026 |
+| You want it for | On 26 Dec 2026 |
 | --- | --- |
 | Your own coding | Kimi Code, on the new Plus plan or above. Kimi's help page lists the international Plus plan at $19 a month |
-| Your product | Contact sales. Kimi's quickstart and pricing page both say it isn't on the API Platform yet |
-| Another host | OpenRouter's model list had no K3.2 Flash |
+| Your product | Contact sales, or use OpenRouter (next row). Kimi's quickstart and pricing page both say it isn't on the API Platform yet |
+| OpenRouter | [Listed since 25 Dec](https://openrouter.ai/moonshotai/kimi-k3.2-flash) at $0.30 in and $1.20 out, plus [a fee](https://openrouter.ai/docs/faq) when you buy credits. The only provider is Moonshot AI |
 | Your own servers | Moonshot's Hugging Face page had no K3.2 Flash weights |
 
 <figure class="mg" data-scene="doors"><img src="/blog/assets/media/kimi-k3-2-flash/doors.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An office corridor has four doors labelled Kimi app, Kimi Work, Kimi Code and Kimi API. The first three swing open one by one with a tick. A founder carries a box labelled your product to the fourth door, which stays shut, and a card flips down reading contact sales. Tapping the scene plays it again."><figcaption>Three doors are open and the API isn't. Moonshot's launch post and quickstart, read 25 Dec 2026.</figcaption></figure>
@@ -83,7 +84,7 @@ The launch post also says a performance gap remains between K3.2 Flash and other
 
 ## How do you set it up once you have access?
 
-Use the model name `kimi-k3.2-flash` and turn the effort down, because the API default is `max`. The steps, from the quickstart:
+Use the model name `kimi-k3.2-flash` (on OpenRouter, `moonshotai/kimi-k3.2-flash`) and turn the effort down: Kimi's API default is `max`. Its quickstart's steps:
 
 1. **Connect.** Point the OpenAI SDK at `https://api.moonshot.ai/v1` with your Kimi key. Once the public API opens, a top up of at least $1 unlocks the model.
 2. **Set `reasoning_effort`.** Use `low`, `medium` or `high` for everyday work. Moonshot says it tends to overthink at `max`.
@@ -105,14 +106,15 @@ Ask for a written answer on training first, because Kimi's own pages differ. Rea
 
 ## What should you do now?
 
-If your prompts are short, price Haiku 5.5 first. If they're long, price DeepSeek V4.1 Flash too, ask [Kimi's sales team](https://www.kimi.ai/contact-sales) for access, and run your own prompts before you move. If you need a second host or the weights, wait. Our [DeepSeek V4.1 Flash page](/blog/deepseek-v4-1-flash-1214/) covers the closest rival on price. More model pages are in the [Concepts hub](/blog/topics/concepts/).
+If your prompts are short, price Haiku 5.5 first. If they're long, price DeepSeek V4.1 Flash too, try K3.2 Flash through OpenRouter or ask [Kimi's sales team](https://www.kimi.ai/contact-sales) for access, and run your own prompts before you move. If you need a host other than Moonshot, or the weights, wait. Our [DeepSeek V4.1 Flash page](/blog/deepseek-v4-1-flash-1214/) covers the closest rival on price. More model pages are in the [Concepts hub](/blog/topics/concepts/).
 
 If agents do your own work, [Munder Difflin](https://harnessmd.com/download?src=kimi-k3-2-flash&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team on your own computer, on subscriptions you already pay for.
 
 ## Sources
 
 * Moonshot AI, [Kimi K3.2 Flash launch post](https://www.kimi.ai/blog/kimi-k3-2-flash), 22 Dec 2026, read 25 Dec 2026
-* Kimi, [K3.2 Flash quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md) and [API pricing](https://platform.kimi.ai/docs/pricing/chat), read 25 Dec 2026
+* Kimi, [K3.2 Flash quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md) and [API pricing](https://platform.kimi.ai/docs/pricing/chat), read 26 Dec 2026
+* OpenRouter, [K3.2 Flash](https://openrouter.ai/moonshotai/kimi-k3.2-flash), read 26 Dec 2026
 * Kimi, [plan prices](https://www.kimi.ai/help/membership/membership-pricing), read 25 Dec 2026
 * Anthropic, [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing), read 25 Dec 2026
 * DeepSeek, [models and pricing](https://api-docs.deepseek.com/quick_start/pricing), read 25 Dec 2026

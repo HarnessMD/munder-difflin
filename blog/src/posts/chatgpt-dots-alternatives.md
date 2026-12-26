@@ -3,7 +3,7 @@ title: "ChatGPT Dots Alternatives: 7 Always On Agents, Local and Cloud"
 seoTitle: "7 ChatGPT Dots Alternatives in 2026: Free, Local and Cloud"
 description: "ChatGPT dots need a paid plan and give you one agent on OpenAI's cloud. Seven alternatives, sorted by where they run: your computer or a vendor's cloud."
 date: 2026-09-30
-updated: 2026-12-24
+updated: 2026-12-26
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -12,7 +12,7 @@ secondaryKeywords: ["chatgpt dots alternative", "open source chatgpt dots altern
 tags: ["Comparisons", "AI Agents", "Open Source", "Local-First"]
 faq:
   - q: "Is there a free alternative to ChatGPT dots?"
-    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. Meta Muse has a free hosted tier in the US and Canada as of 29 Sep 2026, and Tasks in Gemini is free in six countries, India included."
+    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. On Meta's pages read 26 Dec 2026, Meta Muse has a free hosted tier in the US, Canada, the UK, the EU, India and other markets. Tasks in Gemini is free in six countries, India included."
   - q: "Can I use ChatGPT dots in the UK or EU?"
     a: "Yes, since December 2026. OpenAI's announcement, updated 14 Dec, says dots are available globally on Plus, Pro and all Business plans, the EEA, UK and Switzerland included. Gemini's tasks still skip those countries."
   - q: "What is the best open source alternative to ChatGPT dots?"
@@ -27,7 +27,7 @@ The best ChatGPT dots alternatives are OpenClaw, Munder Difflin and Hermes Agent
 
 A newer hosted option is Perplexity Teammates: see [Perplexity Teammates vs Munder Difflin](/blog/perplexity-teammates-vs-munder-difflin/).
 
-<div class="callout tldr"><span class="ic">TL;DR</span><p>A free personal assistant you own: OpenClaw. A team of work agents on your computer: Munder Difflin. Memory that learns and a cron you control: Hermes Agent. Work that keeps going with your laptop shut: Claude Cowork or Grok Bot. Life in Google apps: Gemini Spark. A free hosted agent in the US or Canada: Meta Muse.</p></div>
+<div class="callout tldr"><span class="ic">TL;DR</span><p>A free personal assistant you own: OpenClaw. A team of work agents on your computer: Munder Difflin. Memory that learns and a cron you control: Hermes Agent. Work that keeps going with your laptop shut: Claude Cowork or Grok Bot. Life in Google apps: Gemini Spark. A free hosted agent, where Meta offers it: Meta Muse.</p></div>
 
 New to dots? Read [What is ChatGPT dots?](/blog/what-is-chatgpt-dots/).
 
@@ -61,11 +61,11 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 **6. Grok Bot.** SpaceXAI's docs say Bots run on "a persistent cloud computer with a browser, filesystem, and terminal", and closing your laptop or phone does not stop routines. It comes with paid Cursor plans or SuperGrok. Cursor Individual was $20 a month on 30 Sep 2026. [Grok Bot pricing](/blog/grok-bot-pricing/) has the rest. Best for: hosted work agents that never sleep.
 
-**7. Meta Muse.** [Meta's help centre](https://www.meta.com/help/artificial-intelligence/1047255454427887/) says Muse runs on "a cloud-based environment called a virtual machine". On 29 Sep 2026 Meta said Muse is "available in the US and Canada" and free for most use; its [subscriptions page](https://www.meta.com/help/subscriptions/1021145227643680/) lists Power at $20 a month and Max at $100. Best for: a free hosted agent in North America. Elsewhere: [Meta Muse alternatives](/blog/meta-muse-alternatives/).
+**7. Meta Muse.** [Meta's help centre](https://www.meta.com/help/artificial-intelligence/1047255454427887/) says Muse runs on "a cloud-based environment called a virtual machine". Meta's [post of 10 Dec 2026](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) lists the US, Canada, UK, EU, Japan, Australia and more, and [India](https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/) followed on 15 Dec. Meta's [subscriptions page](https://www.meta.com/help/subscriptions/1021145227643680/) lists Power at $20 a month and Max at $100. Best for: a free hosted agent. Not in your country? [Meta Muse alternatives](/blog/meta-muse-alternatives/).
 
 ## ChatGPT dots alternatives, compared
 
-Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 Dec 2026.
+Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 Dec 2026, Meta Muse on 26 Dec.
 
 | Agent | Runs on | Always on or tasks | Who gets it | Starting price |
 | --- | --- | --- | --- | --- |
@@ -76,13 +76,13 @@ Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 D
 | Claude Cowork | Anthropic's cloud | Tasks and schedules | Paid Claude plans | Claude Pro, $20/month. |
 | Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Not EEA, Switzerland, UK, Nigeria | Free in six countries. |
 | Grok Bot | SpaceXAI's cloud computer | Always on, routines | Paid Cursor plans or SuperGrok | Cursor Individual, $20/month. |
-| Meta Muse | Meta's cloud VM | Tasks | US and Canada | Free tier. |
+| Meta Muse | Meta's cloud VM | Tasks | US, Canada, UK, EU, India and more | Free tier. |
 
 ## Is there a free alternative to ChatGPT dots?
 
 Yes: OpenClaw, Munder Difflin and Hermes Agent are free and open source. The model still costs money. OpenClaw and Hermes Agent take API keys, local models or a provider login. Munder Difflin drives the CLIs you already have, so the Claude or ChatGPT subscription you pay for today does the work.
 
-Two hosted picks have a free tier: Meta Muse in the US and Canada, and Gemini's tasks in the six countries above. Dots need at least ChatGPT Plus (24 Dec 2026).
+Two hosted picks have a free tier: Meta Muse in the markets above, and Gemini's tasks in the six countries above. Dots need at least ChatGPT Plus (24 Dec 2026).
 
 ## What is the best open source alternative to ChatGPT dots?
 
