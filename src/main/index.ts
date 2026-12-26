@@ -43,6 +43,7 @@ import type { GraphicsStatusView } from '../shared/graphicsMode';
 import { createMissionScheduler, mergeSavedMissions, startArmingWatch, type ArmingWatch } from './automationArming';
 import { getBranch, getStatus, getLog, getBranches, getAheadBehind, isRepo, getDiff, mainRepoRoot, removeWorktree, worktreeHasUnintegratedWork, worktreeIsGcSafe, finalizeTempWorktree, getLogGraph, getCommitFiles, getFileAtRev, compareRefs, listWorktrees, checkoutRef } from './git';
 import { unlinkWorktreeDeps } from './worktreeDeps';
+import { searchHiveText } from './hiveTextSearch';
 import { HiveManager, redactSecrets, type AgentMeta, type HiveMessage, type HiveTask, type HumanQAChange, type HumanQARef } from './hive';
 import { HookServer } from '../core/hookServer';
 import { findCodexHomeForSession } from '../core/codexHome';
@@ -6332,6 +6333,10 @@ function storeMissions(incoming: ScheduledMission[]): void {
   if (automationArming) automationArming.check(); else syncMissions();
 }
 
+
+// ─── IPC: full-text search across hive files (board, tasks, memory) ──────────
+// The memory tab's TEXT SEARCH box and the voice get_memory fallback.
+ipcMain.handle('hive:textSearch', (_evt, query: unknown) => searchHiveText(hive, query));
 
 // ─── IPC: GitHub issue ingestion (gh CLI) ────────────────────────────────────
 ipcMain.handle('github:issues', (_evt, cwd: unknown) =>
