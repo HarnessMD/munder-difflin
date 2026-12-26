@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: Kimi K3.2 Flash, 25 Dec 2026",
+    "title": "Agent Tools Today: Things Connects to Claude, 26 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 25 Dec 2026. A white card lists Kimi K3.2 Flash, GLM-5.4 and Neutrino-2 beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 26 Dec 2026. A white card lists Things 3.26, Ling-3.3-flash and Hy4.1 flash beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -5857,7 +5857,7 @@
     "inline": {}
   },
   "codex-computer-use": {
-    "title": "Codex Computer Use: How to Turn It On, Plans and Limits (Oct 2026)",
+    "title": "Codex Computer Use: How to Turn It On, Plans and Limits (Dec 2026)",
     "category": "guides",
     "hero": {
       "file": "assets/media/codex-computer-use/hero.png",
@@ -9157,6 +9157,61 @@
       "file": "assets/media/can-claude-edit-videos/hero.png",
       "alt": "Pixel art title card. A long filmstrip of a presenter runs right across an office floor. A small agent in a tall director's chair calls through a megaphone, and two people hold a giant pair of scissors open over the film. A yellow plate reads Can Claude edit videos?",
       "prompt": "Title card: the hero scene in assets/media/can-claude-edit-videos/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "is-claude-dangerously-skip-permissions-safe": {
+    "inline": {},
+    "title": "Is Claude's Dangerously Skip Permissions Flag Safe? What It Turns Off and What Stays On",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/is-claude-dangerously-skip-permissions-safe/hero.png",
+      "alt": "Pixel art title card. Every turnstile arm in an office entrance is up, and an agent runs through with a trolley stacked high with boxes while papers fly. At the end stands a shut steel vault door labelled deny rules, with a guard leaning on it, arms folded. A yellow plate reads Skip permissions?",
+      "prompt": "Title card: the hero scene in assets/media/is-claude-dangerously-skip-permissions-safe/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-changing-your-data": {
+    "inline": {},
+    "title": "How to Catch Claude Changing Your Data or Your Decisions",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/claude-changing-your-data/hero.png",
+      "alt": "Pixel art title card. Two giant copies of the same mint green sheet stand side by side in an office, one with a blue padlock. A person on a stepladder holds a huge magnifying glass over a white gap in the second sheet, where one row is missing. A yellow plate reads Did Claude change your data?",
+      "prompt": "Title card: the hero scene in assets/media/claude-changing-your-data/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "gemini-helium": {
+    "inline": {},
+    "title": "Gemini Helium: price, what it is for, and when to use it as a subagent",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/gemini-helium/hero.png",
+      "alt": "Pixel art title card. A planner at a heavy desk holds a clipboard and five strings. Each string leads up to a small worker hanging under a mint balloon with one job in hand: a magnifying glass, a wrench, a sheet of paper, a test tube and a folder. A yellow plate reads Gemini Helium, which jobs to give it.",
+      "prompt": "Title card: the hero scene in assets/media/gemini-helium/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "grok-4-8": {
+    "inline": {},
+    "title": "Grok 4.8: Release Date, What Musk Has Said, and What Is Still Unknown",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/grok-4-8/hero.png",
+      "alt": "Pixel art title card. A founder sits on a lilac suitcase in the middle of an office, chin in hands, under a departures board that reads Grok 4.8, no exact date. Behind them, four agents work at desks beside growing stacks of paper. A yellow plate reads Grok 4.8: wait or choose now?",
+      "prompt": "Title card: the hero scene in assets/media/grok-4-8/motion.js, shot at 1600 by 900.",
+      "status": "ready"
+    }
+  },
+  "claude-3d-builds": {
+    "inline": {},
+    "title": "Claude 3D Builds: which plans, what it exports, and what it can't do",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-3d-builds/hero.png",
+      "alt": "Pixel art title card. A giant mint green hook stands inside a 3D printer as tall as the room. One person on a stepladder measures it with a yellow ruler, another hangs from its end, and a third takes notes. A small monitor shows the same hook. A yellow plate reads Claude 3D Builds, can you sell the part?",
+      "prompt": "Title card: the hero scene in assets/media/claude-3d-builds/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
   }
