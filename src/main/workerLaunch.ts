@@ -8,9 +8,11 @@ import {
   commandForExplicitProvider,
   hasAutoModeStance,
   inferAgentProvider,
-  normalizeAgentProvider
+  normalizeAgentProvider,
+  providerPreset
 } from '../shared/agentProvider';
 import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
+import { hasModelFlag } from '../shared/opencodeConfig';
 
 /** What main can read of a lasting agent's launch (0.5.6, for a clone). The
  *  hive registry holds the provider alone; the line an agent starts on and the
@@ -61,10 +63,12 @@ export function cloneEngine(
   if (!source || named(request.command) || named(request.provider)) return { command: request.command, provider: request.provider, model: request.model };
   if (!named(request.model)) return { command: source.command, provider: source.provider, model: source.model };
   const tokens = tokenizeCommand(source.command ?? '');
+  const sourceProvider = inferAgentProvider(source.command ?? '', normalizeAgentProvider(source.provider));
+  const stripShortM = sourceProvider === 'opencode';
   const kept: string[] = [];
   for (let i = 0; i < tokens.length; i++) {
-    if (tokens[i] === '--model') { i++; continue; }
-    if (!tokens[i].startsWith('--model=')) kept.push(tokens[i]);
+    if (tokens[i] === '--model' || (stripShortM && tokens[i] === '-m')) { i++; continue; }
+    if (!tokens[i].startsWith('--model=') && !(stripShortM && tokens[i].startsWith('-m='))) kept.push(tokens[i]);
   }
   return { command: kept.length > 0 ? joinCommandLine(kept) : undefined, provider: source.provider, model: request.model };
 }
@@ -159,16 +163,17 @@ export function buildWorkerLaunch(opts: {
   const bin = tokens[0] || command;
   const flags = tokens.slice(1);
   // A separate `model` field only applies when the command line didn't pick a
-  // model itself (spawnAgentCore likewise skips its default-model injection
-  // when argv already carries --model).
-  // The fallback is gated on the provider: a Claude id handed to
-  // `codex --model` would fail the temp at launch.
+  // model itself (`--model` or `-m` on the line always wins, matching
+  // spawnAgentCore). The fallback is gated on the provider: a Claude id handed
+  // to `codex --model` would fail the temp at launch.
   const fallback =
     provider === 'claude' && typeof opts.fallbackModel === 'string' && opts.fallbackModel.trim()
       ? opts.fallbackModel.trim()
       : '';
   const model =
     typeof opts.requestModel === 'string' && opts.requestModel.trim() ? opts.requestModel.trim() : fallback;
-  const args = [...flags, ...(model && !flags.includes('--model') ? ['--model', model] : [])];
+  const modelFlag = providerPreset(provider).modelFlag ?? '--model';
+  const hasFlag = provider === 'opencode' ? hasModelFlag(flags) : flags.includes('--model');
+  const args = [...flags, ...(model && modelFlag && !hasFlag ? [modelFlag, model] : [])];
   return { bin, args, command };
 }
