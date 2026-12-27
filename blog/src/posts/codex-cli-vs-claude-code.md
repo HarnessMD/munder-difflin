@@ -35,7 +35,7 @@ You can also skip the choice. [Munder Difflin](https://harnessmd.com/download) i
 | Source | CLI is Apache 2.0 on GitHub | Closed; the repo says use is subject to Anthropic's Commercial Terms |
 | Models | GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol, GPT-6 Luna, and the GPT-5.6 family | Opus 5.5 by default on the Anthropic API, plus Sonnet 5.5 and Haiku 5.5 |
 | First plan that lists the CLI | Plus, $20 a month (the Free and Go cards list the desktop app only) | Pro, $20 a month |
-| Heavy plans | Pro at $100, $200 or $500 a month; Ultrafast mode on Pro $500 only | Max 5x at $100, Max 20x at $200 |
+| Heavy plans | Pro at $100, $200 or $500 a month; Ultrafast mode on Pro $200 (GPT-6.2 Sol only) and Pro $500 (more models), checked 27 Dec 2026 | Max 5x at $100, Max 20x at $200 |
 | Limits | Published ranges per model per five hours on Plus, weekly limits may apply, credits after | Per session usage plus a weekly limit, no published message counts |
 | Computer use | ChatGPT desktop app on macOS and Windows, background on macOS; OpenAI's docs list no CLI support | In the CLI on macOS, research preview, Pro and Max only |
 | Project instructions | `AGENTS.md` | `CLAUDE.md`; reads `AGENTS.md` only when no `CLAUDE.md` exists, by default |
@@ -58,7 +58,7 @@ The same page says these are estimates, not fixed limits, that weekly limits may
 
 Anthropic describes its limits as multipliers instead. Its Max plan article, read 27 Oct 2026, says Max 5x includes five times the Pro plan's per session usage and Max 20x includes 20 times. Claude Code and the Claude apps share one pool, so a long chat eats into your coding time. Our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover how to stretch it, and the [Codex Max plan tips](/blog/codex-max-plan-tips/) do the same for OpenAI's side.
 
-So the tiers do not line up one to one. On 27 Oct 2026 OpenAI had three Pro prices, $100, $200 and $500 a month, and only Pro $500 gets Ultrafast mode. Anthropic had two Max prices on 27 Oct 2026, $100 and $200. If you burn through either, step up, buy credits, or use an API key.
+So the tiers do not line up one to one. On 27 Dec 2026 OpenAI had three Pro prices, $100, $200 and $500 a month. Its [Pro tiers article](https://help.openai.com/en/articles/9793128) lists Ultrafast mode on Pro $200 for GPT-6.2 Sol only, and on Pro $500 for more models. Anthropic had two Max prices on 27 Oct 2026, $100 and $200. If you burn through either, step up, buy credits, or use an API key.
 
 ## Does Codex or Claude Code have better computer use?
 

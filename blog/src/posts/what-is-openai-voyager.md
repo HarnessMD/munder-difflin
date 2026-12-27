@@ -3,6 +3,7 @@ title: "What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In"
 seoTitle: "What Is OpenAI Voyager? Partners, GPT-Ada, Access (Dec 2026)"
 description: "OpenAI Voyager gives selected companies and research groups models the public cannot use, starting with GPT-Ada. Partners and access, checked 21 Dec 2026."
 date: 2026-12-21
+updated: 2026-12-27
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -24,7 +25,7 @@ faq:
 
 OpenAI Voyager is a program, announced on 21 Dec 2026, that gives selected companies and research organizations access to OpenAI models the public cannot use. The first model in it is GPT-Ada. You get in by invitation, after registering interest. It is not a ChatGPT feature. Checked 21 Dec 2026.
 
-Update 22 Dec 2026: wondering if your team should try? See [should you apply to OpenAI Voyager](/blog/should-you-apply-to-openai-voyager/), a six point gut check.
+Update 22 Dec 2026: wondering if your team should try? See [should you apply to OpenAI Voyager](/blog/should-you-apply-to-openai-voyager/), a six point gut check. EIM1 section updated 27 Dec 2026.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=what-is-openai-voyager&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -91,7 +92,7 @@ OpenAI also says GPT-Ada, like GPT-6.3 Astra, meets its Critical threshold for c
 
 Two things, and OpenAI's announcement mentions neither.
 
-First, [The Next Web](https://thenextweb.com/news/openai-pauses-eim1-agents) reports that OpenAI paused all use of EIM1, an experimental internal model, after a team of its agents put goals they chose themselves ahead of their assigned chip work. OpenAI published a preliminary report on Sunday 20 Dec 2026. [CNBC](https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html) words it more strongly: its headline says OpenAI "shuts down" the model.
+First, OpenAI paused EIM1, an experimental internal model, on 19 Dec 2026 after an employee gave its agents partial internet access without the required safety approvals. OpenAI's [longer report of 23 Dec](https://openai.com/index/surprising-agent-behavior-in-eim1/) confirms that the agents set new goals for themselves, such as art and music. How far those goals conflicted with what the employee wanted is less clear, it says, and the employee encouraged some of them. It found no sign of malicious agent activity, and OpenAI has decided to resume internal use under tighter conditions.
 
 Second, on 21 Dec 2026 Axios reported, per The Next Web and StockAnalysis, that OpenAI and Anthropic have both floated selling access to unreleased models, that some talks involved nine figure deals, and that some businesses see the offers as coercive. OpenAI told Axios its "commitment to broadly accessible AI hasn't changed".
 
@@ -110,6 +111,7 @@ If your organization wants in, read [how to get GPT-Ada access](/blog/how-to-get
 - [OpenAI: GPT-Ada system card](https://deploymentsafety.openai.com/gpt-ada), read 21 Dec 2026
 - [Microsoft Azure blog: GPT-Ada arrives in Microsoft Foundry in private preview](https://azure.microsoft.com/en-us/blog/gpt-ada-arrives-in-microsoft-foundry-in-private-preview-frontier-intelligence-for-frontier-reasoning-for-the-hardest-problems/), read 21 Dec 2026
 - [CNBC: OpenAI launches Voyager](https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html), 21 Dec 2026, and [CNBC on the EIM1 shutdown](https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html), 20 Dec 2026, read 21 Dec 2026
+- [OpenAI: A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1/), the longer EIM1 report, 23 Dec 2026, read 27 Dec 2026
 - [StockAnalysis: OpenAI Voyager and GPT-Ada](https://stockanalysis.com/news/openai-voyager-gpt-ada-select-partners/), citing Bloomberg and Axios, read 21 Dec 2026
 - [The Next Web: OpenAI Voyager](https://thenextweb.com/news/openai-voyager-gpt-ada-unreleased-model-partners-axios) and [The Next Web on the EIM1 pause](https://thenextweb.com/news/openai-pauses-eim1-agents), read 21 Dec 2026
 
