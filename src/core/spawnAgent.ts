@@ -48,7 +48,7 @@ import type * as IntegrationsModule from '../main/integrations';
 import { githubStartEnv, githubToken } from '../shared/githubToken';
 import type { AgentProvider } from '../shared/agentProvider';
 import type { CliMissingState } from '../shared/cliMissing';
-import { withResumeIntro } from '../shared/resumeIntro';
+import { resumeArgs, RESUME_INTRO_TRUSTED } from '../shared/resumeIntro';
 
 /** One live agent run, as main keeps it (the spawn path writes it). */
 export interface AgentRun<O extends PtyOwner> {
@@ -424,12 +424,14 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // hive prompt stays the last argument.
     if (opts.hive) opts.args = argsWithAutoModeFlag(opts.args ?? [], readConfig().autoMode === true, provider);
     // If the agent carries hive metadata, provision its workspace and add
-    // provider-specific spawn injection. Non-Claude providers get shared AGENT_*
-    // env only; Claude Code also gets prompt/settings hook args.
+    // provider-specific spawn injection. Keep the exact slot of any argv intro.
     // Protocol seed that must be TYPED into a bare TUI after boot (Crush —
     // seedDelivery:'type-into-tui') rather than passed on argv. Surfaced in the spawn
     // result so the renderer types it through the per-pty write-chain. (ondev-b)
     let seedPrompt: string | undefined;
+    let introAt = -1;
+    let short = '';
+    let shorten = false;
     if (opts.hive && hive.enabled()) {
       try {
         const hookTransport = claudeProvider ? await claudeHookTransport(opts.command, opts.cwd) : undefined;
@@ -462,7 +464,13 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             hookTransport
           }
         );
-        opts.args = [...(opts.args ?? []), ...inj.args];
+        const base = opts.args ?? [];
+        if (inj.intro) {
+          const index = inj.args.lastIndexOf(inj.intro.full);
+          if (index >= 0) introAt = base.length + index;
+          short = inj.intro.short;
+        }
+        opts.args = [...base, ...inj.args];
         seedPrompt = inj.seedPrompt;
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
@@ -625,6 +633,15 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       }
       const listDir: DirLister = (d) => { try { return readdirSync(d); } catch { return null; } };
       let sid: string | undefined = walked.find(Boolean);
+      const agentId = opts.hive.id;
+      const attach = (form: 'flag' | 'subcommand', flag: string, sid: string, ownHome: boolean) => {
+        // A history fallback can still match an old intro after a session change.
+        shorten = introAt >= 0 && !typedOk && ownHome && RESUME_INTRO_TRUSTED.has(provider)
+          && sid === hive.lastSession(agentId) && sid === hive.introducedSession(agentId);
+        opts.args = resumeArgs({ args: opts.args ?? [], introAt, short, shorten, form, flag, sid });
+        didResume = true;
+        resumedSession = sid;
+      };
       if (sid && rf) {
         // The store is resolved from the environment the CLI will actually run
         // with: the pty hands the child process.env with the agent's env over
@@ -647,11 +664,11 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           resumeNotFound = true;
         } else {
           const args = opts.args ?? [];
-          if (!args.includes(rf)) { opts.args = [...withResumeIntro(args), rf, sid]; didResume = true; resumedSession = sid; }
+          if (!args.includes(rf)) attach('flag', rf, sid, true);
         }
       } else if (sid && rsub) {
         // Subcommand form (Codex): `codex resume [OPTIONS] [SESSION_ID]` — the
-        // subcommand MUST be argv[0], the id trails the flags. Codex indexes
+        // subcommand MUST be argv[0], followed by the id. Codex indexes
         // sessions in state_5.sqlite, so a fresh agent's empty CODEX_HOME can't
         // resume by id. If this agent's own home already has the session, resume in
         // place; otherwise point CODEX_HOME at the agent home that OWNS it (that
@@ -673,7 +690,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           // prompt flag), so the id must come BEFORE it — appending the id last made
           // codex read the prompt as SESSION_ID ("No saved session found with ID
           // You are \"Dev2\"…") and the id as the prompt.
-          if (args[0] !== rsub) { opts.args = [rsub, sid, ...withResumeIntro(args)]; didResume = true; resumedSession = sid; }
+          if (args[0] !== rsub) attach('subcommand', rsub, sid, ownerHome === myHome);
           console.log('[resume] codex resume', sid, 'in', ownerHome);
         }
       }
@@ -793,6 +810,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // later restart is granted fresh too.
     if (opts.hive) opts.env = { ...(opts.env ?? {}), ...brokerGrants.grant(opts.id, opts.env?.AGENT_DIR) };
     const res = ptyManager.spawn(opts, owner);
+    if (res.ok && opts.hive && introAt >= 0 && !shorten && RESUME_INTRO_TRUSTED.has(provider)) {
+      hive.markIntroduced(opts.hive.id, resumedSession);
+    }
     if (!res.ok && opts.hive) brokerGrants.release(opts.id);
     if (res.ok) analytics.track('agent_spawned', { provider });
     else analytics.track('agent_spawn_failed', { provider, reason: spawnFailReason(res.error) });

@@ -652,6 +652,12 @@ export class HookServer {
       return {};
     }
 
+    // A halt may end this hook before any other session bookkeeping.
+    if (agentId && (event === 'PreCompact' || event === 'PostCompact' ||
+        (event === 'SessionStart' && (p.source === 'clear' || p.source === 'compact')))) {
+      this.hive.forgetIntroduced?.(agentId, p.session_id);
+    }
+
     // 7C.3 — a graceful operator HALT overrides everything (incl. the inbox
     // drain below): stop the agent CLEANLY at this hook boundary rather than
     // killing the PTY. session_id is in the payload for a later --resume.

@@ -45,6 +45,7 @@ import type { MemoryIndexRow } from './memoryIndex';
 import { COMMAND_GROUPS } from '../shared/claudeCommands';
 import { askLabels, validRawChosen } from '../shared/askOptions';
 import { askClosed, isDoneCard } from '../shared/humanAsk';
+import { RESUME_NOTE } from '../shared/resumeIntro';
 import { pushRefusedSession, pushSessionHistory, resumableCandidates } from '../shared/resumeKey';
 import { sessionIdFits } from '../shared/resumeStore';
 import { normalizeClaudeOutputStyle } from '../shared/outputStyle';
@@ -266,6 +267,8 @@ export interface RegistryAgent extends AgentMeta {
    *  shared/resumeKey.ts. A restart walks these when the current key has no
    *  transcript, so the real session is still findable. */
   sessionHistory?: string[];
+  /** Session last given the full hive intro, invalidated on clear or compaction. */
+  introSession?: string;
   /** Sessions the CLI refused to reopen, most recent first, bounded (0.5.8). A
    *  restart never tries one of these again: see shared/resumeRetry.ts. */
   refusedSessions?: string[];
@@ -292,6 +295,7 @@ export interface Registry {
 
 /** Build env + extra spawn args that make an agent process hive-aware. */
 export interface SpawnInjection {
+  intro?: { full: string; short: string };
   args: string[];
   env: Record<string, string>;
   /** The hive-protocol seed to TYPE into the TUI after boot rather than pass on
@@ -1643,6 +1647,7 @@ export class HiveManager {
     reg.agents[meta.id] = {
       ...prev,
       ...meta,
+      introSession: prev?.introSession,
       capabilities: meta.capabilities ?? prev?.capabilities ?? [],
       role,
       status: 'idle',
@@ -1891,8 +1896,9 @@ export class HiveManager {
       const deg = degraded ? { degraded } : {};
       if (preset.seedDelivery === 'type-into-tui') return { args: [...preArgs], env, seedPrompt: prompt, ...deg };
       // If a provider somehow exposes neither a flag nor a positional prompt, spawn bare.
-      if (flag) return { args: [...preArgs, flag, prompt], env, ...deg };
-      if (preset.positionalInitialPrompt) return { args: [...preArgs, prompt], env, ...deg };
+      const intro = { full: prompt, short: [...this.introHeader(meta, dir, root), RESUME_NOTE].join('\n') };
+      if (flag) return { args: [...preArgs, flag, prompt], intro, env, ...deg };
+      if (preset.positionalInitialPrompt) return { args: [...preArgs, prompt], intro, env, ...deg };
       return { args: preArgs, env, ...deg };
     }
 
@@ -2231,9 +2237,49 @@ export class HiveManager {
     }
   }
 
+  private readonly pendingIntro = new Set<string>();
+
+  introducedSession(agentId: string): string | undefined {
+    const { agents } = this.registry();
+    return Object.hasOwn(agents, agentId) ? agents[agentId].introSession : undefined;
+  }
+
+  /** A fresh launch learns its session id only from the first hook. */
+  markIntroduced(agentId: string, sid?: string): void {
+    if (sid) return this.setIntroSession(agentId, sid);
+    if (Object.hasOwn(this.registry().agents, agentId)) this.pendingIntro.add(agentId);
+  }
+
+  forgetIntroduced(agentId: string, sessionId?: string): void {
+    this.setIntroSession(agentId, undefined, sessionId);
+  }
+
+  private setIntroSession(agentId: string, sid: string | undefined, invalidated?: string): void {
+    this.pendingIntro.delete(agentId);
+    const root = this.root();
+    if (!root) return;
+    try {
+      const reg = this.registry();
+      if (!Object.hasOwn(reg.agents, agentId)) return;
+      const agent = reg.agents[agentId];
+      let changed = agent.introSession !== sid;
+      agent.introSession = sid;
+      // An adopted session can also be resumed by its original owner.
+      if (invalidated) {
+        for (const peer of Object.values(reg.agents)) {
+          if (peer.provider === agent.provider && peer.introSession === invalidated) {
+            delete peer.introSession;
+            changed = true;
+          }
+        }
+      }
+      if (changed) this.atomicWriteJson(join(root, 'registry.json'), reg);
+    } catch { /* best effort, as for recordSession */ }
+  }
+
   /**
    * Persist the agent's Claude Code session_id (Lane A #6.6a). Captured from hook
-   * payloads; written only when it actually changes (a new session), so this is a
+   * payloads; written only for a new session or a pending full intro, so this is a
    * no-op on the vast majority of hook events. The id is the `--resume` key for
    * idempotent resume after a crash/restart AND the accounting/dedup key for cost
    * samples. Best-effort — never throws into a hook handler.
@@ -2245,10 +2291,13 @@ export class HiveManager {
       const reg = this.registry();
       // Own entries only: the id comes from a hook payload, and '__proto__' must not reach Object.prototype.
       const agent = Object.hasOwn(reg.agents, agentId) ? reg.agents[agentId] : undefined;
-      if (!agent || agent.sessionId === sessionId) return; // unknown agent or unchanged → no write
+      if (!agent) return;
       // Never a key the agent's engine refuses on sight (a Claude child's hook under an OpenCode agent).
       if (!sessionIdFits(agent.provider, sessionId)) return;
-      agent.sessionHistory = pushSessionHistory(agent.sessionHistory, agent.sessionId);
+      const pending = this.pendingIntro.delete(agentId);
+      if (!pending && agent.sessionId === sessionId) return;
+      if (pending) agent.introSession = sessionId;
+      if (agent.sessionId !== sessionId) agent.sessionHistory = pushSessionHistory(agent.sessionHistory, agent.sessionId);
       agent.sessionId = sessionId;
       agent.lastSeen = Date.now();
       this.atomicWriteJson(join(root, 'registry.json'), reg);
@@ -2620,6 +2669,13 @@ export class HiveManager {
     return agentIdentity(meta, this.agentDir(agentId), root);
   }
 
+  private introHeader(meta: AgentMeta, dir: string, root: string): string[] {
+    return [
+      `You are "${meta.name}" (${meta.id}), an autonomous agent in a collaborating office of AI agents.`,
+      `Your private workspace is ${dir}. The shared hive is ${root}. Full protocol: ${join(root, 'PROTOCOL.md')}.`,
+    ];
+  }
+
   /**
    * The system-prompt prefix injected into every spawn via --append-system-prompt.
    *
@@ -2780,8 +2836,7 @@ export class HiveManager {
     const sectionsWaitLine = `SORT YOUR PINNED NOTES: the sections of your memory.md are over their limit, and no whole section moves to the archive until the file has a "${RULES_HEADING}" heading. This task, add that heading above your first section and move every rule under it, word for word. A line is a rule when it says what to do or never do, and breaking it causes harm that is hard to undo or goes against the person's word; in doubt it is a rule. Leave everything else where it is; the oldest sections then move to the archive.`;
     const rulesTooLongLine = `YOUR RULES LIST IS TOO LONG: the "${RULES_HEADING}" part of your memory.md is over ${Math.round(RULES_CAP_BYTES / 1024)} KB. Trim it this task: keep only what you must always or never do, and move the rest into your pinned notes.`;
     return [
-      `You are "${meta.name}" (${meta.id}), an autonomous agent in a collaborating office of AI agents.`,
-      `Your private workspace is ${dir}. The shared hive is ${root}. Full protocol: ${inRoot('PROTOCOL.md')}.`,
+      ...this.introHeader(meta, dir, root),
       wordsLine,
       'HIVE PROTOCOL, follow it every task:',
       // 0.5.6: five rules in the space of the old four and the MEMORY SHAPE
