@@ -153,11 +153,15 @@ test('a Maki screen that asks the person something is never typed into', () => {
     'folder trust': box('Folder Trust', '│  This project ships .maki/init.lua', '│  > Not now: stay restricted this run, ask again next start').slice(0, -1),
     login: ['some transcript', `          ╭ Login ${'─'.repeat(30)}╮`, '          │❯                                    │', `          ╰${'─'.repeat(37)}╯`, '─'.repeat(60), '❯', '─'.repeat(60), ' [BUILD] no provider configured']
   };
-  for (const [name, screen] of Object.entries(asks)) assert.equal(promptOnScreen(screen), true, name);
+  for (const [name, screen] of Object.entries(asks)) {
+    assert.equal(promptOnScreen(screen, 'maki'), true, name);
+    // The same rows in another engine's transcript, say a snapshot it opened, must not stop its mail.
+    assert.equal(promptOnScreen(screen, 'claude'), false, `${name}, on Claude`);
+  }
 
   // Its prompt, idle and mid turn, and the box of messages it has queued.
   const rule = '─'.repeat(60);
-  assert.equal(promptOnScreen(['maki> Ready.', rule, '❯', rule, ' [BUILD]            ~/proj  anthropic/claude-opus-5']), false, 'idle');
-  assert.equal(promptOnScreen([`╭ Queue ${'─'.repeat(51)}╮`, '│next task - Ctrl+Q to delete', bottom, rule, '❯ Queue another prompt...', rule, status]), false, 'working');
-  assert.equal(promptOnScreen(['you> Is the Question box titled Login?', rule, '❯', rule, status]), false, 'the words alone');
+  assert.equal(promptOnScreen(['maki> Ready.', rule, '❯', rule, ' [BUILD]            ~/proj  anthropic/claude-opus-5'], 'maki'), false, 'idle');
+  assert.equal(promptOnScreen([`╭ Queue ${'─'.repeat(51)}╮`, '│next task - Ctrl+Q to delete', bottom, rule, '❯ Queue another prompt...', rule, status], 'maki'), false, 'working');
+  assert.equal(promptOnScreen(['you> Is the Question box titled Login?', rule, '❯', rule, status], 'maki'), false, 'the words alone');
 });

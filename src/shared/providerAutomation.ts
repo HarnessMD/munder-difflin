@@ -609,10 +609,11 @@ const ASK_ON_SCREEN: readonly RegExp[] = [
 ];
 /** Maki asks in a titled box, so its question sits ABOVE the last rule. A
  *  message pasted into one is lost, and in its Question and Folder Trust boxes
- *  the Return after it picks an answer (0.8.2). */
+ *  the Return after it picks an answer (0.8.2). Only a Maki agent is read for
+ *  them: another engine can have such a box in its transcript, from a file. */
 const MAKI_ASKS = /╭ (?:Permission Required|Question|Folder Trust|Login) ─/;
-export function promptOnScreen(lines: readonly string[]): boolean {
-  if (lines.some((l) => MAKI_ASKS.test(l))) return true;
+export function promptOnScreen(lines: readonly string[], provider?: AgentProvider): boolean {
+  if (provider === 'maki' && lines.some((l) => MAKI_ASKS.test(l))) return true;
   let lastRule = -1;
   lines.forEach((l, i) => { if (isBoxRule(l)) lastRule = i; });
   const tail = (lastRule >= 0 ? lines.slice(lastRule + 1) : lines).filter((l) => l.trim() !== '').slice(-ASK_ROWS);

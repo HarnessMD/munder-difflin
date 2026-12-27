@@ -452,7 +452,7 @@ export class PtySubmitter {
     // agent's hooks (HookProofRecord.askOpen: a permission or a question opened and not answered).
     const asking = (p: TerminalProbe | null | undefined): boolean => {
       const lines = p?.lines ?? null;
-      return lines ? promptOnScreen(lines) : proof.askOpen(agentId);
+      return lines ? promptOnScreen(lines, req.provider) : proof.askOpen(agentId);
     };
     const io: SubmitIo = {
       write: async (data) => {
@@ -615,7 +615,7 @@ export class PtySubmitter {
       // Only a screen read without a box waits (Kevin, PR 778).
       if (!p?.lines) return null;
       // A prompt that asks the person hides the box: held at once, and said so (trigger-prompt-058).
-      if (promptOnScreen(p.lines)) return 'prompt-pending';
+      if (promptOnScreen(p.lines, req.provider)) return 'prompt-pending';
       if (inputBoxText(p.lines) !== null) return null;
       if (this.now() - started >= TYPE_BOX_WAIT_MS) return 'no-box';
       await this.sleep(READY_POLL_MS);

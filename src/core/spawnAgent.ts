@@ -430,6 +430,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // seedDelivery:'type-into-tui') rather than passed on argv. Surfaced in the spawn
     // result so the renderer types it through the per-pty write-chain. (ondev-b)
     let seedPrompt: string | undefined;
+    // How many words at the end of the argv are a first prompt behind `--` (Maki).
+    let promptArgs = 0;
     if (opts.hive && hive.enabled()) {
       try {
         const hookTransport = claudeProvider ? await claudeHookTransport(opts.command, opts.cwd) : undefined;
@@ -463,6 +465,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
+        if (providerPreset(provider).initialPromptFlag === '--') promptArgs = 2;
         seedPrompt = inj.seedPrompt;
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
@@ -619,8 +622,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const typedOk = fits(typedSid) && hive.isRefusedSession?.(opts.hive.id, typedSid) !== true;
       const recorded = opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [];
       const walked = typedOk ? [typedSid] : recorded.filter(fits);
-      if (!typedOk && !walked.length && recorded.some(Boolean)) {
-        console.warn(`[resume] ${opts.hive.id}: no recorded session is in ${provider}'s own form - starting a fresh session`);
+      if (!typedOk && !walked.length && (typedSid || recorded.some(Boolean))) {
+        console.warn(`[resume] ${opts.hive.id}: no typed or recorded session is one ${provider} can open - starting a fresh session`);
         resumeNotFound = true;
       }
       const listDir: DirLister = (d) => { try { return readdirSync(d); } catch { return null; } };
@@ -647,7 +650,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           resumeNotFound = true;
         } else {
           const args = opts.args ?? [];
-          if (!args.includes(rf)) { opts.args = withResume(args, rf, sid, preset.initialPromptFlag); didResume = true; resumedSession = sid; }
+          if (!args.includes(rf)) { opts.args = withResume(args, rf, sid, promptArgs); didResume = true; resumedSession = sid; }
         }
       } else if (sid && rsub) {
         // Subcommand form (Codex): `codex resume [OPTIONS] [SESSION_ID]` — the

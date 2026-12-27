@@ -42,20 +42,21 @@ test('Maki gets its identity as system prompt text and the hive brief behind `--
 });
 
 test('a resumed Maki session goes in front of the `--`, never behind it', () => {
-  const { resumeFlag, initialPromptFlag } = providerPreset('maki');
+  const { resumeFlag } = providerPreset('maki');
   const fresh = ['--yolo', '--append-system-prompt', 'who you are', '--', 'the brief'];
-  const resumed = withResume(fresh, resumeFlag, 'CiLSPXyx4vT8q5RMQSY1w', initialPromptFlag);
+  const resumed = withResume(fresh, resumeFlag, 'CiLSPXyx4vT8q5RMQSY1w', 2);
   assert.deepEqual(resumed, ['--yolo', '--append-system-prompt', 'who you are', '--resume', 'CiLSPXyx4vT8q5RMQSY1w', '--', 'the brief']);
   assert.deepEqual(withoutResume(resumed, { resumeFlag }), fresh, 'a refused session still restarts fresh');
-  // Behind a wrapper there are two: only the last one is the prompt's.
-  assert.deepEqual(withResume(['exec', '--', 'maki', '--', 'the brief'], resumeFlag, 'abc', initialPromptFlag), ['exec', '--', 'maki', '--resume', 'abc', '--', 'the brief']);
+  // Behind a wrapper there are two: only the last one is the prompt's. Without a prompt, none is.
+  assert.deepEqual(withResume(['exec', '--', 'maki', '--', 'the brief'], resumeFlag, 'abc', 2), ['exec', '--', 'maki', '--resume', 'abc', '--', 'the brief']);
+  assert.deepEqual(withResume(['exec', '--', 'maki'], resumeFlag, 'abc'), ['exec', '--', 'maki', '--resume', 'abc']);
 });
 
 test('every other engine keeps its resume flag last, also behind a wrapper\'s own `--`', () => {
-  const { resumeFlag, initialPromptFlag } = providerPreset('opencode');
+  const { resumeFlag } = providerPreset('opencode');
   const wrapped = ['exec', '--', 'opencode', '--prompt', 'the brief'];
-  assert.deepEqual(withResume(wrapped, resumeFlag, 'ses_1', initialPromptFlag), [...wrapped, '--session', 'ses_1']);
-  assert.deepEqual(withResume(['exec', '--', 'pi'], '--session', 'abc', undefined), ['exec', '--', 'pi', '--session', 'abc']);
+  assert.deepEqual(withResume(wrapped, resumeFlag, 'ses_1'), [...wrapped, '--session', 'ses_1']);
+  assert.deepEqual(withResume(['exec', '--', 'pi'], '--session', 'abc'), ['exec', '--', 'pi', '--session', 'abc']);
 });
 
 test('a session another engine recorded is never handed to Maki', () => {
