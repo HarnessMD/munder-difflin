@@ -113,7 +113,7 @@ Read the card first, and don't send the same job again. Each hand off becomes it
 
 ## When should Muse do it itself?
 
-Let Muse do it when the job is short and nobody must find it later: a look up, a calendar change, one email. Hand it over when it needs files on your computer, several agents, or a record on the board. That's our view, not Meta's.
+Let Muse do it when the job is short and nobody must find it later: a look up, a calendar change, one email. Hand over the part that needs a file or program Muse can't reach, a second check by another agent, or a record on the board. That's our view, not Meta's.
 
 ## How do you check it worked?
 

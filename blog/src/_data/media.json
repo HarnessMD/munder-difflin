@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: Things Connects to Claude, 26 Dec 2026",
+    "title": "Agent Tools Today: Open Maker Designs in 3D, 27 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 26 Dec 2026. A white card lists Things 3.26, Ling-3.3-flash and Hy4.1 flash beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 27 Dec 2026. A white card lists Open Maker, Alma and Blood Browser beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -5028,7 +5028,7 @@
     "inline": {}
   },
   "codex-pricing": {
-    "title": "Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)",
+    "title": "Codex Pricing: Every Plan, Usage Limit and API Rate (Dec 2026)",
     "category": "guides",
     "hero": {
       "file": "assets/media/codex-pricing/hero.png",
@@ -5039,13 +5039,13 @@
     "inline": {
       "note-1": {
         "file": "assets/media/codex-pricing/note-1.png",
-        "alt": "Hand drawn sketch: a yellow character checking entries in a ledger",
+        "alt": "Hand drawn sketch: two stacks of coins on a table beside a long receipt",
         "prompt": "",
         "status": "ready"
       },
       "note-2": {
         "file": "assets/media/codex-pricing/note-2.png",
-        "alt": "Hand drawn sketch: a yellow character adding a line to a ledger",
+        "alt": "Hand drawn sketch: a task board with columns named todo, doing and done, and a tick under the done card",
         "prompt": "",
         "status": "ready"
       }
