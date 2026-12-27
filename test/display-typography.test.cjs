@@ -60,6 +60,26 @@ test('Japanese punctuation keeps its own width', () => {
   assert.match(css, /:root:where\(:lang\(ja\)\) \{\s*text-spacing-trim: space-all;/);
 });
 
+test('Japanese body and mono text reaches a Japanese face before any Chinese one', () => {
+  const base = forLang('en');
+  const ja = forLang('ja');
+  const names = (stack) => stack.split(',').map((f) => f.trim().replace(/"/g, ''));
+  const chinese = ['system-ui', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans Mono CJK SC', 'Noto Sans CJK SC'];
+  for (const [key, faces] of [
+    ['--cth-font-ui', ['Yu Gothic UI', 'Hiragino Sans', 'Noto Sans CJK JP']],
+    ['--cth-font-mono', ['Yu Gothic', 'Hiragino Sans', 'Noto Sans Mono CJK JP', 'Noto Sans CJK JP']]
+  ]) {
+    const stack = names(ja[key]);
+    const firstChinese = Math.min(...chinese.map((f) => stack.indexOf(f)).filter((i) => i >= 0));
+    for (const f of faces) {
+      assert.ok(stack.includes(f), `${key}: no ${f}`);
+      assert.ok(stack.indexOf(f) < firstChinese, `${key}: ${f} comes after a Chinese face`);
+    }
+    const shared = names(base[key]).filter((f) => !/Malgun|Apple SD Gothic|\bKR$/.test(f));
+    assert.deepEqual(stack.filter((f) => !faces.includes(f) && !/Malgun|Apple SD Gothic|\bKR$/.test(f)), shared, key);
+  }
+});
+
 test('a :root[data-...] block can override the language rules', () => {
   assert.ok(localized.length, 'no language rules found');
   for (const r of localized) {

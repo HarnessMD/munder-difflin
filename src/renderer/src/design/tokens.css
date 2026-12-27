@@ -221,10 +221,13 @@
 :root:where(:lang(zh-CN)) {
   --cth-font-display-localized: "Inter", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", var(--cth-font-ui);
 }
+/* The shared UI and mono stacks name only Chinese faces for kanji. */
 :root:where(:lang(ja)) {
   /* Without this, Chromium overlaps Yu Gothic UI's punctuation. */
   text-spacing-trim: space-all;
   --cth-font-display-localized: "Inter", "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", var(--cth-font-ui);
+  --cth-font-ui:      "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", sans-serif;
+  --cth-font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "Yu Gothic", "Hiragino Sans", "Noto Sans Mono CJK JP", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "Noto Sans Mono CJK SC", "Noto Sans CJK SC", "Geeza Pro", "Noto Naskh Arabic", "Segoe UI Historic", monospace;
 }
 :root:where(:lang(ko)) {
   --cth-font-display-localized: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", var(--cth-font-ui);
