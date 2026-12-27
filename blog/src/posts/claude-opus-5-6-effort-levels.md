@@ -104,7 +104,7 @@ The high row comes from the guide's note for Sonnet 5.5 code: the default "drops
 
 ## Setting effort for a team of agents
 
-Effort is a setting per request, so different jobs can run at different levels. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job. The model and effort an engine uses stay that engine's settings.
+Effort is a setting per request, so different jobs can run at different levels. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job. The model and effort an engine uses stay that engine's settings.
 
 ## Sources
 

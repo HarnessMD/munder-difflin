@@ -102,7 +102,7 @@ If you use one agent, start with its maker's app. DSH Go fits when you want seve
 | Codex from your phone | The [ChatGPT mobile app](https://learn.chatgpt.com/docs/mobile), with Cloud or a connected Mac or Windows PC. Availability depends on rollout and your workspace settings |
 | DeepSeek's models without its harness | One of our [DeepSeek Harness alternatives](/blog/deepseek-harness-alternatives/) |
 
-[Munder Difflin](https://harnessmd.com/download?src=what-is-dsh-go&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. For more tools that run many agents, see our [Orca alternatives](/blog/orca-alternatives/) or the [Concepts hub](/blog/topics/concepts/).
+[Munder Difflin](https://harnessmd.com/download?src=what-is-dsh-go&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. For more tools that run many agents, see our [Orca alternatives](/blog/orca-alternatives/) or the [Concepts hub](/blog/topics/concepts/).
 
 ## Sources
 

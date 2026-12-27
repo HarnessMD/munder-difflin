@@ -96,7 +96,7 @@ In Antigravity you commit and push from its Review pane. [Codex Cloud](https://l
 
 ## If coding is only part of your week
 
-[Munder Difflin](https://harnessmd.com/download?src=google-jules-shutdown&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. If you only want small jobs run in a maker's cloud, start with one of the other four. More in our [guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=google-jules-shutdown&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. If you only want small jobs run in a maker's cloud, start with one of the other four. More in our [guides](/blog/topics/guides/).
 
 ## Sources
 

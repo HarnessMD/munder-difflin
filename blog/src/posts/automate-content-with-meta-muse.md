@@ -91,7 +91,7 @@ You did not write this. List each claim in the draft, the words in the source th
 
 ## How do you pass the list to an office of agents?
 
-Connect Muse once, then ask it to hand over each list. [Munder Difflin](https://harnessmd.com/download?src=automate-content-with-meta-muse&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents, on subscriptions you already pay for. If Muse accepts its address, the office joins as a private custom connector, a kind Meta says it doesn't review. You need Munder Difflin Pro, on trial or paid, which is not open source, and hand offs switched on in the app: [the steps](/blog/connect-munder-difflin-to-meta-muse/).
+Connect Muse once, then ask it to hand over each list. [Munder Difflin](https://harnessmd.com/download?src=automate-content-with-meta-muse&cta=end) runs engines such as Claude Code and Codex as a team of agents, on subscriptions you already pay for. If Muse accepts its address, the office joins as a private custom connector, a kind Meta says it doesn't review. You need Munder Difflin Pro, on trial or paid, which is not open source, and hand offs switched on in the app: [the steps](/blog/connect-munder-difflin-to-meta-muse/).
 
 ```text
 Hand this list to [agent name] in my Munder Difflin office.

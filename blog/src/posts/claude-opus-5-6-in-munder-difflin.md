@@ -77,7 +77,7 @@ Anthropic also says Sonnet 5.6 "costs around 10% more at default levels in Claud
 
 Yes, through OpenCode. The catalog lists "Claude Opus 5.6 (Anthropic)" and "Claude Sonnet 5.6 (Anthropic)" for the OpenCode engine, which uses an Anthropic API key that you add in Integrations, under Keys and secrets, rather than a Claude plan. API use is billed by Anthropic per token; our [pricing page](/blog/claude-opus-5-6-pricing/) lists every rate.
 
-Munder Difflin also runs engines such as Codex and Gemini CLI on your own computer, with subscriptions you already pay for, so one agent can run Opus 5.6 while another runs a model from another company. To set it up, [download Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-in-munder-difflin&cta=end) and follow the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin also runs engines such as Codex on your own computer, with subscriptions you already pay for, so one agent can run Opus 5.6 while another runs a model from another company. To set it up, [download Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-in-munder-difflin&cta=end) and follow the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 ## Sources
 

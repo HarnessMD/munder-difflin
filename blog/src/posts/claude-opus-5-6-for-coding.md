@@ -104,7 +104,7 @@ For the hardest jobs, Anthropic's models page points to [Claude Fable 5.2](/blog
 
 ## Running coding agents next to the rest of your work
 
-Our view: long coding runs go better when one agent writes, another reviews and a third keeps notes. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-for-coding&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+Our view: long coding runs go better when one agent writes, another reviews and a third keeps notes. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-for-coding&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

@@ -105,7 +105,7 @@ Watch every export before you post. Anthropic's Motion guide itself says to chec
 
 ## Who does the work around the cut?
 
-[Munder Difflin](https://harnessmd.com/download?src=can-claude-edit-videos&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. It doesn't cut video itself. See also our [OpusClip alternatives](/blog/opusclip-alternatives/) and [all guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=can-claude-edit-videos&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. It doesn't cut video itself. See also our [OpusClip alternatives](/blog/opusclip-alternatives/) and [all guides](/blog/topics/guides/).
 
 ## Sources
 

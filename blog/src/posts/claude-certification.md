@@ -106,7 +106,7 @@ When somebody outside your team needs the proof. Developer and Architect passes 
 
 ## Put the training to work
 
-Courses stick when there is a real job waiting. [Munder Difflin](https://harnessmd.com/download?src=claude-certification&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. Our [Claude Code best practices](/blog/claude-code-best-practices/) and [small team playbook](/blog/small-team-ai-agents-playbook/) are good next reads, and the rest are under [guides](/blog/topics/guides/).
+Courses stick when there is a real job waiting. [Munder Difflin](https://harnessmd.com/download?src=claude-certification&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. Our [Claude Code best practices](/blog/claude-code-best-practices/) and [small team playbook](/blog/small-team-ai-agents-playbook/) are good next reads, and the rest are under [guides](/blog/topics/guides/).
 
 ## Sources
 

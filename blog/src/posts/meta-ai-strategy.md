@@ -100,7 +100,7 @@ If a job needs your judgement from start to finish, leave it off the list.
 
 ## Where can smaller companies build?
 
-In our view, in the layer where people hand out work and check it. That is where [Munder Difflin](https://harnessmd.com/download?src=meta-ai-strategy&cta=end) sits: it runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for.
+In our view, in the layer where people hand out work and check it. That is where [Munder Difflin](https://harnessmd.com/download?src=meta-ai-strategy&cta=end) sits: it runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.
 
 ## More in this series
 

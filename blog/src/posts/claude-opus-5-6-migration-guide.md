@@ -147,7 +147,7 @@ Once it runs, our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-op
 
 ## Testing a switch without breaking live work
 
-The guide's last checklist item is to test in a development environment before you switch production traffic. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-migration-guide&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job, so one agent can work through a checklist like this while others carry on.
+The guide's last checklist item is to test in a development environment before you switch production traffic. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-migration-guide&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job, so one agent can work through a checklist like this while others carry on.
 
 ## Sources
 

@@ -90,7 +90,7 @@ On alignment, the post says both models "matched or improved on our recent model
 
 ## Running agents with this in mind
 
-A redirect changes which model answers, so keep an eye on where your agents send sensitive work. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-safeguards&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+A redirect changes which model answers, so keep an eye on where your agents send sensitive work. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-safeguards&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

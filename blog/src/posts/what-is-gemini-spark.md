@@ -34,7 +34,7 @@ It has three building blocks:
 
 * **Tasks.** One objective that Gemini works on in its own thread, such as tracking internship listings.
 * **Schedules.** A task that runs at a set time or when something happens.
-* **Skills.** Reusable instructions with extra context, such as how you write emails.
+* **Skills.** Reusable instructions with extra context, such as how you write emails. If you built Gems, see [what happened to Gemini Gems](/blog/what-happened-to-gemini-gems/).
 
 Because it [runs in the cloud](https://support.google.com/gemini/answer/17094710), it keeps going after you close the laptop or lock the phone.
 

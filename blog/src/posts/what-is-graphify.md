@@ -116,7 +116,7 @@ CodeGraph sends anonymous usage statistics unless you turn them off. Its README,
 
 ## If you run a team of agents
 
-[Munder Difflin](https://harnessmd.com/download?src=what-is-graphify&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. For another way to save context, see [what Context Mode does](/blog/what-is-context-mode/), or browse the [Concepts hub](/blog/topics/concepts/).
+[Munder Difflin](https://harnessmd.com/download?src=what-is-graphify&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. For another way to save context, see [what Context Mode does](/blog/what-is-context-mode/), or browse the [Concepts hub](/blog/topics/concepts/).
 
 ## Sources
 

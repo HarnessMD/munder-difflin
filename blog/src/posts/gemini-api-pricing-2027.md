@@ -109,7 +109,7 @@ It has happened before: Gemini 4 Argon doubled on 1 December 2026, as our [Gemin
 
 ## If agents do your work too
 
-[Munder Difflin](https://harnessmd.com/download?src=gemini-api-pricing-2027&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. It won't lower your product's API price, but its agents can help with the code search and the sums above.
+[Munder Difflin](https://harnessmd.com/download?src=gemini-api-pricing-2027&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. It won't lower your product's API price, but its agents can help with the code search and the sums above.
 
 ## Sources
 

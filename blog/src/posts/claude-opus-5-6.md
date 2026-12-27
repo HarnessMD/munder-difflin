@@ -105,7 +105,7 @@ In the Claude apps, the announcement says "both models are available on all paid
 
 For prompt changes, see our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/).
 
-If your work needs more than one agent at a time, [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+If your work needs more than one agent at a time, [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

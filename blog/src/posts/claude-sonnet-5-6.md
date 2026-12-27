@@ -93,7 +93,7 @@ Use Sonnet 5.6 for well scoped jobs where speed and volume matter, and Opus 5.6 
 
 One more difference: Anthropic now applies its biology safeguards to a Sonnet model for the first time, though it says Sonnet 5.6 does not meet the CB-2 threshold. "Requests blocked on Sonnet 5.6 will be redirected to Sonnet 5.5."
 
-If you split work across several agents, [Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+If you split work across several agents, [Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

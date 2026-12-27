@@ -117,7 +117,7 @@ More in [who can see your passwords in Muse](/blog/meta-muse-grok-bot-privacy/) 
 
 ## Where does the bigger work go?
 
-To a team. In our view one personal agent is a chief of staff, not a whole company, and it needs somewhere to send bigger work. [Munder Difflin](https://harnessmd.com/download?src=what-is-meta-muse&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. With Munder Difflin Pro, on trial or paid, you can add it to Muse as a private custom connector, a kind Meta says it does not review: [how to connect it](/blog/connect-munder-difflin-to-meta-muse/). Pro is not open source.
+To a team. In our view one personal agent is a chief of staff, not a whole company, and it needs somewhere to send bigger work. [Munder Difflin](https://harnessmd.com/download?src=what-is-meta-muse&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. With Munder Difflin Pro, on trial or paid, you can add it to Muse as a private custom connector, a kind Meta says it does not review: [how to connect it](/blog/connect-munder-difflin-to-meta-muse/). Pro is not open source.
 
 ## More in this series
 

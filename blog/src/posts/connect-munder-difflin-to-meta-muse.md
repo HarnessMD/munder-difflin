@@ -121,7 +121,7 @@ Ask Muse "What is my Munder Difflin office status?" The answer covers whether yo
 
 If Muse can search but not start work, the app may still be on **Search only**. If nothing answers, check that the app is open and signed in to the same account.
 
-[Munder Difflin](https://harnessmd.com/download?src=connect-munder-difflin-to-meta-muse&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team on your own computer, on subscriptions you already pay for. See also [Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/) and [all guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=connect-munder-difflin-to-meta-muse&cta=end) runs engines such as Claude Code and Codex as a team on your own computer, on subscriptions you already pay for. See also [Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/) and [all guides](/blog/topics/guides/).
 
 ## More in this series
 

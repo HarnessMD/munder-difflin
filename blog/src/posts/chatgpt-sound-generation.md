@@ -129,7 +129,7 @@ Run five quick checks:
 
 ## The rest of the project
 
-Sound is one step; the script, the shot list and the captions are the others. [Munder Difflin](https://harnessmd.com/download?src=chatgpt-sound-generation&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. For the cutting itself, see [video editing with an FFmpeg skill](/blog/claude-code-ffmpeg-skill-video-editing/). More how tos are in the [Guides hub](/blog/topics/guides/).
+Sound is one step; the script, the shot list and the captions are the others. [Munder Difflin](https://harnessmd.com/download?src=chatgpt-sound-generation&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. For the cutting itself, see [video editing with an FFmpeg skill](/blog/claude-code-ffmpeg-skill-video-editing/). More how tos are in the [Guides hub](/blog/topics/guides/).
 
 ## Sources
 
