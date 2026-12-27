@@ -3,6 +3,7 @@ title: "Gemini CLI vs Claude Code: price, licence, models"
 seoTitle: "Gemini CLI vs Claude Code: Price, Licence, Models (Oct 2026)"
 description: "Gemini CLI vs Claude Code, checked 7 Oct 2026: whether Gemini CLI is still free, what each costs, licence, models, features and who should pick which."
 date: 2026-10-07
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -52,12 +53,12 @@ Claude Code comes with a Claude subscription or an API key, and Gemini CLI is no
 | --- | --- | --- |
 | Free use | Ended 18 Jun 2026, per Google's notice | Not listed on the Free plan |
 | Individual plan | Google AI Pro and Ultra now go through Antigravity CLI | Pro: $20 a month, or $17 a month billed annually |
-| Higher plan | No individual plan in the notice | Max: from $100 a month |
+| Higher plan | No individual plan in the notice | Max: $100 a month, Ultra: $200 (27 Dec 2026) |
 | Team | Gemini Code Assist Standard or Enterprise licence | Team standard seat: $25 a month, or $20 billed annually |
-| API, top row | Gemini 2.5 Pro: $1.25 in, $10.00 out per 1M tokens (prompts up to 200k tokens) | Opus 5.5: $4 in, $20 out per 1M tokens |
-| API, lower row | Gemini 2.5 Flash: $0.30 in, $2.50 out per 1M tokens | Sonnet 5.5: $2 in, $10 out per 1M tokens |
+| API, top row | Gemini 2.5 Pro: $1.25 in, $10.00 out per 1M tokens (prompts up to 200k tokens) | Opus 5.6: $4 in, $20 out per 1M tokens (27 Dec 2026) |
+| API, lower row | Gemini 2.5 Flash: $0.30 in, $2.50 out per 1M tokens | Sonnet 5.6: $2 in, $10 out per 1M tokens (27 Dec 2026) |
 
-Per token prices do not tell you which tool is cheaper for a task. Nobody here has measured how many tokens each one uses. The Max card says you "choose 5x or 20x more usage than Pro". [How much Claude Code costs](/blog/how-much-does-claude-code-cost/) covers the limits.
+Per token prices do not tell you which tool is cheaper for a task: that depends on how many tokens each one uses. On 27 Dec 2026 Max gave 5x Pro's usage and Ultra 10x a week. [How much Claude Code costs](/blog/how-much-does-claude-code-cost/) covers the limits.
 
 <figure class="mg" data-scene="bucket"><img src="/blog/assets/media/gemini-cli-vs-claude-code/bucket.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On the left, under Gemini CLI, a garden tap drips into a bucket and a tally slip below it gains a mark with every drop, labelled pay per token. On the right, under Claude Code, a bucket marked Pro, $20 a month, arrives already filled to a line and the level slowly drops as it is used. A tap button on the left adds one more drop and one more tally mark."><figcaption>Pay per token on a paid Gemini key, or Claude Pro at $20 a month billed monthly, per both pricing pages on 7 Oct 2026.</figcaption></figure>
 
@@ -71,7 +72,7 @@ Claude Code's [LICENSE.md](https://github.com/anthropics/claude-code/blob/main/L
 
 Each one's docs list its own maker's models. The [Gemini CLI model page](https://geminicli.com/docs/cli/model/) offers two automatic settings: Gemini 3, which picks between `gemini-3-pro-preview` and `gemini-3-flash-preview`, and Gemini 2.5, which picks between `gemini-2.5-pro` and `gemini-2.5-flash`.
 
-The [Claude Code model docs](https://code.claude.com/docs/en/model-config) list the aliases `fable`, `opus`, `sonnet` and `haiku`. On the Anthropic API, `opus` resolves to Opus 5.5 and `sonnet` to Sonnet 5.5, and the default on Pro, Max, Team, Enterprise and the Anthropic API is Opus 5.5.
+The [Claude Code model docs](https://code.claude.com/docs/en/model-config) list the aliases `fable`, `opus`, `sonnet` and `haiku`. On the Anthropic API, `opus` resolves to Opus 5.6 and `sonnet` to Sonnet 5.6. The default is Opus 5.6 on Pro, Max, Ultra, Team and the Anthropic API, and Opus 5.5 on Enterprise (27 Dec 2026).
 
 <figure class="mg" data-scene="books"><img src="/blog/assets/media/gemini-cli-vs-claude-code/books.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two short shelves, each held by a pair of bookends. On the Gemini CLI shelf four books slide in one by one, with spines reading gemini-3-pro-preview, gemini-3-flash-preview, gemini-2.5-pro and gemini-2.5-flash. On the Claude Code shelf four books slide in, with spines reading fable, opus, sonnet and haiku. Tapping a book tips it forward."><figcaption>Four model names from each tool's model docs. Checked 7 Oct 2026.</figcaption></figure>
 

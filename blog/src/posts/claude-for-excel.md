@@ -106,7 +106,7 @@ Turn the Summary sheet into a one page memo for someone who will not open the fi
 
 ## When is Microsoft Copilot the better route?
 
-When your company already pays for it and allows Claude in it. Microsoft says the models can draw on your files, meetings and chats. To hand over a whole task, Microsoft has Copilot Cowork, billed by use on top of the licence.
+When your company already pays for it and allows Claude in it. Microsoft says the models can draw on your files, meetings and chats. To hand over a whole task, Microsoft has [Copilot Cowork](/blog/what-is-copilot-cowork/), billed by use on top of the licence.
 
 ## When should you use neither?
 

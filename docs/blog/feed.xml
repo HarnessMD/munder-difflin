@@ -16,6 +16,22 @@
     <summary>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</summary>
   </entry>
   <entry>
+    <title>ChatGPT Voice Mode: How to Use It With Your Camera and Screen</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-voice-mode-camera/" />
+    <id>https://munderdiffl.in/blog/chatgpt-voice-mode-camera/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>ChatGPT voice mode can see through your phone&#39;s camera or read its screen. How to start it, which plans have it, the limits, and five things to say at work.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion</title>
+    <link href="https://munderdiffl.in/blog/claude-code-advisor/" />
+    <id>https://munderdiffl.in/blog/claude-code-advisor/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</summary>
+  </entry>
+  <entry>
     <title>Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?</title>
     <link href="https://munderdiffl.in/blog/claude-for-excel/" />
     <id>https://munderdiffl.in/blog/claude-for-excel/</id>
@@ -40,6 +56,14 @@
     <summary>Connect Munder Difflin to Meta Muse with a private custom connector: the address, what you need first, the steps, the 20 tools and how approvals work.</summary>
   </entry>
   <entry>
+    <title>Does Claude Train on Your Data? What Each Plan Does and Where the Switch Is</title>
+    <link href="https://munderdiffl.in/blog/does-claude-train-on-your-data/" />
+    <id>https://munderdiffl.in/blog/does-claude-train-on-your-data/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Does Claude train on your data? What Free, Pro, Max, Ultra, Team, Enterprise and the API do, where the switch is, and four checks before you paste.</summary>
+  </entry>
+  <entry>
     <title>Does Claude Watermark Text? What It Marks and Who Can Check</title>
     <link href="https://munderdiffl.in/blog/does-claude-watermark-text/" />
     <id>https://munderdiffl.in/blog/does-claude-watermark-text/</id>
@@ -62,6 +86,14 @@
     <published>2026-12-27T00:00:00.000Z</published>
     <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
     <summary>Gemini Gems are turning into skills. Where to find yours, what the move left out, a check to paste in today, and the dates for work and school accounts.</summary>
+  </entry>
+  <entry>
+    <title>What Is Copilot Cowork? How It Differs From Claude Cowork</title>
+    <link href="https://munderdiffl.in/blog/what-is-copilot-cowork/" />
+    <id>https://munderdiffl.in/blog/what-is-copilot-cowork/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Copilot Cowork does whole tasks in Microsoft 365. What it can touch, how it is billed, how an admin switches it on, and how it differs from Claude Cowork.</summary>
   </entry>
   <entry>
     <title>What Is Meta Muse? An AI Agent With Its Own Computer</title>
@@ -454,37 +486,5 @@
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
-  </entry>
-  <entry>
-    <title>How to Get GPT-Ada Access: Voyager Form, Foundry and Price</title>
-    <link href="https://munderdiffl.in/blog/how-to-get-gpt-ada-access/" />
-    <id>https://munderdiffl.in/blog/how-to-get-gpt-ada-access/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-Ada is invite only and not in ChatGPT. How the Voyager form and the Microsoft Foundry preview work, and what to use today. Checked 21 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to &quot;Mega Swarm&quot; like XQC?</title>
-    <link href="https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/" />
-    <id>https://munderdiffl.in/blog/how-to-mega-swarm-like-xqc/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Every way to mega swarm like xQc: Munder Difflin, Claude Code and Codex subagents, agent teams, Git worktrees and the big agent SDKs. Checked 21 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to Vibe Code Like xQc: Swarms, Rage Prompts and What Actually Works</title>
-    <link href="https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/" />
-    <id>https://munderdiffl.in/blog/how-to-vibe-code-like-xqc/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>xQc builds games by talking to swarms of AI agents. Here is his setup, the habits worth copying, the ones to skip, and how to run it as a calm agent team.</summary>
-  </entry>
-  <entry>
-    <title>How to Install Claude Code Without a Terminal</title>
-    <link href="https://munderdiffl.in/blog/install-claude-code-without-terminal/" />
-    <id>https://munderdiffl.in/blog/install-claude-code-without-terminal/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.</summary>
   </entry>
 </feed>

@@ -30,6 +30,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://munderdiffl.in/blog/chatgpt-voice-mode-camera/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/claude-code-advisor/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://munderdiffl.in/blog/claude-for-excel/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -48,6 +60,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://munderdiffl.in/blog/does-claude-train-on-your-data/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://munderdiffl.in/blog/does-claude-watermark-text/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -61,6 +79,12 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-happened-to-gemini-gems/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/what-is-copilot-cowork/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1993,7 +2017,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/agent-desktop-alternatives/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2131,7 +2155,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-cowork-alternatives/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2389,7 +2413,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/muse-code-vs-claude-code/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2515,7 +2539,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-claude-agent-sdk/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2539,7 +2563,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/gemini-cli-vs-claude-code/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2563,7 +2587,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-cowork-vs-claude-code/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2641,7 +2665,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-claude-cowork/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2737,7 +2761,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/aider-vs-claude-code/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2761,19 +2785,19 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-code-max-plan-tips/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-code-vs-antigravity/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-code-vs-cursor/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2815,7 +2839,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/is-claude-code-max-worth-it/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2857,13 +2881,13 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/codex-cli-vs-claude-code/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/how-much-does-claude-code-cost/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2989,7 +3013,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/github-copilot-cli-vs-claude-code-for-hive-work/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

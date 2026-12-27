@@ -113,7 +113,7 @@ Owning it is not the whole story:
 * **Don't pass it off as human.** The Terms of Use, for Go, Plus and Pro, forbid saying a person made output when no person did. Our advice: say that a voice is AI made, in the caption or the credits.
 * **No copying a real voice.** Both contracts forbid using the service in a way that breaks anyone's rights, so don't ask for a voice that sounds like a known person.
 
-One trap: don't record ChatGPT Voice and put it in your ad. OpenAI's [Service Terms](https://openai.com/policies/service-terms/), updated 14 Dec 2026, say the voice you hear in a spoken conversation is for non commercial use only. The clause doesn't name sound generation.
+One trap: don't record ChatGPT Voice and put it in your ad. OpenAI's [Service Terms](https://openai.com/policies/service-terms/), updated 14 Dec 2026, say the voice you hear in a spoken conversation is for non commercial use only. The clause doesn't name sound generation. For everyday use of that voice, see [ChatGPT voice mode with your camera and screen](/blog/chatgpt-voice-mode-camera/).
 
 <figure class="mg" data-scene="voices"><img src="/blog/assets/media/chatgpt-sound-generation/voices.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. At the left desk, signed sound generation, a script goes into the ChatGPT tile, a sound strip comes out and flies to a shop window playing an ad, tagged you own the output. At the right desk, signed ChatGPT Voice, a person records a spoken chat and a grey card drops in front of the recorder, reading non commercial use only. Tapping the scene plays it again."><figcaption>Two features that speak, two different rules. OpenAI's Terms of Use and Service Terms, read 24 Dec 2026.</figcaption></figure>
 

@@ -2,6 +2,7 @@
 title: "Claude Code vs Antigravity: Which One Fits Your Work?"
 description: "Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict."
 date: 2026-09-14
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -19,7 +20,7 @@ faq:
     a: "For most individual users, yes. Google's developer blog said on 19 May 2026 that Gemini CLI would stop serving Google AI Pro, Ultra and free Gemini Code Assist users on 18 Jun 2026. Enterprise licences and paid API keys can keep using Gemini CLI."
 ---
 
-Pick Google Antigravity if you want a free plan that includes its desktop agent app, plus Gemini models with Claude 4.6 on the side. Pick Claude Code if you work in a terminal, already pay for Claude, and want Anthropic's newest models such as Opus 5. Everything below was checked on 14 Sep 2026.
+Pick Google Antigravity if you want a free plan that includes its desktop agent app, plus Gemini models with Claude 4.6 on the side. Pick Claude Code if you work in a terminal, already pay for Claude, and want Anthropic's newest models such as Opus 5.6. Everything below was checked on 14 Sep 2026 unless dated later.
 
 The Antigravity here is Google's agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called `agy` and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026. For what each part does and costs today, read [what Google Antigravity is](/blog/what-is-google-antigravity/).
 
@@ -37,7 +38,7 @@ Claude Code starts from a prompt in your shell. [Anthropic's overview](https://c
 
 Yes, but not the newest ones. [Google's models page](https://antigravity.google/docs/models) lists Claude Sonnet 4.6 (thinking), Claude Opus 4.6 (thinking) and GPT-OSS-120b beside Gemini 3.8, 3.7 and 3.6 Flash and Gemini 3.1 Pro, ticked for free, Pro and Ultra but not Enterprise, on a separate meter with its own weekly and five hour limits. The free plan card on Google's pricing page also lists "Claude Sonnet & Opus 4.6". Only Google's plans doc disagrees, listing third party models under Ultra, so check the picker on your own account.
 
-Officially, Claude Code runs Claude only: Anthropic's gateway docs say Anthropic doesn't support routing it to other models through any gateway, though Ollama documents a way. On Anthropic's API, `opus` resolves to Opus 5, `sonnet` to Sonnet 5 and `fable` to Fable 5.1; Pro defaults to Sonnet 5 and Max to Opus 5.
+Officially, Claude Code runs Claude only: Anthropic's gateway docs say Anthropic doesn't support routing it to other models through any gateway, though Ollama documents a way. On Anthropic's API, `opus` resolves to Opus 5.6, `sonnet` to Sonnet 5.6 and `fable` to Fable 5.2; Pro, Max and Ultra default to Opus 5.6 (27 Dec 2026).
 
 ## Is Antigravity cheaper than Claude Code?
 
@@ -45,7 +46,7 @@ At the bottom, yes: Antigravity has a $0 plan and Claude Code has none, as of 14
 
 Antigravity's pricing page labels the free Individual plan "Generally Available" with "Basic weekly rate limits". [Google's plans post of 19 May 2026](https://antigravity.google/blog/changes-to-antigravity-plans) put Google AI Pro at $20 a month, split Ultra into $100 and $200 monthly tiers with 5x and 20x Pro's tokens, and pooled Gemini Flash and Pro into one limit "drawn down as per API pricing". The plans docs add that Pro quota refreshes every five hours until a weekly cap, free quota refreshes weekly, Pro and Ultra users can buy AI credits for overage, and limits "are subject to modification".
 
-On [Claude's pricing page](https://claude.com/pricing) on 14 Sep 2026, Free has no Claude Code, Pro costs $20 billed monthly ($17 a month billed annually) and Max starts at $100 a month for 5x or 20x Pro's usage, on a rolling five hour window with weekly caps. Neither company publishes token counts per plan. Our breakdown of [what Claude Code costs](/blog/how-much-does-claude-code-cost/) goes further.
+On [Claude's pricing page](https://claude.com/pricing) on 27 Dec 2026, Free has no Claude Code, Pro costs $20 billed monthly ($17 a month billed annually), Max is $100 a month for 5x Pro's usage and Ultra is $200 for 10x a week. Paid plans add weekly caps, and the page says there's no fixed message count. Our breakdown of [what Claude Code costs](/blog/how-much-does-claude-code-cost/) goes further.
 
 {% img "note-2" %}
 
@@ -68,6 +69,6 @@ Pick Antigravity for a free start and visual, browser heavy work; pick Claude Co
 * **No budget, or just curious about agents:** Antigravity. Google's plans docs include the CLI and scheduled tasks on every plan.
 * **Frontend work you want to watch:** Antigravity 2.0 or the IDE, where a built in browser subagent runs interactive browser tests. Claude Code has a Chrome integration too.
 * **CI pipelines:** Claude Code, with documented GitHub Actions and GitLab CI/CD setups. Antigravity's `agy -p` also runs headless in CI.
-* **The newest Claude models:** Claude Code. Anthropic's docs aim the `opus` alias, now Opus 5, at complex reasoning, while Antigravity lists Claude 4.6.
+* **The newest Claude models:** Claude Code. Anthropic's docs recommend the `opus` alias, now Opus 5.6, for complex work, while Antigravity lists Claude 4.6.
 * **A company on Google Cloud:** Antigravity 2.0 and the CLI, through Google Cloud. Google's docs say the IDE is not supported for enterprise customers, and its models table shows no Claude models on Enterprise.
 * **Already paying for Claude Pro or Max:** Claude Code, since your plan includes it.

@@ -3,6 +3,7 @@ title: "Muse Code vs Claude Code: Plans, Prices, Models and Where They Run"
 seoTitle: "Muse Code vs Claude Code (Oct 2026): Plans, Models, Platforms"
 description: "Muse Code vs Claude Code, checked 14 Oct 2026: the main plans and monthly prices, the models each runs, where each installs, and which one to pick."
 date: 2026-10-14
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -44,11 +45,12 @@ Muse Code starts lower, at $5.00 a month on 14 Oct 2026; Claude Code needs a pai
 | Muse Code Maximum Usage | $200.00/month | 80x more usage than the Everyday Usage plan |
 | Claude Free | $0 | No Claude Code |
 | Claude Pro | $17 per month with annual subscription discount ($200 billed up front); $20 if billed monthly | Claude Code |
-| Claude Max | From $100 per month | 5x or 20x more usage than Pro |
+| Claude Max (27 Dec 2026) | $100 per month | 5x Pro's usage |
+| Claude Ultra (27 Dec 2026) | $200 per month | 10x Pro's usage each week |
 
 <figure class="mg" data-scene="bells"><img src="/blog/assets/media/muse-code-vs-claude-code/bells.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four bells hang on a string, growing in size from left to right, tagged Everyday Usage, High Usage, Power Usage and Maximum Usage. Each rings in turn as a price tag reading $5.00, $15.00, $50.00 and $200.00 swings beneath it."><figcaption>Muse Code's four plans, from $5.00 to $200.00 a month. Meta's Muse Code page, read 14 Oct 2026.</figcaption></figure>
 
-Both sell usage in 5 hour windows. Anthropic's pricing page says every plan's limits reset on a rolling five-hour session window, paid plans add weekly limits, and Claude Code "shares the same usage limits as the rest of your plan". Meta's page gives no weekly limit for Muse Code. Our [Claude Code pricing guide](/blog/how-much-does-claude-code-cost/) covers the API route too.
+Both sell usage in 5 hour windows, except on verified Ultra accounts. Anthropic's pricing page, read 27 Dec 2026, says most accounts have a rolling five-hour limit, paid plans add weekly limits, and Claude Code "shares the same usage limits as the rest of your plan". Meta's page gives no weekly limit for Muse Code. Our [Claude Code pricing guide](/blog/how-much-does-claude-code-cost/) covers the API route too.
 
 ## Which models do they use?
 

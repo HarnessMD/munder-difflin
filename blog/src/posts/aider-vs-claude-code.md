@@ -2,6 +2,7 @@
 title: "Aider vs Claude Code in 2026: Which Should You Use?"
 description: "Aider vs Claude Code, checked 15 Sep 2026: how each edits code, which models it runs, what it costs, MCP, and Aider's stalled releases."
 date: 2026-09-15
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -66,7 +67,7 @@ Aider can use almost any model, and Claude Code is built for Claude only. Aider 
 
 ## Is Aider cheaper than Claude Code?
 
-Aider itself is free, and every request bills your model provider per token. Claude Code needs a paid Claude plan or an Anthropic API key billed per token. Claude's [pricing page](https://claude.com/pricing) on 15 Sep 2026 shows Claude Code missing from the Free plan, Pro at $20 billed monthly (or $17 a month billed annually) with Claude Code included, and Max from $100 a month for 5x or 20x Pro's usage, all with usage limits. That subscription does not carry over to Aider. Anthropic's [legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance) says subscription sign in is for "ordinary use of Claude Code and other native Anthropic applications", so Aider on Claude means an API key or a cloud provider account, billed per token. Our [Claude Code cost breakdown](/blog/how-much-does-claude-code-cost/) has the per token side.
+Aider itself is free, and every request bills your model provider per token. Claude Code needs a paid Claude plan or an Anthropic API key billed per token. Claude's [pricing page](https://claude.com/pricing) on 27 Dec 2026 shows Claude Code missing from the Free plan, Pro at $20 billed monthly (or $17 a month billed annually) with Claude Code included, Max at $100 for 5x Pro's usage and Ultra at $200 for 10x a week, all with usage limits. That subscription does not carry over to Aider. Anthropic's [legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance) says subscription sign in is for "ordinary use of Claude Code and other native Anthropic applications", so Aider on Claude means an API key or a cloud provider account, billed per token. Our [Claude Code cost breakdown](/blog/how-much-does-claude-code-cost/) has the per token side.
 
 {% img "note-2" %}
 

@@ -3,6 +3,7 @@ title: "Claude Cowork vs Claude Code: Which One Do You Need?"
 seoTitle: "Claude Cowork vs Claude Code: Differences, Plans, Price (2026)"
 description: "Claude Cowork does office work, Claude Code writes software. What each is, where it runs, which plans include it and what it can touch, checked 6 Oct 2026."
 date: 2026-10-06
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -15,7 +16,7 @@ faq:
   - q: "What is the difference between Claude Cowork and Claude Code?"
     a: "The job. Claude Code reads a codebase, edits files and runs commands, in a terminal, an IDE, a desktop app or a browser. Cowork works in the folders and tools you choose and hands back documents, spreadsheets and research, from the Claude app."
   - q: "How much does Claude Cowork cost?"
-    a: "It has no price of its own. Anthropic's help page says Cowork is available on paid plans: Pro, Max, Team and Enterprise. On 6 Oct 2026 claude.com/pricing listed Pro at $20 a month billed monthly, or $17 a month on an annual subscription."
+    a: "It has no price of its own. Anthropic's help page says Cowork is available on paid plans: Pro, Max, Ultra, Team and Enterprise. On 27 Dec 2026 claude.com/pricing listed Pro at $20 a month billed monthly, or $17 a month on an annual subscription."
   - q: "Can I use Claude Cowork and Claude Code on the same plan?"
     a: "Yes. On 6 Oct 2026 Anthropic's pricing page listed Claude Code on the Pro card, and its help page listed Cowork on every paid plan. One Pro subscription covers both, and neither is in the Free plan's feature list."
   - q: "Is Claude Cowork better than OpenClaw?"
@@ -38,28 +39,28 @@ The [Claude Code docs](https://code.claude.com/docs/en/overview) describe it as 
 
 So is Claude Cowork the same as Claude Code? No. Same architecture, different front door.
 
-One naming note. On 16 Sep 2026 [Anthropic said](https://claude.com/blog/cowork-is-now-claude) "Claude Cowork and chat are merging into one Claude", rolling out to Pro and Max first. The pricing page banner now reads "Claude Cowork is now just Claude". The announcement does not mention Claude Code.
+One naming note. Chat and Cowork now [share a single conversation](https://claude.com/docs/cowork/overview) on Pro, Max and Ultra, and on Team and Enterprise where it is turned on (Anthropic's docs, 27 Dec 2026). If you still see separate Chat and Cowork options, your account has not moved yet.
 
 ## Where does each one run?
 
-Cowork runs in the Claude app, and Claude Code runs wherever you write code. The help page lists Cowork on Claude Desktop for macOS and Windows on all paid plans, on the web and mobile for Pro, Max and Team, and in the Chrome side panel for Max and Team, with Pro rolling out.
+Cowork runs in the Claude app, and Claude Code runs wherever you write code. The help page, read 27 Dec 2026, lists Cowork on Claude Desktop on all paid plans, and in the Chrome side panel, on the web and on mobile for Pro, Max, Ultra, Team (web and mobile in beta) and, when an owner enables it, Enterprise.
 
 The Claude Code docs list the terminal, IDE extensions for VS Code and JetBrains, a desktop app and the web.
 
-Where the work happens differs too. The help page says Cowork's work "runs on Anthropic's servers, in an isolated environment", and carries a notice for Pro and Max plans: "On October 6, 2026, new Cowork tasks run in the cloud". Claude Code in a terminal works in the project folder on your machine. Its web version runs "with no local setup".
+Where the work happens differs too. The help page, read 27 Dec 2026, says "Cowork runs your tasks in the cloud", on "Anthropic's servers, in an isolated environment". Claude Code in a terminal works in the project folder on your machine. Its web version runs "with no local setup".
 
-<figure class="mg" data-scene="kettles"><img src="/blog/assets/media/claude-cowork-vs-claude-code/kettles.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two kettles sit side by side. The first is plugged into a cloud and starts to steam. The second is plugged into a small desk and steams a moment later."><figcaption>On Pro and Max, new Cowork tasks run in the cloud from 6 Oct 2026, per Anthropic's help page. Claude Code in a terminal runs on your machine.</figcaption></figure>
+<figure class="mg" data-scene="kettles"><img src="/blog/assets/media/claude-cowork-vs-claude-code/kettles.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two kettles sit side by side. The first is plugged into a cloud and starts to steam. The second is plugged into a small desk and steams a moment later."><figcaption>Cowork runs your tasks in the cloud, per Anthropic's help page, 27 Dec 2026. Claude Code in a terminal runs on your machine.</figcaption></figure>
 
 ## Which plans include each, and from what price?
 
-Both start at Claude Pro, and neither is in the Free plan's feature list. [Anthropic's pricing page](https://claude.com/pricing) listed these prices on 6 Oct 2026:
+Both start at Claude Pro, and neither is in the Free plan's feature list. [Anthropic's pricing page](https://claude.com/pricing) listed these prices on 27 Dec 2026:
 
 - **Pro:** $20 if billed monthly, or $17 a month on an annual subscription ($200 billed up front).
-- **Max:** from $100 a month.
+- **Max:** $100 a month. **Ultra:** $200 a month.
 - **Team:** a standard seat is $25 monthly, or $20 billed annually.
 - **Enterprise:** $20 a seat a month, billed annually, plus usage at API rates.
 
-The page names Claude Code on the Pro card. It names Cowork only on the Team card ("Claude Code and Claude Cowork"). The help page fills the gap: "Claude Cowork is available on paid plans (Pro, Max, Team, Enterprise)."
+The page names Claude Code on the Pro card. The help page covers Cowork: "Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)".
 
 <figure class="mg" data-scene="coins"><img src="/blog/assets/media/claude-cowork-vs-claude-code/coins.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Coins drop into two stacks, one labelled Cowork and one labelled Claude Code. Both stop at the same height, 20 dollars, and a plank lands level across them."><figcaption>Both start at Claude Pro: $20 if billed monthly. Anthropic's pricing page, 6 Oct 2026.</figcaption></figure>
 
@@ -76,7 +77,7 @@ Each reaches only what you allow, but the defaults differ. This table is our sel
 | Terminal | "No terminal required" | Runs shell commands, with approval in Manual mode |
 | Browser | Opens a browser in the Cowork side panel | Connects to Chrome or Edge through the Claude in Chrome extension |
 | Apps | Uses connectors first, then the browser | Connects tools through MCP |
-| Computer use | Research preview | Research preview |
+| [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) (27 Dec 2026) | Pro, Max and Ultra; on Team and Enterprise, beta in the combined chat and Cowork only | Pro, Max and Ultra; beta on Team and Enterprise |
 | Deleting | "Deleting anything needs your approval" | Not stated on the pages we opened |
 | First plan | Pro | Pro |
 

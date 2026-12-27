@@ -68,7 +68,7 @@
   "description": "Gemini CLI vs Claude Code, checked 7 Oct 2026: whether Gemini CLI is still free, what each costs, licence, models, features and who should pick which.",
   "image": ["https://munderdiffl.in/blog/assets/media/gemini-cli-vs-claude-code/hero.png"],
   "datePublished": "2026-10-07T00:00:00.000Z",
-  "dateModified": "2026-10-07T00:00:00.000Z",
+  "dateModified": "2026-12-27T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -187,6 +187,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-07">7 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-27">27 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -290,7 +292,7 @@
 <tr>
 <td>Higher plan</td>
 <td>No individual plan in the notice</td>
-<td>Max: from $100 a month</td>
+<td>Max: $100 a month, Ultra: $200 (27 Dec 2026)</td>
 </tr>
 <tr>
 <td>Team</td>
@@ -300,17 +302,17 @@
 <tr>
 <td>API, top row</td>
 <td>Gemini 2.5 Pro: $1.25 in, $10.00 out per 1M tokens (prompts up to 200k tokens)</td>
-<td>Opus 5.5: $4 in, $20 out per 1M tokens</td>
+<td>Opus 5.6: $4 in, $20 out per 1M tokens (27 Dec 2026)</td>
 </tr>
 <tr>
 <td>API, lower row</td>
 <td>Gemini 2.5 Flash: $0.30 in, $2.50 out per 1M tokens</td>
-<td>Sonnet 5.5: $2 in, $10 out per 1M tokens</td>
+<td>Sonnet 5.6: $2 in, $10 out per 1M tokens (27 Dec 2026)</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Per token prices do not tell you which tool is cheaper for a task. Nobody here has measured how many tokens each one uses. The Max card says you “choose 5x or 20x more usage than Pro”. <a href="/blog/how-much-does-claude-code-cost/">How much Claude Code costs</a> covers the limits.</p>
+<p>Per token prices do not tell you which tool is cheaper for a task: that depends on how many tokens each one uses. On 27 Dec 2026 Max gave 5x Pro’s usage and Ultra 10x a week. <a href="/blog/how-much-does-claude-code-cost/">How much Claude Code costs</a> covers the limits.</p>
 <figure class="mg" data-scene="bucket"><img src="/blog/assets/media/gemini-cli-vs-claude-code/bucket.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On the left, under Gemini CLI, a garden tap drips into a bucket and a tally slip below it gains a mark with every drop, labelled pay per token. On the right, under Claude Code, a bucket marked Pro, $20 a month, arrives already filled to a line and the level slowly drops as it is used. A tap button on the left adds one more drop and one more tally mark."><figcaption>Pay per token on a paid Gemini key, or Claude Pro at $20 a month billed monthly, per both pricing pages on 7 Oct 2026.</figcaption></figure>
 
           <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
@@ -340,7 +342,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="which-models-does-each-one-run" tabindex="-1">Which models does each one run? <a class="anchor" href="#which-models-does-each-one-run" aria-hidden="true">#</a></h2>
 <p>Each one’s docs list its own maker’s models. The <a href="https://geminicli.com/docs/cli/model/">Gemini CLI model page</a> offers two automatic settings: Gemini 3, which picks between <code>gemini-3-pro-preview</code> and <code>gemini-3-flash-preview</code>, and Gemini 2.5, which picks between <code>gemini-2.5-pro</code> and <code>gemini-2.5-flash</code>.</p>
-<p>The <a href="https://code.claude.com/docs/en/model-config">Claude Code model docs</a> list the aliases <code>fable</code>, <code>opus</code>, <code>sonnet</code> and <code>haiku</code>. On the Anthropic API, <code>opus</code> resolves to Opus 5.5 and <code>sonnet</code> to Sonnet 5.5, and the default on Pro, Max, Team, Enterprise and the Anthropic API is Opus 5.5.</p>
+<p>The <a href="https://code.claude.com/docs/en/model-config">Claude Code model docs</a> list the aliases <code>fable</code>, <code>opus</code>, <code>sonnet</code> and <code>haiku</code>. On the Anthropic API, <code>opus</code> resolves to Opus 5.6 and <code>sonnet</code> to Sonnet 5.6. The default is Opus 5.6 on Pro, Max, Ultra, Team and the Anthropic API, and Opus 5.5 on Enterprise (27 Dec 2026).</p>
 <figure class="mg" data-scene="books"><img src="/blog/assets/media/gemini-cli-vs-claude-code/books.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two short shelves, each held by a pair of bookends. On the Gemini CLI shelf four books slide in one by one, with spines reading gemini-3-pro-preview, gemini-3-flash-preview, gemini-2.5-pro and gemini-2.5-flash. On the Claude Code shelf four books slide in, with spines reading fable, opus, sonnet and haiku. Tapping a book tips it forward."><figcaption>Four model names from each tool's model docs. Checked 7 Oct 2026.</figcaption></figure>
 
         </section>
