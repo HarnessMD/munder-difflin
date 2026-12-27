@@ -137,10 +137,15 @@ export function storeHasSession(spec: SessionStoreSpec, sid: string, list: DirLi
  * other id with "Error: Invalid session ID: unknown error" and exit 1 (opencode 1.18.30, run on 12 Nov 2026; a `ses_`
  * id it lacks gets "Session not found" instead). An agent's recorded ids are not all its present engine's: the
  * founder's Angela ran Claude Code for half a minute, which saved Claude's id 4bee2d68-…, and then OpenCode was handed
- * it at every start. Every other engine has no pinned form here: every id fits, as before.
+ * it at every start. Qwen refuses only the proxy bridge's own `proxy-` ids. Every other engine has no pinned form
+ * here: every id fits, as before.
  */
 export function sessionIdFits(provider: AgentProvider | undefined, sid: string): boolean {
   if (provider === 'opencode') return /^ses_[0-9A-Za-z]+$/.test(sid);
+  // The proxy bridge stamps its hooks with an id of its own (proxy-<agent>-<hash>, hive.ts). It is never a Qwen
+  // session: `qwen --resume` cannot open it, and recorded it flipped the key against Qwen's own id from the usage
+  // reader (qwenUsage.ts) on every response, rewriting registry.json each time (Dwight, PR #985 F1).
+  if (provider === 'qwen') return !sid.startsWith('proxy-');
   return true;
 }
 

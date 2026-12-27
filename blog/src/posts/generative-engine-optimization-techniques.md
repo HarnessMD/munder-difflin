@@ -125,7 +125,8 @@ good world to compete in — the same edits that get you quoted by a machine mak
 better for the human who reads it. Pair this with the [tactics playbook](/blog/what-is-aeo-for-dev-tools/)
 and the [per-engine mechanics](/blog/how-ai-answer-engines-choose-sources/) and you have the full
 picture; the [Munder Difflin FAQ](/blog/munder-difflin-faq/) is a small worked example of quotable,
-evidenced answers.
+evidenced answers. To check your own pages first, copy the prompt in our guide to running
+[an SEO audit with Claude](/blog/seo-audit-with-claude/).
 
 ---
 

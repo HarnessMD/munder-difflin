@@ -8,6 +8,7 @@
  * removed (promptTail): enough to recognise our own text, never the message.
  */
 import { promptTail, tailMatches } from '../shared/providerAutomation';
+import { classifyHook } from '../shared/hookClassify';
 
 /** Events that mean a prompt was taken or a turn is running. Only these are
  *  proof of activity, and only these show the hook channel works (gate G1,
@@ -35,19 +36,13 @@ interface AgentHooks {
 /**
  * A PROMPT THAT ASKS THE PERSON IS OPEN (trigger-prompt-058, god, 9 Nov 2026: a launch desk trigger's Enter approved a
  * subagent's permission prompt that had waited 3 hours, and its own text was lost). Opened by a Notification that needs
- * the person (a permission, an approval, a confirm: agentState.ts stateAfter's rule) or by the AskUserQuestion tool.
+ * the person or by the AskUserQuestion tool. A known Claude notification_type decides; without one, the shared
+ * HITL-first message rule in hookClassify.ts decides.
  * Closed only by what answers it: the tool running or failing (PostToolUse, PostToolUseFailure), a prompt sent
  * (UserPromptSubmit) or a new session (SessionStart). Not by a Stop: a background subagent's prompt stays open after
  * its parent's turn ends. Not by the quiet "waiting for your input" Notification, which also comes while it is open.
  */
-const ASKS_PERSON = /permission|approve|approval|confirm|needs your/i;
-const QUIET = /waiting for your input|is idle|waiting for input/i;
 const ASK_CLOSED: ReadonlySet<string> = new Set(['PostToolUse', 'PostToolUseFailure', 'UserPromptSubmit', 'SessionStart']);
-/** A Notification's words that ask the person, never the quiet one. */
-export function asksPerson(message: string | undefined): boolean {
-  const m = (message ?? '').trim();
-  return !!m && ASKS_PERSON.test(m) && !QUIET.test(m);
-}
 
 /**
  * A COMPACTION IS RUNNING. From PreCompact until one of these comes after it: the
@@ -64,14 +59,14 @@ export class HookProofRecord {
 
   constructor(private now: () => number = Date.now) {}
 
-  note(agentId: string | undefined, event: string, prompt?: unknown, extra?: { message?: unknown; tool?: unknown }): void {
+  note(agentId: string | undefined, event: string, prompt?: unknown, extra?: { message?: unknown; tool?: unknown; notificationType?: unknown }): void {
     if (!agentId) return;
     const at = this.now();
     let a = this.byAgent.get(agentId);
     if (!a) { a = { lastAt: new Map(), turnAt: 0, prompts: [], askOpenAt: 0 }; this.byAgent.set(agentId, a); }
     a.lastAt.set(event, at);
     if (TURN_EVENTS.has(event)) a.turnAt = at;
-    if (event === 'Notification' && asksPerson(typeof extra?.message === 'string' ? extra.message : undefined)) a.askOpenAt = at;
+    if (classifyHook(event, extra?.message, extra?.notificationType) === 'needsHuman') a.askOpenAt = at;
     else if (event === 'PreToolUse' && extra?.tool === 'AskUserQuestion') a.askOpenAt = at;
     else if (ASK_CLOSED.has(event)) a.askOpenAt = 0;
     if (event === 'UserPromptSubmit' && typeof prompt === 'string') {

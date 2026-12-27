@@ -1,54 +1,54 @@
 ---
-title: "Agent Tools Today: Claude Quick Write, 18 Dec 2026"
-seoTitle: "Agent Tools Today: Claude Quick Write, 18 Dec 2026"
-description: "Dictate a reply with Claude Quick Write, compare Mistral 5 Nano and Flash, and catch up on new agent skills and releases for 18 Dec 2026."
+title: "Agent Tools Today: Open Maker Designs in 3D, 27 Dec 2026"
+seoTitle: "Agent Tools Today: Open Maker, Alma, 27 Dec 2026"
+description: "Open Maker turns words into 3D prints, Alma shows your coding agents as chats, and Blood Browser needs no Chrome, plus new skills for 27 Dec 2026."
 date: 2026-12-18
+updated: 2026-12-27
 category: news
 categoryLabel: News
 type: Non-technical
 series: agent-tools-today
 primaryKeyword: "agent tools today"
-secondaryKeywords: ["Claude quick write", "Mistral 5 Nano", "Mistral 5 Flash", "Claude Conjectures"]
+secondaryKeywords: ["Open Maker", "Alma herdr", "Blood Browser", "Lacuna"]
 tags: ["Daily Brief", "MCP", "Skills"]
 ---
 
-**Agent Tools Today. Updated 18 Dec 2026.** Dictate a reply in another app with Quick Write, run Mistral 5 Nano on one Hopper GPU, or browse research questions in Claude Conjectures. Checked 18 Dec. Coverage runs from 17 Dec 13:00 UTC to 18 Dec 14:15 UTC. [Previous edition, 17 Dec](/blog/agent-tools-today-2026-12-17/).
+**Agent Tools Today. Updated 27 Dec 2026.** Describe an object and print it in 3D, answer your coding agents from your phone, or stop passwords before they reach an AI company. Checked 27 Dec, 04:05 UTC. Coverage runs from 26 Dec 04:15 UTC, plus items from 22 to 26 Dec that our last brief left out. Older days: [17 Dec](/blog/agent-tools-today-2026-12-17/).
 
-<figure class="mg" data-scene="press"><img src="/blog/assets/media/agent-tools-today/press.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A mint printing press feeds out three strips of paper on white. Yellow, blue and lilac tabs mark Quick Write, Mistral 5 and Claude Conjectures. Tap the rollers to print again."><figcaption>Three stories from 17 Dec, checked on 18 Dec 2026.</figcaption></figure>
+<figure class="mg" data-scene="press"><img src="/blog/assets/media/agent-tools-today/press.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A mint printing press feeds out three strips of paper on white. Yellow, blue and lilac tabs mark Open Maker, Alma and Blood Browser. Tap the rollers to print again."><figcaption>Three launches from 24 to 26 Dec, checked on 27 Dec 2026.</figcaption></figure>
 
 This brief is on the blog of [Munder Difflin](https://harnessmd.com/download?src=agent-tools-today&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.
 
 ## Top 3 launches
 
-1. **Claude Quick Write.** In its 17 Dec post, Anthropic describes two keyboard shortcuts. Turn on quick write in the Claude desktop app on Mac, Windows or Linux. Click in a message, hold the first shortcut and speak. The text appears where you clicked. Hold the second and describe the reply you want Claude to draft. You check it and send it. Both are part of the beta. [Source](https://claude.com/resources/articles/talk-instead-of-type)
-2. **Mistral 5 Nano and Flash.** On 17 Dec, Mistral listed 95 billion parameters for Nano, with 7 billion active, and 422 billion for Flash, with 24 billion active. For anyone pricing a machine, the useful detail in the 17 Dec announcement is that Mistral says Nano runs on one NVIDIA Hopper GPU. The [Hacker News thread](https://news.ycombinator.com/item?id=50940325) opened at 18:33 UTC on 17 Dec. [Source](https://mistral.ai/news/mistral-5/)
-3. **Claude Conjectures.** Anthropic published a catalog on 17 Dec after its scientists used Claude to search public data for patterns. The entries are ideas for scientists to investigate. On 17 Dec, Anthropic announced up to $100 million in grants to pursue them. [Source](https://www.anthropic.com/conjectures)
+1. **Open Maker 0.1.6, 25 Dec.** Say what you want, and the AI you already use, such as Claude Code or Codex, designs it in 3D on your own Mac or PC. You get sliders for the sizes that matter and files for a 3D printer. Four founders in Bengaluru built it as an alternative to [Claude 3D Builds](/blog/claude-3d-builds/), and say 3D Builds can still do some things it can't. It is a beta, and the downloaded app isn't signed yet, so your computer will stop it the first time. AGPL 3.0 license. [Source](https://github.com/afterlight-engineering/open-maker)
+2. **Alma.** One app that shows your Claude Code, Codex and pi agents as chats and puts the ones waiting for you first. The agents run in herdr, and you can answer them from a Mac, Windows or Linux computer or from your phone. The iPhone and Android apps are in public beta. Its public repository dates from 24 Dec. 6,228 stars, MIT license. Compare [other herdr options](/blog/herdr-alternatives/). [Source](https://github.com/yetone/alma)
+3. **Blood Browser 0.1.3, 26 Dec.** A new browser for scraping and automation, with no Chromium inside. On Linux and on Macs with Apple chips, an MCP server is built in, so Claude Code, Codex and Cursor can browse with it. The Windows version does not have it yet. In the maker's own test of version 0.1.1, it crawled 933 pages in 3.8 seconds, against 14.5 for headless Chromium. The maker adds that the gap shrinks on heavy sites and that Chrome wins some. Check a site's rules before you collect from it. MIT license. [Source](https://github.com/context-dot-dev/blood-browser)
 
-## Top 3 skills for agents
+## Top 3 skills and MCP servers
 
-1. **Pathfinder.** The project keeps 64 field guides on disk. Its aim is to help an agent approach a question the way someone who works in that field would. Created 17 Dec at 13:51 UTC. 127 stars, MIT license. [Source](https://github.com/liliMozi/pathfinder)
-2. **Pixel Scene Craft.** Start with a simple 3D layout or a flat plan. The skill gives an agent instructions for turning it into an isometric scene in pixel art with Nano Banana 3. Created 17 Dec at 16:57 UTC. 136 stars. [Source](https://github.com/cayden970207/nb3-pixel-scene-craft)
-3. **GameDev Craft.** The authors packaged 19 skills for Codex and Claude Code with 60 lessons from building two browser games. Created 17 Dec at 20:44 UTC. 123 stars, MIT license. [Source](https://github.com/ndragun92/gamedev-craft)
+1. **Lacuna 1.7.0, 27 Dec.** A plugin for Claude Code, Codex and OpenCode that looks for passwords and keys in what your agent is about to send, then asks whether to blank them out, block the message or carry on. In Codex it can block a message you type, but it can't blank out the secret in it. The check runs on your own computer, on a Mac or Linux. Created 23 Dec. 30 stars, Apache 2.0 license. [Source](https://github.com/leverage-computer/lacuna)
+2. **Last 1 Year.** Fourteen skills that turn dated notes, calendar entries or commits into a review of your year. Start with a few excerpts and take private details out first: the maker warns that a skill file on your computer does not mean your notes are processed there. Created 24 Dec. 33 stars, MIT license. [Source](https://github.com/Neeeophytee/last-1-year)
+3. **illustrate.** Name a machine or an organ of the body and get a page that explains it, with a drawing you can play, cut open and turn round. The maker has tested it with Claude models in Claude Code only so far. Created 23 Dec. 160 stars, MIT license. [Source](https://github.com/boraiks/illustrate)
 
-## Top 4 moves from agent tools
+## Top 3 moves from agent tools
 
-1. **Claude Code v2.1.352, 17 Dec.** Run `/code-review --stack` to review a branch and the branches underneath it together. Findings come back grouped by branch. Add `--comment` to put each finding on the pull request where it belongs. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)
-2. **Codex 0.179.0, 17 Dec.** Press Ctrl+X and then the letter o to hide both sidebars while keeping your draft. You can also pin cloud tasks in the agents overview. [Source](https://github.com/openai/codex/releases/tag/rust-v0.179.0)
-3. **OpenCode v2.6.4, 18 Dec.** The sessions sidebar is back. Keep tabs at the top or switch to a sidebar that shows open tabs in your chosen order. You can also use it to see recent sessions. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.4)
-4. **Ollama v0.40.24, 17 Dec.** Ollama added local support for MolmoWeb2, a family of browser agents that read screenshots. The release notes list four sizes and give the command for fetching the 9B version, `ollama pull molmoweb2:9b`. [Source](https://github.com/ollama/ollama/releases/tag/v0.40.24)
+1. **Qwen Code 0.32.0, 26 Dec.** Its browser view, Web Shell, can now make charts from the table rows you select, and shows column statistics beside them. The notes list one breaking change: Qwen Code's server mode now runs skills from where they are installed instead of copying them for each turn. [Source](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0)
+2. **CrewAI 1.15.55, 26 Dec.** Agents get a tool that searches Excel files by meaning. The update also hides credentials in traces, and keeps the keys of tools and MCP servers out of checkpoints. [Source](https://github.com/crewAIInc/crewAI/releases/tag/1.15.55)
+3. **OpenCode's new terminal app, preview 10, 26 Dec.** `opencode-native` is written in Rust, and looks and works like the current OpenCode screen. It is a preview: the team has run it on Linux, and says it has not tried every platform by hand yet. [Source](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10)
 
 ## Top 2 rising repos
 
-1. **Bento.** A code editor, terminals and a view of what changed sit alongside coding agents. You can leave comments for the agent and open a pull request in the same window. Created 17 Dec at 16:37 UTC. 48 stars. [Source](https://github.com/ThreeDotsLabs/bento)
-2. **FoxSwarm.** This Antigravity plugin gives the work and the review to separate groups. The project calls the reviewers the Jury. Created 17 Dec at 19:44 UTC. 23 stars, MIT license. [Source](https://github.com/YanisYK/foxswarm)
+1. **Chop.** A video editor for Macs with Apple chips. Drop in your footage, say what you want, and get a cut you can still edit by hand. It runs the Claude Code or Codex you already have, on your own plan. Created 26 Dec. 111 stars, AGPL 3.0 license. [Source](https://github.com/ReedG20/chop)
+2. **SenPai Academy.** Plain text instructions that turn your AI agent into a tutor. It plans lessons, checks your work and helps you pick up where you stopped, for Python, French, physics or whatever you name. Created 24 Dec. 172 stars, Apache 2.0 license. [Source](https://github.com/MatinSenPai/senpai-academy)
 
 ## Top 2 things people are talking about
 
-1. **Can I run Nano on the machine I already own?** Readers compare how much memory they have on the graphics card and how much they can use elsewhere in the machine. Look for the context length alongside each speed report. The Mistral discussion had 1,499 points and 361 comments on 18 Dec. [Source](https://news.ycombinator.com/item?id=50940325)
-2. **Who checks the conjectures?** The thread turns to the laboratories needed to check an idea once a model has proposed it. Posted 17 Dec at 17:05 UTC. It had 631 points and 376 comments on 18 Dec. [Source](https://news.ycombinator.com/item?id=50938868)
+1. **Laptop models are about 11 months behind.** Epoch AI found that the best open weight models small enough for a MacBook Pro with 48GB of memory took 11.2 months on average, since January 2024, to match the top models on its capability index. If you want to try one, see [how to run an agent team on a local model](/blog/local-llm-agent-team/). [Source](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
+2. **"Everyone is building something."** A Hacker News post from 26 Dec argues that people now build so many tools that nobody tries anyone else's. It drew more than 1,400 points and 1,000 comments in a day. Before you build your next tool, spend ten minutes looking for one that exists. [Source](https://news.ycombinator.com/item?id=51061881)
 
 ## How this list is built
 
-We used two research reports as leads, read the Hacker News front page, checked GitHub releases and opened each source. GitHub stars and discussion counts are snapshots from 18 Dec 2026. Start with [how to use Claude Code](/blog/how-to-use-claude-code/) or read [how to get the most out of your Claude Code Max plan](/blog/claude-code-max-plan-tips/).
+We read the Hacker News front page, searched GitHub for new repositories, checked release notes and opened each source. GitHub stars are snapshots from 27 Dec 2026. Start with [how to use Claude Code](/blog/how-to-use-claude-code/) or read [how to get the most out of your Claude Code Max plan](/blog/claude-code-max-plan-tips/).
 
 <link rel="stylesheet" href="/blog/assets/media/agent-tools-today/motion.css"><script defer src="/blog/assets/media/agent-tools-today/motion.js"></script>

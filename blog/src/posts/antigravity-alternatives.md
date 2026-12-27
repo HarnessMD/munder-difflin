@@ -1,8 +1,9 @@
 ---
 title: "Antigravity Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)"
 seoTitle: "6 Google Antigravity Alternatives (Nov 2026): Models and Prices"
-description: "Antigravity added Gemini 4 Neon, Hydrogen and Orchestrator, but no bring your own key option for more rate limits. Six alternatives by why you are leaving."
+description: "Antigravity added Gemini 4 Neon, Hydrogen and Orchestrator, but your own API key works for Gemini models only. Six alternatives by why you are leaving."
 date: 2026-11-04
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -13,34 +14,34 @@ faq:
   - q: "Is Google Antigravity free?"
     a: "Yes, with limits. Google's pricing page, read 19 Nov 2026, lists the Individual plan at $0 a month with a \"Baseline agent quota refreshed weekly\". Google's plans post of 19 May 2026 puts Google AI Pro at $20 a month and Google AI Ultra at $100 or $200 a month for higher limits."
   - q: "Can I use my own API key in Antigravity?"
-    a: "Not for the app's rate limits. Google's plans docs, read 19 Nov 2026, say there is currently no support for \"Bring-your-own-key (BYOK) or bring-your-own-endpoint for additional rate limits\". The Antigravity SDK does take a Gemini API key. If your own keys matter, Cline is built around them."
+    a: "Yes, for Gemini models only. Google's plans docs, read 24 Dec 2026, let a personal Google Account add a Gemini API key in the desktop app and the CLI. Keys for other model providers and cloud conversations are not supported. If you want keys from several providers, Cline is built around them."
   - q: "What is Orchestrator in Google Antigravity?"
-    a: "A model selector option Google added on 12 Nov 2026. Google's models page, read 19 Nov 2026, says it \"pairs two Gemini 4 models in a single conversation\": Gemini 4 Neon, Carbon or Argon plans and reviews, and Gemini 4 Hydrogen does the implementation work. Orchestrator (Neon), added on 18 Nov 2026, and Orchestrator (Argon) are on Google AI Ultra and Pro; Orchestrator (Carbon) is on Ultra only."
+    a: "A model selector option Google added on 12 Nov 2026. It pairs two models in one conversation: a larger one plans and reviews, and a faster one does the work. Google's models page, read 24 Dec 2026, gives Gemini 4 Neon as the default planner and Gemini Helium as the default executor. It needs paid Google AI Pro, Ultra, a business plan or an eligible trial."
   - q: "Which Claude models does Antigravity have?"
-    a: "Google's models page, read 19 Nov 2026, lists Claude Sonnet 5.5 and Claude Opus 5.5 (thinking) on paid Google AI Pro, Ultra and Enterprise. It still lists Claude Sonnet 4.6 and Opus 4.6 on Free and Pro, with the note \"Will be removed on November 18, 2026.\""
+    a: "Google's models page, read 24 Dec 2026, lists Claude Sonnet 5.5 and Claude Opus 5.5 (thinking) on paid Google AI Pro, Ultra and Enterprise, and no Claude model on the free plan. Claude Sonnet 4.6 and Opus 4.6 are no longer listed."
   - q: "Can Antigravity agents keep working with my computer off?"
-    a: "On Google AI Pro and Ultra, as remote agents roll out. Google's remote agents page, read 19 Nov 2026, says they run in a Google managed environment, need no local machine to stay on, and are for Google AI Pro and Ultra subscribers, not the free plan."
+    a: "Yes, on every personal plan. Google's remote agents page, read 24 Dec 2026, says they run in a Google managed environment and keep working with your laptop asleep. On a personal account, cloud automations need Google AI Pro or Ultra."
   - q: "What is the best open source Antigravity alternative?"
     a: "Our view: Cline, if you want a coding agent that takes your own API keys. Munder Difflin is free and open source too, if you want a team of agents on your computer. Zed and the Codex CLI are open source as well. Checked 4 Nov 2026."
 ---
 
-Our view: Claude Code is the first Google Antigravity alternative to try, because it gets Anthropic's newest models such as Fable 5.2, which Antigravity's models page doesn't list. If price or your own API keys are why you're leaving, the open source picks below fit better. Checked 19 Nov 2026.
+Our view: Claude Code is the first Google Antigravity alternative to try, because it gets Anthropic's newest models such as Fable 5.2, which Antigravity's models page doesn't list. If you want a lower price or API keys from several providers, the open source picks below fit better. Checked 19 Nov 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. For the head to head, read [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/). More pages like this are in our [Comparisons hub](/blog/topics/comparisons/).
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. For the head to head, read [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/). More in our [Comparisons hub](/blog/topics/comparisons/).
 
 ## What is Google Antigravity?
 
 Google Antigravity is Google's agent platform for building software, sold as a desktop app, a CLI, an IDE, IDE extensions and an SDK. Its [homepage](https://antigravity.google), read 19 Nov 2026, calls it "our agentic development platform" and the app "Your command center to manage multiple local agents in parallel".
 
-Google's [post of 12 Nov 2026](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) added Orchestrator and [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/), which Google's [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) says "is built for rapid execution across diverse agentic workflows". A [post of 18 Nov 2026](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity) added [Gemini 4 Neon](/blog/gemini-4-neon/) and an Orchestrator (Neon) option. The [models page](https://antigravity.google/docs/models#orchestrator) calls Orchestrator "a model selector option that pairs two Gemini 4 models in a single conversation": a larger planner plans and reviews, and Gemini 4 Hydrogen does "the implementation work". A [Google Research post](https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/) of 13 Nov 2026 says Google is "making these agentic tools available in Antigravity's /teamwork".
+Google's [post of 12 Nov 2026](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) added Orchestrator and [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/), which Google's [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) says "is built for rapid execution across diverse agentic workflows". A [post of 18 Nov 2026](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity) added [Gemini 4 Neon](/blog/gemini-4-neon/) and an Orchestrator (Neon) option. The [models page](https://antigravity.google/docs/models#orchestrator), read 24 Dec 2026, says Orchestrator "pairs two models in a single conversation": a larger one plans and reviews, and a faster one does the edits and tests. A [Google Research post](https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/) of 13 Nov 2026 says Google is "making these agentic tools available in Antigravity's /teamwork".
 
 ## Which models does Antigravity use, and what does it cost?
 
-Gemini first, with Claude on paid plans. Google's [models page](https://antigravity.google/docs/models), read 19 Nov 2026, gives every plan Gemini 3.8 Flash. Gemini 4 Neon, Hydrogen, Argon, Claude Sonnet 5.5 and Claude Opus 5.5 need a paid Google AI Pro plan or higher (Neon and Argon also come on some trials). Orchestrator (Neon) and (Argon) are on Pro and Ultra. Gemini 4 Carbon is on Ultra and Enterprise, and Orchestrator (Carbon) on Ultra only. Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS-120b still carry a note: "Will be removed on November 18, 2026."
+Gemini first, with Claude on paid plans. Google's [models page](https://antigravity.google/docs/models), read 24 Dec 2026, gives every plan Gemini Helium and Gemini 4 Hydrogen. Gemini 4 Neon, [Gemini 4 Carbon](/blog/gemini-4-carbon/), Orchestrator, Claude Sonnet 5.5 and Claude Opus 5.5 need a paid Google AI Pro plan or higher (Neon, Carbon and Orchestrator also come on some trials). Gemini 4 Argon, which Google retired from the Gemini API on 15 Dec 2026, is listed for Enterprise only.
 
-<figure class="mg" data-scene="calendar"><img src="/blog/assets/media/antigravity-alternatives/calendar.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a desk calendar flips its pages and stops on November 18. A sticky note on the page reads Claude 4.6 and GPT OSS 120b leave Antigravity. Tapping the calendar flips the pages again and the note lands once more."><figcaption>Google's models page, read 19 Nov 2026: "Will be removed on November 18, 2026."</figcaption></figure>
+<figure class="mg" data-scene="calendar"><img src="/blog/assets/media/antigravity-alternatives/calendar.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a desk calendar flips its pages and stops on November 18. A sticky note on the page reads Claude 4.6 and GPT OSS 120b leave Antigravity. Tapping the calendar flips the pages again and the note lands once more."><figcaption>Google's models page, read 19 Nov 2026: "Will be removed on November 18, 2026." By 24 Dec 2026 none of them was listed.</figcaption></figure>
 
-The [pricing page](https://antigravity.google/pricing), read 19 Nov 2026, lists the Individual plan at "$0/month" with "Baseline agent quota refreshed weekly". Google's [plans post of 19 May 2026](https://antigravity.google/blog/changes-to-antigravity-plans) puts Google AI Pro at $20 a month and Ultra at $100 or $200. The [plans docs](https://antigravity.google/docs/plans) say "Usage limits for this service are subject to modification" and list no support for "Bring-your-own-key (BYOK)". Our view: that last line is the strongest reason to look elsewhere.
+The [pricing page](https://antigravity.google/pricing), read 19 Nov 2026, lists the Individual plan at "$0/month" with "Baseline agent quota refreshed weekly". Google's [plans post of 19 May 2026](https://antigravity.google/blog/changes-to-antigravity-plans) puts Google AI Pro at $20 a month and Ultra at $100 or $200. The [plans docs](https://antigravity.google/docs/plans), read 24 Dec 2026, say "Usage limits for this service are subject to modification". They let you add your own Gemini API key, for Gemini models in local conversations. Our view: that limit is a strong reason to look elsewhere.
 
 ## What are the best Antigravity alternatives?
 
@@ -75,9 +76,9 @@ Our view: Claude Code is the pick if Claude was why you used Antigravity. Its [m
 
 Cursor fits if you want one vendor for the editor, the CLI and cloud agents. Its [pricing page](https://cursor.com/pricing), read 4 Nov 2026, lists Free at $0 with "Limited agent requests", Plus at $8 a month where "Only Grok models are available on this plan", and Premium at $30 a month with cloud agents and "Third-party models at API list price". The [models docs](https://cursor.com/docs/models) say Claude, GPT and Gemini "aren't part of the included pool". See [Cursor pricing](/blog/cursor-pricing/).
 
-## 5. Cline: if you want your own API keys
+## 5. Cline: if you want keys from several providers
 
-We think Cline is the closest answer to Antigravity's missing BYOK. Its [README](https://github.com/cline/cline) lists a CLI, a VS Code extension, a JetBrains plugin and "a native app for macOS and Windows". It's Apache 2.0 and shipped v4.1.26 on 26 Oct 2026. The [pricing page](https://cline.bot/pricing), read 4 Nov 2026, says "Cline is free for individual developers" and that you can "bring your own API keys from providers like OpenAI, Anthropic, Google, and others."
+We think Cline is the closest answer if you want keys from more than one provider. Its [README](https://github.com/cline/cline) lists a CLI, a VS Code extension, a JetBrains plugin and "a native app for macOS and Windows". It's Apache 2.0 and shipped v4.1.26 on 26 Oct 2026. The [pricing page](https://cline.bot/pricing), read 4 Nov 2026, says "Cline is free for individual developers" and that you can "bring your own API keys from providers like OpenAI, Anthropic, Google, and others."
 
 <figure class="mg" data-scene="wallet"><img src="/blog/assets/media/antigravity-alternatives/wallet.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a wallet opens and three cards slide up one by one: Anthropic key, OpenAI key, Google key. A note on the flap reads Free for individual developers. Tapping the wallet closes it and opens it again so the cards slide up once more."><figcaption>Cline's pricing page, read 4 Nov 2026: free for individual developers, with your own API keys.</figcaption></figure>
 
@@ -87,6 +88,6 @@ Zed is an open source editor where AI is optional and local models are on the me
 
 ## When should you stay on Antigravity?
 
-Stay if Gemini is your main model and the free limits are enough. Google's plans docs give every plan "Access to all product features, such as scheduled tasks and the CLI". Stay too if you want agents in Google's cloud on Pro or Ultra: the remote agents page says they keep working "even when you close your browser, put your laptop to sleep, or switch between desktop and mobile devices."
+Stay if Gemini is your main model and the free limits are enough. Google's plans docs give every plan "Access to core product surfaces, including the desktop App, CLI, IDE extensions" (24 Dec 2026). Stay too if you want agents in Google's cloud: the remote agents page says they keep working "even when you close your browser, put your laptop to sleep, or switch between desktop and mobile devices."
 
 <link rel="stylesheet" href="/blog/assets/media/antigravity-alternatives/motion.css"><script defer src="/blog/assets/media/antigravity-alternatives/motion.js"></script>

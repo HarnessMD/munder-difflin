@@ -3,6 +3,7 @@ title: "Meta Muse vs Grok Bot: Same Blueprint, Different Locks"
 seoTitle: "Meta Muse vs Grok Bot: Errands or Work Agents? How to Pick"
 description: "Meta Muse runs personal errands. Grok Bot is a team of work agents. Compare price, security and platforms, and see which one fits you."
 date: 2026-09-26
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -17,9 +18,9 @@ faq:
   - q: "What is the difference between Meta Muse and Grok Bot?"
     a: "Muse is a personal agent for errands like booking travel, filling in forms and shopping, and each user gets an isolated cloud computer with a guard called Sentinel checking what leaves it. Grok Bot is a team of work agents that sign into your apps; all the Bots on one account share a single cloud computer, and SpaceXAI says not to treat separate Bots as a security boundary."
   - q: "Which is cheaper, Meta Muse or Grok Bot?"
-    a: "Muse has a free tier and paid plans at $20 and $100 a month. Grok Bot has no standalone plan; it comes with SuperGrok ($30), SuperGrok Plus ($100), SuperGrok Heavy ($300) and paid Cursor plans, starting at Cursor Pro for $20 a month."
+    a: "Muse has a free tier and paid plans at $20 and $100 a month. Grok Bot has no standalone plan; for new customers it comes with Premium ($30), Super ($100) and Ultra ($200) on The X Subscription. Older paid Cursor plans keep it, and older accounts can link SuperGrok, though not SuperGrok Lite."
   - q: "Is Meta Muse available outside the US?"
-    a: "Not yet. At launch on 8 September 2026 Muse was open to US users aged 18 and over, and Meta says more countries will follow."
+    a: "Yes. Meta's business post of 10 December 2026 lists Canada, the UK, the EU, Switzerland, Japan, Korea, Singapore, Australia, New Zealand, Brazil, Mexico, Saudi Arabia, the UAE and other markets. India followed on 15 December, on iOS and in WhatsApp, with Android to come. Meta's subscriptions page, read 26 December 2026, says Muse is in limited testing and not available in all locations yet."
   - q: "Is there a free, open source alternative to Muse and Grok Bot?"
     a: "For work agents, yes. Munder Difflin is a free and open source desktop app (MIT licence) that runs a team of agents on your own computer with the AI engines you already use, such as Claude Code, Codex or Grok's own CLI. It does not run errands like booking travel."
 thumb: "/blog/assets/media/meta-muse-vs-grok-bot/lead-still.png"
@@ -40,15 +41,15 @@ You can also skip the rented computer. [Munder Difflin](https://harnessmd.com/do
 | | Meta Muse | Grok Bot | Munder Difflin |
 | --- | --- | --- | --- |
 | Made by | Meta | SpaceXAI, hosted by Cursor | Open source project (MIT licence) |
-| Launched | 8 Sep 2026 | Beta on 11 Aug 2026 | On GitHub, about 7.9k stars |
-| Built for | Personal errands | Work across your apps | Work agents, mostly coding |
+| Launched | 8 Sep 2026 | Beta on 11 Aug 2026 | On GitHub, free and open source |
+| Built for | Personal errands | Work across your apps | A team of agents for knowledge work, coding included |
 | Where the agent runs | Its own cloud computer per person | One cloud computer shared by your Bots | Your own computer |
-| Price | Free, $20 or $100 a month | Included in plans from $20 to $300 a month | Free; you bring the AI engine |
-| Where you can use it | US, age 18 and over | Desktop on macOS, Windows, Linux, plus phones | macOS, Windows, Linux |
+| Price | Free, $20 or $100 a month | Included in plans from $30 to $200 a month | Free; you bring the AI engine |
+| Where you can use it | US, Canada, UK, EU, India and more, adults only | Desktop on macOS, Windows, Linux, plus phones | macOS, Windows, Linux |
 | Model | Muse Spark 1.3 | Chosen by Cursor, no picker | Your choice of 12 engines or a local model |
 | Keeps working when your laptop is off | Yes | Yes | Only if the computer running it stays on |
 
-Facts for Muse come from Meta's launch coverage and [Meta's privacy page for Muse](https://www.meta.com/help/artificial-intelligence/1047255454427887/). Facts for Grok Bot come from [SpaceXAI's plan announcement](https://x.ai/news/grok-bot-more-plans) and [its security FAQ](https://docs.x.ai/grok-bot/security-faq). All were checked on 26 September 2026.
+Facts for Muse come from Meta's launch coverage and [Meta's privacy page for Muse](https://www.meta.com/help/artificial-intelligence/1047255454427887/). Facts for Grok Bot come from [SpaceXAI's plan announcement](https://x.ai/news/grok-bot-more-plans) and [its security FAQ](https://docs.x.ai/grok-bot/security-faq). All were checked on 26 September 2026; [Grok Bot's plans](https://docs.grok.com/x-subscription/pricing.md), [Muse's markets](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) and [India](https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/) on 26 December 2026.
 
 ## What Meta Muse is for
 
@@ -56,7 +57,7 @@ Muse is an agent for the errands in your personal life. You ask for a goal, it w
 
 At launch it connects to Gmail, Google Calendar, OpenTable, Facebook, Instagram, Peloton, Plaid for bank data and Link by Stripe for payments. It pays with one time cards, so your real card number never reaches the agent. You reach it from the Muse app on iPhone and Android, on the web, or inside WhatsApp.
 
-The paid plans differ only in how much you can use. Power costs $20 a month for 500 million tokens a week. Maximum costs $100 a month for 3 billion tokens a week. The free tier has a smaller weekly allowance.
+The free tier has the smallest weekly allowance. Power costs $20 a month for 500 million tokens a week. Max costs $100 a month for 3 billion tokens a week.
 
 ## What Grok Bot is for
 
@@ -80,7 +81,7 @@ Neither one is careless. They made different bets. Muse bets on locks around eac
 
 Muse is the cheaper way in. The free tier costs nothing, and the top plan is $100 a month.
 
-Grok Bot has no plan of its own. Since 26 August it comes with SuperGrok at $30 a month, SuperGrok Plus at $100, SuperGrok Heavy at $300, and every paid Cursor plan from Cursor Pro at $20. Teams pay per seat. Bots have their own usage allowance, separate from your chat or coding usage, and it resets every week. We broke down every plan in [Grok Bot pricing explained](/blog/grok-bot-pricing/).
+Grok Bot has no plan of its own. New customers get it with Premium at $30 a month, Super at $100 or Ultra at $200 on The X Subscription. Older paid Cursor plans keep it, and older accounts can link SuperGrok, though not SuperGrok Lite. Teams pay per seat. On the new plans, Bots draw from the same weekly pool as Grok and Grok Build. We broke down every plan in [Grok Bot pricing explained](/blog/grok-bot-pricing/).
 
 ## Where Munder Difflin fits
 
@@ -94,7 +95,7 @@ The app is free and open source under the MIT licence. You pay only for the engi
 
 ## Which one should you pick?
 
-- **Pick Meta Muse** if you live in the US and want help with personal errands, bookings and shopping, and you like strict approvals on every payment.
+- **Pick Meta Muse** if your country has it and you want help with personal errands, bookings and shopping, and you like strict approvals on every payment.
 - **Pick Grok Bot** if you want hosted work agents with almost no setup, you already pay for Cursor or SuperGrok, and your data can live on US cloud computers.
 - **Pick Munder Difflin** if your agents do engineering or other work on files, you want to choose the model, and you want the memory and logins to stay on your own machine. [Download it free](https://harnessmd.com/download).
 

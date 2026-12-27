@@ -28,6 +28,7 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
+require('./office-paths.cjs')(userData);
 const { ensureHarnessHome, readConfig } = loadTs('src/main/config.ts');
 
 test.after(() => { fs.rmSync(userData, { recursive: true, force: true }); });

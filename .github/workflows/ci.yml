@@ -10,6 +10,9 @@ jobs:
   typecheck:
     name: Typecheck
     runs-on: macos-latest
+    # About 4 minutes as a rule. A stuck step must not hold this required check
+    # for GitHub's default of 6 hours.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +23,17 @@ jobs:
         run: npm ci
       - name: Typecheck (node + web)
         run: npm run typecheck
+      # The repo ships 107 node:test files (834 tests) that document real fixed
+      # bugs — hive routing, the breaker, Windows shims, i18n, the updater. Until
+      # now none of them ran in CI, so a change could silently re-break any of
+      # them and still merge. The whole suite runs in ~10s locally and ~25s on
+      # this runner, inside the npm ci the job already pays for.
+      # A test that never ends must be a red result, not a run that hangs. On this
+      # Node, test:focused stops any one test file after 3 minutes and names it
+      # (Node 24 no longer does that for a whole file); the step limit is the backstop.
+      - name: Test
+        timeout-minutes: 12
+        run: npm run test:focused
       # Release gate: every advertised download link and docs version string must
       # match package.json. A version left behind in RELEASE.md / docs turns the
       # download buttons into 404s the moment the next release ships — this catches
@@ -30,6 +44,7 @@ jobs:
   build:
     name: Build
     runs-on: macos-latest
+    timeout-minutes: 20
     # Build exercises the native node-pty rebuild; allowed to fail without blocking.
     continue-on-error: true
     steps:

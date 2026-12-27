@@ -62,7 +62,7 @@ Work through these eight steps in order.
 <li><strong>Talk, do not craft.</strong> Say what you want the way you would to a friend, with every detail you can think of. Context matters more than wording.</li>
 <li><strong>Get the fun part working first.</strong> This was Lauren Tan's advice on his 13 December stream. Grey boxes that are fun beat a pretty map you cannot play.</li>
 <li><strong>Show, do not only tell.</strong> Thariq Shihipar told him to record himself playing so the agents can see what he likes. Sketches and screenshots work too.</li>
-<li><strong>Name your moves.</strong> "Swarm it" always means the same thing to his agents. Save words like that as a project rule so you do not explain them each time.</li>
+<li><strong>Name your moves.</strong> "Swarm it" always means the same thing to his agents. Save words like that as a project rule so you do not explain them each time. Here is <a href="/blog/how-to-mega-swarm-like-xqc/">every way to run that swarm</a>.</li>
 <li><strong>Put one agent in charge.</strong> The lead splits the work, hands it out and checks it. When you switch tools, have the old lead write a handover.</li>
 <li><strong>Split only what does not collide.</strong> Cars and the island can be built at the same time. Two agents editing the same file will fight.</li>
 <li><strong>Kill bad ideas fast.</strong> He deleted a snowboarding prototype the same day it failed. That is a feature, not a mistake.</li>

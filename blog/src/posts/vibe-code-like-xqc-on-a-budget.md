@@ -73,7 +73,7 @@ Keep the team small and cap every agent. These eight steps do it.
 <ol class="steps">
 <li><strong>Start with one lead and two or three workers.</strong> Add an agent only when there is a part of the game nobody else is touching.</li>
 <li><strong>Prove the fun part in grey boxes.</strong> Lauren Tan told xQc to get the fun part working before the graphics. Polishing graphics with a crowd of agents is an easy way to burn tokens.</li>
-<li><strong>Explain once, in a file.</strong> Put the game idea, the rules and your words like "swarm it" in one shared note, so each agent reads it instead of you retyping it.</li>
+<li><strong>Explain once, in a file.</strong> Put the game idea, the rules and your words like "swarm it" in one shared note, so each agent reads it instead of you retyping it. <a href="/blog/how-to-mega-swarm-like-xqc/">Every way to mega swarm</a> lists the tools.</li>
 <li><strong>Use the best model only where it counts.</strong> Give the lead your best model and let workers use cheaper ones. Local models through Ollama cost nothing per token for simple jobs. See [how to connect Ollama to Claude Code](/blog/how-to-connect-ollama-to-claude-code/).</li>
 <li><strong>Use your plan before the meter.</strong> A subscription you already pay for comes with a set amount of use. Cap or switch off paid extra usage, so you decide when to spend more.</li>
 <li><strong>Cap each agent.</strong> Set a token cap per agent before you start, so one agent stuck in a loop cannot spend your month.</li>

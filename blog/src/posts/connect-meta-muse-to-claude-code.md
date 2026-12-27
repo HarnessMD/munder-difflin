@@ -19,6 +19,8 @@ faq:
 
 To connect Meta Muse to Claude Code, ask Muse to create a custom connector for your office’s Model Context Protocol (MCP) address. If Muse accepts the address and completes sign in, you can send a task to a Claude Code agent on your computer. Meta doesn’t confirm this particular connection.
 
+Update 22 Dec 2026: Muse can share one office with other apps. See [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/) and [Grok Bot with Meta Muse](/blog/connect-grok-bot-with-meta-muse/).
+
 [Munder Difflin](https://harnessmd.com/download?src=connect-meta-muse-to-claude-code&cta=intro) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Connecting Muse needs a Munder Difflin Pro licence, on trial or paid. The free monthly allowance doesn’t cover it.
 
 ## How do you set up the review?

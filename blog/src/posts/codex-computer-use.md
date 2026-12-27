@@ -1,8 +1,9 @@
 ---
-title: "Codex Computer Use: How to Turn It On, Plans and Limits (Oct 2026)"
-seoTitle: "Codex Computer Use (Oct 2026): Setup, Plans, Safety, vs Claude"
+title: "Codex Computer Use: How to Turn It On, Plans and Limits (Dec 2026)"
+seoTitle: "Codex Computer Use (Dec 2026): Setup, Plans, Safety, vs Claude"
 description: "Codex computer use lets the ChatGPT desktop app see and click apps on macOS and Windows. Setup, which plans get it, locked use and how Claude's compares."
 date: 2026-10-26
+updated: 2026-12-25
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -17,10 +18,10 @@ faq:
   - q: "Can Codex use my computer while my Mac is locked?"
     a: "Only with locked use turned on in Settings, on macOS. It installs an Apple authorization plugin and unlocks the Mac only for an active, trusted Computer Use turn, covering every display and relocking if it sees local input."
   - q: "How is Claude Code computer use different?"
-    a: "Claude Code's computer use is a research preview on macOS for Pro and Max plans, not Team or Enterprise, per Anthropic's docs on 26 Oct 2026. You turn on a built in MCP server called computer-use from /mcp, and it needs an interactive session."
+    a: "Claude Code's computer use runs on macOS for Pro, Max and Ultra plans. It is in public beta for Team and Enterprise, where an Owner must turn it on, per Anthropic's docs on 25 Dec 2026. You turn on a built in MCP server called computer-use from /mcp, and it needs an interactive session."
 ---
 
-Codex computer use lets the ChatGPT desktop app see and operate other apps on macOS and Windows, through a plugin you install once. OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing) lists it for Plus, Pro, Business, Enterprise and API keys in supported regions; Free and Go are not on that list. Checked 26 Oct 2026.
+Codex computer use lets the ChatGPT desktop app see and operate other apps on macOS and Windows, once you turn it on in Settings. OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing) lists it for Plus, Pro, Business, Enterprise and API keys in supported regions; Free and Go are not on that list. Checked 25 Dec 2026.
 
 Codex is also one of the engines in [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. New to Codex? Start with [what is Codex](/blog/what-is-codex/).
 
@@ -34,20 +35,19 @@ A way for Codex to work in apps that have no command line or plugin. OpenAI's [C
 - Settings you can only change by clicking through an app.
 - Work that spans more than one app.
 
-For a web app you are building locally, the docs say to try the built in browser first, and to prefer a plugin or MCP server when the app has one. Computer use is for what those cannot reach. On 14 Dec 2026 OpenAI added a faster, voice driven take on this for Mac, explained in [what is OpenAI Skydive](/blog/what-is-openai-skydive/), and free projects now copy it: see [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
+For a web app you are building locally, the docs say to try the built in browser first, and to prefer a plugin or MCP server when the app has one. Computer use is for what those cannot reach. On 14 Dec 2026 OpenAI added a faster, voice driven take on this for Mac, and on 18 Dec for Windows, explained in [what is OpenAI Skydive](/blog/what-is-openai-skydive/), and free projects now copy it: see [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
 
 <figure class="mg" data-scene="window"><img src="/blog/assets/media/codex-computer-use/window.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a simple desktop window labelled Settings shows three toggles and a Save button. A blue pointer arrow glides in, flips the second toggle to mint, then clicks Save, and a small card beside the window reads Done in the app."><figcaption>Computer use lets Codex see and operate an app's interface, per OpenAI's docs on 26 Oct 2026.</figcaption></figure>
 
 ## How do you turn on computer use in Codex?
 
-Four steps in the ChatGPT desktop app, from the docs:
+Three steps in the ChatGPT desktop app, from the docs on 25 Dec 2026:
 
-1. Select Codex, or select ChatGPT and switch to Work.
-2. Open **Plugins > Computer Use** and select **Install plugin**, or **Enable** if shown.
-3. Turn on the Computer Use server and skill toggles, then select **Try now**.
-4. On macOS, grant **Screen Recording** so it can see apps and **Accessibility** so it can click, type and navigate.
+1. Open a ChatGPT chat and choose a thinking effort above **Instant**, or start from Codex.
+2. Open **Settings > Computer use**. Under **Control**, find **Any App**, then select **Install** or turn the switch on. If you see a Computer Use plugin page instead, follow its prompts.
+3. On macOS, grant **Screen Recording** so it can see apps and **Accessibility** so it can click, type and navigate.
 
-Then mention `@Computer` or an app, as in `@Chrome`, in your prompt and name the exact window or flow. The docs suggest GPT-6 Astra, where your model picker has it, for hard tasks that depend on screenshots. OpenAI's cheaper [GPT-6.1 Terra](/blog/gpt-6-1-terra/), released on 26 Oct 2026, is also aimed at computer use.
+Then mention `@Computer` or an app, as in `@Chrome`, in your prompt and name the exact window or flow. The docs suggest GPT-6.3 Astra for difficult tasks that depend on screenshots. OpenAI's cheaper [GPT-6.1 Terra](/blog/gpt-6-1-terra/), released on 26 Oct 2026, is also aimed at computer use.
 
 ## Which plans include Codex computer use?
 
@@ -81,15 +81,15 @@ On macOS, it can work in the background, and **locked use** lets it use apps aft
 
 ## Codex computer use vs Claude Code computer use
 
-Both drive real apps; they differ on platform and plan. Checked 26 Oct 2026 against OpenAI's docs and Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use):
+Both drive real apps; they differ on platform and plan. Checked 25 Dec 2026 against OpenAI's docs and Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use):
 
 | | Codex | Claude Code (CLI) |
 | --- | --- | --- |
 | Where | ChatGPT desktop app, macOS and Windows | Terminal, macOS; the Desktop app adds Windows |
-| Status | Live in supported regions | Research preview |
-| Plans | Plus, Pro, Business, Enterprise, API | Pro or Max, not Team or Enterprise |
-| How to turn on | Install the Computer Use plugin | Enable the `computer-use` MCP server in `/mcp` |
-| Background or headless | Background on macOS, locked use | No: needs an interactive session, not `-p` |
+| Status | Live in supported regions | Live on Pro, Max and Ultra; public beta on Team and Enterprise |
+| Plans | Plus, Pro, Business, Enterprise, API | Pro, Max, Ultra, Team, Enterprise |
+| How to turn on | **Any App** in Settings > Computer use | Enable the `computer-use` MCP server in `/mcp` |
+| Background or headless | Background on macOS, locked use | Background on macOS 15 or later with Claude Code v2.1.340 or later; needs an interactive session, not `-p` |
 
 Anthropic's docs add an order Claude follows: an MCP server first, then Bash, then Claude in Chrome for browser work, and computer use only when none of those fit. For a wider comparison, see [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/). For more computer use tools, including agent-desktop, which works with any agent, see our [agent-desktop alternatives](/blog/agent-desktop-alternatives/).
 

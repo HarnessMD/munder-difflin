@@ -1,7 +1,8 @@
 ---
-title: "Gemini 4 Neon: Price, API and How It Compares (Nov 2026)"
+title: "Gemini 4 Neon: Price, API and How It Compares (Dec 2026)"
 description: "Gemini 4 Neon came out on 18 Nov 2026: $3 input and $15 output per 1M tokens, the gemini-4-neon model code, where to use it and how it compares."
 date: 2026-11-19
+updated: 2026-12-24
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -12,7 +13,7 @@ faq:
   - q: "When was Gemini 4 Neon released?"
     a: "Google announced Gemini 4 Neon on 18 Nov 2026 and began rolling it out that day. The Gemini API changelog for 18 Nov 2026 lists gemini-4-neon as generally available on the paid tier."
   - q: "How much does Gemini 4 Neon cost?"
-    a: "On 19 Nov 2026 Google's Gemini API pricing page listed Neon on the paid tier at $3.00 per million input tokens and $15.00 per million output tokens, thinking tokens included, with context caching at $0.15. Batch and Flex are $1.50 and $7.50. It is not available on the Free tier."
+    a: "On 24 Dec 2026 Google's Gemini API pricing page lists Neon on the paid tier at $3.00 per million input tokens and $15.00 per million output tokens, thinking tokens included, with context caching at $0.15. Batch and Flex are $1.50 and $7.50. It is not available on the Free tier."
   - q: "What is the Gemini 4 Neon model code?"
     a: "The model code is gemini-4-neon. Google's model page, read on 19 Nov 2026, lists it as stable, with a context window of 1,048,576 tokens and 65,536 output tokens by default, or up to 1,048,576 with long decode."
   - q: "Is Gemini 4 Neon better than Gemini 4 Carbon?"
@@ -21,7 +22,7 @@ faq:
     a: "Not in the Gemini API. On 19 Nov 2026 Google's pricing page says Neon \"is not available on the Free tier\". Google's launch post of 18 Nov 2026 lists Google AI Pro and Ultra subscribers for the Gemini app, Google AI Studio and Google Antigravity."
 ---
 
-Gemini 4 Neon is Google's new Gemini 4 model for coding, office work and science, released on 18 Nov 2026 in its [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/). On 19 Nov 2026 Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing) listed $3.00 input and $15.00 output per 1M tokens on the paid tier, with no free tier.
+Gemini 4 Neon is Google's Gemini 4 model for coding, office work and science, [released](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) on 18 Nov 2026. Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing) lists $3.00 input and $15.00 output per 1M tokens on the paid tier, with no free tier. It is also Google's faster choice for Gemini API users leaving Gemini 4 Argon. Checked 24 Dec 2026.
 
 New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Gemini CLI, Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
 
@@ -60,17 +61,17 @@ Gemini 4 Neon costs $3.00 per 1M input tokens and $15.00 per 1M output tokens on
 
 The page says Neon "is not available on the Free tier", and caching is "Implicit caching only". The launch post calls the cached price "a 95% discount" (18 Nov 2026). The page states no end date for Neon's prices.
 
-The order changes on 1 Dec 2026. The same page lists Carbon and Argon at $2.00 input and $10.00 output through 30 Nov 2026, less than Neon. From 1 Dec 2026 they cost $4.00 and $20.00, more than Neon's undated $3.00 and $15.00. On 19 Nov 2026 Hydrogen costs $1.50 and $7.50 with no end date, and keeps a free tier.
+The order changed on 1 Dec 2026. Until then the page listed Carbon and Argon at $2.00 input and $10.00 output, less than Neon. Carbon now costs $4.00 and $20.00, more than Neon. Argon is retired from the Gemini API: since 15 Dec 2026 calls to it go to Carbon at Carbon rates, per Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog). Hydrogen costs $1.50 and $7.50 and keeps a free tier (24 Dec 2026).
 
-<figure class="mg" data-scene="thermometer"><img src="/blog/assets/media/gemini-4-neon/thermometer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white thermometer with a blue column stands beside yellow tags reading Hydrogen $1.50, Carbon and Argon $2.00, Neon $3.00 and From 1 Dec 2026 $4.00. A sky card on top reads Input per 1M tokens. The blue column rises and stops at Neon $3.00, then a lilac arrow lifts the Carbon and Argon tag from $2.00 to $4.00. Tap the thermometer to run it again."><figcaption>Paid tier input price per 1M tokens on Google's pricing page, read 19 Nov 2026: Neon $3.00, Hydrogen $1.50, Carbon and Argon $2.00 through 30 Nov 2026 and $4.00 from 1 Dec 2026.</figcaption></figure>
+<figure class="mg" data-scene="thermometer"><img src="/blog/assets/media/gemini-4-neon/thermometer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a thermometer with a blue column stands under a sky card reading Input per 1M tokens. Yellow tags on its left read Hydrogen $1.50, Neon $3.00 and Since 1 Dec 2026 $4.00, and a tag on its right reads Carbon $2.00. The column rises and stops at Neon $3.00, then a lilac arrow lifts the Carbon tag from $2.00 to $4.00. Tap the thermometer to run it again."><figcaption>Paid tier input prices on Google's pricing page, read 24 Dec 2026. Carbon's $2.00 launch price ended on 30 Nov 2026, which put it above Neon at $3.00.</figcaption></figure>
 
-## How does Gemini 4 Neon compare to Argon, Carbon and Hydrogen?
+## How does Gemini 4 Neon compare to Carbon and Hydrogen?
 
 Google places Neon between [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/) and [Gemini 4 Carbon](/blog/gemini-4-carbon/). Its launch post of 18 Nov 2026 says: "While Carbon tackles your hardest, long-horizon projects and Hydrogen handles fast everyday execution, Neon balances depth and efficiency." Google's [developer guide](https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon) says Neon "sits between Gemini 4 Hydrogen and Gemini 4 Carbon for high-frequency complex tasks".
 
 <figure class="mg" data-scene="tuningfork"><img src="/blog/assets/media/gemini-4-neon/tuningfork.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three tuning forks stand in a row from small to large: a mint fork labelled Hydrogen, a lilac fork labelled Neon and a blue fork labelled Carbon. The Neon fork hums with sky rings and a yellow card above it reads Balances depth and efficiency. Tap a fork to make it hum."><figcaption>Google places Neon between Hydrogen and Carbon, saying it "balances depth and efficiency", in its launch post of 18 Nov 2026.</figcaption></figure>
 
-[Gemini 4 Argon](/blog/gemini-4-argon/) is not in that line. The pricing page calls Argon "Our efficient Gemini 4 frontier reasoning model". In its Frontier Safety Assessment, the model card says Neon "showed an increase in general capability under our MCC assessment compared with Gemini 4 Argon". The increase "falls below our MCC threshold" (Material Capability Change), so Google carries forward Argon's capability evaluation results.
+Neither quote names [Gemini 4 Argon](/blog/gemini-4-argon/), which is now retired from the Gemini API but [still listed on Google Cloud](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon) (24 Dec 2026). Google's changelog tells Argon's API users to move to Carbon, "or use `gemini-4-neon` for faster responses". Neon's model card says it "showed an increase in general capability under our MCC assessment compared with Gemini 4 Argon", one that "falls below our MCC threshold" (Material Capability Change).
 
 Google's own figures for Neon, from the launch post of 18 Nov 2026:
 
@@ -81,7 +82,7 @@ Google's own figures for Neon, from the launch post of 18 Nov 2026:
 
 Against Hydrogen, Google's own figures on HLE-Diamond, which both model cards take from the Artificial Analysis leaderboard: Neon 71.3% (card of 18 Nov 2026), Hydrogen 58.8% ([card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) of 12 Nov 2026).
 
-Our view: these are Google's launch day numbers, and the price gap with Carbon flips on 1 Dec 2026. Test both on your own jobs before you budget.
+Our view: these are Google's launch day numbers, and Neon has been cheaper than Carbon since 1 Dec 2026. Test both on your own jobs before you budget.
 
 Neon writes text. For voice, Google announced [Gemini 4 Live](/blog/gemini-4-live/) on 2 Dec 2026, a real time voice model, with Gemini 4 Live Translate for live speech translation.
 

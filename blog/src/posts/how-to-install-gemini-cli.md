@@ -1,8 +1,8 @@
 ---
 title: "How to Install Gemini CLI, and Can It Use Gemini 4 Yet?"
-description: "Install Gemini CLI 0.62.0 with one npm command, see which sign ins still work after 18 Jun 2026, and why Gemini 4 Argon isn't in it yet."
+description: "Install Gemini CLI with one npm command, see which sign ins still work after 18 Jun 2026, and why Google sends Gemini 4 users to Antigravity CLI."
 date: 2026-09-15
-updated: 2026-10-02
+updated: 2026-12-24
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -11,20 +11,20 @@ secondaryKeywords: ["gemini cli install", "how to install gemini cli on windows"
 tags: ["Guides", "Getting Started", "CLI Agents", "Engines", "Open Source"]
 faq:
   - q: "Does Gemini CLI still work in 2026?"
-    a: "Yes, for some accounts. Google's announcement of 19 May 2026 said Gemini CLI would stop serving free, Google AI Pro and Ultra users on 18 Jun 2026, while paid API keys and Gemini Code Assist Standard or Enterprise licences keep working. The project is still shipping: stable release 0.62.0 came out on 29 Sep 2026 and nightly builds land almost every day."
+    a: "Yes, for some accounts. Google's announcement of 19 May 2026 said Gemini CLI would stop serving free, Google AI Pro and Ultra users on 18 Jun 2026, while paid API keys and Gemini Code Assist Standard or Enterprise licences keep working. The project is still shipping: npm lists version 0.74.1 as the latest on 24 Dec 2026."
   - q: "Can I use Gemini 4 Argon in Gemini CLI?"
-    a: "Not as of 2 Oct 2026. Google announced Gemini 4 Argon on 30 Sep 2026 but is rolling it out first to approved cyber defenders, with paid API customers and AI Ultra subscribers next and no date given. There is no public model ID yet, and Gemini CLI's source has no Gemini 4 entry. When an ID ships, a paid API key is the likeliest route, since Ultra sign ins no longer work in Gemini CLI."
+    a: "No, not by Google's own advice. Argon is retired from the Gemini API: since 15 Dec 2026 calls to gemini-4-argon from existing projects go to Gemini 4 Carbon, and new projects can't call it. Gemini CLI's README, read 24 Dec 2026, says the tool is not tuned for the Gemini 4 series and sends Gemini 4 users to Antigravity CLI."
   - q: "Is Gemini CLI free?"
     a: "The software is open source under Apache 2.0, but free use of Google's models through it largely ended on 18 Jun 2026. Google's quota page still lists an unpaid API key tier of 250 requests a day on Flash models, yet the transition announcement only promises paid keys. If your work depends on it, plan on a paid key or a work licence."
   - q: "What Node version does Gemini CLI need?"
-    a: "Node 20 or newer. Google's installation page lists Node 20.0.0, and the npm package's engines field read >=20 when we checked on 2 Oct 2026. The Homebrew formula and the MacPorts port both pull in Node for you."
+    a: "Node 20 or newer. Google's installation page lists Node 20.0.0, and the npm package's engines field read >=20 when we checked on 2 Oct 2026. The MacPorts port pulls in Node for you."
   - q: "What is the difference between Gemini CLI and Antigravity CLI?"
     a: "Gemini CLI is the open source agent you install from npm as @google/gemini-cli and start with gemini. Antigravity CLI is the newer Google tool, started with agy, that Google moved unpaid and Google One users to on 18 Jun 2026. Homebrew now points gemini-cli users at an antigravity-cli cask, but the two are separate products."
 ---
 
-To install Gemini CLI, get Node 20 or newer, run `npm install -g @google/gemini-cli`, then type `gemini` in a project folder and sign in. Since 18 Jun 2026 Google no longer serves free, AI Pro or Ultra accounts in it, so you need a paid API key, Vertex AI or a work licence. Gemini 4 isn't in it yet.
+To install Gemini CLI, get Node 20 or newer, run `npm install -g @google/gemini-cli`, then type `gemini` in a project folder and sign in. Since 18 Jun 2026 Google no longer serves free, AI Pro or Ultra accounts in it, so you need a paid API key, Vertex AI or a work licence. Gemini 4 isn't on its model list.
 
-This is Google's open source terminal agent, published on npm as `@google/gemini-cli` under Apache 2.0. It is not Antigravity CLI (`agy`), the tool Google moved individual users to, and it is not the Gemini app. The latest stable release is 0.62.0, published on 29 Sep 2026.
+This is Google's open source terminal agent, published on npm as `@google/gemini-cli` under Apache 2.0. It is not Antigravity CLI (`agy`), the tool Google moved individual users to, and it is not the Gemini app. The latest version on npm is 0.74.1, read 24 Dec 2026.
 
 You can install it and keep it current by hand, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs Gemini CLI agents next to Claude Code, Codex and other CLIs in one office. Gemini CLI is a built-in engine. Start a Gemini agent on a machine without `gemini` and the app runs `npm install -g @google/gemini-cli` in that agent's terminal, tries to install Node first if npm is missing or its Node is older than 20, then relaunches the agent. The app's hook bridge goes into a per agent settings file, so your own `~/.gemini/settings.json` is left alone. It can't restore access Google has stopped serving, though. The [Munder Difflin install guide](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
 
@@ -32,15 +32,13 @@ You can install it and keep it current by hand, or use [Munder Difflin](https://
 
 Organisations on a Gemini Code Assist Standard or Enterprise licence can, and so can anyone paying for API access, including Vertex AI, which Google now calls [Gemini Enterprise Agent Platform](https://cloud.google.com/products/gemini-enterprise-agent-platform). [Google's announcement of 19 May 2026](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) said that on 18 Jun 2026 Gemini CLI would "stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge", and that it "will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys". The docs now carry a banner saying it "was replaced by Antigravity CLI on June 18th, 2026" for unpaid and Google One users.
 
-The [quota page](https://geminicli.com/docs/resources/quota-and-pricing/) and the README still advertise 1,000 free requests a day for a personal sign in. That is history. The page also lists an unpaid API key tier on Flash, but the announcement only names paid keys, so don't build on it. Individuals on AI Pro or Ultra are pointed to Antigravity CLI, and [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/) covers that tool. If you are leaving Gemini CLI altogether, our [Gemini CLI alternatives](/blog/gemini-cli-alternatives/) page sorts six options by why you would go.
+On 2 Oct 2026 the [quota page](https://geminicli.com/docs/resources/quota-and-pricing/) still advertised 1,000 free requests a day for a personal sign in. That is history. The page also listed an unpaid API key tier on Flash, but the announcement only names paid keys, so don't build on it. Individuals on AI Pro or Ultra are pointed to Antigravity CLI, and [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/) covers that tool. If you are leaving Gemini CLI altogether, our [Gemini CLI alternatives](/blog/gemini-cli-alternatives/) page sorts six options by why you would go.
 
 ## Can Gemini CLI use Gemini 4?
 
-No, not as of 2 Oct 2026. Google [announced Gemini 4 Argon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/) on 30 Sep 2026 and is rolling it out first to "a set of trusted cyber defenders" through its Fairwind Program, then to paid API customers and Google AI Ultra subscribers, with no date. There is no public model ID. The [Gemini API models page](https://ai.google.dev/gemini-api/docs/models), updated 1 Oct 2026, tops out at `gemini-3.8-flash`, and Gemini CLI's main branch had no Gemini 4 entry on 2 Oct. Its `/model` dialog offers Auto and Manual.
+No, not by Google's own advice. The [README](https://github.com/google-gemini/gemini-cli), read 24 Dec 2026, says the tool is "Not tuned for the Gemini 4 series" and sends Gemini 4 users to Antigravity CLI. The [model list file](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/config/models.ts) has no Gemini 4 entry that day. [Gemini 4 Argon](/blog/gemini-4-argon/), the first of the series, is retired from the Gemini API: since 15 Dec 2026 calls to it go to [Gemini 4 Carbon](/blog/gemini-4-carbon/), per Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog). Google Cloud [still lists Argon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon), with a retirement date of 13 October 2027 or later (24 Dec 2026).
 
-When an ID ships, you pick it with `gemini --model <id>`, the `GEMINI_MODEL` variable, `model.name` in `settings.json`, or Manual under `/model`. The likely path is a paid API key: Ultra is on Google's list, but Ultra sign ins no longer work in Gemini CLI. Don't guess the string: until a September fix ([issue #28859](https://github.com/google-gemini/gemini-cli/issues/28859)), any `gemini-X.Y-flash` ID, real or made up, was quietly served by `gemini-3.5-flash`. Run `gemini -m <id> -p "say ok" --output-format json` and read `stats.models` to see which model actually replied.
-
-Update, 13 Oct 2026: Gemini 4 Argon is now on general release with the model ID `gemini-4-argon`. Our [Gemini 4 Argon page](/blog/gemini-4-argon/) has the price and the access rules. Gemini CLI's model list file still had no Gemini 4 entry on 13 Oct 2026.
+To set another model, use `gemini --model <id>`, the `GEMINI_MODEL` variable, `model.name` in `settings.json`, or Manual under `/model`. Don't guess the string: until a September fix ([issue #28859](https://github.com/google-gemini/gemini-cli/issues/28859)), any `gemini-X.Y-flash` ID, real or made up, was quietly served by `gemini-3.5-flash`. Run `gemini -m <id> -p "say ok" --output-format json` and read `stats.models` to see which model actually replied.
 
 ## How do I install Gemini CLI with npm?
 
@@ -68,9 +66,9 @@ The same page lists MacPorts (`sudo port install gemini-cli`), a conda environme
 
 {% img "note-1" %}
 
-## Why is brew install gemini-cli stuck on an old version?
+## What happened to brew install gemini-cli?
 
-Homebrew deprecated its `gemini-cli` formula on 18 Jun 2026 as not supported upstream, and it is still at 0.46.0. Google's installation page still lists `brew install gemini-cli`, but that page was last updated on 14 May 2026. Here is the Mac this post was written on, checked again on 2 Oct 2026:
+Homebrew disabled its `gemini-cli` formula on 18 Dec 2026 as not supported upstream, after deprecating it on 18 Jun. Its [record](https://formulae.brew.sh/formula/gemini-cli), read 24 Dec 2026, names the `antigravity-cli` cask as the replacement, though Gemini CLI's own README still lists `brew install gemini-cli` that day. An old Homebrew copy can linger. Here is the Mac this post was written on, on 2 Oct 2026:
 
 ```text
 $ which -a gemini
@@ -86,7 +84,7 @@ Replacement:
   brew install --cask antigravity-cli
 ```
 
-That leaves this machine sixteen minor versions behind npm. That replacement cask is a different product. To stay on Gemini CLI, run `brew uninstall gemini-cli` and use the npm command above.
+That left the machine sixteen minor versions behind npm that day. The replacement cask is a different product. To stay on Gemini CLI, run `brew uninstall gemini-cli` and use the npm command above.
 
 ## How do I install Gemini CLI on Windows?
 

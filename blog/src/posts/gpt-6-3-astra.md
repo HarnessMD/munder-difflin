@@ -85,6 +85,8 @@ Pick it in ChatGPT or Codex on a Plus, Pro, Business, Edu or Enterprise plan, or
 
 Our view: keep max effort for most work and save persistent mode for jobs with a clear finish line, such as a failing test suite. The 3x cost Artificial Analysis reports adds up fast.
 
+On 21 Dec 2026 OpenAI also showed GPT-Ada, an invite only model in its new Voyager program that scored above Astra on a chip design test in OpenAI's own figures. See [What is GPT-Ada?](/blog/what-is-gpt-ada/), [GPT-Ada vs GPT-6.3 Astra](/blog/gpt-ada-vs-gpt-6-3-astra/), [What is OpenAI Voyager?](/blog/what-is-openai-voyager/) and [how to get GPT-Ada access](/blog/how-to-get-gpt-ada-access/).
+
 For the model this one replaces, see [GPT-6.2 Astra and Sol: Price, Specs and How to Use Them in Codex (Nov 2026)](/blog/gpt-6-2-astra-and-sol/). For plan limits, see [Codex Pricing: Every Plan, Usage Limit and API Rate (Oct 2026)](/blog/codex-pricing/). Codex is also one of the engines you can run in Munder Difflin; [download it here](https://harnessmd.com/download?src=gpt-6-3-astra&cta=end).
 
 ## Sources

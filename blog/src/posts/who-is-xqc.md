@@ -70,7 +70,7 @@ Rage prompting is the nickname for his style. Instead of writing careful prompts
 
 Decrypt reported 23 sub agents working on a single car at one point, and about 53 agents running at once, which strained his computer until he paused everything. On 14 December, Codex lead Thibault Sottiaux showed him how to let Codex call up to 128 agents, then added: "This will destroy your usage."
 
-If you want to copy the useful parts and skip the chaos, read [how to build like xQc](/blog/how-to-vibe-code-like-xqc/).
+To copy the useful parts, read [how to build like xQc](/blog/how-to-vibe-code-like-xqc/) or [every way to mega swarm](/blog/how-to-mega-swarm-like-xqc/).
 
 ## Why did xQc get popular again in December 2026?
 

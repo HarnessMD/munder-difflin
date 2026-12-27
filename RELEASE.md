@@ -1,5 +1,5 @@
 <!-- RELEASE RUNNER: releases are source only from 0.6.0. Pushing a v* tag creates the GitHub Release from this file with no files attached; GitHub adds the source archive. Nothing is built, signed or notarized. This comment is not rendered in the published notes. -->
-# Munder Difflin v0.6.0
+# Munder Difflin v0.6.1
 
 **A local hive of Claude Code, Antigravity, Codex, Gemini, Cursor, Grok & Copilot agents that run themselves.**
 Messaging, routing, and remembering, coordinated by your clone, Michael, who you talk to. Local-first and open source.
@@ -8,7 +8,40 @@ Messaging, routing, and remembering, coordinated by your clone, Michael, who you
 
 ---
 
-## What's new in 0.6.0
+## What's new in 0.6.1
+
+**A community release.** 33 pull requests from 15 contributors, each merged at the commit we
+reviewed, with our patches on top and a test suite that is green again and runs on every push
+and pull request.
+
+- **Windows.** Submit works on consoles that drop the newer key codes: a plain Return on
+  Windows 10, a retry with a plain Return on other consoles, remembered per agent. The sign in
+  check runs through a shell, Grok's hook command runs under PowerShell, and Task Manager shows
+  the app's own name.
+- **The hive.** The orchestrator can archive a worker that has no session, and the archive never
+  follows a link or writes over a file. Reading a hook's input has a time limit, circuit breaker
+  notices go one way, approval and confirmation prompts are recognised again, a temp is never
+  restored at launch, archived agents' outboxes are skipped on ordinary ticks, the task ledger is
+  not written when tasks.json cannot be read, and a temp whose first task fails is cleaned up.
+- **Agents.** The orchestrator card keeps its role after a restart, a manual /compact ends the
+  turn, Antigravity agents no longer hold every send when their tab was never opened, Codex
+  prompts in double angle brackets are recognised, and Copilot gets the hive paths for projects
+  outside the office.
+- **Usage.** Qwen Code tokens are counted from its own usage file, and the limits chip asks the
+  engines every 15 minutes, quietly, with one meter per model group.
+- **Smaller things.** Local images and links in Markdown open, the dispatch box grows with what
+  you type, git log hashes read the same everywhere, and your own Claude Code status line runs
+  beside the hive gauge.
+- **Tests and security notes.** The whole suite runs on every push and pull request, and
+  SECURITY.md says which protection applies to each network listener.
+
+### Thanks
+
+Thank you to [@AhmedYousriSobhi](https://github.com/AhmedYousriSobhi), [@Dannym-Packetloss](https://github.com/Dannym-Packetloss), [@DeryFerd](https://github.com/DeryFerd), [@donpaco13](https://github.com/donpaco13), [@Elyar-Rose](https://github.com/Elyar-Rose), [@gpinkham](https://github.com/gpinkham), [@Ha1baraA11](https://github.com/Ha1baraA11), [@HaningZS](https://github.com/HaningZS), [@HsienW](https://github.com/HsienW), [@Raj-Vaghela](https://github.com/Raj-Vaghela), [@rajpreetcodes](https://github.com/rajpreetcodes), [@RaphaelRaja](https://github.com/RaphaelRaja), [@snehithareddy28](https://github.com/snehithareddy28), [@TTAWDTT](https://github.com/TTAWDTT) and [@ugurcany](https://github.com/ugurcany) for the pull requests in this release, to
+[@SuchitraSwain](https://github.com/SuchitraSwain) for the repair from #999 that came in with #997,
+and to everyone who reviewed a pull request or filed the bug that led to one.
+
+## Still new in 0.6.0
 
 **The engine catches up.** The agents' engine gets a year's worth of work: agents that sleep and
 wake, keys that reach a running agent, MCP servers chosen per agent, a token cap per agent, and
@@ -42,27 +75,28 @@ anything.
 
 <!-- drop -->
 <div class="drop">
-  <p class="eyebrow">Munder Difflin 0.6.0</p>
-  <h1>The engine catches up.</h1>
-  <p class="lede">Agents that sleep and wake, keys that reach a running agent, MCP servers per
-  agent and a token cap per agent. Releases are source only from now on.</p>
+  <p class="eyebrow">Munder Difflin 0.6.1</p>
+  <h1>33 fixes from the community.</h1>
+  <p class="lede">Pull requests from 15 contributors, with our patches on top and a test suite
+  that runs on every pull request.</p>
   <ul class="features">
     <li>
-      <h2>Agents sleep</h2>
-      <p>An idle agent sleeps after the time you set in Settings. Wake it from its terminal.</p>
+      <h2>Windows</h2>
+      <p>Submit works on consoles that drop the newer key codes, and the sign in check runs
+      through a shell.</p>
     </li>
     <li>
-      <h2>Keys reach running agents</h2>
-      <p>A key saved in Settings is ready for an agent at once, with no restart.</p>
+      <h2>The hive</h2>
+      <p>Sessionless workers can be archived, hook reads have a time limit, and a temp is never
+      restored at launch.</p>
     </li>
     <li>
-      <h2>Integrations</h2>
-      <p>Slack in every mode, inbound webhooks, the tunnel and a broker every agent can use.</p>
+      <h2>Usage</h2>
+      <p>Qwen Code tokens are counted, and the limits chip shows one meter per model group.</p>
     </li>
     <li>
-      <h2>Build it yourself</h2>
-      <p>Releases now carry the source code and no installers. The app tells you when a new
-      version is out and links to its notes.</p>
+      <h2>Thank you</h2>
+      <p>Fifteen people wrote the pull requests in this release. Their names are in the notes.</p>
     </li>
   </ul>
 </div>

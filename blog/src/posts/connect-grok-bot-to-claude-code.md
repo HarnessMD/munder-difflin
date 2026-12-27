@@ -19,6 +19,8 @@ faq:
 
 To connect Grok Bot to Claude Code, add `https://mcp.harnessmd.com/mcp` as a remote connector in Grok Bot. Sign in, allow work and name a [Munder Difflin](https://harnessmd.com/download?src=connect-grok-bot-to-claude-code&cta=intro) agent that runs Claude Code on your computer. The agent gets a task on your board and sends the result back to chat.
 
+Update 22 Dec 2026: Grok Bot can share one office with other apps. See [Grok Bot with Meta Muse](/blog/connect-grok-bot-with-meta-muse/) and [Claude Duet, Grok Bot and Meta Muse together](/blog/connect-claude-duet-grok-bot-and-meta-muse/).
+
 The app is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Connecting Grok Bot needs a Pro licence, on trial or paid. The free monthly allowance excludes this connection.
 
 ## How do I set up the Claude Code agent?

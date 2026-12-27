@@ -74,7 +74,7 @@ Klap is a hosted tool that turns long videos into shorts and posts them. Its [ho
 
 ## 5. Descript: edit the video by editing text
 
-Descript is a full editor that also makes clips. Its [pricing page](https://www.descript.com/pricing), read 28 Nov 2026, says Underlord "picks your most viral-worthy moments & makes clips that pop". Free was $0 with 1 hour of media a month on 28 Nov 2026. In US prices, Hobbyist was $16 per person a month billed yearly, or $24 billed monthly, on 28 Nov 2026. We think it suits people who edit full episodes too.
+Descript is a full editor that also makes clips. Its [pricing page](https://www.descript.com/pricing), read 28 Nov 2026, says Underlord "picks your most viral-worthy moments & makes clips that pop". Free was $0 with 1 hour of media a month on 28 Nov 2026. In US prices, Hobbyist was $16 per person a month billed yearly, or $24 billed monthly, on 28 Nov 2026. It suits people who edit full episodes too. From a Claude chat: [can Claude edit videos](/blog/can-claude-edit-videos/).
 
 ## 6. Riverside Magic Clips: if you record there anyway
 

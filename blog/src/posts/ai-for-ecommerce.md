@@ -134,7 +134,7 @@ Add the new rows to `products.csv` and let a schedule pick them up.
 4. **Message**: `In candle-shop, write pages for new rows in products.csv, then have Claims Checker update check.md.`
 5. Turn the switch on and press **Save**.
 
-Each run lands in **Inbox**. More in [Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/). The solopreneurs kit starts at [AI for small business: turn a client email into a quote](/blog/ai-for-small-business/).
+Each run lands in **Inbox**. More in [Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/). The solopreneurs kit starts at [AI for small business: turn a client email into a quote](/blog/ai-for-small-business/). If you also make what you sell, [Claude 3D Builds](/blog/claude-3d-builds/) covers designing a part to print and what to check first.
 
 ## Where do you start?
 
