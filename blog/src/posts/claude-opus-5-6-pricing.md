@@ -112,7 +112,7 @@ Tokens and behaviour can both change. The pricing page, read 22 Dec 2026, says m
 
 ## Not every job needs the API
 
-[Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-pricing&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+[Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-pricing&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

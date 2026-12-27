@@ -108,7 +108,7 @@ Ask for a written answer on training first, because Kimi's own pages differ. Rea
 
 If your prompts are short, price Haiku 5.5 first. If they're long, price DeepSeek V4.1 Flash too, try K3.2 Flash through OpenRouter or ask [Kimi's sales team](https://www.kimi.ai/contact-sales) for access, and run your own prompts before you move. If you need a host other than Moonshot, or the weights, wait. Our [DeepSeek V4.1 Flash page](/blog/deepseek-v4-1-flash-1214/) covers the closest rival on price. More model pages are in the [Concepts hub](/blog/topics/concepts/).
 
-If agents do your own work, [Munder Difflin](https://harnessmd.com/download?src=kimi-k3-2-flash&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team on your own computer, on subscriptions you already pay for.
+If agents do your own work, [Munder Difflin](https://harnessmd.com/download?src=kimi-k3-2-flash&cta=end) runs engines such as Claude Code and Codex as a team on your own computer, on subscriptions you already pay for.
 
 ## Sources
 

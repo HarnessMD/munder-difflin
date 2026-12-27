@@ -99,7 +99,7 @@ You can use it on any paid Claude plan. On eligible Pro, Max, Ultra, Team and se
 
 ## Running knowledge work with a team of agents
 
-One model answering one prompt is only part of the job. Long work often needs a researcher, a writer and a checker working side by side. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-for-knowledge-work&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+One model answering one prompt is only part of the job. Long work often needs a researcher, a writer and a checker working side by side. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-for-knowledge-work&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

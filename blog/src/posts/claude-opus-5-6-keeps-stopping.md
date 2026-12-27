@@ -112,7 +112,7 @@ They won't help when Claude declines because of what you asked for. If an honest
 
 ## If you hand work to several agents
 
-One stopped chat is easy to spot. Five are not. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-keeps-stopping&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. See also our [guides](/blog/topics/guides/) and [Opus 5.6 for knowledge work](/blog/claude-opus-5-6-for-knowledge-work/).
+One stopped chat is easy to spot. Five are not. [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-keeps-stopping&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. See also our [guides](/blog/topics/guides/) and [Opus 5.6 for knowledge work](/blog/claude-opus-5-6-for-knowledge-work/).
 
 ## Sources
 

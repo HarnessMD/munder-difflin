@@ -86,7 +86,7 @@ The first two should be 0, unless your change was meant to alter rows or amounts
 
 <figure class="mg" data-scene="compare"><img src="/blog/assets/media/claude-changing-your-data/compare.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two sheets stand side by side, original with a blue padlock and edited without one. A bar counts down the rows and stops at 120 rows for the original and 117 rows for the edited sheet. The edited sheet slides over the original, three rows without a match light up yellow, and they move to the side under the words ask why. Tapping the scene plays it again."><figcaption>Count first, then lay one file over the other. The row counts are an example.</figcaption></figure>
 
-If you use Claude inside Excel, leave it on "Ask before edits". [Anthropic's tutorial](https://academy.claude.com/tutorials/how-to-use-claude-in-excel-for-accounting-revenue-model-validation) says that mode is the default and that Claude waits for your approval before making edits.
+If you use Claude inside Excel, leave it on "Ask before edits". [Anthropic's tutorial](https://academy.claude.com/tutorials/how-to-use-claude-in-excel-for-accounting-revenue-model-validation) says that mode is the default and that Claude waits for your approval before making edits. Our guide to [Claude for Excel or Copilot](/blog/claude-for-excel/) compares how each one handles your edits.
 
 ## What do you do when you find a change?
 

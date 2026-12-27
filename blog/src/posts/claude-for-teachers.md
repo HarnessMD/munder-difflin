@@ -103,7 +103,7 @@ This offer doesn't cover you. Anthropic's announcement, help page and setup guid
 
 ## When one agent isn't enough
 
-[Munder Difflin](https://harnessmd.com/download?src=claude-for-teachers&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. One can draft while another checks. More how to pages are under [guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=claude-for-teachers&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. One can draft while another checks. More how to pages are under [guides](/blog/topics/guides/).
 
 ## Sources
 

@@ -132,7 +132,7 @@ Send a schema that nothing can satisfy. Anthropic's troubleshooting page gives o
 
 ## If a team of agents reads the JSON
 
-One bad reply can feed the next agent. [Munder Difflin](https://harnessmd.com/download?src=claude-structured-outputs-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. For the wider habit, read [building reliable AI agents](/blog/building-reliable-ai-agents/) or our [guides](/blog/topics/guides/).
+One bad reply can feed the next agent. [Munder Difflin](https://harnessmd.com/download?src=claude-structured-outputs-5-6&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. For the wider habit, read [building reliable AI agents](/blog/building-reliable-ai-agents/) or our [guides](/blog/topics/guides/).
 
 ## Sources
 

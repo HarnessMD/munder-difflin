@@ -101,7 +101,7 @@ If you continue and tell the model it was stopped, it may call the refusal a mis
 
 ## Prompting a team of agents
 
-Most of these fixes are about agents. [Munder Difflin](https://harnessmd.com/download?src=prompting-claude-opus-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. Claude Code builds its own prompts, so these lines matter when you write your own app on the API. Moving code from an older model? See our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/).
+Most of these fixes are about agents. [Munder Difflin](https://harnessmd.com/download?src=prompting-claude-opus-5-6&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. Claude Code builds its own prompts, so these lines matter when you write your own app on the API. Moving code from an older model? See our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/).
 
 ## Sources
 

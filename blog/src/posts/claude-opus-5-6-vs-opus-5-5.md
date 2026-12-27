@@ -96,7 +96,7 @@ The step by step list is on our [migration guide](/blog/claude-opus-5-6-migratio
 
 <figure class="mg" data-scene="checklist"><img src="/blog/assets/media/claude-opus-5-6-vs-opus-5-5/checklist.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A clipboard with three lines. A green tick draws itself beside each line in turn: data retention, 30 days; earlier turns unchanged; move traffic gradually. A tag at the top reads Opus 5.5 to Opus 5.6. Tapping replays it."><figcaption>Three checks before moving from Opus 5.5, from Anthropic's migration guide, read 22 Dec 2026.</figcaption></figure>
 
-If you run more than one agent, [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-vs-opus-5-5&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+If you run more than one agent, [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-vs-opus-5-5&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

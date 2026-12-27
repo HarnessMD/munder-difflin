@@ -78,7 +78,7 @@ Skip it when one clear prompt does the job, or when a wrong answer costs money a
 There are four ways:
 
 1. **Claude Code.** Copy the file into `~/.claude/agents/`. The README says no conversion is needed. New to this? See [what Claude Code agents are](/blog/what-are-claude-code-agents/).
-2. **[Munder Difflin](https://harnessmd.com/download?src=agency-agents&cta=end).** It runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. Use the files as reading when you write your own roles.
+2. **[Munder Difflin](https://harnessmd.com/download?src=agency-agents&cta=end).** It runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. Use the files as reading when you write your own roles.
 3. **The Agency Agents app.** [Its page](https://agencyagents.app/), read 24 Dec 2026, says it is free of accounts and telemetry, works on macOS 13 or newer, Windows and Linux, and lets you read a role before installing it into any of eight tools. It doesn't run the agents.
 4. **Any chat.** The README offers the files as reference too, so paste in the parts you want.
 

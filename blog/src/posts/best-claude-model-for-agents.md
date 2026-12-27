@@ -92,7 +92,7 @@ Our view: one strong model where judgment matters, cheaper models where the work
 
 ## Where Munder Difflin fits
 
-[Munder Difflin](https://harnessmd.com/download?src=best-claude-model-for-agents&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+[Munder Difflin](https://harnessmd.com/download?src=best-claude-model-for-agents&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

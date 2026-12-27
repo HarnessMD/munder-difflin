@@ -88,7 +88,7 @@ Where Opus 5.6 pulls ahead, and by how much, is on our [Sonnet 5.6 vs Opus 5.6](
 
 ## Free plans and agents
 
-[Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6-free-plan&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+[Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6-free-plan&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

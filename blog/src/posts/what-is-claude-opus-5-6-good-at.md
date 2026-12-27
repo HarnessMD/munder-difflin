@@ -95,7 +95,7 @@ Opus 5.6 costs $4 per million input tokens and $20 per million output tokens on 
 
 Pick something else when the job is either harder or simpler. Anthropic's models page says to use [Fable 5.2](/blog/claude-fable-5-2/) "when your evals on Claude Opus 5.6 at higher effort still fall short". For everyday work that does not need Opus 5.6's level of intelligence, Anthropic's launch post points to Sonnet 5.6, which costs $2 input and $10 output per million tokens as of 22 Dec 2026, half of Opus. And it is not top of every chart: Gemini 4 Neon scores 71.0% on AutomationBench 1.5 in Anthropic's own table. [Best Claude model for agents](/blog/best-claude-model-for-agents/) sorts the whole lineup by job.
 
-You also do not have to pick one model for everything. In [Munder Difflin](https://harnessmd.com/download?src=what-is-claude-opus-5-6-good-at&cta=end), each agent in your office runs its own engine, such as Claude Code, Codex or Gemini CLI, on subscriptions you already pay for, so one agent can do the careful reading while another does the quick sorting.
+You also do not have to pick one model for everything. In [Munder Difflin](https://harnessmd.com/download?src=what-is-claude-opus-5-6-good-at&cta=end), each agent in your office runs its own engine, such as Claude Code or Codex, on subscriptions you already pay for, so one agent can do the careful reading while another does the quick sorting.
 
 ## Sources
 

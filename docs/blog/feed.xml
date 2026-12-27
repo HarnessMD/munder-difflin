@@ -16,6 +16,22 @@
     <summary>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</summary>
   </entry>
   <entry>
+    <title>Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?</title>
+    <link href="https://munderdiffl.in/blog/claude-for-excel/" />
+    <id>https://munderdiffl.in/blog/claude-for-excel/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude for Excel, Word and PowerPoint: what the add in changes, what it costs, what data is kept, and when Microsoft Copilot is the better route.</summary>
+  </entry>
+  <entry>
+    <title>Codex Reset: When Your Limits Reset and How to Check</title>
+    <link href="https://munderdiffl.in/blog/codex-reset/" />
+    <id>https://munderdiffl.in/blog/codex-reset/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Codex reset rules, checked 27 Dec 2026: which limit comes back when on Go, Plus, Pro and Business, where to see the time, and when to spend a banked reset.</summary>
+  </entry>
+  <entry>
     <title>How to Connect Meta Muse to Your Munder Difflin Office Over MCP</title>
     <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/" />
     <id>https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/</id>
@@ -24,12 +40,28 @@
     <summary>Connect Munder Difflin to Meta Muse with a private custom connector: the address, what you need first, the steps, the 20 tools and how approvals work.</summary>
   </entry>
   <entry>
+    <title>Does Claude Watermark Text? What It Marks and Who Can Check</title>
+    <link href="https://munderdiffl.in/blog/does-claude-watermark-text/" />
+    <id>https://munderdiffl.in/blog/does-claude-watermark-text/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Does Claude watermark text? Yes, in the word choice, with no name attached. Which models, who can use the detector, and one line to tell a client.</summary>
+  </entry>
+  <entry>
     <title>Meta&#39;s Real AI Strategy: Personal Superintelligence, Not Another Chatbot</title>
     <link href="https://munderdiffl.in/blog/meta-ai-strategy/" />
     <id>https://munderdiffl.in/blog/meta-ai-strategy/</id>
     <published>2026-12-27T00:00:00.000Z</published>
     <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Meta&#39;s AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.</summary>
+  </entry>
+  <entry>
+    <title>What Happened to Gemini Gems? Where Yours Went and What to Do Now</title>
+    <link href="https://munderdiffl.in/blog/what-happened-to-gemini-gems/" />
+    <id>https://munderdiffl.in/blog/what-happened-to-gemini-gems/</id>
+    <published>2026-12-27T00:00:00.000Z</published>
+    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Gemini Gems are turning into skills. Where to find yours, what the move left out, a check to paste in today, and the dates for work and school accounts.</summary>
   </entry>
   <entry>
     <title>What Is Meta Muse? An AI Agent With Its Own Computer</title>
@@ -454,37 +486,5 @@
     <published>2026-12-21T00:00:00.000Z</published>
     <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
     <summary>Install Claude Code without a terminal: the Munder Difflin 0.6.4 guide downloads, installs and checks it for you on Mac, Windows and Linux. No admin password.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin 0.6.4: Run Several Offices Side by Side</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-0-6-4/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Story" />
-    <summary>Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</summary>
-  </entry>
-  <entry>
-    <title>Munder Difflin Talk: Ask Your Office Memory by Voice</title>
-    <link href="https://munderdiffl.in/blog/munder-difflin-talk-memory/" />
-    <id>https://munderdiffl.in/blog/munder-difflin-talk-memory/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>In Munder Difflin 0.6.4, Talk answers from your cloud memory, read only, with this computer&#39;s notes behind it. How to ask, and what it says back.</summary>
-  </entry>
-  <entry>
-    <title>How to Run Multiple AI Agent Offices Side by Side</title>
-    <link href="https://munderdiffl.in/blog/run-multiple-ai-agent-offices/" />
-    <id>https://munderdiffl.in/blog/run-multiple-ai-agent-offices/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Run two or more Munder Difflin offices side by side from 0.6.4. Each folder opens in its own window, and closing one leaves the others working.</summary>
-  </entry>
-  <entry>
-    <title>How to Build Like xQc Without Unlimited Tokens</title>
-    <link href="https://munderdiffl.in/blog/vibe-code-like-xqc-on-a-budget/" />
-    <id>https://munderdiffl.in/blog/vibe-code-like-xqc-on-a-budget/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>xQc&#39;s AI game streams ran into thousands of dollars of tokens. Here is how much he has spent, why swarms burn tokens, and how to build the same way for less.</summary>
   </entry>
 </feed>

@@ -5293,7 +5293,7 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/claude-code-projects/hero.png",
-      "alt": "Title card on white. The words Claude Code Projects in large ink type with a Concepts kicker, Checked 11 Oct 2026, and three spools of thread with their threads running side by side",
+      "alt": "Title card on white. The words Claude Code Projects in large ink type with a Concepts kicker, Checked 27 Dec 2026, and three spools of thread with their threads running side by side",
       "prompt": "Still of the hero scene in assets/media/claude-code-projects/motion.js.",
       "status": "ready"
     },
@@ -9258,5 +9258,49 @@
       "prompt": "Title card: the hero scene in assets/media/meta-ai-strategy/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
+  },
+  "codex-reset": {
+    "title": "Codex Reset: When Your Limits Reset and How to Check",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/codex-reset/hero.png",
+      "alt": "Pixel art title picture: When does Codex reset? A twin bell alarm clock as tall as the room stands on a bright office floor. A small robot on a ladder listens at the clock face, three people sit below with closed laptops and mugs, and one person at the edge smiles at the time on their own phone.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-for-excel": {
+    "title": "Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-for-excel/hero.png",
+      "alt": "Pixel art: a spreadsheet as tall as an office block stands on a pavement in morning light. Its cells are windows, and in some of them people work under a lamp. At street level there are two doors: a big round plug waits at a socket on the left side, and a badge reader with a pass on a ribbon hangs beside the right door. A person with a coffee stands between the doors. The title reads Claude for Excel: add in or Copilot?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-happened-to-gemini-gems": {
+    "title": "What Happened to Gemini Gems? Where Yours Went and What to Do Now",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/what-happened-to-gemini-gems/hero.png",
+      "alt": "Pixel art: a tall glass display case labelled Gems stands in a bright office. On the blue cushion inside there are only stone shaped dents. A worker looks at one of them through a very large magnifying glass. Behind their back a cabinet labelled Skills has a drawer open, with five cards standing in it, each with a glowing coloured stone. The title reads Where did my Gems go?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "does-claude-watermark-text": {
+    "title": "Does Claude Watermark Text? What It Marks and Who Can Check",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/does-claude-watermark-text/hero.png",
+      "alt": "Pixel art: a sheet of paper as tall as the office stands in a bright room, covered in plain grey word bars. A person on a ladder holds up a big mint key with a lamp in its head. Inside its round patch of pale mint light some of the bars glow mint. A second person stands below with their head tilted, looks at the plain part and sees nothing special. The title reads Does Claude watermark text?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

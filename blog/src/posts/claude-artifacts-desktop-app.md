@@ -103,7 +103,7 @@ The guide also says installs, permission answers and what an app does on the com
 
 ## When one small app is not enough
 
-[Munder Difflin](https://harnessmd.com/download?src=claude-artifacts-desktop-app&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. More pages like this: [Guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=claude-artifacts-desktop-app&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More pages like this: [Guides](/blog/topics/guides/).
 
 ## Sources
 

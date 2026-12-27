@@ -99,7 +99,7 @@ The rest matches: 1M token context, 128K output, adaptive thinking that is alway
 
 ## Running agents on your own computer
 
-[Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6-vs-opus-5-6&cta=end) runs engines such as Claude Code, Codex and Gemini CLI on your own computer, with subscriptions you already pay for, and each agent can take a different job.
+[Munder Difflin](https://harnessmd.com/download?src=claude-sonnet-5-6-vs-opus-5-6&cta=end) runs engines such as Claude Code and Codex on your own computer, with subscriptions you already pay for, and each agent can take a different job.
 
 ## Sources
 

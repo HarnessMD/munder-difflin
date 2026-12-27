@@ -112,7 +112,7 @@ When you want a promise or a full crawl. Google says no one can guarantee a firs
 
 ## Hand the repeat work to a team
 
-[Munder Difflin](https://harnessmd.com/download?src=seo-audit-with-claude&cta=end) runs engines such as Claude Code, Codex and Gemini CLI as a team of agents on your own computer, on subscriptions you already pay for. One agent can audit while another checks its proof. More how to pages are in our [guides](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=seo-audit-with-claude&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. One agent can audit while another checks its proof. More how to pages are in our [guides](/blog/topics/guides/).
 
 ## Sources
 
