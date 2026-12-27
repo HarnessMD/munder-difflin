@@ -58,8 +58,18 @@ export interface PtySubmitRequest {
 }
 
 /** The renderer's answer about one terminal. `lines` is null unless the
- *  terminal's grid equals the process grid it was asked with. */
-export interface TerminalProbe { lines: string[] | null; safe: boolean; pooled: boolean }
+ *  terminal's grid equals the process grid it was asked with. `opened`: a view has shown the terminal, so a person
+ *  may see its box even while `lines` is null; a reply that does not say counts as opened. */
+export interface TerminalProbe { lines: string[] | null; safe: boolean; pooled: boolean; opened: boolean }
+
+/** A send that ended with no proof, while it may still sit in its terminal's box (PtySubmitter.unproved). */
+interface UnprovedSend {
+  pid: number; text: string; key: string; typedAt: number; pressed: boolean; withdrawn?: boolean;
+  /** Since when each pass has found its screen unreadable (HOOKLESS_UNREAD_MS). */
+  unreadSince?: number;
+  /** Let go by hooklessRelease: a cross on it before the next send is typed still holds that send. */
+  released?: boolean;
+}
 
 export interface PtyInfo { pid: number; cols: number; rows: number; hasOutput: boolean; startedAt: number }
 
@@ -134,12 +144,10 @@ export const CODEX_LAUNCH_WAIT_MS = 120_000;
  *  was typed, while its screen cannot be read: its CLI can never report it, and the next send was held behind it for
  *  good (Qwen: "1 queued, held behind the unsent one"). A screen that shows its box still decides. */
 export const HOOKLESS_EARLIER_MS = 120_000;
-/** Before that release the screen must stay unreadable this long, read every HOOKLESS_UNREAD_POLL_MS. One read is not
- *  enough: an open terminal whose xterm is not yet at the pty grid (a window resize, a panel drag or a split change,
- *  until the settled resize reaches the pty) or whose grid is not known yet reads null too, while the earlier text may
- *  still be in its box (Copilot, PR #982). */
+/** Before that release the screen must stay unreadable this long, counted across the queue's passes: the wait never
+ *  runs inside the terminal's chain, where every other send stood behind it. One read is not enough: a terminal whose
+ *  grid is not known yet reads null too, while the earlier text may still be in its box (Copilot, PR #982). */
 export const HOOKLESS_UNREAD_MS = 10_000;
-export const HOOKLESS_UNREAD_POLL_MS = 500;
 /** The hook bridges whose shim reports a prompt taken: UserPromptSubmit (Codex, Grok, Gemini's BeforeAgent, OpenCode's
  *  chat.message) or Antigravity's PreInvocation. */
 const PROMPT_BRIDGES: ReadonlySet<string> = new Set(['agy', 'codex', 'grok', 'gemini', 'opencode']);
@@ -153,7 +161,7 @@ export class PtySubmitter {
   private typedAts = new Map<string, number>();
   /** Per terminal, the last text that ended with no proof, while it may still sit in the box (R7). `withdrawn`: its
    *  row was crossed out, so it never gets an Enter; the next send still waits while it is in the box. */
-  private unproved = new Map<string, { pid: number; text: string; key: string; typedAt: number; pressed: boolean; withdrawn?: boolean }>();
+  private unproved = new Map<string, UnprovedSend>();
   /** The queued messages main has been handed and has not finished, by QueuedMessage.id. */
   private flying = new Map<string, PtySubmitRequest>();
   /** Those whose row was crossed out while main had them: never typed from then on, and never pressed. */
@@ -348,6 +356,7 @@ export class PtySubmitter {
       if (!this.heldRepeat(req.ptyId, noBox)) this.deps.log({ kind: 'pty-submit', agentId: agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, chars: req.text.length, readiness, presses: 0, proof: 'none', outcome: 'held', reason: noBox, ms: 0 });
       return { outcome: 'held', proof: 'none', presses: 0, ms: 0, ...(noBox === 'prompt-pending' ? { reason: noBox } : {}) };
     }
+    const earlier = this.unproved.get(req.ptyId);
     if (!req.pressOnly && !(await this.earlierSendClear(req, info, grid))) {
       if (!this.heldRepeat(req.ptyId, 'earlier-in-box')) this.deps.log({ kind: 'pty-submit', agentId: agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, chars: req.text.length, readiness, presses: 0, proof: 'none', outcome: 'held', reason: 'earlier-in-box', ms: 0 });
       return { outcome: 'held', proof: 'none', presses: 0, ms: 0, behind: true };
@@ -392,6 +401,9 @@ export class PtySubmitter {
         if (!(p !== null && p.safe && this.codexScreenOk(req, p, 'type'))) return false;
         // A prompt that asks the person (a permission, a question): never typed into (trigger-prompt-058).
         if (asking(p)) { heldWhy = 'prompt-pending'; return false; }
+        // The earlier send was let go unread on this pass, and its row was crossed out since: it may still be in the
+        // box, and it waits for the person (withdraw put its record back).
+        if (earlier?.released && this.unproved.get(req.ptyId)?.withdrawn) { heldWhy = 'earlier-in-box'; return false; }
         return true;
       },
       // A press on a busy renderer is skipped; the retry comes later.
@@ -527,9 +539,10 @@ export class PtySubmitter {
     // Something else in the box, or a box that cannot be read: held. Ours gets its one Enter below.
     // A CLI with no prompt hook can never prove it on a screen the renderer answered but cannot draw: past
     // HOOKLESS_EARLIER_MS, and once that screen has stayed unreadable for HOOKLESS_UNREAD_MS, it is let go
-    // (hooklessRelease). One unreadable read is not enough (a resize reads null too). A probe that timed out, a
-    // terminal not safe to type into, the person's hold on input, or a box that shows text, still holds.
-    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return seen !== null && seen.lines === null && seen.safe && (await this.hooklessRelease(req, info, grid, left));
+    // (hooklessRelease). A probe that timed out, a terminal a person has opened or that is not safe to type into, the
+    // person's hold on input, or a screen that can be read, still holds, and the count starts again.
+    if (raw === null || !boxHoldsTail(raw, left.text, 'in')) return this.hooklessRelease(req, info, seen, left);
+    left.unreadSince = undefined;
     // Crossed out: never pressed; the next send waits until the person clears it or the CLI takes it.
     if (left.pressed || left.withdrawn || this.deps.inputHeld?.(req.agentId)) return false;
     const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
@@ -554,24 +567,22 @@ export class PtySubmitter {
 
   /**
    * Past HOOKLESS_EARLIER_MS, an earlier send to a CLI with no prompt hook is let go and logged stuck, once its screen
-   * has stayed unreadable for HOOKLESS_UNREAD_MS. A read that shows the screen, a probe that times out, a terminal
-   * that is not safe to type into (the person's draft) or the person's hold on input ends the wait with the hold kept;
-   * the next queue pass decides again.
+   * has stayed unreadable for HOOKLESS_UNREAD_MS on a terminal no view has shown. One look per queue pass, never a
+   * wait: `seen` is this pass's read, and a pass that finds anything else starts the count again.
    */
-  private async hooklessRelease(req: PtySubmitRequest, info: PtyInfo, grid: { cols: number; rows: number }, left: { typedAt: number; pressed: boolean; withdrawn?: boolean }): Promise<boolean> {
-    // Not a crossed out one: that text waits for the person. A CLI that reports its prompts keeps the hold (#875).
-    if (left.withdrawn || this.now() - left.typedAt < HOOKLESS_EARLIER_MS || !this.hooklessPrompt(req, info)) return false;
-    // The person holds input: the same hold the Enter below respects.
-    if (this.deps.inputHeld?.(req.agentId)) return false;
-    const started = this.now();
-    while (this.now() - started < HOOKLESS_UNREAD_MS) {
-      await this.sleep(HOOKLESS_UNREAD_POLL_MS);
-      const p = await this.deps.probe(req.ptyId, grid).catch(() => null);
-      if (p === undefined) break; // No window now: nobody can see a box, as at the top of earlierSendClear.
-      if (!p || p.lines !== null || !p.safe || this.deps.inputHeld?.(req.agentId)) return false;
-    }
+  private hooklessRelease(req: PtySubmitRequest, info: PtyInfo, seen: TerminalProbe | null, left: UnprovedSend): boolean {
+    const unread = seen !== null && seen.lines === null && !seen.opened && seen.safe && !this.deps.inputHeld?.(req.agentId);
+    if (!unread) { left.unreadSince = undefined; return false; }
+    const now = this.now();
+    left.unreadSince ??= now;
+    // A CLI that reports its prompts keeps the hold (#875).
+    if (now - left.typedAt < HOOKLESS_EARLIER_MS || now - left.unreadSince < HOOKLESS_UNREAD_MS || !this.hooklessPrompt(req, info)) return false;
+    // Not a crossed out one: that text waits for the person. The cross can come while the screen was read, on this
+    // record or as a new one in its place (withdraw), so it is read again here, with nothing awaited after.
+    if (left.withdrawn || this.unproved.get(req.ptyId) !== left) return false;
+    left.released = true;
     this.unproved.delete(req.ptyId);
-    this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, presses: left.pressed ? 1 : 0, proof: 'none', outcome: 'stuck', reason: 'hookless-released', ms: this.now() - left.typedAt });
+    this.deps.log({ kind: 'pty-submit', agentId: req.agentId ?? null, ptyId: req.ptyId, provider: req.provider, source: req.source, earlier: true, presses: left.pressed ? 1 : 0, proof: 'none', outcome: 'stuck', reason: 'hookless-released', ms: now - left.typedAt });
     return true;
   }
 
@@ -815,7 +826,7 @@ function validProbe(v: unknown): TerminalProbe | null {
   if (!v || typeof v !== 'object') return null;
   const o = v as Record<string, unknown>;
   const lines = Array.isArray(o.lines) && o.lines.every((l) => typeof l === 'string') ? (o.lines as string[]) : null;
-  return { lines, safe: o.safe === true, pooled: o.pooled === true };
+  return { lines, safe: o.safe === true, pooled: o.pooled === true, opened: o.opened !== false };
 }
 
 /** The main inbox nudge's memory of its last delivery to one terminal. */

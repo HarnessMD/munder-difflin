@@ -10,7 +10,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
-const { PtySubmitter, HOOKLESS_EARLIER_MS, HOOKLESS_UNREAD_MS, HOOKLESS_UNREAD_POLL_MS } = loadTs('src/main/ptySubmit.ts');
+const { PtySubmitter, HOOKLESS_EARLIER_MS, HOOKLESS_UNREAD_MS, TerminalProbes } = loadTs('src/main/ptySubmit.ts');
 const { HookProofRecord } = loadTs('src/main/hookProof.ts');
 
 const RULE = '\u2500'.repeat(80);
@@ -20,7 +20,7 @@ const boxWith = (text) => ['some transcript', RULE, text ? `> ${text}` : '>', RU
 function rig(provider) {
   // lines null with reply 'answer': a tab never opened (the renderer answers, the screen cannot be read).
   // `then` changes the screen after that many more probes (a resize that settles, a probe that times out).
-  const screen = { lines: null, reply: 'answer', safe: true, then: null };
+  const screen = { lines: null, reply: 'answer', safe: true, opened: false, then: null };
   const hold = { input: false };
   let t = 1_000_000;
   let pid = 42;
@@ -34,7 +34,7 @@ function rig(provider) {
     info: () => ({ pid, cols: 100, rows: 30, hasOutput: true, startedAt: 0 }),
     probe: async () => {
       if (screen.then && --screen.then.after <= 0) { const { screen: next, run } = screen.then; screen.then = null; Object.assign(screen, next); run?.(); }
-      return screen.reply === 'timeout' ? null : { lines: screen.lines, safe: screen.safe, pooled: true };
+      return screen.reply === 'timeout' ? null : { lines: screen.lines, safe: screen.safe, pooled: true, opened: screen.opened };
     },
     inputHeld: () => hold.input,
     proof,
@@ -49,8 +49,10 @@ function rig(provider) {
   const typedAt = (text) => writeAt[writes.findIndex((w) => w.includes(text))];
   /** Move the clock to `ms` after `text` was typed; never backwards. */
   const at = (text, ms) => { const to = typedAt(text) + ms; assert.ok(t <= to, `the clock is already ${t - to} ms past the target`); t = to; };
+  /** One queue pass past the settle window after another: the first look starts the count, `text` goes on the second. */
+  const passes = async (text, extra) => { const first = await send(text, extra); assert.equal(first.outcome, 'held'); t += HOOKLESS_UNREAD_MS; return send(text, extra); };
   const released = () => logs.find((e) => e.earlier === true && e.reason === 'hookless-released');
-  return { sub, proof, logs, writes, send, typed, typedAt, at, released, screen, hold, advance: (ms) => { t += ms; }, respawn: () => { pid += 1; } };
+  return { sub, proof, logs, writes, now, send, passes, typed, typedAt, at, released, screen, hold, advance: (ms) => { t += ms; }, respawn: () => { pid += 1; } };
 }
 
 for (const provider of ['qwen', 'crush', 'pi', 'custom', 'kimi', 'cursor', 'copilot']) {
@@ -71,15 +73,14 @@ for (const provider of ['qwen', 'crush', 'pi', 'custom', 'kimi', 'cursor', 'copi
     await r.send('first message for the agent');
     r.at('first message for the agent', HOOKLESS_EARLIER_MS);
     const before = r.writes.length;
-    const second = await r.send('second message');
+    const second = await r.passes('second message');
     assert.notEqual(second.outcome, 'held');
     assert.ok(r.typed(before, 'second message'), 'the second message was typed');
     const released = r.released();
     assert.ok(released, 'the release is logged');
     assert.equal(released.outcome, 'stuck');
-    // Let go at the limit itself, after the screen stayed unreadable for the whole settle window.
-    assert.ok(released.ms >= HOOKLESS_EARLIER_MS + HOOKLESS_UNREAD_MS, `released at ${released.ms} ms`);
-    assert.ok(released.ms <= HOOKLESS_EARLIER_MS + HOOKLESS_UNREAD_MS + HOOKLESS_UNREAD_POLL_MS, `released at ${released.ms} ms`);
+    // The first look was at the limit, so it goes once the screen has stayed unreadable for the settle window.
+    assert.equal(released.ms, HOOKLESS_EARLIER_MS + HOOKLESS_UNREAD_MS);
     assert.ok(!JSON.stringify(released).includes('first message'), 'never the text in the log');
   });
 }
@@ -94,7 +95,7 @@ for (const provider of ['claude', 'antigravity', 'codex', 'gemini', 'grok', 'ope
     assert.equal(first.outcome, 'unconfirmed');
     r.advance(HOOKLESS_EARLIER_MS * 10);
     const before = r.writes.length;
-    const second = await r.send('second message', extra);
+    const second = await r.passes('second message', extra);
     assert.equal(second.outcome, 'held');
     assert.ok(!r.typed(before, 'second message'));
     assert.ok(!r.logs.some((e) => e.reason === 'hookless-released'));
@@ -106,7 +107,7 @@ test('qwen: a prompt taken from this process (the bridge reported one) keeps the
   await r.send('first message for the agent');
   r.proof.note('a1', 'UserPromptSubmit', 'some other prompt');
   r.advance(HOOKLESS_EARLIER_MS * 10);
-  const second = await r.send('second message');
+  const second = await r.passes('second message');
   assert.equal(second.outcome, 'held');
   assert.equal(second.behind, true);
 });
@@ -117,7 +118,7 @@ test('qwen: a crossed out earlier send keeps waiting for the person', async () =
   assert.equal(first.outcome, 'unconfirmed');
   r.sub.withdraw('m1');
   r.advance(HOOKLESS_EARLIER_MS * 10);
-  const second = await r.send('second message');
+  const second = await r.passes('second message');
   assert.equal(second.outcome, 'held');
   assert.ok(!r.logs.some((e) => e.reason === 'hookless-released'));
 });
@@ -173,7 +174,7 @@ test('qwen: a probe that timed out past the limit holds, as #889 does', async ()
   r.screen.reply = 'timeout';
   r.advance(HOOKLESS_EARLIER_MS * 2);
   const before = r.writes.length;
-  const second = await r.send('second message');
+  const second = await r.passes('second message');
   assert.equal(second.outcome, 'held');
   assert.ok(!r.typed(before, 'second message'));
   assert.ok(!r.logs.some((e) => e.reason === 'hookless-released'));
@@ -191,97 +192,150 @@ test('qwen: a readable empty box lets the next send go at once, as before', asyn
   assert.ok(!r.logs.some((e) => e.reason === 'hookless-released'));
 });
 
-// Copilot, PR #982 review (1): one unreadable read is not a screen nobody can read. An open terminal mid resize, or
-// one whose grid is not known yet, reads null too while the earlier text is still in its box.
-test('qwen: past the limit, a screen unreadable only for a moment (a resize) keeps the hold and types nothing', async () => {
+// Copilot, PR #982 review (1): one unreadable read is not a screen nobody can read. A terminal whose grid is not known
+// yet reads null too while the earlier text is still in its box.
+test('qwen: past the limit, one pass that finds the screen readable starts the count again', async () => {
   const r = rig('qwen');
   await r.send('first message for the agent');
   r.advance(HOOKLESS_EARLIER_MS * 2);
-  // The resize settles a few reads into the wait: the box still shows the first text.
-  r.screen.then = { after: 4, screen: { lines: boxWith('first message for the agent') } };
   const before = r.writes.length;
-  const second = await r.send('second message');
-  assert.equal(second.outcome, 'held');
-  assert.ok(!r.typed(before, 'second message'), 'never typed onto the first text');
-  assert.ok(!r.released(), 'not let go on a passing null');
-  // The next pass reads the box as before: our text gets its one Enter, and the next send still waits.
-  const third = await r.send('third message');
-  assert.equal(third.outcome, 'held');
-  assert.ok(!r.typed(before, 'third message'));
-  assert.ok(r.logs.some((e) => e.earlier === true && e.presses === 1), 'the first text got its one Enter');
-  assert.ok(!r.released());
-});
-
-test('qwen: past the limit, a probe that times out during the wait keeps the hold', async () => {
-  const r = rig('qwen');
-  await r.send('first message for the agent');
-  r.advance(HOOKLESS_EARLIER_MS * 2);
-  r.screen.then = { after: 4, screen: { reply: 'timeout' } };
-  const before = r.writes.length;
-  const second = await r.send('second message');
-  assert.equal(second.outcome, 'held');
-  assert.ok(!r.typed(before, 'second message'));
-  assert.ok(!r.released());
-});
-
-test('qwen: a screen that stays unreadable is let go on a later pass, once the wait is over', async () => {
-  const r = rig('qwen');
-  await r.send('first message for the agent');
-  r.advance(HOOKLESS_EARLIER_MS * 2);
-  r.screen.then = { after: 4, screen: { lines: boxWith('first message for the agent') } };
   assert.equal((await r.send('second message')).outcome, 'held');
-  // The box goes back to unreadable for good (the tab closed and its terminal held): the next pass waits and lets go.
+  // Drawn for one pass, with a draft in the box; then unreadable again.
+  r.screen.lines = boxWith('a draft the person is still writing');
+  r.advance(HOOKLESS_UNREAD_MS - 1);
+  assert.equal((await r.send('second message')).outcome, 'held');
   r.screen.lines = null;
-  const before = r.writes.length;
-  const third = await r.send('third message');
-  assert.notEqual(third.outcome, 'held');
-  assert.ok(r.typed(before, 'third message'));
+  r.advance(1);
+  assert.equal((await r.send('second message')).outcome, 'held');
+  assert.ok(!r.released(), 'ten seconds since the first look, but not unreadable throughout');
+  assert.equal(r.writes.length, before);
+  r.advance(HOOKLESS_UNREAD_MS);
+  assert.notEqual((await r.send('second message')).outcome, 'held');
   assert.ok(r.released());
+});
+
+test('qwen: past the limit, a probe that times out starts the count again', async () => {
+  const r = rig('qwen');
+  await r.send('first message for the agent');
+  r.advance(HOOKLESS_EARLIER_MS * 2);
+  assert.equal((await r.send('second message')).outcome, 'held');
+  r.screen.reply = 'timeout';
+  r.advance(HOOKLESS_UNREAD_MS);
+  assert.equal((await r.send('second message')).outcome, 'held');
+  r.screen.reply = 'answer';
+  assert.equal((await r.send('second message')).outcome, 'held');
+  assert.ok(!r.released());
 });
 
 // Copilot, PR #982 review (2): the release respects the person's hold on input and their draft, as the Enter does.
-test('qwen: past the limit, the person\'s hold on input keeps the earlier send, and it is let go after', async () => {
+for (const [what, set] of [
+  ['the person\'s hold on input', (r, on) => { r.hold.input = on; }],
+  ['a terminal not safe to type into (the person\'s draft)', (r, on) => { r.screen.safe = !on; }]
+]) {
+  test(`qwen: past the limit, ${what} keeps the earlier send, and the count starts after it`, async () => {
+    const r = rig('qwen');
+    await r.send('first message for the agent');
+    r.advance(HOOKLESS_EARLIER_MS * 2);
+    const before = r.writes.length;
+    assert.equal((await r.send('second message')).outcome, 'held');
+    set(r, true);
+    r.advance(HOOKLESS_UNREAD_MS);
+    assert.equal((await r.send('second message')).outcome, 'held');
+    set(r, false);
+    assert.equal((await r.send('second message')).outcome, 'held');
+    assert.equal(r.writes.length, before, 'nothing written');
+    assert.ok(!r.released(), 'not dropped or logged while held');
+    r.advance(HOOKLESS_UNREAD_MS);
+    assert.notEqual((await r.send('second message')).outcome, 'held');
+    assert.ok(r.released());
+  });
+}
+
+// Copilot follow-up on c8978a980 (1): the cross on the earlier send, pressed at any point before the next one is typed.
+test('qwen: the earlier send crossed out during the settle wait keeps the hold', async () => {
   const r = rig('qwen');
-  await r.send('first message for the agent');
+  await r.send('first message for the agent', { ref: 'm1' });
   r.advance(HOOKLESS_EARLIER_MS * 2);
-  r.hold.input = true;
   const before = r.writes.length;
+  assert.equal((await r.send('second message')).outcome, 'held');
+  r.advance(3_000);
+  assert.equal(r.sub.withdraw('m1'), true);
+  r.advance(HOOKLESS_UNREAD_MS);
   const second = await r.send('second message');
   assert.equal(second.outcome, 'held');
-  assert.equal(r.writes.length, before, 'nothing written while the person holds input');
-  assert.ok(!r.released(), 'not dropped or logged while held');
-  r.hold.input = false;
-  const third = await r.send('third message');
-  assert.notEqual(third.outcome, 'held');
-  assert.ok(r.typed(before, 'third message'));
-  assert.ok(r.released());
+  assert.equal(second.behind, true);
+  assert.equal(r.writes.length, before, 'never typed onto the crossed out text');
+  assert.ok(!r.released());
+  // Still there on later passes: its record was not dropped.
+  assert.equal((await r.passes('second message')).outcome, 'held');
+  assert.equal(r.writes.length, before);
 });
 
-test('qwen: past the limit, the person\'s hold on input starting during the wait keeps the earlier send', async () => {
+test('qwen: the earlier send crossed out while a pass reads the screen keeps the hold, whichever read it lands in', async () => {
+  // Every probe of the pass that would release, one at a time: before the release, and after it but before the typing.
+  let landed = 0;
+  for (let after = 1; after <= 6; after += 1) {
+    const r = rig('qwen');
+    await r.send('first message for the agent', { ref: 'm1' });
+    r.advance(HOOKLESS_EARLIER_MS * 2);
+    assert.equal((await r.send('second message')).outcome, 'held');
+    r.advance(HOOKLESS_UNREAD_MS);
+    const before = r.writes.length;
+    let typedAlready = null;
+    r.screen.then = { after, screen: {}, run: () => { typedAlready = r.typed(before, 'second message'); r.sub.withdraw('m1'); } };
+    const second = await r.send('second message');
+    // Null: the pass had fewer reads. True: the cross came after the typing, too late to stop it.
+    if (typedAlready !== false) continue;
+    landed += 1;
+    assert.equal(second.outcome, 'held', `cross during read ${after}`);
+    assert.equal(r.writes.length, before, `nothing typed, cross during read ${after}`);
+    r.advance(HOOKLESS_UNREAD_MS);
+    assert.equal((await r.passes('second message')).outcome, 'held', 'and it keeps waiting for the person');
+    assert.equal(r.writes.length, before);
+  }
+  assert.ok(landed >= 2, `the cross landed before the typing in ${landed} reads`);
+});
+
+// Copilot follow-up on c8978a980 (2): the settle wait is counted across passes, never slept inside the chain.
+test('qwen: a held pass takes no time, so another send to the terminal is not kept waiting', async () => {
   const r = rig('qwen');
   await r.send('first message for the agent');
   r.advance(HOOKLESS_EARLIER_MS * 2);
-  r.screen.then = { after: 4, screen: {}, run: () => { r.hold.input = true; } };
+  // The first pass past the limit, and one mid count.
+  for (const wait of [0, HOOKLESS_UNREAD_MS / 2]) {
+    r.advance(wait);
+    const from = r.now();
+    assert.equal((await r.send('second message')).outcome, 'held');
+    assert.equal(r.now() - from, 0);
+  }
+});
+
+// Copilot follow-up on c8978a980 (3): a terminal a person has opened may show its box while its grid differs.
+test('qwen: an opened terminal that stays at another grid keeps the hold', async () => {
+  const r = rig('qwen');
+  await r.send('first message for the agent');
+  r.screen.opened = true;
+  r.advance(HOOKLESS_EARLIER_MS * 10);
   const before = r.writes.length;
-  const second = await r.send('second message');
-  assert.equal(second.outcome, 'held');
+  for (let i = 0; i < 3; i += 1) assert.equal((await r.passes('second message')).outcome, 'held');
   assert.equal(r.writes.length, before);
   assert.ok(!r.released());
 });
 
-test('qwen: past the limit, a terminal not safe to type into (the person\'s draft) keeps the earlier send', async () => {
+test('qwen: a tab opened during the settle wait keeps the hold', async () => {
   const r = rig('qwen');
   await r.send('first message for the agent');
   r.advance(HOOKLESS_EARLIER_MS * 2);
-  r.screen.safe = false;
-  const before = r.writes.length;
-  const second = await r.send('second message');
-  assert.equal(second.outcome, 'held');
-  assert.equal(r.writes.length, before);
+  assert.equal((await r.send('second message')).outcome, 'held');
+  r.screen.opened = true;
+  r.advance(HOOKLESS_UNREAD_MS);
+  assert.equal((await r.send('second message')).outcome, 'held');
   assert.ok(!r.released());
-  // Safe again partway through a later wait is still a draft seen on this pass: held, and let go once it stays safe.
-  r.screen.safe = true;
-  const third = await r.send('third message');
-  assert.notEqual(third.outcome, 'held');
-  assert.ok(r.released());
+});
+
+test('a probe reply that does not say whether the terminal was opened counts as opened', async () => {
+  const probes = new TerminalProbes();
+  const ask = async (value) => { let id; const p = probes.request((n) => { id = n; return true; }); probes.reply(id, value); return p; };
+  assert.equal((await ask({ lines: null, safe: true, pooled: true })).opened, true);
+  assert.equal((await ask({ lines: null, safe: true, pooled: true, opened: false })).opened, false);
 });
