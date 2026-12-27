@@ -122,6 +122,8 @@ To a team. In our view one personal agent is a chief of staff, not a whole compa
 ## More in this series
 
 * [How to connect Muse to your office of agents over MCP](/blog/connect-munder-difflin-to-meta-muse/)
+* [Muse vs ChatGPT vs Claude vs Grok Bot](/blog/muse-vs-chatgpt-vs-claude/)
+* [Muse Network](/blog/muse-network/), for plans between two people
 
 ## Sources
 

@@ -15,7 +15,7 @@ faq:
   - q: "How long can ChatGPT custom instructions be?"
     a: "OpenAI's help page says Free and Go users can save up to 1,500 characters, and Plus, Pro, Enterprise, Business and Education users up to 5,000. Checked 18 Dec 2026."
   - q: "Do custom instructions change chats I already have?"
-    a: "OpenAI's help page says two things. Its Enable section says updates apply \"immediately across all chats (including existing conversations)\". Its FAQ says updates \"are reflected only in future conversations\" and older versions stay in your chat history. Either way, a narrow rule reaches every new chat."
+    a: "OpenAI's help page, read 27 Dec 2026, says changes apply \"to new responses in chats that use them, including existing conversations\". Answers you already have stay as they are. So a narrow rule reaches every chat that uses your instructions."
   - q: "What should I not put in custom instructions?"
     a: "Rules that belong to one project, long reference material, and anything you would not want a plugin developer to see. OpenAI's page warns that with third party plugins, the model \"may provide plug-in developers with relevant information\" from your instructions."
   - q: "Should I keep think step by step in my instructions?"
@@ -58,7 +58,7 @@ The page also gives the limits: **1,500 characters** on Free and Go, **5,000 cha
 Facts in the first block, habits in the second, hard limits in the third.
 
 * **About me.** Your role, the size of your company and who reads your work. This changes word choice more than any style rule. "My readers are salespeople" gets you fewer acronyms with no extra effort.
-* **How to answer.** The habits you correct most often. Leading with the answer and dropping the recap of your question remove the two things people skim past.
+* **How to answer.** The habits you correct most often. Leading with the answer and dropping the recap of your question remove the two things people skim past. "No praise" is a rule about tone. For a straighter verdict on your own work, see [why AI agrees with you](/blog/why-ai-agrees-with-you/).
 * **Never.** Two or three hard limits. "Invent a source, number or quote" is the one that protects you; "change parts I did not ask about" stops a small edit from rewriting your whole draft.
 
 If your old instructions still say "think step by step", consider deleting it. [Anthropic's guide to Claude Opus 5.5](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) tells Claude users to remove "think carefully", "think step by step" and similar lines from prompts and saved instructions, because Opus 5.5 always thinks before it replies. In Anthropic's testing in a chat product, removing such a line made replies start sooner "with no clear drop in quality". That guide is about Opus 5.5 only; OpenAI's help page says nothing either way.
@@ -101,7 +101,7 @@ The greeting, the sign off and the "we'll keep you posted" line went. The second
 
 Three cases, all from how OpenAI's page says the feature works.
 
-* **Rules for one project.** OpenAI's page says updates apply "immediately across all chats (including existing conversations)". Its FAQ also says updates are reflected only in future conversations. Either way, a rule like "use our Q1 numbers" leaks into your recipe questions. Put project rules in that project's own instructions or in the first message of the chat.
+* **Rules for one project.** OpenAI's page, read 27 Dec 2026, says changes apply "to new responses in chats that use them, including existing conversations". So a rule like "use our Q1 numbers" leaks into your recipe questions. Put project rules in that project's own instructions or in the first message of the chat.
 * **Long reference material.** 1,500 characters is a few short paragraphs. A style guide or a product sheet does not fit, and squeezing it in crowds out the habits that matter.
 * **Private details.** OpenAI's page warns that with third party plugins, "the model may provide plug-in developers with relevant information from your instructions." Leave out client names and anything you would not hand a stranger.
 

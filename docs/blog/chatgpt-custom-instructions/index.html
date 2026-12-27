@@ -98,7 +98,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Where do I find custom instructions in ChatGPT?", "acceptedAnswer": { "@type": "Answer", "text": "On the web and desktop: Settings, Personalization, then Custom instructions, ChatGPT. Type in the ChatGPT instructions field and select Save. On iOS and Android: Settings, Customize ChatGPT, with Enable customization switched on. This is OpenAI's help page as of 18 Dec 2026." } },
     { "@type": "Question", "name": "How long can ChatGPT custom instructions be?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI's help page says Free and Go users can save up to 1,500 characters, and Plus, Pro, Enterprise, Business and Education users up to 5,000. Checked 18 Dec 2026." } },
-    { "@type": "Question", "name": "Do custom instructions change chats I already have?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI's help page says two things. Its Enable section says updates apply \"immediately across all chats (including existing conversations)\". Its FAQ says updates \"are reflected only in future conversations\" and older versions stay in your chat history. Either way, a narrow rule reaches every new chat." } },
+    { "@type": "Question", "name": "Do custom instructions change chats I already have?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI's help page, read 27 Dec 2026, says changes apply \"to new responses in chats that use them, including existing conversations\". Answers you already have stay as they are. So a narrow rule reaches every chat that uses your instructions." } },
     { "@type": "Question", "name": "What should I not put in custom instructions?", "acceptedAnswer": { "@type": "Answer", "text": "Rules that belong to one project, long reference material, and anything you would not want a plugin developer to see. OpenAI's page warns that with third party plugins, the model \"may provide plug-in developers with relevant information\" from your instructions." } },
     { "@type": "Question", "name": "Should I keep think step by step in my instructions?", "acceptedAnswer": { "@type": "Answer", "text": "For Claude Opus 5.5, Anthropic's guide says to remove think step by step and similar lines from saved instructions, because that model always thinks before it replies. That guide covers Opus 5.5 only, and OpenAI's help page says nothing about the line." } }
     
@@ -295,7 +295,7 @@ Never: invent a source, number or quote. Never change parts I did not ask about.
 <p>Facts in the first block, habits in the second, hard limits in the third.</p>
 <ul>
 <li><strong>About me.</strong> Your role, the size of your company and who reads your work. This changes word choice more than any style rule. “My readers are salespeople” gets you fewer acronyms with no extra effort.</li>
-<li><strong>How to answer.</strong> The habits you correct most often. Leading with the answer and dropping the recap of your question remove the two things people skim past.</li>
+<li><strong>How to answer.</strong> The habits you correct most often. Leading with the answer and dropping the recap of your question remove the two things people skim past. “No praise” is a rule about tone. For a straighter verdict on your own work, see <a href="/blog/why-ai-agrees-with-you/">why AI agrees with you</a>.</li>
 <li><strong>Never.</strong> Two or three hard limits. “Invent a source, number or quote” is the one that protects you; “change parts I did not ask about” stops a small edit from rewriting your whole draft.</li>
 </ul>
 <p>If your old instructions still say “think step by step”, consider deleting it. <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-5/">Anthropic’s guide to Claude Opus 5.5</a> tells Claude users to remove “think carefully”, “think step by step” and similar lines from prompts and saved instructions, because Opus 5.5 always thinks before it replies. In Anthropic’s testing in a chat product, removing such a line made replies start sooner “with no clear drop in quality”. That guide is about Opus 5.5 only; OpenAI’s help page says nothing either way.</p>
@@ -330,7 +330,7 @@ Please adjust any customer-facing timelines accordingly.</code></pre>
           <h2 id="when-do-custom-instructions-not-help" tabindex="-1">When do custom instructions not help? <a class="anchor" href="#when-do-custom-instructions-not-help" aria-hidden="true">#</a></h2>
 <p>Three cases, all from how OpenAI’s page says the feature works.</p>
 <ul>
-<li><strong>Rules for one project.</strong> OpenAI’s page says updates apply “immediately across all chats (including existing conversations)”. Its FAQ also says updates are reflected only in future conversations. Either way, a rule like “use our Q1 numbers” leaks into your recipe questions. Put project rules in that project’s own instructions or in the first message of the chat.</li>
+<li><strong>Rules for one project.</strong> OpenAI’s page, read 27 Dec 2026, says changes apply “to new responses in chats that use them, including existing conversations”. So a rule like “use our Q1 numbers” leaks into your recipe questions. Put project rules in that project’s own instructions or in the first message of the chat.</li>
 <li><strong>Long reference material.</strong> 1,500 characters is a few short paragraphs. A style guide or a product sheet does not fit, and squeezing it in crowds out the habits that matter.</li>
 <li><strong>Private details.</strong> OpenAI’s page warns that with third party plugins, “the model may provide plug-in developers with relevant information from your instructions.” Leave out client names and anything you would not hand a stranger.</li>
 </ul>
@@ -345,7 +345,7 @@ Please adjust any customer-facing timelines accordingly.</code></pre>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Where do I find custom instructions in ChatGPT?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On the web and desktop: Settings, Personalization, then Custom instructions, ChatGPT. Type in the ChatGPT instructions field and select Save. On iOS and Android: Settings, Customize ChatGPT, with Enable customization switched on. This is OpenAI&#39;s help page as of 18 Dec 2026.</p></details>
           <details><summary>How long can ChatGPT custom instructions be?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI&#39;s help page says Free and Go users can save up to 1,500 characters, and Plus, Pro, Enterprise, Business and Education users up to 5,000. Checked 18 Dec 2026.</p></details>
-          <details><summary>Do custom instructions change chats I already have?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI&#39;s help page says two things. Its Enable section says updates apply &quot;immediately across all chats (including existing conversations)&quot;. Its FAQ says updates &quot;are reflected only in future conversations&quot; and older versions stay in your chat history. Either way, a narrow rule reaches every new chat.</p></details>
+          <details><summary>Do custom instructions change chats I already have?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI&#39;s help page, read 27 Dec 2026, says changes apply &quot;to new responses in chats that use them, including existing conversations&quot;. Answers you already have stay as they are. So a narrow rule reaches every chat that uses your instructions.</p></details>
           <details><summary>What should I not put in custom instructions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Rules that belong to one project, long reference material, and anything you would not want a plugin developer to see. OpenAI&#39;s page warns that with third party plugins, the model &quot;may provide plug-in developers with relevant information&quot; from your instructions.</p></details>
           <details><summary>Should I keep think step by step in my instructions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>For Claude Opus 5.5, Anthropic&#39;s guide says to remove think step by step and similar lines from saved instructions, because that model always thinks before it replies. That guide covers Opus 5.5 only, and OpenAI&#39;s help page says nothing about the line.</p></details>
         </section>
@@ -358,27 +358,27 @@ Please adjust any customer-facing timelines accordingly.</code></pre>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/automate-content-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-blender/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/automate-content-with-meta-muse/">How to Automate Your Content With Muse + an Office of Agents</a></h3>
-    <p>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/claude-for-blender/">Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe</a></h3>
+    <p>Claude for Blender: two ways to connect Claude to your scene and who makes each, what it can make, what it runs on your computer, and three requests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-voice-mode-camera/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-voice-mode-camera/">ChatGPT Voice Mode: How to Use It With Your Camera and Screen</a></h3>
-    <p>ChatGPT voice mode can see through your phone&#39;s camera or read its screen. How to start it, which plans have it, the limits, and five things to say at work.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
+    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-advisor/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/claude-code-advisor/">Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion</a></h3>
-    <p>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
+    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
   </div>
 </div>
 

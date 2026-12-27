@@ -67,7 +67,7 @@
   "description": "Qwen4-35B-A3B is Qwen's open weights model: 35B total, 3B active, 1M context, Apache 2.0. Its size, Mac memory and how to run it, checked 4 Dec 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/qwen4-35b-a3b/hero.png"],
   "datePublished": "2026-12-04T00:00:00.000Z",
-  "dateModified": "2026-12-04T00:00:00.000Z",
+  "dateModified": "2026-12-28T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,7 +100,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What is Qwen4-35B-A3B?", "acceptedAnswer": { "@type": "Answer", "text": "An open weights model in Qwen's Qwen4 family, published on Hugging Face. Its model card, checked 4 Dec 2026, gives 35B parameters with 3B activated, plus 20B of embedding and 2B for multi token prediction, a native context of 1,048,576 tokens, and text, image and video input." } },
     { "@type": "Question", "name": "Is Qwen4-35B-A3B open source?", "acceptedAnswer": { "@type": "Answer", "text": "It is open weights under Apache 2.0. The Hugging Face card lists the licence as apache-2.0 and the repository ships the Apache License 2.0 text next to the weights, checked 4 Dec 2026." } },
-    { "@type": "Question", "name": "Can I run Qwen4-35B-A3B on a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "The ggml-org GGUF repository says its Q4_K_M build runs on a 32 GB Mac, Q6_K on a 48 GB Mac and Q8_0 on a 64 GB Mac under llama.cpp's default settings, checked 4 Dec 2026." } },
+    { "@type": "Question", "name": "Can I run Qwen4-35B-A3B on a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Meta's launch table for Muse Glimmer 1.5, read 27 Dec 2026, also ticks 4 bit Qwen4-35B-A3B for a 32 GB Mac with an M4 or M5, with extra memory for context. ggml-org's Q4_K_M build is 32.9 GB on disk, and part of it stays out of RAM by default." } },
     { "@type": "Question", "name": "Is Qwen4-35B-A3B on Ollama?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Ollama's qwen4 page, checked 4 Dec 2026, describes the model as Qwen4-35B-A3B, lists tags including qwen4:35b-a3b and qwen4:35b-a3b-q4_K_M at 37GB, and gives the command ollama run qwen4." } },
     { "@type": "Question", "name": "How is Qwen4-35B-A3B different from Qwen4-Max?", "acceptedAnswer": { "@type": "Answer", "text": "Both are Qwen4 models with a 1M token context and text, image and video input. You can download Qwen4-35B-A3B; Qwen4-Max is sold through QwenCloud's API at $1.50 per million input tokens and $4.50 per million output tokens, QwenCloud's own price as of 4 Dec 2026. QwenCloud also serves Qwen4-35B-A3B at $0.06 and $0.36 per million tokens." } }
     
@@ -186,6 +186,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-12-04">4 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-28">28 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -241,7 +243,7 @@
           </figure>
         </div>
 
-        <p>Qwen4-35B-A3B is Qwen’s new open weights model on Hugging Face: 35B parameters with 3B active, a native 1M token context, text, image and video input, and the Apache 2.0 licence. Ollama and llama.cpp already list builds, and ggml-org says its Q4_K_M build runs on a 32 GB Mac. Checked 4 Dec 2026.</p>
+        <p>Qwen4-35B-A3B is Qwen’s open weights model on Hugging Face: 35B parameters with 3B active, a native 1M token context, text, image and video input, and the Apache 2.0 licence. Ollama and llama.cpp already list builds, and Meta ticks its 4 bit form for a 32 GB Mac with an M4 or M5. Checked 4 and 27 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-qwen4-35b-a3b">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
@@ -261,43 +263,34 @@
         <section class="sec" aria-labelledby="can-you-run-qwen4-35b-a3b-on-your-own-computer">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="can-you-run-qwen4-35b-a3b-on-your-own-computer" tabindex="-1">Can you run Qwen4-35B-A3B on your own computer? <a class="anchor" href="#can-you-run-qwen4-35b-a3b-on-your-own-computer" aria-hidden="true">#</a></h2>
-<p>Yes, if it has the memory: <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org’s GGUF repository</a>, checked 4 Dec 2026, says its Q4_K_M build runs on a 32 GB Mac. It lists four builds:</p>
+<p>Yes, if it has the memory: <a href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta’s launch table for Muse Glimmer 1.5</a>, read 27 Dec 2026, also ticks its 4 bit form for a 32 GB Mac with an M4 or M5. <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org’s GGUF repository</a>, read the same day, lists three sizes:</p>
 <div class="table-scroll">
 <table>
 <thead>
 <tr>
 <th>Build</th>
 <th>File size</th>
-<th>Resident in RAM</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Q4_K_M</td>
-<td>36.0 GB</td>
-<td>21.9 GB</td>
+<td>Q2_K</td>
+<td>27.9 GB</td>
 </tr>
 <tr>
-<td>Q6_K</td>
-<td>51.0 GB</td>
-<td>29.2 GB</td>
+<td>Q4_K_M</td>
+<td>32.9 GB</td>
 </tr>
 <tr>
 <td>Q8_0</td>
-<td>59.4 GB</td>
-<td>37.6 GB</td>
-</tr>
-<tr>
-<td>BF16</td>
-<td>111.1 GB</td>
-<td>70.1 GB</td>
+<td>49.0 GB</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The repository explains the gap between file and memory: under llama.cpp’s default <code>--lazy-mode auto</code>, the embedding table “stays on disk and is read on demand rather than loaded into RAM, so <code>Q4_K_M</code> runs on a 32 GB Mac, <code>Q6_K</code> on a 48 GB Mac, and <code>Q8_0</code> on a 64 GB Mac.”</p>
-<p><a href="https://ollama.com/library/qwen4">Ollama’s qwen4 page</a> lists <code>qwen4:35b-a3b-q4_K_M</code> at 37GB and <code>qwen4:35b-a3b-bf16</code> at 114GB, as of 4 Dec 2026.</p>
-<figure class="mg" data-scene="backpack"><img src="/blog/assets/media/qwen4-35b-a3b/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac backpack with a yellow tag reading Q4_K_M 21.9 GB slides onto a soft white desk labelled 32 GB Mac and settles in place, then a small mint tick appears beside it. Tapping the backpack swaps the tag to Q6_K 29.2 GB and the desk label to 48 GB Mac."><figcaption>ggml-org's GGUF repository, checked 4 Dec 2026: Q4_K_M keeps 21.9 GB resident in RAM and runs on a 32 GB Mac.</figcaption></figure>
+<p>The repository says the n-gram table “is lazy-loaded from disk under the default <code>--lazy-mode auto</code>, so it is not resident in RAM.” The model therefore needs less memory than its file size.</p>
+<p><a href="https://ollama.com/library/qwen4">Ollama’s qwen4 page</a> lists <code>qwen4:35b-a3b-q4_K_M</code> at 37GB and <code>qwen4:35b-a3b-bf16</code> at 114GB, as of 4 Dec 2026. Another open weights model for a 32 GB Mac with an M4 or M5 chip, by Meta’s own table, is <a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5</a>, released on 18 Dec 2026.</p>
+<figure class="mg" data-scene="backpack"><img src="/blog/assets/media/qwen4-35b-a3b/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac backpack with a yellow tag reading 4 bit build slides onto a soft white desk labelled 32 GB Mac and settles in place, then a small mint tick appears beside it. Tapping the backpack changes the desk label to M4 or M5 and back."><figcaption>Meta's launch table for Muse Glimmer 1.5, read 27 Dec 2026, ticks the 4 bit form for a 32 GB Mac with an M4 or M5. Context needs extra memory.</figcaption></figure>
 
           <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -324,7 +317,7 @@
 <pre class="language-bash"><code class="language-bash">ollama run qwen4</code></pre>
 <p>The same page gives <code>ollama launch claude --model qwen4</code> to use it from Claude Code; our <a href="/blog/how-to-connect-ollama-to-claude-code/">guide to Ollama and Claude Code</a> explains that command.</p>
 <p><strong>llama.cpp.</strong> <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12969">Release b12969</a>, published on 3 Dec 2026, lists the change “model: qwen4 (#33626)”. The ggml-org repository gives:</p>
-<pre class="language-bash"><code class="language-bash">llama serve <span class="token parameter variable">-hf</span> ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
+<pre class="language-bash"><code class="language-bash">llama serve <span class="token parameter variable">-hf</span> ggml-org/Qwen4-35B-A3B-GGUF</code></pre>
 <p>Adding <code>--spec-type draft-mtp --spec-draft-n-max 3</code> turns on the optional MTP speculative decoding head. For the 1.0 release itself, see <a href="/blog/llama-cpp-1-0/">llama.cpp 1.0</a>.</p>
 <p><strong>vLLM, SGLang or Transformers.</strong> The card says the weights work with “Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc.” and links a recipe for each serving engine rather than a command. Its client example then points the OpenAI library at your server:</p>
 <pre class="language-shell"><code class="language-shell">pip <span class="token function">install</span> <span class="token parameter variable">-U</span> openai
@@ -394,8 +387,8 @@
 </tr>
 <tr>
 <td>Smallest ggml-org build</td>
-<td>Q4_K_M: 36.0 GB file, 21.9 GB in RAM</td>
-<td>ggml-org</td>
+<td>Q2_K: 27.9 GB file</td>
+<td>ggml-org, 27 Dec 2026</td>
 </tr>
 <tr>
 <td>Ollama tag</td>
@@ -419,7 +412,7 @@
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is Qwen4-35B-A3B?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An open weights model in Qwen&#39;s Qwen4 family, published on Hugging Face. Its model card, checked 4 Dec 2026, gives 35B parameters with 3B activated, plus 20B of embedding and 2B for multi token prediction, a native context of 1,048,576 tokens, and text, image and video input.</p></details>
           <details><summary>Is Qwen4-35B-A3B open source?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is open weights under Apache 2.0. The Hugging Face card lists the licence as apache-2.0 and the repository ships the Apache License 2.0 text next to the weights, checked 4 Dec 2026.</p></details>
-          <details><summary>Can I run Qwen4-35B-A3B on a Mac?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The ggml-org GGUF repository says its Q4_K_M build runs on a 32 GB Mac, Q6_K on a 48 GB Mac and Q8_0 on a 64 GB Mac under llama.cpp&#39;s default settings, checked 4 Dec 2026.</p></details>
+          <details><summary>Can I run Qwen4-35B-A3B on a Mac?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Meta&#39;s launch table for Muse Glimmer 1.5, read 27 Dec 2026, also ticks 4 bit Qwen4-35B-A3B for a 32 GB Mac with an M4 or M5, with extra memory for context. ggml-org&#39;s Q4_K_M build is 32.9 GB on disk, and part of it stays out of RAM by default.</p></details>
           <details><summary>Is Qwen4-35B-A3B on Ollama?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Ollama&#39;s qwen4 page, checked 4 Dec 2026, describes the model as Qwen4-35B-A3B, lists tags including qwen4:35b-a3b and qwen4:35b-a3b-q4_K_M at 37GB, and gives the command ollama run qwen4.</p></details>
           <details><summary>How is Qwen4-35B-A3B different from Qwen4-Max?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both are Qwen4 models with a 1M token context and text, image and video input. You can download Qwen4-35B-A3B; Qwen4-Max is sold through QwenCloud&#39;s API at $1.50 per million input tokens and $4.50 per million output tokens, QwenCloud&#39;s own price as of 4 Dec 2026. QwenCloud also serves Qwen4-35B-A3B at $0.06 and $0.36 per million tokens.</p></details>
         </section>
@@ -432,27 +425,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-jev/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-jev/">What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</a></h3>
+    <p>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-webmcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-webmcp/">What Is WebMCP, and Should Your Shop Add It Now?</a></h3>
+    <p>What is WebMCP? A proposed way for a website to give AI agents named tools. Its status in Chrome, what it means for a shop, and 3 questions for your developer.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/does-claude-watermark-text/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-27">27 Dec 2026</time></p>
     <h3><a href="/blog/does-claude-watermark-text/">Does Claude Watermark Text? What It Marks and Who Can Check</a></h3>
     <p>Does Claude watermark text? Yes, in the word choice, with no name attached. Which models, who can use the detector, and one line to tell a client.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/meta-ai-strategy/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/meta-ai-strategy/">Meta&#39;s Real AI Strategy: Personal Superintelligence, Not Another Chatbot</a></h3>
-    <p>Meta&#39;s AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-copilot-cowork/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-copilot-cowork/">What Is Copilot Cowork? How It Differs From Claude Cowork</a></h3>
-    <p>Copilot Cowork does whole tasks in Microsoft 365. What it can touch, how it is billed, how an admin switches it on, and how it differs from Claude Cowork.</p>
   </div>
 </div>
 

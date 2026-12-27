@@ -4,9 +4,89 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-27T00:00:00.000Z</updated>
+  <updated>2026-12-28T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe</title>
+    <link href="https://munderdiffl.in/blog/claude-for-blender/" />
+    <id>https://munderdiffl.in/blog/claude-for-blender/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude for Blender: two ways to connect Claude to your scene and who makes each, what it can make, what it runs on your computer, and three requests to copy.</summary>
+  </entry>
+  <entry>
+    <title>Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</title>
+    <link href="https://munderdiffl.in/blog/claude-for-legal/" />
+    <id>https://munderdiffl.in/blog/claude-for-legal/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</summary>
+  </entry>
+  <entry>
+    <title>Claude Frontend Design Skill: What It Does and How to Steer It</title>
+    <link href="https://munderdiffl.in/blog/claude-frontend-design-skill/" />
+    <id>https://munderdiffl.in/blog/claude-frontend-design-skill/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</summary>
+  </entry>
+  <entry>
+    <title>Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</title>
+    <link href="https://munderdiffl.in/blog/muse-glimmer-1-5/" />
+    <id>https://munderdiffl.in/blog/muse-glimmer-1-5/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</summary>
+  </entry>
+  <entry>
+    <title>Muse Network: Your AI Agent Can Now Talk to Your Friends&#39; AI Agents</title>
+    <link href="https://munderdiffl.in/blog/muse-network/" />
+    <id>https://munderdiffl.in/blog/muse-network/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Muse Network lets your Meta Muse work with a friend&#39;s Muse. How to connect step by step, what it may share, what it asks first, rules to paste and the risks.</summary>
+  </entry>
+  <entry>
+    <title>Muse vs ChatGPT vs Claude vs Grok Bot: Which AI Agent Should a Founder Actually Use?</title>
+    <link href="https://munderdiffl.in/blog/muse-vs-chatgpt-vs-claude/" />
+    <id>https://munderdiffl.in/blog/muse-vs-chatgpt-vs-claude/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>Muse vs ChatGPT dots, Claude Duet and Grok Bot, compared by job: what each maker says, prices in dollars, country limits and one test to run this week.</summary>
+  </entry>
+  <entry>
+    <title>What Is AI Slop? How to Spot It in Your Own Draft</title>
+    <link href="https://munderdiffl.in/blog/what-is-ai-slop/" />
+    <id>https://munderdiffl.in/blog/what-is-ai-slop/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What is AI slop? The meaning, how to spot it in your own reports, emails and slides, and two prompts that keep your facts and cut the filler.</summary>
+  </entry>
+  <entry>
+    <title>What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</title>
+    <link href="https://munderdiffl.in/blog/what-is-jev/" />
+    <id>https://munderdiffl.in/blog/what-is-jev/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</summary>
+  </entry>
+  <entry>
+    <title>What Is WebMCP, and Should Your Shop Add It Now?</title>
+    <link href="https://munderdiffl.in/blog/what-is-webmcp/" />
+    <id>https://munderdiffl.in/blog/what-is-webmcp/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>What is WebMCP? A proposed way for a website to give AI agents named tools. Its status in Chrome, what it means for a shop, and 3 questions for your developer.</summary>
+  </entry>
+  <entry>
+    <title>AI Sycophancy: Why AI Agrees With You, and What to Ask Instead</title>
+    <link href="https://munderdiffl.in/blog/why-ai-agrees-with-you/" />
+    <id>https://munderdiffl.in/blog/why-ai-agrees-with-you/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
+    <summary>AI sycophancy is when a chatbot says what you want to hear. Why it gives in when you push back, and three prompts to copy for a straighter answer.</summary>
+  </entry>
   <entry>
     <title>How to Automate Your Content With Muse + an Office of Agents</title>
     <link href="https://munderdiffl.in/blog/automate-content-with-meta-muse/" />
@@ -406,85 +486,5 @@
     <published>2026-12-22T00:00:00.000Z</published>
     <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
     <summary>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Grok Bot with Meta Muse</title>
-    <link href="https://munderdiffl.in/blog/connect-grok-bot-with-meta-muse/" />
-    <id>https://munderdiffl.in/blog/connect-grok-bot-with-meta-muse/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Grok Bot and Meta Muse don&#39;t talk directly. Add one Munder Difflin office to both, hand off work in Grok Bot, and find it in Muse if Muse accepts the address.</summary>
-  </entry>
-  <entry>
-    <title>Do Agent Swarms Work? What 2026&#39;s Biggest Experiments Actually Found</title>
-    <link href="https://munderdiffl.in/blog/do-agent-swarms-work/" />
-    <id>https://munderdiffl.in/blog/do-agent-swarms-work/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Do agent swarms work? Six experiments from 2025 and 2026 show when parallel work pays off and when restarting one agent beats a team of eight.</summary>
-  </entry>
-  <entry>
-    <title>GPT-Ada System Card, Explained in Plain Words (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gpt-ada-system-card/" />
-    <id>https://munderdiffl.in/blog/gpt-ada-system-card/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>OpenAI&#39;s GPT-Ada system card rates it Critical for cybersecurity and High for bio, chem and AI self improvement. What that means, checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Should You Apply to OpenAI Voyager? A Quick Gut Check</title>
-    <link href="https://munderdiffl.in/blog/should-you-apply-to-openai-voyager/" />
-    <id>https://munderdiffl.in/blog/should-you-apply-to-openai-voyager/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Who OpenAI Voyager is for, who should skip it, and what to use today instead. Six checks from OpenAI&#39;s own pages, checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>What Can GPT-Ada Do? 7 Things From OpenAI&#39;s Own Demos (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/what-can-gpt-ada-do/" />
-    <id>https://munderdiffl.in/blog/what-can-gpt-ada-do/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Seven demos from OpenAI&#39;s Voyager page: a CPU core, faster GPU code, a game, a piano robot, a laptop, forecasts and a JavaScript engine. Checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>What is Claude Opus 5.6 really good at? 9 things, with receipts</title>
-    <link href="https://munderdiffl.in/blog/what-is-claude-opus-5-6-good-at/" />
-    <id>https://munderdiffl.in/blog/what-is-claude-opus-5-6-good-at/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What Claude Opus 5.6 is really good at: checking its own work, reading charts, using a computer, design, long runs and more. Every point from Anthropic.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Folder Permissions: Keep Temps to Your Own Folders</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-folder-permissions/" />
-    <id>https://munderdiffl.in/blog/ai-agent-folder-permissions/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>AI agent folder permissions in Munder Difflin 0.6.4: temps are kept to your project folders, and a request for another folder waits for your yes.</summary>
-  </entry>
-  <entry>
-    <title>AI Agent Task Board: Add Projects and Due Dates in Munder Difflin</title>
-    <link href="https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/" />
-    <id>https://munderdiffl.in/blog/ai-agent-task-board-projects-and-due-dates/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Put projects and due dates on your AI agent task board in Munder Difflin 0.6.4: make a project, date a card, and see what is done, left, blocked and late.</summary>
-  </entry>
-  <entry>
-    <title>GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)</title>
-    <link href="https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/" />
-    <id>https://munderdiffl.in/blog/gpt-ada-vs-gpt-6-3-astra/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>GPT-Ada beats GPT-6.3 Astra in OpenAI&#39;s own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>How to Build an Agent Swarm: Claude, OpenAI, Google ADK and LangGraph Side by Side</title>
-    <link href="https://munderdiffl.in/blog/how-to-build-an-agent-swarm/" />
-    <id>https://munderdiffl.in/blog/how-to-build-an-agent-swarm/</id>
-    <published>2026-12-21T00:00:00.000Z</published>
-    <updated>2026-12-21T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How to build an agent swarm with Claude, the OpenAI Agents SDK, Google ADK and LangGraph, checked 20 Dec 2026, and how to mix them in one office.</summary>
   </entry>
 </feed>

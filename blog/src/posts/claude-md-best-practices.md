@@ -69,7 +69,7 @@ Write lines you could check. The docs give examples: "Use 2-space indentation" i
 - Never edit files in `generated/`.
 ```
 
-A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule.
+A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule. For web pages, write your colours and typefaces down and let the [Claude frontend design skill](/blog/claude-frontend-design-skill/) plan the look.
 
 For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes.
 

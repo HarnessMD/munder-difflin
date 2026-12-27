@@ -96,7 +96,7 @@ It does not help when the problem is not the patterns.
 
 * **AI detectors.** This page makes no promise about them. Wikipedia's page tells its own editors not to rely only on AI detection tools, because they have "non-trivial error rates".
 * **Your voice.** Removing tells is not the same as sounding like you. OpenAI's [Write in your voice](https://learn.chatgpt.com/training/walkthroughs/write-in-your-voice) walkthrough shows a setting under Personalization, then Writing, called Reference my writing style.
-* **Thin content.** Wikipedia says the list is "descriptive, not prescriptive" and that the patterns are signs of a problem, "not the problem itself". A draft with nothing to say stays empty after the edit.
+* **Thin content.** Wikipedia says the list is "descriptive, not prescriptive" and that the patterns are signs of a problem, "not the problem itself". A draft with nothing to say stays empty after the edit. For that problem, see [what AI slop is](/blog/what-is-ai-slop/) and how to put your own facts in first.
 * **Clean drafts.** As the run shows, a short draft from a newer model may have little to remove.
 
 If you want plainer sentences as well, our [ASD-STE100 prompting](/blog/asd-ste100-prompting/) page has a one line trick for that. If you write in ChatGPT all day, [ChatGPT Work](/blog/chatgpt-work/) explains its newer modes.

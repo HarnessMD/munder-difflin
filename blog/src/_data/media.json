@@ -9332,5 +9332,115 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "muse-vs-chatgpt-vs-claude": {
+    "title": "Muse vs ChatGPT vs Claude vs Grok Bot: Which AI Agent Should a Founder Actually Use?",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/muse-vs-chatgpt-vs-claude/hero.png",
+      "alt": "A bright waiting room in the morning with four agents side by side on four equal chairs, named Muse, ChatGPT, Claude and Grok Bot. Muse holds a shopping bag and a phone, ChatGPT a thick ring binder, Claude a breakfast tray with envelopes and a small calendar, and Grok Bot holds one long sheet together with two small bots. On the right a founder with a clipboard leans out of an open door and waves the next one in. Title: Muse vs ChatGPT vs Claude vs Grok Bot.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "muse-network": {
+    "title": "Muse Network: Your AI Agent Can Now Talk to Your Friends' AI Agents",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/muse-network/hero.png",
+      "alt": "Two bright houses stand side by side on a green hill in morning light. In each open upstairs window a small robot agent, one mint and one sky blue, holds a paper cup telephone, and a tight string joins the two cups. The blue one also marks a day on a wall calendar. In the garden between the houses their two owners sit at a small table with two cups, laughing, with their phones face down. Title: Muse Network.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-ai-slop": {
+    "title": "What Is AI Slop? How to Spot It in Your Own Draft",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/what-is-ai-slop/hero.png",
+      "alt": "Pixel art. A big grey machine drops the same grey mush onto a row of trays on a belt, while one person holds up a single clean plate with a clear page on it. Title: What is AI slop?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "why-ai-agrees-with-you": {
+    "title": "AI Sycophancy: Why AI Agrees With You, and What to Ask Instead",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/why-ai-agrees-with-you/hero.png",
+      "alt": "Pixel art. A person holds up a drawing of a boat with a big hole in it. Four colleagues at a long table are bobbleheads on springs, all nodding and smiling. One colleague sits still and points at the hole. Title: Why AI agrees with you.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "muse-glimmer-1-5": {
+    "title": "Muse Glimmer 1.5: Will It Run on Your Computer, and for What?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/muse-glimmer-1-5/hero.png",
+      "alt": "Pixel art. A huge round mint robot with a glowing yellow face squeezes through the door of a small home office and waves. A person holds a tape measure against the door frame, and an open laptop on the desk is made up like a bed with a pillow and a blanket. Title: Muse Glimmer 1.5: will it run on yours?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-frontend-design-skill": {
+    "title": "Claude Frontend Design Skill: What It Does and How to Steer It",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-frontend-design-skill/hero.png",
+      "alt": "Pixel art. Seven web pages with little legs stand in an identity parade. Six have exactly the same face. One tall mint and blue page with a big white teapot stands on its toes, and a smiling person with a clipboard points at it. Title: Claude frontend design skill: stop the lookalike pages.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-for-legal": {
+    "title": "Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-for-legal/hero.png",
+      "alt": "Pixel art. A contract as long as a street runs down the steps of a stone building. Three small robots flag, measure and highlight it, and at the signature line a lawyer with a briefcase holds the only pen, as tall as they are. Title: Claude for Legal: it drafts, a lawyer reads it.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-for-blender": {
+    "title": "Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-for-blender/hero.png",
+      "alt": "Pixel art. A creator on a stool speaks through a small megaphone in a bright studio with a grid floor. Three colleagues on scaffolding turn a cube as tall as a house into a cosy home: one lifts off a corner, one rolls in a round window and one hangs a lamp. A second, untouched cube stands under a glass dome. Title: Claude for Blender: tell it what to build.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-jev": {
+    "title": "What Is Jev? TypeSafe AI's Model That Picks and Scores Instead of Writing",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-jev/hero.png",
+      "alt": "Pixel art. A small mime in a striped shirt and a blue beret holds up a giant foam hand that points at the middle one of three office doors, while two colleagues with a parcel look that way. Title: What is Jev?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-webmcp": {
+    "title": "What Is WebMCP, and Should Your Shop Add It Now?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-webmcp/hero.png",
+      "alt": "Pixel art. A small robot with a basket stands on a stepladder, about to press a brass counter bell as big as the corner shop beside it. The shopkeeper leans out smiling, and a customer waits with a coffee. Title: What is WebMCP?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

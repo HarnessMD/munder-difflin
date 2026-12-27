@@ -97,6 +97,8 @@ Our rule on any plan: never paste passwords, keys or card numbers.
 
 If Claude edits your files, read [how to catch Claude changing your data](/blog/claude-changing-your-data/). More in the [Guides hub](/blog/topics/guides/).
 
+Reviewing contracts or court papers for clients? Read [how to set up Claude for Legal](/blog/claude-for-legal/).
+
 [Munder Difflin](https://harnessmd.com/download?src=does-claude-train-on-your-data&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. When it runs Claude Code, the rules above follow the Claude account you sign in with.
 
 ## Sources

@@ -51,6 +51,8 @@ These 12 apps include MCP clients. We checked their setup guides on 19 Dec 2026.
 
 “Unspecified” means the linked guide lists no plan requirement.
 
+With WebMCP, a proposed web standard, a web page can offer tools to an agent in the browser, without a separate MCP server: see [what WebMCP is](/blog/what-is-webmcp/).
+
 ## What commands do I copy for Claude Code, Codex or Antigravity?
 
 Pick your app and run just the line you need in your terminal. The first adds Notion. The second adds Playwright and can download code on first use. Check the package before you approve it.
@@ -87,6 +89,8 @@ Start with one question whose answer you can check. Say the launch date moved tw
 | Check a web page | [Playwright](/blog/playwright-mcp/) | Open the preview and read the date beside the signup button. Leave the form alone. |
 | Read a database | [Supabase](https://supabase.com/docs/guides/getting-started/mcp) | Count signups by day in the test project. Return counts only. |
 | Run work on your computer | [Munder Difflin](/blog/connect-munder-difflin-to-ai-with-mcp/) | Ask my writer to draft a correction from the approved date. Return the draft here. |
+
+Working in 3D? [Claude for Blender](/blog/claude-for-blender/) shows how to link Claude to an open scene and what to check before it runs code.
 
 <figure class="mg" data-scene="notes"><img src="/blog/assets/media/mcp-connectors/notes.png" width="1600" height="1200" loading="lazy" decoding="async" alt="A magnifying glass scans a notebook for the launch date. The answer gives 12 May and points to the launch plan on page 4."><figcaption>Check the date against the linked paragraph. A file called Final Final is a poor witness.</figcaption></figure>
 
