@@ -2254,6 +2254,8 @@ export class HiveManager {
   noteIntroHook(agentId: string, launch: string, event: string, sid?: string, prompt?: string): void {
     const pending = this.pendingIntro.get(agentId);
     if (!pending || pending.launch !== launch) return;
+    // The daemon can run another thread during this turn. It cannot claim the intro.
+    if (sid && pending.sid && sid !== pending.sid && (event === 'SessionStart' || event === 'UserPromptSubmit')) return;
     if (event === 'SessionStart' && !pending.submitted && sid && (!pending.sid || pending.sid === sid)) {
       pending.sid = sid;
       return;

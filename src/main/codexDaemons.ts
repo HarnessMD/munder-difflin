@@ -19,9 +19,10 @@
  * at once), so every entry point here is a no op on win32.
  */
 import { execFile } from 'node:child_process';
-import { lstatSync, readdirSync, readFileSync, readlinkSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
-import { codexRemoteAliasPath, CODEX_REMOTE_ALIAS_ROOT } from '../shared/codexRemote';
+import { lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync } from 'node:fs';
+import { dirname, join, resolve, sep } from 'node:path';
+import type { SpawnOptions } from './pty';
+import { codexRemoteAliasPath, CODEX_REMOTE_ALIAS_ROOT, CODEX_REMOTE_SOCKET_RELATIVE, codexRemoteEndpoint, withCodexRemoteArgs } from '../shared/codexRemote';
 import { parsePsIdentities, type ProcessIdentity } from './staleAgents';
 
 export const DAEMON_PID_FILE = join('app-server-daemon', 'daemon.pid');
@@ -36,6 +37,7 @@ export interface CodexDaemonDeps {
   /** pid to identity, for the pids still alive. Defaults to one `ps`. */
   identities?: (pids: number[]) => Promise<Map<number, ProcessIdentity>>;
   kill?: (pid: number) => void;
+  openFiles?: (pid: number) => Promise<string>;
   log?: (msg: string, detail?: unknown) => void;
   platform?: NodeJS.Platform;
 }
@@ -102,15 +104,133 @@ export async function stopCodexDaemon(ref: CodexDaemonRef, deps: CodexDaemonDeps
   return { ran: true, killed };
 }
 
+// A live remote client may have no local PTY. Require the control listener
+// to be the only socket. An unavailable or ambiguous process listing is busy.
+function openFiles(pid: number): Promise<string> {
+  if (process.platform !== 'darwin') return Promise.resolve('');
+  return new Promise(done => {
+    execFile('/usr/sbin/lsof', ['-nP', '-p', String(pid), '-Fptn'], { timeout: 2000 }, (err, stdout, stderr) => {
+      done(err || stderr ? '' : stdout);
+    });
+  });
+}
+
+// lsof names a socket by the path the kernel holds, which on macOS is under
+// /private/tmp for a /tmp alias, and the control socket is itself a link.
+function samePath(a: string, b: string): boolean {
+  const canon = (p: string): string => { try { return realpathSync(p); } catch { return resolve(p); } };
+  return canon(a) === canon(b);
+}
+
+function onlyListener(listing: string, pid: number, socket: string): boolean {
+  const lines = listing.split('\n');
+  const types = lines.filter(line => line.startsWith('t') && !/^t(REG|DIR|CHR|PIPE|FIFO|KQUEUE)$/.test(line));
+  const name = lines[lines.indexOf('tunix') + 1] ?? '';
+  return lines[0] === 'p' + pid && types.length === 1 && types[0] === 'tunix'
+    && name.startsWith('n') && samePath(name.slice(1), socket);
+}
+
 /** The daemons this run started, by hive agent id. */
 export class CodexDaemons {
-  private readonly refs = new Map<string, CodexDaemonRef>();
+  private readonly refs = new Map<string, CodexDaemonRef & { started?: Recorded; updater?: Recorded }>();
   private sweeping: Promise<unknown> = Promise.resolve();
 
   constructor(private readonly deps: CodexDaemonDeps) {}
 
   remember(agentId: string, ref: CodexDaemonRef): void { this.refs.set(agentId, ref); }
   has(agentId: string): boolean { return this.refs.has(agentId); }
+
+  /** Refresh only an idle process this app started for this exact agent home.
+   * Unlike shutdown, never signal a process if the graceful stop fails. */
+  private async refresh(agentId: string, alias: string, executable: string, busy: () => boolean): Promise<boolean> {
+    const ref = this.refs.get(agentId);
+    if (!ref?.started || ref.home !== alias || ref.executable !== executable || busy()) return false;
+    const { pid, startedAt } = ref.started;
+    const socket = join(alias, CODEX_REMOTE_SOCKET_RELATIVE);
+    const identities = this.deps.identities ?? psIdentities;
+    const live = await identities([pid]);
+    if (!isRecordedCodex(ref.started, live.get(pid))) return false;
+    const listing = await (this.deps.openFiles ?? openFiles)(pid);
+    if (!onlyListener(listing, pid, socket)) return false;
+    const current = readCodexPidFile(join(alias, DAEMON_PID_FILE));
+    if (this.refs.get(agentId) !== ref || busy() || current?.pid !== pid || current.startedAt !== startedAt
+        || readlinkSync(alias) !== join(ref.env.AGENT_DIR!, '.codex')) return false;
+    // The ref stays until the stop is confirmed, so stop() and stopAll() can
+    // still end a daemon this refresh could not.
+    const stopped = await this.deps.run(executable, ['app-server', 'daemon', 'stop'], ref.env, 10_000);
+    if (!stopped.ok || busy() || lstatSync(socket, { throwIfNoEntry: false }) || (await identities([pid])).has(pid)) return false;
+    // `daemon stop` leaves the updater helper running, still holding the old
+    // environment. End it only when it is the one this app saw start with this
+    // daemon; any other updater is left alone (its launch ID cannot match).
+    const updater = ref.updater;
+    const onDisk = readCodexPidFile(join(alias, UPDATER_PID_FILE));
+    if (updater && onDisk?.pid === updater.pid && onDisk.startedAt === updater.startedAt
+        && isRecordedCodex(updater, (await identities([updater.pid])).get(updater.pid))) {
+      (this.deps.kill ?? ((p: number) => { try { process.kill(p, 'SIGTERM'); } catch { /* gone */ } }))(updater.pid);
+      if (!await this.gone(updater)) return false;
+    }
+    if (this.refs.get(agentId) === ref) this.refs.delete(agentId);
+    return true;
+  }
+
+  /** Waits briefly for a signalled process to leave the process table. */
+  private async gone(rec: Recorded): Promise<boolean> {
+    const identities = this.deps.identities ?? psIdentities;
+    for (let i = 0; i < 10; i++) {
+      if (!isRecordedCodex(rec, (await identities([rec.pid])).get(rec.pid))) return true;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return false;
+  }
+
+  /** A recorded app-server process that is still running. A pid file left by a
+   *  process that has exited is not a daemon; the updater helper is not checked
+   *  here (it can outlive `daemon stop`, and its launch ID never matches). */
+  private async daemonRunning(alias: string): Promise<boolean> {
+    const rec = readCodexPidFile(join(alias, DAEMON_PID_FILE));
+    if (!rec) return false;
+    const live = await (this.deps.identities ?? psIdentities)([rec.pid]);
+    return isRecordedCodex(rec, live.get(rec.pid));
+  }
+
+  /** The daemon and its updater inherit this environment exactly once. */
+  async startForSpawn(opts: SpawnOptions, agentId: string, alias: string, executable: string, busy: () => boolean): Promise<boolean> {
+    const socket = join(alias, CODEX_REMOTE_SOCKET_RELATIVE);
+    const fallback = () => {
+      if (opts.env) delete opts.env.MD_INTRO_LAUNCH;
+      return false;
+    };
+    const home = opts.env?.CODEX_HOME;
+    if (!home || !opts.env?.HIVE_ROOT || opts.env.AGENT_ID !== agentId ||
+        opts.env.AGENT_DIR !== join(opts.env.HIVE_ROOT, 'agents', agentId) ||
+        join(opts.env.AGENT_DIR, '.codex') !== home || readlinkSync(alias) !== home ||
+        codexRemoteAliasPath(home, agentId, dirname(alias)) !== alias) return fallback();
+    if (lstatSync(socket, { throwIfNoEntry: false })) {
+      if (!opts.env.MD_INTRO_LAUNCH || !await this.refresh(agentId, alias, executable, busy)) return fallback();
+    }
+    if (busy() || await this.daemonRunning(alias) || readlinkSync(alias) !== home ||
+        lstatSync(socket, { throwIfNoEntry: false })) return fallback();
+    const env = { ...process.env, ...opts.env, CODEX_HOME: alias };
+    const started = await this.deps.run(executable, ['app-server', 'daemon', 'start'], env, 20_000);
+    if (!started.ok) {
+      this.deps.log?.('[codex-remote] daemon start failed; starting local TUI:', started.error);
+      return fallback();
+    }
+    const record = readCodexPidFile(join(alias, DAEMON_PID_FILE));
+    const updater = readCodexPidFile(join(alias, UPDATER_PID_FILE));
+    // Tracked from here on: a failure below must not leave a detached daemon
+    // that nothing stops and that blocks every later start.
+    this.refs.set(agentId, { home: alias, executable, env, started: record ?? undefined, updater: updater ?? undefined });
+    const enabled = await this.deps.run(executable, ['app-server', 'daemon', 'enable-remote-control'], env, 20_000);
+    if (!enabled.ok || !lstatSync(socket, { throwIfNoEntry: false })) {
+      this.deps.log?.('[codex-remote] remote control unavailable; starting local TUI:', enabled.error);
+      await this.stop(agentId);
+      return fallback();
+    }
+    opts.env = { ...opts.env, CODEX_HOME: alias };
+    opts.args = withCodexRemoteArgs(opts.args ?? [], codexRemoteEndpoint(alias));
+    return true;
+  }
 
   /** The agent ended for good: stop its daemon. Fire and forget for callers. */
   stop(agentId: string): Promise<void> {

@@ -187,12 +187,10 @@ import { loadModelCatalog } from './modelCatalog';
 import {
   CODEX_REMOTE_SOCKET_RELATIVE,
   codexRemoteAliasPath,
-  codexRemoteEndpoint,
   codexRemoteSocketFits,
   codexWritableRootsToml,
   isCodexResumeArgs,
   splitCodexAddDirs,
-  withCodexRemoteArgs,
   withoutCodexDaemon
 } from '../shared/codexRemote';
 
@@ -383,17 +381,7 @@ async function enableCodexRemoteForSpawn(
   // visible in ChatGPT mobile until it is started fresh.
   if (isCodexResumeArgs(opts.args ?? [])) {
     console.log('[codex-remote] a resume cannot carry the permission flags on a remote app-server; starting the local TUI for', agentId);
-    // Taking --remote off the command line is not the whole job. A restart KEEPS
-    // this agent's daemon alive on purpose, so the agent coming straight back
-    // reuses it (teardownPty), and `codex resume` joins "the shared
-    // background server ... even if it is already running" (0.164.0). The local
-    // resume would then be a remote task by adoption and be refused all over
-    // again — the crash loop of 8 Nov 2026 (three agents, a model change on a
-    // live floor). So stop that server and tell this one invocation to run alone.
-    // Both, and only when a control socket is really there: that is the one
-    // situation this can happen in, and the one that proves the installed CLI
-    // knows the flag. The daemon is not the session — the rollout is on disk in
-    // CODEX_HOME, so nothing is lost and the next fresh start brings one back.
+    // Keep the resume local without disconnecting an existing remote client.
     try {
       // The launch sweep may be stopping an earlier run's daemon right now; a
       // resume must read the socket after it, not through it.
@@ -403,7 +391,6 @@ async function enableCodexRemoteForSpawn(
       // The real home is also the one the resume runs with, an owner home included.
       const alias = codexRemoteAliasPath(realHome, agentId);
       if (existsSync(join(realHome, CODEX_REMOTE_SOCKET_RELATIVE)) || existsSync(join(alias, CODEX_REMOTE_SOCKET_RELATIVE))) {
-        await codexDaemons.stop(agentId);
         opts.args = withoutCodexDaemon(opts.args ?? []);
         console.log('[codex-remote] the resume runs off the shared app-server (--no-daemon) for', agentId);
       }
@@ -429,6 +416,7 @@ async function enableCodexRemoteForSpawn(
     if (existsSync(alias)) {
       const st = lstatSync(alias);
       if (!st.isSymbolicLink() || resolve(dirname(alias), readlinkSync(alias)) !== resolve(realHome)) {
+        if (opts.env) delete opts.env.MD_INTRO_LAUNCH;
         console.warn('[codex-remote] short home alias is occupied; starting local TUI:', alias);
         return false;
       }
@@ -450,42 +438,10 @@ async function enableCodexRemoteForSpawn(
       writeFileSync(configPath, next, 'utf8');
     }
 
-    const socket = join(alias, CODEX_REMOTE_SOCKET_RELATIVE);
-    const env: NodeJS.ProcessEnv = {
-      ...process.env,
-      ...(opts.env ?? {}),
-      CODEX_HOME: alias
-    };
-    // shellEnv's resolver mirrors PtyManager's (which is private + returns
-    // {path, found}); the daemon just needs the best executable path.
-    const executable = resolveCliCommand(opts.command);
-    const started = await runCodexDaemonCommand(
-      executable,
-      ['app-server', 'daemon', 'start'],
-      env
-    );
-    if (!started.ok) {
-      console.warn('[codex-remote] daemon start failed; starting local TUI:', started.error);
-      return false;
-    }
-    const enabled = await runCodexDaemonCommand(
-      executable,
-      ['app-server', 'daemon', 'enable-remote-control'],
-      env
-    );
-    if (!enabled.ok) {
-      console.warn('[codex-remote] enable failed; starting local TUI:', enabled.error);
-      return false;
-    }
-    codexDaemons.remember(agentId, { home: alias, executable, env });
-    if (!existsSync(socket)) {
-      console.warn('[codex-remote] daemon returned without a control socket; starting local TUI');
-      return false;
-    }
-    opts.env = { ...(opts.env ?? {}), CODEX_HOME: alias };
-    opts.args = withCodexRemoteArgs(opts.args ?? [], codexRemoteEndpoint(alias));
-    return true;
+    return await codexDaemons.startForSpawn(opts, agentId, alias, resolveCliCommand(opts.command),
+      () => !!ptyManager.envOf(opts.id) || [...ptyToAgent].some(([id, agent]) => id !== opts.id && agent === agentId));
   } catch (e) {
+    if (opts.env) delete opts.env.MD_INTRO_LAUNCH;
     console.warn('[codex-remote] setup failed; starting local TUI:',
       e instanceof Error ? e.message : e);
     return false;

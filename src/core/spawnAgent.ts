@@ -790,6 +790,10 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const github = githubStartEnv(githubToken(integrations.listRecords?.() ?? [], (ref, use) => integrations.getSecret(ref, use)), { GIT_CONFIG_COUNT: process.env.GIT_CONFIG_COUNT, ...(opts.env ?? {}) });
       if (Object.keys(github).length > 0) opts.env = { ...(opts.env ?? {}), ...github };
     }
+    // Remote hooks inherit the app-server environment, captured before the TUI starts.
+    const launch = opts.hive && introAt >= 0 && !shorten && RESUME_INTRO_TRUSTED.has(provider)
+      ? randomUUID() : undefined;
+    if (launch) opts.env = { ...opts.env, MD_INTRO_LAUNCH: launch };
     // Codex Remote is daemon-based (there is no `/remote-control` slash command).
     // Start/enable the daemon under this agent's isolated CODEX_HOME and connect
     // the TUI to it so the thread is visible in ChatGPT mobile. Best-effort: an
@@ -812,12 +816,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // restore mints a new grant against this launch's port. Not in asGiven, so a
     // later restart is granted fresh too.
     if (opts.hive) opts.env = { ...(opts.env ?? {}), ...brokerGrants.grant(opts.id, opts.env?.AGENT_DIR) };
-    const launch = opts.hive && introAt >= 0 && !shorten && RESUME_INTRO_TRUSTED.has(provider)
-      ? randomUUID() : undefined;
     if (opts.hive) hive.cancelPendingIntro(opts.hive.id, opts.id);
-    if (launch) opts.env = { ...opts.env, MD_INTRO_LAUNCH: launch };
     const res = ptyManager.spawn(opts, owner);
-    if (res.ok && !res.cmdFallback && opts.hive && launch) {
+    if (res.ok && !res.cmdFallback && opts.hive && launch && opts.env?.MD_INTRO_LAUNCH === launch) {
       hive.expectIntro(opts.hive.id, opts.id, launch, full, resumedSession);
     }
     if (!res.ok && opts.hive) brokerGrants.release(opts.id);

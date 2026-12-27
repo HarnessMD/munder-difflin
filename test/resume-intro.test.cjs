@@ -125,7 +125,7 @@ test('compaction of an adopted session invalidates its owner but leaves other se
 });
 
 // Exercise the real injection, session walk and spawn path without starting a CLI.
-async function spawnFixture(t) {
+async function spawnFixture(t, enableCodexRemoteForSpawn = async () => false) {
   const { home, hive, meta } = fixture(t);
   const injection = await hive.ensureAgent(meta);
   const { full, short } = injection.intro;
@@ -139,7 +139,7 @@ async function spawnFixture(t) {
     claudeHookTransport: () => undefined, ensureClaudePermissionsAccepted() {}, modelForRole: () => undefined,
     hive, memory: inactive, knowledge: inactive, readConfig: () => ({}),
     launchEnvReady() {}, nextRestoreSlowSeq: () => 0, isPackaged: () => true,
-    skillsResourceDir: () => undefined, syncKeepAwake() {}, enableCodexRemoteForSpawn() {},
+    skillsResourceDir: () => undefined, syncKeepAwake() {}, enableCodexRemoteForSpawn,
     integrations: { listSecretRefs: () => [] }, brokerGrants: { grant: () => ({}), release() {} },
     spawnFailReason: () => 'unknown',
     loginWatcher: { track() {} }, workerWake: { noteSpawn() {} },
@@ -271,4 +271,216 @@ test('only the current, introduced session in this Codex home gets a short promp
   await spawn({ id: 'pty4', command: 'claude', noAutoInstall: true, cwd: home, hive: claude, args }, null);
   assert.deepEqual(f.argv.slice(0, args.length), args);
   assert.ok(f.argv[f.argv.indexOf('--append-system-prompt') + 1].includes('HIVE PROTOCOL'));
+});
+
+
+test('the full launch ID reaches daemon setup before the terminal starts', async t => {
+  let daemon;
+  const f = await spawnFixture(t, async opts => { daemon = opts.env.MD_INTRO_LAUNCH; return true; });
+  const terminal = await f.start();
+  assert.ok(terminal);
+  assert.equal(daemon, terminal);
+});
+
+test('dropping a stale daemon launch ID also disarms confirmation', async t => {
+  const f = await spawnFixture(t, async opts => { delete opts.env.MD_INTRO_LAUNCH; return false; });
+  assert.equal(await f.start(), undefined);
+  assert.equal(f.hive.pendingIntro.has(f.meta.id), false);
+});
+
+for (const event of ['SessionStart', 'UserPromptSubmit']) {
+  test(event + ' on a second thread cannot cancel the submitted intro', async t => {
+    const f = await spawnFixture(t);
+    await f.start();
+    f.hook('SessionStart', 'mine');
+    f.hook('UserPromptSubmit', 'mine', f.full);
+    f.hook(event, 'other', 'unrelated');
+    assert.equal(f.hive.introducedSession(f.meta.id), undefined);
+    f.hook('Stop', 'mine');
+    assert.equal(f.hive.introducedSession(f.meta.id), 'mine');
+  });
+}
+
+for (const change of ['one character', 'CRLF', 'trailing newline', 'wrong launch', 'other session']) {
+  test(change + ' cannot confirm the pending intro', async t => {
+    const f = await spawnFixture(t);
+    const launch = await f.start();
+    f.hook('SessionStart', 'mine');
+    const prompt = change === 'one character' ? 'X' + f.full.slice(1)
+      : change === 'CRLF' ? f.full.replaceAll('\n', '\r\n')
+      : change === 'trailing newline' ? f.full + '\n' : f.full;
+    f.hook('UserPromptSubmit', change === 'other session' ? 'other' : 'mine', prompt,
+      change === 'wrong launch' ? launch + '-old' : launch);
+    f.hook('Stop', 'mine');
+    assert.equal(f.hive.introducedSession(f.meta.id), undefined);
+  });
+}
+
+// Use the production daemon command builder and a real temporary home alias.
+// Only the Codex process and its OS observations are simulated.
+async function daemonFixture(t) {
+  const fs = require('node:fs');
+  const { CodexDaemons, DAEMON_PID_FILE, UPDATER_PID_FILE } = loadTs('src/main/codexDaemons.ts');
+  const { codexRemoteAliasPath, CODEX_REMOTE_SOCKET_RELATIVE, isCodexResumeArgs } = loadTs('src/shared/codexRemote.ts');
+  const calls = [];
+  let alias, socket, pidFile, updaterFile, running = false, pid = 100, updater = 0;
+  const state = { idle: true, busy: false, stop: 'ok', enable: 'ok', calls, killed: [] };
+  // lsof names the socket by another spelling of the same path (macOS: /private/tmp for /tmp).
+  const lsofName = () => state.otherSpelling ? socket.replace(state.otherSpelling.real, state.otherSpelling.link) : socket;
+  const daemons = new CodexDaemons({
+    identities: async pids => {
+      const live = new Map();
+      if (running && pids.includes(pid)) live.set(pid, { command: 'codex', startedAt: 'start-' + pid });
+      if (updater && pids.includes(updater)) live.set(updater, { command: 'codex', startedAt: 'start-' + updater });
+      return live;
+    },
+    kill: p => { state.killed.push(p); if (p === updater) updater = 0; if (p === pid) running = false; },
+    openFiles: async pid => state.unreadable ? '' :
+      'p' + pid + '\nf5\ntunix\nn' + lsofName() + '\n' + (state.idle ? '' : 'f6\ntIPv4\nnconnected\n'),
+    run: async (exe, args, env) => {
+      assert.equal(exe, 'test-codex');
+      assert.deepEqual(args.slice(0, 2), ['app-server', 'daemon']);
+      assert.equal(env.CODEX_HOME, alias);
+      assert.equal(env.AGENT_ID, 'worker');
+      calls.push([args[2], env.MD_INTRO_LAUNCH]);
+      if (args[2] === 'stop') {
+        if (state.stop === 'failed') return { ok: false };
+        if (state.stop === 'ok') {
+          running = false;
+          fs.renameSync(socket, socket + '.stopped');
+          fs.renameSync(pidFile, pidFile + '.stopped');
+        }
+      } else if (args[2] === 'enable-remote-control') {
+        if (state.enable === 'failed') return { ok: false, error: 'enable failed' };
+      } else if (args[2] === 'start') {
+        running = true;
+        pid++;
+        if (state.updater) {
+          // Codex's pid-update-loop helper: `daemon stop` leaves it running.
+          updater = 500 + pid;
+          fs.mkdirSync(require('node:path').dirname(updaterFile), { recursive: true });
+          fs.writeFileSync(updaterFile, JSON.stringify({ pid: updater, processStartTime: 'start-' + updater }));
+        }
+        fs.mkdirSync(require('node:path').dirname(socket), { recursive: true });
+        fs.mkdirSync(require('node:path').dirname(pidFile), { recursive: true });
+        fs.writeFileSync(socket, 'fake listener');
+        fs.writeFileSync(pidFile, JSON.stringify({ pid, processStartTime: 'start-' + pid }));
+      }
+      return { ok: true };
+    }
+  });
+  const f = await spawnFixture(t, async (opts, id) => {
+    if (isCodexResumeArgs(opts.args)) return false;
+    if (!alias) {
+      alias = codexRemoteAliasPath(opts.env.CODEX_HOME, id, f.home);
+      fs.symlinkSync(opts.env.CODEX_HOME, alias, 'dir');
+      socket = join(alias, CODEX_REMOTE_SOCKET_RELATIVE);
+      pidFile = join(alias, DAEMON_PID_FILE);
+      updaterFile = join(alias, UPDATER_PID_FILE);
+    }
+    if (state.stranger) fs.writeFileSync(pidFile, JSON.stringify({ pid: 999, processStartTime: 'other' }));
+    return daemons.startForSpawn(opts, id, alias, 'test-codex', () => state.busy);
+  });
+  return { f, state, daemons, alive: () => ({ daemon: running, updater: !!updater }) };
+}
+
+test('remote hooks confirm only the full intro delivered via the daemon environment', async t => {
+  const { f, state } = await daemonFixture(t);
+  const id = await f.start();
+  assert.ok(id);
+  assert.deepEqual(state.calls, [['start', id], ['enable-remote-control', id]]);
+  assert.equal(f.argv[0], '--remote');
+  const daemonId = state.calls[0][1];
+  for (const event of ['SessionStart', 'UserPromptSubmit', 'Stop']) f.hook(event, 'mine', f.full, daemonId);
+  assert.equal(f.hive.introducedSession(f.meta.id), 'mine');
+  assert.equal(await f.start(true), undefined);
+  assert.equal(f.argv.at(-1), f.short);
+  assert.equal(f.hive.pendingIntro.has(f.meta.id), false);
+  f.hive.forgetIntroduced(f.meta.id);
+  const localId = await f.start(true);
+  assert.ok(localId && localId !== daemonId);
+  assert.equal(f.argv.at(-1), f.full);
+  assert.equal(state.calls.length, 2);
+  f.hook('UserPromptSubmit', 'mine', f.full, localId);
+  f.hook('Stop', 'mine', undefined, localId);
+  assert.equal(f.hive.introducedSession(f.meta.id), 'mine');
+});
+
+test('an owned idle daemon stops before a new start with a different launch ID', async t => {
+  const { f, state } = await daemonFixture(t);
+  const first = await f.start();
+  const next = await f.start();
+  assert.ok(next && first !== next);
+  assert.deepEqual(state.calls.slice(2), [['stop', first], ['start', next], ['enable-remote-control', next]]);
+});
+
+for (const reason of ['active remote', 'unknown activity', 'another terminal', 'changed owner', 'failed', 'still running']) {
+  test('daemon fallback keeps full intro for ' + reason, async t => {
+    const { f, state } = await daemonFixture(t);
+    const stale = await f.start();
+    state.idle = reason !== 'active remote';
+    state.unreadable = reason === 'unknown activity';
+    state.busy = reason === 'another terminal';
+    state.stranger = reason === 'changed owner';
+    state.stop = reason;
+    assert.equal(await f.start(), undefined);
+    assert.equal(f.hive.pendingIntro.has(f.meta.id), false);
+    assert.deepEqual(state.calls.slice(2), ['failed', 'still running'].includes(reason) ? [['stop', stale]] : []);
+    f.hook('UserPromptSubmit', 'mine', f.full, stale);
+    f.hook('Stop', 'mine', undefined, stale);
+    assert.equal(f.hive.introducedSession(f.meta.id), undefined);
+    await f.start(true);
+    assert.equal(f.argv.at(-1), f.full);
+  });
+}
+
+test('refresh: a daemon stop that leaves Codex\'s updater running still refreshes, and the old updater is ended', async t => {
+  const { f, state, daemons, alive } = await daemonFixture(t);
+  state.updater = true;
+  const first = await f.start();
+  const oldUpdater = 500 + 101;
+  const next = await f.start();
+  assert.ok(next && first !== next);
+  assert.deepEqual(state.calls.slice(2), [['stop', first], ['start', next], ['enable-remote-control', next]]);
+  assert.deepEqual(state.killed, [oldUpdater]);
+  assert.ok(daemons.has(f.meta.id));
+  assert.deepEqual(alive(), { daemon: true, updater: true });
+});
+
+test('refresh: a stop that cannot be confirmed keeps the daemon tracked for shutdown', async t => {
+  const { f, state, daemons, alive } = await daemonFixture(t);
+  await f.start();
+  state.stop = 'still running';
+  assert.equal(await f.start(), undefined);
+  assert.equal(f.hive.pendingIntro.has(f.meta.id), false);
+  assert.ok(daemons.has(f.meta.id), 'the ref must survive an unconfirmed stop');
+  await daemons.stopAll(1_000);
+  assert.equal(alive().daemon, false);
+});
+
+test('enable-remote-control failure stops the daemon it just started and keeps the full intro', async t => {
+  const { f, state, daemons, alive } = await daemonFixture(t);
+  state.updater = true;
+  state.enable = 'failed';
+  assert.equal(await f.start(), undefined);
+  assert.equal(f.hive.pendingIntro.has(f.meta.id), false);
+  assert.deepEqual(state.calls.map(c => c[0]), ['start', 'enable-remote-control', 'stop']);
+  assert.deepEqual(alive(), { daemon: false, updater: false });
+  assert.equal(daemons.has(f.meta.id), false);
+  state.enable = 'ok';
+  const id = await f.start();
+  assert.ok(id, 'a later start is not blocked by the earlier failure');
+});
+
+test('refresh: the lsof socket path is compared after resolving symlinks', async t => {
+  const fs = require('node:fs');
+  const { f, state } = await daemonFixture(t);
+  const first = await f.start();
+  const link = f.home + '-link';
+  fs.symlinkSync(f.home, link, 'dir');
+  t.after(() => { try { fs.unlinkSync(link); } catch {} });
+  state.otherSpelling = { real: f.home, link };
+  const next = await f.start();
+  assert.ok(next && first !== next);
+  assert.deepEqual(state.calls.slice(2), [['stop', first], ['start', next], ['enable-remote-control', next]]);
 });
