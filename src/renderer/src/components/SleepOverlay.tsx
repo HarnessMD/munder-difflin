@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '@/store/store';
 import { PixelButton } from './PixelButton';
+import { displayHeading } from '@/design/displayText';
 
 const setWaking = (agentId: string, waking: boolean): void =>
   useStore.setState((s) => ({ agents: s.agents.map((a) => (a.id === agentId && (waking ? a.sleeping : a.waking) ? { ...a, waking } : a)) }));
@@ -38,7 +39,7 @@ export function SleepOverlay({ ptyId }: { ptyId: string }) {
         boxShadow: 'inset 0 0 0 1px var(--cth-ink-500), var(--cth-shadow-hard)'
       }}
     >
-      <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px', textTransform: 'uppercase', color: 'var(--cth-ink-900)' }}>
+      <span style={{ ...displayHeading(8, 12), textTransform: 'uppercase', color: 'var(--cth-ink-900)' }}>
         {waking ? t('pro.agentSleep.waking', 'Waking up') : t('pro.status.sleeping', 'Sleeping')}
       </span>
       <span style={{ fontSize: 12, lineHeight: '16px' }}>

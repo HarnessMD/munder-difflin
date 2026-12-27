@@ -1,5 +1,6 @@
 import { CSSProperties, ReactNode } from 'react';
 import { AccentColorName } from '@/design/tokens';
+import { displayHeading } from '@/design/displayText';
 
 type Variant = 'default' | 'inset' | 'active' | 'terminal' | 'dialog';
 
@@ -63,9 +64,7 @@ export function PixelPanel({
             padding: '6px 12px 4px',
             background: accent ? `var(--cth-${accent})` : 'var(--cth-cream-200)',
             color: 'var(--cth-ink-900)',
-            fontFamily: 'var(--cth-font-display)',
-            fontSize: 'var(--cth-text-display-md)',
-            lineHeight: 'var(--cth-lh-display-md)',
+            ...displayHeading('var(--cth-text-display-md)', 'var(--cth-lh-display-md)'),
             boxShadow: 'inset 0 -1px 0 var(--cth-ink-900)'
           }}
         >

@@ -5,6 +5,7 @@ import { PixelBadge } from './PixelBadge';
 import { useStore } from '@/store/store';
 import { MarkdownPreview } from '@/markdown/MarkdownPreview';
 import { useRtl } from '@/i18n/useDirection';
+import { displayHeading, displayText } from '@/design/displayText';
 import { openQuestion as openAsk, waitsOnHuman as waitsOnHumanShared } from '@shared/humanAsk';
 import { PixelButton } from './PixelButton';
 import { PixelPanel } from './PixelPanel';
@@ -242,7 +243,7 @@ export function TasksKanban() {
         display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', flexShrink: 0,
         borderBottom: '1px solid var(--cth-ink-300)'
       }}>
-        <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 9, color: 'var(--cth-ink-500)' }}>
+        <span style={{ ...displayText(9), color: 'var(--cth-ink-500)' }}>
           {t('kanban.count', { count: tasks.length })}
         </span>
         <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--cth-ink-300)' }}>
@@ -264,10 +265,10 @@ export function TasksKanban() {
               <div style={{
                 display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px 4px',
                 background: col.accent, boxShadow: 'inset 0 -1px 0 var(--cth-ink-900)',
-                fontFamily: 'var(--cth-font-display)', fontSize: 9, color: 'var(--cth-ink-900)'
+                ...displayHeading(9), color: 'var(--cth-ink-900)'
               }}>
                 {t(col.labelKey)}
-                <span style={{ marginLeft: 'auto', fontSize: 11, fontFamily: 'var(--cth-font-ui)' }}>{cards.length}</span>
+                <span style={{ marginLeft: 'auto', fontSize: 11, fontFamily: 'var(--cth-font-ui)', fontWeight: 400 }}>{cards.length}</span>
               </div>
               <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {cards.length === 0 && (
@@ -337,7 +338,7 @@ function TaskCard({ task, accent, assigneeName, onOpen, onDismiss }: {
             display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
           }}>{task.title}</span>
           {assigneeName && (
-            <span style={{ fontSize: 10, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-display)' }}>
+            <span style={{ ...displayText(10), color: 'var(--cth-ink-500)' }}>
               {assigneeName.toUpperCase()}
             </span>
           )}
@@ -345,7 +346,7 @@ function TaskCard({ task, accent, assigneeName, onOpen, onDismiss }: {
         {waitsOnHuman(task) && (
           <span title={t('kanban.needsYouTitle')} style={{
             alignSelf: 'center', marginRight: 18, flexShrink: 0,
-            fontFamily: 'var(--cth-font-display)', fontSize: 10, padding: '2px 5px 1px',
+            ...displayText(10), padding: '2px 5px 1px',
             background: 'var(--cth-lilac)', color: 'var(--cth-ink-900)',
             boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)'
           }}>?</span>
@@ -423,14 +424,14 @@ export function TaskDetail({ task, all, assigneeName, onMove, onAssign, onClose 
                 fontFamily: 'var(--cth-font-mono)', fontSize: 10, color: 'var(--cth-ink-500)'
               }}>{task.id}</span>
               <span style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 8, padding: '2px 6px 1px',
+                ...displayText(8), padding: '2px 6px 1px',
                 background: col.accent, color: 'var(--cth-ink-900)', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)'
               }}>{t(col.labelKey)}</span>
               {assigneeName
                 ? <PixelBadge status="working" label={assigneeName} />
                 : <span style={{ fontSize: 11, color: 'var(--cth-ink-300)' }}>{t('kanban.unassigned')}</span>}
               <PriorityDots level={Math.max(1, Math.min(5, task.priority))} />
-              <span style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-display)' }}>
+              <span style={{ marginLeft: 'auto', ...displayText(10), color: 'var(--cth-ink-500)' }}>
                 {isNaN(created.getTime()) ? '' : created.toLocaleString()}
               </span>
             </div>
@@ -450,7 +451,7 @@ export function TaskDetail({ task, all, assigneeName, onMove, onAssign, onClose 
                 "view earlier answers" link arrives from. */}
             {(task.humanQA?.length ?? 0) > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, color: 'var(--cth-ink-500)' }}>
+                <div style={{ ...displayHeading(8), color: 'var(--cth-ink-500)' }}>
                   {t('kanban.humanQA')}
                 </div>
                 {task.humanQA!.map((e, i) => (
@@ -461,7 +462,7 @@ export function TaskDetail({ task, all, assigneeName, onMove, onAssign, onClose 
                       boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)',
                       fontSize: 12, lineHeight: '17px', color: 'var(--cth-ink-900)'
                     }}>
-                      <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, flexShrink: 0, marginTop: 2 }}>Q</span>
+                      <span style={{ ...displayHeading(8), flexShrink: 0, marginTop: 2 }}>Q</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <MarkdownPreview source={e.q} variant="card" />
                       </div>
@@ -473,13 +474,13 @@ export function TaskDetail({ task, all, assigneeName, onMove, onAssign, onClose 
                         boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)',
                         fontSize: 12, lineHeight: '17px', color: 'var(--cth-ink-900)'
                       }}>
-                        <span style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, flexShrink: 0, marginTop: 2 }}>A</span>
+                        <span style={{ ...displayHeading(8), flexShrink: 0, marginTop: 2 }}>A</span>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <MarkdownPreview source={e.a} variant="card" />
                         </div>
                       </div>
                     ) : (
-                      <div style={{ fontSize: 11, color: 'var(--cth-coral)', fontFamily: 'var(--cth-font-display)' }}>
+                      <div style={{ ...displayText(11), color: 'var(--cth-coral)' }}>
                         {t('kanban.awaitingAnswer')}
                       </div>
                     )}
@@ -491,7 +492,7 @@ export function TaskDetail({ task, all, assigneeName, onMove, onAssign, onClose 
             {/* Dependencies, resolved to titles */}
             {deps.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, color: 'var(--cth-ink-500)' }}>
+                <div style={{ ...displayHeading(8), color: 'var(--cth-ink-500)' }}>
                   {t('kanban.dependsOn')}
                 </div>
                 {deps.map((d) => {
@@ -567,5 +568,5 @@ const selectStyle: React.CSSProperties = {
 };
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, color: 'var(--cth-ink-500)'
+  ...displayText(8), color: 'var(--cth-ink-500)'
 };

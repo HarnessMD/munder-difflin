@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { isComposingKey } from '@shared/imeGuard';
+import { displayHeading } from '@/design/displayText';
 
 export interface AgentNameEditorProps {
   name: string;
@@ -106,7 +107,7 @@ export function AgentNameEditor({
           border: 'none', outline: 'none',
           background: 'var(--cth-paper-100)',
           boxShadow: `inset 0 0 0 1px var(--cth-${error ? 'coral' : 'ink-300'})`,
-          fontFamily: 'var(--cth-font-display)', fontSize,
+          ...displayHeading(fontSize),
           color: 'var(--cth-ink-900)', textTransform: uppercase ? 'uppercase' : undefined
         }}
       />
@@ -119,7 +120,7 @@ export function AgentNameEditor({
         onDoubleClick={(event) => { event.stopPropagation(); beginEditing(); }}
         title={`${name} — double-click to rename`}
         style={{
-          fontFamily: 'var(--cth-font-display)', fontSize,
+          ...displayHeading(fontSize),
           color: 'var(--cth-ink-900)',
           minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
         }}

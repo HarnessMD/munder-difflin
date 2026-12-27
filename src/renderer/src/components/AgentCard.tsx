@@ -7,6 +7,7 @@ import { SpritePortrait } from './SpritePortrait';
 import { RealtimeMichaelToggle } from './RealtimeMichaelToggle';
 import { CostHud } from '@/realtime/CostHud';
 import { AccentColorName } from '@/design/tokens';
+import { displayHeading, displayText } from '@/design/displayText';
 import { OfficeCharacterName } from '@/scene/office/castRoster';
 import { AgentNameEditor } from './AgentNameEditor';
 import { EngineMark } from './EngineMark';
@@ -168,19 +169,19 @@ export function AgentCard({
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
             {/* Line 1: name, BOSS, 1:1, the status chip. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0, height: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5, minWidth: 0, height: 'max(14px, var(--cth-display-lh-min))' }}>
               {onRename ? (
                 <AgentNameEditor name={name} onCommit={onRename} uppercase fontSize={8} editRequest={editRequest} pencil={false} />
               ) : (
                 <span style={{
-                  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '13px',
+                  ...displayHeading(8, 13),
                   color: 'var(--cth-ink-900)', flex: 1, minWidth: 0,
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
                 }}>{name.toUpperCase()}</span>
               )}
               {isGod && (
                 <span data-boss style={{
-                  fontFamily: 'var(--cth-font-display)', fontSize: 7, lineHeight: '11px',
+                  ...displayText(7, 11),
                   background: `var(--cth-${accent})`, color: 'var(--cth-ink-900)',
                   padding: '1px 4px 0', flexShrink: 0
                 }}>{t('agentCard.boss')}</span>

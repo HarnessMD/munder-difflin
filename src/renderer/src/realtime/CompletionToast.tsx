@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { useStore } from '@/store/store';
+import { displayHeading, displayText } from '@/design/displayText';
 
 /** Mirrors the `window.cth.onRealtimeCompletion` payload (preload). `summary` is the
  *  human-speakable line Michael relays; the rest is context for this toast. */
@@ -116,9 +117,7 @@ export function CompletionToast(): JSX.Element | null {
               display: 'flex',
               alignItems: 'center',
               gap: 8,
-              fontFamily: 'var(--cth-font-display)',
-              fontSize: 8,
-              lineHeight: '12px',
+              ...displayHeading(8, 12),
               color: 'var(--cth-ink-900)',
               textTransform: 'uppercase'
             }}
@@ -133,9 +132,7 @@ export function CompletionToast(): JSX.Element | null {
                 border: 'none',
                 background: 'transparent',
                 cursor: 'pointer',
-                fontFamily: 'var(--cth-font-display)',
-                fontSize: 10,
-                lineHeight: '10px',
+                ...displayText(10, 10),
                 color: 'var(--cth-ink-700)',
                 padding: 0
               }}

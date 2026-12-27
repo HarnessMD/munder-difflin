@@ -11,6 +11,7 @@ import {
 import { formatWeekly, nextWeeklyFireMs, withSavedZone } from '@shared/weeklySchedule';
 import { receiverOptions, receiverShown, receiverWords, tempReceiverLabel, type ReceiverAgent, type ReceiverOption } from './receiverOptions';
 import { useRtl } from '@/i18n/useDirection';
+import { displayHeading } from '@/design/displayText';
 
 /**
  * SCHEDULES — recurring auto-dispatched missions. The oldest trigger type, and
@@ -134,7 +135,7 @@ export function SchedulesSection({ onSummary }: { onSummary?: (s: string) => voi
       )}
       {adding && (
         <SubCard>
-          <div style={{ fontFamily: 'var(--cth-font-display)', fontSize: 8, color: 'var(--cth-ink-500)' }}>{t('schedulesSection.newSchedule')}</div>
+          <div style={{ ...displayHeading(8), color: 'var(--cth-ink-500)' }}>{t('schedulesSection.newSchedule')}</div>
           <Field label={t('schedulesSection.label')}>
             <input
               value={mLabel}

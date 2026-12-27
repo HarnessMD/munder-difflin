@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { PixelButton } from './PixelButton';
 import { Icon } from './Icon';
 import type { BlockReason } from '@/store/store';
+import { displayHeading } from '@/design/displayText';
 
 export interface BlockedBannerProps {
   reason: BlockReason;
@@ -21,8 +22,7 @@ export function BlockedBanner({ reason, onAction }: BlockedBannerProps) {
     }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 8,
-        fontFamily: 'var(--cth-font-display)',
-        fontSize: 8, lineHeight: '12px',
+        ...displayHeading(8, 12),
         color: 'var(--cth-ink-900)',
         textTransform: 'uppercase'
       }}>

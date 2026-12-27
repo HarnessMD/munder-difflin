@@ -14,9 +14,10 @@ import type { HiveTask, HumanQA } from './TasksKanban';
 import { compareByNewestAsk } from './askMeOrder';
 import { composeAnswer, normalizeHumanQA, picksKey, splitHeadline, togglePick } from './humanQuestion';
 import { fmtWhen } from './fmtWhen';
+import { displayText } from '@/design/displayText';
 
 function tagStyle(background: string): CSSProperties {
-  const face: CSSProperties = { fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '14px', padding: '0 5px' };
+  const face: CSSProperties = { ...displayText(8, 14), padding: '0 5px' };
   return { ...face, display: 'inline-block', whiteSpace: 'nowrap', color: 'var(--cth-ink-900)', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)', background };
 }
 

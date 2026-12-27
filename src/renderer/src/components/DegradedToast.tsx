@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { degradedText } from '@/components/degradedText';
 import { followDegraded } from '@/components/degradedFeed';
 import { Icon } from '@/components/Icon';
+import { displayHeading, displayText } from '@/design/displayText';
 
 interface Notice { key: string; name: string; message: string }
 
@@ -53,9 +54,7 @@ export function DegradedToast(): JSX.Element | null {
               display: 'flex',
               alignItems: 'center',
               gap: 8,
-              fontFamily: 'var(--cth-font-display)',
-              fontSize: 8,
-              lineHeight: '12px',
+              ...displayHeading(8, 12),
               color: 'var(--cth-ink-900)',
               textTransform: 'uppercase'
             }}
@@ -70,9 +69,7 @@ export function DegradedToast(): JSX.Element | null {
                 border: 'none',
                 background: 'transparent',
                 cursor: 'pointer',
-                fontFamily: 'var(--cth-font-display)',
-                fontSize: 10,
-                lineHeight: '10px',
+                ...displayText(10, 10),
                 color: 'var(--cth-ink-700)',
                 padding: 0
               }}

@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 import { formatUsd } from '@shared/realtimePricing';
 import { useRealtimeCost } from './costStore';
 import { isComposingKey } from '@shared/imeGuard';
+import { displayText } from '@/design/displayText';
 
 const WARN_RATIO = 0.8;
 
@@ -34,9 +35,7 @@ const wrap: React.CSSProperties = {
   color: 'var(--cth-ink-900)'
 };
 const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-display)',
-  fontSize: 8,
-  lineHeight: '12px',
+  ...displayText(8, 12),
   color: 'var(--cth-ink-500)',
   textTransform: 'uppercase'
 };

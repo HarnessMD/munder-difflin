@@ -6,6 +6,7 @@ import { ProviderLogo } from './ProviderLogo';
 import { useStore, type Agent } from '@/store/store';
 import type { OfficeCharacterName } from '@/scene/office/castRoster';
 import { type AccentColorName } from '@/design/tokens';
+import { displayHeading, displayText } from '@/design/displayText';
 import {
   type AgentProvider,
   type HarnessConfig,
@@ -301,8 +302,7 @@ function Section({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
         <span style={{
-          fontFamily: 'var(--cth-font-display)',
-          fontSize: 9, lineHeight: '12px',
+          ...displayHeading(9, 12),
           color: 'var(--cth-ink-900)',
           textTransform: 'uppercase'
         }}>{label}</span>
@@ -317,8 +317,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <span style={{
-        fontFamily: 'var(--cth-font-display)',
-        fontSize: 8, lineHeight: '12px',
+        ...displayText(8, 12),
         color: 'var(--cth-ink-700)',
         textTransform: 'uppercase'
       }}>{label}</span>

@@ -21,6 +21,7 @@ import { Icon } from './Icon';
 import { AgentNameEditor } from './AgentNameEditor';
 import { useStore, type Agent } from '@/store/store';
 import { usePtyParser } from '@/hooks/usePtyParser';
+import { displayHeading } from '@/design/displayText';
 
 export interface AgentDetailPanelProps {
   agent: Agent;
@@ -158,7 +159,7 @@ export function AgentDetailPanel({ agent }: AgentDetailPanelProps) {
           <SpritePortrait character={agent.character} scale={1} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', minWidth: 0, lineHeight: '14px' }}>
+          <div style={{ display: 'flex', minWidth: 0, lineHeight: 'max(14px, var(--cth-display-lh-min))' }}>
             <AgentNameEditor
               name={agent.name}
               onCommit={(name) => renameAgent(agent.id, name)}
@@ -315,7 +316,7 @@ function EmptyTab({ title, children }: { title: string; children: React.ReactNod
       background: 'var(--cth-paper-200)'
     }}>
       <div style={{
-        fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px',
+        ...displayHeading(10, 14),
         color: 'var(--cth-ink-500)'
       }}>{title.toUpperCase()}</div>
       <p style={{

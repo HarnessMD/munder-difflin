@@ -10,6 +10,7 @@
 import { useTranslation } from 'react-i18next';
 import { PixelButton } from './PixelButton';
 import { useIntegrityIssues } from './integrityIssues';
+import { displayText } from '@/design/displayText';
 
 /** "Your settings (config.json)" and the like; any other file by its own name. */
 const NAMED: Record<string, string> = { 'config.json': 'integrity.file.config', 'tasks.json': 'integrity.file.tasks', 'registry.json': 'integrity.file.registry' };
@@ -33,7 +34,7 @@ export function IntegrityBanner() {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700 }}>
               <span style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 8, fontWeight: 400, lineHeight: '14px', padding: '0 5px',
+                ...displayText(8, 14), fontWeight: 400, padding: '0 5px',
                 display: 'inline-block', whiteSpace: 'nowrap', background: 'var(--cth-lemon-light)', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)',
               }}>{t('integrity.paused')}</span>
               <span>{t('integrity.title', { file: name })}</span>
