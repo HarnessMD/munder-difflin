@@ -1182,6 +1182,8 @@ const api = {
   }> => ipcRenderer.invoke('models:catalog', force),
   /** Skills already installed for the coding agents on this machine. */
   skillsLocal: (cwd?: string): Promise<LocalSkill[]> => ipcRenderer.invoke('skills:local', cwd),
+  skillsInstalledUrls: (entries: { name: string; url: string }[]): Promise<string[]> =>
+    ipcRenderer.invoke('skills:installedUrls', entries),
   /** The browsable skills catalog (cached; `force` re-fetches). */
   skillsCatalog: (force?: boolean): Promise<{
     skills: CatalogSkill[]; fetchedAt: number; stale: boolean; error?: string;

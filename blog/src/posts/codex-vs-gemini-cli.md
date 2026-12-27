@@ -3,6 +3,7 @@ title: "Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?"
 seoTitle: "Codex vs Gemini CLI (Oct 2026): Plans, Limits, Who Can Use Each"
 description: "Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick."
 date: 2026-10-19
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -16,7 +17,7 @@ faq:
   - q: "Is Gemini CLI still free?"
     a: "No. Google's notice says that on 18 Jun 2026 Gemini CLI stopped serving requests for Google AI Pro and Ultra and for people using it free of charge, and that those tiers are now supported via Antigravity CLI."
   - q: "Can I use Gemini 4 Argon in Gemini CLI?"
-    a: "Google advises against it. The Gemini CLI README says it \"has not been optimized for Gemini 4 Argon\" and points you to Antigravity instead. Checked 19 Oct 2026."
+    a: "No, not by Google's own advice. Argon is retired from the Gemini API: since 15 Dec 2026 calls to it go to Gemini 4 Carbon, and new projects can't call it. The Gemini CLI README, read 24 Dec 2026, says the tool is not tuned for the Gemini 4 series and points you to Antigravity CLI."
   - q: "How much does Codex cost?"
     a: "OpenAI's Codex pricing page on 19 Oct 2026 lists Free at $0, Go at $8 a month, Plus at $20, Pro from $100 and Business at $20 per user a month billed annually for 2 or more users. Plus is the first plan that lists the CLI and the IDE extension. You can also sign in with an API key and pay API prices."
   - q: "Are Codex and Gemini CLI open source?"
@@ -34,7 +35,7 @@ If you want both agents at once rather than one, [Munder Difflin](https://harnes
 
 **Codex CLI** is, in OpenAI's README, "a coding agent from OpenAI that runs locally on your computer". The same agent also comes as an IDE extension, a desktop app (`codex app`) and Codex Web. The README recommends you sign in with ChatGPT "to use Codex as part of your Plus, Pro, Business, Edu, or Enterprise plan". Apache 2.0, 129,915 stars and release rust-v0.163.0 (15 Oct 2026) on 19 Oct 2026. See [what is Codex](/blog/what-is-codex/).
 
-**Gemini CLI** is, in Google's README, "an open-source AI agent that brings the power of Gemini directly into your terminal". The same README now opens with two notes: unpaid tier and Google One users were moved to Antigravity CLI on 18 Jun 2026, and Gemini CLI "has not been optimized for Gemini 4 Argon". Apache 2.0, 107,454 stars and stable release v0.64.0 (13 Oct 2026) on 19 Oct 2026.
+**Gemini CLI** is, in Google's README, read 24 Dec 2026, "an open-source terminal agent maintained for enterprise Gemini Code Assist workflows on Google Cloud". The README opens with a notice: free and Google AI plan access moved to Antigravity CLI on 18 Jun 2026, and Gemini CLI is "Not tuned for the Gemini 4 series". Apache 2.0, 107,454 stars and stable release v0.64.0 (13 Oct 2026) on 19 Oct 2026.
 
 ## Codex vs Gemini CLI at a glance, checked 19 Oct 2026
 
@@ -44,7 +45,7 @@ If you want both agents at once rather than one, [Munder Difflin](https://harnes
 | Who can sign in | ChatGPT Plus and up, or an OpenAI API key | Paid Gemini API key, Vertex AI, Code Assist licences |
 | Free use | Free and Go list the desktop app only (19 Oct 2026) | Ended 18 Jun 2026, per Google's notice |
 | First plan with the CLI | Plus, $20 a month (19 Oct 2026) | Pay as you go with an API key; prices vary |
-| Models on the Plus card | GPT-6.1 Sol and GPT-6 Luna on Plus | Not optimised for Gemini 4 Argon, per its README |
+| Models on the Plus card | GPT-6.1 Sol and GPT-6 Luna on Plus | Not tuned for the Gemini 4 series, per its README (24 Dec 2026) |
 | Other places | IDE extension, desktop app, Codex Web, iOS | IDE integration |
 | Latest stable release | rust-v0.163.0, 15 Oct 2026 | v0.64.0, 13 Oct 2026 |
 

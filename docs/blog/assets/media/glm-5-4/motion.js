@@ -104,11 +104,11 @@
     },
   };
 
-  /* ---- 3. five garden gates: three open now, two still latched ---- */
+  /* ---- 3. five garden gates, all open now ---- */
   SC.gate = {
     dur: 9, still: 8.6,
     build(svg, api) {
-      const G = [["GLM Coding", "Plan", BLUE, "Open now", MINT, 1], ["ZCode", "", BLUE, "Open now", MINT, 1], ["Z.ai Chat", "", BLUE, "Open now", MINT, 1], ["API", "", LIL, "Coming soon", YEL, 0], ["Open", "weights", LIL, "Planned", SKY, 0]];
+      const G = [["GLM Coding", "Plan", BLUE, "Open now", MINT, 1], ["ZCode", "", BLUE, "Open now", MINT, 1], ["Z.ai Chat", "", BLUE, "Open now", MINT, 1], ["API", "", LIL, "Open now", MINT, 1], ["Open", "weights", LIL, "Open now", MINT, 1]];
       const T = [0.8, 1.6, 2.4, 3.4, 4.2];
       el("rect", { x: -10, y: 458, width: 820, height: 62, fill: MINT }, svg);
       el("path", { d: "M-10 458 H810 M-10 520 H810", stroke: INK, "stroke-width": 3 }, svg);
@@ -163,7 +163,7 @@
     build(svg) {
       el("rect", { x: 64, y: 44, width: 124, height: 42, rx: 21, fill: YEL, stroke: INK, "stroke-width": 2.5 }, svg);
       txt(svg, 126, 72, "Launch", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
-      txt(svg, 896, 72, "Checked 24 Nov 2026", { "text-anchor": "end", "font-size": 20, "font-weight": 500, fill: MUTE });
+      txt(svg, 896, 72, "Checked 24 Dec 2026", { "text-anchor": "end", "font-size": 20, "font-weight": 500, fill: MUTE });
       txt(svg, 60, 214, "GLM 5.4", { "font-size": 112, "font-weight": 700 });
       el("path", { d: "M68 246 H236", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       txt(svg, 64, 302, "Z.ai's first loop transformer model", { "font-size": 30, "font-weight": 500, fill: MUTE });
@@ -175,7 +175,7 @@
       el("rect", { x: 496, y: 352, width: 400, height: 136, rx: 22, fill: SKY, stroke: INK, "stroke-width": 3 }, svg);
       const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 9 : 21; return `${(542 + Math.cos(a) * r).toFixed(1)} ${(394 + Math.sin(a) * r).toFixed(1)}`; });
       el("path", { d: `M${pts.join(" L")} Z`, fill: YEL, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
-      txt(svg, 520, 460, "API coming soon", { "font-size": 30, "font-weight": 700 });
+      txt(svg, 520, 460, "Open weights and API", { "font-size": 30, "font-weight": 700 });
       return () => {};
     },
   };

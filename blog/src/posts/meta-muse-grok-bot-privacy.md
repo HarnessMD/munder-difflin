@@ -3,6 +3,7 @@ title: "Muse and Grok Bot Want Your Passwords. Here Is Who Can See Them"
 seoTitle: "Is Meta Muse Safe? Muse vs Grok Bot Privacy and Security"
 description: "Meta Muse and Grok Bot both ask for your logins. We read both companies' security docs: who sees your passwords, what trains on your chats, and how to keep AI agents on your own computer instead."
 date: 2026-09-26
+updated: 2026-12-26
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -29,7 +30,7 @@ thumb: "/blog/assets/media/meta-muse-grok-bot-privacy/lead-still.png"
 
 A personal AI agent is only useful if it can act for you. To act for you, it needs your logins. Meta Muse and SpaceXAI's Grok Bot both ask for them, and both keep them on a cloud computer the company runs.
 
-We read the security pages of both, [Meta's Muse privacy page](https://www.meta.com/help/artificial-intelligence/1047255454427887/) and [SpaceXAI's Grok Bot security FAQ](https://docs.x.ai/grok-bot/security-faq), and put the answers side by side. We also cover the third option: [Munder Difflin](https://harnessmd.com/download), which runs a team of work agents on your own computer so the logins never leave it. It is free and open source.
+We read both security pages, [Meta's Muse privacy page](https://www.meta.com/help/artificial-intelligence/1047255454427887/) and [SpaceXAI's Grok Bot security FAQ](https://docs.x.ai/grok-bot/security-faq). We also cover the third option: [Munder Difflin](https://harnessmd.com/download), which runs a team of work agents on your own computer so the logins never leave it. It is free and open source.
 
 <figure class="lead-loop"><video autoplay muted loop playsinline preload="metadata" width="1360" height="764" poster="/blog/assets/media/meta-muse-grok-bot-privacy/lead-still.png" aria-label="A looping animation that follows one login token. In Muse it goes into a password store the model cannot read. In Grok Bot it lands on a computer shared by three Bots. In Munder Difflin it goes into a write only secret broker on your laptop, then the real Memory screen shows memory stored in files you can read."><source src="/blog/assets/media/meta-muse-grok-bot-privacy/lead.mp4" type="video/mp4"><img src="/blog/assets/media/meta-muse-grok-bot-privacy/lead.gif" width="1360" height="764" alt="A looping animation that follows one login token. In Muse it goes into a password store the model cannot read. In Grok Bot it lands on a computer shared by three Bots. In Munder Difflin it goes into a write only secret broker on your laptop, then the real Memory screen shows memory stored in files you can read."></video><figcaption>Where your logins live: in Meta's vault, on one computer shared by all your Bots, or on your own machine.</figcaption></figure>
 <style>.lead-loop{margin:1.4rem 0 .6rem;border:1px solid #D9CFE0;border-radius:16px;overflow:hidden;background:#FFF8E7}.lead-loop video,.lead-loop img{display:block;width:100%;height:auto;margin:0}.lead-loop figcaption{font:500 13px/1.5 "Space Grotesk",system-ui,sans-serif;color:#6B5878;padding:10px 16px 14px;margin:0;border-top:1px solid #D9CFE0;background:#FCFAF0}</style>
@@ -46,21 +47,21 @@ We read the security pages of both, [Meta's Muse privacy page](https://www.meta.
 | Where is your data? | Meta's cloud | Cursor's cloud, in the US | Your disk |
 | Can you run it yourself? | No | No | Yes, it is open source (MIT) |
 
-Checked on 26 September 2026 against Meta's help page, SpaceXAI's security FAQ and the [Munder Difflin repo](https://github.com/chaitanyagiri/munder-difflin).
+Checked on 26 September 2026 against Meta's help page, SpaceXAI's security FAQ and the [Munder Difflin repo](https://github.com/chaitanyagiri/munder-difflin) (Muse's ads and Confidential VM: 26 December 2026).
 
 ## How Meta Muse protects you, and where it asks for a lot
 
 Muse has the stronger locks of the two hosted agents. Each person gets a separate Linux computer in the cloud. A guard called Sentinel sits outside the agent and has to approve anything that goes to the internet, and there are classifiers that look for prompt injection, where a web page or email tries to give the agent orders. Your passwords are kept in a store the model cannot see and are added at the network edge only when a task needs them. Payments use one time cards. Before it sends an email or buys something, it asks you, and Meta says many of those checks run outside the AI, so a tricked model cannot skip them.
 
-The trade is data. Muse works best when it can reach your email, calendar, payments and more. A WIRED reporter found it [kept suggesting more personal data](https://techbriefly.com/2026/09/21/meta-muse-ai-data-collection-scrutiny/) to hand over, from reading financials to photographing meals. And by default your chats can be used to train Meta's models.
+The trade is data. Muse works best when it can reach your email, calendar, payments and more. A WIRED reporter, [quoted by Futurism](https://futurism.com/artificial-intelligence/meta-muse-ai-agent-creepy), said its suggestions felt like a way to get more of their data.
 
 **To tighten Muse:**
 
-- Turn off model training in Settings. Meta says this also applies to past chats.
-- Connect only the apps a task needs. You choose each connector.
+- Turn off model training in Settings.
+- Connect only the apps a task needs.
 - Use Forget to remove a topic from its memory, or Reset Muse to delete everything.
 
-Meta says Muse does not share your chats or its computer's data with Meta's ad systems. It is also building a Confidential VM meant to keep your data private even from Meta. That is not available yet.
+Meta says Muse does not share your chats or its computer's data with Meta's ad systems, except through the [Interests Connector](https://www.meta.com/help/superintelligence/1047255454427887/). That sends your linked Meta accounts a summary of your interests, to shape content and (not before 31 March 2027) ads. Where Meta offers it ([most regions](https://muse.ai/blog/muse-interests-connector)), it is on automatically for signups from 22 December 2026; you can disconnect it in Settings. Even then, Meta says it uses information from Muse to personalise content across accounts in the same Accounts Centre. Meta's pages disagree on its Confidential VM, meant to be private even from Meta: [one help page](https://www.meta.com/help/superintelligence/947796291517569/) says you can choose it, [another](https://www.meta.com/help/superintelligence/1047255454427887/) says "in the future".
 
 ## How Grok Bot protects you, and the shared computer problem
 
@@ -94,6 +95,6 @@ The honest part: an agent on your computer can do whatever the tool you run it w
 
 ## So, is Meta Muse safe?
 
-Safe enough for many errands, if you switch off training and connect only what each task needs. Its locks are some of the best any hosted agent has. Grok Bot is fine for work where every Bot may share the same access, and risky where they should not. If you want your agents' memory, logins and model choice to stay yours, run them on your own machine. [Munder Difflin is free to download](https://harnessmd.com/download).
+Safe enough for many errands, if you switch off training and connect only what each task needs. Grok Bot is fine for work where every Bot may share the same access, and risky where they should not. If you want your agents' memory, logins and model choice to stay yours, run them on your own machine. [Munder Difflin is free to download](https://harnessmd.com/download).
 
-For a full feature and price comparison, read [Meta Muse vs Grok Bot](/blog/meta-muse-vs-grok-bot/).
+For features and prices, read [Meta Muse vs Grok Bot](/blog/meta-muse-vs-grok-bot/).

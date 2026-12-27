@@ -1,9 +1,9 @@
 ---
 title: "Claude Duet Alternatives: 4 AI Agents for What Duet Does Not Do"
 seoTitle: "4 Claude Duet Alternatives for What Duet Does Not Do (Dec 2026)"
-description: "Claude Cowork, Munder Difflin, OpenClaw and Hermes Agent: four agents for what Claude Duet does not do, from UK and EEA access to your own pick of model."
+description: "Claude Cowork, Munder Difflin, OpenClaw and Hermes Agent: four agents for what Claude Duet does not do, from UK and EEA access to models from other makers."
 date: 2026-10-22
-updated: 2026-12-14
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -25,16 +25,16 @@ The best Claude Duet alternatives cover what Duet does not do: Claude Cowork for
 
 Updated 14 Dec 2026: Duet now has no waitlist, so this list is about the jobs it does not do, not about getting in sooner.
 
-Claude Duet is Anthropic's proactive agent app; it was in research preview from [21 Oct](https://claude.com/resources/articles/claude-duet) to 10 Dec 2026 and is now out of preview. New to it? Start with [What is Claude Duet?](/blog/what-is-claude-duet/). Every fact below comes from vendor pages checked on 14 Dec 2026.
+Claude Duet is Anthropic's proactive agent app; it was in research preview from [21 Oct](https://claude.com/resources/articles/claude-duet) to 10 Dec 2026 and is now out of preview. New to it? Start with [What is Claude Duet?](/blog/what-is-claude-duet/). Every fact below comes from vendor pages checked on 14 Dec 2026, and the choice of model on 26 Dec 2026.
 
 ## What does Claude Duet not do?
 
-Anthropic lists the gaps itself, in its help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) and its [update of 10 Dec 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted):
+Anthropic lists most of the gaps itself, in its help article [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) and its [update of 10 Dec 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted):
 
 - **Some regions and plans.** Duet is "available in 153 countries," but not on plans billed in the UK, Switzerland or the EEA. "Claude Duet needs a paid plan," and Enterprise is a private beta.
 - **Your local files, outside the Mac app.** It "can't see the files on your computer, except files you attach, drop in, or open with the Mac app." "The Mac app can also use apps and read folders you allow."
 - **Calls and texts.** It "doesn't make phone calls or send text messages to other people."
-- **Your pick of model.** "On Pro plans and Team Standard seats, you can't choose a model." It runs on Claude.
+- **Models from other makers.** You can choose a model on Pro, Max and Ultra, and on Team if your organization allows it, but Duet runs on Claude.
 - **Instant alerts.** It "checks your accounts at set intervals, so it might not see something urgent right away."
 - **Shared limits.** Because it keeps working while you are away, "you may reach your weekly limit sooner than with chat alone."
 

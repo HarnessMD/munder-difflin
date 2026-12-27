@@ -107,7 +107,7 @@ Limits to know, from the [model page](https://aistudio.google.com/docs/models/ge
 
 Our view: start at 1K and move up only for final output. On Google's prices of 9 Dec 2026, an 8K image costs about ten times a 1K one.
 
-For Google's latest voice model, see [Gemini 4 Live: Price, API and Where to Use It (Dec 2026)](/blog/gemini-4-live/). For another Gemini launch page, see [Gemini 4 Neon: Price, API and How It Compares (Nov 2026)](/blog/gemini-4-neon/).
+For Google's latest voice model, see [Gemini 4 Live: Price, API and Where to Use It (Dec 2026)](/blog/gemini-4-live/). For another Gemini launch page, see [Gemini 4 Neon: Price, API and How It Compares (Dec 2026)](/blog/gemini-4-neon/).
 
 ## Sources
 

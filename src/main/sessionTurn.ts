@@ -20,7 +20,13 @@ export function turnMark(line: string): TurnMark | null {
   let e: Record<string, unknown> & { message?: { content?: unknown; stop_reason?: unknown } };
   try { e = JSON.parse(line); } catch { return null; }
   if (!e || typeof e !== 'object' || e.isSidechain === true) return null;
-  if (e.type === 'system') return e.subtype === 'turn_duration' || e.subtype === 'stop_hook_summary' ? { kind: 'end' } : null;
+  if (e.type === 'system') {
+    if (e.subtype === 'turn_duration' || e.subtype === 'stop_hook_summary') return { kind: 'end' };
+    // A /compact writes no turn end of its own, so its boundary is one (#1015). An auto-compact can fall in the middle
+    // of a turn that then goes on calling tools: that boundary ends nothing.
+    const meta = e.compactMetadata as { trigger?: unknown } | undefined;
+    return e.subtype === 'compact_boundary' && meta?.trigger === 'manual' ? { kind: 'end' } : null;
+  }
   if (e.type === 'assistant') {
     // The last reply of a turn carries its stop reason; one that calls a tool goes on.
     if (e.isApiErrorMessage === true) return { kind: 'end' };

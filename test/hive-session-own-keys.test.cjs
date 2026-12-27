@@ -23,6 +23,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { HiveManager } = loadTs('src/main/hive.ts');
 
@@ -47,7 +48,7 @@ function readRegistry(home) {
 
 async function freshHive(t) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-own-keys-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   // A regression here pollutes every object in this process, which would then
   // break unrelated tests in the same run. Clean up whatever leaked, after the
   // assertions have already seen it.

@@ -14,7 +14,9 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const read = (rel) => readFileSync(join(__dirname, '..', rel), 'utf8');
-const SRC = read('src/renderer/src/components/UpdateBadge.tsx');
+// The wiring and the pixels are two files.
+const SRC = read('src/renderer/src/components/updateBadgeState.ts');
+const BADGE = read('src/renderer/src/components/UpdateBadge.tsx');
 
 test('the check branch acknowledges a no-update result', () => {
   assert.ok(/setCheckedOk\(true\)/.test(SRC),
@@ -26,9 +28,9 @@ test('the check branch acknowledges a no-update result', () => {
 });
 
 test('the acknowledgement renders and auto-dismisses', () => {
-  assert.ok(/checkedOk && !started &&/.test(SRC),
+  assert.ok(/\{checkedOk && \(/.test(BADGE),
     'the acknowledgement popover must render when checkedOk is set');
-  assert.ok(/on the latest version/i.test(SRC),
+  assert.ok(/on the latest version/i.test(BADGE),
     'it must say, in words, that the user is already current');
   assert.ok(/setTimeout\(\(\) => setCheckedOk\(false\)/.test(SRC),
     'it must auto-dismiss, or it is a stuck mode instead of a flash');

@@ -19,6 +19,7 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
+require('./office-paths.cjs')(userData);
 const { writeConfig, readConfig, onConfigWritten, setAgentTokenCap, resetConfig } = loadTs('src/main/config.ts');
 
 test.after(() => fs.rmSync(userData, { recursive: true, force: true }));

@@ -24,6 +24,8 @@ faq:
 
 To connect your AI to your Munder Difflin office, add the MCP address `https://mcp.harnessmd.com/mcp` as a custom connector in Claude, ChatGPT, Grok or Gemini, and sign in with your Munder Difflin account. Your AI app can then search what your office knows and, if you allow it, hand work to your agents. Checked 1 Dec 2026.
 
+Update 22 Dec 2026: one office can take several AI apps at once. See [how to connect Grok Bot with Meta Muse](/blog/connect-grok-bot-with-meta-muse/), [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/), [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/) and [all three together](/blog/connect-claude-duet-grok-bot-and-meta-muse/).
+
 [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. MCP is an open standard that lets an AI app use outside tools and data; [what an MCP server is](/blog/what-is-an-mcp-server/) explains it. One address serves every AI app:
 
 ```text
@@ -51,7 +53,7 @@ Each AI app has its own screen and its own plan rules. These come from each vend
 | Grok | grok.com/connectors, New Connector, Custom | "all Grok users"; on Business and Enterprise an admin adds it first ([xAI](https://docs.x.ai/grok/connectors.md)) | [Grok guide](/blog/connect-munder-difflin-to-grok/) |
 | Gemini | gemini.google.com, Settings, Connected Apps | No paid plan named; a personal account, 18 or over, in the US, in English ([Google](https://support.google.com/gemini/answer/17209137)) | [Gemini guide](/blog/connect-munder-difflin-to-gemini/) |
 
-If Google's rules leave you out, the Gemini guide covers Gemini CLI, which the app can add for you.
+If Google's rules leave you out, the Gemini guide covers Gemini CLI, which the app can add for you. If you use Meta Muse, see [how to connect Muse to your office](/blog/connect-munder-difflin-to-meta-muse/) with a private custom connector.
 
 ## Which account goes where?
 

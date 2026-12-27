@@ -18,12 +18,12 @@ faq:
   - q: "How do I get fewer permission prompts in Claude Code?"
     a: "Anthropic's best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs."
   - q: "Can I run more than one Claude Code session at once?"
-    a: "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer."
+    a: "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer."
 ---
 
 The core Claude Code best practices, from Anthropic's own docs, are to give Claude a check it can run, plan before coding, keep `CLAUDE.md` short and clear context between unrelated tasks. Checked 15 Oct 2026.
 
-To run several sessions at once, you can also use [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it. New to the tool itself? Read [how to use Claude Code](/blog/how-to-use-claude-code/) first, or browse the [Guides hub](/blog/topics/guides/).
+To run several sessions at once, you can also use [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it. New to the tool itself? Read [how to use Claude Code](/blog/how-to-use-claude-code/) first, or browse the [Guides hub](/blog/topics/guides/).
 
 Anthropic's December playbook moves many of these habits into your setup: [Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/).
 
@@ -41,7 +41,7 @@ Give Claude a check it can run: tests, a build, or a screenshot to compare. Anth
 write a validateEmail function. example test cases: user@example.com is true, invalid is false, user@.com is false. run the tests after implementing
 ```
 
-For harder gates, the same page lists a `/goal` condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success. The same habit of checking against a known example first carries over to December puzzles, where our [Advent of Code 2026 prep](/blog/advent-of-code-2026-prep/) keeps every puzzle with you and hands agents only the chores around them.
+For harder gates, the same page lists a `/goal` condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success.
 
 <figure class="mg" data-scene="sieve"><img src="/blog/assets/media/claude-code-best-practices/sieve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round sieve shakes over a tray. Fine sand falls through, while three pebbles marked failing test, build error and eslint stay caught in the mesh."><figcaption>A check catches the bad pebbles before you do. Anthropic's best practices page, checked 15 Oct 2026.</figcaption></figure>
 
@@ -95,7 +95,7 @@ Run `/clear` between unrelated tasks. Anthropic's best practices page says that 
 
 ## 9. Run several sessions side by side
 
-Run several sessions in parallel. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because "a fresh context improves code review". Our [multiple sessions guide](/blog/manage-multiple-claude-code-sessions/) covers the setups. On GitHub, [Claude Ship](/blog/what-is-claude-ship/) (Anthropic, 23 Nov 2026) reviews pull requests.
+Run several sessions in parallel. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because "a fresh context improves code review". If you used the built in advisor for that, it turns off from 5 January 2027: here is [how to keep a second opinion](/blog/claude-code-advisor/). Our [multiple sessions guide](/blog/manage-multiple-claude-code-sessions/) covers the setups. On GitHub, [Claude Ship](/blog/what-is-claude-ship/) (Anthropic, 23 Nov 2026) reviews pull requests.
 
 ## Claude Code best practices at a glance, from Anthropic's docs, checked 15 Oct 2026
 

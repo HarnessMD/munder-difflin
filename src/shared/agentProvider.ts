@@ -105,6 +105,8 @@ export interface AgentProviderPreset {
    *  derives `{kind:'hooks'}` from their `hookBridge`. claude/custom leave it
    *  undefined (no bridge). Prefer `bridgeOf(provider)` over reading this directly. */
   bridge?: BridgeDescriptor;
+  /** Repeatable --flag=path argument for existing directories outside the project. */
+  existingDirectoryFlag?: string;
   /** The model the GOD orchestrator ("Michael") defaults to when this provider
    *  powers it — surfaced as the picker default and the advisory "give Michael a
    *  longer-context, higher-capability model". `modelForRole` resolves the GOD
@@ -574,6 +576,7 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     supportsModel: true,
     modelFlag: '--model', // e.g. claude-sonnet-4.5 (default), gpt-5.4, or 'auto'
     hiveAware: false, // no --append-system-prompt/--settings; protocol rides in via -i
+    existingDirectoryFlag: '--add-dir',
     initialPromptFlag: '-i', // copilot -i "<orchestrator/worker brief>": interactive, runs the brief first
     recommendedOrchestratorModel: 'claude-sonnet-4.5', // Copilot's default; user may pick gpt-5.4
     // Copilot supports session resume by id (`--resume=<id>`); attached only when a

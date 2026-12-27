@@ -118,6 +118,8 @@ You don't need all of this on day one. A sane rollout:
 Grow from there only when a bottleneck demands it. The structure scales; the chaos of "just add agents"
 does not.
 
+If you also want to train the people on the team, our [Claude certification guide](/blog/claude-certification/) shows who can take Anthropic's exams and which courses are free.
+
 ## FAQ
 
 **Can a small team really benefit, or is this just for big orgs?** Small teams benefit most — you're the

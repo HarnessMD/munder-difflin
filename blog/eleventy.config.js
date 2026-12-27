@@ -148,6 +148,61 @@ export default function (eleventyConfig) {
     return (BASE + path).replace(/([^:])\/{2,}/g, "$1/");
   });
 
+  // A post's markdown source as plain markdown for docs/llms-full.txt (see
+  // src/llms-full-blog.njk): pictures become their caption, page scripts and
+  // layout tags go, site links become absolute, and headings move down two
+  // levels so each guide sits under its own "###" title.
+  eleventyConfig.addFilter("llmsMarkdown", (raw, origin = "") => {
+    // Repeat each removal until nothing changes, so a nested or split tag
+    // cannot leave a new one behind. The output is a plain text file.
+    const dropAll = (s, re) => {
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(re, "");
+      } while (s !== prev);
+      return s;
+    };
+    const plain = (s) =>
+      dropAll(String(s), /<[^>]*>/g).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+    let t = String(raw || "");
+    t = dropAll(t, /<script\b[\s\S]*?<\/script\b[^>]*>/gi);
+    t = dropAll(t, /<style\b[\s\S]*?<\/style\b[^>]*>/gi);
+    t = dropAll(t, /<\/?(script|style)\b[^>]*>/gi);
+    t = t
+      .replace(/<link\b[^>]*>/gi, "")
+      .replace(/<figure\b[\s\S]*?<\/figure>/gi, (m) => {
+        const c = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(m);
+        return c ? `Figure: ${plain(c[1])}` : "";
+      })
+      .replace(/\{%-?\s*img\s+"[^"]*"(?:\s*,\s*"((?:[^"\\]|\\.)*)")?\s*-?%\}/g, (_, cap) =>
+        cap ? `Figure: ${cap}` : ""
+      )
+      .replace(/\{%-?\s*youtube\s+"([^"]*)"(?:\s*,\s*"([^"]*)")?\s*-?%\}/g, (_, id, title) =>
+        id ? `Video: ${title ? title + " " : ""}https://www.youtube.com/watch?v=${id}` : ""
+      )
+      .replace(/<span class="ic">([\s\S]*?)<\/span>/gi, "**$1.** ")
+      .replace(/<\/?(strong|b)\b[^>]*>/gi, "**")
+      .replace(/<\/?(em|i)\b[^>]*>/gi, "*")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/?(div|p|span)\b[^>]*>/gi, "")
+      .replace(/\]\(\/(?!\/)/g, `](${origin}/`);
+    let fenced = false;
+    t = t
+      .split("\n")
+      .map((line) => {
+        if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+        return !fenced && /^#{1,4} /.test(line) ? "##" + line : line;
+      })
+      .join("\n");
+    return t.replace(/\n{3,}/g, "\n\n").trim();
+  });
+
+  // "3 Dec 2026" from a Date or a YYYY-MM-DD string, for the llms files.
+  eleventyConfig.addFilter("llmsDate", (d) =>
+    DateTime.fromJSDate(new Date(d), { zone: "utc" }).toFormat("d LLL yyyy")
+  );
+
   eleventyConfig.addFilter("readableDate", (d, zone = "utc") =>
     DateTime.fromJSDate(d, { zone }).toFormat("LLL d, yyyy")
   );

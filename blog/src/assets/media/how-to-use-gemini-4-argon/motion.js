@@ -43,32 +43,31 @@
 
   const SC = {};
 
-  /* ---- 1. a standing paper menu; five lines write themselves in, a tag slides in beside each, and the last line gets taped over ---- */
+  /* ---- 1. a standing paper menu; four lines write themselves in, a tag slides in beside each, and the last line gets taped over ---- */
   SC.menu = {
     dur: 13, still: 10.6,
     build(svg, api) {
       head(svg, "What do you need before you start?", "tap a line");
       const MX = 92, MW = 616, MY = 92, MB = 530, RX = MX + 42, TX = MX + MW - 38;
       const R = [
-        ["Gemini app", "Ultra or Pro", "Gemini app: Google AI Ultra or Pro subscription"],
-        ["AI Mode in Search", "Ultra or Pro", "AI Mode in Search: Google AI Ultra or Pro subscription"],
+        ["Gemini app", "Ultra", "Gemini app: Google AI Ultra subscription"],
         ["Google AI Studio", "Paid tier or Ultra", "Google AI Studio: Paid tier of the Gemini API, or Google AI Ultra"],
         ["Gemini API", "Paid tier", "Gemini API: Paid tier"],
-        ["Antigravity", "Ultra", "Antigravity: Google AI Ultra subscription"],
+        ["Antigravity", "Paid Pro or Ultra", "Antigravity: paid Google AI Pro, or Google AI Ultra"],
         ["Free tier", "not available", "Free tier: not available"],
       ];
-      const A = [0.3, 1.35, 2.4, 3.45, 4.5, 6.3], CY = (i) => (i < 5 ? 210 + i * 51 : 480);
+      const A = [0.3, 1.45, 2.6, 3.75, 5.6], CY = (i) => (i < 4 ? 210 + i * 68 : 480);
       el("rect", { x: 30, y: 548, width: 740, height: 22, rx: 8, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
       el("rect", { x: MX + 12, y: MY + 12, width: MW, height: MB - MY, rx: 14, fill: SOFT }, svg);
       el("rect", { x: MX, y: MY, width: MW, height: MB - MY, rx: 14, fill: "#fff", stroke: INK, "stroke-width": 3 }, svg);
       el("rect", { x: MX + 12, y: MY + 12, width: MW - 24, height: MB - MY - 24, rx: 8, fill: "none", stroke: LIL, "stroke-width": 2 }, svg);
-      const ti = txt(svg, 400, MY + 58, "Gemini 4 Argon", { "text-anchor": "middle", "font-size": 36, "font-weight": 700 }), hw = ti.getComputedTextLength() / 2;
+      const ti = txt(svg, 400, MY + 58, "Gemini 4 Carbon", { "text-anchor": "middle", "font-size": 36, "font-weight": 700 }), hw = ti.getComputedTextLength() / 2;
       star(svg, 400 - hw - 36, MY + 46, 15, YEL); star(svg, 400 + hw + 36, MY + 46, 15, MINT);
       el("path", { d: `M${RX} ${MY + 84} H${TX} M${RX} 447 H${TX}`, stroke: INK, "stroke-width": 2, "stroke-linecap": "round" }, svg);
       const defs = el("defs", {}, svg);
       let pinned = -1;
       const rows = R.map(([name, need, line], i) => {
-        const cy = CY(i), free = i === 5, hit = el("g", {}, svg);
+        const cy = CY(i), free = i === 4, hit = el("g", {}, svg);
         el("rect", { x: MX + 22, y: cy - 24, width: MW - 44, height: 48, rx: 12, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, hit);
         const lead = el("path", { stroke: LIL, "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "1 10", fill: "none" }, hit);
         const mark = el("path", { stroke: YEL, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, hit);
@@ -111,7 +110,7 @@
   SC.plane = {
     dur: 13, still: 10.6,
     build(svg, api) {
-      head(svg, "How do you call Gemini 4 Argon from the API?", "tap the laptop");
+      head(svg, "How do you call Gemini 4 Carbon from the API?", "tap the laptop");
       const DK = 474, S = [186, 268], E = [680, 269], L = [142, 280], RR = 66, N = 96;
       const P1 = (u) => { const f = 2 * Math.PI * sm(seg(u, 0.3, 0.7)); return [lerp(S[0], E[0], u) + RR * Math.sin(f), lerp(S[1], E[1], u) - 26 * Math.sin(Math.PI * u) - RR * (1 - Math.cos(f))]; };
       const P2 = (v) => [lerp(E[0], L[0], v), lerp(E[1], L[1], v) + 56 * Math.sin(2 * Math.PI * v) * sm(seg(v, 0.05, 0.3))];
@@ -146,10 +145,10 @@
       el("rect", { x: 54, y: 452, width: 264, height: 22, rx: 8, fill: LIL, stroke: INK, "stroke-width": 3 }, lap);
       el("rect", { x: 164, y: 452, width: 44, height: 8, rx: 4, fill: "#fff", stroke: INK, "stroke-width": 2 }, lap);
       const defs = el("defs", {}, svg);
-      const c1 = el("rect", { x: 98, y: 352, width: 0, height: 28 }, el("clipPath", { id: "mgc-pl1" }, defs)), c2 = el("rect", { x: 98, y: 382, width: 0, height: 28 }, el("clipPath", { id: "mgc-pl2" }, defs));
+      const c1 = el("rect", { x: 94, y: 352, width: 0, height: 28 }, el("clipPath", { id: "mgc-pl1" }, defs)), c2 = el("rect", { x: 94, y: 382, width: 0, height: 28 }, el("clipPath", { id: "mgc-pl2" }, defs));
       const scr = el("g", {}, lap);
-      txt(el("g", { "clip-path": "url(#mgc-pl1)" }, scr), 100, 372, "model:", { "font-family": MONO, "font-size": 20, "font-weight": 500 });
-      txt(el("g", { "clip-path": "url(#mgc-pl2)" }, scr), 100, 400, "gemini-4-argon", { "font-family": MONO, "font-size": 20, "font-weight": 700 });
+      txt(el("g", { "clip-path": "url(#mgc-pl1)" }, scr), 96, 372, "model:", { "font-family": MONO, "font-size": 20, "font-weight": 500 });
+      txt(el("g", { "clip-path": "url(#mgc-pl2)" }, scr), 96, 400, "gemini-4-carbon", { "font-family": MONO, "font-size": 20, "font-weight": 700 });
       const cur = el("rect", { width: 11, height: 4, rx: 2, fill: INK }, scr);
       button(lap, "Send another request from the laptop", () => api.seek(1.0));
       /* slips and planes */
@@ -161,7 +160,7 @@
       };
       const cord = () => el("path", { stroke: INK, "stroke-width": 2, "stroke-linecap": "round", fill: "none" }, svg);
       const k1 = cord(), k2 = cord();
-      const s1 = slip(196, [["model:", 500], ["gemini-4-argon", 700]]), s2 = slip(100, [["output", 700]]);
+      const s1 = slip(208, [["model:", 500], ["gemini-4-carbon", 700]]), s2 = slip(100, [["output", 700]]);
       const p1 = plane(svg, SKY), p2 = plane(svg, MINT);
       const hang = (s, k, px, py, x, y, r, sc, op) => {
         s.g.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(3)}) scale(${sc.toFixed(4)})`); s.g.setAttribute("opacity", op.toFixed(3));
@@ -173,10 +172,10 @@
       return (t, now) => {
         const out = io(seg(t, 12.2, 12.8)), live = 1 - out;
         /* the screen */
-        const n1 = Math.floor(seg(t, 0.1, 0.4) * 6), n2 = Math.floor(seg(t, 0.42, 0.95) * 14);
+        const n1 = Math.floor(seg(t, 0.1, 0.4) * 6), n2 = Math.floor(seg(t, 0.42, 0.95) * 15);
         c1.setAttribute("width", n1 ? n1 * 12 + 4 : 0); c2.setAttribute("width", n2 ? n2 * 12 + 4 : 0);
         scr.setAttribute("opacity", live.toFixed(3));
-        cur.setAttribute("x", n2 >= 14 ? 100 : n1 < 6 ? 102 + n1 * 12 : 102 + n2 * 12); cur.setAttribute("y", n2 >= 14 ? 420 : n1 < 6 ? 370 : 398);
+        cur.setAttribute("x", n2 >= 15 ? 96 : n1 < 6 ? 98 + n1 * 12 : 98 + n2 * 12); cur.setAttribute("y", n2 >= 15 ? 420 : n1 < 6 ? 370 : 398);
         cur.setAttribute("opacity", Math.sin(now * 5) > -0.2 ? 1 : 0);
         /* the request */
         const u = io(seg(t, 1.6, 5.2)), ul = io(seg(t - 0.16, 1.6, 5.2)), kin = sm(seg(t, 4.6, 5.05)), gone = 1 - seg(t, 4.95, 5.05);
@@ -203,7 +202,7 @@
         hang(s2, k2, c[0], c[1] - hop, d[0] + lerp(0, 90, land), d[1] + lerp(64 * kb2, -1, land) - hop * 0.5, lerp(cl((c[0] - d[0]) * 0.5, -9, 9), -4, sat) + flut, lerp(0.3, 1, kb2), seg(vl, 0.16, 0.2) * live);
         k2.setAttribute("opacity", (seg(vl, 0.2, 0.3) * (1 - seg(t, 9.0, 9.3)) * live).toFixed(3));
         tr2.setAttribute("d", dpath(T2, v)); tr2.setAttribute("opacity", live.toFixed(3));
-        cap.textContent = t < 5.0 || t >= 12.2 ? "Send a request with the model ID" : t < 9.1 ? "The paid tier of the Gemini API" : "Use the model ID gemini-4-argon on the paid tier of the Gemini API";
+        cap.textContent = t < 5.0 || t >= 12.2 ? "Send a request with the model ID" : t < 9.1 ? "The paid tier of the Gemini API" : "Use the model ID gemini-4-carbon on the paid tier of the Gemini API";
       };
     },
   };
@@ -212,7 +211,7 @@
   SC.floating = {
     dur: 13, still: 10.4,
     build(svg, api) {
-      head(svg, "How do you use Gemini 4 Argon in Antigravity?", "tap the desk");
+      head(svg, "How do you use Gemini 4 Carbon in Antigravity?", "tap the desk");
       const TOP = 392, AX = 60, AY = 394, LEN = 216;
       let d0 = -99;
       /* 0 up in the air, 1 down on the desk: a fast fall, one small bounce, a rest, a slow rise */
@@ -257,7 +256,7 @@
       const tag = el("g", {}, svg);
       el("path", { d: "M-20 0 L-2 -22 H204 V22 H-2 Z", fill: YEL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, tag);
       el("circle", { r: 5, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, tag);
-      txt(tag, 106, 7, "Google AI Ultra", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
+      txt(tag, 106, 7, "Paid Pro or Ultra", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
       const cap = strip(svg, 508, 740);
       return (t, now) => {
         things.forEach((o, i) => {
@@ -276,7 +275,7 @@
         const ex = lerp(86, AX + (LEN - tug) * Math.sin(th), K), ey = lerp(368, AY - (LEN - tug) * Math.cos(th), K), slack = Math.max(0, LEN - Math.hypot(ex - AX, ey - AY));
         tag.setAttribute("transform", `translate(${ex.toFixed(2)} ${ey.toFixed(2)}) rotate(${((-6 + 3 * Math.sin(now * 1.3 + 1)) * K).toFixed(3)})`);
         line.setAttribute("d", `M${AX} ${AY} Q${((AX + ex) / 2 - 0.12 * slack).toFixed(1)} ${((AY + ey) / 2 + 0.6 * slack).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
-        cap.textContent = t < 3.0 || t >= 12 ? "Sign in to Antigravity with a Google AI Ultra subscription" : t < 4.1 ? "Available in the Antigravity desktop app" : "Available in the Antigravity desktop app and the Antigravity CLI";
+        cap.textContent = t < 3.0 || t >= 12 ? "Sign in to Antigravity with paid Google AI Pro, or Ultra" : t < 4.1 ? "Available in the Antigravity desktop app" : "Available in the Antigravity desktop app and the Antigravity CLI";
       };
     },
   };
@@ -285,12 +284,12 @@
   SC.hero = {
     w: 960, h: 540, dur: 1, still: 0,
     build(svg) {
-      txt(svg, 66, 112, "Five ways in, and free is not one of them", { "font-size": 25, "font-weight": 500, fill: MUTE });
+      txt(svg, 66, 112, "Argon left the Gemini API: move to Gemini 4 Carbon", { "font-size": 25, "font-weight": 500, fill: MUTE });
       txt(svg, 62, 198, "How to Use", { "font-size": 72, "font-weight": 700 });
-      const ti = txt(svg, 62, 280, "Gemini 4 Argon", { "font-size": 72, "font-weight": 700 });
+      const ti = txt(svg, 62, 280, "Gemini 4 Now", { "font-size": 72, "font-weight": 700 });
       el("path", { d: `M68 310 H${Math.round(56 + ti.getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       el("rect", { x: 62, y: 348, width: 312, height: 56, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 218, 385, "Checked 13 Oct 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
+      txt(svg, 218, 385, "Checked 24 Dec 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
       el("path", { d: "M70 478 C190 430 280 506 410 468 S560 440 630 476 S720 500 756 484", stroke: LIL, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "1 16" }, svg);
       el("circle", { cx: 70, cy: 478, r: 11, fill: MINT, stroke: INK, "stroke-width": 3 }, svg);
       el("ellipse", { cx: 770, cy: 488, rx: 64, ry: 9, fill: SOFT }, svg);
@@ -307,7 +306,7 @@
       el("path", { d: "M-120 -156 Q0 -134 120 -156 M-120 -128 Q0 -100 120 -128 M-120 -96 Q0 -66 120 -96", stroke: INK, "stroke-width": 2.7, fill: "none" }, body);
       el("path", { d: B, fill: "none", stroke: INK, "stroke-width": 2.7, "stroke-linejoin": "round" }, top);
       el("path", { d: "M-128 -150 q-16 28 -2 56 M128 -150 q16 28 2 56 M-66 -34 q-14 8 -18 22 M66 -34 q14 8 18 22", stroke: INK, "stroke-width": 2.7, fill: "none", "stroke-linecap": "round" }, top);
-      star(svg, 648, 104, 15, SKY); star(svg, 896, 176, 14, MINT); star(svg, 566, 410, 12, YEL);
+      star(svg, 740, 104, 15, SKY); star(svg, 896, 176, 14, MINT); star(svg, 566, 410, 12, YEL);
       return (t, now) => {
         top.setAttribute("transform", `translate(770 484) rotate(${(5 * Math.sin(now * 2.2 + 0.9)).toFixed(2)}) scale(1.06)`);
         shine.setAttribute("cx", (((now * 170 + 196) % 300) - 150).toFixed(1));

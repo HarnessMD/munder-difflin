@@ -198,6 +198,12 @@ export class TelemetryCollector {
     return this.grokFallback(agentId) ?? this.transcriptFallback(agentId);
   }
 
+  /** The live (OTel) aggregate alone, from memory: no file fallback. It is the
+   *  only usage the windows get from telemetry (snapshot, `usage` events). */
+  getLiveUsage(agentId: string): AgentUsageSample | null {
+    return this.aggregateLive(agentId);
+  }
+
   /** Push (additive, OTel-only). Fires the agent's fresh aggregate whenever new
    *  telemetry lands. Returns an unsubscribe fn. */
   onAgentUsage(cb: (s: AgentUsageSample) => void): () => void {

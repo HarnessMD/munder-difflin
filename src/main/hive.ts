@@ -674,6 +674,11 @@ export class HiveManager {
   }
 
   private routerTimer: NodeJS.Timeout | null = null;
+  /** Router ticks between full sweeps that include archived agents' outboxes
+   *  (40 x 1.5 s = 60 s at the default interval). */
+  static ROUTER_FULL_SWEEP_EVERY = 40;
+  private routerTick = 0;
+  private routerArchived: { key: string; ids: Set<string> } | null = null;
 
   /** The embedded OTLP collector's loopback URL, set by the main process once the
    *  collector is bound (telemetry.ts). null = telemetry off → no OTel env is
@@ -1727,6 +1732,25 @@ export class HiveManager {
       // and is isolated to a per-agent CODEX_HOME so the user's global Codex
       // configuration is never mutated. Both share the HIVE_SOCK wiring below.
       const preArgs: string[] = [];
+      if (preset.existingDirectoryFlag) {
+        // Copilot already trusts cwd. Grant only the Hive and extension directories,
+        // without adding the project's Git storage as a trusted directory.
+        const dirs = this.sandboxWritableDirs(undefined, dir, root, opts.extraWritableDirs);
+        const seen = new Set<string>();
+        for (const candidate of dirs) {
+          if (!isAbsolute(candidate)) continue;
+          const path = resolve(candidate);
+          const key = process.platform === 'win32' ? path.toLowerCase() : path;
+          if (seen.has(key)) continue;
+          try {
+            if (!statSync(path).isDirectory()) continue;
+          } catch {
+            continue; // A missing or inaccessible optional path must not block startup.
+          }
+          seen.add(key);
+          preArgs.push(`${preset.existingDirectoryFlag}=${path}`);
+        }
+      }
       // The initial message is cleared with the transcript. These private files
       // are engine instructions, so they survive both app and manual clears.
       const identity = this.sessionIdentity(meta.id);
@@ -2285,11 +2309,11 @@ export class HiveManager {
    * sandbox on: the old full-bypass posture existed only because these paths
    * sit outside the project cwd.
    */
-  private sandboxWritableDirs(meta: AgentMeta, dir: string, root: string, extra?: string[]): string[] {
+  private sandboxWritableDirs(meta: AgentMeta | undefined, dir: string, root: string, extra?: string[]): string[] {
     // A git work tree keeps its index, HEAD and FETCH_HEAD under <store>/.git/worktrees/<name>, and the
     // objects and refs under <store>/.git, outside its own folder: without them a sandboxed agent can
     // neither fetch nor commit. Only those, never hooks/ or config.
-    const out = [meta.cwd, ...gitWorkTreeWritableDirs(meta.cwd), dir, root, ...(extra ?? [])].filter((d): d is string => typeof d === 'string' && d.length > 0);
+    const out = [meta?.cwd, ...gitWorkTreeWritableDirs(meta?.cwd), dir, root, ...(extra ?? [])].filter((d): d is string => typeof d === 'string' && d.length > 0);
     return Array.from(new Set(out));
   }
 
@@ -2716,7 +2740,8 @@ export class HiveManager {
       'LIVE ROSTER: you receive the live roster on every turn. Each row carries ctx NN%, that agent\'s context window occupancy. Prefer a low ctx agent for a big task; treat a near full one as busy even if its token count looks small.',
       'USAGE LIMITS: the live roster ends with a [LIMITS] line, each engine\'s use of the windows it reports, as last seen. Run `md-limits` for the resets and detail before a big dispatch and before starting temps; it reads what the app keeps and costs nothing. When an agent\'s engine is NEAR LIMIT, give the work to an agent on another engine or hold it until the reset, and start no temp on that engine.',
       `COMPACTING AN AGENT: when an agent's ctx is 30% or more, write ONE JSON file ${inRoot('compact-requests')}/<agent id>.json with "agent" (its id) and "reason". The app types that agent's own compact at its next idle prompt; nothing is wiped. Yourself included, at most once per agent in 10 minutes. An accepted request moves to compact-requests/.done/, a refused one to compact-requests/.failed/ with an "error" saying why. Clearing, below, is for when compacting has not helped.`,
-      `CLEARING AN AGENT, your last resort: when an agent's ctx stays near full after it has compacted and its work suffers, or the human asks you to, write ONE JSON file ${inRoot('clear-requests')}/<agent id>.json with "agent" (its id) and "reason". The app asks that agent to hand off, clears its context at its next idle moment, and keeps what it knew in last-session.md in its folder. Never for yourself, at most once per agent in 30 minutes. An accepted request moves to clear-requests/.done/, a refused one to clear-requests/.failed/ with an "error" saying why.`
+      `CLEARING AN AGENT, your last resort: when an agent's ctx stays near full after it has compacted and its work suffers, or the human asks you to, write ONE JSON file ${inRoot('clear-requests')}/<agent id>.json with "agent" (its id) and "reason". The app asks that agent to hand off, clears its context at its next idle moment, and keeps what it knew in last-session.md in its folder. Never for yourself, at most once per agent in 30 minutes. An accepted request moves to clear-requests/.done/, a refused one to clear-requests/.failed/ with an "error" saying why.`,
+      `ARCHIVING A SESSIONLESS TEMP: when a temporary worker has no live terminal and cannot finish its job, write ONE JSON file ${inRoot('archive-requests')}/<agent id>.json with "agent" (its id) and "reason". This only archives worker-* temps; the app refuses the orchestrator, persistent agents, and any temp with a live terminal. An accepted request moves to archive-requests/.done/, a refused one to archive-requests/.failed/ with an "error" saying why.`
     ] : [];
     const roleLine = meta.isGod
       ? ''
@@ -3078,14 +3103,42 @@ export class HiveManager {
     if (this.routerTimer) { clearInterval(this.routerTimer); this.routerTimer = null; }
   }
 
+  /** Archived ids from registry.json, re-parsed only when the file changes: our
+   *  own writes drop the cache, writes from outside the process change the stat
+   *  key. `changed` is true on the call that saw a new version of the file. */
+  private routerArchivedIds(root: string): { ids: Set<string>; changed: boolean } {
+    const path = join(root, 'registry.json');
+    let key = 'missing';
+    try { const st = statSync(path); key = `${st.mtimeMs}:${st.ctimeMs}:${st.ino}:${st.size}`; } catch { /* no registry yet */ }
+    if (this.routerArchived && this.routerArchived.key === key) {
+      return { ids: this.routerArchived.ids, changed: false };
+    }
+    const ids = new Set<string>();
+    if (key !== 'missing') {
+      const reg = this.readJson<Registry>(path, { godId: null, agents: {} });
+      for (const [id, agent] of Object.entries(reg.agents ?? {})) if (agent?.archived) ids.add(id);
+    }
+    this.routerArchived = { key, ids };
+    return { ids, changed: true };
+  }
+
   routeOnce(): number {
     const root = this.root();
     if (!root) return 0;
     try { this.keyAgentTasks(); } catch { /* keying is best effort; routing must go on */ }
     const agentsDir = join(root, 'agents');
     if (!existsSync(agentsDir)) return 0;
+    // Archived agents have no live terminal, so their outboxes are almost
+    // always empty, and walking them all every tick blocked the main thread
+    // (#811). Skip them, except on a full sweep: whenever registry.json
+    // changes (an agent was just archived, so its last outbox gets drained)
+    // and every ROUTER_FULL_SWEEP_EVERY ticks as a backstop for late writers.
+    const archived = this.routerArchivedIds(root);
+    const fullSweep = archived.changed || this.routerTick % HiveManager.ROUTER_FULL_SWEEP_EVERY === 0;
+    this.routerTick++;
     let routed = 0;
     for (const id of readdirSync(agentsDir)) {
+      if (!fullSweep && archived.ids.has(id)) continue;
       const outbox = join(agentsDir, id, 'outbox');
       if (!existsSync(outbox)) continue;
       for (const f of readdirSync(outbox)) {
@@ -4125,7 +4178,7 @@ export class HiveManager {
       writeFileSync(legacy, GROK_HOOK_SHIM, 'utf8');
       const shared = this.installSharedShim('grok-hook.cjs');
       const shim = shared?.shim ?? legacy;
-      const command = shared ? [`"${shared.launcher}"`, `"${shim}"`].join(' ') : this.nodeRun(shim);
+      const command = grokHookCommand(shared?.launcher ?? this.nodeLauncher(), shim);
       const tool = (matcher?: string) => ({
         ...(matcher ? { matcher } : {}),
         // Let Grok apply its event-aware defaults (5s normally, 600s for Stop).
@@ -4455,6 +4508,11 @@ export class HiveManager {
   private readJson<T>(p: string, fallback: T): T {
     try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return fallback; }
   }
+  /** Drop the router's cached archived set after a registry write of our own, so
+   *  it does not depend on the filesystem's timestamp resolution. */
+  private forgetRouterArchived(written: string): void {
+    if (basename(written) === 'registry.json') this.routerArchived = null;
+  }
   // Every JSON write is temp file then rename (public #529, UsryAce): a crash
   // mid write left registry.json or tasks.json torn, and readJson reads a torn
   // file as empty, so the roster or the board vanished without an error.
@@ -4483,6 +4541,7 @@ export class HiveManager {
       writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
       renameSync(tmp, p);
       if (shape) this.damage.wrote(p);
+      this.forgetRouterArchived(p);
     } catch (e) {
       try { rmSync(tmp, { force: true }); } catch { /* the temp file is disposable */ }
       throw e;
@@ -4695,6 +4754,7 @@ function renderCommandsMd(): string {
     'To MONITOR the other agents in this hive, read `fleet.json` in the hive root (live per-agent tokens, cost, status, last tool, breaker level, inbox backlog, context fill `contextPct`) plus `registry.json` — `claude agents` does NOT list your hive siblings. Use `claude -p "..." --output-format json` for a one-off headless query.',
     '',
     'To COMPACT an agent, yourself included, write ONE JSON file `compact-requests/<agent id>.json` in the hive root with `"agent"` (its id) and `"reason"`. The app types that agent\'s own compact at its next idle prompt. At most once per agent in 10 minutes; an accepted file moves to `compact-requests/.done/`, a refused one to `compact-requests/.failed/` with an `"error"` saying why.',
+    'To ARCHIVE a sessionless temp, the orchestrator writes ONE JSON file `archive-requests/<agent id>.json` in the hive root with `"agent"` (its id) and `"reason"`. This only archives `worker-*` temps with no live terminal; persistent agents, the orchestrator and running temps are refused. An accepted file moves to `archive-requests/.done/`, a refused one to `archive-requests/.failed/` with an `"error"` saying why.',
     ''
   ];
   for (const g of COMMAND_GROUPS) {
@@ -4786,6 +4846,13 @@ yourself included, write ONE JSON file \`compact-requests/<agent id>.json\` in t
 \`"agent"\` (its id) and \`"reason"\`. The app types that agent's own compact at its next idle prompt;
 nothing is wiped. At most once per agent in 10 minutes. An accepted file moves to
 \`compact-requests/.done/\`, a refused one to \`compact-requests/.failed/\` with an \`"error"\`.
+
+## Archiving a sessionless temp
+The orchestrator can archive a temp that has no live terminal and cannot finish its job:
+write ONE JSON file \`archive-requests/<agent id>.json\` in the hive root with \`"agent"\`
+(its id) and \`"reason"\`. Only \`worker-*\` temps are accepted; persistent agents, the
+orchestrator and running temps are refused. An accepted file moves to
+\`archive-requests/.done/\`, a refused one to \`archive-requests/.failed/\` with an \`"error"\`.
 
 ## Asking the human (the ASK ME card)
 When a card can only move with the human — a question to answer, or an action only they can do
@@ -4942,16 +5009,60 @@ const GENERATED_HIVE_DOCS = [
 // A minimal pipe: read the hook payload on stdin, tag it with this agent's id,
 // forward it to the hive's UDS, and relay the response back to `claude`. All the
 // real logic lives in the main process (HookServer). Never blocks a stop on error.
+const HOOK_PHASE_TIMEOUT_MS = 5_000;
+const HOOK_STATUS_PHASE_TIMEOUT_MS = 1_500;
+// Bounded stdin read for every hook shim. Set into template strings: no backticks or dollar braces.
+const HOOK_STDIN_READER = `
+function readHookStdin(timeoutMs, onComplete) {
+  let inputText = '';
+  let inputState = 'reading';
+  // A host that sends the whole event but never closes the pipe still gets its answer, or a deny would be lost.
+  const stdinTimer = setTimeout(() => {
+    if (inputState !== 'reading') return;
+    let event = null;
+    try { event = JSON.parse(inputText); } catch {}
+    if (!event || typeof event !== 'object') { failInput('input_timeout'); return; }
+    finishInput();
+    try { process.stdin.pause(); } catch {}
+  }, timeoutMs);
+  function finishInput() {
+    if (inputState !== 'reading') return;
+    inputState = 'completed';
+    clearTimeout(stdinTimer);
+    try { onComplete(inputText); }
+    catch {
+      try { process.stderr.write('[munder-hive-hook] handler_error\\n'); } catch {}
+      process.exit(1);
+    }
+  }
+  function failInput(reason) {
+    if (inputState !== 'reading') return;
+    inputState = 'failed';
+    clearTimeout(stdinTimer);
+    try { process.stderr.write('[munder-hive-hook] ' + reason + '\\n'); } catch {}
+    process.exitCode = 0;
+    try {
+      process.stdin.pause();
+      process.stdin.destroy();
+    } catch { process.exit(0); }
+  }
+  process.stdin.on('error', () => failInput('stdin_error'));
+  process.stdin.on('close', () => failInput('stdin_closed'));
+  try {
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (chunk) => { if (inputState === 'reading') inputText += chunk; });
+    process.stdin.on('end', finishInput);
+  } catch { failInput('stdin_error'); }
+}
+`;
 export const HOOK_SHIM = `#!/usr/bin/env node
 'use strict';
 const net = require('net');
+${HOOK_STDIN_READER}
 const isStatus = process.argv.includes('--status');
 // Under the listener's 256 KB frame limit (core/hookServer.ts MAX_HOOK_FRAME_BYTES).
 const HOOK_FRAME_ROOM = 200 * 1024;
-let data = '';
-process.stdin.setEncoding('utf8');
-process.stdin.on('data', (d) => { data += d; });
-process.stdin.on('end', () => {
+readHookStdin(isStatus ? ${HOOK_STATUS_PHASE_TIMEOUT_MS} : ${HOOK_PHASE_TIMEOUT_MS}, (data) => {
   let payload = {};
   try { payload = JSON.parse(data || '{}'); } catch (_) {}
   if (!payload.agent_id) payload.agent_id = process.env.AGENT_ID || null;
@@ -4981,6 +5092,29 @@ process.stdin.on('end', () => {
       const pct = Math.round((used / size) * 100);
       process.stdout.write('ctx ' + Math.round(used / 1000) + 'k/' + Math.round(size / 1000) + 'k (' + pct + '%)');
     }
+    // The per-session settings file overrides ~/.claude/settings.json, so declaring
+    // statusLine here replaces whatever the user had. Run theirs too, on its own
+    // line, with the same payload on stdin. Skipped when it points back at this
+    // shim, and any failure leaves the gauge above untouched.
+    try {
+      const os = require('os'), fs = require('fs'), path = require('path');
+      const userSettings = path.join(
+        process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'),
+        'settings.json'
+      );
+      const sl = JSON.parse(fs.readFileSync(userSettings, 'utf8')).statusLine;
+      if (sl && sl.type === 'command' && typeof sl.command === 'string' && !sl.command.includes('cth-hook')) {
+        // Their command needs none of the app's own keys: the broker's and the hook listener's stay here.
+        const env = {};
+        for (const name of Object.keys(process.env)) {
+          if (!/^MD_BROKER_/i.test(name) && name.toUpperCase() !== '${HOOK_TOKEN_ENV}') env[name] = process.env[name];
+        }
+        const out = require('child_process').execSync(sl.command, {
+          env, input: data, encoding: 'utf8', timeout: 3000, stdio: ['pipe', 'pipe', 'ignore'],
+        });
+        if (out) process.stdout.write('\\n' + out.replace(/\\n+$/, ''));
+      }
+    } catch (_) {}
     if (sock) {
       try {
         const c = net.createConnection(sock, () => { c.end(JSON.stringify(payload) + '\\n'); });
@@ -4990,7 +5124,7 @@ process.stdin.on('end', () => {
     } else {
       process.exit(0);
     }
-    setTimeout(() => process.exit(0), 1500).unref();
+    setTimeout(() => process.exit(0), ${HOOK_STATUS_PHASE_TIMEOUT_MS}).unref();
     return;
   }
   if (!sock) { process.exit(0); }
@@ -5001,7 +5135,7 @@ process.stdin.on('end', () => {
   c.on('data', (d) => { resp += d; });
   c.on('end', () => done(0));
   c.on('error', () => process.exit(0));
-  setTimeout(() => process.exit(0), 5000).unref();
+  setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS}).unref();
 });
 `;
 
@@ -5068,12 +5202,10 @@ export const AGY_HOOK_SHIM = `#!/usr/bin/env node
 'use strict';
 const net = require('net');
 ${HOOK_FRAME_FIT}
+${HOOK_STDIN_READER}
 const event = process.argv[2] || 'Unknown';
 const agentId = process.env.AGENT_ID || null;
-let data = '';
-process.stdin.setEncoding('utf8');
-process.stdin.on('data', (d) => { data += d; });
-process.stdin.on('end', () => {
+readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
   const sock = process.env.HIVE_SOCK;
   if (!agentId || !sock) { process.exit(0); } // not a hive worker → ignore
   let agy = {};
@@ -5122,7 +5254,7 @@ process.stdin.on('end', () => {
     c.on('data', (d) => { resp += d; });
     c.on('end', done);
     c.on('error', () => process.exit(0));
-    setTimeout(() => process.exit(0), 5000).unref();
+    setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS}).unref();
   } catch (_) { process.exit(0); }
 });
 `;
@@ -5468,11 +5600,9 @@ export const GEMINI_HOOK_SHIM = `#!/usr/bin/env node
 'use strict';
 const net = require('net');
 ${HOOK_FRAME_FIT}
+${HOOK_STDIN_READER}
 const agentId = process.env.AGENT_ID || null;
-let data = '';
-process.stdin.setEncoding('utf8');
-process.stdin.on('data', (d) => { data += d; });
-process.stdin.on('end', () => {
+readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
   const sock = process.env.HIVE_SOCK;
   if (!agentId || !sock) { process.exit(0); }
   let gemini = {};
@@ -5513,10 +5643,29 @@ process.stdin.on('end', () => {
     c.on('data', (d) => { resp += d; });
     c.on('end', done);
     c.on('error', () => process.exit(0));
-    setTimeout(() => process.exit(0), 5000).unref();
+    setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS}).unref();
   } catch (_) { process.exit(0); }
 });
 `;
+
+/** A PowerShell literal: nothing in it expands. A `$` or a backtick in a folder
+ *  name would inside double quotes. PowerShell reads the curly single quotes as
+ *  quotes too, so each kind is doubled. */
+function psLiteral(text: string): string {
+  return `'${text.replace(/['\u2018-\u201b]/g, '$&$&')}'`;
+}
+
+/** Grok runs hook commands through PowerShell on Windows. There a line that
+ *  STARTS with a quoted path (`"<launcher>" "<shim>"`) is a string expression,
+ *  not a command, so the second string is a ParserError ("Unexpected token")
+ *  and every hook exits 1 (#749). The call operator `&` makes PowerShell invoke
+ *  it, and both paths are literals (psLiteral). Applied to the bare `node`
+ *  fallback too (no launcher): `& 'node' '<shim>'` is equally valid, so there is
+ *  one shape on win32. POSIX output is unchanged. */
+export function grokHookCommand(launcher: string | null, shim: string, platform: NodeJS.Platform = process.platform): string {
+  if (platform === 'win32') return `& ${psLiteral(launcher ?? 'node')} ${psLiteral(shim)}`;
+  return `${launcher ? `"${launcher}"` : 'node'} "${shim}"`;
+}
 
 // ─── grok-hook shim (written to <hive>/bin/grok-hook.cjs) ───────────────────
 // Grok's lifecycle events and decisions are Claude-compatible, but the wire
@@ -5528,11 +5677,9 @@ export const GROK_HOOK_SHIM = `#!/usr/bin/env node
 'use strict';
 const net = require('net');
 ${HOOK_FRAME_FIT}
+${HOOK_STDIN_READER}
 const agentId = process.env.AGENT_ID || null;
-let data = '';
-process.stdin.setEncoding('utf8');
-process.stdin.on('data', (d) => { data += d; });
-process.stdin.on('end', () => {
+readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
   const sock = process.env.HIVE_SOCK;
   if (!agentId || !sock) { process.exit(0); }
   let grok = {};
@@ -5589,7 +5736,7 @@ process.stdin.on('end', () => {
     c.on('data', (d) => { resp += d; });
     c.on('end', done);
     c.on('error', () => process.exit(0));
-    setTimeout(() => process.exit(0), 5000).unref();
+    setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS}).unref();
   } catch (_) { process.exit(0); }
 });
 `;

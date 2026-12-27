@@ -149,7 +149,7 @@ Use a **Weekly** schedule in **Automations** so the writer drafts follow ups for
 4. **Message**: `Add follow ups for new visitors in notes.md. Do not send.`
 5. Turn the switch on and press **Save**.
 
-Each run lands in **Inbox**. See [Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/). For more tasks like this one, see the [AI for small business kit](/blog/ai-for-small-business/).
+Each run lands in **Inbox**. See [Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/). For more tasks like this one, see the [AI for small business kit](/blog/ai-for-small-business/). To set your 2027 goals first, copy our one page [real estate agent business plan](/blog/real-estate-agent-business-plan/).
 
 ## Where do you start?
 

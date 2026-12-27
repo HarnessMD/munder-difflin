@@ -30,7 +30,7 @@ This page is one of our [Guides](/blog/topics/guides/). It is on the blog of [Mu
 
 They are small apps on your Home Screen that Claude writes for you. Anthropic's [announcement](https://claude.com/resources/articles/make-widgets) gives four examples, each made from one prompt: meeting prep with a button to join, a countdown to a team launch with what is left to do, a scrolling list of store orders on Android, and a retro pickleball scoreboard. The [changelog entry](https://claude.com/changelog/home-screen-widgets-from-claude) adds that after you allow access, a widget can use a connector or websites and ask Claude, even when the app is closed.
 
-These are separate from the older Claude widget that starts a new chat (on iOS, also dictation or a photo).
+These are separate from the older Claude widget that starts a new chat (on iOS, also dictation or a photo). On a computer, the nearest thing is an artifact installed as an app: see [what a Claude artifacts app can do and touch](/blog/claude-artifacts-desktop-app/).
 
 <figure class="mg" data-scene="ask"><img src="/blog/assets/media/claude-widgets/ask.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A chat bubble types Make me a water tracker widget, folds into a widget tile and flies onto a generic phone home screen, where it lands with a bounce and its glass fills to 5 of 8. Tap to cycle through a launch countdown (Launch in 12 days) and a retro pickleball scoreboard (W 7 L 4)."><figcaption>You ask in a chat, Claude makes the widget, and you add it to your Home Screen, per Anthropic, 14 Dec 2026.</figcaption></figure>
 

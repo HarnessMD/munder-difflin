@@ -74,13 +74,13 @@
     },
   };
 
-  /* ---- 2. four mugs on a shelf: two fill and steam, two stay upside down ---- */
+  /* ---- 2. four mugs on a shelf: two fill and steam, then the other two ---- */
   SC.mugs = {
     dur: 12, still: 9.4,
     build(svg, api) {
       txt(svg, 44, 62, "Who can use Projects today?", { "font-size": 32, "font-weight": 700 });
-      const SH = 404, MX = [130, 310, 490, 670], NAME = ["Pro", "Max", "Team", "Enterprise"];
-      const LINES = ["Pro: public beta, rolling out gradually", "Max: public beta, rolling out gradually", "Team: not available yet", "Enterprise: not available yet"];
+      const SH = 404, MX = [130, 310, 490, 670], NAME = ["Pro", "Max, Ultra", "Team", "Enterprise"];
+      const LINES = ["Pro: public beta, rolling out gradually", "Max and Ultra: public beta, rolling out gradually", "Team: public beta, set by an Owner", "Enterprise: public beta, set by an Owner"];
       const defs = el("defs", {}, svg), MUG = "M-58 -122 H58 L46 -16 Q44 0 28 0 H-28 Q-44 0 -46 -16 Z";
       el("path", { d: MUG }, el("clipPath", { id: "mgc-mug" }, defs));
       el("rect", { x: 40, y: SH, width: 720, height: 16, rx: 8, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
@@ -91,10 +91,10 @@
         if (l2) txt(g, 0, 22, l2, { "text-anchor": "middle", "font-size": 20, "font-weight": 500 });
         return g;
       };
-      const TA = tag(220, 290, MINT, "public beta", "rolling out gradually"), TB = tag(580, 170, SOFT, "not yet");
+      const TA = tag(220, 290, MINT, "public beta", "rolling out gradually"), TB = tag(580, 290, BLUE, "public beta", "set by an Owner");
       let pinned = -1;
       const mugs = MX.map((x, i) => {
-        const up = i < 2, g = el("g", {}, svg), m = el("g", {}, g);
+        const up = true, g = el("g", {}, svg), m = el("g", {}, g);
         el("rect", { x: x - 78, y: SH - 138, width: 172, height: 196, rx: 18, fill: "#fff", "fill-opacity": 0, stroke: INK, "stroke-width": 2, class: "mg-ring" }, g);
         el("path", { d: "M48 -96 H66 a25 25 0 0 1 0 50 H48", stroke: INK, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, m);
         el("path", { d: MUG, fill: up ? "#fff" : SOFT }, m);
@@ -110,23 +110,20 @@
         const out = 1 - seg(t, 11.2, 11.8);
         const pa = ob(seg(t, 0.4, 0.8)), pb = ob(seg(t, 6.0, 6.4));
         tf(TA, 220, 132, cl(pa, 0, 1.2)); TA.setAttribute("opacity", (pa <= 0.01 ? 0 : 1) * out);
-        tf(TB, 580, 190, cl(pb, 0, 1.2)); TB.setAttribute("opacity", (pb <= 0.01 ? 0 : 1) * out);
-        const fill = io(seg(t, 1.2, 5.2)) * out;
+        tf(TB, 580, 132, cl(pb, 0, 1.2)); TB.setAttribute("opacity", (pb <= 0.01 ? 0 : 1) * out);
         mugs.forEach((k, i) => {
+          const t0 = i < 2 ? 1.2 : 6.4, t1 = i < 2 ? 5.2 : 9, fill = io(seg(t, t0, t1)) * out;
           if (k.up) {
             tf(k.m, k.x, SH);
             const h = 100 * fill; k.liq.setAttribute("y", -h); k.liq.setAttribute("height", h);
             k.steam.forEach((s, j) => {
               const ph = (t * 0.45 + j * 0.5 + i * 0.25) % 1;
               s.setAttribute("transform", `translate(${k.x} ${SH - 136 - 14 * ph})`);
-              s.setAttribute("opacity", seg(t, 4.2, 5.2) * out * Math.sin(ph * Math.PI) * 0.9);
+              s.setAttribute("opacity", seg(t, t1 - 1, t1) * out * Math.sin(ph * Math.PI) * 0.9);
             });
-          } else {
-            const j = Math.sin(seg(t, 6.2 + (i - 2) * 0.3, 6.9 + (i - 2) * 0.3) * Math.PI * 3) * 3;
-            k.m.setAttribute("transform", `translate(${k.x} ${SH - 122}) rotate(${j}) scale(1 -1)`);
           }
         });
-        cap.textContent = pinned >= 0 ? LINES[pinned] : t > 6 && t < 11.2 ? "Not available on Team or Enterprise plans yet" : "Public beta on Pro and Max plans";
+        cap.textContent = pinned >= 0 ? LINES[pinned] : t > 6 && t < 11.2 ? "Team and Enterprise: set by an Owner" : "Pro, Max and Ultra: rolling out gradually";
       };
     },
   };
@@ -247,7 +244,7 @@
       el("path", { d: "M66 312 H372", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       txt(svg, 64, 370, "What they are and who can use them", { "font-size": 25, "font-weight": 500, fill: MUTE });
       el("rect", { x: 60, y: 408, width: 300, height: 48, rx: 24, fill: SOFT }, svg);
-      txt(svg, 210, 439, "Checked 11 Oct 2026", { "text-anchor": "middle", "font-family": MONO, "font-size": 20, "font-weight": 700 });
+      txt(svg, 210, 439, "Checked 27 Dec 2026", { "text-anchor": "middle", "font-family": MONO, "font-size": 20, "font-weight": 700 });
       [[YEL, 136], [BLUE, 270], [MINT, 404]].forEach(([c, y]) => {
         el("path", { d: `M790 ${y + 14} C740 ${y - 30} 700 ${y + 50} 650 ${y + 10} S590 ${y - 20} 566 ${y + 8}`, stroke: c, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, svg);
         el("rect", { x: 786, y: y - 34, width: 84, height: 68, fill: c, stroke: INK, "stroke-width": 3 }, svg);

@@ -3,6 +3,7 @@ title: "ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 
 seoTitle: "ChatGPT Usage Limits: Chat, Work and Codex Now Shared"
 description: "Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit."
 date: 2026-12-16
+updated: 2026-12-27
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -40,7 +41,7 @@ OpenAI's help center gives no fixed message or task count for the shared allowan
 
 | Plan | Shared ChatGPT and Codex allowance | Time windows | Rollout of the merged Chat and Work |
 |---|---|---|---|
-| Plus | Yes | A five hour limit and a weekly limit; you need room in both | More Plus users from 15 Dec; may take a few days |
+| Plus | Yes, if your account has shared usage | A five hour limit and a weekly limit; you need room in both | More Plus users from 15 Dec; may take a few days |
 | Pro | Yes, one weekly allowance | Weekly only | Started with Pro on 14 Dec |
 | Business, Standard seat | Yes | Five hour and weekly | Eligible self serve workspaces from 15 Dec |
 | Business, Premium seat | Yes | Weekly only | Eligible self serve workspaces from 15 Dec |
@@ -56,7 +57,8 @@ Your coding agent and your everyday chats now drink from the same glass. Before 
 
 A few details from the help center that matter for long runs:
 
-* **Steps inside one chat count separately.** A chat that starts on Instant is free until ChatGPT switches to higher reasoning or makes an image; that step draws on the allowance. You can turn off automatic switching in Settings, General.
+* **Steps inside one chat count separately.** A chat that starts on Instant is free until ChatGPT switches to higher reasoning or makes an image; that step draws on the allowance. To stop automatic switching, turn off Higher Intelligence in Settings, General, if you see it.
+* **Some Plus accounts may still have separate limits.** OpenAI's [rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business), read 27 Dec 2026, tells Plus users with separate limits to check the reset time in their limit notice.
 * **Faster speeds can cost more.** "Faster speeds may use more of your allowance or credits," OpenAI writes about Fast and Ultrafast.
 * **The Codex CLI is in the same pool.** If you sign in to the Codex CLI with ChatGPT, that Codex use is Codex activity, and Codex activity counts toward the shared allowance.
 
@@ -68,7 +70,7 @@ Our [Codex vs ChatGPT](/blog/codex-vs-chatgpt/) page explains which product does
 
 You have five routes, and the first one costs nothing but time:
 
-1. **Wait for the reset.** Settings, Usage shows both reset times. On Plus, a five hour reset does not refill the weekly allowance.
+1. **Wait for the reset.** Settings, Usage shows both reset times. On Plus, a five hour reset does not refill the weekly allowance. If Usage shows a saved reset, you may be able to use it now: the rules are in [Codex reset](/blog/codex-reset/).
 2. **Munder Difflin.** Each agent in the office runs on an engine you choose, such as Claude Code, Codex or Gemini CLI, so a long task can move to an agent on an engine whose plan still has room while your OpenAI allowance resets. It does not raise OpenAI's limit; it spreads work across the plans you already have.
 3. **Buy credits.** OpenAI says you can buy credits for eligible features where available. On Business, workspace credits cover only eligible requests and spending limits still apply.
 4. **Upgrade your plan.** Pro and Business Premium drop the five hour window.

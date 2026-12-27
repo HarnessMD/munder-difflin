@@ -39,36 +39,14 @@ export function safeSkillDirName(raw: string): string | null {
   return base;
 }
 
-interface InstalledSkillRef {
-  path: string;
-  provider: string;
-}
-
-/** Claude skills can be installed outside this app (including as symlinks).
- *  Match the install folder, not arbitrary frontmatter/display names: an alias
- *  can otherwise hide a different skill whose destination is still available.
- *  OpenCode/Codex plugins are not Claude skills, even with an identical name. */
-export function installedSkillKeys(local: readonly InstalledSkillRef[]): Set<string> {
-  const keys = new Set<string>();
-  for (const skill of local) {
-    if (skill.provider !== 'claude') continue;
-    const folder = skill.path.replace(/[\\/]+$/, '').split(/[\\/]/).pop() ?? '';
-    const key = folder.toLowerCase();
-    if (key) keys.add(key);
-  }
-  return keys;
-}
-
-/** A tree URL's folder wins over its display name. Repo-root entries use the
- *  catalog name, as the installer does for a root SKILL.md or named subfolder.
- *  Unresolved third-party directory pages stay installable: their URL alone
- *  does not identify a destination, and guessing can hide a different skill. */
-export function isCatalogSkillInstalled(
-  skill: { name: string; url: string },
-  installed: ReadonlySet<string>
-): boolean {
+/** Destination folder for a direct GitHub catalog entry, as used by the installer. */
+export function catalogSkillFolder(skill: { name: string; url: string }): string | null {
   const source = parseGitHubSourceUrl(skill.url);
-  if (!source) return false;
-  const folder = safeSkillDirName(source.path || skill.name);
-  return folder !== null && installed.has(folder.toLowerCase());
+  return source ? safeSkillDirName(source.path || skill.name) : null;
+}
+
+/** The same action state drives the catalog button and its tests. */
+export function catalogSkillAction(installed: boolean, action?: { busy?: boolean; done?: string }) {
+  const state = action?.busy ? 'installing' : installed ? 'installed' : action?.done ? 'done' : 'install';
+  return { state, disabled: state !== 'install', quiet: installed || !!action?.done };
 }

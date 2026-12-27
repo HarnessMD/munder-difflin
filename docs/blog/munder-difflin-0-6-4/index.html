@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Munder Difflin 0.6.4: Offices Side by Side, Projects, Engine Install</title>
+<meta name="description" content="Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal." />
+<link rel="canonical" href="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Munder Difflin 0.6.4: Offices Side by Side, Projects, Engine Install" />
+<meta property="og:description" content="Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal." />
+<meta property="og:url" content="https://munderdiffl.in/blog/munder-difflin-0-6-4/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/munder-difflin-0-6-4/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Title card on white. A pill reading Release, the title Munder Difflin 0.6.4 and the line Run several offices side by side. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-21T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Story" />
+<meta property="article:tag" content="Release" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Munder Difflin 0.6.4: Offices Side by Side, Projects, Engine Install" />
+<meta name="twitter:description" content="Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/munder-difflin-0-6-4/hero.png" />
+<meta name="twitter:image:alt" content="Title card on white. A pill reading Release, the title Munder Difflin 0.6.4 and the line Run several offices side by side. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Munder Difflin 0.6.4: Run Several Offices Side by Side",
+  "description": "Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.",
+  "image": ["https://munderdiffl.in/blog/assets/media/munder-difflin-0-6-4/hero.png"],
+  "datePublished": "2026-12-21T00:00:00.000Z",
+  "dateModified": "2026-12-21T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/munder-difflin-0-6-4/" },
+  "keywords": "munder difflin 0.6.4, munder difflin release notes, munder difflin multiple offices, munder difflin projects, munder difflin due dates, munder difflin engine install, munder difflin talk memory",
+  "articleSection": "Story",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/munder-difflin-0-6-4/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Munder Difflin 0.6.4: Run Several Offices Side by Side", "item": "https://munderdiffl.in/blog/munder-difflin-0-6-4/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is new in Munder Difflin 0.6.4?", "acceptedAnswer": { "@type": "Answer", "text": "Five main things. You can run two or more offices side by side. The task board has projects and due dates. A guide installs Claude Code, Codex or Antigravity for you with no terminal. Talk answers from your cloud memory. Temps are kept to your project folders and engines. A long list of fixes comes with them." } },
+    { "@type": "Question", "name": "Can I run two Munder Difflin offices at the same time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.6.4. Each folder opens in its own window and runs on its own, so closing one, or a crash in it, leaves the others working. An update names the offices it will close and opens them again after it." } },
+    { "@type": "Question", "name": "What should I do before I update to 0.6.4?", "acceptedAnswer": { "@type": "Answer", "text": "If you are on 0.6.3 or earlier with more than one office open, quit all of them, open the app again, and update from the office that opens." } },
+    { "@type": "Question", "name": "Do I need a terminal to install Claude Code in 0.6.4?", "acceptedAnswer": { "@type": "Answer", "text": "No. If the computer has no engine yet, a guide in the app installs Claude Code, Codex or Antigravity for you, with no terminal and no admin password, and you sign in from the same screen." } },
+    { "@type": "Question", "name": "Which languages are new in 0.6.4?", "acceptedAnswer": { "@type": "Answer", "text": "Traditional Chinese (Taiwan) and European Portuguese. Traditional Chinese started from a translation by HsienW and European Portuguese from one by Fairydx. The app now has 13 languages." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-story" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/story/">Story</a></li>
+        <li aria-current="page">Munder Difflin 0.6.4</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Munder Difflin 0.6.4: Run Several Offices Side by Side</h1>
+    <p class="dek">Munder Difflin 0.6.4 runs two or more offices side by side, adds projects and due dates to the task board, and installs your AI engine with no terminal.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">CG</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-21">21 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>4 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-story" href="/blog/topics/story/">Story</a>
+      <a class="chip c-plain" href="/blog/tags/release/">Release</a>
+    </div>
+  </header>
+  <section class="band-y answer-band" aria-label="The short answer">
+    <div class="band-in two">
+      <div class="answer">
+        <p class="lbl">The short answer</p>
+        <div class="a"><p><strong>Close one office. The other keeps working.</strong> Munder Difflin 0.6.4 also adds projects, due dates and a guide that installs your AI engine.</p></div>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Checked <time datetime="2026-12-21">21 Dec 2026</time></p>
+      </div>
+      <div>
+        <p class="tk-title"><span class="lbl">Key takeaways</span></p>
+        <ul class="tk">
+          <li class="ecard"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>0.6.4 release notes</span><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="27" height="42" alt=""></div><div><b>Offices side by side</b><span class="s">Each office folder opens in its own window and runs on its own. Closing one, or a crash in it, leaves the others working.</span></div></li>
+          <li class="ecard w"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>0.6.4 release notes</span><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="27" height="42" alt=""></div><div><b>Projects and due dates</b><span class="s">Group cards into projects, give a card a due date, and see what is done, left, blocked and late in each project.</span></div></li>
+          <li class="ecard p"><div class="top"><span class="st"><span class="dot" aria-hidden="true"></span>0.6.4 release notes</span><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="27" height="42" alt=""></div><div><b>No terminal to get an engine</b><span class="s">A guide in the app installs Claude Code, Codex or Antigravity on Mac, Windows and Linux, with no terminal and no admin password.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-happens-when-i-close-an-office">What happens when I close an office?</a></li>
+          <li><a href="#which-tasks-are-late">Which tasks are late?</a></li>
+          <li><a href="#do-i-need-a-terminal-to-get-started">Do I need a terminal to get started?</a></li>
+          <li><a href="#where-does-talk-look-for-answers">Where does Talk look for answers?</a></li>
+          <li><a href="#can-a-temp-work-in-another-folder">Can a temp work in another folder?</a></li>
+          <li><a href="#what-else-changed">What else changed?</a></li>
+          <li><a href="#guess-what-it-is-open-source">Guess what? It is open source</a></li>
+          <li><a href="#how-do-i-get-064">How do I get 0.6.4?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-happens-when-i-close-an-office">What happens when I close an office?</a></li>
+            <li><a href="#which-tasks-are-late">Which tasks are late?</a></li>
+            <li><a href="#do-i-need-a-terminal-to-get-started">Do I need a terminal to get started?</a></li>
+            <li><a href="#where-does-talk-look-for-answers">Where does Talk look for answers?</a></li>
+            <li><a href="#can-a-temp-work-in-another-folder">Can a temp work in another folder?</a></li>
+            <li><a href="#what-else-changed">What else changed?</a></li>
+            <li><a href="#guess-what-it-is-open-source">Guess what? It is open source</a></li>
+            <li><a href="#how-do-i-get-064">How do I get 0.6.4?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/munder-difflin-0-6-4/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Title card on white. A pill reading Release, the title Munder Difflin 0.6.4 and the line Run several offices side by side. Beside it, two small office buildings with lit yellow windows, one with a blue roof and one with a lilac roof.">
+          </figure>
+        </div>
+
+        
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is a free, open source desktop app that runs a team of AI agents on your computer. Now you can run two or more teams in separate windows.</p>
+<p><strong>Updating from 0.6.3 or earlier with several offices open?</strong> Quit all of them first. Reopen the app and update from the office that opens.</p>
+
+        <section class="sec" aria-labelledby="what-happens-when-i-close-an-office">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-happens-when-i-close-an-office" tabindex="-1">What happens when I close an office? <a class="anchor" href="#what-happens-when-i-close-an-office" aria-hidden="true">#</a></h2>
+<p><strong>Each office folder runs in its own window.</strong> Even if one office crashes, the others keep going.</p>
+<figure class="mg" data-scene="two-offices"><img src="/blog/assets/mg/two-offices.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Office A closes while Pam and Oscar keep working in Office B."><figcaption>Try Close A, then Open both. Watch the team in Office B.</figcaption></figure>
+<p>If no office is open and you have several folders, the app asks which to open. Updates name the offices they will close and reopen them afterward.</p>
+<p>When a folder first becomes a separate office, here is what comes with it.</p>
+<ul>
+<li><strong>You keep</strong> its agents, memory and tasks. Each office has its own <a href="/blog/munder-difflin-orchestrator/">orchestrator</a>.</li>
+<li><strong>You get a copy</strong> of the main office’s general settings. Only updates, dictation and the lid switch stay shared.</li>
+<li><strong>Set up these items again.</strong> Reconnect Slack, webhooks, integration keys and repositories. Set schedules and token limits for this office.</li>
+</ul>
+<p><a href="/blog/run-multiple-ai-agent-offices/">Run multiple offices step by step</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-tasks-are-late">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="which-tasks-are-late" tabindex="-1">Which tasks are late? <a class="anchor" href="#which-tasks-are-late" aria-hidden="true">#</a></h2>
+<p><strong>Open Projects to see what’s done, left, blocked or late.</strong> Group related cards into a project and give each card a due date.</p>
+<figure class="mg" data-scene="project-cards"><img src="/blog/assets/mg/project-cards.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Pam groups Draft, Review and Publish under Launch. Review is late."><figcaption>Select Add dates to see which task needs attention.</figcaption></figure>
+<p>Only you can create a project. If an agent names a new one on a card, choose <strong>Create it</strong>.</p>
+<p>Use a specific date. If the app can’t read a date like “next Friday”, it keeps the words and never marks the card late.</p>
+<p><a href="/blog/ai-agent-task-board-projects-and-due-dates/">Set up projects and due dates</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="do-i-need-a-terminal-to-get-started">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="do-i-need-a-terminal-to-get-started" tabindex="-1">Do I need a terminal to get started? <a class="anchor" href="#do-i-need-a-terminal-to-get-started" aria-hidden="true">#</a></h2>
+<p><strong>The app can install your first engine for you.</strong> An engine is the AI tool an agent uses. If you have none installed, choose Claude Code, Codex or Antigravity on Mac, Windows or Linux.</p>
+<figure class="mg" data-scene="engine-tour"><img src="/blog/assets/mg/engine-tour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jim walks through choosing Claude Code, downloading, installing, checking and signing in."><figcaption>Select any step to pause the example. You choose the engine and sign in. The app handles the three steps in between.</figcaption></figure>
+<p>The guide needs no terminal or admin password. Sign in from the same screen. The app checks for engine updates at startup, at most once a day. You can also choose <strong>Update now</strong> in Settings. The model picker lists only models your installed version supports.</p>
+<p><a href="/blog/install-claude-code-without-terminal/">Choose an engine and install it</a>.</p>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-talk-look-for-answers">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="where-does-talk-look-for-answers" tabindex="-1">Where does Talk look for answers? <a class="anchor" href="#where-does-talk-look-for-answers" aria-hidden="true">#</a></h2>
+<p><strong>With Pro and the cloud copy on, Talk searches your cloud memory.</strong> Ask a question by voice. Talk reads the notes without changing them and tells you whose notes it used. Turn the cloud copy off and Talk searches this computer.</p>
+<p><a href="/blog/how-to-talk-to-your-orchestrator/">Try your first voice brief</a> or <a href="/blog/munder-difflin-talk-memory/">see how Talk uses memory</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="can-a-temp-work-in-another-folder">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="can-a-temp-work-in-another-folder" tabindex="-1">Can a temp work in another folder? <a class="anchor" href="#can-a-temp-work-in-another-folder" aria-hidden="true">#</a></h2>
+<p><strong>You decide in your Inbox.</strong> A temp is an agent hired for one job. Temps stay within your project folders and engines.</p>
+<figure class="mg" data-scene="temp-request"><img src="/blog/assets/mg/temp-request.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A temp waits for approval in the Inbox before starting in a new folder."><figcaption>Choose Approve to see what happens when you allow a new project folder.</figcaption></figure>
+<p>If an agent requests a temp in another folder on this computer, you can approve or reject it. The app always refuses some folders, including the office’s own folder.</p>
+<p><a href="/blog/ai-agent-folder-permissions/">See which folders temps can use</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-else-changed">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="what-else-changed" tabindex="-1">What else changed? <a class="anchor" href="#what-else-changed" aria-hidden="true">#</a></h2>
+<p><strong>Messages and agents</strong></p>
+<ul>
+<li>Claude Code plans appear as cards with <strong>Start</strong>, <strong>Comment</strong> and <strong>Close</strong>. The chip in the agent’s header lists its subagents and background shells.</li>
+<li>Queued messages go through during background work. One unconfirmed send no longer holds up the rest.</li>
+<li>Folder trust prompts no longer stall agents. Any prompt that still appears has buttons in Messages.</li>
+<li>Temps close when their job ends, even after a restart. Every agent on the floor appears in the sidebar, where you can archive it.</li>
+</ul>
+<p><strong>Models and dictation</strong></p>
+<ul>
+<li>Picking a model in the message box updates it everywhere. Within two minutes, the app applies an effort choice or explains why it couldn’t.</li>
+<li>Antigravity agents can use Gemini 4 Neon and, on the Ultra plan only, Gemini 4 Carbon.</li>
+<li>The mic button, the Stapler and holding Option all use the dictation engine you choose in Settings.</li>
+</ul>
+<p><strong>Performance and updates</strong></p>
+<ul>
+<li>As of December 2026, the Pro main window loads 28.5% less code at startup. The app writes to disk less often while idle.</li>
+<li>HarnessMD Inc. signs the Windows app and installers. Windows updates skip the installer pages. If an update fails, the app explains why and offers <strong>Check again</strong>.</li>
+<li>On Linux, the AppImage tries once more if it crashes during startup.</li>
+</ul>
+<p><strong>The app now supports 13 languages.</strong> Traditional Chinese (Taiwan) started with HsienW’s translation and European Portuguese with Fairydx’s.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="guess-what-it-is-open-source">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="guess-what-it-is-open-source" tabindex="-1">Guess what? It is open source <a class="anchor" href="#guess-what-it-is-open-source" aria-hidden="true">#</a></h2>
+<p>No Keyboard is our new open source project, in its own words “A parallel research project that allows you to use without keyboard”. It is not in the app yet; it is planned for 0.6.5. The code is on <a href="https://github.com/harnessmd/no-keyboard">GitHub</a>. If you want to follow it, give it a star.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-i-get-064">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <h2 id="how-do-i-get-064" tabindex="-1">How do I get 0.6.4? <a class="anchor" href="#how-do-i-get-064" aria-hidden="true">#</a></h2>
+<p>Update in the app or <a href="https://harnessmd.com/download">download Munder Difflin</a>. If you have several offices open on 0.6.3 or earlier, quit them all and reopen the app before updating.</p>
+<p><a href="/blog/how-to-install-and-use-munder-difflin/">Set up your first agent</a>, <a href="/blog/munder-difflin-0-6-3/">read about 0.6.3</a> or <a href="https://github.com/HarnessMD/munder-difflin">browse the code on GitHub</a>.</p>
+<p>This post follows the 0.6.4 release notes and the app’s What’s new page.</p>
+<link rel="stylesheet" href="/blog/assets/mg/kit.css"><script defer src="/blog/assets/mg/kit.js"></script><script defer src="/blog/assets/mg/office.js"></script>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>What is new in Munder Difflin 0.6.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Five main things. You can run two or more offices side by side. The task board has projects and due dates. A guide installs Claude Code, Codex or Antigravity for you with no terminal. Talk answers from your cloud memory. Temps are kept to your project folders and engines. A long list of fixes comes with them.</p></details>
+          <details><summary>Can I run two Munder Difflin offices at the same time?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, from 0.6.4. Each folder opens in its own window and runs on its own, so closing one, or a crash in it, leaves the others working. An update names the offices it will close and opens them again after it.</p></details>
+          <details><summary>What should I do before I update to 0.6.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>If you are on 0.6.3 or earlier with more than one office open, quit all of them, open the app again, and update from the office that opens.</p></details>
+          <details><summary>Do I need a terminal to install Claude Code in 0.6.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. If the computer has no engine yet, a guide in the app installs Claude Code, Codex or Antigravity for you, with no terminal and no admin password, and you sign in from the same screen.</p></details>
+          <details><summary>Which languages are new in 0.6.4?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Traditional Chinese (Taiwan) and European Portuguese. Traditional Chinese started from a translation by HsienW and European Portuguese from one by Fairydx. The app now has 13 languages.</p></details>
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-story" href="/blog/topics/story/">Story</a><a class="chip c-plain" href="/blog/tags/release/">Release</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Story</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-2/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-04">4 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-0-6-2/">Munder Difflin 0.6.2: A Quieter, Lighter Office</a></h3>
+    <p>Munder Difflin 0.6.2 ends the avatar flicker and the background loop behind it, cuts idle CPU and memory, and shows one card per office message.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-3/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-04">4 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-0-6-3/">Munder Difflin 0.6.3: The Linux App Opens Again</a></h3>
+    <p>Munder Difflin 0.6.3 fixes the Linux app that would not open on Ubuntu 24.04, Linux Mint 22 and Debian 13, and checks every Linux build before it ships.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/munder-difflin-0-6-0/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-story">Story</span><time datetime="2026-12-03">3 Dec 2026</time></p>
+    <h3><a href="/blog/munder-difflin-0-6-0/">Munder Difflin 0.6.0: Your Office, Wherever You Are</a></h3>
+    <p>Munder Difflin 0.6.0 brings a remote office, webhooks with a permanent address, the Cloud Office on Max, Teams, and better Messages on every plan.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

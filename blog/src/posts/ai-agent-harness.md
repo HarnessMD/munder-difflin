@@ -134,6 +134,8 @@ The urgent lines, every time: they decide who gets a reply first.
 * For the first week, read the emails yourself. Two agents can share a blind spot.
 * Send every customer reply yourself.
 
+For a worked example, see [how our blog checks a draft without a test suite](/blog/ai-agent-swarms-without-tests/).
+
 ## How do you run it every weekday?
 
 Put the brief on a schedule in **Automations**.

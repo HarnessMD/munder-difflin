@@ -1,8 +1,9 @@
 ---
 title: "What Is Google Antigravity? The Agent App, IDE and CLI, Explained"
 seoTitle: "What Is Google Antigravity? Plans, Quotas and the CLI"
-description: "Google Antigravity is Google's agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 30 Nov 2026."
+description: "Google Antigravity is Google's agent platform: a desktop app, CLI, IDE and SDK, free to start with a weekly quota. Plans and limits, 24 Dec 2026."
 date: 2026-11-30
+updated: 2026-12-24
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -15,11 +16,11 @@ faq:
   - q: "What is the Antigravity CLI?"
     a: "It is `agy`, the Antigravity agent in your terminal. Its README says it brings the core capabilities of Antigravity 2.0 to the terminal and that both run on the same core agent engine. On 30 Nov 2026 the latest release on GitHub was 1.5.20, published 29 Nov, and GitHub listed no licence for the repo."
   - q: "Which models does Google Antigravity offer?"
-    a: "Gemini 4 Hydrogen on every plan. Google's pricing page, read 30 Nov 2026, adds Gemini 4 Neon, Gemini 4 Carbon, Orchestrator, Claude Sonnet 5.5 (thinking) and Claude Opus 5.5 (thinking) on Google AI Pro and Ultra. Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b and the Claude 4.6 models carry the note \"Will be removed on November 30, 2026.\""
+    a: "Gemini Helium and Gemini 4 Hydrogen on every plan. Google's models page, read 24 Dec 2026, adds Gemini 4 Neon, Gemini 4 Carbon, Orchestrator, Claude Sonnet 5.5 (thinking) and Claude Opus 5.5 (thinking) on paid Google AI Pro and Ultra. Gemini 4 Argon and Gemini 3.8 Flash are for Enterprise only, and GPT-OSS-120b and the Claude 4.6 models are no longer listed."
   - q: "Do custom agents use more Antigravity quota?"
     a: "A user reported on 26 Nov 2026, in issue 1890 on Google's antigravity-cli repo, that custom agents drew 4 times the quota per token in CLI 1.5.17 compared with 1.5.16. A repo collaborator replied on 27 Nov that custom agents \"draw quota at a higher rate than the default agent\", called it intentional and closed the issue. The reply gives no figure, and Google's plans docs did not mention the rate on 30 Nov 2026."
   - q: "Can I use Google Antigravity with a Google Workspace account?"
-    a: "Not on Pro or Ultra. Google's pricing page, read 30 Nov 2026, says \"Google AI Pro and Ultra plans require a personal Google Account.\" A Workspace user can sign in with a personal account, use their own Google Cloud project, or use Gemini Enterprise."
+    a: "Yes, if your admin turns it on. Google's pricing page, read 24 Dec 2026, says an admin can enable Gemini Team plans or pay as you go \"so you can use Antigravity with your Workspace account\", and it lists Gemini Enterprise as another route. The individual plans, Google AI Pro and Ultra included, \"apply to personal Google Accounts\", say Google's plans docs, read the same day."
 ---
 
 Google Antigravity is Google's platform for AI agents that build software: a desktop app, a terminal CLI called `agy`, a standalone IDE, editor extensions and a Python SDK. You can start on Google's Individual plan, $0 a month on 30 Nov 2026, with a baseline agent quota that refreshes weekly. Checked 30 Nov 2026.
@@ -60,24 +61,24 @@ The README warns that "AI coding agents are known to have certain security risks
 
 ## Is Google Antigravity free?
 
-Yes, with a weekly quota. Google's [pricing page](https://antigravity.google/pricing), under "Subscription plans" on 30 Nov 2026, lists these plans.
+Yes, with a weekly quota. Google's [pricing page](https://antigravity.google/pricing), read 24 Dec 2026, lists these plans.
 
-| Plan | Price | Quota, in Google's words | Models listed (staying) |
+| Plan | Price | Quota, in Google's words | Models listed |
 | --- | --- | --- | --- |
-| Individual | $0/month | "Baseline agent quota refreshed weekly" | Gemini 4 Hydrogen |
-| Google AI Pro | $20/month (19 May 2026 post) | "Generous agent quota refreshed every 5 hours and higher weekly limits" | Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Orchestrator, Claude Sonnet 5.5 (thinking), Claude Opus 5.5 (thinking) |
-| Google AI Ultra | $100 or $200/month (19 May 2026 post) | "Highest agent quota refreshed every 5 hours and maximum weekly limits" | The same six |
-| Business, via Google Cloud | Standard or Plus from "$30 USD per seat per month" for eligible Gemini Enterprise customers (30 Nov 2026), or pay as you go | "consumption-based pricing" | Gemini models; Claude after admin opt in |
+| Individual | $0/month | "Baseline agent quota refreshed weekly" | Gemini Helium, Gemini 4 Hydrogen |
+| Google AI Pro | $19.99/month (24 Dec 2026) | "Generous agent quota refreshed every 5 hours and higher weekly limits" | The same two, plus Gemini 4 Neon, Gemini 4 Carbon, Orchestrator, Claude Sonnet 5.5 (thinking), Claude Opus 5.5 (thinking) |
+| Google AI Ultra | From $99.99/month (24 Dec 2026) | "Highest agent quota refreshed every 5 hours and maximum weekly limits" | The same seven |
+| Business | Gemini Team from $20 or Gemini Enterprise from $30 per seat per month, billed annually (24 Dec 2026), or pay as you go | Team: "Generous per-user usage limits"; Enterprise: "Pooled quota and spend caps" | The same seven; Claude after admin opt in |
 
-Google adds: "Free trials may receive lower quota entitlements and more limited model availability depending on capacity." The pricing page shows no Pro or Ultra price. Google's [plans post of 19 May 2026](https://antigravity.google/blog/changes-to-antigravity-plans) gives Google AI Pro at "$20/month", a new Ultra tier at "$100/month" and the top tier cut "from $250 to $200 per month". The free plan already includes "Parallel background agents, subagents, browser use, and scheduled tasks".
+Google adds: "Free trials may receive lower quota entitlements and more limited model availability depending on capacity." Google's [plans post of 19 May 2026](https://antigravity.google/blog/changes-to-antigravity-plans) cut the top Ultra tier "from $250 to $200 per month". The free plan already includes parallel background agents, subagents, browser use and scheduled tasks.
 
-The model list changes today. Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b and the Claude 4.6 models carry the note "Will be removed on November 30, 2026." Google's [models page](https://antigravity.google/docs/models) says Gemini 4 Hydrogen "is available on all plans and is the default model for Free, Google AI Plus, and standard Google AI Pro trial accounts." The pricing page adds that "Google AI Pro and Ultra plans require a personal Google Account", so Workspace users need a personal account, their own Google Cloud project or Gemini Enterprise.
+Google's [models page](https://antigravity.google/docs/models), read 24 Dec 2026, says Gemini Helium "is available on all plans and is the default model for Free, Google AI Plus, and standard Google AI Pro trial accounts". It lists Gemini 4 Argon and Gemini 3.8 Flash for Enterprise only, and no longer lists GPT-OSS-120b or the Claude 4.6 models.
 
 ## How do Antigravity quotas work?
 
 By available capacity and the work the agent does. Google's [plans docs](https://antigravity.google/docs/plans), read 30 Nov 2026, say the baseline limits are "primarily determined by available capacity" and "correlate with the amount of work done by the agent", so "more complex tasks consume more quota". Free and Google AI Plus users get "A meaningful quota, refreshed weekly"; paid Pro gets "A high, generous quota, refreshed every five hours until the weekly limit is reached". The docs add: "Usage limits for this service are subject to modification."
 
-Past the quota, Pro and Ultra users "can use purchased AI credits". There is "currently no support" for bringing your own key for more limits. In the CLI, [`/usage`](https://antigravity.google/docs/cli/commands/usage/) (alias `/quota`) shows what is left, and "The models in a group share a weekly limit and a five-hour limit."
+Past the quota, Pro and Ultra users "can use purchased AI credits". With a personal Google Account you can also add your own Gemini API key, for Gemini models in local conversations, not for other providers or cloud conversations (24 Dec 2026). In the CLI, [`/usage`](https://antigravity.google/docs/cli/commands/usage/) (alias `/quota`) shows what is left, and "The models in a group share a weekly limit and a five-hour limit."
 
 <figure class="mg" data-scene="gauge"><img src="/blog/assets/media/what-is-google-antigravity/gauge.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background a soft white gauge labelled quota has a yellow needle that falls as work is done, then a mint band reading weekly and a sky band reading every 5 hours light up as it refills. Tap the gauge to switch between the two bands."><figcaption>Google's pricing page, read 30 Nov 2026: the Individual quota is refreshed weekly; Pro and Ultra are refreshed every 5 hours.</figcaption></figure>
 

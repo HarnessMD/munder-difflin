@@ -3,6 +3,7 @@ title: "Gemini Titanium: Who Gets Access, What It Costs, What It Is Not"
 seoTitle: "Gemini Titanium: Access, Price and Limits (Dec 2026)"
 description: "Gemini Titanium is Google's cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google's claims and the limits, 17 Dec 2026."
 date: 2026-12-17
+updated: 2026-12-24
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -88,7 +89,7 @@ It is not a general assistant, and it is not open to the public. Three more limi
 
 ## What should you do if you cannot get it?
 
-Use the tools that are open to you today. Google points people who are not eligible to [CodeMender](https://cloud.google.com/security/codemender) with public models. Individuals who do security work can apply to Anthropic's program. For everyday secure coding, a general model is the right start; our guides to [Gemini 4 Argon](/blog/gemini-4-argon/) and [Claude Fable 5.2](/blog/claude-fable-5-2/) cover price and access.
+Use the tools that are open to you today. Google points people who are not eligible to [CodeMender](https://cloud.google.com/security/codemender) with public models. Individuals who do security work can apply to Anthropic's program. For everyday secure coding, a general model is the right start; our guides to [Gemini 4 Carbon](/blog/gemini-4-carbon/) and [Claude Fable 5.2](/blog/claude-fable-5-2/) cover price and access.
 
 Our view: the news here is the gate as much as the model. Google, Anthropic and OpenAI now all sell their strongest cyber models by application, so ask your security lead which program your organization already qualifies for.
 

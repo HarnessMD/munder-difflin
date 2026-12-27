@@ -258,7 +258,7 @@ scope tools when you want different agents to have different capabilities.</p>
 <p>If you want your agents to drive a browser, <a href="/blog/opencode-browse-vs-agent-browser/">OpenCode Browse vs agent-browser</a> compares an MCP server that uses your own browser with a CLI that runs its own.</p>
 
         <section class="sec" aria-labelledby="why-inheritance-is-automatic">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-inheritance-is-automatic" tabindex="-1">Why inheritance is automatic <a class="anchor" href="#why-inheritance-is-automatic" aria-hidden="true">#</a></h2>
 <p>Start from what a hive agent actually <em>is</em>. When the harness spawns an agent, it doesn’t reimplement
 Claude or run some stripped-down clone. It launches the real <code>claude</code> CLI in your project directory,
@@ -290,7 +290,7 @@ session would otherwise have.</p>
 
         </section>
         <section class="sec" aria-labelledby="hooks-attach-without-touching-your-repo">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="hooks-attach-without-touching-your-repo" tabindex="-1">Hooks attach without touching your repo <a class="anchor" href="#hooks-attach-without-touching-your-repo" aria-hidden="true">#</a></h2>
 <p>A natural worry: “if the harness uses <code>--settings</code> to attach hooks, does that clobber my settings or
 my MCP config?” It doesn’t. The hooks live in a settings file the harness writes <strong>outside</strong> your
@@ -317,7 +317,7 @@ no stray settings diff to commit or gitignore. (The hook mechanics are covered i
 
         </section>
         <section class="sec" aria-labelledby="a-note-on-the-harnesss-own-memory">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="a-note-on-the-harnesss-own-memory" tabindex="-1">A note on the harness’s own memory <a class="anchor" href="#a-note-on-the-harnesss-own-memory" aria-hidden="true">#</a></h2>
 <p>Here’s a deliberate design choice worth calling out: the hive’s <strong>semantic memory doesn’t consume an
 MCP slot.</strong> Rather than run memory as an MCP server, the harness drives it through a CLI and points each
@@ -329,7 +329,7 @@ configuration is untouched. (The memory layer itself is covered in
 
         </section>
         <section class="sec" aria-labelledby="scoping-tools-per-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="scoping-tools-per-agent" tabindex="-1">Scoping tools per agent <a class="anchor" href="#scoping-tools-per-agent" aria-hidden="true">#</a></h2>
 <p>Inheritance gives every agent the <em>same</em> tools by default. Often you want differentiation — a
 <code>db-migrator</code> with database access, a <code>docs</code> agent without it. You scope without fighting the harness,
@@ -355,7 +355,7 @@ harness-specific permission system; you’re using the one you already know, per
 
         </section>
         <section class="sec" aria-labelledby="a-practical-setup">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="a-practical-setup" tabindex="-1">A practical setup <a class="anchor" href="#a-practical-setup" aria-hidden="true">#</a></h2>
 <p>Putting it together, a tooled-up hive might look like this:</p>
 <ol>
@@ -373,7 +373,7 @@ setup to a coordinated team, which is the same ten-minute on-ramp as the
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Will running many agents multiply my MCP server processes?</strong> It depends on the server and how it’s
 launched, just as it would if you opened several Claude Code sessions yourself — the hive doesn’t change
@@ -389,7 +389,7 @@ existing setup into a coordinated team of agents; it’s free and open source.</
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Do I have to reconfigure MCP servers for each agent in a hive?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Because each agent is a real Claude Code session running in your project, it inherits the MCP servers you&#39;ve already configured — project-scoped and user-scoped alike. The harness adds coordination on top without touching that configuration.</p></details>
           <details><summary>Do my Claude Code skills work inside a hive?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Skills resolve the same way they do in a normal session — from your user and project skill directories — so every agent in the hive can use them. The harness doesn&#39;t strip or replace your skills.</p></details>
@@ -404,27 +404,27 @@ existing setup into a coordinated team of agents; it’s free and open source.</
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/rethinking-claude-code-best-practices/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/automate-content-with-meta-muse/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-20">20 Dec 2026</time></p>
-    <h3><a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code Best Practices: What Changed and How to Set It Up</a></h3>
-    <p>Anthropic&#39;s new Claude Code best practices move from the prompt to your setup. What each part means, and how to set it up in Munder Difflin.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
+    <h3><a href="/blog/automate-content-with-meta-muse/">How to Automate Your Content With Muse + an Office of Agents</a></h3>
+    <p>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-antigravity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-voice-mode-camera/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-antigravity/">How to Connect Grok Bot to Antigravity</a></h3>
-    <p>Ask Grok Bot to send a page review to a Google Antigravity agent on your computer. Choose the right connector, approve the job and check quota.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-voice-mode-camera/">ChatGPT Voice Mode: How to Use It With Your Camera and Screen</a></h3>
+    <p>ChatGPT voice mode can see through your phone&#39;s camera or read its screen. How to start it, which plans have it, the limits, and five things to say at work.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/connect-grok-bot-to-claude-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-advisor/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-19">19 Dec 2026</time></p>
-    <h3><a href="/blog/connect-grok-bot-to-claude-code/">How to Connect Grok Bot to Claude Code</a></h3>
-    <p>Send a bug report from Grok Bot to a Claude Code agent on your computer. Set up the connector, approve a hand off and ask for a failing test.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
+    <h3><a href="/blog/claude-code-advisor/">Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion</a></h3>
+    <p>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</p>
   </div>
 </div>
 
