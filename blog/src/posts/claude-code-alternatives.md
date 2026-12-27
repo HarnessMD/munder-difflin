@@ -50,7 +50,7 @@ The Claude Code repo is public, but its licence file says "All rights reserved",
 
 **6. Cline.** [Cline](https://cline.bot/pricing) is an Apache 2.0 agent that ships as a VS Code extension and a CLI. Its pricing page says it "is free for individual developers" and you pay only for inference, with your own keys or through Cline. Roo Code originated from Cline, and the Roo Code repo was archived in May 2026; see [what happened to Roo Code](/blog/what-is-roo-code/). Best for: an open agent inside stock VS Code.
 
-**7. Pi.** [Pi](https://pi.dev/) is an MIT licensed "minimal agent harness". It supports 15+ providers and skips sub-agents and plan mode on purpose: you add them as extensions. Version 1.0.3 came out on 5 Oct 2026. Best for: people who want to build their own setup. See [what is Pi agent](/blog/what-is-pi-agent/).
+**7. Pi.** [Pi](https://pi.dev/) is an MIT licensed "minimal agent harness". It works with 40+ model providers (27 Dec 2026) and skips sub-agents and plan mode on purpose: you add them as extensions. Version 1.0.3 came out on 5 Oct 2026. Best for: people who want to build their own setup. See [what is Pi agent](/blog/what-is-pi-agent/).
 
 **8. Aider.** [Aider](https://aider.chat/) is Apache 2.0 "AI pair programming in your terminal", and it commits every edit to git. It is free with your own API keys. One flag: PyPI's newest version on 5 Oct 2026 was 0.86.2, uploaded 12 Feb 2026. Best for: git first work, if the slow release pace is fine with you.
 
@@ -67,7 +67,7 @@ Every row was checked on 5 Oct 2026 against the tool's own site, pricing page or
 | Cursor | Editor and CLI | Proprietary. | Hobby, free; Individual, $20 a month. | OpenAI, Anthropic, Google, SpaceXAI. |
 | Gemini CLI | Terminal | Apache 2.0. | A paid Gemini API key or an enterprise licence. | Gemini. |
 | Cline | VS Code extension and CLI | Apache 2.0. | Free; pay for inference. | Many providers, or your keys. |
-| Pi | Terminal | MIT. | Free; a subscription or API key. | 15+ providers. |
+| Pi | Terminal | MIT. | Free; a subscription or API key. | 40+ providers (27 Dec 2026). |
 | Aider | Terminal | Apache 2.0. | Free; your own API keys. | Almost any LLM. |
 
 ## What is the closest alternative to Claude Code?

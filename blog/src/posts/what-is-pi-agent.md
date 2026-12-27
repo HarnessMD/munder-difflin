@@ -45,7 +45,7 @@ Pi needs Node 22.19 or newer, and the installers can add it for you. The README 
 
 ## Which model providers does Pi support?
 
-Pi supports more than 15 providers. pi.dev lists Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter and Ollama, with API keys or OAuth. The 1.0 providers doc adds DeepSeek, GitHub Copilot, OpenCode Zen and Go, and Radius, among others. Switch models mid session with `/model` or Ctrl+L, and add your own in `models.json`.
+Pi "works with 40+ model providers", says [pi.dev](https://pi.dev/), read 27 Dec 2026. Its providers doc names Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter, DeepSeek, GitHub Copilot, OpenCode Zen and Radius, among others, with an API key or a sign in. Switch models mid session with `/model` or Ctrl+L, and add your own, such as Ollama, in `models.json`.
 
 {% img "note-1" %}
 
@@ -95,7 +95,7 @@ Pi if you want an agent you reshape yourself, Claude Code for Anthropic's own ag
 
 | | Maker | Licence | Install | Models |
 | --- | --- | --- | --- | --- |
-| Pi | Earendil | MIT | `curl -fsSL https://pi.dev/install.sh \| sh` | 15+ providers, Ollama |
+| Pi | Earendil | MIT | `curl -fsSL https://pi.dev/install.sh \| sh` | 40+ providers (27 Dec 2026), Ollama |
 | Munder Difflin | Munder Difflin | MIT, free and open source | Desktop app download | Whatever each CLI you run supports |
 | Claude Code | Anthropic | Proprietary | `curl -fsSL https://claude.ai/install.sh \| bash` | Claude only |
 | Codex CLI | OpenAI | Apache-2.0 | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | OpenAI, Ollama or LM Studio with `--oss` |

@@ -17,7 +17,7 @@ faq:
   - q: "Does WebMCP work in Safari or Firefox?"
     a: "Razorpay's checkout docs, read 27 Dec 2026, say neither has it. Mozilla, which makes Firefox, lists its position on the proposal as positive, though a Mozilla comment there calls the text meant for agents unsuitable because of prompt injection risk. WebKit, the engine behind Safari, lists it as oppose."
   - q: "Can an agent pay without the customer?"
-    a: "Not by UPI on Razorpay: its docs say only the customer can approve a UPI payment, in their own UPI app. For cash on delivery on Magic Checkout, the agent places the order. It is told to do that only after the customer says yes, and Razorpay says it cannot check that the agent asked."
+    a: "Not by UPI in Razorpay's agent checkout: its docs say only the customer can approve a UPI payment, in their own UPI app. For cash on delivery on Magic Checkout, the agent places the order. It is told to do that only after the customer says yes, and Razorpay says it cannot check that the agent asked."
   - q: "Will WebMCP help AI assistants find my shop?"
     a: "That is not what it is for. Chrome's docs say a browser or agent has to visit a site directly to know if it has tools. It helps once the agent is on your page."
 ---

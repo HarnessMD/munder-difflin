@@ -60,7 +60,7 @@ Seven tools pass, each live with a release in October 2026.
 
 | Tool | Licence | Models | Price as of 26 Oct 2026 |
 | --- | --- | --- | --- |
-| Pi | MIT | 15+ providers, Ollama included | Free; you pay your model provider. |
+| Pi | MIT | 40+ providers (27 Dec 2026), Ollama too | Free; you pay your model provider. |
 | OpenCode | MIT | 75+ LLM providers, local included | Free to use. |
 | Munder Difflin | MIT | The CLIs you run, Pi included | Free and open source. |
 | Claude Code | None listed on GitHub | Claude | In Pro, $20 if billed monthly (26 Oct 2026). |
@@ -69,7 +69,7 @@ Seven tools pass, each live with a release in October 2026.
 | Goose | Apache 2.0 | 15+ providers, Ollama included | Free and open source. |
 | Crush | FSL 1.1, MIT future licence | OpenAI or Anthropic compatible APIs | Free; you pay your model provider. |
 
-The rows are our selection. Licences come from GitHub and prices from each vendor's page, all read on 26 Oct 2026. Pi's provider count is from our [Pi explainer](/blog/what-is-pi-agent/), checked 2 Oct 2026.
+The rows are our selection. Licences come from GitHub and prices from each vendor's page, all read on 26 Oct 2026. Pi's provider count is from our [Pi explainer](/blog/what-is-pi-agent/), checked 27 Dec 2026.
 
 <figure class="mg" data-scene="dial"><img src="/blog/assets/media/pi-agent-alternatives/dial.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A big round selector dial on a white card has seven stops labelled OpenCode, Munder Difflin, Claude Code, Codex CLI, Hermes Agent, Goose and Crush. The pointer turns from stop to stop, and a small blue card under the dial shows each tool's Best for line."><figcaption>Pick by who you already pay and what the work is.</figcaption></figure>
 

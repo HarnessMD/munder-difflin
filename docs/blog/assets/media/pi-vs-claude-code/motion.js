@@ -103,7 +103,7 @@
       plugs.forEach((p) => svg.appendChild(p.g));
       const tag = el("g", {}, svg);
       el("rect", { x: 480, y: 538, width: 240, height: 40, rx: 20, fill: YEL, stroke: INK, "stroke-width": 2.5 }, tag);
-      txt(tag, 600, 565, "15 plus providers", { "text-anchor": "middle", "font-size": 20, "font-weight": 700 });
+      txt(tag, 600, 565, "40 plus providers", { "text-anchor": "middle", "font-size": 20, "font-weight": 700 });
       button(bar, "Replay the plugs going into the strip", () => api.seek(1.8));
       return (t) => {
         const f = 1 - seg(t, 9.2, 9.9), k = io(seg(t, 0.3, 1.4)), pt = cable.getPointAtLength(L * k), seat = 4 * oc(seg(t, 1.4, 1.6));
@@ -173,7 +173,7 @@
       txt(svg, 142, 70, "Comparisons", { "text-anchor": "middle", "font-size": 18, "font-weight": 700 });
       txt(svg, 62, 172, "Pi vs Claude Code", { "font-size": 76, "font-weight": 700 });
       txt(svg, 64, 230, "Free harness or built in features?", { "font-size": 28, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 270, "Checked 27 Oct 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 270, "Checked 27 Dec 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
       const card = (x, label, fill) => { el("rect", { x, y: 318, width: 310, height: 160, rx: 22, fill, stroke: INK, "stroke-width": 3 }, svg); txt(svg, x + 155, 412, label, { "text-anchor": "middle", "font-family": MONO, "font-size": 36, "font-weight": 700 }); };
       card(96, "Pi", LIL);
       card(554, "Claude Code", YEL);
