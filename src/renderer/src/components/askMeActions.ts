@@ -116,16 +116,24 @@ export async function sendAnswerNotice(task: HiveTask, open: HumanQA, text: stri
 }
 
 /** Send a notice to the agent that asked and, when that is a temp with no
- *  `from` (godGetsCopy), its copy to the god. Each is sent on its own, so one
- *  that fails does not hold back the other. */
+ *  `from` (godGetsCopy), its copy to the god. The copy says the temp has it, so
+ *  when the notice to the temp failed the god gets the plain one, to act on. */
 async function sendNotices(task: HiveTask, what: 'answer' | 'decline', notice: (to: string, temp?: string) => AskNotice): Promise<void> {
   let roster: AnswerRoster | null = null;
   try { roster = await window.cth.hiveRegistry(); } catch { /* unread: the god hears it */ }
   const to = answerRecipient(task, roster);
-  for (const msg of godGetsCopy(task, to) ? [notice(to), notice('god', to)] : [notice(to)]) {
-    try { await window.cth.hiveSend(msg, 'human'); }
-    catch (e) { console.error(`[askme] the ${what} on ${task.id} is saved, but the notice to ${msg.to} failed:`, e); }
-  }
+  const send = async (msg: AskNotice): Promise<boolean> => {
+    try {
+      const result = await window.cth.hiveSend(msg, 'human');
+      if (result.ok) return true;
+      throw new Error(result.error ?? 'not sent');
+    } catch (e) {
+      console.error(`[askme] the ${what} on ${task.id} is saved, but the notice to ${msg.to} failed:`, e);
+      return false;
+    }
+  };
+  const arrived = await send(notice(to));
+  if (godGetsCopy(task, to)) await send(arrived ? notice('god', to) : notice('god'));
 }
 
 /** The message that tells the agent that asked its question was declined, with

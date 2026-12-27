@@ -34,8 +34,9 @@ const roster = {
 
 const card = (assignee, from) => ({ id: 'V53-1', title: 'Login', assignee, humanQA: [{ q: 'Which one?', ...(from ? { from } : {}) }] });
 
-/** Run `act` on a floor that records what is sent; `refuse` is a recipient whose notice fails. */
-async function sent(act, refuse) {
+/** Run `act` on a floor that records what is sent; `refuse` is a recipient whose
+ *  notice fails: the send throws or, with `says`, returns that it was not sent. */
+async function sent(act, refuse, says) {
   const out = [];
   const before = globalThis.window;
   const error = console.error;
@@ -45,8 +46,12 @@ async function sent(act, refuse) {
       hiveRegistry: async () => roster,
       hiveAnswerQuestion: async () => ({ ok: true }),
       hiveSend: async (msg) => {
-        if (msg.to === refuse) throw new Error('refused');
+        if (msg.to === refuse) {
+          if (says) return { ok: false, error: 'refused' };
+          throw new Error('refused');
+        }
         out.push(msg);
+        return { ok: true };
       }
     }
   };
@@ -83,9 +88,18 @@ for (const [way, act] of Object.entries(ways)) {
     }
   });
 
-  test(`${way}: god still gets the copy when the notice to the temp fails`, async () => {
-    const msgs = await sent(() => act(card('worker-ab12')), 'worker-ab12');
-    assert.deepEqual(msgs.map((m) => m.to), ['god']);
+  test(`${way}: when the notice to the temp fails, god gets the plain notice, to act on`, async () => {
+    const [plain] = await sent(() => act(card('')));
+    for (const says of [false, true]) {
+      const msgs = await sent(() => act(card('worker-ab12')), 'worker-ab12', says);
+      assert.deepEqual(msgs, [plain]);
+    }
+  });
+
+  test(`${way}: a copy to god that fails does not change what the temp gets`, async () => {
+    const msgs = await sent(() => act(card('worker-ab12')), 'god');
+    assert.deepEqual(msgs.map((m) => m.to), ['worker-ab12']);
+    assert.doesNotMatch(msgs[0].body, /Also sent to/);
   });
 }
 
