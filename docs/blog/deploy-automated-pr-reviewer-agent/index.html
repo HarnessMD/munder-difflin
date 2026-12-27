@@ -252,7 +252,7 @@
 <p>We built ours differently, and we run it on ourselves. This is a how-to for deploying the same thing: a <strong>PR Reviewer agent</strong> that lives in your hive, reads your actual diff and source, de-dupes the noise, and only taps a human when something is genuinely worth a human. Then a case study of what that looks like on a real, messy day.</p>
 
         <section class="sec" aria-labelledby="what-pr-reviewer-agent-actually-means-here">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-pr-reviewer-agent-actually-means-here" tabindex="-1">What “PR Reviewer agent” actually means here <a class="anchor" href="#what-pr-reviewer-agent-actually-means-here" aria-hidden="true">#</a></h2>
 <p>In Munder Difflin, an agent isn’t a chat window — it’s a real CLI (any of the ten supported engines, from Claude Code to Codex to OpenCode) running on your machine with filesystem and git access, plugged into the hive’s shared inbox and memory. So a “PR Reviewer” is just a worker you’ve given one job: watch the repo, review what comes in, and report back. Since v0.4.4 you can also hand it an installed <strong>skill</strong> — a review checklist it re-reads on every pass, so your severity bar and house rules survive across sessions.</p>
 <p>That framing matters because of what it unlocks:</p>
@@ -265,7 +265,7 @@
 
         </section>
         <section class="sec" aria-labelledby="deploying-it-the-one-prompt-version">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="deploying-it-the-one-prompt-version" tabindex="-1">Deploying it: the one-prompt version <a class="anchor" href="#deploying-it-the-one-prompt-version" aria-hidden="true">#</a></h2>
 <p>You don’t configure this. You brief it. Open Munder Difflin, select Michael, and describe the outcome the way you’d brief a coworker:</p>
 <blockquote>
@@ -294,7 +294,7 @@
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -303,7 +303,7 @@
 
         </section>
         <section class="sec" aria-labelledby="case-study-a-messy-day-triaged">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="case-study-a-messy-day-triaged" tabindex="-1">Case study: a messy day, triaged <a class="anchor" href="#case-study-a-messy-day-triaged" aria-hidden="true">#</a></h2>
 <p>Here’s what that deployment looked like on a real run against our own repo, right after the v0.2.4 release.</p>
 <p>Five new user bug reports had come in. On the surface that’s five reviews. Underneath, the issue tracker was a mess: <strong>22 separate breaker and duplicate firings</strong> — the same crashes and complaints reported multiple times, in slightly different words, by different users hitting the same code paths. A human triaging that by hand burns an afternoon just figuring out what’s actually distinct.</p>
@@ -321,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-to-be-honest-about">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-to-be-honest-about" tabindex="-1">What to be honest about <a class="anchor" href="#what-to-be-honest-about" aria-hidden="true">#</a></h2>
 <p>Two limits worth stating plainly, because overselling this helps no one:</p>
 <ul>
@@ -332,7 +332,7 @@
 
         </section>
         <section class="sec" aria-labelledby="deploy-yours">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="deploy-yours" tabindex="-1">Deploy yours <a class="anchor" href="#deploy-yours" aria-hidden="true">#</a></h2>
 <p>If you maintain a repo with more inbound than time, this is roughly a five-minute setup and zero ongoing babysitting:</p>
 <ol>
@@ -345,7 +345,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How do you deploy an automated PR reviewer in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>You brief Michael, the orchestrator, in plain English: give him a review objective, point him at the repo and its open PRs/issues, and ask him to post reviews back and escalate anything serious. He spins up a dedicated PR Reviewer agent, runs the first pass, and registers a recurring mission in the Triggers tab so new PRs get reviewed on a cadence. No YAML, no webhook, no per-seat SaaS subscription.</p></details>
           <details><summary>Does the reviewer read the actual code or just the PR description?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The actual code. The PR Reviewer agent is a real CLI agent — any of the ten supported engines, Claude Code being the usual pick — with filesystem and git access to the checked-out repo, so it reviews diffs and issues against the released source, not just the summary text in the PR. That&#39;s what lets it verify a claimed bug is real before it escalates.</p></details>
@@ -430,7 +430,7 @@
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -493,7 +493,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

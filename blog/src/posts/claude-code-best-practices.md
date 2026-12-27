@@ -25,6 +25,8 @@ The core Claude Code best practices, from Anthropic's own docs, are to give Clau
 
 To run several sessions at once, you can also use [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it. New to the tool itself? Read [how to use Claude Code](/blog/how-to-use-claude-code/) first, or browse the [Guides hub](/blog/topics/guides/).
 
+Anthropic's December playbook moves many of these habits into your setup: [Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/).
+
 Every tip below comes from [Anthropic's best practices page](https://code.claude.com/docs/en/best-practices) unless it names another Anthropic page or says "Our view".
 
 ## Why does the context window shape every tip?

@@ -137,7 +137,7 @@
 
         {%- for s in ck.sections %}
         <section class="sec{% if s.kind %} {{ s.kind }}{% endif %}" aria-labelledby="{{ s.id }}">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ loop.index | pad2 }}</i>{% if s.kind == "sources" %}<span>Sources</span><span class="mid">&middot;</span>{% endif %}{{ host(hostsL, loop.index0) }}</p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ loop.index | pad2 }}</i>{% if s.kind == "sources" %}<span>Sources</span>{% endif %}</p>
           {{ s.html | safe }}
           {%- if loop.index == ucAt %}
           {% include "corkboard/usecase.njk" %}
@@ -147,7 +147,7 @@
 
         {%- if hasFaq %}
         <section class="sec faq" aria-labelledby="{{ faqId }}">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ (nSec + 1) | pad2 }}</i><span>FAQ</span><span class="mid">&middot;</span>{{ host(hostsL, nSec) }}</p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ (nSec + 1) | pad2 }}</i><span>FAQ</span></p>
           <h2 id="{{ faqId }}">{{ faqTitle }}</h2>
           {%- for item in faq %}
           <details{% if loop.first %} open{% endif %}><summary>{{ item.q }}<span class="pm" aria-hidden="true">{{ svgPlus | safe }}</span></summary><p>{{ item.a }}</p></details>
@@ -158,7 +158,7 @@
         {%- if ck.sources %}
         {%- set sn = nSec + (2 if hasFaq else 1) %}
         <section class="sec sources" aria-labelledby="{{ ck.sources.id }}">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ sn | pad2 }}</i><span>Sources</span><span class="mid">&middot;</span>{{ host(hostsL, sn - 1) }}</p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>{{ sn | pad2 }}</i><span>Sources</span></p>
           {{ ck.sources.html | safe }}
         </section>
         {%- endif %}

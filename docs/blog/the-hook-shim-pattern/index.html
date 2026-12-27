@@ -258,7 +258,7 @@ each agent is doing, an autonomous loop that re-engages an idle agent — a per-
 wrong home for that logic. Here’s the pattern we use instead, and why it holds up.</p>
 
         <section class="sec" aria-labelledby="why-logic-in-the-hook-doesnt-scale">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-logic-in-the-hook-doesnt-scale" tabindex="-1">Why logic-in-the-hook doesn’t scale <a class="anchor" href="#why-logic-in-the-hook-doesnt-scale" aria-hidden="true">#</a></h2>
 <p>A hook command has three problems as a place for real behavior:</p>
 <ul>
@@ -275,7 +275,7 @@ shim buys you.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-shim-a-dumb-pipe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-shim-a-dumb-pipe" tabindex="-1">The shim: a dumb pipe <a class="anchor" href="#the-shim-a-dumb-pipe" aria-hidden="true">#</a></h2>
 <p>The harness writes a tiny script — <code>cth-hook.cjs</code> — into the hive directory and points every hook at it.
 Its entire job is to forward:</p>
@@ -309,7 +309,7 @@ and a 5-second timeout all <code>exit(0)</code>. <strong>The shim can never cras
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -318,7 +318,7 @@ and a 5-second timeout all <code>exit(0)</code>. <strong>The shim can never cras
 
         </section>
         <section class="sec" aria-labelledby="all-the-logic-lives-in-one-process">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="all-the-logic-lives-in-one-process" tabindex="-1">All the logic lives in one process <a class="anchor" href="#all-the-logic-lives-in-one-process" aria-hidden="true">#</a></h2>
 <p>On the other end, the app’s main process listens on that socket and holds everything:</p>
 <pre class="language-javascript"><code class="language-javascript"><span class="token keyword">const</span> server <span class="token operator">=</span> <span class="token function">createServer</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">conn</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
@@ -341,7 +341,7 @@ through the one shim, so the main process sees the whole lifecycle of every agen
 
         </section>
         <section class="sec" aria-labelledby="the-real-payoff-a-control-channel-not-just-telemetry">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-real-payoff-a-control-channel-not-just-telemetry" tabindex="-1">The real payoff: a control channel, not just telemetry <a class="anchor" href="#the-real-payoff-a-control-channel-not-just-telemetry" aria-hidden="true">#</a></h2>
 <p>Because Claude Code reads the hook’s JSON <em>response</em>, the shim isn’t a one-way feed — it’s a round trip.
 The main process can answer. That’s what turns observation into control.</p>
@@ -357,7 +357,7 @@ forever. A genuine stop with an empty inbox falls through to a desktop “idle�
 
         </section>
         <section class="sec" aria-labelledby="why-this-pattern-is-worth-copying">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="why-this-pattern-is-worth-copying" tabindex="-1">Why this pattern is worth copying <a class="anchor" href="#why-this-pattern-is-worth-copying" aria-hidden="true">#</a></h2>
 <p>If you’re wiring agent lifecycle hooks into anything stateful, the shim pattern gives you four things at
 once: <strong>decoupling</strong> (refresh the shim from code on startup; the session’s hook config never moves),
@@ -367,7 +367,7 @@ tiny and dumb; the brains stay in one testable place.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Why a Unix socket and not HTTP?</strong> It’s local-only, fast, and needs no port or auth — the shim and the
 app are on the same machine. The payload is one line of newline-delimited JSON, so framing is trivial.</p>
@@ -384,7 +384,7 @@ at the mercy of the bridge.
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why not put the logic directly in the hook command?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because a hook is a per-event shell command, and burying real logic there means editing the user&#39;s repo settings, re-installing on every code change, and duplicating state across short-lived processes. A shim forwards the event to one long-running process that holds all the logic — so you change behavior in one place, and the hook config never has to move.</p></details>
           <details><summary>What does the shim actually do?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Almost nothing, on purpose. It reads the hook payload from stdin, tags it with the agent&#39;s id, opens a Unix-domain socket to the main process, writes the payload, relays the response back to stdout, and exits. Every failure path exits 0 so it can never crash the agent&#39;s turn.</p></details>
@@ -468,7 +468,7 @@ at the mercy of the bridge.
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -531,7 +531,7 @@ at the mercy of the bridge.
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

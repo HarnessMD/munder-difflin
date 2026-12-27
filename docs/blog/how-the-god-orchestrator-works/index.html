@@ -262,7 +262,7 @@ works: the split between intelligence and mechanism, the four jobs it owns, and 
 from looping or going rogue.</p>
 
         <section class="sec" aria-labelledby="intelligence-vs-mechanism">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="intelligence-vs-mechanism" tabindex="-1">Intelligence vs. mechanism <a class="anchor" href="#intelligence-vs-mechanism" aria-hidden="true">#</a></h2>
 <p>The single most important design decision is what the orchestrator <em>is</em>. It would be tempting to write
 the routing logic as code — a big dispatcher that inspects each request and assigns it. That’s
@@ -283,7 +283,7 @@ mechanism underneath stays the same and stays safe. (For the broader principle, 
 
         </section>
         <section class="sec" aria-labelledby="job-1-keep-the-roster">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="job-1-keep-the-roster" tabindex="-1">Job 1 — Keep the roster <a class="anchor" href="#job-1-keep-the-roster" aria-hidden="true">#</a></h2>
 <p>The orchestrator can only route well if it knows who’s on the floor. The harness maintains a
 <strong>registry</strong> — every agent’s id, name, role, capabilities, and current status (idle, working, blocked,
@@ -295,7 +295,7 @@ how the orchestrator makes a sensible assignment instead of a random one.</p>
 
         </section>
         <section class="sec" aria-labelledby="job-2-route-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="job-2-route-work" tabindex="-1">Job 2 — Route work <a class="anchor" href="#job-2-route-work" aria-hidden="true">#</a></h2>
 <p>When you describe a goal, the orchestrator decomposes it and routes each piece. The key detail is
 <em>how</em> it routes: it doesn’t reach into a worker’s files and tell it what to do. It sends a message — a
@@ -316,7 +316,7 @@ and routing that just adds a hop.</p>
 
         </section>
         <section class="sec" aria-labelledby="job-3-adjudicate-the-routine-traffic">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="job-3-adjudicate-the-routine-traffic" tabindex="-1">Job 3 — Adjudicate the routine traffic <a class="anchor" href="#job-3-adjudicate-the-routine-traffic" aria-hidden="true">#</a></h2>
 <p>This is the job that makes autonomy real. As agents work, they raise questions <em>for each other</em>: which
 schema to validate against, whether a staging URL is current, a small change to the plan. If every one
@@ -345,7 +345,7 @@ document from conflicting. The messaging fabric beneath all of this is covered i
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -354,7 +354,7 @@ document from conflicting. The messaging fabric beneath all of this is covered i
 
         </section>
         <section class="sec" aria-labelledby="job-4-escalate-the-critical-few">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="job-4-escalate-the-critical-few" tabindex="-1">Job 4 — Escalate the critical few <a class="anchor" href="#job-4-escalate-the-critical-few" aria-hidden="true">#</a></h2>
 <p>The orchestrator’s most important boundary is knowing what <em>not</em> to decide. Its escalation policy is a
 short, explicit list of what counts as critical:</p>
@@ -377,7 +377,7 @@ tighten or loosen it by editing the prompt.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-a-single-request-travels">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="how-a-single-request-travels" tabindex="-1">How a single request travels <a class="anchor" href="#how-a-single-request-travels" aria-hidden="true">#</a></h2>
 <p>Putting the four jobs together, here’s the life of one instruction:</p>
 <ol>
@@ -396,7 +396,7 @@ episode is auditable and replayable.</li>
 
         </section>
         <section class="sec" aria-labelledby="what-makes-it-robust">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-makes-it-robust" tabindex="-1">What makes it robust <a class="anchor" href="#what-makes-it-robust" aria-hidden="true">#</a></h2>
 <p>A few properties keep the orchestrator from being a single point of failure:</p>
 <ul>
@@ -414,7 +414,7 @@ single-writer and single-committer principles the orchestrator depends on.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-orchestrators-interface">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="the-orchestrators-interface" tabindex="-1">The orchestrator’s interface <a class="anchor" href="#the-orchestrators-interface" aria-hidden="true">#</a></h2>
 <p>In v0.1.6, Michael’s interface expands significantly. His sidebar becomes a full Command Center: a
 Tasks tab gives him a kanban board to track work across agents with dependency links; a Triggers tab
@@ -426,7 +426,7 @@ the harness simply gives him better tools.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Can I run without an orchestrator?</strong> You can run agents without one, but then you’re the
 orchestrator — assigning work and relaying messages by hand. The GOD agent exists to take that role
@@ -441,7 +441,7 @@ to put one in charge of your floor; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Is the GOD orchestrator a special kind of model?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. It&#39;s an ordinary Claude Code process with a flag marking it as the orchestrator and a system prompt that defines its job. The intelligence is a normal agent; the harness around it provides the mechanism — routing, git, and the human-approval queue.</p></details>
           <details><summary>What does the orchestrator escalate to a human?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only genuinely critical items: destructive operations, spending real money, scope changes, and conflicts it can&#39;t resolve. Everything else — clarifications, data asks, small plan tweaks — it resolves itself so the team stays autonomous.</p></details>
@@ -525,7 +525,7 @@ to put one in charge of your floor; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -588,7 +588,7 @@ to put one in charge of your floor; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

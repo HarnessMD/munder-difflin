@@ -29,6 +29,8 @@ Google's A2UI 1.0, released 11 Nov 2026, has web and Flutter renderers that work
 
 If you already use one AI coding CLI, this layer matters more once you run several agents at once in a [multi-agent harness](/blog/what-is-a-multi-agent-harness/), because each agent reaches its databases and issue trackers through the servers it has been given, and which agent gets which server becomes your call.
 
+To find the setting in your app, compare [MCP connectors in 12 apps](/blog/mcp-connectors/) and copy the command for your client.
+
 ## What is an MCP server?
 
 It's a program that exposes tools, data or prompt templates to an AI application over the Model Context Protocol. The protocol's own site describes it as an open standard for connecting AI applications to external systems (checked 11 Sep 2026, [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)). Anthropic open sourced MCP on 25 November 2024 (checked 11 Sep 2026, [Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)), and it's grown well past Anthropic's own tools since: the protocol's own site names ChatGPT, Visual Studio Code and Cursor among the applications that support it.

@@ -262,7 +262,7 @@
 <p>That makes a hire manifest the same category of thing as a downloaded file or a clicked URL: <strong>attacker-controlled input</strong>. Nobody audits a JSON file before importing it any more than they read a <code>.dmg</code> before opening it. So the import pipeline can’t treat the manifest as a trusted config object. It has to treat it as hostile bytes and prove, field by field, that nothing in it can turn into an <em>action</em> on your machine. This post is the threat model and the defense-in-depth that came out of a two-round security review — including one HIGH-severity bug that turned a clicked link into arbitrary code execution on Windows.</p>
 
         <section class="sec" aria-labelledby="the-shape-of-the-feature">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-shape-of-the-feature" tabindex="-1">The shape of the feature <a class="anchor" href="#the-shape-of-the-feature" aria-hidden="true">#</a></h2>
 <p>A “hire” is a JSON manifest tagged <code>munder-difflin/hire@1</code>. The interesting fields:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
@@ -282,14 +282,14 @@
 
         </section>
         <section class="sec" aria-labelledby="trust-boundary-1-import-never-spawns">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="trust-boundary-1-import-never-spawns" tabindex="-1">Trust boundary #1: import never spawns <a class="anchor" href="#trust-boundary-1-import-never-spawns" aria-hidden="true">#</a></h2>
 <p><strong>The manifest is data, never an action.</strong> Importing a hire does exactly one thing — it pre-fills the Add-Agent modal, behind an “imported” banner that tells you these values came from outside. It does not start anything. The agent spawns only when <em>you</em> click submit in that modal, after the fields are sitting in front of you.</p>
 <p>There is no code path — not the deep link, not the file import, not a malformed-but-clever payload — that spawns an agent as a side effect of import. This is the cleanest defense there is, because it makes the human the spawn gate by construction. Every other layer below is about ensuring that the <em>configuration</em> a manifest proposes is safe to hand to a person for one-click approval. But even if a field slipped through, nothing runs until a human says so. Import proposes; the human disposes.</p>
 
         </section>
         <section class="sec" aria-labelledby="no-executable-field">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="no-executable-field" tabindex="-1">No executable field <a class="anchor" href="#no-executable-field" aria-hidden="true">#</a></h2>
 <p>The second structural defense is an absence. <strong>There is no <code>command</code> or <code>executable</code> field in the schema.</strong> A manifest cannot name the program that runs. The binary always comes from the user’s <strong>locally configured provider preset</strong> — the <code>claude</code>, <code>agy</code>, or <code>codex</code> you installed and pointed the app at. <code>provider: &quot;custom&quot;</code> is rejected by the validator outright, precisely because a custom provider is a user-side escape hatch for naming an arbitrary binary, and we will not let a downloaded file reach through it.</p>
 <p>So the worst a manifest can do on the “what runs” axis is <em>select among providers you already trust</em>. It picks <code>claude</code> or <code>codex</code>; it cannot introduce <code>curl</code> or <code>/bin/sh</code>. That shrinks the attack surface to the <em>arguments</em> passed to a binary you already chose to install — which is exactly where the interesting bug lived.</p>
@@ -297,7 +297,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-high-severity-bug-windows-command-injection-via-model">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-high-severity-bug-windows-command-injection-via-model" tabindex="-1">The HIGH-severity bug: Windows command injection via <code>model</code> <a class="anchor" href="#the-high-severity-bug-windows-command-injection-via-model" aria-hidden="true">#</a></h2>
 <p>The first review found it. <code>commandFlags</code> were validated tightly from day one — but <code>model</code> was only <strong>length-capped</strong>, never <strong>shape-checked</strong>. And <code>model</code> is not inert: it flows onto the spawn command line as <code>--model &lt;model&gt;</code>, quoted only if it contained whitespace.</p>
 <p>That “quoted only if it contained whitespace” is the whole bug. Consider this manifest field:</p>
@@ -315,7 +315,7 @@
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -324,7 +324,7 @@
 
         </section>
         <section class="sec" aria-labelledby="the-two-layer-fix-do-both">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-two-layer-fix-do-both" tabindex="-1">The two-layer fix (do both) <a class="anchor" href="#the-two-layer-fix-do-both" aria-hidden="true">#</a></h2>
 <p>The fix is deliberately redundant, because the two layers fail differently and a defense-in-depth posture wants both.</p>
 <p><strong>Layer 1 — validate at the boundary.</strong> Constrain <code>model</code> to a safe charset so a hostile value never makes it past the validator in the first place:</p>
@@ -335,7 +335,7 @@
 
         </section>
         <section class="sec" aria-labelledby="default-deny-the-flag-allowlist">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="default-deny-the-flag-allowlist" tabindex="-1">Default-deny: the flag allowlist <a class="anchor" href="#default-deny-the-flag-allowlist" aria-hidden="true">#</a></h2>
 <p><code>commandFlags</code> is the field most obviously capable of mischief, and it’s where the review process taught the cleanest lesson. The first version used a <strong>denylist</strong> — a set of dangerous flags to reject (<code>--dangerously-*</code>, settings overrides, MCP config, and so on). It was reasonable, and it leaked.</p>
 <p>It leaked because the manifest’s <code>provider</code> is attacker-chosen, and each CLI — claude, agy, codex — keeps adding flags release over release. A denylist is a snapshot of “every bad flag we could think of,” and the moment a CLI ships a new dangerous flag (or you discover a <code>codex</code>/<code>agy</code> superset gap you’d missed), the denylist has a hole. Ours leaked across <strong>three</strong> review rounds: each round found another flag — a config-override here, a base-URL redirect there — that the denylist didn’t know to block.</p>
@@ -348,7 +348,7 @@
 
         </section>
         <section class="sec" aria-labelledby="ssrf-safe-bounded-fetch">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="ssrf-safe-bounded-fetch" tabindex="-1">SSRF-safe, bounded fetch <a class="anchor" href="#ssrf-safe-bounded-fetch" aria-hidden="true">#</a></h2>
 <p>The deep link <code>munderdifflin://hire?src=&lt;url&gt;</code> hands the app a URL it will fetch from the <strong>main</strong> process — which has the network and the OS at its disposal. A naive fetch here is a classic server-side request forgery (SSRF) primitive: a remote page tells <em>your</em> app to make a request <em>you</em> didn’t intend. The transport (<code>src/main/hire.ts</code>) is hardened on three axes, each of which started out wrong in the first cut.</p>
 <h3 id="https-only-with-a-loopback-carve-out" tabindex="-1">https-only, with a loopback carve-out <a class="anchor" href="#https-only-with-a-loopback-carve-out" aria-hidden="true">#</a></h3>
@@ -372,20 +372,20 @@ for hop in 0..5:                // cap at 5 hops
 
         </section>
         <section class="sec" aria-labelledby="one-validator-four-copies-in-sync">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="one-validator-four-copies-in-sync" tabindex="-1">One validator, four copies in sync <a class="anchor" href="#one-validator-four-copies-in-sync" aria-hidden="true">#</a></h2>
 <p>A security boundary is only as good as its consistency. The validator in <code>src/shared/hire.ts</code> is <strong>dependency-free and pure</strong> — no I/O, no imports beyond the language — which is exactly what lets it run in three places at once: the Electron <strong>main</strong> process (for the deep-link path) and the <strong>renderer</strong> (for file import and modal pre-fill). The hire <strong>gallery</strong> mirrors the same rules in a client-side validator (<code>docs/hires/validator.js</code>), and a JSON schema (<code>docs/hires/spec/hire.schema.json</code>) encodes them once more for tooling. Same charset rules, same allowlist, same provider constraint, everywhere — so a manifest that the gallery says is valid is the manifest the app will accept, and there’s no soft spot where one copy is laxer than another.</p>
 
         </section>
         <section class="sec" aria-labelledby="whats-still-on-the-human">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="whats-still-on-the-human" tabindex="-1">What’s still on the human <a class="anchor" href="#whats-still-on-the-human" aria-hidden="true">#</a></h2>
 <p>The honest caveat. Two fields — <code>goal</code> and <code>description</code> — are free text, and they pre-fill the <strong>prompt</strong> the agent will run on. That’s a prompt-injection surface: a manifest can suggest a task, and the words of that task are attacker-influenced. v1 accepts this deliberately, on two grounds. First, the human <strong>reviews every field</strong> in the modal before clicking spawn — the goal text is right there to read. Second, the things that would turn a poisoned prompt into real damage are locked down upstream: the binary is your own provider, the flags are allowlisted, no settings or system-prompt overrides get through. The prompt can ask the agent to do something dubious, but the agent runs inside the same <a href="/blog/agent-security-and-sandboxing/">permission and sandboxing model</a> as any other, and the <a href="/blog/human-in-the-loop-ai-agents/">human is in the loop</a> on the actions that matter. The manifest never gets to be the spawn gate. A person does.</p>
 <p>That’s the line we hold for v1, and we’re candid that it <em>is</em> a line and not a wall: free text into a prompt is, fundamentally, part of the <a href="/blog/the-lethal-trifecta-for-coding-agents/">lethal trifecta</a> story, and the durable answer there is architectural, not a regex. Locking the binary and flags is how we keep a poisoned goal a <em>nuisance</em> rather than a <em>breach</em>.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-transferable-lessons">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="the-transferable-lessons" tabindex="-1">The transferable lessons <a class="anchor" href="#the-transferable-lessons" aria-hidden="true">#</a></h2>
 <p>Strip away the specifics and the hire pipeline is a small catalog of rules for any “import an untrusted config” feature:</p>
 <ul>
@@ -401,7 +401,7 @@ for hop in 0..5:                // cap at 5 hops
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Why is a shareable agent-config file a security problem?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because importing one is the same trust event as opening any link or downloading any file: the bytes are attacker-controlled. A &#39;hire&#39; manifest is a JSON document you get by clicking a munderdifflin:// link or saving a file someone sent you. If any field in it can influence what process runs, what flags get passed, or what URL the app fetches, then a manifest is no longer data — it&#39;s an action an attacker triggers on your machine. So the import pipeline is built as a security boundary, not a convenience.</p></details>
           <details><summary>Can importing a hire manifest spawn an agent on its own?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Import only pre-fills the Add-Agent modal behind an &#39;imported&#39; banner. The agent spawns solely when the human clicks submit in that modal. There is no code path that spawns on import — the manifest is data that proposes a configuration; the human is always the spawn gate.</p></details>
@@ -488,7 +488,7 @@ for hop in 0..5:                // cap at 5 hops
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -551,7 +551,7 @@ for hop in 0..5:                // cap at 5 hops
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

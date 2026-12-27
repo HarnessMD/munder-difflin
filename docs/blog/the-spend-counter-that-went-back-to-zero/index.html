@@ -274,7 +274,7 @@ would look at to decide whether to hire another worker or send everyone home.</p
 a value’s name describes something more permanent than the thing that computes it.</p>
 
         <section class="sec" aria-labelledby="what-the-number-was-supposed-to-mean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-the-number-was-supposed-to-mean" tabindex="-1">What the number was supposed to mean <a class="anchor" href="#what-the-number-was-supposed-to-mean" aria-hidden="true">#</a></h2>
 <p>Each agent reports usage as it works. The collector folds those samples into a per-agent record
 with tokens in, tokens out, cache reads, cache creation, and a dollar figure. That record is
@@ -284,7 +284,7 @@ they want to know the shape of the floor.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-it-actually-meant">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-it-actually-meant" tabindex="-1">What it actually meant <a class="anchor" href="#what-it-actually-meant" aria-hidden="true">#</a></h2>
 <p><code>AgentUsageSample.usd</code> is cumulative since <strong>process start</strong>. Not since the agent started. Since
 the app started.</p>
@@ -300,7 +300,7 @@ agents you have invested the most in are the ones whose cost you understate the 
 
         </section>
         <section class="sec" aria-labelledby="why-this-survived-in-plain-sight">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="why-this-survived-in-plain-sight" tabindex="-1">Why this survived in plain sight <a class="anchor" href="#why-this-survived-in-plain-sight" aria-hidden="true">#</a></h2>
 <p>Here is the uncomfortable part. Every check you would write against this number passes.</p>
 <p>The value is never negative. It is never NaN. Nothing throws, nothing warns, no read fails.
@@ -316,7 +316,7 @@ sequence, and only if you look at the whole sequence at once.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-data-was-never-lost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-data-was-never-lost" tabindex="-1">The data was never lost <a class="anchor" href="#the-data-was-never-lost" aria-hidden="true">#</a></h2>
 <p>The thing that made this fixable rather than merely diagnosable: the ledger is append-only.</p>
 <p>Every usage sample ever emitted is a line in <code>cost-ledger.jsonl</code>, and lines are never rewritten.
@@ -328,7 +328,7 @@ forever behind you.</p>
 
         </section>
         <section class="sec" aria-labelledby="reading-a-reset-out-of-a-monotonic-counter">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="reading-a-reset-out-of-a-monotonic-counter" tabindex="-1">Reading a reset out of a monotonic counter <a class="anchor" href="#reading-a-reset-out-of-a-monotonic-counter" aria-hidden="true">#</a></h2>
 <p>Within one agent and one session, the counter can only climb. That is not a convention, it is
 what cumulative means. So a decrease is not ambiguous. It is not a rounding artifact, or a
@@ -358,7 +358,7 @@ event. You need to have recorded enough that the event leaves a shadow.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -367,7 +367,7 @@ event. You need to have recorded enough that the event leaves a shadow.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-threshold-we-deliberately-did-not-add">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="the-threshold-we-deliberately-did-not-add" tabindex="-1">The threshold we deliberately did not add <a class="anchor" href="#the-threshold-we-deliberately-did-not-add" aria-hidden="true">#</a></h2>
 <p>The tempting version of this code ignores small drops. Float noise, out-of-order samples, a
 rounding difference somewhere upstream: surely you want a floor before you call something a
@@ -384,7 +384,7 @@ about to type is just a hole.</p>
 
         </section>
         <section class="sec" aria-labelledby="doing-it-without-freezing-the-app">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="doing-it-without-freezing-the-app" tabindex="-1">Doing it without freezing the app <a class="anchor" href="#doing-it-without-freezing-the-app" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is an Electron app, and the ledger is append-only, which is a polite way of saying
 it grows forever. A full pass over it is not something you want on the main thread. Block that
@@ -406,7 +406,7 @@ place rather than throwing into a timer.</p>
 
         </section>
         <section class="sec" aria-labelledby="a-cold-zero-is-worse-than-an-admitted-unknown">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="a-cold-zero-is-worse-than-an-admitted-unknown" tabindex="-1">A cold zero is worse than an admitted unknown <a class="anchor" href="#a-cold-zero-is-worse-than-an-admitted-unknown" aria-hidden="true">#</a></h2>
 <p>Until the first full pass completes, the fold genuinely does not know what an agent has cost.
 There are two things you can publish at that moment: zero, or nothing.</p>
@@ -422,7 +422,7 @@ the one the field named <code>usd</code> was being asked.</p>
 
         </section>
         <section class="sec" aria-labelledby="checking-a-number-you-recovered-by-inference">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="checking-a-number-you-recovered-by-inference" tabindex="-1">Checking a number you recovered by inference <a class="anchor" href="#checking-a-number-you-recovered-by-inference" aria-hidden="true">#</a></h2>
 <p>This is a computed answer with no ground truth to compare it against. There is no invoice that
 says what an agent cost. The number is only as good as the reasoning that produced it, which
@@ -436,7 +436,7 @@ it is the only check that tests the reasoning instead of the typing.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-we-did-not-fix-and-why-we-said-so">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="what-we-did-not-fix-and-why-we-said-so" tabindex="-1">What we did not fix, and why we said so <a class="anchor" href="#what-we-did-not-fix-and-why-we-said-so" aria-hidden="true">#</a></h2>
 <p>The circuit breaker has a floor-wide cost cap, and it reads the same resetting counter.</p>
 <p>That means the cap re-arms to zero on every restart and is, in effect, measuring one app session
@@ -449,7 +449,7 @@ is a decision taken by whoever happened to be in the file.</strong></p>
 
         </section>
         <section class="sec" aria-labelledby="what-we-wrote-down">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="what-we-wrote-down" tabindex="-1">What we wrote down <a class="anchor" href="#what-we-wrote-down" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>A counter named for a lifetime should not be scoped to a process.</strong> If the value resets when
@@ -476,7 +476,7 @@ exception.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-rest-of-v045">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i></p>
           <h2 id="the-rest-of-v045" tabindex="-1">The rest of v0.4.5 <a class="anchor" href="#the-rest-of-v045" aria-hidden="true">#</a></h2>
 <p>This shipped in <strong>v0.4.5</strong>, alongside two other things that were quietly wrong: semantic memory
 never worked on Apple Silicon, where CoreML overflowed the quantized embedding graph and returned
@@ -493,7 +493,7 @@ manage a number you are not actually reading.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/meredith.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Meredith</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What was wrong with cost reporting in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The per-agent spend figure counted from the moment the app process started, not from the moment the agent started. Restarting the app rebuilt the in-memory accumulator empty, so the counter began again at zero under the same session id. Anything reading the latest value read one app session&#39;s worth of spend and called it the total. On our own floor that hid 59 percent of it.</p></details>
           <details><summary>Why did nobody notice a number that was wrong by more than half?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because it never looked wrong. Inside any single run the counter only climbed, so it behaved exactly like a lifetime total. Nothing threw, nothing went negative, nothing came back NaN. The reset is only visible if you look at the whole history at once, and the number is the kind you glance at rather than reconcile.</p></details>
@@ -578,7 +578,7 @@ manage a number you are not actually reading.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -641,7 +641,7 @@ manage a number you are not actually reading.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

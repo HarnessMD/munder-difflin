@@ -2055,7 +2055,9 @@
       "resetsOn": "Si azzera {{day}} {{time}}",
       "resetPassed": "Azzerato alle {{time}}. Nessun nuovo dato da allora.",
       "near": "Vicino al limite",
+      "nearIn": "Vicino al limite: {{groups}}",
       "reached": "Limite raggiunto",
+      "reachedIn": "Limite raggiunto: {{groups}}",
       "notUpdated": "Non aggiornato",
       "notAvailable": "Non disponibile",
       "whyOpencode": "OpenCode non fornisce all'app limiti da leggere. Con OpenCode Go, li trovi nella sua console.",
@@ -2437,5 +2439,13 @@
   "usageNotice": {
     "telemetryOff": "È stato fermato perché il suo conteggio dei token è disattivato. Rimuovi CLAUDE_CODE_ENABLE_TELEMETRY e ogni impostazione OTEL_ dal blocco env di ~/.claude/settings.json e dal comando che lo avvia, poi avvialo di nuovo. Se la tua organizzazione gestisce le tue impostazioni di Claude Code, chiedi al tuo amministratore.",
     "engineNotCounted": "Con il piano gratuito questo motore non può ancora avviarsi, perché l'app non può contare i suoi token. Claude, Codex, Antigravity, Grok, Qwen e Crush funzionano, e Pro o Max sblocca tutti i motori."
+  },
+  "markdownImage": {
+    "untitled": "immagine",
+    "notImage": "tipo di immagine non supportato",
+    "malformedEncoding": "il percorso contiene un escape % non valido",
+    "unsafeSegment": "il percorso codifica un separatore o ..",
+    "loading": "caricamento",
+    "decodeFailed": "impossibile decodificare"
   }
 }

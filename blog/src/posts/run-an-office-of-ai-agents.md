@@ -33,6 +33,7 @@ close the laptop and check the morning's progress over coffee.
 
 That's not a metaphor for Munder Difflin — it's literally [the office floor](/#how). But the picture
 only works because of what's underneath it.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) explains why we call it a team.
 
 {% img "note-1" %}
 

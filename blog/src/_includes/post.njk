@@ -57,6 +57,9 @@
 {% endblock %}
 
 {% block content %}
+{% if series == "agent-tools-today" and page.fileSlug != "agent-tools-today" and page.fileSlug != "agent-tools-today-2026-12-17" -%}
+  {%- set content = '<p><a href="/blog/agent-tools-today/">Read the latest Agent Tools Today</a>.</p>' + content -%}
+{%- endif -%}
 {% if theme.corkboard %}
 {% include "corkboard/post.njk" %}
 {% else %}

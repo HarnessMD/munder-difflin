@@ -22,6 +22,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const { mergeTaskLedger, patchTaskInLedger } = loadTs('src/shared/taskLedger.ts');
 const { HiveManager } = loadTs('src/main/hive.ts');
@@ -125,7 +126,7 @@ test('patching one card leaves its neighbours byte-identical', () => {
 
 test('answering a question through hive.writeTasks preserves the whole board', (t) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-task-ledger-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   const ledger = () => JSON.parse(fs.readFileSync(path.join(home, 'hive', 'tasks.json'), 'utf8')).tasks;
 
@@ -159,13 +160,13 @@ test('answering a question through hive.writeTasks preserves the whole board', (
 
 test('hive.writeTasks can still empty the ledger', (t) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-task-ledger-del-'));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   const ledger = () => JSON.parse(fs.readFileSync(path.join(home, 'hive', 'tasks.json'), 'utf8')).tasks;
 
   hive.writeTasks([richCard(), { id: 'other', title: 'Other', status: 'todo' }]);
   hive.writeTasks([{ id: 'other', title: 'Other', status: 'todo' }]);
-  assert.deepEqual(ledger().map((t) => t.id), ['other']);
+  assert.deepEqual(ledger().map((t) => t.alias ?? t.id), ['other']);
 
   hive.writeTasks([]);
   assert.deepEqual(ledger(), []);

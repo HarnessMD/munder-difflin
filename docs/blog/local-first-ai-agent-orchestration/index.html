@@ -261,7 +261,7 @@ grounded in how Munder Difflin’s hive is built — of running real multi-agent
 but local processes and files.</p>
 
         <section class="sec" aria-labelledby="where-the-orchestration-loop-actually-runs">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="where-the-orchestration-loop-actually-runs" tabindex="-1">Where the orchestration loop actually runs <a class="anchor" href="#where-the-orchestration-loop-actually-runs" aria-hidden="true">#</a></h2>
 <p>Start with the obvious question: what is “the orchestrator”? In a cloud platform it’s a service you
 never see. Locally, it’s just a process on your machine — in Munder Difflin’s case, the desktop app’s
@@ -275,7 +275,7 @@ agent that makes it lives on your box.</p>
 
         </section>
         <section class="sec" aria-labelledby="coordination-without-a-broker">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="coordination-without-a-broker" tabindex="-1">Coordination without a broker <a class="anchor" href="#coordination-without-a-broker" aria-hidden="true">#</a></h2>
 <p>The interesting part is how those local processes talk to each other. The instinct from distributed
 systems is to reach for a message broker — Redis, RabbitMQ, a cloud queue. A local-first hive does
@@ -302,7 +302,7 @@ never leaves your disk.</p>
 
         </section>
         <section class="sec" aria-labelledby="scheduling-on-your-own-clock">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="scheduling-on-your-own-clock" tabindex="-1">Scheduling on your own clock <a class="anchor" href="#scheduling-on-your-own-clock" aria-hidden="true">#</a></h2>
 <p>Recurring work doesn’t need a cloud cron either. The scheduler arms ordinary in-process timers — a
 <code>setTimeout</code> into a steady <code>setInterval</code> — and when one fires it just drops a <code>request</code> message into an
@@ -319,7 +319,7 @@ of time is a timer in a process on your laptop, not a job in someone’s schedul
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -328,7 +328,7 @@ of time is a timer in a process on your laptop, not a job in someone’s schedul
 
         </section>
         <section class="sec" aria-labelledby="state-that-never-leaves-the-box">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="state-that-never-leaves-the-box" tabindex="-1">State that never leaves the box <a class="anchor" href="#state-that-never-leaves-the-box" aria-hidden="true">#</a></h2>
 <p>Coordination also needs memory, and here too everything is local:</p>
 <ul>
@@ -347,7 +347,7 @@ the whole team can query, indexed on your machine.</li>
 
         </section>
         <section class="sec" aria-labelledby="the-loop-is-local-too">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-loop-is-local-too" tabindex="-1">The loop is local, too <a class="anchor" href="#the-loop-is-local-too" aria-hidden="true">#</a></h2>
 <p>What keeps an agent <em>going</em> without you clicking “continue”? A local hook. When an agent finishes a
 turn, a Stop hook checks its inbox; if fresh messages are waiting, it tells the agent to keep working,
@@ -358,7 +358,7 @@ deciding when your agents wake up.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-it-costs-and-what-you-keep">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-it-costs-and-what-you-keep" tabindex="-1">What it costs — and what you keep <a class="anchor" href="#what-it-costs-and-what-you-keep" aria-hidden="true">#</a></h2>
 <p>Local-first orchestration isn’t free of trade-offs, and it’s worth being honest about them:</p>
 <ul>
@@ -376,7 +376,7 @@ it’s the practical side of <a href="/blog/why-local-first-matters-for-ai-agent
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>What is local-first AI agent orchestration?</strong> Coordinating multiple agents — routing work,
 scheduling tasks, storing memory — entirely on your own machine. The agents call the model API, but the
@@ -396,7 +396,7 @@ loop; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What is local-first AI agent orchestration?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s coordinating multiple AI agents — routing work between them, scheduling tasks, storing memory — entirely on your own machine instead of a vendor&#39;s cloud. The agents still call the model API, but the control plane (the loop, the message router, the scheduler, the audit log) runs as local processes and reads and writes local files.</p></details>
           <details><summary>Do you need a server or message broker to coordinate AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. A hive can coordinate through plain files: each agent has an inbox and outbox folder, and a small router process drains outboxes into the right inboxes on a timer. There&#39;s no Redis, no queue service, no daemon to keep alive — delivery is an atomic file rename, so it&#39;s safe under concurrency without locks.</p></details>
@@ -480,7 +480,7 @@ loop; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -543,7 +543,7 @@ loop; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

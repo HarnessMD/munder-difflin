@@ -8,7 +8,7 @@ const vm = require('node:vm');
 
 const loadTs = require('./load-ts.cjs');
 const { BUNDLED_SKILL_IDS, validateHireManifest } = loadTs('src/shared/hire.ts');
-const { MCP_CATALOG } = loadTs('src/shared/mcpCatalog.ts');
+const { MCP_CATALOG, RETIRED_MCP_IDS } = loadTs('src/shared/mcpCatalog.ts');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -156,6 +156,11 @@ test('every runtime provider and allowlisted capability id passes the gallery va
   }
   for (const { id } of MCP_CATALOG) {
     assert.equal(validateInGallery(manifest({ mcpServers: [id] })).ok, true, `MCP server ${id}`);
+  }
+  // An old hire that names a retired server still reads in both.
+  for (const id of Object.keys(RETIRED_MCP_IDS)) {
+    assert.equal(validateHireManifest(manifest({ mcpServers: [id] })).ok, true, `runtime, retired ${id}`);
+    assert.equal(validateInGallery(manifest({ mcpServers: [id] })).ok, true, `gallery, retired ${id}`);
   }
 });
 

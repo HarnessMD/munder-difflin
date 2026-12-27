@@ -5,32 +5,27 @@
    to the landing page (the Copy link button and its handler are gone).
    Storage key: md_blog_ad_minimised. */
 
-/* The pop up. Runs after load. States: hidden, open, min (and off, a review switch only: #ad=off).
+/* The pop up. States: hidden, open, min (and off, a review switch only: #ad=off).
    Never opens on page load: it opens at 20% of the article or after 10 seconds, whichever comes first
    (founder, 3 Dec 2026; was 35% or 25 seconds).
-   Readers can only minimise it. Once minimised, every later page view starts minimised, for good. */
-window.addEventListener('load',function(){
+   Readers can only minimise it. Once minimised, every later page view starts minimised, for good.
+   13 Dec 2026 (founder): closing must work whatever fails to load. The X, the grab bar, the swipe and Esc
+   are wired as soon as this deferred script runs, before window load and before anything else here, and
+   the download button set up runs after them in its own try. When it opens is unchanged: the 20% and
+   10 second rule still starts at window load. */
+(function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-  var html=document.documentElement,ad=$('#mdad'),card=$('#adCard'),tab=$('#adTab'),scroller=$('.ad-scroll',card);
+  var html=document.documentElement,ad=$('#mdad'),card=$('#adCard'),tab=$('#adTab');
+  if(!ad||!card||!tab)return;
+  var scroller=$('.ad-scroll',card);
   var KEY='md_blog_ad_minimised';
   function get(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
   function remember(){try{localStorage.setItem(KEY,'1')}catch(e){}}
-
-  var ua=navigator.userAgent,plat='';
-  try{plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''}catch(e){}
-  var OS=/Win/i.test(plat+' '+ua)?'win':(/Linux|X11|CrOS/i.test(plat+' '+ua)&&!/Android/i.test(ua))?'linux':'mac';
-  var NAME={mac:'Mac',win:'Windows',linux:'Linux'};
-  $$('[data-dl-label]').forEach(function(l){if(l.closest('.dl-main')||l.closest('.uc-acts'))l.textContent='Download for '+NAME[OS]});
-  $$('.dl-menu a[data-os]').forEach(function(a){if(a.getAttribute('data-os')===OS)a.setAttribute('aria-current','true')});
-  $$('[data-dl-split]').forEach(function(sp){
-    var more=$('.dl-more',sp),menu=$('.dl-menu',sp);
-    more.addEventListener('click',function(){var o=menu.hidden;menu.hidden=!o;more.setAttribute('aria-expanded',String(o))});
-  });
   function closeMenus(){$$('.dl-menu').forEach(function(m){m.hidden=true});$$('.dl-more').forEach(function(b){b.setAttribute('aria-expanded','false')})}
 
-  var state='hidden';
+  var state=ad.getAttribute('data-state')||'hidden';
   function setState(s,o){
     o=o||{};state=s;ad.setAttribute('data-state',s);
     tab.setAttribute('aria-expanded',String(s==='open'));
@@ -44,40 +39,64 @@ window.addEventListener('load',function(){
     if(s!=='open')closeMenus();
   }
   function minimise(){var had=card.contains(document.activeElement);setState('min',{remember:true,focus:had})}
-  $$('#adMin,.ad-grab').forEach(function(b){b.addEventListener('click',minimise)});
+
+  /* closing: first, and before window load */
+  $$('#adMin,.ad-grab',ad).forEach(function(b){b.addEventListener('click',minimise)});
   tab.addEventListener('click',function(){setState('open',{focus:true})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&state==='open')minimise()});
 
   /* phones: swipe the sheet down to minimise */
   var sy=null,dy=0;
-  card.addEventListener('touchstart',function(e){if(state!=='open')return;if(scroller.scrollTop>0&&!e.target.closest('.ad-grab'))return;sy=e.touches[0].clientY;dy=0;card.style.transition='none'},{passive:true});
+  card.addEventListener('touchstart',function(e){if(state!=='open')return;if(scroller&&scroller.scrollTop>0&&!e.target.closest('.ad-grab'))return;sy=e.touches[0].clientY;dy=0;card.style.transition='none'},{passive:true});
   card.addEventListener('touchmove',function(e){if(sy===null)return;dy=Math.max(0,e.touches[0].clientY-sy);card.style.setProperty('--drag',dy+'px')},{passive:true});
   card.addEventListener('touchend',function(){if(sy===null)return;card.style.transition='';sy=null;if(dy>64)minimise();else card.style.removeProperty('--drag')});
 
-  var phone=function(){return html.classList.contains('ua-phone')||window.matchMedia('(max-width: 640px)').matches};
-  $$('.nav-dl').forEach(function(a){a.addEventListener('click',function(e){if(phone()&&state!=='off'){e.preventDefault();setState('open',{focus:true})}})});
+  /* the download button: after closing is wired, and never able to stop it */
+  try{
+    var ua=navigator.userAgent,plat='';
+    try{plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''}catch(e){}
+    var OS=/Win/i.test(plat+' '+ua)?'win':(/Linux|X11|CrOS/i.test(plat+' '+ua)&&!/Android/i.test(ua))?'linux':'mac';
+    var NAME={mac:'Mac',win:'Windows',linux:'Linux'};
+    $$('[data-dl-label]').forEach(function(l){if(l.closest('.dl-main')||l.closest('.uc-acts'))l.textContent='Download for '+NAME[OS]});
+    $$('.dl-menu a[data-os]').forEach(function(a){if(a.getAttribute('data-os')===OS)a.setAttribute('aria-current','true')});
+    $$('[data-dl-split]').forEach(function(sp){
+      var more=$('.dl-more',sp),menu=$('.dl-menu',sp);
+      if(more&&menu)more.addEventListener('click',function(){var o=menu.hidden;menu.hidden=!o;more.setAttribute('aria-expanded',String(o))});
+    });
+  }catch(e){}
 
-  var armed=false,timer=0;
-  function fire(){if(!armed)return;armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);setState('open')}
-  function check(){
-    var art=$('article'),f;
-    if(html.getAttribute('data-view')==='index'||!art||!art.offsetParent){var dh=document.documentElement.scrollHeight-innerHeight;f=dh>0?scrollY/dh:0}
-    else{var r=art.getBoundingClientRect();f=(innerHeight*0.5-r.top)/r.height}
-    if(f>=0.20)fire();
+  /* opening: unchanged, from window load */
+  function onLoad(){
+    var phone=function(){return html.classList.contains('ua-phone')||window.matchMedia('(max-width: 640px)').matches};
+    $$('.nav-dl').forEach(function(a){a.addEventListener('click',function(e){if(phone()&&state!=='off'){e.preventDefault();setState('open',{focus:true})}})});
+
+    var armed=false,timer=0,waiting=false;
+    /* 19 Dec 2026: a page may hold the opening while something must not be covered (a post's pinned scroll
+       scene sets data-ad-hold on <html>). It then opens as soon as the hold ends. No other page sets it. */
+    function held(){return html.hasAttribute('data-ad-hold')}
+    function fire(){if(!armed)return;if(held()){waiting=true;return}waiting=false;armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);setState('open')}
+    if(window.MutationObserver)new MutationObserver(function(){if(waiting&&!held())fire()}).observe(html,{attributes:true,attributeFilter:['data-ad-hold']});
+    function check(){
+      var art=$('article'),f;
+      if(html.getAttribute('data-view')==='index'||!art||!art.offsetParent){var dh=document.documentElement.scrollHeight-innerHeight;f=dh>0?scrollY/dh:0}
+      else{var r=art.getBoundingClientRect();f=(innerHeight*0.5-r.top)/r.height}
+      if(f>=0.20)fire();
+    }
+    function arm(){armed=true;timer=setTimeout(fire,10000);window.addEventListener('scroll',check,{passive:true})}
+    function boot(){
+      var h;try{h=new URLSearchParams(location.hash.slice(1)).get('ad')}catch(e){h=null}
+      armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);
+      if(h==='open'){setTimeout(function(){setState('open')},40);return}
+      if(h==='min'){setState('min');return}
+      if(h==='off'){setState('off');return} /* review switch only */
+      if(get()){setState('min');return}
+      if(state==='hidden')arm();
+    }
+    window.addEventListener('hashchange',function(){var h;try{h=new URLSearchParams(location.hash.slice(1)).get('ad')}catch(e){h=null}if(h)boot()});
+    setState('hidden');boot();
   }
-  function arm(){armed=true;timer=setTimeout(fire,10000);window.addEventListener('scroll',check,{passive:true})}
-  function boot(){
-    var h;try{h=new URLSearchParams(location.hash.slice(1)).get('ad')}catch(e){h=null}
-    armed=false;clearTimeout(timer);window.removeEventListener('scroll',check);
-    if(h==='open'){setTimeout(function(){setState('open')},40);return}
-    if(h==='min'){setState('min');return}
-    if(h==='off'){setState('off');return} /* review switch only */
-    if(get()){setState('min');return}
-    if(state==='hidden')arm();
-  }
-  window.addEventListener('hashchange',function(){var h;try{h=new URLSearchParams(location.hash.slice(1)).get('ad')}catch(e){h=null}if(h)boot()});
-  setState('hidden');boot();
-});
+  if(document.readyState==='complete')onLoad();else window.addEventListener('load',onLoad);
+})();
 
 /* The feature stage. Loads nothing until the pop up first opens.
    Plays the landing's own drawing (or, for Simulations, the landing's recording) for the

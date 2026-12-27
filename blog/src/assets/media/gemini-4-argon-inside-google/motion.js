@@ -387,7 +387,7 @@
       const ti = fit(txt(svg, 60, 184, "Gemini 4 Argon Inside Google", { "font-size": 66, "font-weight": 700 }), 840);
       el("path", { d: `M66 214 H${Math.round(54 + ti.getComputedTextLength())}`, stroke: YEL, "stroke-width": 12, "stroke-linecap": "round" }, svg);
       el("rect", { x: 60, y: 250, width: 312, height: 56, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 216, 287, "Checked 13 Oct 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
+      txt(svg, 216, 287, "Checked 24 Dec 2026", { "text-anchor": "middle", "font-size": 25, "font-weight": 700 });
       el("path", { d: "M74 392 C170 346 262 424 360 380 S470 366 520 388", stroke: LIL, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-dasharray": "1 16" }, svg);
       el("circle", { cx: 74, cy: 392, r: 11, fill: MINT, stroke: INK, "stroke-width": 3 }, svg);
       star(svg, 452, 322, 12, SKY); star(svg, 876, 296, 16, MINT); star(svg, 556, 274, 11, YEL);

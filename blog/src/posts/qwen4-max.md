@@ -88,7 +88,7 @@ A way for long agent runs to hand over work in stages. Qwen's post says the agen
 
 ## Where does a team of agents fit?
 
-Qwen pitches Qwen4-Max for long tasks that keep going while you do other work. We think that pairs best with a setup where each agent owns one job and a person approves what ships. In [Munder Difflin](https://harnessmd.com/download), agents run on engines such as Claude Code, Codex and Gemini CLI and use MCP servers and skills. If you are new to it, start with [the install guide](/blog/how-to-install-and-use-munder-difflin/). For other recent model launches, see [Kimi K3.1 Pro](/blog/what-is-kimi-k3-1-pro/) and [DeepSeek V4.1 Flash](/blog/deepseek-v4-1-flash-1017/), and for tools that run several agents at once, see [Herdr alternatives](/blog/herdr-alternatives/).
+Qwen pitches Qwen4-Max for long tasks that keep going while you do other work. We think that pairs best with a setup where each agent owns one job and a person approves what ships. In [Munder Difflin](https://harnessmd.com/download), agents run on engines such as Claude Code, Codex and Gemini CLI and use MCP servers and skills. If you are new to it, start with [the install guide](/blog/how-to-install-and-use-munder-difflin/). For other recent model launches, see [Kimi K3.1 Pro](/blog/what-is-kimi-k3-1-pro/) and [DeepSeek V4.1 Flash](/blog/deepseek-v4-1-flash-1017/), and for tools that run several agents at once, see [Herdr alternatives](/blog/herdr-alternatives/). For a smaller Qwen4 model whose weights you can download, see [Qwen4-35B-A3B](/blog/qwen4-35b-a3b/).
 
 ## Qwen4-Max at a glance, checked 16 Nov 2026
 

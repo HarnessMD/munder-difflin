@@ -258,7 +258,7 @@
 <p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More pages like this sit in our <a href="/blog/topics/comparisons/">Comparisons hub</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-worktrunk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-worktrunk" tabindex="-1">What is Worktrunk? <a class="anchor" href="#what-is-worktrunk" aria-hidden="true">#</a></h2>
 <p>Worktrunk is a free command line tool, <code>wt</code>, written in Rust, that makes git worktrees “as easy as branches”, per its <a href="https://github.com/max-sixty/worktrunk">README</a>, read 4 Nov 2026. It exists because, in the README’s words, starting a new worktree “requires typing the branch name three times”. Typing it three times is how you learn to spell it, not how you ship.</p>
 <p>The core commands are <code>wt switch</code>, <code>wt list</code>, <code>wt merge</code> and <code>wt remove</code>. For parallel agents, the README starts one agent per worktree like this:</p>
@@ -271,25 +271,25 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
 
         </section>
         <section class="sec" aria-labelledby="which-agents-does-worktrunk-work-with">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-agents-does-worktrunk-work-with" tabindex="-1">Which agents does Worktrunk work with? <a class="anchor" href="#which-agents-does-worktrunk-work-with" aria-hidden="true">#</a></h2>
 <p>Worktrunk ships plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi and Gemini CLI, per its <a href="https://worktrunk.dev/claude-code/">agent integration page</a>, read 4 Nov 2026. Every plugin marks working or waiting sessions in <code>wt list</code>. Automatic worktree isolation is narrower: the page says it needs lifecycle hooks “which only Claude Code and OpenCode 2 expose”, so the other agents call <code>wt switch --create</code> and <code>wt remove</code> directly.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-does-worktrunk-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-does-worktrunk-cost" tabindex="-1">What does Worktrunk cost? <a class="anchor" href="#what-does-worktrunk-cost" aria-hidden="true">#</a></h2>
 <p>Nothing. The <a href="https://github.com/max-sixty/worktrunk/blob/main/LICENSE">LICENSE</a> file, read 4 Nov 2026, says it “is dual-licensed under MIT and Apache-2.0”, which is why the GitHub API shows NOASSERTION. LLM commit messages run whatever you configure: its <a href="https://worktrunk.dev/llm-commits/">docs</a> say “Any command that reads a prompt from stdin and outputs a commit message works.” You pay that agent’s usual costs.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-leave-worktrunk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="why-leave-worktrunk" tabindex="-1">Why leave Worktrunk? <a class="anchor" href="#why-leave-worktrunk" aria-hidden="true">#</a></h2>
 <p>You leave because Worktrunk stops at worktrees. It gives each agent a clean directory and tidies up after, but you still read every diff and decide what happens next. The options below offer less, a terminal UI, a desktop window, cloud machines or a team.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-are-the-best-worktrunk-alternatives">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-are-the-best-worktrunk-alternatives" tabindex="-1">What are the best Worktrunk alternatives? <a class="anchor" href="#what-are-the-best-worktrunk-alternatives" aria-hidden="true">#</a></h2>
 <p>Six, sorted by why you would leave. Every page below was read on 4 Nov 2026.</p>
 <div class="table-scroll">
@@ -352,7 +352,7 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
     <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -361,50 +361,50 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
 
         </section>
         <section class="sec" aria-labelledby="1-plain-git-worktree-if-you-want-no-extra-tool">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="1-plain-git-worktree-if-you-want-no-extra-tool" tabindex="-1">1. Plain git worktree: if you want no extra tool <a class="anchor" href="#1-plain-git-worktree-if-you-want-no-extra-tool" aria-hidden="true">#</a></h2>
 <p>Git already does the core job. Its <a href="https://git-scm.com/docs/git-worktree">docs</a> say “A git repository can support multiple working trees, allowing you to check out more than one branch at a time.” Claude Code wraps it too: its <a href="https://code.claude.com/docs/en/common-workflows">workflow docs</a>, read 4 Nov 2026, start an isolated session with <code>claude --worktree feature-auth</code>. Our <a href="/blog/claude-code-git-worktrees-vs-hive/">git worktrees vs a hive</a> page covers where worktrees stop.</p>
 
         </section>
         <section class="sec" aria-labelledby="2-munder-difflin-if-you-want-a-team-not-only-worktrees">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="2-munder-difflin-if-you-want-a-team-not-only-worktrees" tabindex="-1">2. Munder Difflin: if you want a team, not only worktrees <a class="anchor" href="#2-munder-difflin-if-you-want-a-team-not-only-worktrees" aria-hidden="true">#</a></h2>
 <p>Munder Difflin is what we make, and it fits if you want agents that share work across research, writing, ops and coding. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 4 Nov 2026, lists “Per-agent git worktrees. Optional isolation so parallel agents never collide on branches.” It runs on engines such as Claude Code, Codex and Gemini CLI, takes work from Slack and webhooks, and adds tools through MCP servers, skills and plugins. Agents run on your computer, or in its Cloud Office, always on, with your computer off. A mobile app is coming soon. Setup is in <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="3-claude-squad-if-you-want-to-stay-in-the-terminal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="3-claude-squad-if-you-want-to-stay-in-the-terminal" tabindex="-1">3. Claude Squad: if you want to stay in the terminal <a class="anchor" href="#3-claude-squad-if-you-want-to-stay-in-the-terminal" aria-hidden="true">#</a></h2>
 <p>Claude Squad is “a terminal app that manages multiple Claude Code, Codex, Gemini (and other local agents including Aider) in separate workspaces”, per its <a href="https://github.com/smtg-ai/claude-squad">README</a>. It uses tmux for sessions and git worktrees for code, and needs tmux and <code>gh</code> installed. It’s AGPL 3.0, and its latest release, v1.0.20, came out on 20 Aug 2026, so we think it moves slower than the rest. See our <a href="/blog/claude-squad-alternative/">Claude Squad alternatives</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="4-orca-if-you-want-a-desktop-app-and-a-phone">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="4-orca-if-you-want-a-desktop-app-and-a-phone" tabindex="-1">4. Orca: if you want a desktop app and a phone <a class="anchor" href="#4-orca-if-you-want-a-desktop-app-and-a-phone" aria-hidden="true">#</a></h2>
 <p>Orca runs Codex, Claude Code, OpenCode or Pi “each in its own worktree, tracked in one place”, per its <a href="https://github.com/stablyai/orca">README</a>. It can “Fan one prompt across five agents” and merge the winner. Builds cover macOS, Windows and Linux, with an Android APK. The README says it “is free and open source under the MIT License”, and v1.4.248 shipped on 4 Nov 2026. More in <a href="/blog/orca-vs-munder-difflin/">Orca vs Munder Difflin</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="5-emdash-if-you-want-tickets-in-and-pull-requests-out">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="5-emdash-if-you-want-tickets-in-and-pull-requests-out" tabindex="-1">5. Emdash: if you want tickets in and pull requests out <a class="anchor" href="#5-emdash-if-you-want-tickets-in-and-pull-requests-out" aria-hidden="true">#</a></h2>
 <p>Emdash is “a desktop app for running AI coding agents in parallel”, and “Each task runs in its own Git worktree”, per its <a href="https://github.com/generalaction/emdash">README</a>. It pulls issues from Linear, GitHub, Jira and others, and supports Claude Code, Codex, Cursor, OpenCode, Amp, Qwen Code, GitHub Copilot and more. It’s Apache 2.0, and v1.2.10 shipped on 30 Oct 2026.</p>
 
         </section>
         <section class="sec" aria-labelledby="6-conductor-if-you-want-cloud-workspaces-and-will-pay">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i></p>
           <h2 id="6-conductor-if-you-want-cloud-workspaces-and-will-pay" tabindex="-1">6. Conductor: if you want cloud workspaces and will pay <a class="anchor" href="#6-conductor-if-you-want-cloud-workspaces-and-will-pay" aria-hidden="true">#</a></h2>
 <p>Conductor “uses Git worktrees to give each workspace its own files, branch, commands, chats, and review flow”, per its <a href="https://docs.conductor.build/concepts/git-worktrees">docs</a>. It runs Claude Code, Codex, Cursor and OpenCode. Its <a href="https://www.conductor.build/pricing">pricing page</a>, read 4 Nov 2026, lists Free at $0 with “Local workspaces on your Mac”, Pro at $50 a month with cloud workspaces, its API and a mobile app, and Teams at $60 a month per user.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-should-you-stay-on-worktrunk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/andy.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Andy</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>12</i></p>
           <h2 id="when-should-you-stay-on-worktrunk" tabindex="-1">When should you stay on Worktrunk? <a class="anchor" href="#when-should-you-stay-on-worktrunk" aria-hidden="true">#</a></h2>
 <p>Stay if you live in a shell and want worktrees to feel like branches. <code>wt merge</code> does “squash, rebase, merge, clean up in one command”, hooks set up each new worktree, and its plugins cover six agents. If you want agents that plan and share work, a team tool on top saves you writing that layer yourself.</p>
 <link rel="stylesheet" href="/blog/assets/media/worktrunk-alternatives/motion.css"><script defer src="/blog/assets/media/worktrunk-alternatives/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/meredith.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Meredith</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>13</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Worktrunk free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Its LICENSE file, read 4 Nov 2026, says the project &quot;is dual-licensed under MIT and Apache-2.0&quot; and you pick either. LLM commit messages run a command you choose, such as Claude Code or Codex, so that agent&#39;s own costs apply.</p></details>
           <details><summary>Which agents does Worktrunk work with?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its agent integration page, read 4 Nov 2026, lists plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi and Gemini CLI. Only Claude Code and OpenCode 2 get automatic worktree isolation, because they expose the hooks it needs. The others call wt switch and wt remove directly.</p></details>
@@ -421,6 +421,14 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Comparisons</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-skydive-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/openai-skydive-alternatives/">OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</a></h3>
+    <p>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
@@ -434,14 +442,6 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
     <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
-    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
 </div>
 
@@ -490,7 +490,7 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -553,7 +553,7 @@ wt switch -x claude -c feature-b -- 'Fix the pagination bug'
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

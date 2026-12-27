@@ -105,6 +105,8 @@ Fixes are still landing. The GitHub release notes for v2.1.251 (28 Aug 2026) fix
 
 Our view: a team is worth it when the work splits into independent pieces that gain from discussion, and one session is enough for the rest. The docs name research and review, new modules or features, debugging with competing hypotheses and cross-layer coordination as the strongest use cases. For sequential tasks, same-file edits or work with many dependencies, they say a single session or subagents are more effective.
 
+For examples beyond Claude Code, [compare how four frameworks split the work](/blog/how-to-build-an-agent-swarm/).
+
 On size, the docs say to start with 3 to 5 teammates for most workflows, and that "three focused teammates often outperform five scattered ones". We think a PR review is the right first run. A team of five to rename a variable is a meeting that should have been an email.
 
 To run separate sessions by hand, see [managing multiple Claude Code sessions](/blog/manage-multiple-claude-code-sessions/). See also [Claude Code Projects](/blog/claude-code-projects/).

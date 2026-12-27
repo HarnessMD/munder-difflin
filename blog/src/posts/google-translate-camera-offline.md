@@ -107,7 +107,7 @@ We think most failures come from a missing download, the wrong language pair or 
 * The words are wrong or jumbled. Move closer, hold still, turn on the flash and check the two languages.
 * No camera translation at all. [Google says](https://support.google.com/translate/answer/6142483?hl=en&co=GENIE.Platform%3DAndroid) only "some devices" can translate through the camera on Android.
 
-Also on this blog: [Ask AI about a web page with Brave Leo, no account needed](/blog/brave-leo-ai/) and [Turn a crooked photo of a page into a flat scan with Adobe Scan](/blog/adobe-scan-straighten-page/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
+Also on this blog: [Ask AI about a web page with Brave Leo, no account needed](/blog/brave-leo-ai/) and [Turn a crooked photo of a page into a flat scan with Adobe Scan](/blog/adobe-scan-straighten-page/). To copy the words from a photo instead, see [How to copy text from a photo on iPhone with Live Text](/blog/live-text-iphone-copy-text-from-photo/). More guides like these are on the [AI tools](/blog/topics/ai-tools/) page.
 
 ## Sources
 

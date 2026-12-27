@@ -41,21 +41,28 @@ test('a missing engine with an installer installs on first run and does not bloc
   }
 });
 
-test('the repro: grok, antigravity and qwen are offered by the wizard but cannot install', () => {
+test('every engine the wizard offers has an installer, so a missing one never blocks', () => {
   const s = statusesFor([]);
   const offered = AGENT_PROVIDER_PRESETS.filter((p) => canReceiveInbox(p.id)).map((p) => p.id);
   for (const id of ['grok', 'antigravity', 'qwen']) {
     assert.ok(offered.includes(id), `${id} is on the picker`);
     const a = classifyEngineAvailability(s, id);
-    assert.equal(a.state, 'not-installable', id);
-    assert.equal(engineBlocksOnboarding(a), true, id);
-    assert.equal(engineAvailabilityBadge(a), 'NOT INSTALLED');
-    const msg = engineAvailabilityMessage(a, 'Grok');
-    assert.match(msg, /not installed/);
-    assert.match(msg, /check again/);
-    assert.match(msg, /Claude Code/);
-    assert.doesNotMatch(msg, /[–—-]/, 'no dashes in user facing prose');
+    assert.equal(a.state, 'installs-on-first-run', id);
+    assert.equal(engineBlocksOnboarding(a), false, id);
   }
+});
+
+test('an engine with no installer is a dead end, and the wizard says so', () => {
+  const s = statusesFor([]).map((row) => (row.id === 'engine:grok' ? { ...row, installCommand: undefined } : row));
+  const a = classifyEngineAvailability(s, 'grok');
+  assert.equal(a.state, 'not-installable');
+  assert.equal(engineBlocksOnboarding(a), true);
+  assert.equal(engineAvailabilityBadge(a), 'NOT INSTALLED');
+  const msg = engineAvailabilityMessage(a, 'Grok');
+  assert.match(msg, /not installed/);
+  assert.match(msg, /check again/);
+  assert.match(msg, /Claude Code/);
+  assert.doesNotMatch(msg, /[\u2013\u2014-]/, 'no dashes in user facing prose');
 });
 
 test('no probe result means unknown, and unknown never blocks', () => {

@@ -6,12 +6,11 @@ const loadTs = require('./load-ts.cjs');
 
 const {
   canAutomateTerminal,
-  isStaleTerminalDraft,
   opensInteractiveTerminalUi,
+  settleDraft,
   shouldFollowTerminalOutput,
   terminalAutomationBlock,
   isStaleTerminalPicker,
-  STALE_INPUT_MS,
   STALE_PICKER_MS
 } = loadTs('src/renderer/src/components/terminalAutomation.ts');
 
@@ -42,20 +41,24 @@ test('terminal automation waits for user drafts and interactive states', () => {
   assert.equal(canAutomateTerminal({ ...ready, settleUntil: 101 }, 100), false);
 });
 
-test('an abandoned draft stops blocking delivery once it goes stale', () => {
+test('a draft holds delivery until the prompt is empty, at any age', () => {
   const typedAt = 1_000_000;
   const draft = {
     exited: false, pickerOpen: false, inputDirty: true,
     settleUntil: 0, inputDirtyAt: typedAt
   };
-  // Fresh draft: the user is mid-sentence, automation must not type over it.
-  assert.equal(canAutomateTerminal(draft, typedAt + 1), false);
-  assert.equal(isStaleTerminalDraft(draft, typedAt + 1), false);
-  // Untouched past the window: the queue must not stay wedged forever.
-  assert.equal(isStaleTerminalDraft(draft, typedAt + STALE_INPUT_MS), true);
-  assert.equal(canAutomateTerminal(draft, typedAt + STALE_INPUT_MS), true);
-  // A draft with no timestamp keeps the old never-expires behavior.
-  assert.equal(canAutomateTerminal({ ...draft, inputDirtyAt: undefined }, typedAt + 1e9), false);
+  // Never timed out: a queued message typed after the person's text would reach
+  // the agent as one prompt with it.
+  for (const age of [1, 600_000, 1_800_000, 1e9]) {
+    assert.equal(terminalAutomationBlock(draft, typedAt + age), 'draft', `after ${age} ms`);
+  }
+  // What ends it is the prompt itself reading empty. Text there, or a line that
+  // could not be read, leaves the draft standing.
+  const entry = { lineBuf: 'half a thought', inputDirty: true };
+  assert.equal(settleDraft(entry, true), true);
+  assert.equal(settleDraft(entry, null), true);
+  assert.equal(settleDraft(entry, false), false);
+  assert.deepEqual(entry, { lineBuf: '', inputDirty: false });
 });
 
 test('an abandoned picker stops blocking delivery once it goes stale', () => {
@@ -92,26 +95,19 @@ test('automation block reports why delivery is held', () => {
   );
 });
 
-test('the user owns the prompt for a long time before automation takes it', () => {
-  // Half an hour, both blocks. A 60s window fired while the user had merely
-  // paused to think; treating a live draft as abandoned is the expensive
-  // mistake, and parking a queued message a while longer is the cheap one.
-  assert.equal(STALE_INPUT_MS, 1_800_000);
+test('the user owns an open menu for a long time before automation takes it', () => {
+  // Half an hour. A 60s window fired while the user had merely paused to
+  // think, and parking a queued message a while longer is the cheap mistake.
   assert.equal(STALE_PICKER_MS, 1_800_000);
 
   const at = 1_000_000;
   const ready = { exited: false, pickerOpen: false, inputDirty: false, settleUntil: 0 };
-  const draft = { ...ready, inputDirty: true, inputDirtyAt: at };
   const picker = { ...ready, pickerOpen: true, pickerOpenedAt: at };
 
-  // Ten minutes in, both still belong to the user.
-  assert.equal(canAutomateTerminal(draft, at + 600_000), false);
+  // Ten minutes in, it still belongs to the user.
   assert.equal(canAutomateTerminal(picker, at + 600_000), false);
 
-  // Past the window delivery proceeds — it types AFTER whatever is on the line
-  // (the two fuse into one prompt). Automation never erases the user's text and
-  // never closes the user's menu, so there is nothing to undo either way.
-  assert.equal(canAutomateTerminal(draft, at + STALE_INPUT_MS), true);
+  // Past the window delivery proceeds. Automation never closes the user's menu.
   assert.equal(canAutomateTerminal(picker, at + STALE_PICKER_MS), true);
 });
 

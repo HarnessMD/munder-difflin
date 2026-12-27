@@ -128,7 +128,7 @@ Install it, hire the five agents and give the Recap Writer a schedule. Start wit
 
 Its [README](https://github.com/HarnessMD/munder-difflin), read 2 Dec 2026, lists "Schedules and webhooks. Triggers start work on their own, on a schedule or when a service calls in." One schedule on Friday 11 December can have the Recap Writer check the winners list and draft your recap. [harnessmd.com](https://harnessmd.com), read 2 Dec 2026, adds "Close your laptop and a Cloud Office keeps going". It says Pro adds "a task board, an inbox, automations" among other things, and "The free plan lets you use Pro features up to a monthly allowance of work tokens."
 
-More teams like this: [every agent on our floor](/blog/ai-agent-use-cases-our-office/).
+More teams like this: [every agent on our floor](/blog/ai-agent-use-cases-our-office/). Marvel fans can plan the evenings before Avengers: Doomsday with our [rewatch plan](/blog/avengers-doomsday-rewatch-plan/).
 
 Get [Munder Difflin](https://harnessmd.com/download) before Thursday and have your predictions script drafted before the show.
 

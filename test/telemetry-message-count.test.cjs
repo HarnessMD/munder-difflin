@@ -227,7 +227,7 @@ test('the composer counts its own submit, not the shared enqueue action', () => 
   const composer = read('src/renderer/src/components/MessageQueueComposer.tsx');
   // enqueueMessage is also how work orders, Slack inbound, nudges and compact
   // commands reach an agent. Counting inside it would count all of those.
-  assert.match(composer, /enqueueMessage\(agent\.id, body\);\n(?:\s*\/\/.*\n)*\s*void window\.cth\.trackMessageSent\('composer'\);/);
+  assert.match(composer, /enqueueMessage\(agent\.id, body, \{ person: true \}\);\n(?:\s*\/\/.*\n)*\s*void window\.cth\.trackMessageSent\('composer'\);/);
   const store = read('src/renderer/src/store/store.ts');
   assert.ok(!store.includes('trackMessageSent'), 'the store action must not count');
 });

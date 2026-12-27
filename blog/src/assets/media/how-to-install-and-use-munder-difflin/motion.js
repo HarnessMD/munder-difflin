@@ -63,7 +63,7 @@
     w: 960, h: 540, dur: 4, still: 2.6,
     build(svg) {
       txt(svg, 66, 92, "From zero to a working office", { "font-size": 25, "font-weight": 500, fill: MUTE });
-      const L = ["Install", "Munder Difflin", "0.5.10"].map((s, i) => txt(svg, 62, 170 + i * 78, s, { "font-size": 76, "font-weight": 700 }));
+      const L = ["Install", "Munder Difflin", "0.6.0"].map((s, i) => txt(svg, 62, 170 + i * 78, s, { "font-size": 76, "font-weight": 700 }));
       const w = L[1].getComputedTextLength();
       if (w > 500) L.forEach((n) => n.setAttribute("font-size", Math.floor((76 * 500) / w)));
       el("path", { d: `M68 356 H${Math.round(56 + L[2].getComputedTextLength())}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
@@ -823,7 +823,7 @@
       el("rect", { x: 262, y: 96, width: 276, height: 24, rx: 12, fill: SOFT }, svg);
       fit(txt(svg, 400, 114, "an agent's working folder", Object.assign({ "font-size": 17 }, mid)), 250);
       let tx = 58;
-      const tabs = ["Changes", "History", "Compare"].map((s) => {
+      const tabs = ["changes", "history", "compare"].map((s) => {
         const g = el("g", {}, svg), t = txt(g, 0, 152.5, s, Object.assign({ "font-size": 18, "font-weight": 700 }, mid)), w = Math.round(t.getComputedTextLength() + 26);
         const r = el("rect", { x: tx, y: 131, width: w, height: 30, rx: 9, fill: "#fff", stroke: INK, "stroke-width": 2.5 }), o = { g, r, cx: tx + w / 2 };
         g.insertBefore(r, t); t.setAttribute("x", o.cx); tx += w + 8;
@@ -1041,7 +1041,7 @@
       const dots = [-24, 0, 24].map((x) => el("circle", { cx: x, cy: 51, r: 7, fill: YEL, stroke: INK, "stroke-width": 2.5 }, cloud));
       button(cg, "Show what comes with a Cloud Office", () => api.seek(TG - 0.4));
       /* the tags: two rows under the picture; each one comes out from behind the cloud */
-      const TAGS = [["Its own orchestrator", "2 vCPU", "4 GB memory"], ["100 GB disk", "From $138 a month"]];
+      const TAGS = [["Its own orchestrator", "2 vCPU", "4 GB memory"], ["100 GB disk", "On Max"]];
       const tags = [];
       TAGS.forEach((row, r) => {
         const ps = row.map((s) => pill(svg.insertBefore(el("g", { "pointer-events": "none" }), cg), s, SOFT));

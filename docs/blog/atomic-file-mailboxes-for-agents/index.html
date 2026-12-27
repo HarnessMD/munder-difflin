@@ -259,7 +259,7 @@ approach is a mailbox: outbox, router, inbox, with atomic file operations undern
 design.</p>
 
         <section class="sec" aria-labelledby="the-shape-outbox-router-inbox">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-shape-outbox-router-inbox" tabindex="-1">The shape: outbox → router → inbox <a class="anchor" href="#the-shape-outbox-router-inbox" aria-hidden="true">#</a></h2>
 <p>Every agent gets a private workspace, and two of the folders in it are for messaging:</p>
 <pre><code>agents/&lt;agent-id&gt;/
@@ -285,7 +285,7 @@ same principle behind <a href="/blog/single-committer-git-pattern/">the single-c
 
         </section>
         <section class="sec" aria-labelledby="why-atomic-renames-matter">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-atomic-renames-matter" tabindex="-1">Why atomic renames matter <a class="anchor" href="#why-atomic-renames-matter" aria-hidden="true">#</a></h2>
 <p>Here’s the subtle part. If the router wrote a message into an inbox with a normal “open, write bytes,
 close,” a reader scanning the inbox at the wrong moment could pick up a half-written file and choke on
@@ -303,7 +303,7 @@ race; a directory of atomically-renamed files is conflict-free by construction.<
 
         </section>
         <section class="sec" aria-labelledby="the-message-itself-speech-acts-not-free-text">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-message-itself-speech-acts-not-free-text" tabindex="-1">The message itself: speech acts, not free text <a class="anchor" href="#the-message-itself-speech-acts-not-free-text" aria-hidden="true">#</a></h2>
 <p>A message isn’t just a blob of text — it carries intent. The design borrows the one genuinely useful
 idea from decades of agent-communication research, the <strong>speech act</strong>, and drops the rest:</p>
@@ -336,7 +336,7 @@ whether a reply is even expected.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -345,7 +345,7 @@ whether a reply is even expected.</p>
 
         </section>
         <section class="sec" aria-labelledby="anti-livelock-how-the-conversation-ends">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="anti-livelock-how-the-conversation-ends" tabindex="-1">Anti-livelock: how the conversation ends <a class="anchor" href="#anti-livelock-how-the-conversation-ends" aria-hidden="true">#</a></h2>
 <p>Two agents told to “coordinate” will, without guardrails, message each other forever. Three rules stop
 that:</p>
@@ -364,7 +364,7 @@ can’t accidentally act on the same request twice.</li>
 
         </section>
         <section class="sec" aria-labelledby="broadcast-and-escalation">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="broadcast-and-escalation" tabindex="-1">Broadcast and escalation <a class="anchor" href="#broadcast-and-escalation" aria-hidden="true">#</a></h2>
 <p>Two special addresses round out the system:</p>
 <ul>
@@ -378,7 +378,7 @@ critical calls, and it’s the same mechanism the orchestrator uses to escalate 
 
         </section>
         <section class="sec" aria-labelledby="why-this-design-holds-up">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-this-design-holds-up" tabindex="-1">Why this design holds up <a class="anchor" href="#why-this-design-holds-up" aria-hidden="true">#</a></h2>
 <p>Step back and the properties fall out for free:</p>
 <ul>
@@ -396,7 +396,7 @@ fewest moving parts.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Does the router poll or watch the filesystem?</strong> A simple poll on a short interval is both cheaper and
 more robust than filesystem-watch APIs, which have well-known quirks across platforms. The router
@@ -411,7 +411,7 @@ the office floor; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Can Claude Code agents talk to each other?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Each agent has an outbox it writes to and an inbox it reads from; a router process moves messages between them. The agents never write into each other&#39;s folders, so messaging is safe even with many agents running at once.</p></details>
           <details><summary>Why use files for agent messaging instead of a message queue?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Files plus atomic renames give you durability, auditability, and crash-safety for free, with no broker to run. One JSON file per message, delivered by rename, is simpler and more robust than a shared log every agent appends to.</p></details>
@@ -495,7 +495,7 @@ the office floor; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -558,7 +558,7 @@ the office floor; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

@@ -63,7 +63,7 @@
   "description": "Seven Hermes Agent alternatives sorted by job: OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot, Goose and Claude. Licences and prices checked 19 Oct 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/hermes-agent-alternatives/hero.png"],
   "datePublished": "2026-10-19T00:00:00.000Z",
-  "dateModified": "2026-10-19T00:00:00.000Z",
+  "dateModified": "2026-12-14T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,8 +97,8 @@
     { "@type": "Question", "name": "What is the best Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "OpenClaw, if you want the same job: a personal assistant in your chat apps that you host yourself. It is MIT licensed, has the most stars of any agent here, and shipped v2026.10.5 on 18 Oct 2026. If you want a team of agents with different roles instead of one assistant, Munder Difflin fits better." } },
     { "@type": "Question", "name": "Is there a free Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot and Goose are all free and open source, checked on 19 Oct 2026. You still bring a model: an API key, a subscription you already pay for, or a local model." } },
     { "@type": "Question", "name": "Is there a Hermes Agent alternative for coding?", "acceptedAnswer": { "@type": "Answer", "text": "Goose handles code as one general agent with a desktop app and a CLI. Munder Difflin puts a team on it: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer." } },
-    { "@type": "Question", "name": "Is there a hosted Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "Claude is the hosted pick. Anthropic's help page says Cowork runs tasks in the cloud (in beta on Team and Enterprise plans) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly." } },
-    { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Hermes Agent README lists `hermes claw migrate` for people coming from OpenClaw. The move it documents goes from OpenClaw to Hermes Agent, not the other way." } }
+    { "@type": "Question", "name": "Is there a hosted Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "Claude is the hosted pick. Anthropic's help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly." } },
+    { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". The move goes from OpenClaw to Hermes Agent, not the other way." } }
     
   ]
 }
@@ -182,6 +182,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-19">19 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -233,32 +235,33 @@
           </figure>
         </div>
 
-        <p>The best Hermes Agent alternative is OpenClaw if you want the same job done, a personal assistant in your chat apps, and <a href="https://harnessmd.com/download">Munder Difflin</a> if you want a team of agents on one job. NanoClaw, ZeroClaw, nanobot, Goose and Claude cover containers, one Rust binary, a Python core, a desktop app and a hosted option. Checked 19 Oct 2026.</p>
+        <p>The best Hermes Agent alternative is OpenClaw if you want the same job done, a personal assistant in your chat apps, and <a href="https://harnessmd.com/download">Munder Difflin</a> if you want a team of agents on one job.</p>
+<p>Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. NanoClaw, ZeroClaw, nanobot, Goose and Claude cover containers, one Rust binary, a Python core, a desktop app and a hosted option. Checked 19 Oct 2026.</p>
 <figure class="mg" data-scene="bento"><img src="/blog/assets/media/hermes-agent-alternatives/bento.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A bento box with seven compartments fills one name at a time. Six names sit in the larger part of the box marked free and open source, and Claude sits alone in a compartment marked hosted."><figcaption>Seven alternatives. Six are free and open source, one is hosted.</figcaption></figure>
 <p>This guide sits in our <a href="/blog/topics/comparisons/">Comparisons hub</a>, next to <a href="/blog/openclaw-alternatives/">OpenClaw alternatives</a> and the wider list of <a href="/blog/open-source-ai-agents/">open source AI agents</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-hermes-agent-and-why-would-you-look-elsewhere">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-hermes-agent-and-why-would-you-look-elsewhere" tabindex="-1">What is Hermes Agent, and why would you look elsewhere? <a class="anchor" href="#what-is-hermes-agent-and-why-would-you-look-elsewhere" aria-hidden="true">#</a></h2>
-<p>Hermes Agent is Nous Research’s MIT licensed personal agent. Its README says it creates skills from experience and improves them during use; it also keeps memory between sessions, runs a cron scheduler, and answers on “Telegram, Discord, Slack, WhatsApp, Signal, and CLI” from one gateway process. GitHub showed 254,983 stars and release v0.22.2 (15 Oct 2026) on 19 Oct 2026. Our <a href="/blog/what-is-hermes-agent/">Hermes Agent explainer</a> covers the install.</p>
-<p>It costs nothing, so price is rarely the reason to switch. The reasons are about the job:</p>
+<p>Hermes Agent is Nous Research’s MIT licensed personal agent. Its README says it creates skills from experience and improves them during use; it also keeps memory between sessions, runs a cron scheduler, and answers on “Telegram, Discord, Slack, WhatsApp, Signal, and CLI” from one gateway process. Version <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">1.0.0</a> shipped on 8 Dec 2026; the latest release, <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4">v1.0.4</a>, came on 14 Dec 2026. Our <a href="/blog/what-is-hermes-agent/">Hermes Agent explainer</a> covers the install.</p>
+<p>The software costs nothing, so the reasons to switch are about the job:</p>
 <ul>
-<li><strong>It is one personal agent, not a team.</strong> If one agent is not enough, you may want a team of agents working side by side.</li>
-<li><strong>You run it.</strong> It installs on your computer or a server, with seven terminal backends from local and Docker to Modal and Daytona.</li>
+<li><strong>It is built around one personal agent.</strong> Its 1.0 group chats can “seat bots from other machines”, but we think it is still one agent at heart, not a team of agents with set roles.</li>
+<li><strong>You run it.</strong> It installs on your computer or a server, with six terminal backends from local and Docker to Modal and Daytona. Since 1.0, Hermes Cloud machines appear in the Desktop app and Webapp once you sign in to Nous.</li>
 <li><strong>You may want harder walls.</strong> Some picks below run each agent in its own container or ask before medium risk actions by default.</li>
 </ul>
 
         </section>
         <section class="sec" aria-labelledby="seven-hermes-agent-alternatives-by-job">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="seven-hermes-agent-alternatives-by-job" tabindex="-1">Seven Hermes Agent alternatives, by job <a class="anchor" href="#seven-hermes-agent-alternatives-by-job" aria-hidden="true">#</a></h2>
 <p><strong>1. OpenClaw.</strong> <a href="https://github.com/openclaw/openclaw">OpenClaw</a> is the closest swap and the biggest project here: 392,413 stars on 19 Oct 2026, MIT licensed. Its README names Discord, iMessage, Slack, Teams, Telegram and WhatsApp “and 20+ more”, with native apps for macOS, iOS, Android, Windows and Linux. Release v2026.10.5 (18 Oct) resumes interrupted turns “after a Gateway restart”. The README also warns that “Tools run on the host for the main session unless you configure sandboxing”. Best for: the same job, with more channels.</p>
-<p><strong>2. Munder Difflin.</strong> This is what we make, and it is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The limit: it does not answer you in Telegram today. Agents work on your computer, or in the Cloud Office, always on, with your computer off. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> takes you from download to a first agent. Best for: a team of agents with different roles, for research, writing, ops or code.</p>
+<p><strong>2. Munder Difflin.</strong> This is what we make. Agents work on your computer, or in the Cloud Office, always on, with your computer off. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> takes you from download to a first agent. Best for: a team of agents with different roles, for research, writing, ops or code.</p>
 <p><strong>3. NanoClaw.</strong> <a href="https://github.com/nanocoai/nanoclaw">NanoClaw</a> (MIT) says agents “run in their own Linux containers with filesystem isolation, not merely behind permission checks”. Its setup script installs Node, pnpm and Docker if they are missing and registers your Anthropic credential with a credential gateway. Chat channels such as Discord, Slack, Telegram and WhatsApp live on a separate branch. Our <a href="/blog/what-is-nanoclaw/">NanoClaw explainer</a> covers setup. Best for: isolation first.</p>
 <p><strong>4. ZeroClaw.</strong> <a href="https://github.com/zeroclaw-labs/zeroclaw">ZeroClaw</a> is “a single Rust binary you configure and run”, dual licensed MIT or Apache 2.0 according to its README badge. It reaches “30+ channels”, and its default autonomy is <code>supervised</code>, where medium risk operations need your approval and high risk ones are blocked. It also drives hardware such as a Raspberry Pi. Release v0.8.6 came out on 18 Oct. Our <a href="/blog/what-is-zeroclaw/">ZeroClaw explainer</a> has the details. Best for: an always on service in one binary.</p>
 <p><strong>5. nanobot.</strong> <a href="https://github.com/HKUDS/nanobot">nanobot</a> (MIT) is a personal agent framework for Python 3.11 or newer. It runs in a browser WebUI or a terminal and connects to Telegram, Discord, Slack, WeChat, Email and other channels. Best for: Python people who want to read the core.</p>
 <p><strong>6. Goose.</strong> <a href="https://github.com/aaif-goose/goose">Goose</a> (Apache 2.0) is a general agent with “A native desktop app for macOS, Linux, and Windows”, a CLI and an API. It works with 15+ providers and can use an existing Claude, ChatGPT or Gemini subscription. It is part of the Agentic AI Foundation at the Linux Foundation. Best for: a desktop app first.</p>
-<p><strong>7. Claude.</strong> The one hosted pick. Anthropic’s <a href="https://support.claude.com/en/articles/13345190-get-started-with-cowork">help page</a> says Cowork runs your tasks in the cloud (in beta on Team and Enterprise plans) and that scheduled tasks “don’t need your computer to be awake”. The page also notes that “Claude Cowork is now just Claude”, rolling out gradually to Pro and Max plans. Best for: no server to run.</p>
+<p><strong>7. Claude.</strong> The one hosted pick. Anthropic’s <a href="https://support.claude.com/en/articles/13345190-get-started-with-cowork">help page</a> (updated 11 Dec 2026) says Cowork runs your tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks “don’t need your computer to be awake”. Best for: no server to run.</p>
 
           <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -268,7 +271,7 @@
     <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -277,7 +280,7 @@
 
         </section>
         <section class="sec" aria-labelledby="hermes-agent-alternatives-compared-checked-19-oct-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="hermes-agent-alternatives-compared-checked-19-oct-2026" tabindex="-1">Hermes Agent alternatives compared, checked 19 Oct 2026 <a class="anchor" href="#hermes-agent-alternatives-compared-checked-19-oct-2026" aria-hidden="true">#</a></h2>
 <div class="table-scroll">
 <table>
@@ -299,18 +302,18 @@
 <td>Your computer, a server, Docker or serverless backends</td>
 </tr>
 <tr>
+<td>Munder Difflin</td>
+<td>Team of AI agents for all knowledge work</td>
+<td>MIT</td>
+<td>Free and open source.</td>
+<td>Your own computer, or the Cloud Office</td>
+</tr>
+<tr>
 <td>OpenClaw</td>
 <td>Personal assistant in your chats</td>
 <td>MIT</td>
 <td>Free.</td>
 <td>Your own devices</td>
-</tr>
-<tr>
-<td>Munder Difflin</td>
-<td>Team of AI agents for all knowledge work</td>
-<td>MIT</td>
-<td>Free and open source.</td>
-<td>Your own computer</td>
 </tr>
 <tr>
 <td>NanoClaw</td>
@@ -354,15 +357,15 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-best-hermes-agent-alternative">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-is-the-best-hermes-agent-alternative" tabindex="-1">What is the best Hermes Agent alternative? <a class="anchor" href="#what-is-the-best-hermes-agent-alternative" aria-hidden="true">#</a></h2>
-<p>OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from <code>~/.openclaw</code> through <code>hermes claw migrate</code>. That command moves people toward Hermes Agent, not away from it.</p>
+<p>OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from OpenClaw through <code>hermes import-agent openclaw</code>.</p>
 <figure class="mg" data-scene="lift"><img src="/blog/assets/media/hermes-agent-alternatives/lift.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A lift panel with three buttons: your computer, a server and Anthropic's servers. Each press lights a button and a card slides out with the picks for that floor."><figcaption>Pick by whose computer does the work. Tap a button to change floors.</figcaption></figure>
 <p>If your agent only needs to answer you on Telegram and remember things, stay with Hermes Agent.</p>
 
         </section>
         <section class="sec" aria-labelledby="is-there-a-free-hermes-agent-alternative">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="is-there-a-free-hermes-agent-alternative" tabindex="-1">Is there a free Hermes Agent alternative? <a class="anchor" href="#is-there-a-free-hermes-agent-alternative" aria-hidden="true">#</a></h2>
 <p>Yes: six of the seven are free and open source, and so is Hermes Agent. The software costs nothing. The model does, unless you run a local one or reuse a plan you already pay for.</p>
 <figure class="mg" data-scene="taps"><img src="/blog/assets/media/hermes-agent-alternatives/taps.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A sink with two taps. The tap marked software pours freely into a glass marked free, and the tap marked model fills a glass marked your API key, your plan or a local model."><figcaption>The software is free. The model is what you pay for.</figcaption></figure>
@@ -370,9 +373,9 @@
 
         </section>
         <section class="sec" aria-labelledby="who-should-pick-what">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="who-should-pick-what" tabindex="-1">Who should pick what? <a class="anchor" href="#who-should-pick-what" aria-hidden="true">#</a></h2>
-<p>Pick by the job first, then by whose computer does the work.</p>
+<p>Pick by the job first.</p>
 <ul>
 <li><strong>OpenClaw</strong> if you want Hermes Agent’s job with more channels and native phone apps.</li>
 <li><strong>Munder Difflin</strong> if you want several agents with different roles on one job.</li>
@@ -387,13 +390,13 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the best Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenClaw, if you want the same job: a personal assistant in your chat apps that you host yourself. It is MIT licensed, has the most stars of any agent here, and shipped v2026.10.5 on 18 Oct 2026. If you want a team of agents with different roles instead of one assistant, Munder Difflin fits better.</p></details>
           <details><summary>Is there a free Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot and Goose are all free and open source, checked on 19 Oct 2026. You still bring a model: an API key, a subscription you already pay for, or a local model.</p></details>
           <details><summary>Is there a Hermes Agent alternative for coding?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Goose handles code as one general agent with a desktop app and a CLI. Munder Difflin puts a team on it: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p></details>
-          <details><summary>Is there a hosted Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Claude is the hosted pick. Anthropic&#39;s help page says Cowork runs tasks in the cloud (in beta on Team and Enterprise plans) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly.</p></details>
-          <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Hermes Agent README lists `hermes claw migrate` for people coming from OpenClaw. The move it documents goes from OpenClaw to Hermes Agent, not the other way.</p></details>
+          <details><summary>Is there a hosted Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Claude is the hosted pick. Anthropic&#39;s help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly.</p></details>
+          <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` &quot;still works as the older spelling&quot;. The move goes from OpenClaw to Hermes Agent, not the other way.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a></p>
@@ -404,6 +407,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Comparisons</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-skydive-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/openai-skydive-alternatives/">OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</a></h3>
+    <p>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
@@ -417,14 +428,6 @@
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
     <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
-    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
 </div>
 
@@ -473,7 +476,7 @@
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -536,7 +539,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

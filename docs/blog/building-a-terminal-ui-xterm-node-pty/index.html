@@ -262,7 +262,7 @@ details once you have <em>many</em> live terminals — which is exactly the situ
 This post builds the wiring up from one terminal to dozens.</p>
 
         <section class="sec" aria-labelledby="the-two-halves">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-two-halves" tabindex="-1">The two halves <a class="anchor" href="#the-two-halves" aria-hidden="true">#</a></h2>
 <p>Keep the model clear and everything else follows:</p>
 <ul>
@@ -279,7 +279,7 @@ resize observer ──▶ IPC ──▶ node-pty.resize()    (geometry: panel �
 
         </section>
         <section class="sec" aria-labelledby="step-1-create-the-terminal">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="step-1-create-the-terminal" tabindex="-1">Step 1 — Create the terminal <a class="anchor" href="#step-1-create-the-terminal" aria-hidden="true">#</a></h2>
 <p>Instantiate an xterm <code>Terminal</code>, load the <code>FitAddon</code> (it sizes the grid to its container), and open it
 into a host element:</p>
@@ -306,7 +306,7 @@ the first real attach.</p>
 
         </section>
         <section class="sec" aria-labelledby="step-2-stream-output-in">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="step-2-stream-output-in" tabindex="-1">Step 2 — Stream output in <a class="anchor" href="#step-2-stream-output-in" aria-hidden="true">#</a></h2>
 <p>Subscribe to the PTY’s output and write each chunk to the terminal:</p>
 <pre class="language-ts"><code class="language-ts">window<span class="token punctuation">.</span>cth<span class="token punctuation">.</span><span class="token function">onPtyData</span><span class="token punctuation">(</span>ptyId<span class="token punctuation">,</span> <span class="token punctuation">(</span>chunk<span class="token punctuation">)</span> <span class="token operator">=></span> term<span class="token punctuation">.</span><span class="token function">write</span><span class="token punctuation">(</span>chunk<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -319,7 +319,7 @@ doesn’t just freeze silently.</p>
 
         </section>
         <section class="sec" aria-labelledby="step-3-send-keystrokes-back">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="step-3-send-keystrokes-back" tabindex="-1">Step 3 — Send keystrokes back <a class="anchor" href="#step-3-send-keystrokes-back" aria-hidden="true">#</a></h2>
 <p><code>term.onData</code> fires for every keystroke (already encoded as the bytes a terminal would send — arrow
 keys as escape sequences, Enter as <code>\r</code>, and so on). Forward them straight to the PTY:</p>
@@ -337,7 +337,7 @@ sequences — without touching the forwarding.)</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -346,7 +346,7 @@ sequences — without touching the forwarding.)</p>
 
         </section>
         <section class="sec" aria-labelledby="step-4-handle-resize-properly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="step-4-handle-resize-properly" tabindex="-1">Step 4 — Handle resize properly <a class="anchor" href="#step-4-handle-resize-properly" aria-hidden="true">#</a></h2>
 <p>This is where lazy implementations look broken. A terminal has a <strong>character grid</strong> (cols × rows), and
 both halves must agree on it. When the panel changes size:</p>
@@ -367,7 +367,7 @@ splitter drag, a panel collapse). Skip the <code>resizePty</code> call and full-
 
         </section>
         <section class="sec" aria-labelledby="step-5-the-hard-part-many-terminals-at-once">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="step-5-the-hard-part-many-terminals-at-once" tabindex="-1">Step 5 — The hard part: many terminals at once <a class="anchor" href="#step-5-the-hard-part-many-terminals-at-once" aria-hidden="true">#</a></h2>
 <p>Everything above works for one terminal. The interesting problems start when you have a sidebar of
 agents and the user switches between them, or pops one fullscreen. The naive approach — create an xterm
@@ -421,7 +421,7 @@ visible immediately — which is what you need when a user is flicking between a
 
         </section>
         <section class="sec" aria-labelledby="performance-notes-for-dozens-of-terminals">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="performance-notes-for-dozens-of-terminals" tabindex="-1">Performance notes for dozens of terminals <a class="anchor" href="#performance-notes-for-dozens-of-terminals" aria-hidden="true">#</a></h2>
 <p>A pool keeps correctness; a few habits keep it fast:</p>
 <ul>
@@ -440,7 +440,7 @@ but the pool is the structural decision everything else builds on.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-a-harness-needs-all-of-this">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="why-a-harness-needs-all-of-this" tabindex="-1">Why a harness needs all of this <a class="anchor" href="#why-a-harness-needs-all-of-this" aria-hidden="true">#</a></h2>
 <p>An agent harness shows you many live terminals — one per agent — and lets you switch, zoom, and watch
 them stream simultaneously. Every detail above is load-bearing for that: real shells from
@@ -452,7 +452,7 @@ that concurrency is the job of <a href="/blog/single-committer-git-pattern/">the
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Should I use the canvas or WebGL renderer?</strong> xterm’s DOM renderer is fine for a few terminals; for
 many high-throughput ones, an accelerated renderer addon reduces CPU. Measure with your real workload
@@ -466,7 +466,7 @@ to watch many real terminals at once; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What is xterm.js?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>xterm.js is a terminal emulator for the browser. It renders a terminal grid in the DOM (or on a canvas/WebGL), parses ANSI escape sequences, and exposes write() for output and onData() for keystrokes — so you can pair it with a backend like node-pty to build a real, interactive terminal in a web UI.</p></details>
           <details><summary>How do xterm.js and node-pty fit together?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>node-pty runs the real shell and produces bytes; xterm.js displays them and captures input. You forward node-pty&#39;s output into xterm&#39;s write(), and send xterm&#39;s onData() keystrokes back to node-pty. The two halves are connected by your IPC layer.</p></details>
@@ -550,7 +550,7 @@ to watch many real terminals at once; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -613,7 +613,7 @@ to watch many real terminals at once; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

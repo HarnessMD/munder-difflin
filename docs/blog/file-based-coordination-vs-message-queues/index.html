@@ -254,7 +254,7 @@ instinct is usually wrong. Here’s the case for coordinating agents through pla
 honest look at where that choice runs out.</p>
 
         <section class="sec" aria-labelledby="what-file-based-coordination-actually-means">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-file-based-coordination-actually-means" tabindex="-1">What “file-based coordination” actually means <a class="anchor" href="#what-file-based-coordination-actually-means" aria-hidden="true">#</a></h2>
 <p>It’s not one trick; it’s a few small, boring mechanisms that compose:</p>
 <pre class="language-text"><code class="language-text">hive/
@@ -274,7 +274,7 @@ Nothing here is a database or a daemon — it’s files on disk, and that’s th
 
         </section>
         <section class="sec" aria-labelledby="why-files-beat-a-broker-for-a-hive">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="why-files-beat-a-broker-for-a-hive" tabindex="-1">Why files beat a broker for a hive <a class="anchor" href="#why-files-beat-a-broker-for-a-hive" aria-hidden="true">#</a></h2>
 <p><strong>You can read it.</strong> A message is a file you can <code>cat</code>. The whole system state is a directory you can
 list. When something goes wrong, you debug by <em>looking</em> — no broker admin UI, no “drain the queue to see
@@ -298,7 +298,7 @@ system down with it.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -307,7 +307,7 @@ system down with it.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-honest-tradeoffs">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-honest-tradeoffs" tabindex="-1">The honest tradeoffs <a class="anchor" href="#the-honest-tradeoffs" aria-hidden="true">#</a></h2>
 <p>Files are not magic. Choosing them means accepting real limits:</p>
 <ul>
@@ -327,7 +327,7 @@ different boxes, you need something networked.</li>
 
         </section>
         <section class="sec" aria-labelledby="when-to-actually-reach-for-a-queue">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="when-to-actually-reach-for-a-queue" tabindex="-1">When to actually reach for a queue <a class="anchor" href="#when-to-actually-reach-for-a-queue" aria-hidden="true">#</a></h2>
 <p>Use the decision, not the dogma. Files are right when your hive is <strong>local, supervised, and dozens of
 agents</strong> — where debuggability, durability, and zero-ops dominate. Switch to a broker (Redis, RabbitMQ,
@@ -341,7 +341,7 @@ while the durable record stays in files.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Doesn’t a broker scale better?</strong> Yes — that’s its whole job. The question is whether you need that scale.
 A supervised hive of dozens of agents trading messages every few seconds is nowhere near a broker’s
@@ -360,7 +360,7 @@ durable, git-versioned, and debuggable by just looking.
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why not just use Redis or RabbitMQ for agent messaging?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because a message broker is infrastructure you have to run, secure, and monitor — and for a local hive of a few dozen agents it buys you throughput and distribution you don&#39;t need, at the cost of debuggability you very much do. Plain files give you durable, human-readable, git-versioned coordination with zero ops. You reach for a broker when you outgrow a single machine, not before.</p></details>
           <details><summary>Isn&#39;t file-based messaging slow?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s higher-latency than a push-based broker — you&#39;re bounded by how often you scan a directory or how fast a filesystem watcher fires, typically sub-second to a few seconds. For agent turns that take seconds to minutes, that latency is irrelevant. It would matter at thousands of messages per second; a supervised hive isn&#39;t operating there.</p></details>
@@ -444,7 +444,7 @@ durable, git-versioned, and debuggable by just looking.
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -507,7 +507,7 @@ durable, git-versioned, and debuggable by just looking.
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

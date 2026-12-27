@@ -259,7 +259,7 @@ covers what an append-only event log is, what to put in it, and why it’s the b
 observability.</p>
 
         <section class="sec" aria-labelledby="append-only-in-one-sentence">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="append-only-in-one-sentence" tabindex="-1">Append-only, in one sentence <a class="anchor" href="#append-only-in-one-sentence" aria-hidden="true">#</a></h2>
 <p>An append-only log is a file you only ever add to. Each line is one event — a small, timestamped,
 typed record of something that happened. You never go back and edit or delete a line. The log grows
@@ -271,7 +271,7 @@ a system where many agents act concurrently, the story is what you need.</p>
 
         </section>
         <section class="sec" aria-labelledby="one-json-object-per-line">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="one-json-object-per-line" tabindex="-1">One JSON object per line <a class="anchor" href="#one-json-object-per-line" aria-hidden="true">#</a></h2>
 <p>The format that makes this practical is <strong>JSONL</strong> — one JSON object per line:</p>
 <pre class="language-jsonl"><code class="language-jsonl">{"ts":1717286400123,"kind":"spawn","agentId":"researcher","name":"Researcher","isGod":false}
@@ -296,7 +296,7 @@ server. For an audit/observability log, plain JSONL is the right amount of techn
 
         </section>
         <section class="sec" aria-labelledby="what-to-record-per-event">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-to-record-per-event" tabindex="-1">What to record per event <a class="anchor" href="#what-to-record-per-event" aria-hidden="true">#</a></h2>
 <p>The art is choosing events that are <strong>small, typed, and factual.</strong> Each line carries a <code>ts</code>
 (timestamp) and a <code>kind</code>, plus only the fields that matter for that kind. In a hive, the events worth
@@ -321,7 +321,7 @@ easy to read. The value is in the sequence, not in any single fat record.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -330,7 +330,7 @@ easy to read. The value is in the sequence, not in any single fat record.</p>
 
         </section>
         <section class="sec" aria-labelledby="who-writes-it-and-why-that-matters">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="who-writes-it-and-why-that-matters" tabindex="-1">Who writes it (and why that matters) <a class="anchor" href="#who-writes-it-and-why-that-matters" aria-hidden="true">#</a></h2>
 <p>In a multi-agent system, the log is shared state — so the same discipline that protects every other
 shared file applies: <strong>one writer.</strong> The agents don’t append to the log directly. The coordinating
@@ -343,7 +343,7 @@ both appended to the log <em>and</em> committed, so the log’s history and git�
 
         </section>
         <section class="sec" aria-labelledby="replay-and-debugging">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="replay-and-debugging" tabindex="-1">Replay and debugging <a class="anchor" href="#replay-and-debugging" aria-hidden="true">#</a></h2>
 <p>Here’s where the log earns its keep. Because it’s an ordered, immutable record, you can <strong>replay</strong> the
 system’s history:</p>
@@ -362,7 +362,7 @@ shows is the same event stream, not a separate, drift-prone narrative.</p>
 
         </section>
         <section class="sec" aria-labelledby="practical-notes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="practical-notes" tabindex="-1">Practical notes <a class="anchor" href="#practical-notes" aria-hidden="true">#</a></h2>
 <p>A few things that keep an event log healthy:</p>
 <ul>
@@ -378,7 +378,7 @@ right now?” without parsing the whole history.</li>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Is this event sourcing?</strong> It’s the same family of idea — derive state from an ordered log of events
 — applied pragmatically. A full event-sourcing system rebuilds all state from the log; here the log is
@@ -396,7 +396,7 @@ it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What is an append-only event log in a multi-agent system?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s a file that only ever grows: every meaningful thing that happens — an agent spawns, a message routes, an item escalates — is recorded as one timestamped line, never edited or deleted. It becomes the system&#39;s ground-truth history for debugging and replay.</p></details>
           <details><summary>Why one JSON object per line instead of a database?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Line-delimited JSON (JSONL) is append-cheap, crash-safe, human-readable, and trivially tailable. Appending a line is a single, atomic-enough write; readers parse line by line and track their own position. You get observability with no schema migrations and no server.</p></details>
@@ -480,7 +480,7 @@ it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -543,7 +543,7 @@ it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

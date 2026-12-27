@@ -259,7 +259,7 @@ is how it’s built with Pixi.js, and the one principle that keeps it honest: it
 activity, not animation.</p>
 
         <section class="sec" aria-labelledby="why-a-floor-at-all">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-a-floor-at-all" tabindex="-1">Why a floor at all <a class="anchor" href="#why-a-floor-at-all" aria-hidden="true">#</a></h2>
 <p>The value of a visualization is answering “what is everyone doing right now?” instantly. On the floor:</p>
 <ul>
@@ -275,7 +275,7 @@ activity, not animation.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-pixijs-setup">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-pixijs-setup" tabindex="-1">The Pixi.js setup <a class="anchor" href="#the-pixijs-setup" aria-hidden="true">#</a></h2>
 <p>The renderer is a Pixi <code>Application</code>, tuned for crisp pixel art rather than smooth gradients:</p>
 <pre class="language-ts"><code class="language-ts"><span class="token keyword">const</span> app <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Application</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -297,7 +297,7 @@ not dozens of timers — which keeps motion synchronized and the frame budget pr
 
         </section>
         <section class="sec" aria-labelledby="the-floor-is-a-tiled-map">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-floor-is-a-tiled-map" tabindex="-1">The floor is a Tiled map <a class="anchor" href="#the-floor-is-a-tiled-map" aria-hidden="true">#</a></h2>
 <p>The office isn’t hand-coded geometry; it’s a <strong>Tiled</strong> map (<code>.tmj</code>) — the same format 2D game
 designers use. The renderer parses its layers:</p>
@@ -318,7 +318,7 @@ re-export. The renderer just reads it.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -327,7 +327,7 @@ re-export. The renderer just reads it.</p>
 
         </section>
         <section class="sec" aria-labelledby="seats-giving-each-agent-a-desk">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="seats-giving-each-agent-a-desk" tabindex="-1">Seats: giving each agent a desk <a class="anchor" href="#seats-giving-each-agent-a-desk" aria-hidden="true">#</a></h2>
 <p>When an agent joins the hive, it needs a home. A small <strong>seat pool</strong> reserves the next free desk from
 the map’s spawn points and hands it to that agent; release it when the agent is gone. First-come,
@@ -336,7 +336,7 @@ piling onto one desk.</p>
 
         </section>
         <section class="sec" aria-labelledby="avatars-sprites-driven-by-state">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="avatars-sprites-driven-by-state" tabindex="-1">Avatars: sprites driven by state <a class="anchor" href="#avatars-sprites-driven-by-state" aria-hidden="true">#</a></h2>
 <p>Each avatar is a sprite sliced from a character walk sheet. The frames are mapped into walk / type /
 read / idle animations for three facing directions (left is just the right-facing row flipped), and a
@@ -348,7 +348,7 @@ distinguishable at a glance.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-honest-part-real-events-not-a-script">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="the-honest-part-real-events-not-a-script" tabindex="-1">The honest part: real events, not a script <a class="anchor" href="#the-honest-part-real-events-not-a-script" aria-hidden="true">#</a></h2>
 <p>This is the design principle that matters most. The avatars are <strong>not</strong> playing a canned animation —
 they move in response to real signals from two sources:</p>
@@ -369,7 +369,7 @@ scale, and BFS on an unweighted grid gives the shortest route for free.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-scales">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="why-this-scales" tabindex="-1">Why this scales <a class="anchor" href="#why-this-scales" aria-hidden="true">#</a></h2>
 <p>A floor of avatars, a tile map, and animated envelopes is a lot of sprites — which is exactly what
 Pixi.js is good at. The single-ticker design keeps the per-frame work bounded, the camera transforms
@@ -382,7 +382,7 @@ tight and let the renderer do what it’s fast at.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Does the visualization slow the agents down?</strong> No — the agents run as normal Claude Code processes;
 the floor is a read-only consumer of events they already emit. Rendering happens in the UI, separate
@@ -397,7 +397,7 @@ to see your agents at work; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why visualize AI agents instead of just reading logs?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A spatial view answers &#39;what is everyone doing right now?&#39; at a glance — who&#39;s working, who&#39;s idle, who&#39;s blocked, and who&#39;s messaging whom. Logs answer that too, but slowly; a floor you can watch turns a multi-agent system from a wall of text into something you can supervise.</p></details>
           <details><summary>Is the office floor a simulation or real activity?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Real. Avatars move in response to actual Claude Code hook events (PreToolUse, PostToolUse, Stop) and real routed messages — not a scripted animation. When an avatar walks to the terminal station, an agent really did run a command.</p></details>
@@ -481,7 +481,7 @@ to see your agents at work; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -544,7 +544,7 @@ to see your agents at work; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

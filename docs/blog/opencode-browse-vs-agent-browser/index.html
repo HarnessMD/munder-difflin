@@ -240,7 +240,7 @@
 <p>Both tools moved in the past week. Browse shipped four <a href="https://github.com/anomalyco/browse/releases">releases</a> on 7 Nov and two on 8 Nov, the last v0.0.16 (UTC), and our <a href="/blog/agent-tools-today-2026-11-09/">9 Nov brief</a> listed it first. agent-browser shipped <a href="https://github.com/vercel-labs/agent-browser/releases">v0.42.0</a> on 10 Nov. This page sits in our <a href="/blog/topics/comparisons/">Comparisons hub</a>; for tools that run several agents side by side, see <a href="/blog/herdr-alternatives/">Herdr alternatives</a>.</p>
 
         <section class="sec" aria-labelledby="opencode-browse-vs-agent-browser-at-a-glance-checked-11-nov-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="opencode-browse-vs-agent-browser-at-a-glance-checked-11-nov-2026" tabindex="-1">OpenCode Browse vs agent-browser at a glance (checked 11 Nov 2026) <a class="anchor" href="#opencode-browse-vs-agent-browser-at-a-glance-checked-11-nov-2026" aria-hidden="true">#</a></h2>
 <p>Browse lends your agent the browser you already use, while agent-browser gives it a browser of its own. Every row below comes from each project’s README or product page on 11 Nov 2026.</p>
 <figure class="mg" data-scene="puzzle"><img src="/blog/assets/media/opencode-browse-vs-agent-browser/puzzle.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, two wooden puzzle trays sit side by side, labelled Your browser and Fresh browser. A piece reading Signed in tabs drops into the first tray, then a piece reading Headless Chrome drops into the second. Tap a piece and it lifts out and clicks back into place."><figcaption>Browse drives the Chromium browser you already use; agent-browser starts Chrome for Testing unless you attach one. Both projects' pages, 11 Nov 2026.</figcaption></figure>
@@ -296,7 +296,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-opencode-browse">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-opencode-browse" tabindex="-1">What is OpenCode Browse? <a class="anchor" href="#what-is-opencode-browse" aria-hidden="true">#</a></h2>
 <p>OpenCode Browse is a way for agents to use the browser you already have open. Its <a href="https://opencode.ai/product/browse">product page</a> calls it “An MCP server and a Chromium extension that let your agents use your real browser, with your tabs, your logins and your extensions.” Agents “open and drive tabs with Playwright, take screenshots and record the screen, in background tabs grouped out of your way.”</p>
 <p>We think the handoff is the part that matters most. “When it’s your turn, for a login, a 2FA prompt or a payment, they hand the tab back to you and continue once you click Continue.” You can also lend an agent a tab by clicking the toolbar button, and limit a session’s tabs to “the sites you name”.</p>
@@ -312,7 +312,7 @@
     <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -321,7 +321,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-agent-browser">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-is-agent-browser" tabindex="-1">What is agent-browser? <a class="anchor" href="#what-is-agent-browser" aria-hidden="true">#</a></h2>
 <p>agent-browser is a browser CLI for agents from Vercel Labs. Its <a href="https://github.com/vercel-labs/agent-browser">README</a> calls it “a native Rust CLI that gives an AI agent a browser it can drive one command at a time.” <code>snapshot</code> returns the page “as compact text with a ref such as <code>@e1</code> for each element. The agent acts on a ref, reads the page again to check the result, and repeats.”</p>
 <p>The <a href="https://agent-browser.dev">site</a> shows the loop: <code>agent-browser open example.com</code>, then <code>agent-browser snapshot -i</code>, then <code>agent-browser click @e2</code> on the link it found. For a snapshot, it claims “Text output uses ~200-400 tokens vs ~3000-5000 for full DOM”.</p>
@@ -331,7 +331,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-should-you-pick">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-should-you-pick" tabindex="-1">Which should you pick? <a class="anchor" href="#which-should-you-pick" aria-hidden="true">#</a></h2>
 <p>Pick by which browser the job needs, not by star count. Our view, as plain rules:</p>
 <p><strong>Pick OpenCode Browse if:</strong></p>
@@ -351,7 +351,7 @@
 
         </section>
         <section class="sec" aria-labelledby="can-a-team-of-agents-share-one-of-these-tools">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="can-a-team-of-agents-share-one-of-these-tools" tabindex="-1">Can a team of agents share one of these tools? <a class="anchor" href="#can-a-team-of-agents-share-one-of-these-tools" aria-hidden="true">#</a></h2>
 <p>Yes, and both plan for several agents through named sessions. agent-browser’s README says “Each <code>--session</code> gets its own daemon and browser.” Browse gives each agent its own current session only when the client names the agent, as OpenCode does; otherwise its README says “each should <code>session_new</code> its own and pass <code>session</code> on every call.” The v0.0.16 notes add that agents and subagents sharing one OpenCode process “each keep their own browse session”.</p>
 <p>If you want to run that team on your desktop, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents can use MCP servers, skills and plugins. <a href="/blog/mcp-and-skills-in-a-hive/">This guide</a> covers MCP servers and skills in a hive, and <a href="/blog/how-to-install-and-use-munder-difflin/">the install guide</a> covers setup.</p>
@@ -359,7 +359,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the difference between OpenCode Browse and agent-browser?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Which browser they drive and how the agent calls them. OpenCode&#39;s Browse page calls it an MCP server and a Chromium extension that let agents use your real browser, with your tabs, logins and extensions. agent-browser&#39;s README calls it a native Rust CLI that drives a browser one command at a time, Chrome for Testing by default. Checked 11 Nov 2026.</p></details>
           <details><summary>Does OpenCode Browse work with Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Its product page lists OpenCode, Claude Code, Cursor, Codex, Zed and many more under Any MCP client. The README&#39;s install table includes Claude Code with the `claude` flag. Checked 11 Nov 2026.</p></details>
@@ -376,6 +376,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Comparisons</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-skydive-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/openai-skydive-alternatives/">OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</a></h3>
+    <p>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
@@ -389,14 +397,6 @@
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
     <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
-    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
 </div>
 
@@ -445,7 +445,7 @@
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -508,7 +508,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

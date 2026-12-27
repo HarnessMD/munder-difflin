@@ -258,7 +258,7 @@ that every Electron + node-pty project hits. This post is the field guide: what 
 one, and the gotchas that turn a one-line <code>spawn</code> into a day of debugging.</p>
 
         <section class="sec" aria-labelledby="why-a-pseudo-terminal-not-a-pipe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-a-pseudo-terminal-not-a-pipe" tabindex="-1">Why a pseudo-terminal, not a pipe <a class="anchor" href="#why-a-pseudo-terminal-not-a-pipe" aria-hidden="true">#</a></h2>
 <p>The instinct is to reach for Node’s <code>child_process.spawn</code> and pipe stdout into a <code>&lt;div&gt;</code>. It seems to
 work — until you run anything interactive. Here’s why it breaks.</p>
@@ -293,7 +293,7 @@ is monochrome.</p>
 
         </section>
         <section class="sec" aria-labelledby="gotcha-1-the-native-rebuild-trap">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="gotcha-1-the-native-rebuild-trap" tabindex="-1">Gotcha 1 — The native-rebuild trap <a class="anchor" href="#gotcha-1-the-native-rebuild-trap" aria-hidden="true">#</a></h2>
 <p>This is the one that stops people cold on first install. <code>node-pty</code> is a <strong>native addon</strong>: it’s
 compiled C++ that links against a specific Node ABI. You <code>npm install node-pty</code>, it builds against your
@@ -316,7 +316,7 @@ launch with an ABI error that looks scarier than it is.</p>
 
         </section>
         <section class="sec" aria-labelledby="gotcha-2-the-macos-path-trap">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="gotcha-2-the-macos-path-trap" tabindex="-1">Gotcha 2 — The macOS PATH trap <a class="anchor" href="#gotcha-2-the-macos-path-trap" aria-hidden="true">#</a></h2>
 <p>You ship the app, double-click it, and your terminal can’t find <code>claude</code> — or <code>node</code>, or <code>git</code>, or
 whatever you installed with nvm, asdf, or Homebrew. Run the same command in a real terminal and it
@@ -361,7 +361,7 @@ login shell’s <code>PATH</code> once and pass it into the PTY’s env:</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -370,7 +370,7 @@ login shell’s <code>PATH</code> once and pass it into the PTY’s env:</p>
 
         </section>
         <section class="sec" aria-labelledby="gotcha-3-streaming-over-ipc-without-crashing-on-quit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="gotcha-3-streaming-over-ipc-without-crashing-on-quit" tabindex="-1">Gotcha 3 — Streaming over IPC without crashing on quit <a class="anchor" href="#gotcha-3-streaming-over-ipc-without-crashing-on-quit" aria-hidden="true">#</a></h2>
 <p>In Electron, the PTY lives in the <strong>main</strong> process and the UI lives in the <strong>renderer</strong>. So PTY output
 has to cross the process boundary over IPC. The pattern is straightforward — forward each <code>onData</code>
@@ -392,7 +392,7 @@ report.</p>
 
         </section>
         <section class="sec" aria-labelledby="managing-many-sessions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="managing-many-sessions" tabindex="-1">Managing many sessions <a class="anchor" href="#managing-many-sessions" aria-hidden="true">#</a></h2>
 <p>A real app runs more than one terminal, so wrap all of this in a manager keyed by session id —
 <code>spawn</code>, <code>write</code>, <code>resize</code>, <code>kill</code>, <code>list</code>, <code>killAll</code>. Two details pay off at scale:</p>
@@ -407,7 +407,7 @@ you don’t leak child processes.</li>
 
         </section>
         <section class="sec" aria-labelledby="why-this-matters-for-an-agent-harness">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-this-matters-for-an-agent-harness" tabindex="-1">Why this matters for an agent harness <a class="anchor" href="#why-this-matters-for-an-agent-harness" aria-hidden="true">#</a></h2>
 <p>Everything above is in service of a simple idea: if your “agents” are real <code>claude</code> CLI sessions, they
 deserve real terminals. A PTY makes each agent byte-for-byte authentic — same colors, same prompts,
@@ -419,7 +419,7 @@ the same single-writer discipline that keeps their shared state safe — see
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Does node-pty work on Windows?</strong> Yes — it uses the ConPTY API on modern Windows (and winpty as a
 fallback on older versions). The PATH gotcha is macOS-specific; the native-rebuild gotcha applies
@@ -434,7 +434,7 @@ real terminals driving real agents; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why use node-pty instead of child_process for a terminal app?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>child_process gives you pipes, not a terminal. Interactive programs detect that they&#39;re not attached to a TTY and change behavior — no colors, no prompts, broken full-screen UIs. node-pty allocates a real pseudo-terminal so programs behave exactly as they would in a normal shell.</p></details>
           <details><summary>What&#39;s the native-rebuild gotcha with node-pty in Electron?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>node-pty is a native addon compiled against a specific Node ABI. Electron ships its own Node, so the npm-installed binary won&#39;t load. You have to rebuild node-pty against Electron&#39;s ABI — typically with electron-rebuild in a postinstall step.</p></details>
@@ -518,7 +518,7 @@ real terminals driving real agents; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -581,7 +581,7 @@ real terminals driving real agents; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

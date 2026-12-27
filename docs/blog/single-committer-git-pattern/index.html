@@ -260,7 +260,7 @@ at once. As you add agents, it goes from occasional to constant, and a crashed a
 lock that blocks <em>every</em> future commit. This post explains why it happens and the pattern that ends it.</p>
 
         <section class="sec" aria-labelledby="why-concurrent-git-writes-corrupt">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-concurrent-git-writes-corrupt" tabindex="-1">Why concurrent git writes corrupt <a class="anchor" href="#why-concurrent-git-writes-corrupt" aria-hidden="true">#</a></h2>
 <p>Git is not designed for concurrent writers. When you stage or commit, git takes an <strong>exclusive lock</strong>
 by creating <code>.git/index.lock</code>; it does its work against that file, then atomically renames it over
@@ -281,7 +281,7 @@ second will collide. The guarantee has to come from the design, not the agents�
 
         </section>
         <section class="sec" aria-labelledby="the-pattern-one-writer-for-git">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-pattern-one-writer-for-git" tabindex="-1">The pattern: one writer for git <a class="anchor" href="#the-pattern-one-writer-for-git" aria-hidden="true">#</a></h2>
 <p>The single-committer pattern is exactly what it sounds like: <strong>only one process is ever allowed to run
 git.</strong> Everything else is downstream of that rule.</p>
@@ -299,7 +299,7 @@ one <em>writer</em>, which is the configuration git is perfectly happy with.</p>
 
         </section>
         <section class="sec" aria-labelledby="making-the-single-committer-bulletproof">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="making-the-single-committer-bulletproof" tabindex="-1">Making the single committer bulletproof <a class="anchor" href="#making-the-single-committer-bulletproof" aria-hidden="true">#</a></h2>
 <p>“One committer” removes contention between agents, but the committer still has to handle the messy
 real world: a previous run that died, an occasional transient failure. A production-grade committer
@@ -337,7 +337,7 @@ interactive input.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -346,7 +346,7 @@ interactive input.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-bonus-git-becomes-an-audit-log">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-bonus-git-becomes-an-audit-log" tabindex="-1">The bonus: git becomes an audit log <a class="anchor" href="#the-bonus-git-becomes-an-audit-log" aria-hidden="true">#</a></h2>
 <p>Here’s the part that turns a workaround into an asset. Once one process owns every commit, the repo
 stops being a liability and becomes a <strong>serialized history of everything the team did</strong>. Each routed
@@ -361,7 +361,7 @@ backbone of <a href="/blog/coordinating-ai-coding-agents/">coordinating AI codin
 
         </section>
         <section class="sec" aria-labelledby="what-about-the-users-own-repo">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-about-the-users-own-repo" tabindex="-1">What about the user’s own repo? <a class="anchor" href="#what-about-the-users-own-repo" aria-hidden="true">#</a></h2>
 <p>A fair question: if agents are editing your <em>actual</em> code repository, who commits <em>that</em>? The
 single-committer pattern is about the <strong>coordination</strong> repo — the shared state the agents use to talk,
@@ -371,7 +371,7 @@ machinery the agents rely on to cooperate never corrupts itself, no matter how m
 
         </section>
         <section class="sec" aria-labelledby="when-you-need-this">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="when-you-need-this" tabindex="-1">When you need this <a class="anchor" href="#when-you-need-this" aria-hidden="true">#</a></h2>
 <p>You need the single-committer pattern the moment <strong>more than one automated process</strong> shares a git repo:</p>
 <ul>
@@ -384,7 +384,7 @@ and the races begin — which is precisely when this pattern stops being optiona
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Why not use git worktrees to isolate each agent?</strong> Worktrees give each agent its own working
 directory, which helps with <em>file</em> isolation — but each worktree still has its own index, and shared
@@ -401,7 +401,7 @@ never corrupt their own state; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What causes git index.lock errors with multiple agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Git takes an exclusive lock on .git/index while staging or committing. If two processes run git at the same time, the second finds the lock held and fails — or worse, a crashed process leaves a stale lock behind that blocks every future commit.</p></details>
           <details><summary>How do you let many agents share one git repo safely?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Don&#39;t let the agents call git at all. Agents write plain files; a single coordinating process owns every commit, serializing them. Concurrency on the repo drops to one writer, so the lock is never contended.</p></details>
@@ -485,7 +485,7 @@ never corrupt their own state; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -548,7 +548,7 @@ never corrupt their own state; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

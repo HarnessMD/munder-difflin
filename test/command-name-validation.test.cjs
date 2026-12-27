@@ -106,13 +106,16 @@ test('resolveCommand returns a non-plain name unchanged — it never reaches the
 test('pty.ts resolver validates before which/where', () => {
   const src = readSrc('src/main/pty.ts');
   // The guard must sit in resolveCommandUncached and precede the spawnSync('where')
-  // and the captureFromLoginShell(`which …`) calls, and `where` must not run under
-  // a shell (which would re-parse the argument).
+  // call and the walk of PATH, `where` must not run under a shell (which would
+  // re-parse the argument), and no name is written into a shell line at all.
   assert.match(src, /if \(!isSafeCommandName\(command\)\) return \{ path: command, found: false \};/);
   assert.doesNotMatch(src, /spawnSync\('where', \[command\], \{ encoding: 'utf8', timeout: 3000, shell: true \}\)/);
   const guardAt = src.indexOf('if (!isSafeCommandName(command)) return { path: command, found: false };');
-  const whichAt = src.indexOf('captureFromLoginShell(`which ${command}`)');
-  assert.ok(guardAt > 0 && whichAt > guardAt, 'the guard must precede the `which` interpolation');
+  const whereAt = src.indexOf("spawnSync('where', [command]");
+  const walkAt = src.indexOf('findCommandOnPath(command, userShellPath())');
+  assert.ok(guardAt > 0 && whereAt > guardAt, 'the guard must precede `where`');
+  assert.ok(walkAt > guardAt, 'the guard must precede the walk of PATH');
+  assert.doesNotMatch(src, /which \$\{/, 'a command name must never be written into a shell line');
 });
 
 test('index.ts validates the bin at the spawn-request intake', () => {

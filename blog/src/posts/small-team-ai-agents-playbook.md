@@ -38,6 +38,7 @@ Tools like Pentagon put such a team on one shared canvas; our [Pentagon alternat
 ## Roles: one orchestrator, a few specialists
 
 Treat your agents like a small team with a lead, not a pile of interchangeable workers.
+[Agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) shows the difference in one picture.
 
 Start with **one orchestrator** — the agent that holds the plan, breaks work into tasks, assigns them, and
 decides what's ready to integrate. Everything routes through it, so there's a single place that knows the
@@ -117,6 +118,8 @@ You don't need all of this on day one. A sane rollout:
 Grow from there only when a bottleneck demands it. The structure scales; the chaos of "just add agents"
 does not.
 
+If you also want to train the people on the team, our [Claude certification guide](/blog/claude-certification/) shows who can take Anthropic's exams and which courses are free.
+
 ## FAQ
 
 **Can a small team really benefit, or is this just for big orgs?** Small teams benefit most — you're the
@@ -136,5 +139,8 @@ gives them a shared picture and rails — that's the difference between several 
 Munder Difflin gives a small team exactly this playbook out of the box — an orchestrator, file-based
 handoffs, shared memory, and [the guardrails that keep a hive safe](https://munderdiffl.in/#how), all
 running locally on your machine.
+
+For a worked weekly loop with three agents in one folder, read [AI Agents for Business: A Weekly Loop for a One Person Studio](/blog/ai-agents-for-business/).
+
 [Download Munder Difflin](https://munderdiffl.in/#install) to put a small team of agents to work today;
 it's free and open source.

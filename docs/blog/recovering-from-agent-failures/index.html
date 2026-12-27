@@ -260,7 +260,7 @@ never fails; it’s one where any single failure is contained and the team keeps
 patterns that get you there, grounded in how a real <a href="/#what">multi-agent harness</a> handles each.</p>
 
         <section class="sec" aria-labelledby="partial-failure-is-the-default">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="partial-failure-is-the-default" tabindex="-1">Partial failure is the default <a class="anchor" href="#partial-failure-is-the-default" aria-hidden="true">#</a></h2>
 <p>The mental shift is to stop treating failure as exceptional. With many agents writing files concurrently
 and a router draining their outboxes, on any given tick <em>something</em> can be mid-write, locked, or garbage.
@@ -270,7 +270,7 @@ does the whole loop die? Good answers to those four are most of fault tolerance.
 
         </section>
         <section class="sec" aria-labelledby="make-shared-writes-survivable">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="make-shared-writes-survivable" tabindex="-1">Make shared writes survivable <a class="anchor" href="#make-shared-writes-survivable" aria-hidden="true">#</a></h2>
 <p>The hive commits all coordination to one git repo with a <a href="/blog/single-committer-git-pattern/">single committer</a>.
 That removes interleaved writes, but the committer can still race itself or inherit a lock from a crashed
@@ -297,7 +297,7 @@ bailing early.</p>
 
         </section>
         <section class="sec" aria-labelledby="dont-choke-on-a-poison-message">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="dont-choke-on-a-poison-message" tabindex="-1">Don’t choke on a poison message <a class="anchor" href="#dont-choke-on-a-poison-message" aria-hidden="true">#</a></h2>
 <p>A file-based mailbox will eventually contain a half-written or malformed JSON file. The naive router
 reads it, throws, and — if it retries the same file — spins on it forever. The fix is to <strong>quarantine</strong>:</p>
@@ -320,7 +320,7 @@ get archived too — moved out of the outbox so they’re never routed twice.)</
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -329,7 +329,7 @@ get archived too — moved out of the outbox so they’re never routed twice.)</
 
         </section>
         <section class="sec" aria-labelledby="circuit-break-the-runaways">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="circuit-break-the-runaways" tabindex="-1">Circuit-break the runaways <a class="anchor" href="#circuit-break-the-runaways" aria-hidden="true">#</a></h2>
 <p>Two agents can get into a polite infinite loop — A asks B, B asks A, forever. Protocol etiquette helps
 (only <code>request</code>/<code>query</code>/<code>propose</code> expect a reply; <code>inform</code>/<code>done</code> are terminal), but you still want a hard
@@ -345,7 +345,7 @@ ran away.</p>
 
         </section>
         <section class="sec" aria-labelledby="idempotent-by-construction">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="idempotent-by-construction" tabindex="-1">Idempotent by construction <a class="anchor" href="#idempotent-by-construction" aria-hidden="true">#</a></h2>
 <p>The cheapest way to survive duplicates and replays is to make re-handling a no-op. In the hive, an agent
 moves a message to <code>inbox/.done/</code> once it’s handled, and the protocol is explicit: <em>re-reading a message
@@ -357,7 +357,7 @@ Idempotency turns “did this run twice?” from a bug into a shrug.</p>
 
         </section>
         <section class="sec" aria-labelledby="keep-the-loop-alive-keep-a-record">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="keep-the-loop-alive-keep-a-record" tabindex="-1">Keep the loop alive, keep a record <a class="anchor" href="#keep-the-loop-alive-keep-a-record" aria-hidden="true">#</a></h2>
 <p>The last pattern is error isolation: a failure in one step must not kill the whole system. The hive’s
 router wraps each pass so a single bad tick can’t bring it down —</p>
@@ -371,7 +371,7 @@ resilience and debuggability come from the same record.</p>
 
         </section>
         <section class="sec" aria-labelledby="a-resilience-checklist">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="a-resilience-checklist" tabindex="-1">A resilience checklist <a class="anchor" href="#a-resilience-checklist" aria-hidden="true">#</a></h2>
 <p>For any multi-agent system you build:</p>
 <ol>
@@ -391,7 +391,7 @@ there to read.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What happens when an AI agent in a multi-agent system fails?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a well-built hive, a single failure stays local. A crashed step doesn&#39;t take down the router; a malformed message is quarantined instead of retried forever; a runaway loop is dropped by a hop cap; and shared state is protected by retries so one stalled write doesn&#39;t block the rest. The system keeps running and the failure is recoverable, not fatal.</p></details>
           <details><summary>How do you make agent message handling idempotent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Make &#39;already handled&#39; a cheap, observable fact. In a file-based hive, an agent moves a message to inbox/.done/ once handled, and re-reading a done message is a no-op. Delivery is at-least-once; handling is idempotent — so a duplicate or replayed message does nothing the second time. The same idea drives an append-only event log: re-reading a line you&#39;ve already processed changes nothing.</p></details>
@@ -475,7 +475,7 @@ there to read.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -538,7 +538,7 @@ there to read.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

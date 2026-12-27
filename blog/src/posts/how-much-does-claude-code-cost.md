@@ -1,8 +1,9 @@
 ---
 title: "Claude Code Pricing (Oct 2026): US and India Plans, Is It Free?"
-description: "Claude Code starts at $20 a month on Claude Pro (checked 22 Oct 2026). Every plan, API rates, India rupee prices, and whether it is free."
+seoTitle: "Claude Subscription Price in India: Pro ₹2,000 a Month"
+description: "Claude Pro costs ₹2,000 a month billed annually in India and Max ₹11,999, GST included. In the US, Pro is $20. Every plan, with Claude Code and API rates."
 date: 2026-09-10
-updated: 2026-10-22
+updated: 2026-12-13
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -13,18 +14,18 @@ faq:
   - q: "Is Claude Code free?"
     a: "No. As of 22 Oct 2026 the free Claude plan does not include Claude Code; it starts on Claude Pro at $20 a month (claude.com/pricing). The only $0 routes are the small trial credit a new Claude Console API account gets, and Anthropic's Claude for Open Source program, which gives eligible maintainers six months of Max 20x."
   - q: "How much does Claude Code cost per month?"
-    a: "$17 to $200 a month for one person on a subscription, checked 22 Oct 2026: Pro is $20 billed monthly or $17 billed annually, Max is $100 (5x) or $200 (20x). On an API key there is no monthly fee; Anthropic's cost docs put the average enterprise developer at $150 to $250 a month."
+    a: "$17 to $200 a month for one person on a subscription, checked 13 Dec 2026: Pro is $20 billed monthly or $17 billed annually, Max is $100 (5x Pro) and Ultra is $200 (10x Pro each week). On an API key there is no monthly fee; Anthropic's cost docs put the average enterprise developer at $150 to $250 a month."
   - q: "Do Claude Code and Claude chat share the same usage limit?"
     a: "Yes. On Pro and Max, all activity in Claude and Claude Code counts against the same limits, according to Anthropic's help article on using Claude Code with Pro or Max (checked 22 Oct 2026). A long chat in the afternoon leaves less room for coding in the same five hour window."
   - q: "Is the API cheaper than a subscription for Claude Code?"
     a: "For light or occasional use, usually yes, because you pay only for the tokens you use. For daily use a subscription is almost always cheaper: Anthropic's cost docs, checked 22 Oct 2026, put the average enterprise developer on the API at about $13 per active day, which passes the $100 Max 5x price in eight working days."
   - q: "Does Claude Code cost less in India?"
-    a: "A TechCrunch report of 13 Jul 2026 said rupee prices had begun to appear for some users in India, with Pro at ₹2,000 a month billed annually and Max from ₹11,999, taxes included. Anthropic did not comment on the rollout, so check the price your own account sees at checkout."
+    a: "Claude's pricing page, viewed from India on 13 Dec 2026, lists Pro at ₹2,000 a month billed annually or ₹2,399 billed monthly, Max at ₹11,999 a month and Ultra at ₹23,999 a month, with 18% GST included. TechCrunch first reported the rupee prices on 13 Jul 2026. Check the price your own account sees at checkout."
   - q: "How do I see what Claude Code is spending?"
     a: "Run /usage inside Claude Code. On an API key it shows a session cost estimate at list price; on paid plans it shows plan usage bars and a breakdown by skills, subagents, plugins and MCP servers. The Claude Console usage page is the authoritative bill for API users (code.claude.com/docs/en/costs, checked 22 Oct 2026)."
 ---
 
-As of 22 Oct 2026, Claude Code pricing starts at $20 a month with Claude Pro ($17 a month billed annually), and every paid plan above it includes Claude Code. The free plan does not. In India, a July 2026 TechCrunch report put Pro at ₹2,000 a month billed annually; check the price your own account sees at checkout.
+As of 22 Oct 2026, Claude Code pricing starts at $20 a month with Claude Pro ($17 a month billed annually), and every paid plan above it includes Claude Code. The free plan does not. In India, Anthropic's pricing page lists Pro at ₹2,000 a month billed annually, 18% GST included (checked 13 Dec 2026).
 
 For light use, the cheapest way in is an API key billed per token. If you run several sessions at once, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, on the subscription or API key you already pay for.
 
@@ -36,15 +37,15 @@ There are nine. Prices are in US dollars from [claude.com/pricing](https://claud
 |---|---|---|---|
 | Free | $0 | No | Chat only |
 | Pro | $20 a month, or $17 billed annually | Yes | Five hour window plus a weekly cap, shared with chat |
-| Max 5x | $100 a month (Anthropic Max help article) | Yes | Five times Pro, plus a weekly cap |
-| Max 20x | $200 a month (Anthropic Max help article) | Yes | Twenty times Pro, plus a weekly cap |
+| Max | $100 a month (Anthropic Max help article) | Yes | Five times Pro, plus a weekly cap |
+| Ultra | $200 a month (claude.com/pricing, checked 13 Dec 2026) | Yes | Ten times Pro each week, no 5 hour limit for verified accounts |
 | Team Standard seat | $25 a seat monthly, $20 billed annually | Yes | More usage than Pro |
 | Team Premium seat | $125 a seat monthly, $100 billed annually | Yes | Five times a Standard seat |
 | Enterprise | $20 a seat a month billed annually, 20 seat minimum | Yes | Usage billed at API rates on top |
 | API key (Claude Console) | Per token, see below | Yes | No plan cap; rate limits by tier |
-| Usage credits on Pro or Max | API rates, past your plan limit | Yes | Up to an optional monthly spend limit |
+| Usage credits on Pro, Max or Ultra | API rates, past your plan limit | Yes | Up to an optional monthly spend limit |
 
-Inside Claude Code, `/usage-credits` opens the spend limit setting ([Claude Code cost docs](https://code.claude.com/docs/en/costs), checked 22 Oct 2026). The pricing page also lists $100 to $200 a month in Claude Platform API credits on Max, and up to $500 a month pooled on Team (checked 22 Oct 2026).
+Inside Claude Code, `/usage-credits` opens the spend limit setting ([Claude Code cost docs](https://code.claude.com/docs/en/costs), checked 22 Oct 2026). The pricing page also lists $100 a month in Claude Platform API credits on Max, $200 on Ultra, and up to $500 a month pooled on Team (checked 13 Dec 2026).
 
 {% img "note-1" %}
 
@@ -60,15 +61,15 @@ Cloud sessions (Claude Code on the web) count toward your plan's usage limits, w
 
 ## What does Claude Code cost in India?
 
-Pro is ₹2,000 a month billed annually and Max starts at ₹11,999 a month, taxes included, according to TechCrunch's report of 13 Jul 2026 on Anthropic's rupee rollout. Team seats started at ₹2,399 in that July 2026 report. Anthropic did not respond to TechCrunch, and claude.com/pricing showed US dollar prices when we checked it from outside India on 22 Oct 2026, so check the price your own account sees at checkout. Anthropic's API pricing docs list prices in US dollars only (checked 22 Oct 2026).
+Pro is ₹2,000 a month billed annually (₹23,999 up front) or ₹2,399 billed monthly, Max is ₹11,999 a month and Ultra is ₹23,999 a month, according to claude.com/pricing viewed from India on 13 Dec 2026. The page says "Prices include 18% GST". TechCrunch first reported the rupee prices on 13 Jul 2026, with Team seats from ₹2,399. Check the price your own account sees at checkout. Anthropic's API pricing docs list prices in US dollars only (checked 22 Oct 2026).
 
 ## How much does Claude Code cost on the API?
 
-It depends on the model, from $0.10 to $10 per million input tokens as of 22 Oct 2026, per Anthropic's [pricing docs](https://platform.claude.com/docs/en/about-claude/pricing):
+It depends on the model, from $0.10 to $8 per million input tokens as of 13 Dec 2026, per Anthropic's [pricing docs](https://platform.claude.com/docs/en/about-claude/pricing):
 
 | Model | Claude Code alias | Input | Output | Cache hit |
 |---|---|---|---|---|
-| Claude Fable 5.1 | `fable` | $10 | $50 | $0.25 |
+| Claude Fable 5.2 | `fable` | $8 | $40 | $0.20 |
 | Claude Opus 5.5 | `opus`, the default | $4 | $20 | $0.20 |
 | Claude Sonnet 5.5 | `sonnet` | $2 | $10 | $0.10 |
 | Claude Haiku 5.5 | `haiku` | $0.10 | $0.50 | $0.01 |

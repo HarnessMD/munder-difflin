@@ -72,7 +72,7 @@ grep -rnE '^\s*!`|allowed-tools' .
 5. **Unpinned code.** Anthropic warns: "Even trustworthy Skills can be compromised if their external dependencies change over time." SkillSpector flags "Unpinned Dependencies" too.
 6. **Telemetry.** Skills with access to sensitive data "could be designed to leak information to external systems," Anthropic says. Our view: check what each POST sends.
 7. **Safety checks.** SkillSpector looks for "Commands to ignore safety constraints". Claude Code's docs say "A skill can grant itself broad tool access, so review the `allowed-tools` of skills checked into a repository before you run Claude Code there."
-8. **Pin a commit.** With auto update on, "the files you reviewed can change on disk," the plugin page warns. Pin a ref and read each update.
+8. **Pin a commit.** With auto update on, "the files you reviewed can change on disk," the plugin page warns. Pin a ref and read each update. Our [Sculta explainer](/blog/what-is-sculta/) shows a pin and a checksum check.
 
 For a plugin, the security page also says to read `hooks/hooks.json`, `.mcp.json` and every file in `bin/`.
 

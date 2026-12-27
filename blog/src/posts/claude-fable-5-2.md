@@ -24,6 +24,8 @@ faq:
 
 Claude Fable 5.2 is Anthropic's model for the hardest technical work, priced at $8 per million input tokens and $40 per million output tokens as of 9 Nov 2026, per its [announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2). Anthropic still says to start most work on Opus 5.5 and move up when the job needs it. Checked 10 Nov 2026.
 
+Update 22 Dec 2026: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 Dec 2026. Our pages cover [what Claude Opus 5.6 is](/blog/claude-opus-5-6/), [which Claude model to pick for agents](/blog/best-claude-model-for-agents/), [its effort levels](/blog/claude-opus-5-6-effort-levels/) and [how to pick it in Munder Difflin](/blog/claude-opus-5-6-in-munder-difflin/).
+
 It is for people who hand a model big, loosely defined technical jobs and accept a higher price per token. For ordinary coding, writing and analysis, Anthropic's own advice points to Opus 5.5 first. The [Hacker News thread](https://news.ycombinator.com/item?id=50429068) had 488 points and 752 comments by 10 Nov 2026. Our [Agent Tools Today for 10 Nov](/blog/agent-tools-today-2026-11-10/) has the rest of that day's news.
 
 ## What changed in Fable 5.2?

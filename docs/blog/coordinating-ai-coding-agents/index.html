@@ -258,7 +258,7 @@ waiting to happen. The reliable approach is to design the coordination so the ba
 occur, not to hope the agents avoid them. Here are the five rules that do that.</p>
 
         <section class="sec" aria-labelledby="rule-1-one-writer-per-file">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="rule-1-one-writer-per-file" tabindex="-1">Rule 1 — One writer per file <a class="anchor" href="#rule-1-one-writer-per-file" aria-hidden="true">#</a></h2>
 <p>The root cause of almost every multi-agent coding mess is two processes writing the same thing at
 once. So the first rule is the strictest: <strong>every file has exactly one writer.</strong></p>
@@ -271,7 +271,7 @@ foundation the other four rules sit on.</p>
 
         </section>
         <section class="sec" aria-labelledby="rule-2-pass-messages-through-a-router-not-through-shared-edits">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="rule-2-pass-messages-through-a-router-not-through-shared-edits" tabindex="-1">Rule 2 — Pass messages through a router, not through shared edits <a class="anchor" href="#rule-2-pass-messages-through-a-router-not-through-shared-edits" aria-hidden="true">#</a></h2>
 <p>If agents can’t write into each other’s space, they need another channel. The clean one is a
 <strong>mailbox</strong> with a router in the middle:</p>
@@ -290,7 +290,7 @@ design — speech acts, hop caps to prevent ping-pong, idempotent delivery — i
 
         </section>
         <section class="sec" aria-labelledby="rule-3-one-committer-for-git">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="rule-3-one-committer-for-git" tabindex="-1">Rule 3 — One committer for git <a class="anchor" href="#rule-3-one-committer-for-git" aria-hidden="true">#</a></h2>
 <p>Here’s the rule people learn the hard way. Git is not safe to drive from many processes at once. The
 moment two agents run <code>git add</code>/<code>git commit</code> concurrently, they race on <code>.git/index.lock</code> and you get
@@ -310,7 +310,7 @@ makes it bulletproof, are in
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -319,7 +319,7 @@ makes it bulletproof, are in
 
         </section>
         <section class="sec" aria-labelledby="rule-4-a-shared-plan-with-a-single-scribe">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="rule-4-a-shared-plan-with-a-single-scribe" tabindex="-1">Rule 4 — A shared plan with a single scribe <a class="anchor" href="#rule-4-a-shared-plan-with-a-single-scribe" aria-hidden="true">#</a></h2>
 <p>Teams need a shared picture of the plan — what’s being built, in what order, by whom. But a shared
 plan document is the <em>one</em> file you most want everyone to edit and the one that will conflict the most
@@ -332,7 +332,7 @@ suggest edits. Same single-writer principle, applied to the one genuinely co-own
 
         </section>
         <section class="sec" aria-labelledby="rule-5-an-orchestrator-to-route-and-break-ties">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="rule-5-an-orchestrator-to-route-and-break-ties" tabindex="-1">Rule 5 — An orchestrator to route and break ties <a class="anchor" href="#rule-5-an-orchestrator-to-route-and-break-ties" aria-hidden="true">#</a></h2>
 <p>The first four rules make collisions impossible. The fifth makes the team <em>productive</em>: someone has to
 decide who does what and settle disputes.</p>
@@ -345,7 +345,7 @@ coordination was supposed to remove. For the full picture of routing and escalat
 
         </section>
         <section class="sec" aria-labelledby="why-just-prompt-them-to-cooperate-fails">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-just-prompt-them-to-cooperate-fails" tabindex="-1">Why “just prompt them to cooperate” fails <a class="anchor" href="#why-just-prompt-them-to-cooperate-fails" aria-hidden="true">#</a></h2>
 <p>It’s worth being concrete about why the prompt-only approach breaks, because it’s tempting:</p>
 <ul>
@@ -363,7 +363,7 @@ of a floor that’s already safe.</p>
 
         </section>
         <section class="sec" aria-labelledby="putting-it-together">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="putting-it-together" tabindex="-1">Putting it together <a class="anchor" href="#putting-it-together" aria-hidden="true">#</a></h2>
 <p>A well-coordinated team of coding agents looks like this in motion:</p>
 <ol>
@@ -386,7 +386,7 @@ your own team of Claude Code agents.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What&#39;s the most common way multi-agent coding setups fail?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Two agents writing the same thing at the same time — the same file, or the same git index — which produces half-applied changes and lock errors. Almost every coordination design is really an answer to &#39;who is allowed to write what.&#39;</p></details>
           <details><summary>Do AI coding agents need a message bus to coordinate?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They need a way to pass information without going through you, and a rule that stops them from looping forever. That can be as simple as files plus a router: each agent writes to its own outbox, and one process delivers messages to recipients&#39; inboxes.</p></details>
@@ -470,7 +470,7 @@ your own team of Claude Code agents.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -533,7 +533,7 @@ your own team of Claude Code agents.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

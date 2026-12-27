@@ -2,6 +2,7 @@
 title: "A Conductor Alternative for Orchestrating Claude Code"
 description: "Conductor is a polished macOS app for parallel Claude Code worktrees. When to pick a cross-platform, orchestrated hive as your Conductor alternative."
 date: 2026-06-03
+updated: 2026-12-10
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -23,7 +24,7 @@ a coordinator — rather than parallel isolated workspaces.</p></div>
 run parallel Claude Code on a Mac. So this isn't a takedown — it's a map of when its model fits and
 when you'd reach for something else.
 
-Conductor's announcement of 4 Nov 2026 says Conductor is joining Meta and new users can no longer sign up, so see our [Conductor alternatives](/blog/conductor-alternatives/) for where to move.
+Conductor's [announcement](https://www.conductor.build/announcement) says Conductor is joining Meta. Checked 9 Dec 2026, it adds: "We’ll still be developing Conductor." Its [home page](https://www.conductor.build) offers "Get Conductor". See our [Conductor alternatives](/blog/conductor-alternatives/) for other picks.
 
 ## What Conductor does well
 

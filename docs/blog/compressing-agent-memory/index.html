@@ -257,7 +257,7 @@ into a finite, expensive context every session? Here’s how to think about comp
 trap to avoid, and the pattern that keeps it safe.</p>
 
         <section class="sec" aria-labelledby="why-compress-at-all">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="why-compress-at-all" tabindex="-1">Why compress at all <a class="anchor" href="#why-compress-at-all" aria-hidden="true">#</a></h2>
 <p>The reflex is to reach for a larger context window. In 2026 the better instinct is the opposite. Teams
 building the most capable agents have stopped chasing window size and started <strong>deliberately reducing what
@@ -274,7 +274,7 @@ decides what it returns.</li>
 
         </section>
         <section class="sec" aria-labelledby="the-compression-toolbox">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-compression-toolbox" tabindex="-1">The compression toolbox <a class="anchor" href="#the-compression-toolbox" aria-hidden="true">#</a></h2>
 <p>A few techniques, cheapest to deepest:</p>
 <ul>
@@ -300,7 +300,7 @@ on engineering conversations, and purpose-built memory dialects claim far higher
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -309,7 +309,7 @@ on engineering conversations, and purpose-built memory dialects claim far higher
 
         </section>
         <section class="sec" aria-labelledby="the-trap-lossy-in-ways-you-cant-predict">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-trap-lossy-in-ways-you-cant-predict" tabindex="-1">The trap: lossy in ways you can’t predict <a class="anchor" href="#the-trap-lossy-in-ways-you-cant-predict" aria-hidden="true">#</a></h2>
 <p>Compression is not deterministically lossy — it can drop <em>exactly the wrong thing</em>. A revenue definition
 is simple until it includes “except for multi-year prepayment contracts”; summarize the exception away and
@@ -322,7 +322,7 @@ original. Which leads to the pattern worth copying.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-pattern-keep-the-original-compress-a-copy">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-pattern-keep-the-original-compress-a-copy" tabindex="-1">The pattern: keep the original, compress a copy <a class="anchor" href="#the-pattern-keep-the-original-compress-a-copy" aria-hidden="true">#</a></h2>
 <p>The clean answer is to refuse the false choice between “lossless but huge” and “compact but lossy” — and
 keep both. This is how the hive’s <a href="/blog/semantic-memory-for-ai-agents/">semantic memory</a> layer (MemPalace)
@@ -345,7 +345,7 @@ digest without ever betting your only copy on a summary.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-not-to-compress">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="when-not-to-compress" tabindex="-1">When not to compress <a class="anchor" href="#when-not-to-compress" aria-hidden="true">#</a></h2>
 <p>Compression is a tradeoff, not a default. Skip it (or always keep the original alongside) when the working
 set already fits comfortably — compressing tiny context adds latency and lossy risk for no gain; when the
@@ -356,7 +356,7 @@ the <em>only</em> copy of something you might need to defend or trace.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Is this the same as RAG?</strong> Related but not the same. Retrieval fetches relevant chunks; compression
 changes how densely those chunks are stored and loaded. They compose — you retrieve, and what you retrieve
@@ -375,7 +375,7 @@ without forgetting; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>Why compress an agent&#39;s memory instead of using a bigger context window?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because a bigger window carries more noise, costs more per call, and still fills up. The 2026 consensus is to compress what the agent carries forward — fewer, denser tokens of signal — rather than chase a larger window. Compression is what lets a memory store grow for months while the wake-up context an agent loads stays small.</p></details>
           <details><summary>Doesn&#39;t compressing memory lose information?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can — compression is non-deterministically lossy, and a summary can silently drop the one exception or classification tag that mattered. The fix is to never make the compressed copy the only copy: keep the lossless original on disk and treat the compressed form as a fast-recall accelerator built from it, not a replacement.</p></details>
@@ -459,7 +459,7 @@ without forgetting; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -522,7 +522,7 @@ without forgetting; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

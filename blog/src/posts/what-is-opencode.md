@@ -32,6 +32,8 @@ OpenCode is a model agnostic coding agent: you describe a change, and it finds t
 
 It ships two primary agents you switch between with Tab. Build is the default and has every tool. Plan sets file edits and bash commands to ask first, so it can read and suggest without touching anything. The agents page in the docs covers both.
 
+On an older 2.x version? [OpenCode 2.6: should you upgrade now](/blog/opencode-2-6/) covers the release of 17 Dec 2026 and what it breaks.
+
 The same binary does more than the chat screen. `opencode --help` on our machine lists `opencode run` for one shot tasks, `opencode serve` for a headless server, `opencode web` for a browser interface, `opencode acp` for editors that speak the Agent Client Protocol and `opencode github` for a GitHub agent.
 
 ## Is OpenCode the same as Crush?

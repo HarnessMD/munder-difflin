@@ -89,7 +89,7 @@ We think the bigger risk is the model, not the router: try a small task on any m
 
 Another gateway, Anthropic's own gateway, a local model, or a different agent. [OmniRoute](https://github.com/diegosouzapw/OmniRoute) is another MIT licensed gateway, and its GitHub description said on 14 Oct 2026 that it works with Claude Code, Codex, Cursor, OpenCode, Cline and Copilot.
 
-If you want a gateway for Claude models with budgets and audit logs, Anthropic's docs point to Claude apps gateway, its self-hosted gateway with SSO sign-in. For local models, our Ollama guide covers `ollama launch claude`. For an agent built around many models from the start, see [Claude Code alternatives](/blog/claude-code-alternatives/).
+If you want a gateway for Claude models with budgets and audit logs, Anthropic's docs point to Claude apps gateway, its self-hosted gateway with SSO sign-in. For local models, our Ollama guide covers `ollama launch claude`. For an agent built around many models from the start, see [Claude Code alternatives](/blog/claude-code-alternatives/). To see which models people route to most, read [OpenRouter State of AI 2026: Key Numbers and Top Models](/blog/openrouter-state-of-ai-2026/).
 
 ## Can you use it with Munder Difflin?
 

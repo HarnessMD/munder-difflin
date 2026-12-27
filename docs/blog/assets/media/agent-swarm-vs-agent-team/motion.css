@@ -1,0 +1,31 @@
+/* Bright coded scenes for "Agent swarm or agent team?". Pairs with motion.js. */
+.prose figure.mg { margin: 42px 0; }
+.prose figure.mg img, .mg .mg-svg { display: block; width: 100%; height: auto; border: 1px solid #1A1916; border-radius: 18px; background: #fff; }
+.mg .mg-svg { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mg .mg-svg text { -webkit-user-select: none; user-select: none; pointer-events: none; }
+.mg .mg-hit { cursor: pointer; outline: none; }
+.mg .mg-ring { stroke-opacity: 0; transition: stroke-opacity 0.15s; }
+.mg .mg-hit:focus-visible .mg-ring { stroke-opacity: 1; }
+@media (hover: hover) { .mg .mg-hit:hover .mg-ring { stroke-opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .mg .mg-ring { transition: none; } }
+
+/* The scroll scene. motion.js wraps the picture and every paragraph but the last in .mg-pin, and adds
+   is-live only when the picture is at least 600px wide with about two paragraphs of reading room under it.
+   Then the picture pins right under the menu bar, on a white strip so no text shows between them, and lets go
+   as the last paragraph reaches it. One step is drawn per paragraph, finished as that paragraph reaches the
+   middle of the room under the picture. Otherwise (phones, short windows, reduced motion, no script) it is a
+   plain figure with the finished chart and its paragraphs below. The caption keeps the site's own style. */
+.mg-scrolly .mg-pin { display: contents; }
+.mg-scrolly .mg-cap { display: none; }
+.mg-scrolly.is-live .mg-pin { display: flow-root; }
+.mg-scrolly.is-live figure.mg {
+  position: sticky; top: var(--navh, 64px); z-index: 2;
+  margin: 28px auto 0; padding: 10px 0 8px; background: #fff;
+  box-shadow: -2px 0 0 #fff, 2px 0 0 #fff;
+}
+/* the caption scrolls with the text instead of taking reading room from the pinned part */
+.mg-scrolly.is-live figure.mg figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mg-scrolly.is-live .mg-cap { display: block; position: relative; z-index: 1; margin: 2px 0 0; font: 500 13px/1.5 var(--mono, "JetBrains Mono", ui-monospace, monospace); color: var(--ink3, #6B685F); }
+.mg-scrolly.is-live .mg-pin > p { position: relative; z-index: 1; margin: 0 0 34vh; }
+.mg-scrolly.is-live .mg-pin > p:first-of-type { margin-top: 26px; }
+.mg-scrolly.is-live > p { margin-top: 0; }

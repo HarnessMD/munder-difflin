@@ -36,3 +36,4 @@ Before/after screenshots for pull request evidence, served to the PR body via
   Office parts, the $19 top up and how paying works.
 - `after-pricing-060-dark.jpg`: the same page in dark mode.
 - `after-pricing-060-phone.jpg`: the same page at 390 wide.
+- `before-blog-download-tracking.png` / `after-blog-download-tracking.png` — a blog article's download buttons on main (no script sends their clicks, links carry no source) and with blog/src/assets/track.js (download_clicked with the slug, links carry src and cta), plus its tests. Rendered from the command output, not a screenshot.

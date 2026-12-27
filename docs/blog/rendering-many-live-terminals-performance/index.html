@@ -260,7 +260,7 @@ post is the performance playbook for rendering many live terminals at once, buil
 that keep an agent harness’s floor of terminals smooth.</p>
 
         <section class="sec" aria-labelledby="the-naive-approach-and-why-it-hurts">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-naive-approach-and-why-it-hurts" tabindex="-1">The naive approach and why it hurts <a class="anchor" href="#the-naive-approach-and-why-it-hurts" aria-hidden="true">#</a></h2>
 <p>The obvious design: when a terminal view mounts, create an xterm <code>Terminal</code>; when it unmounts, dispose
 it. For one terminal it’s fine. For many, it fails twice:</p>
@@ -276,7 +276,7 @@ decouple them.</p>
 
         </section>
         <section class="sec" aria-labelledby="technique-1-a-persistent-terminal-pool">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="technique-1-a-persistent-terminal-pool" tabindex="-1">Technique 1 — A persistent terminal pool <a class="anchor" href="#technique-1-a-persistent-terminal-pool" aria-hidden="true">#</a></h2>
 <p>Create <strong>one</strong> xterm terminal per PTY session and keep it alive for the whole app lifetime, independent
 of any view:</p>
@@ -299,7 +299,7 @@ center of <a href="/blog/building-a-terminal-ui-xterm-node-pty/">building a term
 
         </section>
         <section class="sec" aria-labelledby="technique-2-render-only-whats-visible">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="technique-2-render-only-whats-visible" tabindex="-1">Technique 2 — Render only what’s visible <a class="anchor" href="#technique-2-render-only-whats-visible" aria-hidden="true">#</a></h2>
 <p>A pool keeps every session’s <em>buffer</em> current, but you don’t need to <em>paint</em> every terminal every
 frame. Only the terminal(s) actually on screen need to be laid out and rendered; the rest keep
@@ -317,7 +317,7 @@ rendering of the one or few panes you’re looking at, not all thirty.</p>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -326,7 +326,7 @@ rendering of the one or few panes you’re looking at, not all thirty.</p>
 
         </section>
         <section class="sec" aria-labelledby="technique-3-bound-your-scrollback">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="technique-3-bound-your-scrollback" tabindex="-1">Technique 3 — Bound your scrollback <a class="anchor" href="#technique-3-bound-your-scrollback" aria-hidden="true">#</a></h2>
 <p>xterm holds scrollback in memory, per terminal. A 10,000-line scrollback is comfortable for one
 terminal and adds up fast across many. So:</p>
@@ -339,7 +339,7 @@ terminal and adds up fast across many. So:</p>
 
         </section>
         <section class="sec" aria-labelledby="technique-4-stream-efficiently-from-the-pty">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="technique-4-stream-efficiently-from-the-pty" tabindex="-1">Technique 4 — Stream efficiently from the PTY <a class="anchor" href="#technique-4-stream-efficiently-from-the-pty" aria-hidden="true">#</a></h2>
 <p>The bytes have to cross from the main process (where node-pty lives) to the renderer (where xterm
 lives) over IPC. A few habits keep that path cheap:</p>
@@ -358,7 +358,7 @@ streams to the UI.</p>
 
         </section>
         <section class="sec" aria-labelledby="technique-5-reach-for-an-accelerated-renderer-when-needed">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="technique-5-reach-for-an-accelerated-renderer-when-needed" tabindex="-1">Technique 5 — Reach for an accelerated renderer when needed <a class="anchor" href="#technique-5-reach-for-an-accelerated-renderer-when-needed" aria-hidden="true">#</a></h2>
 <p>xterm’s default DOM renderer is fine for a handful of terminals. When you’re rendering many
 high-throughput streams, an accelerated rendering addon (canvas/WebGL) moves the drawing off the DOM
@@ -368,7 +368,7 @@ complexity.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-shape-of-a-fast-many-terminal-ui">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="the-shape-of-a-fast-many-terminal-ui" tabindex="-1">The shape of a fast many-terminal UI <a class="anchor" href="#the-shape-of-a-fast-many-terminal-ui" aria-hidden="true">#</a></h2>
 <p>Put it together and the system looks like this:</p>
 <ol>
@@ -385,7 +385,7 @@ office floor, follows the same keep-the-hot-loop-tight philosophy in
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>How many terminals can this handle?</strong> Enough that your bottleneck becomes the agents and your RAM,
 not the rendering. Because only visible terminals paint and buffers are cheap, the count you can keep
@@ -400,7 +400,7 @@ to run many real terminals without melting your CPU; it’s free and open source
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>How do you render many xterm.js terminals without high CPU?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Keep one persistent terminal per session and only render the visible one(s); re-parent the terminal&#39;s element instead of recreating it, tune scrollback, and use an accelerated renderer when throughput is high. The buffers keep filling in the background while you paint just what&#39;s on screen.</p></details>
           <details><summary>Why is recreating an xterm terminal on tab switch slow and buggy?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>node-pty keeps no scrollback, so a freshly created terminal is blank until the program repaints — and recreating instances thrashes the CPU. A persistent pool avoids both: the terminal lives for the session and its DOM element is moved in and out of views.</p></details>
@@ -484,7 +484,7 @@ to run many real terminals without melting your CPU; it’s free and open source
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -547,7 +547,7 @@ to run many real terminals without melting your CPU; it’s free and open source
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

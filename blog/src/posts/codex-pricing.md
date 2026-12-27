@@ -40,9 +40,9 @@ Codex costs whatever your ChatGPT plan costs, because OpenAI does not sell it se
 | Pro 500 | $500 a month | Highest included usage, plus Astra Ultrafast |
 | Business, Standard seat | $20 per user a month billed annually, $25 monthly | Desktop and mobile apps, larger cloud machines, admin controls |
 | Business, Premium seat | $100 per user a month billed annually, $125 monthly | More usage than a Standard seat, no five hour limit |
-| API key | API token rates | CLI, SDK and IDE extension only, no cloud features |
+| API key | API token rates | Local work in the desktop app, CLI, SDK and IDE extension; no cloud features |
 
-Sources: OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), the [ChatGPT pricing page](https://chatgpt.com/pricing), the [business pricing page](https://openai.com/business/pricing/) and the [Pro tiers article](https://help.openai.com/en/articles/9793128). Business needs two or more users. Pro is billed monthly only, according to the Pro article.
+Sources: OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), the [ChatGPT pricing page](https://chatgpt.com/pricing), the [business pricing page](https://openai.com/business/pricing/) and the [Pro tiers article](https://help.openai.com/en/articles/9793128). A new Business workspace can start with [one paid seat](https://help.openai.com/en/articles/8792828). Pro is billed monthly only, according to the Pro article.
 
 ## Which ChatGPT plans include Codex?
 
@@ -100,7 +100,7 @@ With an API key you pay per token and skip the subscription. OpenAI's [API prici
 | `gpt-6.1-sol` | $2.00 | $0.10 | $10.00 |
 | `gpt-6-luna` | $0.10 | $0.01 | $0.50 |
 
-The API also bills cache writes ($12.50, $2.50 and $0.125 in the same order); Codex credits have no separate cache write charge. Long context requests cost more: `gpt-6.1-sol` rises to $4.00 input and $15.00 output. An API key runs Codex in the CLI, the SDK and the IDE extension, with no cloud features such as GitHub code review or Slack.
+The API also bills cache writes ($12.50, $2.50 and $0.125 in the same order); Codex credits have no separate cache write charge. Long context requests cost more: `gpt-6.1-sol` rises to $4.00 input and $15.00 output. An API key runs local Codex work in the desktop app, the CLI, the SDK and the IDE extension, with no cloud features such as GitHub code review or Slack.
 
 The Codex pricing page says API token prices are separate from subscription usage and should not be used to estimate included tasks.
 

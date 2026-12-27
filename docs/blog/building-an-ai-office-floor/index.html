@@ -264,7 +264,7 @@ the techniques tour. (For <em>why</em> a visualization matters and the Pixi.js p
 is exactly the point — these are solved problems.</p>
 
         <section class="sec" aria-labelledby="the-floor-is-a-tiled-map">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-floor-is-a-tiled-map" tabindex="-1">The floor is a Tiled map <a class="anchor" href="#the-floor-is-a-tiled-map" aria-hidden="true">#</a></h2>
 <p>The office isn’t drawn in code; it’s authored in <strong>Tiled</strong>, the standard 2D map editor, and exported as
 a <code>.tmj</code> (JSON) file. The renderer reads its layers:</p>
@@ -281,7 +281,7 @@ chair instead of treating it as a wall.</p>
 
         </section>
         <section class="sec" aria-labelledby="movement-is-grid-pathfinding">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="movement-is-grid-pathfinding" tabindex="-1">Movement is grid pathfinding <a class="anchor" href="#movement-is-grid-pathfinding" aria-hidden="true">#</a></h2>
 <p>Avatars walk from their desk to a station and back. The pathfinder is a <strong>breadth-first search</strong> on the
 map’s walkability grid — four-directional, no diagonals:</p>
@@ -308,7 +308,7 @@ size.</p>
 
         </section>
         <section class="sec" aria-labelledby="avatars-one-sheet-many-people">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="avatars-one-sheet-many-people" tabindex="-1">Avatars: one sheet, many people <a class="anchor" href="#avatars-one-sheet-many-people" aria-hidden="true">#</a></h2>
 <p>Drawing fifteen unique characters by hand would be a slog. Instead, avatars start from a shared
 <strong>character walk sheet</strong> and are made distinct by <em>recoloring</em>:</p>
@@ -333,7 +333,7 @@ accident.)</li>
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -342,7 +342,7 @@ accident.)</li>
 
         </section>
         <section class="sec" aria-labelledby="seats-a-reservation-pool">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="seats-a-reservation-pool" tabindex="-1">Seats: a reservation pool <a class="anchor" href="#seats-a-reservation-pool" aria-hidden="true">#</a></h2>
 <p>When an agent joins, it needs a desk. A tiny <strong>seat pool</strong> holds the ordered list of spawn points from
 the map and hands out the first free one, releasing it when the agent leaves:</p>
@@ -356,7 +356,7 @@ stacking onto one chair. Thirty-three lines of bookkeeping that make dynamic age
 
         </section>
         <section class="sec" aria-labelledby="envelopes-messages-you-can-see-fly">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="envelopes-messages-you-can-see-fly" tabindex="-1">Envelopes: messages you can see fly <a class="anchor" href="#envelopes-messages-you-can-see-fly" aria-hidden="true">#</a></h2>
 <p>When the hive routes a message between agents, the floor spawns a little pixel <strong>envelope</strong> that arcs
 from the sender’s desk to the recipient’s. The animation is a quadratic arc — lerp the endpoints, lift
@@ -370,7 +370,7 @@ moved — you see <em>who asked whom, and what kind of ask it was</em>, at a gla
 
         </section>
         <section class="sec" aria-labelledby="keeping-it-lightweight">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="keeping-it-lightweight" tabindex="-1">Keeping it lightweight <a class="anchor" href="#keeping-it-lightweight" aria-hidden="true">#</a></h2>
 <p>The whole point is that this is <em>game tech in a dev tool</em>, not a game. So the implementation stays
 lean: pixel-art settings (no antialias, nearest-neighbor scaling, integer positions), a single shared
@@ -380,7 +380,7 @@ performance mindset as <a href="/blog/rendering-many-live-terminals-performance/
 
         </section>
         <section class="sec" aria-labelledby="why-borrow-from-games-at-all">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="why-borrow-from-games-at-all" tabindex="-1">Why borrow from games at all <a class="anchor" href="#why-borrow-from-games-at-all" aria-hidden="true">#</a></h2>
 <p>Developer tools usually present work as text. A spatial, animated floor borrows what games are great at
 — making <em>state</em> immediately readable through position and motion — and applies it to “what is my team
@@ -390,7 +390,7 @@ input: that’s a status dashboard you read with your eyes instead of your patie
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Is the office floor just eye candy?</strong> No — it’s observability. Every position and motion maps to a
 real event (a tool call, a routed message), so the floor is a live, glanceable read of the hive’s
@@ -405,7 +405,7 @@ techniques — the hard part is wiring them to <em>real</em> agent events, not t
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What game-dev techniques does an AI office floor use?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Tiled tile maps for the level, a grid pathfinder for movement, sprite-sheet slicing and recoloring for distinct avatars, a seat-reservation pool for desk assignment, and tween-based animation for flying message envelopes — all rendered with a 2D engine like Pixi.js.</p></details>
           <details><summary>Do you need a game engine to build an office floor?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No — a 2D renderer like Pixi.js plus a few classic techniques is enough. The map comes from the Tiled editor, pathfinding is a small BFS, and avatars are sprite sheets. It&#39;s game tech, but lightweight enough to live inside a developer tool.</p></details>
@@ -489,7 +489,7 @@ techniques — the hard part is wiring them to <em>real</em> agent events, not t
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -552,7 +552,7 @@ techniques — the hard part is wiring them to <em>real</em> agent events, not t
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

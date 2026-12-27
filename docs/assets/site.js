@@ -118,7 +118,7 @@
   $('#sendClose').addEventListener('click', function () { sheet.classList.remove('on'); });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
   $('#copyLink').addEventListener('click', function () {
-    var b = this; var done = function () { b.textContent = 'Copied. Paste it on your computer.'; setTimeout(function () { b.textContent = 'Copy the link'; }, 2400); };
+    var b = this; var done = function () { b.textContent = 'Copied. Paste it on your computer.'; setTimeout(function () { b.textContent = 'Copy the download link'; }, 2400); };
     if (navigator.clipboard) navigator.clipboard.writeText('https://harnessmd.com/download').then(done, done); else done();
   });
 

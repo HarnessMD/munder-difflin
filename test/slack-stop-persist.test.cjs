@@ -52,7 +52,17 @@ test('slack:stop persists slackEnabled:false, so boot does not re-arm', () => {
 });
 
 test('slack:stop still actually stops the running server', () => {
-  assert.ok(/stopSlackServer\(\)/.test(slackStopHandler()), 'slack:stop no longer stops the server');
+  // Slack has three ways in (webhook, poll, socket), stopped together.
+  assert.ok(/stopSlackIngestion\(\)/.test(slackStopHandler()), 'slack:stop no longer stops Slack');
+  const bodyOf = (name) => {
+    const at = src.indexOf(`function ${name}(): void {`);
+    assert.notStrictEqual(at, -1, `no ${name} in src/main/index.ts`);
+    return src.slice(at, src.indexOf('\n}', at));
+  };
+  assert.ok(/stopSlackWays\(\)/.test(bodyOf('stopSlackIngestion')), 'the ways in are no longer stopped');
+  for (const stop of [/slackPoller\?\.stop\(\)/, /slackSocket\?\.stop\(\)/, /stopSlackServer\(\)/]) {
+    assert.ok(stop.test(bodyOf('stopSlackWays')), `${stop} is gone: one way in keeps running`);
+  }
 });
 
 test('the lifecycle teardowns do not clear the flag', () => {

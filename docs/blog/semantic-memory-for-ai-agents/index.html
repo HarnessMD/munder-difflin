@@ -259,7 +259,7 @@ memory solves the second. This post explains what it is, why markdown-first is t
 and how a shared memory layer changes how a team of agents behaves.</p>
 
         <section class="sec" aria-labelledby="keyword-recall-isnt-enough">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="keyword-recall-isnt-enough" tabindex="-1">Keyword recall isn’t enough <a class="anchor" href="#keyword-recall-isnt-enough" aria-hidden="true">#</a></h2>
 <p>The first instinct is to store notes and grep them. It works until it doesn’t. An agent that learned</p>
 <blockquote>
@@ -272,7 +272,7 @@ re-discovers something it already knew.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-semantic-recall-actually-does">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-semantic-recall-actually-does" tabindex="-1">What semantic recall actually does <a class="anchor" href="#what-semantic-recall-actually-does" aria-hidden="true">#</a></h2>
 <p>Semantic memory closes that gap with <strong>embeddings</strong>. The idea, in three steps:</p>
 <ol>
@@ -291,7 +291,7 @@ note collection grows into the hundreds. You inject the few notes that matter, n
 
         </section>
         <section class="sec" aria-labelledby="why-markdown-first-beats-a-heavyweight-db">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="why-markdown-first-beats-a-heavyweight-db" tabindex="-1">Why markdown-first beats a heavyweight DB <a class="anchor" href="#why-markdown-first-beats-a-heavyweight-db" aria-hidden="true">#</a></h2>
 <p>There’s a strong temptation to reach for a dedicated vector database or a full agent-memory framework.
 For a handful of agents, that’s the wrong trade. The more robust foundation is <strong>markdown-first</strong>:
@@ -322,7 +322,7 @@ version, <a href="/blog/give-claude-code-long-term-memory/">how to give Claude C
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -331,7 +331,7 @@ version, <a href="/blog/give-claude-code-long-term-memory/">how to give Claude C
 
         </section>
         <section class="sec" aria-labelledby="the-shape-of-a-shared-memory-layer">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-shape-of-a-shared-memory-layer" tabindex="-1">The shape of a shared memory layer <a class="anchor" href="#the-shape-of-a-shared-memory-layer" aria-hidden="true">#</a></h2>
 <p>Here’s how Munder Difflin implements semantic memory for a whole hive, via the <strong>MemPalace</strong> layer.
 It’s worth walking the moving parts because they show what “fast, shared recall” requires in practice.</p>
@@ -367,7 +367,7 @@ markdown-first principle paying off: the floor never falls out from under the te
 
         </section>
         <section class="sec" aria-labelledby="how-fast-is-fast">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-fast-is-fast" tabindex="-1">How fast is “fast”? <a class="anchor" href="#how-fast-is-fast" aria-hidden="true">#</a></h2>
 <p>The “milliseconds” promise is about the <em>experience</em>, and it’s worth being precise. Recall feels
 instant because the expensive work — turning notes into vectors — happens ahead of time, during
@@ -381,7 +381,7 @@ there when you need it. The point is that <em>local</em> and <em>fast</em> aren�
 
         </section>
         <section class="sec" aria-labelledby="what-shared-memory-changes-day-to-day">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-shared-memory-changes-day-to-day" tabindex="-1">What shared memory changes day to day <a class="anchor" href="#what-shared-memory-changes-day-to-day" aria-hidden="true">#</a></h2>
 <p>The abstract benefit is “agents remember.” The concrete one shows up in your habits:</p>
 <ul>
@@ -397,7 +397,7 @@ and who knows what.</p>
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Does semantic memory replace the markdown notes?</strong> No — it sits on top of them. The markdown is the
 source of truth; the index is a recall accelerator built from it. That ordering is the whole point.</p>
@@ -413,7 +413,7 @@ sticks; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What is semantic memory for an AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s a layer that lets an agent recall past knowledge by meaning rather than exact keywords. Notes are embedded into vectors; at recall time the agent&#39;s query is embedded too and the closest notes are returned — so &#39;how do we build the web bundle?&#39; finds a note about electron-vite even if it never used those words.</p></details>
           <details><summary>Why markdown-first instead of a vector database?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Markdown notes are human-readable, diffable in git, and degrade gracefully — if the index breaks, the files still work. A heavyweight vector DB wants to own the agent runtime and adds operational weight you don&#39;t need for a handful of agents. The index sits on top of the markdown, not in place of it.</p></details>
@@ -497,7 +497,7 @@ sticks; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -560,7 +560,7 @@ sticks; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

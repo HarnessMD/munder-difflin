@@ -252,14 +252,14 @@
 <p>Everything below was checked on 29 Sep 2026 against the official <a href="https://code.claude.com/docs/en/hooks">hooks reference</a> and Claude Code 2.1.284.</p>
 
         <section class="sec" aria-labelledby="what-are-claude-code-hooks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-are-claude-code-hooks" tabindex="-1">What are Claude Code hooks? <a class="anchor" href="#what-are-claude-code-hooks" aria-hidden="true">#</a></h2>
 <p>A hook is a rule that says “when this event fires, run this handler”. Most handlers are shell commands (<code>type: &quot;command&quot;</code>), but the reference now lists five types: <code>command</code>, <code>http</code>, <code>mcp_tool</code>, <code>prompt</code> and <code>agent</code>. As the <a href="https://code.claude.com/docs/en/hooks-guide">hooks guide</a> says, hooks give you deterministic control: a guard runs every time, not when the model remembers.</p>
 <p>That is also the answer to “hooks vs skills”. A skill is instructions Claude may choose to load. A hook runs whether Claude likes it or not. Our <a href="/blog/claude-code-skills/">Claude Code skills guide</a> covers writing one.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-hook-events-does-claude-code-have">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-hook-events-does-claude-code-have" tabindex="-1">Which hook events does Claude Code have? <a class="anchor" href="#which-hook-events-does-claude-code-have" aria-hidden="true">#</a></h2>
 <p>Claude Code 2.1.284 documents 33 hook events. These are the ones most people reach for:</p>
 <div class="table-scroll">
@@ -348,7 +348,7 @@
 
         </section>
         <section class="sec" aria-labelledby="where-do-claude-code-hooks-go">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="where-do-claude-code-hooks-go" tabindex="-1">Where do Claude Code hooks go? <a class="anchor" href="#where-do-claude-code-hooks-go" aria-hidden="true">#</a></h2>
 <p>Hooks live under a <code>hooks</code> key in a settings file. <code>~/.claude/settings.json</code> applies to all your projects, <code>.claude/settings.json</code> to one project and can be committed, and <code>.claude/settings.local.json</code> to one project on your machine only. Plugins (<code>hooks/hooks.json</code>), skills and subagents can carry hooks too, and entries from every level merge rather than replace each other.</p>
 <p>The shape has three levels: event, matcher group, handler. This is the project file we tested for this post:</p>
@@ -384,7 +384,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-the-hook-matcher-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-does-the-hook-matcher-work" tabindex="-1">How does the hook matcher work? <a class="anchor" href="#how-does-the-hook-matcher-work" aria-hidden="true">#</a></h2>
 <p>The matcher is a filter on one field of the event, which is the tool name for tool events. <code>&quot;*&quot;</code>, <code>&quot;&quot;</code> or no matcher means everything. Letters, digits, <code>_</code>, <code>-</code>, spaces, <code>,</code> and <code>|</code> mean exact names, so <code>Edit|Write</code> matches exactly those two tools. Any other character turns it into an unanchored JavaScript regex: <code>mcp__github__.*</code> matches every tool from a <code>github</code> MCP server, and <code>Edit.*</code> also catches <code>NotebookEdit</code>. Matchers are case sensitive, and events without matcher support, such as <code>Stop</code>, silently ignore one.</p>
 <p>Tool event handlers can narrow further with an <code>if</code> field, such as <code>&quot;Bash(git *)&quot;</code>.</p>
@@ -397,7 +397,7 @@
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -406,14 +406,14 @@
 
         </section>
         <section class="sec" aria-labelledby="what-do-hook-exit-codes-mean">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-do-hook-exit-codes-mean" tabindex="-1">What do hook exit codes mean? <a class="anchor" href="#what-do-hook-exit-codes-mean" aria-hidden="true">#</a></h2>
 <p>Exit 0 is success: Claude Code reads stdout as JSON if it starts with <code>{</code> and ends with <code>}</code>. Exit 2 is a blocking error on events that can block, and your stderr becomes the reason. Any other code, including 1, is a non-blocking error unless stdout holds valid JSON: the transcript shows a hook error notice and the action goes ahead anyway. A policy hook that exits 1 is a sticky note on the fridge. Everyone sees it, nothing changes.</p>
 <p>JSON gives finer control. <code>continue: false</code> with a <code>stopReason</code> stops Claude entirely. <code>PreToolUse</code> answers inside <code>hookSpecificOutput</code> with <code>permissionDecision</code> set to <code>allow</code>, <code>deny</code>, <code>ask</code> or <code>defer</code>. <code>PostToolUse</code> and <code>Stop</code> use a top level <code>decision: &quot;block&quot;</code> plus <code>reason</code>. The old top level <code>decision</code> on <code>PreToolUse</code> is deprecated.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-pretooluse-hook-look-like">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-does-a-pretooluse-hook-look-like" tabindex="-1">What does a PreToolUse hook look like? <a class="anchor" href="#what-does-a-pretooluse-hook-look-like" aria-hidden="true">#</a></h2>
 <p>A <code>PreToolUse</code> hook sees the tool name and its full input before anything runs, which makes it the place for guards. This one refuses edits to <code>.env</code> files:</p>
 <pre class="language-bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
@@ -429,13 +429,13 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-a-posttooluse-hook-for">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-is-a-posttooluse-hook-for" tabindex="-1">What is a PostToolUse hook for? <a class="anchor" href="#what-is-a-posttooluse-hook-for" aria-hidden="true">#</a></h2>
 <p><code>PostToolUse</code> fires after a tool call succeeds, with <code>tool_input</code> and <code>tool_response</code> in the payload. It cannot undo anything, so use it for formatting, linting and logging; exit 2 or <code>decision: &quot;block&quot;</code> shows Claude your message next to the result. <code>updatedToolOutput</code> can replace what Claude sees, though the tool has already run. Failed calls go to <code>PostToolUseFailure</code> instead.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-does-the-claude-code-stop-hook-work">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-does-the-claude-code-stop-hook-work" tabindex="-1">How does the Claude Code Stop hook work? <a class="anchor" href="#how-does-the-claude-code-stop-hook-work" aria-hidden="true">#</a></h2>
 <p>The Stop hook runs when Claude finishes responding, and returning <code>{&quot;decision&quot;: &quot;block&quot;, &quot;reason&quot;: &quot;...&quot;}</code> makes Claude keep working with your reason as its next instruction. It does not fire when you interrupt, and API errors fire <code>StopFailure</code> instead. The input carries <code>stop_hook_active</code>, <code>last_assistant_message</code>, <code>background_tasks</code> and <code>session_crons</code>.</p>
 <p>This hook keeps Claude going while the test suite fails, but only once per stop:</p>
@@ -456,11 +456,11 @@
   <span class="token property">"decision"</span><span class="token operator">:</span> <span class="token string">"block"</span><span class="token punctuation">,</span>
   <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"Tests fail. Fix them before you finish.\nFAIL add(): expected 3, got 2"</span>
 <span class="token punctuation">}</span></code></pre>
-<p>With <code>stop_hook_active</code> set to <code>true</code> it printed nothing and exited 0, so Claude may stop. Without that check you get the loop everyone hits once. Since 2.1.143 Claude Code ends the turn after eight consecutive continuations; <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> raises it. If you want Claude to continue without a hook error label, return <code>hookSpecificOutput.additionalContext</code> instead of <code>block</code>. The built in <code>/goal</code> command is a shortcut for a prompt based Stop hook.</p>
+<p>With <code>stop_hook_active</code> set to <code>true</code> it printed nothing and exited 0, so Claude may stop. Without that check you get the loop everyone hits once. Since 2.1.143 Claude Code ends the turn after eight consecutive continuations; <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> raises it. If you want Claude to continue without a hook error label, return <code>hookSpecificOutput.additionalContext</code> instead of <code>block</code>. The built in <code>/goal</code> command is a shortcut for a prompt based Stop hook. For a Stop hook that runs <code>scripts/check.sh</code> in long sessions, see <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-is-my-claude-code-hook-not-working">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/stanley.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Stanley</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="why-is-my-claude-code-hook-not-working" tabindex="-1">Why is my Claude Code hook not working? <a class="anchor" href="#why-is-my-claude-code-hook-not-working" aria-hidden="true">#</a></h2>
 <p>Start with <code>/hooks</code>, which lists every loaded hook with its source file. After that, the usual causes are:</p>
 <ul>
@@ -476,7 +476,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-does-munder-difflin-use-claude-code-hooks">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/phyllis.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Phyllis</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="how-does-munder-difflin-use-claude-code-hooks" tabindex="-1">How does Munder Difflin use Claude Code hooks? <a class="anchor" href="#how-does-munder-difflin-use-claude-code-hooks" aria-hidden="true">#</a></h2>
 <p>Munder Difflin launches each Claude Code agent with <code>--settings</code> pointing at a per agent <code>settings.json</code> in its own hive folder, so your repository never gets a hooks diff. Checked against tag v0.5.3 of the app repo:</p>
 <ul>
@@ -489,7 +489,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/ryan.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Ryan</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>11</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are Claude Code hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Hooks are handlers that Claude Code runs automatically at fixed points in a session, such as before a tool call, after it, or when Claude finishes a reply. A handler is usually a shell command that reads a JSON payload on stdin. Its exit code or JSON output can block, allow or redirect what Claude does next.</p></details>
           <details><summary>Where do I put Claude Code hooks?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Under a top level hooks key in a settings file: ~/.claude/settings.json for all your projects, .claude/settings.json for one project that you commit, or .claude/settings.local.json for one project that stays on your machine. Plugins, skills and subagents can also carry hooks. Type /hooks in a session to see what is loaded and where it came from.</p></details>
@@ -575,7 +575,7 @@
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -638,7 +638,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

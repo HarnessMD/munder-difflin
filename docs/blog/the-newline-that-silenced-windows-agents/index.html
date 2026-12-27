@@ -256,7 +256,7 @@ long time, the core of the product —
 for those users, and neither they nor we could tell. This is the autopsy.</p>
 
         <section class="sec" aria-labelledby="the-setup">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-setup" tabindex="-1">The setup <a class="anchor" href="#the-setup" aria-hidden="true">#</a></h2>
 <p>When Munder Difflin spawns an agent, it passes the <strong>hive protocol</strong> as a command-line argument
 to the engine CLI: a multi-line block that names the agent, points at its <code>inbox/</code> and
@@ -267,7 +267,7 @@ happily.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-three-layer-trap">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-three-layer-trap" tabindex="-1">The three-layer trap <a class="anchor" href="#the-three-layer-trap" aria-hidden="true">#</a></h2>
 <p><strong>Layer one: npm shims.</strong> On Windows, <code>npm install -g</code> doesn’t put a real executable on your
 PATH. It writes a <code>.cmd</code> batch shim that locates node and runs the actual JS entry point.</p>
@@ -289,7 +289,7 @@ arrives at the agent. Deterministically. On every Windows machine. With zero err
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -298,7 +298,7 @@ arrives at the agent. Deterministically. On every Windows machine. With zero err
 
         </section>
         <section class="sec" aria-labelledby="why-it-was-invisible">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="why-it-was-invisible" tabindex="-1">Why it was invisible <a class="anchor" href="#why-it-was-invisible" aria-hidden="true">#</a></h2>
 <p>Here’s what made this bug expensive: <strong>every observable signal said healthy.</strong></p>
 <p>The process spawned — exit code irrelevant, it’s a long-running CLI. The agent’s terminal
@@ -314,7 +314,7 @@ documented. The documentation is just from 1987.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-fix-refuse-the-middleman">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-fix-refuse-the-middleman" tabindex="-1">The fix: refuse the middleman <a class="anchor" href="#the-fix-refuse-the-middleman" aria-hidden="true">#</a></h2>
 <p>The fix is conceptually simple: <strong>never let a prompt-carrying spawn touch cmd.exe.</strong> The spawner
 now opens the <code>.cmd</code> shim, decodes what it actually points at — npm shims are formulaic — and
@@ -330,7 +330,7 @@ announce itself.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-takeaways-we-actually-wrote-down">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="the-takeaways-we-actually-wrote-down" tabindex="-1">The takeaways we actually wrote down <a class="anchor" href="#the-takeaways-we-actually-wrote-down" aria-hidden="true">#</a></h2>
 <ul>
 <li><strong>A fallback that doesn’t log is a bug with a delay timer.</strong> The first fix’s silent fallback
@@ -349,7 +349,7 @@ the target is a <code>.cmd</code>. We’ll wait. It’s probably ten minutes and
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Why did agent messaging fail only on Windows?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On macOS and Linux, the multi-line hive protocol passes to the engine binary as one argv entry, newlines intact. On Windows, npm installs CLIs as .cmd shims, which can&#39;t go directly to CreateProcess — so the spawn ran through cmd.exe, and cmd.exe cuts an argument at its first newline. The agent got line one of its job description and nothing else.</p></details>
           <details><summary>Why didn&#39;t anything error?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because nothing failed by any definition the code knew. The process spawned, the engine started, the agent answered prompts. The only casualty was the text after the first newline — which happened to contain everything about inboxes, outboxes, and memory. Truncation isn&#39;t an error; it&#39;s just less.</p></details>
@@ -433,7 +433,7 @@ the target is a <code>.cmd</code>. We’ll wait. It’s probably ten minutes and
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -496,7 +496,7 @@ the target is a <code>.cmd</code>. We’ll wait. It’s probably ten minutes and
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

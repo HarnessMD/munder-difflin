@@ -241,7 +241,7 @@
 <p>Google launched its API on 11 Nov 2026; OpenAI’s went generally available on 22 Oct, per its <a href="https://developers.openai.com/api/docs/changelog">changelog</a>. Both answer fixed questions with numbers instead of text. More in our <a href="/blog/topics/comparisons/">Comparisons hub</a> and <a href="/blog/openai-decisions-api/">OpenAI Decisions API explainer</a>. To run several agents rather than score inputs, see <a href="/blog/herdr-alternatives/">Herdr alternatives</a>.</p>
 
         <section class="sec" aria-labelledby="gemini-decisions-api-vs-openai-decisions-api-at-a-glance-checked-12-nov-2026">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="gemini-decisions-api-vs-openai-decisions-api-at-a-glance-checked-12-nov-2026" tabindex="-1">Gemini Decisions API vs OpenAI Decisions API at a glance (checked 12 Nov 2026) <a class="anchor" href="#gemini-decisions-api-vs-openai-decisions-api-at-a-glance-checked-12-nov-2026" aria-hidden="true">#</a></h2>
 <p>Both return probabilities for questions you write and bill only input tokens; they differ on inputs, caps and status.</p>
 <div class="table-scroll">
@@ -305,7 +305,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-gemini-decisions-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-the-gemini-decisions-api" tabindex="-1">What is the Gemini Decisions API? <a class="anchor" href="#what-is-the-gemini-decisions-api" aria-hidden="true">#</a></h2>
 <p>It is a Gemini API endpoint that scores answers you supply instead of writing text. Google’s <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/">launch post</a> calls it “a new endpoint for fast, closed-set decisions powered by our new Gemini Decision 1 model (gemini-decision-1)”. The <a href="https://aistudio.google.com/docs/decisions-api">docs</a> add that it “generates zero text tokens, so output token usage is always 0.”</p>
 <p>You send one shared input of text, images, audio, video or PDF, plus 1 to 1,000 questions. Each question is one of three types. A yes or no question returns a probability from 0.01 to 0.99. A <code>choice</code> question picks from 2 to 255 options. A <code>score</code> question rates the input against ordered rubric levels. Every answer carries a confidence value. The yes or no type really is spelled <code>noul</code> in Google’s docs and code samples.</p>
@@ -322,7 +322,7 @@
     <p class="uc-p" id="ucP">Sign in with the plans you already have. Twelve engines work side by side in one office, so each agent can run on the model that suits its job.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -331,7 +331,7 @@
 
         </section>
         <section class="sec" aria-labelledby="what-is-the-openai-decisions-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-is-the-openai-decisions-api" tabindex="-1">What is the OpenAI Decisions API? <a class="anchor" href="#what-is-the-openai-decisions-api" aria-hidden="true">#</a></h2>
 <p>It is OpenAI’s <code>POST /v1/decisions</code> endpoint, generally available since 22 Oct 2026 with one model, <code>gpt-6-luna</code>. The <a href="https://developers.openai.com/api/docs/guides/decisions">Decisions guide</a> says it “evaluates text, images, and JSON and returns typed answers about 10x faster than the Responses API”. That speed figure is OpenAI’s own.</p>
 <p>Since the public beta, the guide has added prompt caching, JSON input, images inside questions, hosted image URLs and conversation history with tool calls. It allows “up to 400 questions per request, up from 200 during the public beta.” It still takes no audio: “Files, audio, and item references aren’t supported.”</p>
@@ -340,7 +340,7 @@
 
         </section>
         <section class="sec" aria-labelledby="how-much-do-they-cost">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-much-do-they-cost" tabindex="-1">How much do they cost? <a class="anchor" href="#how-much-do-they-cost" aria-hidden="true">#</a></h2>
 <p>They list the same price: $0.10 per 1M input tokens on 12 Nov 2026, and nothing for output. The difference is in what you pay for repeated input.</p>
 <p>On 12 Nov 2026 Google’s <a href="https://aistudio.google.com/docs/pricing">pricing page</a> listed Gemini Decision 1 as free of charge on the free tier and $0.10 per 1M input tokens on the paid tier. Each request “bills shared input tokens once, regardless of question count.”</p>
@@ -350,7 +350,7 @@
 
         </section>
         <section class="sec" aria-labelledby="which-should-you-pick">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="which-should-you-pick" tabindex="-1">Which should you pick? <a class="anchor" href="#which-should-you-pick" aria-hidden="true">#</a></h2>
 <p>Pick by input type, question count and status.</p>
 <p><strong>Pick the Gemini Decisions API if:</strong></p>
@@ -369,7 +369,7 @@
 
         </section>
         <section class="sec" aria-labelledby="can-a-team-of-agents-use-a-decisions-api">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="can-a-team-of-agents-use-a-decisions-api" tabindex="-1">Can a team of agents use a decisions API? <a class="anchor" href="#can-a-team-of-agents-use-a-decisions-api" aria-hidden="true">#</a></h2>
 <p>Yes, as a fast step between agents, not as an agent. Google’s docs list “Decide which tools an agent needs, or whether to compact, escalate, or stop” as a use. OpenAI’s guide puts the split plainly: “Decisions returns typed answers; your application runs any actions those answers select.”</p>
 <p>Our view: use it to route a task to the right agent or <a href="/blog/do-more-with-less-model-routing/">the right model</a>, or to flag work for a person, and leave the writing to a model that writes.</p>
@@ -378,7 +378,7 @@
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>What is the difference between the Gemini Decisions API and the OpenAI Decisions API?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Mostly inputs, caps and status. Google&#39;s docs say the Gemini Decisions API reads text, images, audio, video and PDFs, takes up to 1,000 questions a request and is available on the Gemini Developer API (v1beta). OpenAI&#39;s guide says its Decisions API reads text, images and JSON, takes up to 400 questions and is generally available. Checked 12 Nov 2026.</p></details>
           <details><summary>How much does the Gemini Decisions API cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On 12 Nov 2026 Google&#39;s pricing page listed Gemini Decision 1 at $0.10 per 1M input tokens on the paid tier and free of charge on the free tier. Output is listed as not applicable, because the model generates 0 output tokens. Context caching is not available for it.</p></details>
@@ -395,6 +395,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Comparisons</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/openai-skydive-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-12-17">17 Dec 2026</time></p>
+    <h3><a href="/blog/openai-skydive-alternatives/">OpenAI Skydive Alternatives: 7 Picks for Mac, Windows and Linux</a></h3>
+    <p>Seven OpenAI Skydive alternatives compared on 17 Dec 2026: licence, platforms, models, offline use and safety, from Opensky and Freefall to Claude.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/aws-quick-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-30">30 Nov 2026</time></p>
@@ -408,14 +416,6 @@
     <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-28">28 Nov 2026</time></p>
     <h3><a href="/blog/opusclip-alternatives/">OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source</a></h3>
     <p>OpusClip&#39;s free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/firecrawl-alternatives/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-comparisons">Comparisons</span><time datetime="2026-11-25">25 Nov 2026</time></p>
-    <h3><a href="/blog/firecrawl-alternatives/">Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)</a></h3>
-    <p>Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026.</p>
   </div>
 </div>
 
@@ -464,7 +464,7 @@
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -527,7 +527,7 @@
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

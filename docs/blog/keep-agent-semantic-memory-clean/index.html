@@ -258,7 +258,7 @@ made the memory layer useful again. The lesson generalizes to any agent that min
 vector store.</p>
 
         <section class="sec" aria-labelledby="the-symptom-a-wake-up-digest-full-of-config">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-symptom-a-wake-up-digest-full-of-config" tabindex="-1">The symptom: a wake-up digest full of config <a class="anchor" href="#the-symptom-a-wake-up-digest-full-of-config" aria-hidden="true">#</a></h2>
 <p>Each agent in the hive keeps a markdown memory and writes durable facts to it as it works. A background
 loop mines every agent’s folder into a shared semantic store every few minutes, so the whole team can
@@ -279,7 +279,7 @@ being spent on JSON it would never need to recall.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-cause-the-index-ate-the-whole-directory">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-cause-the-index-ate-the-whole-directory" tabindex="-1">The cause: the index ate the whole directory <a class="anchor" href="#the-cause-the-index-ate-the-whole-directory" aria-hidden="true">#</a></h2>
 <p>The miner does what most file-based indexers do — it walks the target directory and files every file it
 finds. But an agent’s folder isn’t just <code>memory.md</code>. It also holds:</p>
@@ -304,7 +304,7 @@ mistake: the failure isn’t the model or the embeddings, it’s that we fed the
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -313,7 +313,7 @@ mistake: the failure isn’t the model or the embeddings, it’s that we fed the
 
         </section>
         <section class="sec" aria-labelledby="the-fix-part-one-tell-the-miner-what-not-to-read">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-fix-part-one-tell-the-miner-what-not-to-read" tabindex="-1">The fix, part one: tell the miner what not to read <a class="anchor" href="#the-fix-part-one-tell-the-miner-what-not-to-read" aria-hidden="true">#</a></h2>
 <p>The miner already honored <code>.gitignore</code> — it just had nothing to honor, because the agent folders had no
 <code>.gitignore</code>. So the fix is to write one. In each indexed directory:</p>
@@ -335,7 +335,7 @@ read source code to find out why their config isn’t showing up in recall.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-fix-part-two-prune-whats-already-filed">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="the-fix-part-two-prune-whats-already-filed" tabindex="-1">The fix, part two: prune what’s already filed <a class="anchor" href="#the-fix-part-two-prune-whats-already-filed" aria-hidden="true">#</a></h2>
 <p>Adding a <code>.gitignore</code> stops <em>future</em> noise. It does nothing about the thousands of config drawers
 already sitting in the index, because mining is <strong>additive</strong> — it files new content and updates changed
@@ -361,7 +361,7 @@ won’t.</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-matters-beyond-one-tool">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="why-this-matters-beyond-one-tool" tabindex="-1">Why this matters beyond one tool <a class="anchor" href="#why-this-matters-beyond-one-tool" aria-hidden="true">#</a></h2>
 <p>If you’re building or running any agent with a <a href="/blog/give-claude-code-long-term-memory/">long-term memory layer</a>,
 the takeaway is corpus discipline:</p>
@@ -387,7 +387,7 @@ sticks; it’s free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Why would an agent&#39;s semantic memory return config files instead of real notes?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because the indexer mines a directory, and the directory holds more than your notes. If your agent&#39;s folder also contains a settings file, a cursor file, and an inbox of message JSON, a naive &#39;index everything&#39; pass files all of it. A large config blob produces many embeddings, so it dominates the wake-up digest and crowds out the handful of notes you actually wrote.</p></details>
           <details><summary>How do I stop a miner from indexing config and message files?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Most file-based miners honor .gitignore. Drop a .gitignore in each indexed directory listing the non-memory files (settings, cursor, inbox/, outbox/) and the miner skips them on the next pass. No flag, no fork — you&#39;re using a mechanism the tool already respects.</p></details>
@@ -471,7 +471,7 @@ sticks; it’s free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -534,7 +534,7 @@ sticks; it’s free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

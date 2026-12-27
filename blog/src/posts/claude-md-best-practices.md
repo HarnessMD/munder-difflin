@@ -71,6 +71,8 @@ Write lines you could check. The docs give examples: "Use 2-space indentation" i
 
 A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule.
 
+For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes.
+
 ## How long should `CLAUDE.md` be?
 
 Under 200 lines per file. The docs say longer files "consume more context and reduce adherence". Three tools keep it short:
@@ -95,7 +97,7 @@ To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **
 
 Treat it like code. The best practices page says to check it into git and review it when things go wrong. Run `/init` for a starter file, `/context` to confirm it loaded and `/memory` to list and open your memory files. From v2.1.283, `/doctor prompt-audit` looks for stale instructions, missing files and contradictions, and changes nothing until you say so.
 
-If one rule keeps slipping, the page suggests adding "IMPORTANT" to that line alone. If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
+If one rule keeps slipping, the best practices page once suggested adding "IMPORTANT" to it. Anthropic's December playbook says newer models apply all caps too widely, so write the rule as a plain sentence with its reason ([Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/)). If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
 
 ## `CLAUDE.md` best practices at a glance, checked 26 Oct 2026
 

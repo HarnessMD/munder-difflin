@@ -259,7 +259,7 @@ terminal output, and a live picture of what it’s doing. Those are different ki
 travel on <strong>two separate planes</strong> that meet in one renderer. Here’s the whole shape.</p>
 
         <section class="sec" aria-labelledby="the-load-bearing-decision-two-planes">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-load-bearing-decision-two-planes" tabindex="-1">The load-bearing decision: two planes <a class="anchor" href="#the-load-bearing-decision-two-planes" aria-hidden="true">#</a></h2>
 <pre><code>┌──────────────────── Electron Renderer (React + Pixi) ───────────────────┐
 │   Office floor (Pixi.js)            Terminal view (xterm.js)             │
@@ -284,7 +284,7 @@ travel on <strong>two separate planes</strong> that meet in one renderer. Here�
 
         </section>
         <section class="sec" aria-labelledby="the-terminal-plane-node-pty">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="the-terminal-plane-node-pty" tabindex="-1">The terminal plane (node-pty) <a class="anchor" href="#the-terminal-plane-node-pty" aria-hidden="true">#</a></h2>
 <p>The terminal plane is about <em>fidelity</em>. Each agent runs in a real pseudo-terminal via
 <a href="/blog/node-pty-electron-real-terminals/">node-pty</a>, so its shell behaves byte-for-byte like a normal
@@ -299,7 +299,7 @@ the other plane’s job.</p>
 
         </section>
         <section class="sec" aria-labelledby="the-event-plane-hooks-hive">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="the-event-plane-hooks-hive" tabindex="-1">The event plane (hooks + hive) <a class="anchor" href="#the-event-plane-hooks-hive" aria-hidden="true">#</a></h2>
 <p>The event plane is about <em>structure</em>. It has two sources, both feeding the main process:</p>
 <p><strong>Claude Code hooks.</strong> Each agent is launched with lifecycle hooks wired through a tiny shim that
@@ -322,7 +322,7 @@ drive the office floor: avatars walk to stations on tool events, envelopes fly o
     <p class="uc-p" id="ucP">MCP servers, skills, plugins and tools: over 2,000 in the catalog, with official servers from Slack, Google, GitHub, Notion, Stripe and more. Or connect anything with an API.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -331,7 +331,7 @@ drive the office floor: avatars walk to stations on tool events, envelopes fly o
 
         </section>
         <section class="sec" aria-labelledby="why-both-planes-the-rationale">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="why-both-planes-the-rationale" tabindex="-1">Why both planes (the rationale) <a class="anchor" href="#why-both-planes-the-rationale" aria-hidden="true">#</a></h2>
 <p>The temptation is to pick one. Each alone is insufficient:</p>
 <ul>
@@ -347,7 +347,7 @@ planes, two questions, both answered well.</p>
 
         </section>
         <section class="sec" aria-labelledby="one-renderer-convergence">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="one-renderer-convergence" tabindex="-1">One renderer convergence <a class="anchor" href="#one-renderer-convergence" aria-hidden="true">#</a></h2>
 <p>Both planes terminate in a single Electron renderer running React and Pixi.js:</p>
 <ul>
@@ -365,7 +365,7 @@ Pixi).</p>
 
         </section>
         <section class="sec" aria-labelledby="why-this-architecture-holds-up">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="why-this-architecture-holds-up" tabindex="-1">Why this architecture holds up <a class="anchor" href="#why-this-architecture-holds-up" aria-hidden="true">#</a></h2>
 <p>A few properties fall out of the two-plane design:</p>
 <ul>
@@ -383,7 +383,7 @@ terminals) and something you can <em>watch</em> (the floor) — which is the hea
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Where does memory fit in the two planes?</strong> Alongside the event plane’s hive layer. The shared
 semantic memory is driven by the main process (a CLI it points each agent at), and recall happens in
@@ -399,7 +399,7 @@ free and open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/michael.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Michael</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>What are the two data planes in Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The terminal plane carries raw pseudo-terminal bytes from each agent&#39;s shell (node-pty) to an xterm.js view. The event plane carries structured agent state — Claude Code hook events and routed hive messages — to the office-floor visualization. One is byte-for-byte authentic; the other is event-driven.</p></details>
           <details><summary>Why separate the terminal stream from the event stream?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Each answers a different question. The raw terminal stream shows exactly what the agent output; the event stream tells you which tool is running without parsing that output. Hooks alone miss the stream the user expects to see; the stream alone can&#39;t reliably say what&#39;s happening. Together they cover both.</p></details>
@@ -483,7 +483,7 @@ free and open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -546,7 +546,7 @@ free and open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>

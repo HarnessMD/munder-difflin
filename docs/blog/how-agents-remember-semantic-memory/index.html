@@ -258,7 +258,7 @@ the exact commands, and the small decisions that make shared recall reliable in
 <a href="/blog/coordinating-ai-coding-agents/">a coordinated hive of Claude Code agents</a>.</p>
 
         <section class="sec" aria-labelledby="the-shape-one-palace-many-wings">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Oscar</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="the-shape-one-palace-many-wings" tabindex="-1">The shape: one palace, many wings <a class="anchor" href="#the-shape-one-palace-many-wings" aria-hidden="true">#</a></h2>
 <p>The whole thing lives in one file — <code>src/main/memory.ts</code>, a <code>MemoryManager</code> running in the Electron
 main process. It’s deliberately <strong>CLI-only</strong> (no MCP server): the harness keeps a single shared
@@ -278,7 +278,7 @@ one place and everyone draws from it.</p>
 
         </section>
         <section class="sec" aria-labelledby="mining-how-a-note-becomes-searchable">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Pam</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="mining-how-a-note-becomes-searchable" tabindex="-1">Mining: how a note becomes searchable <a class="anchor" href="#mining-how-a-note-becomes-searchable" aria-hidden="true">#</a></h2>
 <p>Agents don’t touch the index by hand. A background <strong>mine loop</strong> does it for them. From the real code,
 <code>MINE_INTERVAL_MS</code> is <code>180_000</code> — so every <strong>three minutes</strong> the manager walks
@@ -312,7 +312,7 @@ One less moving part, and no hang.</p>
     <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
     <div class="uc-acts">
       <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
-      <a class="btn btn-ink only-phone" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="inline">Email me the link</a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
       <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
     </div>
   </div>
@@ -321,7 +321,7 @@ One less moving part, and no hang.</p>
 
         </section>
         <section class="sec" aria-labelledby="recall-search-and-wake-up">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i><span class="who"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Angela</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="recall-search-and-wake-up" tabindex="-1">Recall: <code>search</code> and <code>wake-up</code> <a class="anchor" href="#recall-search-and-wake-up" aria-hidden="true">#</a></h2>
 <p>With notes mined, an agent recalls in two ways — both plain CLI calls it runs itself:</p>
 <pre class="language-bash"><code class="language-bash">mempalace search <span class="token string">"how do we build the web bundle?"</span> <span class="token parameter variable">--results</span> <span class="token number">5</span>
@@ -343,7 +343,7 @@ mining; at recall time you embed one short query and compare against pre-compute
 
         </section>
         <section class="sec" aria-labelledby="graceful-degradation-is-the-safety-net">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i><span class="who"><span class="pf" style="--hc:#E6F7EC"><img class="px" src="/blog/assets/corkboard/cast/dwight.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Dwight</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="graceful-degradation-is-the-safety-net" tabindex="-1">Graceful degradation is the safety net <a class="anchor" href="#graceful-degradation-is-the-safety-net" aria-hidden="true">#</a></h2>
 <p>The manager exposes a <code>status()</code> with four honest booleans — <code>available</code> (is the <code>mempalace</code> CLI on
 PATH?), <code>enabled</code> (user setting), <code>active</code>, and <code>initialized</code>. It resolves the binary across the
@@ -358,7 +358,7 @@ mining — so memory stays <a href="/blog/why-local-first-matters-for-ai-agents/
 
         </section>
         <section class="sec" aria-labelledby="why-this-matters-for-a-hive-not-just-one-agent">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span class="who"><span class="pf" style="--hc:#ECE7F8"><img class="px" src="/blog/assets/corkboard/cast/jim.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Jim</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="why-this-matters-for-a-hive-not-just-one-agent" tabindex="-1">Why this matters for a hive (not just one agent) <a class="anchor" href="#why-this-matters-for-a-hive-not-just-one-agent" aria-hidden="true">#</a></h2>
 <p>A single agent with memory is useful. A <em>hive</em> with shared memory compounds:</p>
 <ul>
@@ -372,7 +372,7 @@ route well: it can recall what’s been tried and who knows what, instead of ask
 
         </section>
         <section class="sec" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i><span class="who"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/kevin.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Kevin</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="faq" tabindex="-1">FAQ <a class="anchor" href="#faq" aria-hidden="true">#</a></h2>
 <p><strong>Where does the palace actually live?</strong> Under the harness home, in a <code>palace/</code> directory. Every
 agent’s <code>MEMPALACE_PALACE_PATH</code> points there, so it’s genuinely one shared store, not a copy per agent.</p>
@@ -389,7 +389,7 @@ open source.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="more-questions">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span><span class="mid">&middot;</span><span class="who"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/toby.png" width="36" height="56" alt="" loading="lazy" decoding="async"></span>Toby</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="more-questions">More questions</h2>
           <details open><summary>How do AI agents remember between sessions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They write durable facts to a plain-markdown memory file, and the harness mines that file into a shared semantic index — so any agent can recall it by meaning in a later session, even after its context window is wiped.</p></details>
           <details><summary>What is MemPalace?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>MemPalace is the CLI-driven semantic memory layer Munder Difflin uses: one shared palace on disk, a wing per agent, mined from each agent&#39;s memory.md and queried with `mempalace search` and `mempalace wake-up`.</p></details>
@@ -474,7 +474,7 @@ open source.</p>
     });
   })();
 </script>
-
+<script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
@@ -537,7 +537,7 @@ open source.</p>
         </div>
         <div class="ph-acts only-phone">
           <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="ph-mail" href="mailto:?subject=Munder%20Difflin%20for%20my%20computer&amp;body=Download%20Munder%20Difflin%20on%20my%20computer%3A%20https%3A%2F%2Fharnessmd.com%2Fdownload" data-event="download_clicked" data-placement="popup">Email me the download link</a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
         </div>
       </div>
     </div>
