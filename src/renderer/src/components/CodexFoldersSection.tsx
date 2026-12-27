@@ -12,12 +12,13 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayHeading } from '@/design/displayText';
 import type { CodexWaitingFolder } from '@shared/codexFolders';
 import { PixelButton } from './PixelButton';
 
 const POLL_MS = 5000;
 
-const heading: CSSProperties = { fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px', color: 'var(--cth-ink-500)', textTransform: 'uppercase' };
+const heading: CSSProperties = { ...displayHeading(8, 12), color: 'var(--cth-ink-500)', textTransform: 'uppercase' };
 const desc: CSSProperties = { fontSize: 12, lineHeight: '16px', color: 'var(--cth-ink-500)' };
 const row: CSSProperties = {
   display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '8px 10px',

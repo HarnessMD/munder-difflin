@@ -5,6 +5,7 @@
  * every border is 1px on all four edges.
  */
 import type { CSSProperties } from 'react';
+import { displayHeading, displayText } from '@/design/displayText';
 
 export interface SettingsChrome {
   /** The small heading that opens a section. */
@@ -56,7 +57,7 @@ export interface SettingsChrome {
  * to occupy, so the rows sit exactly where they always did.
  */
 const CLASSIC_HEAD: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-500)', textTransform: 'uppercase', marginBottom: 10
 };
 
@@ -77,15 +78,15 @@ export const settingsKit: SettingsChrome = {
     outline: 'none'
   },
   label: {
-    fontFamily: 'var(--cth-font-display)',
-    fontSize: 8,
-    lineHeight: '12px',
+    ...displayText(8, 12),
     color: 'var(--cth-ink-700)',
     textTransform: 'uppercase'
   },
   navColumn: {
     width: 160, flexShrink: 0,
     display: 'flex', flexDirection: 'column',
+    // At 200% zoom the rows are taller than the dialog.
+    overflowY: 'auto', scrollbarWidth: 'none',
     borderRight: '1px solid var(--cth-ink-300)',
     paddingTop: 8, paddingBottom: 8,
     background: 'var(--cth-cream-200)'
@@ -97,9 +98,7 @@ export const settingsKit: SettingsChrome = {
     boxShadow: active ? 'inset 3px 0 0 var(--cth-lemon)' : 'none',
     background: active ? 'var(--cth-ink-900)' : 'transparent',
     color: active ? 'var(--cth-cream-50)' : 'var(--cth-ink-700)',
-    fontFamily: 'var(--cth-font-display)',
-    fontSize: 8,
-    lineHeight: '12px',
+    ...displayText(8, 12),
     cursor: 'pointer',
     letterSpacing: 0
   }),
@@ -145,7 +144,7 @@ export const settingsKit: SettingsChrome = {
     border: 'none', borderRadius: 'var(--cth-radius-pill, 999px)',
     background: open ? 'var(--cth-ink-700)' : 'var(--cth-ink-300)',
     color: open ? 'var(--cth-paper-100)' : 'var(--cth-ink-900)',
-    fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '16px'
+    ...displayText(10, 16)
   }),
   codeBox: {
     margin: 0, padding: 10, whiteSpace: 'pre-wrap',
@@ -167,7 +166,7 @@ export const settingsKit: SettingsChrome = {
     flexShrink: 0
   },
   dangerHead: {
-    fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px',
+    ...displayHeading(10, 14),
     color: 'var(--cth-status-blocked)'
   },
   errorText: { fontSize: 12, lineHeight: '18px', color: 'var(--cth-status-blocked)' }
