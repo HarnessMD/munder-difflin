@@ -1825,29 +1825,15 @@
     "youtube": []
   },
   "is-claude-code-max-worth-it": {
-    "title": "Is It Worth Paying for Claude Code Max?",
+    "title": "Is the Claude Max Plan Worth It? Max vs Pro and Ultra",
     "category": "concepts",
     "hero": {
       "file": "assets/media/is-claude-code-max-worth-it/hero.png",
-      "alt": "Illustration: Is It Worth Paying for Claude Code Max?",
-      "prompt": "Hero image for a blog post titled \"Is It Worth Paying for Claude Code Max?\". The post is about: Who should pay for Claude Max 5x or 20x, who should stay on Pro or an API key, and the break even math to run on your own Claude Code usage.",
+      "alt": "Pixel art: a person with an almost empty tumbler stands at an office counter and thinks, eyes up at a jug and a big glass barrel with a tap, both full. Behind the counter a colleague holds a teapot over the jug. A calendar strip on the wall shows three of seven days gone. The title reads Is Claude Max worth it?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/is-claude-code-max-worth-it/note-1.png",
-        "alt": "Hand-drawn sketch from “Is It Worth Paying for Claude Code Max?”",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/is-claude-code-max-worth-it/note-2.png",
-        "alt": "Hand-drawn sketch from “Is It Worth Paying for Claude Code Max?”",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "is-claude-code-open-source": {
     "title": "Is Claude Code Open Source?",
@@ -9298,6 +9284,50 @@
     "hero": {
       "file": "assets/media/does-claude-watermark-text/hero.png",
       "alt": "Pixel art: a sheet of paper as tall as the office stands in a bright room, covered in plain grey word bars. A person on a ladder holds up a big mint key with a lamp in its head. Inside its round patch of pale mint light some of the bars glow mint. A second person stands below with their head tilted, looks at the plain part and sees nothing special. The title reads Does Claude watermark text?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-code-advisor": {
+    "title": "Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-code-advisor/hero.png",
+      "alt": "Pixel art: a huge blue armchair stands empty in a bright office. An older worker with round glasses leaves on the left with a box of plants and books, a younger one comes in on the right with a magnifying glass taller than a person, and a third looks up from a desk between them. The title reads Claude Code's advisor turns off.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-copilot-cowork": {
+    "title": "What Is Copilot Cowork? How It Differs From Claude Cowork",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-copilot-cowork/hero.png",
+      "alt": "Pixel art: a visitor with a parcel stands in a bright reception between two desks. Behind each desk a smiling robot raises a hand, and both wear the same large badge, Cowork. The left desk has a letter tray, a calendar and a filing cabinet, the right one a folder box, a laptop and a rug. The title reads What is Copilot Cowork?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "does-claude-train-on-your-data": {
+    "title": "Does Claude Train on Your Data? What Each Plan Does and Where the Switch Is",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/does-claude-train-on-your-data/hero.png",
+      "alt": "Pixel art: two small people hang from the lever of a giant light switch on an office wall. Beside it, a conveyor belt with speech bubbles and a locked folder has stopped just short of a tiny classroom, where a small robot sits at a desk with its hand up. The title reads Does Claude train on your data?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "chatgpt-voice-mode-camera": {
+    "title": "ChatGPT Voice Mode: How to Use It With Your Camera and Screen",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-voice-mode-camera/hero.png",
+      "alt": "Pixel art: a worker on an office chair talks and holds up a crumpled form. Across the desk a phone as big as a person leans forward in its own chair, a sound wave on its screen, and its lens shines a soft light on the form. The keyboard sleeps under a small blanket. The title reads ChatGPT voice mode.",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

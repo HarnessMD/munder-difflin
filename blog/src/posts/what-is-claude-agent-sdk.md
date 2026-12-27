@@ -2,6 +2,7 @@
 title: "Claude Agent SDK: what it is, languages, cost and limits"
 description: "The Claude Agent SDK is Claude Code as a Python and TypeScript library. Install commands, features, billing, licence and limits, checked 8 Oct 2026."
 date: 2026-10-08
+updated: 2026-12-27
 category: concepts
 categoryLabel: Concepts
 type: Technical
@@ -23,7 +24,7 @@ faq:
 
 The Claude Agent SDK is Claude Code packaged as a Python and TypeScript library, so your own program can run the same agent loop and tools. Our view: pick it when you are building a product, not when you want a coding assistant today. Billing depends on how you sign in. Checked 8 Oct 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Everything below comes from Anthropic's docs and package pages. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup and the [Concepts hub](/blog/topics/concepts/) explains the terms.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Everything below comes from Anthropic's docs and package pages. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
 ## What is the Claude Agent SDK?
 
@@ -69,12 +70,12 @@ You get eight Claude Code capabilities, according to the overview's table:
 No page we opened lists a charge for the package itself. Where the model usage it creates lands depends on how you sign in.
 
 * **API key.** The quickstart has you set `ANTHROPIC_API_KEY` from the Claude Console. It also lists Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform and Microsoft Foundry.
-* **Claude plan login.** Anthropic's [help article](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan), updated October 7, 2026, says: "You can still use the Claude Agent SDK, `claude -p`, and third-party apps with your subscription limits."
-* **Monthly API credits.** The [credits article](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans) listed, on 8 Oct 2026, $100 a month for Max 5x and $200 for Max 20x. On 8 Oct 2026 it listed $20 per Standard seat and $100 per Premium seat for Team plans, pooled and capped at $500. Free, Pro and Enterprise plans aren't eligible. You claim the credit by linking a Console organization, after seven days on the plan. It covers SDK runs made with an API key from that organization, and unused credit doesn't roll over.
+* **Claude plan login.** Anthropic's [help article](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan), read 27 Dec 2026, says: "when you're signed in with your Claude plan, the Claude Agent SDK and claude -p still draw from your subscription limits."
+* **Monthly API credits.** The [credits article](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) listed, on 27 Dec 2026, $100 a month for Max and $200 for Ultra, and for Team plans $20 per Standard seat and $100 per Premium seat, pooled and capped at $500. Free, Pro and Enterprise plans aren't eligible. You claim the credit by linking a Console organization, after seven days on the plan. It covers SDK runs made with an API key from that organization, and unused credit doesn't roll over.
 
 Two qualifiers. The help article says the changes announced earlier were paused on June 15, 2026, and the credits article says of the Agent SDK credits announced in June: "That credit isn't available." And the overview says that, "unless previously approved", third party developers may not offer claude.ai login or rate limits in their products. For the plans themselves, see [what Claude Code costs](/blog/how-much-does-claude-code-cost/).
 
-<figure class="mg" data-scene="points"><img src="/blog/assets/media/what-is-claude-agent-sdk/points.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A toy rail cart rolls to a set of points. With the lever on API key it runs to a siding labelled Claude Console. The lever flips to plan login and the next cart runs to a siding labelled plan usage limits."><figcaption>Signed in with a Claude plan, SDK usage draws from the plan's usage limits. Run with an API key from a linked Console organization, it can use the monthly API credits on Max and Team plans. Anthropic's help articles, 8 Oct 2026.</figcaption></figure>
+<figure class="mg" data-scene="points"><img src="/blog/assets/media/what-is-claude-agent-sdk/points.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A toy rail cart rolls to a set of points. With the lever on API key it runs to a siding labelled Claude Console. The lever flips to plan login and the next cart runs to a siding labelled plan usage limits."><figcaption>Signed in with a Claude plan, SDK usage draws from the plan's usage limits. Run with an API key from a linked Console organization, it can use the monthly API credits on Max, Ultra and Team plans. Anthropic's help articles, 27 Dec 2026.</figcaption></figure>
 
 ## What licence is it under?
 

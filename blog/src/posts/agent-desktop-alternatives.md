@@ -3,6 +3,7 @@ title: "agent-desktop Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)"
 seoTitle: "6 agent-desktop Alternatives (Nov 2026): Computer Use Tools"
 description: "agent-desktop is a free computer use CLI from Vercel Labs. Six alternatives by reason for leaving, with platforms and prices checked 4 Nov 2026."
 date: 2026-11-04
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -17,7 +18,7 @@ faq:
   - q: "Does agent-desktop take screenshots?"
     a: "It can, but it does not need them. The README, read 4 Nov 2026, says it gives an agent computer use \"without screenshots or pixel matching\" by reading the accessibility tree. It also has a screenshot command and warns that snapshots and screenshots can contain private desktop content."
   - q: "Is Claude Code computer use a replacement for agent-desktop?"
-    a: "On a Mac with a paid Claude plan, it can be. Anthropic's docs, read 4 Nov 2026, call it a research preview on macOS for Pro, Max or Ultra, not Team or Enterprise, and say the CLI version is not on Linux or Windows."
+    a: "On a Mac with a paid Claude plan, it can be. Anthropic's docs, read 27 Dec 2026, say it is available for Pro, Max and Ultra, and in public beta for Team and Enterprise once an Owner turns it on. The CLI version is macOS only."
   - q: "What is the best open source alternative to agent-desktop?"
     a: "Our view: Playwright MCP for browser work, under Apache 2.0; Munder Difflin, free and open source too, if you want a team of agents on your computer; and Cua if you want the agent on a desktop of its own. Checked 4 Nov 2026."
 ---
@@ -46,7 +47,7 @@ Six, sorted by why you would leave. Prices are as of 4 Nov 2026.
 
 | Name | What it is | Where it runs | Price or licence, 4 Nov 2026 |
 |---|---|---|---|
-| Claude Code computer use | Built in MCP server, research preview | macOS (CLI) | Pro $17 a month billed annually, Max $100, Ultra $200. |
+| Claude Code computer use | Built in MCP server | macOS (CLI) | Pro $17 a month billed annually, Max $100, Ultra $200. |
 | Munder Difflin | Desktop app that runs a team of AI agents | Your own computer | Free and open source. |
 | Codex computer use | Plugin for the ChatGPT desktop app | macOS and Windows, some regions | Plus $20 a month and up |
 | Playwright MCP | MCP server for browser automation | Any MCP client, `Node.js` 18 or newer | Apache 2.0, free |
@@ -57,7 +58,7 @@ Six, sorted by why you would leave. Prices are as of 4 Nov 2026.
 
 ## 1. Claude Code computer use: if you are on a Mac and pay for Claude
 
-Claude Code has computer use built in. Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use), read 4 Nov 2026, say: "Computer use is a research preview on macOS that requires a Pro, Max, or Ultra plan. It is not available on Team or Enterprise plans." You enable a built in MCP server called `computer-use` from `/mcp`, and it needs an interactive session, not `-p`. The CLI version is not on Linux or Windows.
+Claude Code has computer use built in. Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use), read 27 Dec 2026, say it is available for Pro, Max and Ultra plans, and in public beta for Team and Enterprise once an Owner turns it on. You enable a built in MCP server called `computer-use` from `/mcp`, and it needs an interactive session, not `-p`. The CLI version is not on Linux or Windows.
 
 [Anthropic's pricing page](https://claude.com/pricing), read 4 Nov 2026, lists Pro at $17 a month billed annually or $20 monthly, Max at $100 and Ultra at $200. See [what Claude Code costs](/blog/how-much-does-claude-code-cost/).
 

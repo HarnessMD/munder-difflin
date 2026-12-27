@@ -68,7 +68,7 @@
   "description": "Claude Code vs GitHub Copilot, checked 29 Sep 2026: Copilot CLI and the editor, AI Credits vs Claude plans, models, hooks, and when to pick each.",
   "image": ["https://munderdiffl.in/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/hero.png"],
   "datePublished": "2026-07-03T00:00:00.000Z",
-  "dateModified": "2026-09-29T00:00:00.000Z",
+  "dateModified": "2026-12-27T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -187,7 +187,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-07-03">3 Jul 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-09-29">29 Sep 2026</time></span>
+      <span>Updated <time datetime="2026-12-27">27 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>8 min read</span>
     </div>
@@ -330,7 +330,7 @@ Run 'copilot update' to check for updates.
 <li><strong>GitHub is built in on the Copilot side.</strong> Copilot CLI ships GitHub’s MCP server by default (<code>--disable-builtin-mcps</code> turns it off), so issues, pull requests and Actions need no setup. Claude Code reaches GitHub through <code>gh</code> or an MCP server you add.</li>
 <li><strong>Spending caps differ.</strong> Copilot CLI has <code>--max-ai-credits</code> per session, and its autopilot mode (<code>--mode autopilot</code>) pauses after 5 automatic continuations unless you raise <code>--max-autopilot-continues</code>. Claude Code’s closest cap is <code>--max-budget-usd</code>, which only works with <code>--print</code>.</li>
 <li><strong>Parallelism differs.</strong> <code>copilot --fleet</code> runs one prompt as parallel subagents. Claude Code has subagents too, and <code>claude --bg</code> starts a background session that <code>claude attach</code> picks up later.</li>
-<li><strong>Model choice differs.</strong> <code>copilot --model auto</code> lets Copilot pick the model. <code>claude --model</code> takes aliases such as <code>opus</code>, <code>sonnet</code> and <code>fable</code>; on Pro, Max, Team and Enterprise the default is Opus 5.5, per <a href="https://code.claude.com/docs/en/model-config">Anthropic’s model docs</a>.</li>
+<li><strong>Model choice differs.</strong> <code>copilot --model auto</code> lets Copilot pick the model. <code>claude --model</code> takes aliases such as <code>opus</code>, <code>sonnet</code> and <code>fable</code>; the default is Opus 5.6 on Pro, Max, Ultra and Team and Opus 5.5 on Enterprise (27 Dec 2026), per <a href="https://code.claude.com/docs/en/model-config">Anthropic’s model docs</a>.</li>
 <li><strong>Permissions are shaped differently.</strong> Copilot uses <code>--allow-tool</code>, <code>--deny-tool</code> and <code>--allow-all</code> (also spelled <code>--yolo</code>). Claude Code uses permission modes plus <code>--allowedTools</code> and <code>--disallowedTools</code>.</li>
 </ul>
 <p>Copilot CLI can run the same Claude models, so the harness is the dividing line: Claude Code has the wider hook surface and first class background sessions, Copilot CLI has GitHub itself. Per <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">GitHub’s custom instructions docs</a>, Copilot CLI also reads <code>CLAUDE.md</code>, so switching does not mean rewriting your project rules.</p>
@@ -384,7 +384,7 @@ Run 'copilot update' to check for updates.
 </tr>
 <tr>
 <td>Top individual plan</td>
-<td>Max 20x: $200 a month (Max 5x is $100). Monthly only</td>
+<td>Ultra: $200 a month (Max is $100). Monthly only (27 Dec 2026)</td>
 <td>Max: $100 a month (Pro+ is $39). No yearly price listed</td>
 </tr>
 <tr>
@@ -399,12 +399,12 @@ Run 'copilot update' to check for updates.
 </tr>
 <tr>
 <td>What the plan includes</td>
-<td>Usage limits, not credits: a five-hour window plus weekly limits, shared with Claude chat. Max gives 5x or 20x Pro’s usage per session, a Premium seat 5x a Standard seat. Anthropic publishes no credit or dollar figure for these limits. Usage based Enterprise includes no usage: all of it bills at API rates from the first token</td>
+<td>Usage limits, not credits, shared with Claude chat: weekly, plus five-hour (not on verified Ultra accounts). Max gives 5x Pro’s usage, Ultra 10x a week (27 Dec 2026), a Premium seat 5x a Standard seat. Anthropic’s pricing page says there’s no fixed message count. Usage based Enterprise includes no usage: all of it bills at API rates</td>
 <td>AI Credits (since 1 June 2026) at one cent each, priced by tokens: Pro 1,500 (1,000 base plus 500 flex), Pro+ 7,000 (3,900 plus 3,100), Max 20,000 (10,000 plus 10,000). Business 1,900 and Enterprise 3,900 a seat, pooled across the organisation. Flex can change. Completions unlimited on paid plans</td>
 </tr>
 <tr>
 <td>What happens at the limit</td>
-<td>Wait for the five-hour or weekly reset, or move up a plan. On Pro and Max, turn on usage credits: prepaid, at API rates, under a monthly spending cap you set or no cap. On Team and seat based Enterprise, usage credits stay off until an Owner turns them on (Team prepays, Enterprise is billed monthly), and Owners set org and user spend limits</td>
+<td>Wait for the five-hour or weekly reset, or move up a plan. On Pro, Max and Ultra, turn on usage credits: prepaid, at API rates, under a monthly spending cap you set or no cap. On Team and seat based Enterprise, usage credits stay off until an Owner turns them on (Team prepays, Enterprise is billed monthly), and Owners set org and user spend limits</td>
 <td>Wait for the reset at 00:00 UTC on the 1st, or upgrade. Individuals keep working only after they set a dollar budget, and extra credits bill at one cent each. On Business and Enterprise, paid usage past the pool is on by default; admins set budgets or turn it off, and Copilot then pauses until the 1st</td>
 </tr>
 <tr>
@@ -416,7 +416,7 @@ Run 'copilot update' to check for updates.
 </table>
 </div>
 <p>Sources, read 29 Sep 2026: Claude’s <a href="https://claude.com/pricing">pricing page</a>, <a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Max plan</a>, <a href="https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans">usage credits</a>, <a href="https://support.claude.com/en/articles/12005970">Team and Enterprise extra usage</a> and <a href="https://code.claude.com/docs/en/setup">setup</a> docs; GitHub’s <a href="https://github.com/features/copilot/plans">plans page</a>, <a href="https://docs.github.com/en/copilot/get-started/plans">plans docs</a>, the <a href="https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans">1 June billing changelog</a> and billing docs for <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing">individuals</a> and <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">organisations</a>.</p>
-<p>The practical difference is the meter. Copilot gives you a monthly pot of credits, then bills a cent a credit against your budget or waits for the 1st. Claude Code gives you five-hour and weekly limits that reset on their own, then bills API rates only if you turn on usage credits. Copilot’s cheapest plan, top individual plan and business seat all cost less (Claude’s Enterprise seat is cheaper, $20 against $39, but every token is billed on top), and only Claude lists a yearly price.</p>
+<p>The practical difference is the meter. Copilot gives you a monthly pot of credits, then bills a cent a credit against your budget or waits for the 1st. Claude Code gives you a weekly limit, plus a five-hour one except on verified Ultra accounts, that reset on their own, then bills API rates only if you turn on usage credits. Copilot’s cheapest plan, top individual plan and business seat all cost less (Claude’s Enterprise seat is cheaper, $20 against $39, but every token is billed on top), and only Claude lists a yearly price.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-copilot-use-claude-models-or-claude-code">

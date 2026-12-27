@@ -110,6 +110,6 @@ To change the mode new sessions start in, set `defaultMode` in a settings file. 
 
 ## Where to read next
 
-For the wider picture, read [security for AI coding agents](/blog/security-for-ai-coding-agents/), [agent security and sandboxing](/blog/agent-security-and-sandboxing/) and the [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/). Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers the desktop app.
+For the wider picture, read [security for AI coding agents](/blog/security-for-ai-coding-agents/), [agent security and sandboxing](/blog/agent-security-and-sandboxing/) and the [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/). Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers the desktop app. For what each plan does with your chats, see [does Claude train on your data](/blog/does-claude-train-on-your-data/).
 
 <link rel="stylesheet" href="/blog/assets/media/claude-code-privacy-and-secrets/motion.css"><script defer src="/blog/assets/media/claude-code-privacy-and-secrets/motion.js"></script>

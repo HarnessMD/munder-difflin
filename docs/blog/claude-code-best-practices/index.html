@@ -101,7 +101,7 @@
     { "@type": "Question", "name": "How long should `CLAUDE.md` be?", "acceptedAnswer": { "@type": "Answer", "text": "Short. Anthropic's memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not." } },
     { "@type": "Question", "name": "When should I use plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's best practices page says planning is most useful when you are uncertain about the approach, when the change touches multiple files, or when you are unfamiliar with the code. For small, clear fixes it says to ask Claude directly. Its rule of thumb: if you could describe the diff in one sentence, skip the plan." } },
     { "@type": "Question", "name": "How do I get fewer permission prompts in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs." } },
-    { "@type": "Question", "name": "Can I run more than one Claude Code session at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer." } }
+    { "@type": "Question", "name": "Can I run more than one Claude Code session at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer." } }
     
   ]
 }
@@ -248,7 +248,7 @@
         </div>
 
         <p>The core Claude Code best practices, from Anthropic’s own docs, are to give Claude a check it can run, plan before coding, keep <code>CLAUDE.md</code> short and clear context between unrelated tasks. Checked 15 Oct 2026.</p>
-<p>To run several sessions at once, you can also use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers it. New to the tool itself? Read <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a> first, or browse the <a href="/blog/topics/guides/">Guides hub</a>.</p>
+<p>To run several sessions at once, you can also use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers it. New to the tool itself? Read <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a> first, or browse the <a href="/blog/topics/guides/">Guides hub</a>.</p>
 <p>Anthropic’s December playbook moves many of these habits into your setup: <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
 <p>Every tip below comes from <a href="https://code.claude.com/docs/en/best-practices">Anthropic’s best practices page</a> unless it names another Anthropic page or says “Our view”.</p>
 
@@ -263,7 +263,7 @@
           <h2 id="1-give-claude-a-way-to-verify-its-work" tabindex="-1">1. Give Claude a way to verify its work <a class="anchor" href="#1-give-claude-a-way-to-verify-its-work" aria-hidden="true">#</a></h2>
 <p>Give Claude a check it can run: tests, a build, or a screenshot to compare. Anthropic’s best practices page puts it as “the difference between a session you watch and one you walk away from.” Put the check in the prompt, as in the page’s example:</p>
 <pre class="language-txt"><code class="language-txt">write a validateEmail function. example test cases: user@example.com is true, invalid is false, user@.com is false. run the tests after implementing</code></pre>
-<p>For harder gates, the same page lists a <code>/goal</code> condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success. The same habit of checking against a known example first carries over to December puzzles, where our <a href="/blog/advent-of-code-2026-prep/">Advent of Code 2026 prep</a> keeps every puzzle with you and hands agents only the chores around them.</p>
+<p>For harder gates, the same page lists a <code>/goal</code> condition, a Stop hook that blocks the turn until the check passes, and a verification subagent. It also says to have Claude show evidence, such as test output, rather than assert success.</p>
 <figure class="mg" data-scene="sieve"><img src="/blog/assets/media/claude-code-best-practices/sieve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round sieve shakes over a tray. Fine sand falls through, while three pebbles marked failing test, build error and eslint stay caught in the mesh."><figcaption>A check catches the bad pebbles before you do. Anthropic's best practices page, checked 15 Oct 2026.</figcaption></figure>
 
         </section>
@@ -334,7 +334,7 @@
         <section class="sec" aria-labelledby="9-run-several-sessions-side-by-side">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i></p>
           <h2 id="9-run-several-sessions-side-by-side" tabindex="-1">9. Run several sessions side by side <a class="anchor" href="#9-run-several-sessions-side-by-side" aria-hidden="true">#</a></h2>
-<p>Run several sessions in parallel. Anthropic’s best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because “a fresh context improves code review”. Our <a href="/blog/manage-multiple-claude-code-sessions/">multiple sessions guide</a> covers the setups. On GitHub, <a href="/blog/what-is-claude-ship/">Claude Ship</a> (Anthropic, 23 Nov 2026) reviews pull requests.</p>
+<p>Run several sessions in parallel. Anthropic’s best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because “a fresh context improves code review”. If you used the built in advisor for that, it turns off from 5 January 2027: here is <a href="/blog/claude-code-advisor/">how to keep a second opinion</a>. Our <a href="/blog/manage-multiple-claude-code-sessions/">multiple sessions guide</a> covers the setups. On GitHub, <a href="/blog/what-is-claude-ship/">Claude Ship</a> (Anthropic, 23 Nov 2026) reviews pull requests.</p>
 
         </section>
         <section class="sec" aria-labelledby="claude-code-best-practices-at-a-glance-from-anthropics-docs-checked-15-oct-2026">
@@ -421,7 +421,7 @@
           <details><summary>How long should `CLAUDE.md` be?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Short. Anthropic&#39;s memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not.</p></details>
           <details><summary>When should I use plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page says planning is most useful when you are uncertain about the approach, when the change touches multiple files, or when you are unfamiliar with the code. For small, clear fixes it says to ask Claude directly. Its rule of thumb: if you could describe the diff in one sentence, skip the plan.</p></details>
           <details><summary>How do I get fewer permission prompts in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs.</p></details>
-          <details><summary>Can I run more than one Claude Code session at once?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer.</p></details>
+          <details><summary>Can I run more than one Claude Code session at once?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a></p>
@@ -440,19 +440,19 @@
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-excel/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-voice-mode-camera/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-excel/">Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?</a></h3>
-    <p>Claude for Excel, Word and PowerPoint: what the add in changes, what it costs, what data is kept, and when Microsoft Copilot is the better route.</p>
+    <h3><a href="/blog/chatgpt-voice-mode-camera/">ChatGPT Voice Mode: How to Use It With Your Camera and Screen</a></h3>
+    <p>ChatGPT voice mode can see through your phone&#39;s camera or read its screen. How to start it, which plans have it, the limits, and five things to say at work.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/codex-reset/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-code-advisor/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-27">27 Dec 2026</time></p>
-    <h3><a href="/blog/codex-reset/">Codex Reset: When Your Limits Reset and How to Check</a></h3>
-    <p>Codex reset rules, checked 27 Dec 2026: which limit comes back when on Go, Plus, Pro and Business, where to see the time, and when to spend a banked reset.</p>
+    <h3><a href="/blog/claude-code-advisor/">Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion</a></h3>
+    <p>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</p>
   </div>
 </div>
 

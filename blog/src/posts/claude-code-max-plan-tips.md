@@ -2,6 +2,7 @@
 title: "How to Get the Most Out of Your Claude Code Max Plan"
 description: "Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages."
 date: 2026-09-14
+updated: 2026-12-27
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -12,36 +13,36 @@ secondaryKeywords: ["how to make the most of claude max", "claude code max plan 
 tags: ["Guides", "Claude Code", "Cost", "Workflow"]
 faq:
   - q: "Does Claude Code Max have weekly limits?"
-    a: "Yes. Every Max plan has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic's Max plan article as checked on 14 Sep 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance."
+    a: "Yes. Max has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic's Max plan article as checked on 27 Dec 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance."
   - q: "Does Claude Code Max include Fable?"
     a: "Yes. Anthropic's help article on Fable, updated 2 Sep 2026, says Fable 5 and Fable 5.1 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model."
   - q: "Is Claude Code Max unlimited?"
-    a: "No. Max 5x and Max 20x give five or twenty times Pro's usage per session, and Anthropic says it may limit usage in other ways too. If you turn on usage credits, work past the limit is billed at standard API rates, so decline them if you want to stay inside what the plan includes."
+    a: "No. Max gives five times Pro's usage, and Ultra, once called Max 20x, ten times Pro's weekly usage (27 Dec 2026). Anthropic says it may limit usage in other ways too. If you turn on usage credits, work past the limit is billed at standard API rates, so decline them if you want to stay inside what the plan includes."
   - q: "When does the Claude Code usage limit reset?"
     a: "The session limit resets every five hours and the weekly limit at a fixed day and time assigned to your account. Run /usage in Claude Code or open Settings > Usage on claude.ai to see both reset times. In an interactive session, Claude Code 2.1.234 and later can wait for a session reset and then continue the task on its own."
   - q: "Can you share a Claude Code Max plan?"
     a: "No. Anthropic's Consumer Terms say you may not share your login or make your account available to anyone else, and its Claude Code legal page says advertised Pro and Max limits assume ordinary, individual use. A team that needs shared capacity should look at Team seats or an API key instead."
 ---
 
-To get the most out of Claude Max in Claude Code, spend the plan on work, not on rereading context. Pick the model per task, `/clear` between tasks, plan before big edits, keep sessions inside the one hour cache, and watch `/usage` so the weekly limit never surprises you. Anthropic's figures below were checked on 14 Sep 2026.
+To get the most out of Claude Max in Claude Code, spend the plan on work, not on rereading context. Pick the model per task, `/clear` between tasks, plan before big edits, keep sessions inside the one hour cache, and watch `/usage` so the weekly limit never surprises you. Anthropic's figures are from 14 Sep 2026 unless dated otherwise.
 
 Prices are in our post on [what Claude Code costs](/blog/how-much-does-claude-code-cost/), and whether to upgrade at all is in [is it worth paying for Claude Code Max](/blog/is-claude-code-max-worth-it/), so this one sticks to using the plan well. If you already run more than one terminal, read [how to manage multiple Claude Code sessions](/blog/manage-multiple-claude-code-sessions/) too, because every extra session draws from the same allowance.
 
-You can do all of this by hand, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs your Claude Code agents on the login you already have. Give each agent its own model and token cap, schedule long jobs for when you are away, and watch every session from one screen. One tip first: in 0.5.2 the default agent model is Fable 5, which on Max can use at most half your weekly limit, so pick another default under Settings > Agents & Models.
+You can do all of this by hand, or use [Munder Difflin](https://harnessmd.com/download), which is free and open source: a [desktop app](/blog/how-to-install-and-use-munder-difflin/) that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, on the login you already have. Give each agent its own model and token cap, schedule long jobs for when you are away, and watch every session from one screen.
 
 ## How do Claude Max usage limits work in Claude Code?
 
-Two meters run at once: a session limit that resets every five hours, and a weekly limit. The weekly one covers all models and resets at a fixed time assigned to your account ([Anthropic, What is the Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan), checked 14 Sep 2026). Max 5x and Max 20x multiply Pro's usage per session, and chat, Claude Code and the IDE extensions share one pool. Because both meters are shared across models, switching with `/model` does not bring back a spent session or week. The separate Opus and Sonnet family limits are different: switch outside that family and you keep working (Claude Code errors reference). Run `/usage` to see both bars and their reset times.
+Anthropic lists three limits for Max. A session limit resets every five hours, a weekly limit across all models resets at a fixed time, and Fable has its own weekly limit ([Anthropic, What is the Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan), checked 27 Dec 2026). Max gives five times Pro's usage per session and per week. Ultra, once Max 20x, gives ten times per week. Chat, Claude Code and the IDE extensions share one pool, so switching with `/model` does not bring back a spent session or week. If Claude Code reports an Opus or Sonnet limit instead, switch outside that family and you keep working (Claude Code errors reference). Run `/usage` to see the bars and reset times.
 
 {% img "note-1" %}
 
 ## Did Claude Code weekly limits change in September 2026?
 
-Yes, from 14 Sep 2026. On 29 Aug 2026 Anthropic's [ClaudeDevs account](https://x.com/ClaudeDevs/status/2093742321473065266) announced that from 14 Sep 2026 standard weekly limits in Claude Code rise permanently by 25%, with the temporary 50% increase staying until then. A follow up post in that thread on 29 Aug 2026 says this "works out to a 17% reduction in weekly limits on Claude Code" against the boosted limit.
+Yes, from 14 Sep 2026. On 29 Aug 2026 Anthropic's ClaudeDevs account announced that from 14 Sep 2026 standard weekly limits in Claude Code rise permanently by 25%, with the temporary 50% increase staying until then. A follow up post in that thread on 29 Aug 2026 says this "works out to a 17% reduction in weekly limits on Claude Code" against the boosted limit.
 
 ## Which model should you use on a Max plan?
 
-Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5, while Anthropic's cost docs say Sonnet handles most coding tasks well and costs less. Reserve Opus for architecture and hard debugging, or set `/model opusplan` so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower `/effort` for routine work; asking Opus at `max` effort to rename a variable is a very thorough way to spend a morning.
+Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5.6. Anthropic's cost docs (27 Dec 2026) say to start with Opus for most coding and switch to Sonnet, which costs less, for lighter, well scoped tasks. Or set `/model opusplan` so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower `/effort` for routine work; asking Opus at `max` effort to rename a variable is a very thorough way to spend a morning.
 
 Fable needs a budget of its own. Anthropic's [Fable help article](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), updated 2 Sep 2026, says Max can spend up to 50% of its weekly limit on Fable 5 and 5.1, and those models use limits faster than the others. Save Fable for the long, ambiguous task, not the quick fix.
 
@@ -64,7 +65,7 @@ So come back inside the hour, or `/clear` and start fresh, rather than reheating
 
 ## Are subagents cheaper than doing it yourself?
 
-Not automatically. Unless Claude or the subagent's definition names a model, a subagent runs on your session's model, which on Max is Opus 5 by default. Put `model: haiku` or `model: sonnet` in subagents that search, run tests or read logs. They still help: verbose output stays in the subagent and only a summary returns. Open `/usage` and press `w` to see how much of the last week went to subagents, skills and MCP servers.
+Not automatically. Unless Claude or the subagent's definition names a model, a subagent runs on your session's model, which on Max is Opus 5.6 by default (27 Dec 2026). Put `model: haiku` or `model: sonnet` in subagents that search, run tests or read logs. They still help: verbose output stays in the subagent and only a summary returns. Open `/usage` and press `w` to see how much of the last week went to subagents, skills and MCP servers.
 
 ## Can Claude Code keep working while you are away?
 
