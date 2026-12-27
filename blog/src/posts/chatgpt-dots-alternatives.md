@@ -59,7 +59,7 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 **5. Gemini Spark.** [Spark](/blog/what-is-gemini-spark/) is Google's personal agent in the Gemini app. It works from your Connected Apps and chats and can drive your local Chrome. If your device goes off mid task, Google's [help page](https://support.google.com/gemini/answer/17094507) says it "might use a remote browser". Google now calls it Tasks in Gemini, and its release notes say it has been free in the US, India, Canada, Australia, Japan and Korea since 17 Nov 2026. It needs age 18+ and skips the EEA, Switzerland, the UK and Nigeria. Best for: Google app users outside Europe.
 
-**6. Grok Bot.** SpaceXAI's docs say Bots run on "a persistent cloud computer with a browser, filesystem, and terminal", and closing your laptop does not stop routines. New customers get it with [Premium](https://docs.grok.com/x-subscription/pricing.md), $30 a month, or higher; older paid Cursor plans keep it, and older accounts can link SuperGrok, though not SuperGrok Lite. See [Grok Bot pricing](/blog/grok-bot-pricing/). Best for: hosted work agents.
+**6. Grok Bot.** SpaceXSI's docs say Bots run on "a persistent cloud computer with a browser, filesystem, and terminal", and closing your laptop does not stop routines. New customers get it with [Premium](https://docs.grok.com/x-subscription/pricing.md), $30 a month, or higher; older paid Cursor plans keep it, and older accounts can link SuperGrok, though not SuperGrok Lite. See [Grok Bot pricing](/blog/grok-bot-pricing/). Best for: hosted work agents.
 
 **7. Meta Muse.** [Meta's help centre](https://www.meta.com/help/artificial-intelligence/1047255454427887/) says Muse runs on "a cloud-based environment called a virtual machine". Meta's [post of 10 Dec 2026](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) lists the US, Canada, UK, EU, Japan, Australia and more, and [India](https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/) followed on 15 Dec. Meta's [subscriptions page](https://www.meta.com/help/subscriptions/1021145227643680/) lists Power at $20 a month and Max at $100. Best for: a free hosted agent. Not in your country? [Meta Muse alternatives](/blog/meta-muse-alternatives/).
 
@@ -75,7 +75,7 @@ Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 D
 | Hermes Agent | Your computer or server | Always on, cron jobs | Anyone | Free and open source. |
 | Claude Cowork | Anthropic's cloud | Tasks and schedules | Paid Claude plans | Claude Pro, $20/month. |
 | Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Not EEA, Switzerland, UK, Nigeria | Free in six countries. |
-| Grok Bot | SpaceXAI's cloud computer | Always on, routines | Premium, Super or Ultra | Premium, $30/month. |
+| Grok Bot | SpaceXSI's cloud computer | Always on, routines | Premium, Super or Ultra | Premium, $30/month. |
 | Meta Muse | Meta's cloud VM | Tasks | US, Canada, UK, EU, India and more | Free tier. |
 
 ## Is there a free alternative to ChatGPT dots?

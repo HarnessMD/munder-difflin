@@ -3,7 +3,7 @@ title: "Grok Bot Pricing in Dec 2026: Included With Premium, Super, Ultra"
 seoTitle: "Grok Bot Pricing (Dec 2026): Which Plans Include It, Is It Free?"
 description: "Grok Bot comes with Premium ($30 a month), Super ($100) and Ultra ($200), says its maker's pricing page on 26 Dec 2026. Plus and Free don't include it."
 date: 2026-09-26
-updated: 2026-12-27
+updated: 2026-12-28
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -50,7 +50,7 @@ Grok Bot launched in beta on 11 August 2026. On 26 August [SpaceXSI opened it to
 | Teams | $30, $100 or $200 per seat a month, by seat type | Included, the page says |
 | Enterprise | [Contact sales](https://x.ai/bot) | Included, the page says |
 
-On 16 Nov 2026 the Grok Bot page added: "Already on an eligible Premium, Super, Ultra, Teams, or Enterprise plan? Grok Bot is included." The [1.0 post](https://x.ai/news/grok-bot-1-0) splits two features by plan: "Team Bots are available on Team and Enterprise plans. Meetings are available on Team, Enterprise, and Ultra plans." On 12 Dec 2026 [xAI's FAQ](https://docs.grok.com/grok-bot/faq) says new customers start on "The X Subscription", and that Grok Bot also comes "with legacy Grok Build Pro, Pro+, Ultra, and self-serve Teams".
+On 16 Nov 2026 the Grok Bot page added: "Already on an eligible Premium, Super, Ultra, Teams, or Enterprise plan? Grok Bot is included." The [1.0 post](https://x.ai/news/grok-bot-1-0) splits two features by plan: "Team Bots are available on Team and Enterprise plans. Meetings are available on Team, Enterprise, and Ultra plans." The [meetings page](https://docs.grok.com/grok-bot/meetings), read 27 Dec 2026, adds Super. On 12 Dec 2026 [xAI's FAQ](https://docs.grok.com/grok-bot/faq) says new customers start on "The X Subscription", and that Grok Bot also comes "with legacy Grok Build Pro, Pro+, Ultra, and self-serve Teams".
 
 ## Is Grok Bot free?
 
@@ -79,7 +79,7 @@ Start with Premium, [$30 a month](https://docs.grok.com/x-subscription/pricing.m
 
 - **You want to try Grok Bot on your own.** Premium, the lowest plan that includes it.
 - **You will run several Bots all day.** Super or Ultra. The [pricing page](https://docs.grok.com/x-subscription/pricing.md) gives Premium 4x the usage of Plus, Super 15x and Ultra 50x.
-- **You want a Bot in your calls.** Ultra, Teams or Enterprise, the plans the 1.0 post names for meetings.
+- **You want a Bot in your calls.** Super, Ultra, Team or Enterprise, says the [meetings page](https://docs.grok.com/grok-bot/meetings), read 27 Dec 2026.
 - **You are buying for a team.** Teams or Enterprise, the plans with Team Bots.
 
 ## The free route for work agents
