@@ -19,6 +19,7 @@ import type { AgentProvider } from '../shared/agentProvider';
 import {
   boxHoldsTail,
   inputBoxEmpty,
+  qwenBoxShowsHint,
   inputBoxText,
   PTY_FINAL_WAIT_MS,
   PTY_PROOF_POLL_MS,
@@ -535,7 +536,8 @@ export class PtySubmitter {
     const seen = await this.deps.probe(req.ptyId, grid).catch(() => null);
     if (seen === undefined) { this.unproved.delete(req.ptyId); return true; }
     const raw = seen?.lines ? inputBoxText(seen.lines) : null;
-    if (raw !== null && inputBoxEmpty(raw)) { this.unproved.delete(req.ptyId); return true; }
+    // Qwen's empty box is never blank: it shows a hint.
+    if (raw !== null && (inputBoxEmpty(raw) || (req.provider === 'qwen' && qwenBoxShowsHint(raw)))) { this.unproved.delete(req.ptyId); return true; }
     // Something else in the box, or a box that cannot be read: held. Ours gets its one Enter below.
     // A CLI with no prompt hook can never prove it on a screen the renderer answered but cannot draw: past
     // HOOKLESS_EARLIER_MS, and once that screen has stayed unreadable for HOOKLESS_UNREAD_MS, it is let go

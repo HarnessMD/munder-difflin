@@ -770,6 +770,72 @@ export function inputBoxEmpty(raw: string): boolean {
   return raw.replace(INPUT_CHROME, '') === '';
 }
 
+/**
+ * QWEN'S HINT. Qwen Code (0.32.0) fills its empty input box with a grey hint, and a screen read as text has no grey: the
+ * hint looked like a draft, so an earlier send was held on for good behind an empty box. These are its three hints
+ * (the usual one, the one with a subscription, the one in vim mode) in each language it ships that translates them; a
+ * hint missing here (a new release, a suggested next prompt) reads as a draft, as before.
+ */
+const QWEN_HINTS: ReadonlySet<string> = new Set([
+  'Type your message or @path/to/file',
+  'Type your request, or /usage',
+  "Press 'i' for INSERT mode and 'Esc' for NORMAL mode.",
+  // ar
+  'اكتب رسالتك أو @path/to/file',
+  'اكتب طلبك، أو /usage',
+  "اضغط 'i' لوضع INSERT و 'Esc' لوضع NORMAL.",
+  // ca
+  'Escriviu el vostre missatge o @camí/al/fitxer',
+  "Premeu 'i' per al mode INSERCIÓ i 'Esc' per al mode NORMAL.",
+  // de
+  'Nachricht eingeben oder @Pfad/zur/Datei',
+  "Drücken Sie 'i' für den EINFÜGE-Modus und 'Esc' für den NORMAL-Modus.",
+  // es
+  'Escribe tu mensaje o @ruta/al/archivo',
+  'Escribe tu petición, o /usage',
+  "Pulsa 'i' para el modo INSERT y 'Esc' para el modo NORMAL.",
+  // fr
+  'Tapez votre message ou @chemin/vers/fichier',
+  "Appuyez sur 'i' pour le mode INSERTION et 'Esc' pour le mode NORMAL.",
+  // ja
+  'メッセージを入力、@パス/ファイルでファイルを添付(D&D対応)',
+  "'i' でINSERTモード、'Esc' でNORMALモード",
+  // ko
+  '메시지를 입력하거나 @path/to/file',
+  '요청을 입력하거나 /usage를 입력하세요',
+  "'i'를 누르면 INSERT 모드, 'Esc'를 누르면 NORMAL 모드입니다.",
+  // pt
+  'Digite sua mensagem ou @caminho/do/arquivo',
+  "Pressione 'i' para modo INSERÇÃO e 'Esc' para modo NORMAL.",
+  // ru
+  'Введите сообщение или @путь/к/файлу',
+  'Введите запрос или /usage',
+  "Нажмите 'i' для режима ВСТАВКА и 'Esc' для ОБЫЧНОГО режима.",
+  // zh-TW
+  '輸入您的消息或 @ 檔案路徑',
+  '輸入你的請求，或 /usage',
+  "按 'i' 進入插入模式，按 'Esc' 進入普通模式",
+  // zh
+  '输入您的消息或 @ 文件路径',
+  '输入你的请求，或 /usage',
+  "按 'i' 进入插入模式，按 'Esc' 进入普通模式"
+].map(hintKey));
+
+/** The hint with no whitespace (the box wraps it) and no invisible marks (the Arabic one has them). */
+function hintKey(text: string): string {
+  return text.normalize('NFC').replace(/[\s\u200B-\u200F]/g, '');
+}
+
+/**
+ * Qwen's input box shows its own hint and nothing else. The whole box must be one of the hints, set in by the two
+ * spaces Qwen draws before it: the same words typed by a person start right after the prompt mark. The mark is ">",
+ * or "*" in YOLO mode; in shell mode ("!") Enter runs a command, so that box is never read as empty.
+ */
+export function qwenBoxShowsHint(raw: string): boolean {
+  const m = /^\s*[>*] {3}(?=\S)([\s\S]*)$/.exec(raw);
+  return m !== null && QWEN_HINTS.has(hintKey(m[1]));
+}
+
 /** Initial TUI output needs a short provider-specific settle before typing. */
 export function terminalReadySettleMs(provider: AgentProvider): number {
   switch (provider) {

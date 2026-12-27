@@ -12,6 +12,7 @@ const loadTs = require('./load-ts.cjs');
 
 const { PtySubmitter, HOOKLESS_EARLIER_MS, HOOKLESS_UNREAD_MS, TerminalProbes } = loadTs('src/main/ptySubmit.ts');
 const { HookProofRecord } = loadTs('src/main/hookProof.ts');
+const { inputBoxText, qwenBoxShowsHint } = loadTs('src/shared/providerAutomation.ts');
 
 const RULE = '\u2500'.repeat(80);
 /** A screen with its input box drawn between two rules, holding `text`. */
@@ -338,4 +339,65 @@ test('a probe reply that does not say whether the terminal was opened counts as 
   const ask = async (value) => { let id; const p = probes.request((n) => { id = n; return true; }); probes.reply(id, value); return p; };
   assert.equal((await ask({ lines: null, safe: true, pooled: true })).opened, true);
   assert.equal((await ask({ lines: null, safe: true, pooled: true, opened: false })).opened, false);
+});
+
+// Qwen fills its empty input box with a grey hint; read as text it looked like a draft, and the hold never ended.
+/** Qwen 0.32.0's screen as captured: `row` between its two rules, the lower one with the mode set in it. */
+const qwenScreen = (...rows) => ['  transcript', '', `  ${'\u2500'.repeat(96)}`, ...rows, `  ${'\u2500'.repeat(60)} Auto mode (shift + tab to cycle) \u2500\u2500`, '  cwd'];
+const HINT = '  >   Type your message or @path/to/file';
+
+for (const [what, rows] of [
+  ['the usual hint', [HINT]],
+  ['the hint in YOLO mode', ['  *   Type your message or @path/to/file']],
+  ['the hint wrapped in a narrow terminal', ['  >   Type your message or', '    @path/to/file']],
+  ['the hint with a subscription', ['  >   Type your request, or /usage']],
+  ['the hint in vim mode', ["  >   Press 'i' for INSERT mode and 'Esc' for NORMAL mode."]],
+  ['the hint in German', ['  >   Nachricht eingeben oder @Pfad/zur/Datei']],
+  ['the hint in Chinese', ['  >   \u8f93\u5165\u60a8\u7684\u6d88\u606f\u6216 @ \u6587\u4ef6\u8def\u5f84']],
+  ['the hint in Arabic, with its direction mark', ['  >   \u0627\u0643\u062a\u0628 \u0637\u0644\u0628\u0643\u060c \u0623\u0648 \u200e/usage']]
+]) {
+  test(`qwen: ${what} is an empty box, and the next send goes at once`, async () => {
+    const r = rig('qwen');
+    assert.equal((await r.send('first message for the agent')).outcome, 'unconfirmed');
+    r.screen.lines = qwenScreen(...rows);
+    r.screen.opened = true;
+    r.advance(1_000);
+    const before = r.writes.length;
+    assert.notEqual((await r.send('second message')).outcome, 'held');
+    assert.ok(r.typed(before, 'second message'));
+    assert.ok(!r.released(), 'by the empty box, not the time limit');
+  });
+}
+
+for (const [what, rows] of [
+  ['the hint\'s words typed by a person', ['  > Type your message or @path/to/file']],
+  ['a draft that starts with the hint', [`${HINT} please`]],
+  ['a draft on the row under the hint', [HINT, '    and more']],
+  ['part of the hint', ['  >   Type your message']],
+  ['the hint in shell mode', ['  !   Type your message or @path/to/file']],
+  ['a hint this app does not know', ['  >   Ask me anything']]
+]) {
+  test(`qwen: ${what} still holds the next send`, async () => {
+    const r = rig('qwen');
+    await r.send('first message for the agent');
+    r.screen.lines = qwenScreen(...rows);
+    r.advance(HOOKLESS_EARLIER_MS * 2);
+    const before = r.writes.length;
+    assert.equal((await r.send('second message')).outcome, 'held');
+    assert.equal(r.writes.length, before, 'nothing written');
+  });
+}
+
+test('the hint of qwen in another CLI\'s box is a draft', async () => {
+  const r = rig('crush');
+  await r.send('first message for the agent');
+  r.screen.lines = qwenScreen(HINT);
+  r.advance(HOOKLESS_EARLIER_MS * 2);
+  assert.equal((await r.send('second message')).outcome, 'held');
+});
+
+test('qwen: our own text in the box is not the hint', () => {
+  assert.equal(qwenBoxShowsHint(inputBoxText(qwenScreen('  > first message for the agent'))), false);
+  assert.equal(qwenBoxShowsHint(''), false);
+  assert.equal(qwenBoxShowsHint('>'), false);
 });
