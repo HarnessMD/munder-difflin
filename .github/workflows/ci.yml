@@ -54,8 +54,11 @@ jobs:
         include:
           - system: Linux
             os: ubuntu-latest
+          # windows-latest now carries Visual Studio 2026, which the node-gyp that
+          # @electron/rebuild 3 installs does not know, so npm ci fails there. This
+          # image has Visual Studio 2022. Go back once #505 updates @electron/rebuild.
           - system: Windows
-            os: windows-latest
+            os: windows-2022
     steps:
       - uses: actions/checkout@v4
       # Node 22 as in .nvmrc. test:focused passes a glob, and npm on Windows runs it
