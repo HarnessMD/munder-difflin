@@ -151,7 +151,8 @@ test('a Maki screen that asks the person something is never typed into', () => {
     permission: box('Permission Required', '│  tool  bash', '│  scope touch made.txt', '│  y Allow  a Project (this session)', '│  n Deny   d Deny project (this session)'),
     question: box('Question', '│ Which color should the button be?', '│▸ ○ Red - Bright', `│${'─'.repeat(57)} │`, '│  ○ Blue - Calm'),
     'folder trust': box('Folder Trust', '│  This project ships .maki/init.lua', '│  > Not now: stay restricted this run, ask again next start').slice(0, -1),
-    login: ['some transcript', `          ╭ Login ${'─'.repeat(30)}╮`, '          │❯                                    │', `          ╰${'─'.repeat(37)}╯`, '─'.repeat(60), '❯', '─'.repeat(60), ' [BUILD] no provider configured']
+    // The one box in the middle of the screen, the chat and the input box around it.
+    login: ['some transcript', '', '', `          ╭ Login ${'─'.repeat(30)}╮`, '          │❯                                    │', `          ╰${'─'.repeat(37)}╯`, '─'.repeat(60), '❯', '─'.repeat(60), status]
   };
   for (const [name, screen] of Object.entries(asks)) {
     assert.equal(promptOnScreen(screen, 'maki'), true, name);
@@ -164,4 +165,12 @@ test('a Maki screen that asks the person something is never typed into', () => {
   assert.equal(promptOnScreen(['maki> Ready.', rule, '❯', rule, ' [BUILD]            ~/proj  anthropic/claude-opus-5'], 'maki'), false, 'idle');
   assert.equal(promptOnScreen([`╭ Queue ${'─'.repeat(51)}╮`, '│next task - Ctrl+Q to delete', bottom, rule, '❯ Queue another prompt...', rule, status], 'maki'), false, 'working');
   assert.equal(promptOnScreen(['you> Is the Question box titled Login?', rule, '❯', rule, status], 'maki'), false, 'the words alone');
+
+  // A copy of a box in its own chat asks nothing. Taken for a prompt, it held the mail of an idle agent for good.
+  for (const [name, screen] of Object.entries(asks)) {
+    const copy = screen.filter((l) => /[╭│╰]/.test(l));
+    const chat = (rows) => ['you> look at this:', ...rows, 'maki> Done.', rule, '❯', rule, status];
+    assert.equal(promptOnScreen(chat(copy), 'maki'), false, `${name}, pasted by a person`);
+    assert.equal(promptOnScreen(chat(copy.map((l) => `  ${l}`)), 'maki'), false, `${name}, from a file`);
+  }
 });

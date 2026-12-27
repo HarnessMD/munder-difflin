@@ -465,7 +465,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
-        if (providerPreset(provider).initialPromptFlag === '--') promptArgs = 2;
+        // Counted from the hive's own `--`, so the resume flag stays in front of the brief if the hive adds more words.
+        const brief = providerPreset(provider).initialPromptFlag === '--' ? inj.args.lastIndexOf('--') : -1;
+        if (brief >= 0) promptArgs = inj.args.length - brief;
         seedPrompt = inj.seedPrompt;
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
@@ -623,7 +625,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const recorded = opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [];
       const walked = typedOk ? [typedSid] : recorded.filter(fits);
       if (!typedOk && !walked.length && (typedSid || recorded.some(Boolean))) {
-        console.warn(`[resume] ${opts.hive.id}: no typed or recorded session is one ${provider} can open - starting a fresh session`);
+        console.warn(`[resume] ${opts.hive.id}: no typed or recorded session is one ${provider} can open (${[typedSid, ...recorded].filter(Boolean).join(', ')}) - starting a fresh session`);
         resumeNotFound = true;
       }
       const listDir: DirLister = (d) => { try { return readdirSync(d); } catch { return null; } };
