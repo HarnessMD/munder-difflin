@@ -9,6 +9,7 @@
  * is any `PtyOwner`. Config and the secret store come from main through the
  * deps.
  */
+import { randomUUID } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, sep, dirname } from 'node:path';
 import { homedir } from 'node:os';
@@ -430,6 +431,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // result so the renderer types it through the per-pty write-chain. (ondev-b)
     let seedPrompt: string | undefined;
     let introAt = -1;
+    let full = '';
     let short = '';
     let shorten = false;
     if (opts.hive && hive.enabled()) {
@@ -468,6 +470,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         if (inj.intro) {
           const index = inj.args.lastIndexOf(inj.intro.full);
           if (index >= 0) introAt = base.length + index;
+          full = inj.intro.full;
           short = inj.intro.short;
         }
         opts.args = [...base, ...inj.args];
@@ -809,9 +812,13 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // restore mints a new grant against this launch's port. Not in asGiven, so a
     // later restart is granted fresh too.
     if (opts.hive) opts.env = { ...(opts.env ?? {}), ...brokerGrants.grant(opts.id, opts.env?.AGENT_DIR) };
+    const launch = opts.hive && introAt >= 0 && !shorten && RESUME_INTRO_TRUSTED.has(provider)
+      ? randomUUID() : undefined;
+    if (opts.hive) hive.cancelPendingIntro(opts.hive.id, opts.id);
+    if (launch) opts.env = { ...opts.env, MD_INTRO_LAUNCH: launch };
     const res = ptyManager.spawn(opts, owner);
-    if (res.ok && opts.hive && introAt >= 0 && !shorten && RESUME_INTRO_TRUSTED.has(provider)) {
-      hive.markIntroduced(opts.hive.id, resumedSession);
+    if (res.ok && !res.cmdFallback && opts.hive && launch) {
+      hive.expectIntro(opts.hive.id, opts.id, launch, full, resumedSession);
     }
     if (!res.ok && opts.hive) brokerGrants.release(opts.id);
     if (res.ok) analytics.track('agent_spawned', { provider });

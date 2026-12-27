@@ -47,6 +47,7 @@ interface HookPayload {
   hook_event_name?: string;
   agent_id?: string | null;
   session_id?: string;
+  intro_launch?: string;
   transcript_path?: string;
   /** Status-line payloads only: the session's live context accounting. */
   context_window?: { total_input_tokens?: number; context_window_size?: number };
@@ -669,6 +670,12 @@ export class HookServer {
     // Capture the Claude Code session id for idempotent --resume + cost dedup
     // (Lane A #6.6a). Cheap: recordSession writes only when it changes.
     if (agentId && p.session_id) this.hive.recordSession(agentId, p.session_id);
+
+    if (agentId && p.intro_launch && !p.agent_type &&
+        (event === 'SessionStart' || event === 'UserPromptSubmit' || event === 'Stop' ||
+         event === 'StopFailure' || event === 'SessionEnd')) {
+      this.hive.noteIntroHook?.(agentId, p.intro_launch, event, p.session_id, p.prompt);
+    }
 
     // CostSample — synthesized by the proxy-bridge sidecar (qwen) on every
     // response with usage. Persist it to the SAME cost ledger as Claude's OTel

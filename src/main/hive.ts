@@ -267,8 +267,8 @@ export interface RegistryAgent extends AgentMeta {
    *  shared/resumeKey.ts. A restart walks these when the current key has no
    *  transcript, so the real session is still findable. */
   sessionHistory?: string[];
-  /** Session last given the full hive intro, invalidated on clear or compaction. */
-  introSession?: string;
+  /** Completed intro turn. Older introSession markers proved only that a PTY started. */
+  confirmedIntroSession?: string;
   /** Sessions the CLI refused to reopen, most recent first, bounded (0.5.8). A
    *  restart never tries one of these again: see shared/resumeRetry.ts. */
   refusedSessions?: string[];
@@ -1647,7 +1647,7 @@ export class HiveManager {
     reg.agents[meta.id] = {
       ...prev,
       ...meta,
-      introSession: prev?.introSession,
+      confirmedIntroSession: prev?.confirmedIntroSession,
       capabilities: meta.capabilities ?? prev?.capabilities ?? [],
       role,
       status: 'idle',
@@ -2237,20 +2237,52 @@ export class HiveManager {
     }
   }
 
-  private readonly pendingIntro = new Set<string>();
+  private readonly pendingIntro = new Map<string, {
+    ptyId: string; launch: string; sid?: string; prompt: string; submitted?: boolean;
+  }>();
+
+  expectIntro(agentId: string, ptyId: string, launch: string, prompt: string, sid?: string): void {
+    this.pendingIntro.set(agentId, { ptyId, launch, prompt, sid });
+  }
+
+  cancelPendingIntro(agentId: string, ptyId: string): void {
+    if (this.pendingIntro.get(agentId)?.ptyId === ptyId) this.pendingIntro.delete(agentId);
+  }
+
+  /** SessionStart and usage samples identify a session, not a completed prompt.
+   * Require the exact initial input and the end of that turn from the same launch. */
+  noteIntroHook(agentId: string, launch: string, event: string, sid?: string, prompt?: string): void {
+    const pending = this.pendingIntro.get(agentId);
+    if (!pending || pending.launch !== launch) return;
+    if (event === 'SessionStart' && !pending.submitted && sid && (!pending.sid || pending.sid === sid)) {
+      pending.sid = sid;
+      return;
+    }
+    if (event === 'UserPromptSubmit' && !pending.submitted && sid && (!pending.sid || pending.sid === sid)
+        && prompt === pending.prompt) {
+      pending.sid = sid;
+      pending.submitted = true;
+      return;
+    }
+    this.pendingIntro.delete(agentId);
+    if (event === 'Stop' && pending.submitted && sid && sid === pending.sid) this.markIntroduced(agentId, sid);
+  }
 
   introducedSession(agentId: string): string | undefined {
     const { agents } = this.registry();
-    return Object.hasOwn(agents, agentId) ? agents[agentId].introSession : undefined;
+    return Object.hasOwn(agents, agentId) ? agents[agentId].confirmedIntroSession : undefined;
   }
 
-  /** A fresh launch learns its session id only from the first hook. */
-  markIntroduced(agentId: string, sid?: string): void {
-    if (sid) return this.setIntroSession(agentId, sid);
-    if (Object.hasOwn(this.registry().agents, agentId)) this.pendingIntro.add(agentId);
+  markIntroduced(agentId: string, sid: string): void {
+    this.setIntroSession(agentId, sid);
   }
 
   forgetIntroduced(agentId: string, sessionId?: string): void {
+    if (sessionId) {
+      for (const [id, pending] of this.pendingIntro) {
+        if (pending.sid === sessionId) this.pendingIntro.delete(id);
+      }
+    }
     this.setIntroSession(agentId, undefined, sessionId);
   }
 
@@ -2262,13 +2294,13 @@ export class HiveManager {
       const reg = this.registry();
       if (!Object.hasOwn(reg.agents, agentId)) return;
       const agent = reg.agents[agentId];
-      let changed = agent.introSession !== sid;
-      agent.introSession = sid;
+      let changed = agent.confirmedIntroSession !== sid;
+      agent.confirmedIntroSession = sid;
       // An adopted session can also be resumed by its original owner.
       if (invalidated) {
         for (const peer of Object.values(reg.agents)) {
-          if (peer.provider === agent.provider && peer.introSession === invalidated) {
-            delete peer.introSession;
+          if (peer.provider === agent.provider && peer.confirmedIntroSession === invalidated) {
+            delete peer.confirmedIntroSession;
             changed = true;
           }
         }
@@ -2279,7 +2311,7 @@ export class HiveManager {
 
   /**
    * Persist the agent's Claude Code session_id (Lane A #6.6a). Captured from hook
-   * payloads; written only for a new session or a pending full intro, so this is a
+   * payloads; written only when it actually changes (a new session), so this is a
    * no-op on the vast majority of hook events. The id is the `--resume` key for
    * idempotent resume after a crash/restart AND the accounting/dedup key for cost
    * samples. Best-effort — never throws into a hook handler.
@@ -2291,13 +2323,10 @@ export class HiveManager {
       const reg = this.registry();
       // Own entries only: the id comes from a hook payload, and '__proto__' must not reach Object.prototype.
       const agent = Object.hasOwn(reg.agents, agentId) ? reg.agents[agentId] : undefined;
-      if (!agent) return;
+      if (!agent || agent.sessionId === sessionId) return; // unknown agent or unchanged → no write
       // Never a key the agent's engine refuses on sight (a Claude child's hook under an OpenCode agent).
       if (!sessionIdFits(agent.provider, sessionId)) return;
-      const pending = this.pendingIntro.delete(agentId);
-      if (!pending && agent.sessionId === sessionId) return;
-      if (pending) agent.introSession = sessionId;
-      if (agent.sessionId !== sessionId) agent.sessionHistory = pushSessionHistory(agent.sessionHistory, agent.sessionId);
+      agent.sessionHistory = pushSessionHistory(agent.sessionHistory, agent.sessionId);
       agent.sessionId = sessionId;
       agent.lastSeen = Date.now();
       this.atomicWriteJson(join(root, 'registry.json'), reg);
@@ -5121,6 +5150,7 @@ readHookStdin(isStatus ? ${HOOK_STATUS_PHASE_TIMEOUT_MS} : ${HOOK_PHASE_TIMEOUT_
   let payload = {};
   try { payload = JSON.parse(data || '{}'); } catch (_) {}
   if (!payload.agent_id) payload.agent_id = process.env.AGENT_ID || null;
+  payload.intro_launch = process.env.MD_INTRO_LAUNCH;
   // What a tool gave back is never read by the app, and an image or a PDF read made the frame 310 to 327 KB,
   // over the listener's 256 KB, so the whole event was refused. It goes nowhere now. A payload still too large (a
   // very long prompt, a tool asked to write a large file) keeps the prompt's end, which proves it was taken, and

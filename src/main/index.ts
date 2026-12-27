@@ -1557,6 +1557,7 @@ function teardownPty(id: string, reason: TeardownReason): void {
   // 1) Archive the agent — retained + flagged; only live-PTY agents are active.
   const agentId = ptyToAgent.get(id);
   if (agentId) {
+    hive.cancelPendingIntro(agentId, id);
     ptyToAgent.delete(id);
     // Only an ending of its own is kept for a reload; any other ending is a person's or a restart.
     if (reason !== 'exit') endedAgents.delete(agentId);
