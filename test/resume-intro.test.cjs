@@ -78,6 +78,25 @@ test('the hive supplies both prompts and persists only the first fresh session',
   assert.deepEqual([...RESUME_INTRO_TRUSTED], ['codex']);
 });
 
+// A resumed turn must end by itself: an earlier note ("wait for hive mail")
+// made a live model call a sleep tool for hours. Wording only; gating is tested below.
+test('the resume note ends the turn and the short prompt stays small', async t => {
+  assert.ok(RESUME_NOTE.includes('end your turn'));
+  assert.ok(RESUME_NOTE.includes('do not call any tool'));
+  assert.ok(RESUME_NOTE.includes('Do not sleep, wait or poll'));
+  assert.ok(!/wait for hive mail/i.test(RESUME_NOTE));
+  assert.ok(RESUME_NOTE.startsWith('The office app restarted and resumed this session.'));
+  const { home, hive, meta } = fixture(t);
+  const { args, intro } = await hive.ensureAgent(meta);
+  assert.equal(args.at(-1), intro.full);
+  assert.ok(!intro.full.includes(RESUME_NOTE));
+  assert.ok(intro.short.endsWith('\n' + RESUME_NOTE));
+  assert.equal(intro.short.split('\n').length, 3);
+  assert.ok(intro.short.length < 800, 'short prompt ' + intro.short.length);
+  assert.ok(intro.short.length * 5 < intro.full.length, 'short ' + intro.short.length + ' vs full ' + intro.full.length);
+  assert.ok(home);
+});
+
 test('only clear and compaction hooks invalidate the intro', async () => {
   const calls = [];
   const hive = { appendLog() {}, isGod: () => false, forgetIntroduced: id => calls.push(id) };
