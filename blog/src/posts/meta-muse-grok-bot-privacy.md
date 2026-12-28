@@ -42,7 +42,7 @@ We read both security pages, [Meta's Muse privacy page](https://www.meta.com/hel
 | --- | --- | --- | --- |
 | Where does the agent run? | An isolated cloud computer per person | One cloud computer per account, shared by all your Bots | Your own computer |
 | Can the AI see your passwords? | No, they sit in a store the model cannot read | Not the passwords in its Vault, but every Bot can use them. In the app, a Bot can see a saved card's number | Keys go into a write only broker on your machine |
-| Who approves risky actions? | Checks that run outside the AI, plus your approval for emails and purchases | Auto Review, which SpaceXSI says is model based, or you when it asks. Email and Slack drafts wait for you by default | You set each agent's autonomy, and a circuit breaker stops runaways |
+| Who approves risky actions? | Checks that run outside the AI, plus your approval for emails and purchases | Auto Review, which SpaceXSI says is model based, or you when it asks. Gmail, Outlook and Slack drafts wait for you by default | You set each agent's autonomy, and a circuit breaker stops runaways |
 | Does it train on your chats? | Yes by default, you can switch it off | Not with Privacy Mode on, say [the docs](https://docs.grok.com/grok-bot/security/data-and-privacy) | The app does not; the AI engine you pick follows its own policy |
 | Where is your data? | Meta's cloud | The company's servers; the Bots' computer runs in the US | Your disk |
 | Can you run it yourself? | No | No | Yes, it is open source (MIT) |

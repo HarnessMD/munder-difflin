@@ -15,7 +15,7 @@ faq:
   - q: "Is there a Pi alternative with permissions built in?"
     a: "Yes. Claude Code has permission modes, from Manual, which asks before edits and commands, to auto, which runs actions with background safety checks. Codex CLI runs in a sandbox and asks before it leaves the workspace or uses the network. Pi's README says it does not include a built in permission system and points to containers or a sandbox instead, as of 26 Oct 2026."
   - q: "Can I keep Pi and use other agents too?"
-    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of the CLIs it runs, next to Claude Code, Codex and OpenCode."
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of the CLIs it runs, next to Claude Code, Codex and OpenCode. There, Pi and OpenCode need our Pro, Max or Teams plan."
   - q: "Which Pi alternative works outside the terminal?"
     a: "Hermes Agent, Munder Difflin and Goose. Munder Difflin is a desktop app. Hermes Agent's README says it runs in Telegram, Discord, Slack, WhatsApp, Signal and the CLI from one gateway. Goose ships a desktop app and a CLI. Both checked 26 Oct 2026."
 ---
@@ -62,7 +62,7 @@ Seven tools pass, each live with a release in October 2026.
 | --- | --- | --- | --- |
 | Pi | MIT | 40+ providers (27 Dec 2026), Ollama too | Free; you pay your model provider. |
 | OpenCode | MIT | 75+ LLM providers, local included | Free to use. |
-| Munder Difflin | MIT | The CLIs you run, Pi included | Free and open source. |
+| Munder Difflin | MIT | The CLIs you run, Pi included | Free and open source; Pi needs our Pro, Max or Teams plan. |
 | Claude Code | None listed on GitHub | Claude | In Pro, $20 if billed monthly (26 Oct 2026). |
 | Codex CLI | Apache 2.0 | OpenAI | CLI from Plus, $20 a month (26 Oct 2026), or an API key. |
 | Hermes Agent | MIT | Any model, Nous Portal and OpenRouter among them | Free; you pay your model provider. |

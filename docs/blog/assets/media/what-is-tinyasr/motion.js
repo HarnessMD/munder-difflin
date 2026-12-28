@@ -1,4 +1,4 @@
-/* Bright coded scenes for "Claude for Blender: tell it what to build". Vanilla JS, no library.
+/* Bright coded scenes for "What is TinyASR?". Vanilla JS, no library.
    <figure class="mg" data-scene="NAME"> holds a still image; this script swaps in a live SVG.
    Plays only in view, honours reduced motion, "?mgstill" freezes each scene on its still frame. */
 (() => {
@@ -433,180 +433,219 @@
   const armW = (K, n, a, b, w = 7) => { seg1(K, a, b, OUTL, w); seg1(K, a, b, tint(n, 6, 21), w - 2); hand(K, n, b); };
   const ell = (K, cx, cy, rx, ry, c) => { for (let y = -ry; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / ((ry + 0.4) * (ry + 0.4))))); K.R(cx - w, cy + y, w * 2 + 1, 1, c); } };
   const popPut = (g, t, a, x, y) => { const k = pop(t, a); see(g, k > 0 ? 1 : 0); put(g, x, y, k || 0.01, k || 0.01); };
-  /* the agent: a small robot, 27 wide, 47 high with its aerial. aL and aR are the points its hands hold, ey lifts or lowers its eyes */
+  const YLW = "#FFDF45", YLD = "#DDBF3A", YLL = "#FFF6BF", MNT = "#7FD8AE", MNL = "#BFF0D8", MND = "#5FC296", GLS = "#EAF6FF";
+  /* the same painter, cut to a rectangle */
+  const clip = (K, x0, y0, x1, y1) => pxPaint({ fillStyle: "", fillRect(x, y, w, h) { const a = Math.max(x, x0), b = Math.max(y, y0), c = Math.min(x + w, x1), d = Math.min(y + h, y1); if (c > a && d > b) K.R(a, b, c - a, d - b, this.fillStyle); } });
+  /* the agent of this page: 27 wide, 47 high with its aerial. aL and aR are the points its hands hold, step lifts one foot, coat dresses it in white, sit puts it on the floor, strain screws up its eyes */
   const robo = (K, cx, foot, C, o = {}) => {
-    const { R, P, rbox } = K, { d = 0, aL, aR, happy = 0, ey = 0 } = o; cx = Math.round(cx); foot = Math.round(foot);
-    const limb = (k, to) => { const a = [cx + k * 9, foot - 15], b = to || [cx + k * 13, foot - 8]; seg1(K, a, b, OUTL, 5); seg1(K, a, b, C.c, 3); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 3, OUTL); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 2, C.l); };
-    [cx - 8, cx + 2].forEach((x) => rbox(x, foot - 7, 7, 7, C.c)); if (!aL) limb(-1); if (!aR) limb(1);
-    rbox(cx - 10, foot - 21, 21, 16, C.c); R(cx - 9, foot - 20, 19, 1, C.l); R(cx, foot - 45, 1, 5, OUTL); pxDisc(K, cx, foot - 46, 2, OUTL); K.R(cx - 1, foot - 47, 3, 3, "#FFE08C");
-    [cx - 15, cx + 13].forEach((x) => rbox(x, foot - 34, 3, 8, "#FFE08C")); rbox(cx - 13, foot - 41, 27, 22, C.c); R(cx - 12, foot - 40, 25, 1, C.l); rbox(cx - 11, foot - 38, 23, 16, "#FFFFFF", "#FFFFFF");
-    [cx - 6 + d, cx + 4 + d].forEach((x) => { if (happy) { P(x, foot - 32, OUTL); R(x + 1, foot - 33, 1, 1, OUTL); P(x + 2, foot - 32, OUTL); } else { R(x, foot - 34 + ey, 3, 4, OUTL); P(x, foot - 34 + ey, "#FFFFFF"); } });
-    R(cx - 2 + d, foot - 26, 5, 1, OUTL); P(cx - 3 + d, foot - 27, OUTL); P(cx + 3 + d, foot - 27, OUTL); [cx - 9, cx + 8].forEach((x) => R(x, foot - 28, 2, 1, C.l)); if (aL) limb(-1, aL); if (aR) limb(1, aR);
+    const { R, P, rbox } = K, { d = 0, up = 0, aL, aR, happy = 0, unsure = 0, step = 0, coat = 0, sit = 0, strain = 0, na = 0 } = o; cx = Math.round(cx); foot = Math.round(foot); const B = coat ? "#FFFFFF" : C.c;
+    const limb = (k, to) => { const a = [cx + k * 9, foot - 15], b = to || [cx + k * 13, foot - 8]; seg1(K, a, b, OUTL, 5); seg1(K, a, b, B, 3); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 3, OUTL); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 2, coat ? C.c : C.l); };
+    if (!sit) [cx - 8, cx + 2].forEach((x, i) => rbox(x, foot - 7 - (step === i + 1 ? 2 : 0), 7, 7, C.c)); const hi = (q) => q && q[1] < foot - 28; if (!na) { if (!aL || hi(aL)) limb(-1, aL); if (!aR || hi(aR)) limb(1, aR); }
+    rbox(cx - 10, foot - 21, 21, 16, B); R(cx - 9, foot - 20, 19, 1, coat ? "#FFFFFF" : C.l);
+    if (coat) { R(cx, foot - 19, 1, 14, "#C3CCDA"); [[-4, 3], [3, 4]].forEach(([a, h]) => R(cx + a - 1, foot - 20, 3, h, C.c)); R(cx + 3, foot - 13, 5, 4, "#C3CCDA"); R(cx + 4, foot - 12, 3, 2, "#EEF2F8"); }
+    if (sit) [cx - 6, cx + 6].forEach((x) => { pxDisc(K, x, foot - 4, 5, OUTL); pxDisc(K, x, foot - 4, 4, C.c); pxDisc(K, x, foot - 4, 2, C.l); });
+    R(cx, foot - 45, 1, 5, OUTL); pxDisc(K, cx, foot - 46, 2, OUTL); K.R(cx - 1, foot - 47, 3, 3, YLW);
+    [cx - 15, cx + 13].forEach((x) => rbox(x, foot - 34, 3, 8, YLW)); rbox(cx - 13, foot - 41, 27, 22, C.c); R(cx - 12, foot - 40, 25, 1, C.l); rbox(cx - 11, foot - 38, 23, 16, "#FFFFFF", "#FFFFFF");
+    [cx - 6 + d, cx + 4 + d].forEach((x, i) => { if (strain) { const m = i ? -1 : 1, q = i ? x + 2 : x; [[0, 0], [1, 1], [2, 2], [1, 3], [0, 4]].forEach(([a, b]) => P(q + a * m, foot - 35 + b, OUTL)); } else if (happy) { P(x, foot - 32, OUTL); R(x + 1, foot - 33, 1, 1, OUTL); P(x + 2, foot - 32, OUTL); } else { R(x, foot - 34 - up, 3, 4, OUTL); P(x, foot - 34 - up, "#FFFFFF"); } });
+    if (strain) { R(cx - 3 + d, foot - 28, 7, 4, OUTL); R(cx - 2 + d, foot - 27, 5, 2, "#FFFFFF"); P(cx + d, foot - 27, "#C3CCDA"); P(cx + d, foot - 26, "#C3CCDA"); } else if (unsure) { R(cx - 3 + d, foot - 26, 3, 1, OUTL); R(cx + d, foot - 27, 3, 1, OUTL); R(cx - 7 + d, foot - 37, 4, 1, OUTL); R(cx + 4 + d, foot - 36, 4, 1, OUTL); } else { R(cx - 2 + d, foot - 26, 5, 1, OUTL); P(cx - 3 + d, foot - 27, OUTL); P(cx + 3 + d, foot - 27, OUTL); } [cx - 9, cx + 8].forEach((x) => R(x, foot - 28, 2, 1, C.l)); if (aL && !hi(aL)) limb(-1, aL); if (aR && !hi(aR)) limb(1, aR);
   };
-  const MNT = "#7FD8AE", MNL = "#BFF0D8", MND = "#5FC296", GLS = "#EAF6FF", SK = { c: "#8FC3F7", l: "#DCEEFF" };
-  const walk = (t, on) => (on ? Math.floor(t * 8) % 2 : 0);
-  const eio = (t, a, b) => io(cl((t - a) / (b - a)));
+  const SK = { c: "#8FC3F7", l: "#DCEEFF" }, LI = { c: "#B69CFF", l: "#E6DEFF" }, YE = { c: "#FFD978", l: "#FFF3CC" }, BLU = "#6C8EF5", PYL = "#FFE08C", SHD = "rgba(38,34,46,0.16)";
+  /* how far along a move is, eased; and which foot is up while walking */
+  const mov = (t, a, b) => io(cl((t - a) / (b - a))), run1 = (t, a, b) => cl((t - a) / (b - a)), ft = (t, on, s = 7) => (on ? 1 + (Math.floor(t * s) % 2) : 0);
+  /* a bright room with its own wall and floor */
+  const hall = (K, W, H, fy, a, b, stripe, floor = ["#EBD9BC", "#DDC8A4"]) => { const { R } = K; K.vgrad(0, 0, W, fy - 5, a, b, 6); for (let x = 8; x < W; x += 14) R(x, 0, 1, fy - 5, stripe); R(0, fy - 5, W, 5, "#FFFFFF"); R(0, fy, W, 1, "#D8C7A4"); R(0, fy + 1, W, H - fy - 1, floor[0]); for (let y = fy + 9; y < H; y += 9) { R(0, y, W, 1, floor[1]); for (let x = (y * 7) % 60; x < W; x += 60) R(x, y - 8, 1, 8, floor[1]); } };
+  const pane = (K, x, y, w, h) => { const { R, box } = K; box(x, y, w, h, "#C29468"); K.vgrad(x + 2, y + 2, w - 4, h - 4, "#BFE3FA", "#FFF6DC", 5); R(x + Math.floor(w / 2) - 1, y + 1, 2, h - 2, "#C29468"); };
   const smile = (K, n, x, y) => { const m = "#9E5650"; K.R(x + 10, y + 25, 16, 7, tint(n, 8, 10)); K.R(x + 13, y + 27, 10, 2, m); K.R(x + 11, y + 25, 2, 2, m); K.R(x + 23, y + 25, 2, 2, m); };
-  const flat = (K, n, x, y) => { K.R(x + 10, y + 25, 16, 7, tint(n, 8, 10)); K.R(x + 13, y + 27, 10, 2, "#9E5650"); };
-  /* the arm of a cast member at its small size */
-  const armS = (K, n, a, b) => { seg1(K, a, b, OUTL, 5); seg1(K, a, b, tint(n, 4, 21), 3); K.rbox(Math.round(b[0]) - 2, Math.round(b[1]) - 2, 5, 5, tint(n, 8, 10)); };
-  /* this page: a plain 3D workshop in grey, lilac, mint and sky. No orange, no brown near the solids */
-  const GR = "#8E949E", GL = "#C9CFDD", LIC = "#B69CFF", LIL2 = "#E0D6FF", PY = "#FFE08C";
-  const lens = (K, cx, cy, r) => { for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) { const d = Math.sqrt(x * x + y * y); if (d <= r + 1.2) K.P(cx + x, cy + y, d > r + 0.3 ? OUTL : d > r - 1.7 ? "#8FA9F8" : d > r - 2.6 ? OUTL : "rgba(207,228,245,0.4)"); } };
-  /* a cube seen a little from the right and above: w wide, h high, e deep */
-  const cube = (K, x, y, w, h, e, c = ["#E9ECF4", "#C3CADB", "#F8F9FC"]) => { x = Math.round(x); y = Math.round(y); const u = Math.round(e * 0.6); poly(K, [[x, y], [x + e, y - u], [x + w + e, y - u], [x + w, y]], c[2]); poly(K, [[x + w, y], [x + w + e, y - u], [x + w + e, y + h - u], [x + w, y + h]], c[1]); K.box(x, y, w + 1, h + 1, c[0]); K.R(x + 1, y + 1, w - 1, 1, "#FFFFFF"); };
-  /* a wall with a fine grid */
-  const gridWall = (K, W, H, fy) => { K.vgrad(0, 0, W, fy, "#F3F7FF", "#FCFDFF", 6); for (let x = 9; x < W; x += 10) K.R(x, 0, 1, fy, "#E3EBFA"); for (let y = 8; y < fy; y += 10) K.R(0, y, W, 1, "#E3EBFA"); };
-  const tripod = (K, x, foot, left) => { const { R, rbox: rb } = K, rbox = (a, b, w, h, c) => rb(left ? 2 * x - a - w : a, b, w, h, c); [[-6, 0], [6, 0], [0, 0]].forEach(([d]) => seg1(K, [x, foot - 16], [x + d, foot], OUTL, 2)); rbox(x - 6, foot - 25, 12, 9, "#6E7480"); rbox(x + 5, foot - 23, 6, 5, "#CFE4F5"); rbox(x - 5, foot - 30, 6, 6, GR); rbox(x + 1, foot - 29, 5, 5, GR); R(x - 5, foot - 24, 10, 1, "#A9B0BC"); };
+  /* an arm with a bent elbow, so it goes round a face or a chin */
+  const turn2 = (c, a) => (x, y) => [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)];
+  const rr = (K, c, w, h, a, r, fill, line = OUTL) => { const q = turn2(c, a), P0 = []; [[1, -1, -90], [1, 1, 0], [-1, 1, 90], [-1, -1, 180]].forEach(([i, j, d]) => { for (let k = 0; k <= 4; k++) { const z = ((d + k * 22.5) * Math.PI) / 180; P0.push(q(i * (w / 2 - r) + Math.cos(z) * r, j * (h / 2 - r) + Math.sin(z) * r)); } }); poly(K, P0, fill, line); };
+  const tube = (K, pts, w, c, l) => { [[OUTL, w + 2], [c, w]].forEach(([k, q]) => { for (let i = 0; i + 1 < pts.length; i++) { seg1(K, pts[i], pts[i + 1], k, q); } }); if (l) for (let i = 0; i + 1 < pts.length; i++) seg1(K, [pts[i][0] - 1, pts[i][1] - Math.floor(w / 4)], [pts[i + 1][0] - 1, pts[i + 1][1] - Math.floor(w / 4)], l, Math.max(1, Math.floor(w / 5))); };
+  const spline = (p) => { const o = []; for (let i = 0; i + 1 < p.length; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c, n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) * 1.3) + 1; for (let k = 0; k < n; k++) { const u = k / n, u2 = u * u, u3 = u2 * u; o.push([0, 1].map((q) => 0.5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u2 + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u3))); } } o.push(p[p.length - 1]); return o; };
+  const arm2 = (K, n, a, e, b) => { [[OUTL, 7], [tint(n, 6, 21), 5]].forEach(([c, w]) => { seg1(K, a, e, c, w); seg1(K, e, b, c, w); }); hand(K, n, b); };
+  /* round shapes that belong together, with one line round all of them: [x, y, rx, ry] */
+  const lump = (K, E, c) => { E.forEach(([x, y, a, b]) => ell(K, Math.round(x), Math.round(y), a + 1, b + 1, OUTL)); E.forEach(([x, y, a, b]) => ell(K, Math.round(x), Math.round(y), a, b, c)); };
+  const puff = (K, x, y, r, c = "#FFFFFF") => { if (r > 0) { pxDisc(K, Math.round(x), Math.round(y), Math.round(r) + 1, "#C9CFDC"); pxDisc(K, Math.round(x), Math.round(y), Math.round(r), c); } };
+  const plus = (K, x, y, c = "#6C8EF5") => { x = Math.round(x); y = Math.round(y); K.R(x, y - 2, 1, 5, c); K.R(x - 2, y, 5, 1, c); K.P(x, y, "#FFFFFF"); };
+  /* the same painter, moved to the side */
+  const slide = (K, dx, dy = 0) => pxPaint({ fillStyle: "", fillRect(x, y, w, h) { K.R(x + dx, y + dy, w, h, this.fillStyle); } });
+  /* the hand of an agent, on top of what it holds */
+  const limb1 = (K, h) => { pxDisc(K, Math.round(h[0]), Math.round(h[1]), 3, OUTL); pxDisc(K, Math.round(h[0]), Math.round(h[1]), 2, SK.l); };
+  /* the painter turned by quarter turns, or mirrored */
+  const turnP = (K, cx, cy, q, m = 0) => pxPaint({ fillStyle: "", fillRect(x, y, w, h) { let a = x - cx, b = y - cy, c = w, d = h; for (let i = 0; i < q; i++) { const n = [-(b + d), a, d, c]; a = n[0]; b = n[1]; c = n[2]; d = n[3]; } if (m) a = -(a + c); K.R(cx + a, cy + b, c, d, this.fillStyle); } });
+  /* leans what it paints to the side, more the higher it is over f */
+  const leanP = (K, f, k) => pxPaint({ fillStyle: "", fillRect(x, y, w, h) { for (let j = 0; j < h; j++) K.R(x + Math.round(Math.max(0, f - y - j) * k), y + j, w, 1, this.fillStyle); } });
+  /* tilts what it paints round cx */
+  const tiltP = (K, cx, k) => pxPaint({ fillStyle: "", fillRect(x, y, w, h) { for (let i = 0; i < w; i++) K.R(x + i, y + Math.round((x + i - cx) * k), 1, h, this.fillStyle); } });
+  /* the grown up people of this page, in their own clothes */
+  const wear = (key, from, m) => { const p = CAST[from].p.slice(); Object.keys(m).forEach((i) => (p[+i] = m[i])); CAST[key] = { r: CAST[from].r, p }; };
+  wear("jimL", "jim", { 10: "#CDB8FF", 11: "#8F78E0", 12: "#B69CFF" });
+  wear("phyV", "phyllis", { 13: "#B69CFF", 14: "#E6DEFF", 15: "#8F78E0" });
+  wear("ryaL", "ryan", { 10: "#B69CFF", 11: "#8F78E0" });
+  wear("pamG", "pam", { 14: "#7FD8AE", 15: "#5FC296" });
+  /* a rope of discs along a smooth path: r is its radius, or a function of how far along it is */
+  const worm = (K, pts, r, c, line = OUTL) => { const p = spline(pts), n = p.length - 1, q = (i) => Math.round(typeof r === "function" ? r(i / n) : r); if (line) p.forEach((a, i) => pxDisc(K, Math.round(a[0]), Math.round(a[1]), q(i) + 1, line)); p.forEach((a, i) => pxDisc(K, Math.round(a[0]), Math.round(a[1]), q(i), c)); return p; };
+  /* a very small agent: 15 wide, 28 high with its aerial */
+  const mini = (K, cx, f, C, o = {}) => { cx = Math.round(cx); f = Math.round(f); const { R, P, rbox } = K, { d = 0, step = 0, aL, aR, happy = 0, phones = 0, legs = 1 } = o;
+    const limb = (k, to) => { const a = [cx + k * 4, f - 8], b = to || [cx + k * 7, f - 5]; seg1(K, a, b, OUTL, 3); seg1(K, a, b, C.c, 1); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 2, OUTL); pxDisc(K, Math.round(b[0]), Math.round(b[1]), 1, C.l); };
+    if (legs) [cx - 5, cx + 1].forEach((x, i) => rbox(x, f - 4 - (step === i + 1 ? 2 : 0), 5, 4, C.c)); const hi = (q) => q && q[1] < f - 16; if (!aL || hi(aL)) limb(-1, aL); if (!aR || hi(aR)) limb(1, aR); rbox(cx - 5, f - 11, 11, 8, C.c);
+    R(cx, f - 25, 1, 3, OUTL); pxDisc(K, cx, f - 26, 2, OUTL); R(cx - 1, f - 27, 3, 3, YLW); rbox(cx - 8, f - 23, 17, 14, C.c); R(cx - 7, f - 22, 15, 1, C.l); rbox(cx - 6, f - 20, 13, 9, "#FFFFFF", "#FFFFFF");
+    [cx - 3 + d, cx + 3 + d].forEach((x) => { if (happy) { P(x - 1, f - 16, OUTL); P(x, f - 17, OUTL); P(x + 1, f - 16, OUTL); } else R(x - 1, f - 18, 2, 3, OUTL); }); R(cx - 1 + d, f - 13, 3, 1, OUTL); P(cx - 2 + d, f - 14, OUTL); P(cx + 2 + d, f - 14, OUTL);
+    if (phones) { const H = [[cx - 9, f - 17], [cx - 8, f - 23], [cx - 3, f - 26], [cx + 3, f - 26], [cx + 8, f - 23], [cx + 9, f - 17]]; tube(K, H, 1, "#B69CFF"); [cx - 12, cx + 8].forEach((x) => rbox(x, f - 20, 5, 9, "#B69CFF")); }
+    if (aL && !hi(aL)) limb(-1, aL); if (aR && !hi(aR)) limb(1, aR); };
+  /* the plain mint phone, 24 wide and 38 high, with a small face. px py is its middle; m: 0 smile, 1 open, 2 chews, 3 licks its lips; ink writes three lines */
+  const fone = (K, px, py, o = {}) => { px = Math.round(px); py = Math.round(py); const { R, P, rbox } = K, { m = 0, w = 0, lick = 0, ink = 0, happy = 0 } = o, x = px - 12, y = py - 19; rbox(x, y, 25, 38, MNT); R(x + 1, y + 1, 23, 1, MNL); rbox(x + 2, y + 3, 21, 30, "#FFFFFF", MND); pxDisc(K, px, y + 35, 1, MNL);
+    [px - 5, px + 5].forEach((q) => { if (happy) { R(q - 2, y + 9, 1, 2, OUTL); R(q - 1, y + 8, 3, 1, OUTL); R(q + 2, y + 9, 1, 2, OUTL); } else { R(q - 1, y + 7, 3, 4, OUTL); P(q - 1, y + 7, "#FFFFFF"); } }); [px - 9, px + 7].forEach((q) => R(q, y + 13, 3, 2, "#F9D3DE"));
+    if (m === 1) { const a = Math.round(lerp(2, 5, w)), b = Math.round(lerp(1, 4, w)); ell(K, px, y + 17, a, b, OUTL); if (b > 2) ell(K, px, y + 18, a - 2, b - 2, "#F4A9BE"); }
+    else if (m === 2) { R(px - 3 + w, y + 15, 6, 2, OUTL); R(px + 4 - w * 2, y + 13, 3, 3, "#F9D3DE"); }
+    else { R(px - 3, y + 15, 7, 1, OUTL); P(px - 4, y + 14, OUTL); P(px + 4, y + 14, OUTL); if (m === 3) { const q = Math.round(lerp(px - 5, px + 2, lick)); rbox(q, y + 14, 5, 5, "#F4A9BE"); } }
+    [0, 1, 2].forEach((j) => { const L = [15, 15, 10][j], n = Math.floor(L * cl(ink - j)); for (let i = 0; i < n; i++) P(px - 7 + i, y + 20 + j * 4 + [0, 1, 2, 1][i % 4], BLU); }); };
 
   SC.hero = {
     w: 960, h: 540, dur: 4, still: 1.2,
     build(svg) {
-      return pxHero16(svg, "Claude for Blender: tell it what to build", (K, t) => {
-        const { R, P, box, rbox } = K, HZ = 104;
-        K.vgrad(0, 0, AW, HZ, "#E9F3FF", "#FBFDFF", 8); for (let x = 9; x < AW; x += 16) R(x, 0, 1, HZ, "#DDEAFB");
-        [[8, 8, 50], [262, 6, 50]].forEach(([x, y, w]) => { box(x, y, w, 40, "#A9B0BC"); K.vgrad(x + 3, y + 3, w - 6, 34, "#BFE0F7", "#FFF9E2", 5); R(x + w / 2 - 1, y + 3, 2, 34, "#A9B0BC"); });
-        /* the grid floor */
-        R(0, HZ, AW, AH - HZ, "#F1F5FD"); for (let i = -22; i <= 22; i++) seg1(K, [166 + i * 9, HZ], [166 + i * 34, AH], "#CBD8F0"); [0, 5, 12, 21, 32, 46, 62].forEach((d) => R(0, HZ + d, AW, 1, "#CBD8F0")); R(0, HZ, AW, 1, "#A9B8D6");
-        /* the second cube, untouched, under its dome */
-        { const x = 258, y = 74; ell(K, x + 24, 122, 34, 4, "rgba(38,34,46,0.12)"); cube(K, x, y, 36, 40, 13); for (let q = -58; q <= 0; q++) { const w = q < -26 ? Math.round(31 * Math.sqrt(Math.max(0, 1 - ((q + 26) * (q + 26)) / 1040))) : 31; R(x + 24 - w, 120 + q, w * 2 + 1, 1, "rgba(190,222,250,0.28)"); R(x + 24 - w, 120 + q, 1, 1, OUTL); R(x + 24 + w, 120 + q, 1, 1, OUTL); if (q < -26) { const w2 = Math.round(31 * Math.sqrt(Math.max(0, 1 - ((q + 25) * (q + 25)) / 1040))); if (w - w2 > 1) { R(x + 24 - w, 120 + q, w - w2, 1, OUTL); R(x + 24 + w2, 120 + q, w - w2, 1, OUTL); } } } R(x - 1, 84, 2, 22, "#FFFFFF"); R(x + 2, 76, 2, 6, "#FFFFFF"); rbox(x - 9, 119, 67, 5, LIC); R(x - 8, 120, 65, 1, LIL2); rbox(x + 21, 57, 7, 6, LIC); }
-        /* the big cube on its way to a cosy house */
-        const X = 124, Y = 74, WW = 84, B = 142, RY = 34, M = X + WW / 2, E = 20, U = 11; R(X + 6, B, WW + 26, 3, "rgba(38,34,46,0.14)");
-        poly(K, [[X + WW, Y], [X + WW + E, Y - U], [X + WW + E, B - U], [X + WW, B]], "#C3CADB"); poly(K, [[M, RY], [M + E, RY - U], [X + WW + E, Y - U], [X + WW, Y]], "#D9CEFF"); poly(K, [[X, B], [X, Y], [M, RY], [X + WW, Y], [X + WW, B]], "#EDF0F7"); for (let i = 1; i < 4; i++) seg1(K, [M + i * 10 + 1, RY + i * 9.5], [M + E + i * 10 + 1, RY - U + i * 9.5], "#B8A6F0");
-        seg1(K, [X + 2, Y + 1], [M, RY + 2], "#FFFFFF", 1);
-        /* a mint door, one window in place, the round hole for the next */
-        rbox(M - 11, 106, 23, 37, MNT); R(M - 10, 107, 21, 1, MNL); R(M + 6, 125, 2, 3, PY); box(M - 7, 111, 15, 11, "#DDF1FF"); R(M, 112, 1, 9, OUTL);
-        box(X + WW - 23, 84, 17, 17, "#FFFFFF"); R(X + WW - 21, 86, 13, 13, PY); R(X + WW - 15, 86, 1, 13, OUTL); R(X + WW - 21, 92, 13, 1, OUTL); pxDisc(K, X + 14, 92, 9, OUTL); pxDisc(K, X + 14, 92, 8, "#A9B2C6"); pxDisc(K, X + 15, 93, 7, "#BCC5D8");
-        /* the scaffold */
-        const pole = (x, a, b) => { R(x, a, 3, b - a, OUTL); R(x + 1, a, 1, b - a, "#DCE3F2"); }, plank = (x, y, w) => { box(x, y, w, 4, LIL2); R(x + 1, y + 1, w - 2, 1, "#FFFFFF"); };
-        pole(89, 44, 144); pole(112, 44, 144); [[89, 112, 70, 101], [89, 112, 128, 101]].forEach(([a, b, c, d]) => seg1(K, [a + 1, c], [b + 1, d], GR, 1)); plank(80, 103, 42); plank(80, 66, 50); pole(232, 26, 134); pole(254, 26, 134); plank(226, 60, 34);
-        /* one rolls the round window along the plank */
-        const rl = Math.round(Math.sin(t * 1.5) * 1.5); K.agent("kevin", 82, 71, 32); look(K, 82, 71, 1); { const c = 110 + rl, y = 93, a = t * 0.8; pxDisc(K, c, y, 9, OUTL); pxDisc(K, c, y, 8, "#FFFFFF"); pxDisc(K, c, y, 6, "#BFE0F7"); seg1(K, [c - Math.cos(a) * 6, y - Math.sin(a) * 6], [c + Math.cos(a) * 6, y + Math.sin(a) * 6], OUTL); seg1(K, [c + Math.sin(a) * 6, y - Math.cos(a) * 6], [c - Math.sin(a) * 6, y + Math.cos(a) * 6], OUTL); armS(K, "kevin", [95, 92], [c - 9, 90]); }
-        /* one hangs a lamp over the roof */
-        K.agent("angela", 92, 34, 32); look(K, 92, 34, 1, 1, 1); { const sw = Math.round(Math.sin(t * 2)); seg1(K, [108, 54], [160, 10], OUTL, 3); seg1(K, [108, 54], [160, 10], "#DCE3F2", 1); armS(K, "angela", [106, 55], [117, 46]); seg1(K, [160, 11], [160 + sw, 17], OUTL); const lx = 160 + sw; poly(K, [[lx - 3, 17], [lx + 3, 17], [lx + 8, 24], [lx - 8, 24]], MNT); R(lx - 3, 25, 7, 3, PY); [[-10, 27], [10, 27], [-6, 30], [6, 30]].forEach(([a, b]) => R(lx + a, b, 2, 1, "#F2C94C")); }
-        /* one lifts off a corner like cheese */
-        const up = Math.round(Math.sin(t * 1.8)); K.agent("phyllis", 236, 28, 32); look(K, 236, 28, -1); { const x = 194, y = 22 + up; poly(K, [[x + 30, y], [x + 38, y - 5], [x + 38, y + 25], [x + 30, y + 30]], "#C3CADB"); poly(K, [[x, y], [x + 8, y - 5], [x + 38, y - 5], [x + 30, y]], "#FFFFFF"); poly(K, [[x, y], [x + 30, y], [x + 30, y + 30]], "#EDF0F7"); [[17, 7, 2], [25, 15, 2]].forEach(([a, b, r]) => { pxDisc(K, x + a, y + b, r, "#C3CADB"); }); armS(K, "phyllis", [239, 49], [x + 36, y + 24]); armS(K, "phyllis", [239, 46], [x + 38, y + 8]); }
-        /* the first corner lies on the floor like a piece of cheese */
-        R(80, 143, 36, 2, "rgba(38,34,46,0.14)"); { const x = 82, y = 121; poly(K, [[x + 22, y], [x + 30, y - 5], [x + 30, y + 17], [x + 22, y + 22]], "#C3CADB"); poly(K, [[x, y + 22], [x + 22, y], [x + 22, y + 22]], "#EDF0F7"); poly(K, [[x, y + 22], [x + 22, y], [x + 30, y - 5], [x + 8, y + 17]], "#FFFFFF"); poly(K, [[x, y + 22], [x + 22, y], [x + 22, y + 22]], "#EDF0F7"); pxDisc(K, x + 16, y + 16, 2, "#C3CADB"); pxDisc(K, x + 19, y + 9, 1, "#C3CADB"); }
-        /* the creator on a stool, with a small megaphone */
-        const px = 18, py = 74; R(px - 1, 146, 40, 3, "rgba(38,34,46,0.14)"); [px + 6, px + 28].forEach((x) => box(x, 130, 4, 18, GR)); box(px + 8, 140, 22, 3, GR); fig(K, "jim", px, py, 1, 1); R(px + 2, 128, 34, 24, "rgba(0,0,0,0)"); rbox(px + 1, 127, 36, 6, LIC); R(px + 2, 128, 34, 1, LIL2);
-        { const mx = 58, my = 101; poly(K, [[mx, my - 3], [mx + 14, my - 10], [mx + 14, my + 8], [mx, my + 2]], LIL2); rbox(mx + 13, my - 12, 4, 22, LIC); rbox(mx - 4, my - 3, 5, 6, GR); armW(K, "jim", [px + 31, py + 45], [mx + 2, my + 8]); const k = Math.floor(t * 4) % 3; [0, 1].forEach((i) => { const r = 4 + i * 4; for (let a = -0.6; a <= 0.6; a += 0.06) P(Math.round(mx + 17 + Math.cos(a) * r), Math.round(my - 1 + Math.sin(a) * r * 1.3), i <= k || t < 1.3 ? "#7562D6" : "#CFC4F7"); }); }
+      return pxHero16(svg, "What is TinyASR?", (K, t) => {
+        const { R, P, box, rbox } = K, w4 = (Math.PI * 2 * t) / 4, b = Math.round(Math.sin(w4)), q = Math.floor(t * 6) % 2, FL = 112, F = 143, E = "#A9D0F7", EL = "#CBE4FD", ED = "#7FB0E4";
+        hall(K, AW, AH, FL, "#FFF8E0", "#FFFDF6", "#F6EACB");
+        pane(K, 222, 9, 58, 46); R(218, 55, 66, 3, "#DDB98D");
+        /* the person behind them, one finger on the lips */
+        { const n = "jimL", X = 281, Y = 74, S = tint(n, 8, 10); ell(K, X + 18, 138, 17, 2, SHD); fig(K, n, X, Y, -1); R(X + 10, Y + 25, 16, 7, S); R(X + 14, Y + 28, 9, 2, "#9E5650"); armW(K, n, [X + 5, Y + 45], [X + 2, Y + 58]); arm2(K, n, [X + 31, Y + 46], [X + 34, Y + 56], [X + 20, Y + 44]); rbox(X + 17, Y + 26, 5, 16, S); R(X + 18, Y + 38, 3, 6, S); }
+        /* the elephant: it kneels, so its front is low */
+        ell(K, 66, F, 78, 2, SHD);
+        worm(K, [[118, 108], [130, 124], [128, 131], [106, 134]], 8, ED);
+        poly(K, [[4, 96], [44, 96], [42, 142], [8, 142]], E); [12, 21, 30].forEach((x) => rbox(x, 137, 7, 5, "#FFFFFF"));
+        lump(K, [[54, 74, 78, 50], [138, 62, 32, 32]], E); ell(K, 46, 34, 36, 5, EL);
+        worm(K, [[92, 104], [104, 120], [104, 131], [72, 134]], 10, E); pxDisc(K, 92, 101, 14, E); poly(K, [[84, 113], [94, 113], [94, 123], [86, 122]], E, null); [0, 6].forEach((k) => rbox(60, 127 + k, 5, 6, "#FFFFFF"));
+        /* the trunk, curled */
+        { const p = worm(K, [[158, 64], [172, 78], [183, 93], [196, 99], [207, 93 + b], [207, 82 + b], [198, 78 + b], [193, 84 + b]], (u) => lerp(13, 4, Math.pow(u, 0.7)), E); const k = Math.floor(p.length * 0.72); worm(K, p.slice(k).filter((_, i) => i % 6 === 0 || i === p.length - k - 1), 4, E); ell(K, 150, 62, 17, 22, E); pxDisc(K, 162, 57, 6, E); pxDisc(K, 156, 79, 5, E); [0.26, 0.36, 0.46, 0.56].forEach((u) => { const i = Math.floor(p.length * u), a = p[i], c = p[i + 2], d = [-(c[1] - a[1]), c[0] - a[0]], m = Math.hypot(d[0], d[1]) || 1; seg1(K, [a[0] - (d[0] / m) * 5, a[1] - (d[1] / m) * 5], [a[0] + (d[0] / m) * 1, a[1] + (d[1] / m) * 1], ED, 1); }); }
+        /* the ear it lifts */
+        { const c = spline([[126, 60], [104, 66], [82, 50], [76, 26 - b], [88, 8 - b], [110, 6 - b], [130, 22], [134, 44], [126, 60]]), M = [106, 36]; poly(K, c, E); poly(K, c.map(([x, y]) => [M[0] + (x - M[0]) * 0.76, M[1] + (y - M[1]) * 0.76]), "#DCD0FF", null); }
+        rbox(145, 49, 10, 12, "#FFFFFF"); R(149, 52, 5, 8, OUTL); R(149, 52, 2, 2, "#FFFFFF"); [[144, 44], [146, 42], [148, 41], [150, 41], [152, 42], [154, 44]].forEach(([x, y]) => R(x, y, 2, 2, OUTL)); ell(K, 143, 72, 5, 3, "#F4C9D6"); spline([[140, 80], [147, 86], [156, 86]]).forEach((a) => R(Math.round(a[0]), Math.round(a[1]), 2, 2, OUTL));
+        /* the stool and the open matchbox */
+        ell(K, 252, F, 30, 2, SHD); [[226, 220], [276, 282]].forEach(([a, c]) => { seg1(K, [a, 118], [c, F - 1], OUTL, 5); seg1(K, [a, 118], [c, F - 2], "#DDB98D", 3); }); seg1(K, [223, 131], [279, 131], OUTL, 4); seg1(K, [223, 131], [279, 131], "#DDB98D", 2); rbox(216, 113, 72, 6, "#EBCFA3"); R(217, 114, 70, 1, "#FFF1D8");
+        rbox(252, 98, 33, 8, "#D8C7A4"); mini(K, 268, 113, SK, { d: -1, phones: 1, legs: 0, aL: [253, 95 + (q ? 2 : 0)], aR: [258, 97 - (q ? 2 : 0)] }); rbox(252, 104, 33, 10, "#FBF3E2"); R(253, 105, 31, 1, "#FFFFFF");
+        rbox(218, 99, 36, 15, BLU); R(219, 100, 34, 1, "#A9BFFF"); rbox(224, 103, 24, 8, YLL); [228, 235, 242].forEach((x) => { R(x, 107, 1, 3, "#A37853"); R(x - 1, 105, 3, 2, "#8F78E0"); });
+        /* the tiny typewriter and its long strip */
+        { const p = worm(K, [[234, 90], [231, 80], [222, 79], [217, 90], [215, 110], [212, 128], [200, 138], [182, 135], [160, 140], [134, 136], [104, 141], [72, 137], [38, 141], [-8, 138]], 3, "#FFFFFF"); p.forEach((a, i) => { if (i > 12 && i % 26 < 19) P(Math.round(a[0]), Math.round(a[1] + Math.sin(i * 0.55) * 1.4), BLU); }); }
+        rbox(228, 91, 18, 9, MNT); R(229, 92, 16, 1, MNL); rbox(226 + (q ? 1 : 0), 87, 18, 5, "#5A6072"); R(228, 88, 13, 1, "#8E949E"); [[240, 95], [243, 97], [240, 98]].forEach(([x, y]) => P(x, y, OUTL)); rbox(243, 95, 8, 5, "#FFFFFF"); [245, 247, 249].forEach((x) => P(x, 97, OUTL));
       });
     },
   };
 
-  SC.bridge = {
-    dur: 12, still: 11.5,
+  SC.sweets = {
+    dur: 15.6, still: 14.8,
     build(svg, api) {
-      const A0 = 0.8, A1 = 1.7, B0 = 2.6, B1 = 3.5, WK = 4, W2 = 4.8, PR = 6, LK = 6.5, L1 = 7, RU = 7.5, R2 = 8.6, TP = 8.9, TB = 92, LX = 46, RX = 132, MID = 89;
-      const half = (t, a, b) => 1 - oc(cl((t - a) / (b - a)));
+      const L = { a: "38 packs", b: "Hindi, Urdu, Marathi" }, F = 138, BASE = [34, 53, 72], COL = [YLW, MNT, "#B69CFF", "#8FC3F7", "#F4B6C6", BLU], JARS = [], TJ = [130, 53], AX = 151, X = 34, Y = 74, n = "phyV";
+      BASE.forEach((y, r) => { for (let i = 0; i < (r < 2 ? 13 : 12); i++) JARS.push([(r < 2 ? 10 : 17) + i * 15, y, COL[(i * 2 + r * 3 + (i > 5 ? 1 : 0)) % 6]]); });
+      const PT = 1.3, PE = 4, C0 = 2.1, C1 = 3.1, T1 = 3.6, D0 = 3.7, D1 = 4.7, S1 = 5.2, H0 = 4.9, H1 = 5.7, O1 = 5.8, TP = 6.5, FA = 6.7, IN = 7.2, BK = 7.4, B1 = 8, LK = 8.3, LE = 9.5, W0 = 9.8, W1 = 12.4, RST = [133, 105], TIP = [111, 88];
+      const c0 = JARS[13 + 8][2];
+      const jar = (K, x, y, a, c, lid) => { const { P } = K, q = turn2([x, y], a), sh = Math.abs(Math.sin(a)) * 2.5; rr(K, [x, y], 11, 12, a, 2, "#F1F9FF"); if (!a) { x = Math.round(x); y = Math.round(y); K.R(x - 4, y + 1, 9, 4, c); K.R(x - 3, y - 1, 3, 2, c); K.R(x + 1, y - 1, 3, 2, c); [[-3, -1], [1, -1], [-4, 2], [0, 2], [3, 2]].forEach(([u, v]) => P(x + u, y + v, "rgba(255,255,255,0.75)")); [[-2, 1], [2, 1], [-2, 4], [1, 4], [4, 4]].forEach(([u, v]) => P(x + u, y + v, "rgba(38,34,46,0.22)")); } else [[-3, 3], [0, 3], [3, 3], [-2, 0], [2, 0]].forEach(([u, v]) => { const z = q(u, v - sh); pxDisc(K, Math.round(z[0]), Math.round(z[1]), 1, c); }); { const z = q(-3, -4); P(Math.round(z[0]), Math.round(z[1]), "#FFFFFF"); } if (lid) rr(K, q(0, -8), 9, 4, a, 1, "#CDB8FF"); else rr(K, q(0, -7), 9, 2, a, 0.5, "#FFFFFF"); };
       return pxStage(svg, api, (K, t) => {
-        const { R, P, box, rbox } = K; gridWall(K, SW, SH, 128); R(0, 128, SW, 22, "#E9EFFB"); R(0, 128, SW, 1, "#B9C6E2"); for (let i = -9; i <= 9; i++) seg1(K, [100 + i * 14, 129], [100 + i * 24, 150], "#CBD8F0"); [134, 142].forEach((y) => R(0, y, SW, 1, "#CBD8F0"));
-        [[30, 44], [92, 44]].forEach(([x, w]) => { box(x, 7, w, 27, "#A9B0BC"); K.vgrad(x + 2, 9, w - 4, 23, "#BFE0F7", "#FFF9E2", 5); R(x + w / 2 - 1, 9, 2, 23, "#A9B0BC"); });
-        const tab = (x, w) => { R(x + 2, 141, w, 3, "rgba(38,34,46,0.14)"); [x + 3, x + w - 9].forEach((q) => box(q, TB + 11, 6, 38, "#A9B0BC")); };
-        tab(-6, LX + 6); tab(RX, 74);
-        /* the creator behind the workshop table */
-        const cx = 156, press = eio(t, PR - 0.35, PR), rel = eio(t, PR + 0.5, PR + 0.9); fig(K, "phyllis", cx, 34, t < PR - 0.5 ? -1 : t < PR + 0.7 ? 1 : -1);
-        /* left table: a computer. Right table: a grid floor, a cube, a camera */
-        box(-6, TB, LX + 6, 12, LIL2); R(-5, TB + 1, LX + 4, 1, "#FFFFFF"); box(RX, TB, 74, 12, "#F1F5FD"); for (let i = 0; i < 8; i++) seg1(K, [RX + 5 + i * 9, TB + 1], [RX + 1 + i * 10, TB + 10], "#A9BCE6"); [3, 6].forEach((y) => R(RX + 1, TB + y, 72, 1, "#A9BCE6")); R(RX, TB, 74, 1, OUTL); R(RX, TB + 11, 74, 1, OUTL);
-        rbox(1, TB - 24, 20, 17, "#3A3843"); R(3, TB - 22, 16, 12, "#DCEEFF"); R(5, TB - 20, 9, 2, "#8FA9F8"); R(5, TB - 16, 12, 1, "#A9BCE6"); R(5, TB - 14, 8, 1, "#A9BCE6"); R(9, TB - 7, 4, 5, "#4B4F5E"); rbox(5, TB - 3, 12, 3, "#4B4F5E");
-        /* the two halves */
-        const deck = (x0, dir, k, L) => { const a = (-86 * k * Math.PI) / 180, n = Math.round(L); for (let i = 0; i <= n; i++) { const x = x0 + dir * Math.cos(a) * i, y = TB + 1 + Math.sin(a) * i, v = k > 0.6; R(Math.round(x) - (v ? 3 : 0), Math.round(y), v ? 7 : 1, v ? 1 : 7, OUTL); R(Math.round(x) - (v ? 2 : 0), Math.round(y) + (v ? 0 : 1), v ? 5 : 1, v ? 1 : 5, i % 6 === 0 ? "#8FA9F8" : dir > 0 ? "#BFD9FA" : MNL); } };
-        const lk = eio(t, LK, L1), kA = half(t, A0, A1), kB = half(t, B0, B1), LA = lerp(37, 43, lk), LB = lerp(37, 43, lk); deck(LX, 1, kA, LA); deck(RX - 1, -1, kB, LB); [LX - 3, RX - 3].forEach((x) => { pxDisc(K, x + 2, TB + 4, 4, OUTL); pxDisc(K, x + 2, TB + 4, 3, GR); });
-        if (kA < 0.02) [LX + 9, LX + 27].forEach((x) => { R(x, TB + 8, 1, 10, OUTL); }); if (kB < 0.02) [RX - 28, RX - 10].forEach((x) => R(x, TB + 8, 1, 24, OUTL));
-        /* the lock in the middle */
-        if (lk >= 1) { rbox(MID - 7, TB - 1, 15, 11, MNT); R(MID - 6, TB, 13, 1, MNL); [MID - 5, MID + 4].forEach((x) => R(x, TB + 4, 2, 2, OUTL)); R(MID - 1, TB + 3, 3, 4, OUTL); if (t < L1 + 0.7) [[-12, -8], [12, -8], [-14, 12], [14, 12], [0, -12]].forEach(([a, b]) => { R(MID + a, TB + b + 3, 2, 2, GRN); }); }
-        /* the camera, the cube that becomes a stool */
-        const sq = t > TP && t < TP + 0.25 ? 2 : 0, st = t > TP + 0.25; if (!st) cube(K, 141, TB - 18 + sq, 20, 20 - sq, 7); else { [[145, 0, 2], [163, 0, -2], [154, 2, 0]].forEach(([x, d, k]) => { seg1(K, [x + k, TB - 11], [x, TB + 3 + d], OUTL, 4); seg1(K, [x + k, TB - 11], [x, TB + 2 + d], "#E9ECF4", 2); }); rbox(141, TB - 17, 27, 7, MNT); R(142, TB - 16, 25, 2, MNL); if (t < TP + 1.1) [[-6, -14], [30, -14], [-8, -4], [33, -4], [12, -26]].forEach(([a, b]) => R(140 + a, TB + b, 2, 2, GRN)); }
-        tripod(K, 180, TB + 6, true);
-        /* the big button and the hand of the creator */
-        const dn = t > PR && t < PR + 0.4 ? 2 : 0; rbox(188, TB + 2, 12, 5, GR); rbox(189, TB - 3 + dn, 10, 6 - dn, t > PR ? MNT : "#5FC296"); R(190, TB - 2 + dn, 8, 1, MNL); const hk = press * (1 - rel); if (t < PR + 0.9) armW(K, "phyllis", [cx + 31, 79], [lerp(cx + 34, 194, hk), lerp(86, TB - 6 + dn, hk)]);
-        /* the agent */
-        const run = cl((t - RU) / (R2 - RU)), x = t < WK ? 32 : t < RU ? lerp(32, 68, eio(t, WK, W2)) : lerp(68, 117, run), mv = (t > WK && t < W2) || (run > 0 && run < 1), dk = t > WK + 0.25 && x > LX - 4 ? 1 : 0, lookD = t > W2 && t < PR - 0.1, tap = eio(t, R2, TP) - eio(t, TP + 0.3, TP + 0.6);
-        robo(K, x, TB + 1 + (x < LX ? 0 : 0) - (run > 0 && run < 1 ? Math.floor(t * 10) % 2 : walk(t, mv)), SK, { d: t < A0 ? -2 : 2, ey: lookD ? 3 : 0, happy: t > TP + 0.4 ? 1 : 0, aR: tap > 0.02 ? [lerp(130, 140, tap), lerp(TB - 8, TB - 11, tap)] : undefined });
+        const { R, P, rbox } = K; hall(K, SW, SH, 118, "#F1FBF6", "#FFFFFF", "#DDF3E7");
+        /* the wall of 38 small jars */
+        rbox(-2, 14, 204, 63, "#FFF6E2"); BASE.forEach((y) => { R(0, y + 1, SW, 3, "#DDB98D"); R(0, y + 1, SW, 1, "#EBCFA3"); R(0, y + 4, SW, 1, "#F1E2C4"); });
+        if (t > PT + 0.4 && t < T1 - 0.2) { const k = Math.floor(t * 4) % 2; pxDisc(K, TJ[0], TJ[1] - 7, 11 + k, "#FFEFA0"); }
+        JARS.forEach(([x, y, c], i) => { if (i === 21 && t > C1 + 0.15) return; jar(K, x, y - 5, 0, c, 1); });
+        /* the ladder and the agent on it */
+        [AX - 11, AX + 11].forEach((x) => { rbox(x - 1, 34, 4, 104, "#DDB98D"); }); for (let y = 42; y < 136; y += 9) rbox(AX - 9, y, 19, 3, "#EBCFA3");
+        const foot = lerp(lerp(122, 91, mov(t, C0, C1)), 122, mov(t, D0, D1)), mv = (t > C0 && t < C1) || (t > D0 && t < D1);
+        /* where the jar is */
+        const car = [AX - 20, foot - 21], k1 = mov(t, C1 + 0.15, T1), k2 = mov(t, D1, S1), k3 = mov(t, O1, TP) * (1 - mov(t, BK, B1)), base = t < D1 ? [lerp(TJ[0], car[0], k1), lerp(TJ[1] - 5, car[1], k1)] : [lerp(car[0], RST[0], k2), lerp(car[1], RST[1], k2)], J = [lerp(base[0], TIP[0], k3), lerp(base[1], TIP[1], k3)], ang = -2.05 * mov(k3, 0.35, 1), hold = t > C1 - 0.1 && (t < S1 + 0.15 || (t > O1 - 0.25 && t < B1 + 0.2)), rest = [AX - 13, foot - 8];
+        const rch = t < C1 + 0.15 ? mov(t, C1 - 0.35, C1 + 0.1) : t > S1 && t < O1 ? 1 - mov(t, S1, S1 + 0.2) + mov(t, O1 - 0.25, O1) : t > B1 ? 1 - mov(t, B1, B1 + 0.25) : 1, tgt = t < C1 + 0.15 ? [TJ[0] + 5, TJ[1] - 5] : [J[0] + 6, J[1] + 2], hL = [lerp(rest[0], tgt[0], cl(rch)), lerp(rest[1], tgt[1], cl(rch))];
+        robo(K, AX, foot, SK, { d: -3, step: ft(t, mv, 6), aL: hL, aR: [AX + 14, foot - 13], happy: t > W0 ? 1 : 0, up: t > C0 && t < C1 ? 1 : 0 });
+        /* the counter */
+        ell(K, 152, F + 1, 46, 1, SHD); rbox(107, 116, 91, 22, "#FFFFFF"); for (let x = 108; x < 197; x += 11) R(x, 134, 6, 3, "#E6DEFF"); rbox(104, 112, 97, 5, "#EBCFA3"); R(105, 113, 95, 1, "#FFF1D8");
+        [[176, 101, "#F4B6C6"], [182, 96, MNT], [188, 101, "#B69CFF"]].forEach(([x, y, c]) => { R(x, y, 1, 10, OUTL); pxDisc(K, x, y - 2, 4, OUTL); pxDisc(K, x, y - 2, 3, c); P(x - 1, y - 4, "#FFFFFF"); }); rbox(174, 106, 17, 7, "#8FC3F7"); R(175, 107, 15, 1, "#DCEEFF");
+        /* the jar in the hand of the agent, or on the counter */
+        const lid = t < O1 - 0.3 || t > B1 + 0.5; if (t > C1 + 0.15) { jar(K, Math.round(J[0]), Math.round(J[1]), ang, c0, lid); if (!lid) rbox(147, 109, 9, 4, "#CDB8FF"); if (hold) limb1(K, hL); }
+        /* the person: points, then holds out the phone */
+        ell(K, X + 18, F, 17, 2, SHD); fig(K, n, X, Y, 1, t > PT && t < D1 ? 1 : 0); smile(K, n, X, Y);
+        const u = mov(t, H0, H1), px = lerp(20, 86, u), py = lerp(115, 113, u) + Math.sin(u * Math.PI) * 15, h = [px + lerp(13, -13, u), py + 8], pt = mov(t, PT, PT + 0.4) * (1 - mov(t, PE, PE + 0.4)), rL = [X + 1, Y + 57], rR = [X + 35, Y + 57], sL = [X + 5, Y + 45], sR = [X + 31, Y + 45];
+        if (u < 0.5) armW(K, n, sL, h); else { const b = mov(t, (H0 + H1) / 2, H1); armW(K, n, sL, [lerp(X + 14, rL[0], b), lerp(Y + 56, rL[1], b)]); }
+        if (u >= 0.5) armW(K, n, sR, h); else { const a = [lerp(rR[0], X + 48, pt), lerp(rR[1], Y + 17, pt)]; if (pt > 0.6) { seg1(K, a, [a[0] + 7, a[1] - 7], OUTL, 4); seg1(K, a, [a[0] + 6, a[1] - 6], tint(n, 8, 10), 2); } armW(K, n, sR, a); }
+        const m = t < TP - 0.6 ? 0 : t < IN ? 1 : t < LK ? 2 : t < LE ? 3 : 0; fone(K, px, py, { m, w: m === 1 ? mov(t, TP - 0.6, TP - 0.2) : Math.floor(t * 7) % 2, lick: 0.5 - 0.5 * Math.cos((t - LK) * 5.2), ink: 3 * run1(t, W0, W1), happy: t > IN ? 1 : 0 });
+        hand(K, n, h);
+        /* one single sweet */
+        if (t > FA && t < IN) { const v = run1(t, FA, IN), x = Math.round(lerp(101, 86, v)), y = Math.round(lerp(92, 111, v * v) - Math.sin(v * Math.PI) * 4), r = v > 0.85 ? 1 : 2; pxDisc(K, x, y, r + 1, OUTL); pxDisc(K, x, y, r, c0); P(x - 1, y - 1, "#FFFFFF"); }
       }, (g) => {
-        const A = mpl(g, "connector in Claude", { size: 20, fill: "#DCEEFF" }).g, B = mpl(g, "add on in Blender", { size: 20, fill: "#BFF0D8" }).g, C = mpl(g, "start MCP server", { size: 20 }).g;
-        return (t) => { popPut(A, t, A1 + 0.1, 256, (TB + 21) * 4); popPut(B, t, B1 + 0.1, 448, (TB + 35) * 4); popPut(C, t, PR + 0.05, 686, (TB + 21) * 4); };
+        const A = mpl(g, L.a, { size: 19, fill: "#FFF0A8" }).g, B = mpl(g, L.b, { size: 17, fill: "#BFF0D8" }).g;
+        return (t) => { popPut(A, t, 0.4, 100 * 4, 7 * 4); popPut(B, t, S1 + 0.1, 141 * 4, 125 * 4 + 1); };
       });
     },
   };
 
-  SC.tags = {
-    dur: 12.4, still: 11.9,
+  /* a small blue butterfly: f 0 wings open, 1 half, 2 folded */
+  const bfly = (K, x, y, f) => { x = Math.round(x); y = Math.round(y); const { R, P } = K, D = "#3F62CF", A = "#A9BFFF", M = f === 0 ? [[-5, -4, 4, 5], [-4, 1, 3, 3]] : f === 1 ? [[-3, -4, 2, 5], [-3, 1, 2, 3]] : [[-1, -4, 1, 7]]; M.forEach(([a, b, w, h], i) => { [1, -1].forEach((k) => { const x0 = k > 0 ? x + a : x - a - w + 1; R(x0 - 1, y + b, w + 2, h, D); R(x0, y + b - 1, w, h + 2, D); }); }); M.forEach(([a, b, w, h], i) => [1, -1].forEach((k) => { const x0 = k > 0 ? x + a : x - a - w + 1; R(x0, y + b, w, h, i ? A : BLU); if (!i && w > 2) P(k > 0 ? x0 + 1 : x0 + w - 2, y + b + 1, "#DCE5FF"); })); R(x, y - 3, 1, 7, OUTL); if (f < 2) { P(x - 1, y - 5, OUTL); P(x + 1, y - 5, OUTL); } };
+
+  SC.butterflies = {
+    dur: 14.8, still: 14,
     build(svg, api) {
-      const C = [21, 58, 95, 132], SY = 58, G0 = 0.8, ST = 1.35, END = G0 + ST * 4, AK = END + 0.6, ND = AK + 1, DR = ND + 0.9, SN = DR + 0.35, TY = 71, OFF = [-3, 3, -2, 3];
-      const stop = (i) => G0 + ST * i, rx = (t) => { if (t > END) return lerp(C[3] + 4, 124, eio(t, END, END + 0.4)); const i = Math.max(0, Math.min(3, Math.floor((t - G0) / ST))), u = t - stop(i), from = i ? C[i - 1] + 4 : -22; return u < 0.45 ? lerp(from, C[i] - (i ? 7 : 3), io(cl(u / 0.45))) : lerp(C[i] - (i ? 7 : 3), C[i] + 4, eio(u, 0.65, 0.95)); };
+      const L = { a: "your voice", b: "stays on the device" }, N = 8, X = 6, Y = 48, n = "pamG", PH = [67, 84], DK = 103, WX = 157, V0 = 0.6, VS = 0.32, G0 = 2.8, G1 = 3.4, G2 = 3.8, R1 = 4.6, J1 = 4.9, CL = 5.7, LD = 6.3, LS = 0.55, FL = 0.95, E1 = LD + LS * 7 + FL + 0.35;
+      const HV = [[131, 58], [122, 40], [118, 66], [110, 50], [108, 30], [100, 62], [98, 42], [90, 54]], LN = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i < 4 ? 91 - (i % 4) : 124, 105 + (i % 4) * 5 - (i % 4 > 2 ? 1 : 0), [25, 26, 27, 19, 25, 26, 27, 16][i]]);
+      const sash = (t) => 36 * mov(t, J1, CL);
       return pxStage(svg, api, (K, t) => {
-        const { R, P, box, rbox } = K; gridWall(K, SW, SH, 124); R(0, 124, SW, 26, "#E9EFFB"); R(0, 124, SW, 1, "#B9C6E2"); for (let i = -9; i <= 9; i++) seg1(K, [100 + i * 14, 125], [100 + i * 24, 150], "#CBD8F0"); [131, 140].forEach((y) => R(0, y, SW, 1, "#CBD8F0"));
-        box(158, 8, 36, 34, "#A9B0BC"); K.vgrad(160, 10, 32, 30, "#BFE0F7", "#FFF9E2", 5); R(175, 10, 2, 30, "#A9B0BC");
-        /* the shelf */
-        [14, 136].forEach((x) => { R(x, SY + 5, 4, 7, OUTL); R(x + 1, SY + 5, 2, 6, GL); }); box(2, SY, 150, 6, LIL2); R(3, SY + 1, 148, 1, "#FFFFFF");
-        const o = C.map((c, i) => c + Math.round(OFF[i] * (1 - eio(t, SN, SN + 0.4))));
-        /* four plain solids: a chair, a lamp, a plant, a mug */
-        { const x = o[0] - 11, y = SY; [[1, -16], [16, -16]].forEach(([a, b]) => box(x + a, y + b, 4, 16, "#C3CADB")); box(x + 6, y - 19, 3, 16, "#A9B2C6"); poly(K, [[x, y - 16], [x + 5, y - 20], [x + 25, y - 20], [x + 20, y - 16]], "#F8F9FC"); box(x, y - 17, 21, 5, "#E9ECF4"); poly(K, [[x + 4, y - 40], [x + 24, y - 40], [x + 24, y - 21], [x + 4, y - 21]], "#D6DBE8"); R(x + 6, y - 38, 16, 1, "#FFFFFF"); R(x + 7, y - 33, 14, 2, "#A9B2C6"); R(x + 7, y - 28, 14, 2, "#A9B2C6"); }
-        { const x = o[1], y = SY; ell(K, x - 1, y - 3, 9, 3, OUTL); ell(K, x - 1, y - 4, 8, 2, "#BFD9FA"); seg1(K, [x - 2, y - 6], [x - 6, y - 20], OUTL, 4); seg1(K, [x - 2, y - 6], [x - 6, y - 20], "#8FC3F7", 2); seg1(K, [x - 6, y - 20], [x + 2, y - 33], OUTL, 4); seg1(K, [x - 6, y - 20], [x + 2, y - 33], "#8FC3F7", 2); poly(K, [[x + 1, y - 37], [x + 7, y - 34], [x + 13, y - 22], [x - 2, y - 26]], "#8FC3F7"); ell(K, x + 5, y - 22, 5, 1, PY); }
-        { const x = o[2], y = SY; [[0, -28, 8], [-7, -21, 6], [7, -21, 6]].forEach(([a, b, q]) => pxDisc(K, x + a, y + b, q + 1, OUTL)); [[0, -28, 8], [-7, -21, 6], [7, -21, 6]].forEach(([a, b, q]) => pxDisc(K, x + a, y + b, q, MNT)); R(x - 5, y - 21, 11, 6, MNT); [[-3, -31, 3], [-9, -23, 2]].forEach(([a, b, q]) => pxDisc(K, x + a, y + b, q, MNL)); poly(K, [[x - 9, y - 15], [x + 9, y - 15], [x + 6, y - 1], [x - 6, y - 1]], LIC); R(x - 8, y - 14, 17, 2, LIL2); }
-        { const x = o[3] - 10, y = SY; [[OUTL, 5], [PY, 3]].forEach(([c, w]) => { seg1(K, [x + 17, y - 17], [x + 23, y - 15], c, w); seg1(K, [x + 23, y - 15], [x + 23, y - 8], c, w); seg1(K, [x + 23, y - 8], [x + 17, y - 5], c, w); }); box(x, y - 21, 18, 21, PY); R(x + 1, y - 20, 16, 2, "#FFF3CF"); R(x + 2, y - 17, 2, 13, "#FFF3CF"); }
-        /* strings of the tags */
-        const fall = t > DR; C.forEach((c, i) => { if (!fall || t > SN) { R(c, SY + 5, 1, 7, OUTL); } });
-        if (t > SN && t < SN + 0.7) C.forEach((c) => [[-15, -6], [15, -6], [-16, 7], [16, 7]].forEach(([a, b]) => R(c + a, TY + b, 2, 2, GRN)));
-        /* the creator */
-        const nod = t > ND && t < ND + 0.8 ? Math.round(Math.abs(Math.sin((t - ND) * 7.85)) * 3) : 0; R(163, 141, 34, 2, "rgba(38,34,46,0.14)"); fig(K, "pam", 162, 77 + nod, -1, t > AK && t < ND ? 1 : 0); R(163, 77 + 60, 26, 4, "rgba(0,0,0,0)");
-        /* the agent with its new tags */
-        const x = rx(t), mv = t < END && (t - G0 < 0 || ((t - G0) % ST) < 0.45), wait = t > END + 0.4, i = Math.max(0, Math.min(3, Math.floor((t - G0) / ST))), u = t - stop(i), show = t < END && u > 0.45, hold = t > END && t < SN; const f = 142 - walk(t, mv);
-        ell(K, Math.round(x), 143, 12, 1, "rgba(38,34,46,0.14)"); robo(K, x, f, SK, { d: wait && t < SN ? 2 : 0, ey: show ? -2 : t > SN ? -1 : 0, happy: t > SN + 0.6 ? 1 : 0, aR: show ? [x + 12, f - 15] : hold ? [x + 11, f - 15] : undefined, aL: hold ? [x - 11, f - 15] : undefined });
-        if (show) { const q = [x + 20, 110], e = [Math.min(C[i] + 12, x + 19), 91]; [[OUTL, 5], [SK.c, 3]].forEach(([c, w]) => { seg1(K, [x + 11, f - 14], q, c, w); seg1(K, q, e, c, w); }); pxDisc(K, Math.round(e[0]), 91, 3, OUTL); pxDisc(K, Math.round(e[0]), 91, 2, SK.l); }
-        /* all four new tags, held but not tied on */
-        if (hold) { [0, 1, 2, 3].forEach((q) => { rbox(Math.round(x) - 13 + q * 2, f - 20 + q * 2, 21, 9, MNL); }); R(Math.round(x) - 4, f - 10, 13, 1, "#5FC296"); [-14, 15].forEach((q) => { pxDisc(K, Math.round(x) + q, f - 11, 3, OUTL); pxDisc(K, Math.round(x) + q, f - 11, 2, SK.l); }); }
+        const { R, P, box, rbox } = K; hall(K, SW, SH, 118, "#FFF9E6", "#FFFEFA", "#F6ECCF");
+        /* the window behind the desk: its lower half stands open */
+        const sd = Math.round(sash(t)); box(127, 8, 60, 78, "#C29468"); K.vgrad(130, 11, 54, 72, "#A9DAF8", "#E6F6FF", 6); [[142, 30, 4], [148, 27, 5], [155, 30, 4], [166, 58, 3], [171, 56, 4], [176, 58, 3]].forEach(([x, y, r]) => pxDisc(K, x, y, r, "#FFFFFF")); { const Z = clip(K, 130, 11, 184, 83); ell(Z, 142, 88, 26, 14, MNL); ell(Z, 176, 90, 24, 13, "#A6E6C6"); } R(130, 11, 54, 36, "#A37853"); R(131, 12, 52, 34, "#E6EEF8"); K.vgrad(134, 15, 46, 28, "#C3E4FB", "#DFF1FF", 4); seg1(K, [145, 38], [156, 20], "#F4FAFF", 2);
+        { const y = 11 + sd, w = 54; R(130, y, w, 36, OUTL); R(131, y + 1, w - 2, 34, "#FFFFFF"); R(133, y + 3, w - 6, 30, "#A9B4C6"); K.vgrad(134, y + 4, w - 8, 28, "#D6EEFF", "#F1FAFF", 4); [[0, 12], [6, 16]].forEach(([a, h]) => seg1(K, [142 + a, y + 8 + h], [142 + a + h / 1.6, y + 8], "#FFFFFF", 2)); R(156, y + 1, 2, 34, "#FFFFFF"); }
+        rbox(122, 85, 70, 4, "#DDB98D"); R(123, 86, 68, 1, "#F2DFC0");
+        /* the cord of the window */
+        const ring = [WX, 11 + 36 + sd + 14]; R(WX, 11 + 35 + sd, 1, 13, "#8F78E0"); pxDisc(K, ring[0], ring[1], 3, OUTL); pxDisc(K, ring[0], ring[1], 2, YLW); P(ring[0], ring[1], OUTL);
+        /* the person speaks */
+        const talk = t > V0 - 0.1 && t < V0 + VS * (N - 1) + 0.25, mo = talk && Math.floor(t * 7) % 2; fig(K, n, X, Y, 1); smile(K, n, X, Y); if (talk) { R(X + 10, Y + 25, 16, 7, tint(n, 8, 10)); rbox(X + 15, Y + 26, 8, mo ? 6 : 4, "#9E5650"); }
+        /* the desk */
+        R(0, 99, SW, 1, OUTL); R(0, 100, SW, 27, "#F7E8CC"); R(0, 100, SW, 1, "#FFF6E4"); R(0, 127, SW, 1, OUTL); R(0, 128, SW, 22, "#E9CDA2"); R(0, 128, SW, 1, "#F7E3C2"); rbox(6, 132, 52, 15, "#F2DFC0"); pxDisc(K, 32, 139, 2, "#A37853");
+        armW(K, n, [X + 5, Y + 44], [X + 1, 106]); armW(K, n, [X + 31, Y + 44], [X + 37, 107]);
+        /* the notebook, and the lines the butterflies turn into */
+        poly(K, [[86, 104], [119, 104], [119, 125], [81, 125]], "#CFE0FF"); poly(K, [[121, 104], [154, 104], [159, 125], [121, 125]], "#CFE0FF"); poly(K, [[88, 103], [119, 103], [119, 123], [83, 123]], "#FFFFFF"); poly(K, [[121, 103], [152, 103], [157, 123], [121, 123]], "#FFFFFF"); R(119, 103, 3, 22, OUTL); R(120, 104, 1, 19, "#8F78E0");
+        for (let i = 0; i < N; i++) { const k = run1(t, LD + LS * i + FL, LD + LS * i + FL + 0.35), [x, y, w] = LN[i], a = Math.round((w / 2) * (1 - k)), z = Math.round(w - (w / 2) * (1 - k)); if (k > 0) for (let q = a; q < z; q++) P(x + q, y + [0, 1, 2, 1][q % 4], BLU); }
+        /* the phone on its stand */
+        { const [px, py] = PH, x = px - 11, y = py - 17; poly(K, [[px - 8, 103], [px + 8, 103], [px + 5, 97], [px - 5, 97]], "#CDB8FF"); rbox(x, y, 23, 35, MNT); R(x + 1, y + 1, 21, 1, MNL); rbox(x + 2, y + 3, 19, 28, "#EAF6FF", MND); pxDisc(K, px, y + 33, 1, MNL);
+          if (t < G1) { const Z = clip(K, x + 3, y + 4, x + 20, y + 30), wo = t > 2.2; mini(Z, px, lerp(111, 100, mov(t, G0, G1)), SK, { d: t > 1.6 ? 1 : -1 }); } }
+        /* the small agent: out of the phone, along the desk, up to the cord */
+        if (t >= G1) { let x, f, o = {}; if (t < G2) { const u = run1(t, G1, G2); x = lerp(PH[0], 90, u); f = lerp(100, DK, u) - Math.sin(u * Math.PI) * 9; o = { d: 1 }; } else if (t < R1) { x = lerp(90, WX, run1(t, G2, R1)); f = DK - (Math.floor(t * 10) % 2); o = { d: 1, step: ft(t, 1, 10) }; } else if (t < J1) { const u = mov(t, R1, J1); x = WX; f = lerp(DK, ring[1] + 26, u); o = { aL: [WX - 2, f - 25], aR: [WX + 2, f - 25] }; } else if (t < CL + 0.15) { x = WX; f = Math.min(DK, ring[1] + 26); const y = Math.max(ring[1] + 1, f - 25); o = { aL: [WX - 3, y], aR: [WX + 3, y] }; if (y > f - 17) { x = WX + 11; o = { d: -1, aL: [WX + 1, ring[1]], aR: [WX + 3, ring[1] + 2] }; } } else { const u = mov(t, CL + 0.15, CL + 0.8); x = lerp(WX + 11, 176, u); f = DK; o = { d: -1, step: ft(t, u < 1, 8), happy: u >= 1 ? 1 : 0 }; }
+          ell(K, Math.round(x), DK, 8, 1, SHD); mini(K, x, f, SK, o); }
+        /* the butterflies: towards the window, then back and down on the paper */
+        for (let i = 0; i < N; i++) { const te = V0 + VS * i, tl = LD + LS * i, u = run1(t, te, te + 2), v = mov(t, tl, tl + FL), H = HV[i]; if (u <= 0 || t > tl + FL + 0.12) continue; const bob = [Math.sin(t * 2.3 + i) * 2, Math.sin(t * 3.7 + i * 2) * 3], S0 = [X + 24, Y + 29], e = 1 - (1 - u) * (1 - u); let x = lerp(S0[0], H[0], e), y = lerp(S0[1], H[1], e) - Math.sin(u * Math.PI) * 6; x += bob[0] * u * (1 - v); y += bob[1] * u * (1 - v);
+          if (v > 0) { const T = [LN[i][0] + LN[i][2] / 2, LN[i][1] - 3], q = qb([x, y], [T[0] + (i < 4 ? -14 : 12), 62], T, v); x = q[0]; y = q[1]; } if (u < 0.06) continue; bfly(K, x, y, t > tl + FL - 0.1 ? 2 : [0, 1, 0, 1][Math.floor(t * 9 + i) % 4]); }
       }, (g) => {
-        const S = ["Cube.001", "Cube.002", "", ""], N = ["chair", "desk lamp", "", ""], bar = (fill, c) => { const q = el("g", {}, g); el("rect", { x: -46, y: -17, width: 92, height: 34, fill, stroke: OUTL, "stroke-width": 2.5, rx: 6 }, q); [[-32, 60], [-32, 38]].forEach(([x, w], i) => el("rect", { x, y: -8 + i * 10, width: w, height: 5, fill: c }, q)); return q; };
-        const O = S.map((s) => (s ? mpl(g, s, { size: 18, fill: "#DDE1EA" }).g : bar("#DDE1EA", "#8E949E"))), M = N.map((s) => (s ? mpl(g, s, { size: 20, fill: MNL }).g : bar(MNL, MND))), W = mpl(g, "wait for my yes", { size: 20 }).g;
-        return (t) => { C.forEach((c, i) => {
-          const d = t < DR ? 0 : t - DR - i * 0.05, y = Math.min(TY + Math.max(0, d) * Math.max(0, d) * 260, 145), x = c * 4; put(O[i], x, y * 4, 1, 1, d > 0 ? Math.min(d * 20, 5) * (i % 2 ? 1 : -1) : 0); see(O[i], i === 3 || i === 2 ? 1 - cl((t - DR - 0.4) / 0.3) : 1);
-          const a = stop(i) + 0.5, on = t > a && t < stop(i + 1) - 0.02, k = on ? pop(t, a) : 0; if (t > SN) popPut(M[i], t, SN + i * 0.06, x, TY * 4); else { see(M[i], k > 0 ? 1 : 0); put(M[i], x, 85 * 4, k || 0.01, k || 0.01); }
-        }); popPut(W, t, AK, 700, 283); };
+        const A = mpl(g, L.a, { size: 18, fill: "#FFFFFF" }).g, B = mpl(g, L.b, { size: 18, fill: "#BFF0D8" }).g;
+        return (t) => { popPut(A, t, 1, 26 * 4, 38 * 4); popPut(B, t, E1 + 0.1, 120 * 4, 137 * 4); };
       });
     },
   };
 
-  SC.dome = {
-    dur: 14, still: 13.5,
+  SC.hurdles = {
+    dur: 17, still: 16.2,
     build(svg, api) {
-      const TB = 98, AX = 28, BX = 96, D0 = 0.6, D1 = 1.5, M0 = 2.3, M1 = 3.5, PR = 3, OUT0 = 3.7, OUT1 = 4.5, A0 = 4.8, A1 = 5.8, HU = 6, TK0 = 6.7, TK1 = 7.1, RD0 = 7.4, RD1 = 9.1, GB0 = 9.4, GB1 = 9.9, FD0 = 10.1, FD1 = 11, UP = 11.2, SLOT = 158;
-      const house = (K, cx, y, o = {}) => { const { R, box, rbox } = K, { n = 0 } = o; cx = Math.round(cx); y = Math.round(y); if (n > 0) { box(cx + 4, y - 31 + Math.round((1 - n) * 10), 6, 14, "#C3CADB"); R(cx + 5, y - 30 + Math.round((1 - n) * 10), 4, 1, "#FFFFFF"); } box(cx - 10, y - 15, 21, 15, "#EDF0F7"); R(cx - 9, y - 14, 19, 1, "#FFFFFF"); if (n > 0) { const h = Math.round(lerp(9, 14, n)); poly(K, [[cx - 15, y - 14], [cx, y - 14 - h], [cx + 15, y - 14]], MNT); for (let q = 0; q < 3; q++) R(cx - 10 + q * 3, y - 17 - q * 3, 21 - q * 6, 1, MNL); } else poly(K, [[cx - 13, y - 14], [cx, y - 23], [cx + 13, y - 14]], "#8FC3F7"); box(cx - 2, y - 9, 6, 9, LIC); box(cx - 8, y - 11, 5, 5, PY); box(cx + 5, y - 11, 5, 5, PY); };
-      const strip = (K, x, y, w, off = 0) => { const { R, box } = K; x = Math.round(x); y = Math.round(y); box(x, y, w, 13, "#FFFFFF"); const L = [[9, 0], [5, 1], [12, 0], [7, 1], [4, 0], [10, 1]]; let p = 3, i = off; while (p < w - 5) { const [a, c] = L[i % 6], q = Math.min(a, w - 3 - p); if (q > 1) { R(x + p, y + 3, q, 2, c ? "#6C8EF5" : "#5FC296"); R(x + p, y + 8, Math.max(2, Math.round(q * 0.7)), 2, c ? "#5FC296" : "#6C8EF5"); } p += a + 3; i++; } };
+      const L = { a: "209 tests", b: "70 tests", c: "35 each" }, GA = 67, GB = 134, MA = { c: "#7FD8AE", l: "#DDF7EA" }, n = "ryaL", X = 154, Y = 75, H4 = [64, 79, 94, 109], LX = 139, FX = 122, A0 = 0.7, A1 = 5.42, V = 42, D = 17, B0 = 0.9, B1 = 3.7, C0 = 5.5, U1 = 6.2, U2 = 7.1, U3 = 8, T0 = 8.2, T1 = 8.7, O0 = 9, O1 = 9.5, P0 = 9.5, P1 = 10.7, Q0 = 10.5, Q1 = 13.1;
+      const pan = (t) => Math.round(200 * mov(t, P0, P1));
+      const hr = (K, x, g) => { const { R, rbox } = K; [x - 3, x + 3].forEach((q) => R(q, g - 7, 1, 7, OUTL)); rbox(x - 5, g - 10, 11, 5, "#FFFFFF"); R(x - 2, g - 9, 5, 3, BLU); };
+      const frown = (K, x, y) => { const m = "#9E5650", h = CAST[n].p[1]; K.R(x + 10, y + 25, 16, 7, tint(n, 8, 10)); K.R(x + 13, y + 27, 10, 2, m); K.R(x + 11, y + 29, 2, 2, m); K.R(x + 23, y + 29, 2, 2, m); seg1(K, [x + 9, y + 14], [x + 14, y + 16], h, 2); seg1(K, [x + 25, y + 14], [x + 20, y + 16], h, 2); };
+      const hop4 = (x) => (x > 56 && x < 117 ? 11 * Math.abs(Math.cos((Math.PI * (x - 64)) / 15)) : 0);
       return pxStage(svg, api, (K, t) => {
-        const { R, P, box, rbox } = K; gridWall(K, SW, SH, 128); R(0, 128, SW, 22, "#E9EFFB"); R(0, 128, SW, 1, "#B9C6E2"); for (let i = -9; i <= 9; i++) seg1(K, [100 + i * 14, 129], [100 + i * 24, 150], "#CBD8F0"); R(0, 138, SW, 1, "#CBD8F0");
-        [[8, 40], [156, 38]].forEach(([x, w]) => { box(x, 5, w, 22, "#A9B0BC"); K.vgrad(x + 2, 7, w - 4, 18, "#BFE0F7", "#FFF9E2", 4); R(x + w / 2 - 1, 7, 2, 18, "#A9B0BC"); });
-        /* the creator, behind the bench */
-        const mv = t > M0 && t < M1, X = Math.round(lerp(42, 117, eio(t, M0, M1))), nod = t > GB0 && t < GB0 + 0.5 ? Math.round(Math.abs(Math.sin((t - GB0) * 6.3)) * 3) : 0, Y = 36 - walk(t, mv) + nod; fig(K, "jim", X, Y, t < M0 ? -1 : 1);
-        /* the agent */
-        const ax = lerp(222, 183, eio(t, A0, A1)), af = 106 - walk(t, t > A0 && t < A1), wt = t > TK0 && t < GB1;
-        const sx = t < A1 ? ax - 27 : t < HU ? lerp(156, 150, eio(t, A1, HU)) : t < TK0 ? 150 : t < TK1 ? lerp(150, 111, eio(t, TK0, TK1)) : t < GB0 ? 111 : lerp(111, 150, eio(t, GB0, GB1)), sy = 82, SWD = 46;
-        robo(K, ax, af, SK, { d: -2, ey: t > RD0 && t < RD1 ? 1 : 0, happy: t > UP + 0.3 ? 1 : 0, aL: t > A0 && !wt && t < FD0 ? [ax - 12, af - 15] : t >= FD0 && t < FD1 ? [SLOT + 8, lerp(76, 92, eio(t, FD0, FD1))] : undefined, aR: t > A0 && !wt && t < FD0 ? [ax + 12, af - 15] : undefined });
-        /* the bench */
-        box(-2, TB, 204, 10, "#F1F5FD"); R(0, TB + 1, SW, 1, "#FFFFFF"); for (let i = 0; i < 17; i++) seg1(K, [6 + i * 12, TB + 2], [2 + i * 12.4, TB + 8], "#C5D3F0"); R(0, TB + 5, SW, 1, "#C5D3F0"); box(4, TB + 9, 192, 34, LIL2); R(5, TB + 10, 190, 1, "#FFFFFF"); R(4, 142, 192, 2, "rgba(38,34,46,0.14)");
-        /* the slot, and a wire to the copy */
-        rbox(SLOT - 10, TB + 2, 21, 5, GR); R(SLOT - 8, TB + 4, 17, 1, OUTL);
-        /* the machine that presses the copy */
-        const pr = t > PR && t < PR + 0.5 ? Math.round(Math.sin(((t - PR) / 0.5) * Math.PI) * 5) : 0; box(51, TB - 18, 29, 22, "#BFD9FA"); R(52, TB - 17, 27, 1, "#FFFFFF"); box(55, TB - 14, 21, 14, "#4B4F5E"); R(56, TB - 13, 19, 3 + pr, GR); R(63, TB - 24 + pr, 5, 7 - pr, OUTL); R(64, TB - 24 + pr, 3, 6 - pr, "#C9CFDD"); rbox(56, TB - 26 + pr, 19, 4, LIC); R(57, TB - 25 + pr, 17, 1, LIL2); if (t > PR + 0.35 && t < PR + 0.8) [[47, -22], [82, -22], [47, -12], [82, -12]].forEach(([a, b]) => R(a, TB + b, 2, 2, GRN));
-        /* the house on its turntable, and its dome */
-        ell(K, AX, TB + 3, 15, 2, OUTL); ell(K, AX, TB + 2, 14, 1, LIC); house(K, AX, TB + 2); const dy = Math.round(lerp(-46, 0, eio(t, D0, D1)));
-        for (let q = -31; q <= 0; q++) { const w = q < -14 ? Math.round(18 * Math.sqrt(Math.max(0, 1 - ((q + 14) * (q + 14)) / 300))) : 18, y = TB + 4 + q + dy; if (y < 0) continue; R(AX - w, y, w * 2 + 1, 1, "rgba(190,222,250,0.3)"); const w2 = q < -14 ? Math.round(18 * Math.sqrt(Math.max(0, 1 - ((q + 13) * (q + 13)) / 300))) : 18, e = Math.max(1, w - w2); R(AX - w, y, e, 1, OUTL); R(AX + w - e + 1, y, e, 1, OUTL); } R(AX - 14, TB - 14 + dy, 2, 11, "#FFFFFF"); R(AX - 18, TB + 4 + dy, 37, 1, OUTL); if (TB - 31 + dy > -4) { pxDisc(K, AX, TB - 30 + dy, 3, OUTL); pxDisc(K, AX, TB - 30 + dy, 2, LIC); }
-        if (t < M0) { const k = eio(t, D1 + 0.15, D1 + 0.5), g = [AX + 5, Math.max(20, TB - 30 + dy)]; armW(K, "jim", [X + 5, Y + 45], [lerp(g[0], X, k), lerp(g[1], Y + 58, k)]); }
-        /* the copy comes out onto the open bench */
-        if (t > OUT0) { const k = eio(t, OUT0, OUT1), n = t > UP ? pop(t, UP) : 0, x = lerp(66, BX, k); ell(K, Math.round(x), TB + 6, 14, 1, "rgba(38,34,46,0.16)"); if (k < 1) { const c = pxPaint({ fillStyle: "", fillRect(a, b, w, h) { const p = Math.max(a, 80); if (a + w > p) K.R(p, b, a + w - p, h, this.fillStyle); } }); house(c, x, TB + 5); } else house(K, x, TB + 5, { n }); if (n > 0) { for (let i = 0; i < 3; i++) { const u = (t * 0.6 + i / 3) % 1; pxDisc(K, Math.round(BX + 7 + u * 5), Math.round(TB - 28 - u * 13), 1 + Math.round(u * 2), "#CFDCF2"); } if (t < UP + 0.8) [[-19, -20], [19, -20], [-18, -6], [18, -6]].forEach(([a, b]) => R(BX + a, TB + b, 2, 2, GRN)); } }
-        /* the script, a long strip of paper */
-        if (t > A0 && t < FD0) { strip(K, sx, sy, SWD); }
-        if (t >= FD0 && t < FD1) { const k = eio(t, FD0, FD1), top = Math.round(lerp(TB - 38, TB + 4, k)), h = TB + 4 - top; if (h > 2) { box(SLOT - 6, top, 13, h, "#FFFFFF"); for (let y = top + 3, i = 0; y < TB + 2; y += 4, i++) { R(SLOT - 3, y, 3 + ((i * 3) % 5), 2, i % 2 ? "#6C8EF5" : "#5FC296"); } } }
-        /* hands on the strip, the raised hand, the glass */
-        const S0 = [X + 5, Y + 45], S1 = [X + 31, Y + 45]; if (t > HU - 0.35 && t < TK0) { const k = eio(t, HU - 0.35, HU); armW(K, "jim", S1, [lerp(X + 34, 157, k), lerp(Y + 57, 73, k)]); if (k > 0.8) { const h = [157, 73]; [-3, -1, 1].forEach((d) => R(h[0] + d, h[1] - 7, 2, 5, OUTL)); rbox(h[0] - 4, h[1] - 7, 8, 6, tint("jim", 8, 10)); R(h[0] - 2, h[1] - 6, 1, 4, OUTL); R(h[0] + 1, h[1] - 6, 1, 4, OUTL); } }
-        else if (t >= TK0 && t < GB1) armW(K, "jim", S0, [sx + 3, sy + 8]);
-        if (t > RD0 - 0.35) { const u = io(cl((t - RD0) / (RD1 - RD0))), out = eio(t, RD1 + 0.05, GB0), g = [lerp(lerp(122, 141, u), 127, out), lerp(88, 85, out)].map(Math.round), h = [g[0] + 13, g[1] + 10]; lens(K, g[0], g[1], 9); if (t < RD1 + 0.05) { R(g[0] - 6, g[1] - 3, 11, 2, "#6C8EF5"); R(g[0] - 6, g[1] + 2, 8, 2, "#5FC296"); } seg1(K, [g[0] + 7, g[1] + 6], h, OUTL, 4); armW(K, "jim", S1, h, 6); }
-        if (t > A0 && !wt && t < FD0) [[sx + SWD - 1, sy + 7]].forEach(([a, b]) => { pxDisc(K, Math.round(a), b, 3, OUTL); pxDisc(K, Math.round(a), b, 2, SK.l); });
+        const { R, P, rbox } = K, S = pan(t);
+        K.vgrad(0, 0, SW, 48, "#BFE6FC", "#F1FAFF", 6); pxDisc(K, 186, 14, 10, "#FFF6BF"); pxDisc(K, 186, 14, 8, YLW); [[60, 14], [66, 11], [73, 14], [110, 24], [116, 22]].forEach(([x, y]) => pxDisc(K, x, y, 4, "#FFFFFF")); ell(K, 40, 54, 60, 14, "#A6E6C6"); ell(K, 150, 56, 70, 16, MNL); R(0, 49, SW, 6, "#8FDDB8");
+        R(0, 55, SW, 95, "#F6E7C6"); [55, 99, 145].forEach((y) => R(0, y, SW, 2, "#FFFFFF")); R(0, 57, SW, 1, "#E6D2A6"); R(0, 147, SW, 3, "#8FDDB8");
+        /* first the long row and the short row */
+        const s = V * (Math.min(t, A1) - A0) * (t > A0 ? 1 : 0), ph = (50 - 66 + s) / D, on = t > A0 && t < A1;
+        if (S < 200) { for (let k = 0; k < 40; k++) { const x = Math.round(66 + k * D - s) - S; if (x > -8 && x < 206 - S) hr(K, x, GA); } H4.forEach((x) => hr(K, x - S, GB)); [GA, GB].forEach((g) => { R(16 - S, g - 24, 3, 24, OUTL); R(17 - S, g - 24, 1, 23, "#DDB98D"); }); }
+        /* then the same short row for both, and one line */
+        if (S > 0) { const q = 200 - S; for (let y = 57; y < 145; y += 4) for (let i = 0; i < 2; i++) R(LX + i * 2 + q, y, 2, 4, (y / 4 + i) % 2 < 1 ? OUTL : "#FFFFFF"); R(LX - 1 + q, 57, 1, 88, OUTL); R(LX + 4 + q, 57, 1, 88, OUTL); [GA, GB].forEach((g) => H4.forEach((x) => hr(K, x + q, g))); }
+        const run = (x, g, C, h, o) => { ell(K, Math.round(x), g + 1, 12, 1, SHD); robo(K, x, g - Math.round(h), C, o); };
+        if (S < 200) { run(50 - S, GA, MA, on && s > 6 ? 11 * Math.abs(Math.cos(Math.PI * ph)) : 0, { d: 2, step: ft(t, on, 8) }); const bx = lerp(46, FX, run1(t, B0, B1)), bo = t > B0 && t < B1; run(bx - S, GB, SK, hop4(bx), { d: 2, step: ft(t, bo, 8), happy: t > B1 && t < C0 ? 1 : 0 }); }
+        if (t > Q0) { const u = run1(t, Q0, Q1), x = lerp(-22, FX, u), go = u < 1; [[GA, MA], [GB, SK]].forEach(([g, C]) => run(x, g, C, hop4(x), { d: 2, step: ft(t, go, 8), happy: t > Q1 + 0.2 ? 1 : 0, aL: go ? undefined : [x - 17, g - 13] })); }
+        /* the judge with the whistle */
+        const wk = t > P0 && t < P1 ? Math.floor(t * 7) % 2 : 0, y = Y - wk, lk = t < C0 ? [-1, 0] : t < U1 ? [-1, 0] : t < U2 ? [-1, 2] : [-1, 0]; ell(K, X + 18, 139, 17, 2, SHD); fig(K, n, X, y, lk[0], lk[1]); if (t > U2 && t < P0) frown(K, X, y); else smile(K, n, X, y);
+        seg1(K, [X + 11, y + 40], [X + 18, y + 48], BLU, 1); seg1(K, [X + 25, y + 40], [X + 18, y + 48], BLU, 1); rbox(X + 14, y + 48, 8, 6, YLW); rbox(X + 11, y + 48, 4, 3, YLW); P(X + 18, y + 51, OUTL);
+        const sL = [X + 5, y + 45], sR = [X + 31, y + 45], rL = [X + 1, y + 57], rR = [X + 35, y + 57], th = mov(t, Q1 + 0.3, Q1 + 0.7), cu = mov(t, C0, U1 - 0.2) * (1 - mov(t, O0, O1));
+        if (cu > 0) { const tr = mov(t, T0, T1), cx = X + 18, cy = Math.round(lerp(150, 123, cu)), dx = Math.round(6 * tr), jag = [0, 2, -1, 2, 0, 2, -1, 1];
+          const half = (k) => { const ox = k * dx, Z = k ? slide(K, ox, tr > 0.5 ? 1 : 0) : K; for (let r = 0; r < 24; r++) { const j = jag[Math.floor(r / 3)], a = k > 0 ? cx + j : cx - 15, b = k < 0 ? cx + j : cx + 16; Z.R(a, cy - 12 + r, b - a, 1, r === 0 || r === 23 ? OUTL : "#FFFFFF"); if (r) { if (k <= 0) Z.R(cx - 15, cy - 12 + r, 1, 1, OUTL); if (k >= 0) Z.R(cx + 15, cy - 12 + r, 1, 1, OUTL); if (k) Z.R(k > 0 ? a : b - 1, cy - 12 + r, 1, 1, OUTL); } }
+            if (k <= 0) { Z.rbox(cx - 11, cy + 2, 7, 7, MNT); Z.R(cx - 10, cy + 3, 5, 1, MNL); } if (k >= 0) { Z.rbox(cx + 5, cy - 8, 7, 17, "#8FC3F7"); Z.R(cx + 6, cy - 7, 5, 1, "#DCEEFF"); } };
+          const a = [cx - 15 - dx, cy + 3], b = [cx + 16 + dx, cy + 3]; armW(K, n, sL, a); armW(K, n, sR, b); if (tr > 0.02) { half(-1); half(1); } else half(0); hand(K, n, a); hand(K, n, b); }
+        else { const a = [lerp(rL[0], X - 3, th), lerp(rL[1], y + 40, th)], b = [lerp(rR[0], X + 35, th), lerp(rR[1], y + 46, th)]; armW(K, n, sL, a); armW(K, n, sR, b); if (th > 0.6) [[a, 1], [b, -1]].forEach(([h, k]) => { const S2 = tint(n, 8, 10), hx = Math.round(h[0]), hy = Math.round(h[1]), T = k < 0 ? turnP(K, hx, 0, 0, 1) : K; T.rbox(hx - 5, hy - 3, 11, 9, S2); T.rbox(hx, hy - 9, 6, 9, S2); T.R(hx + 1, hy - 3, 4, 4, S2); [-1, 1, 3].forEach((q) => T.R(hx - 4, hy + q, 4, 1, "#D49E7E")); }); }
       }, (g) => {
-        const A = mpl(g, "the original", { size: 20 }).g, B = mpl(g, "a copy", { size: 20 }).g, C = mpl(g, "read it first", { size: 20, fill: "#FFE08C" }).g;
-        return (t) => { popPut(A, t, D1 + 0.1, 122, 494); popPut(B, t, OUT1 + 0.1, 384, 494); popPut(C, t, RD0 + 0.2, 612, 494); };
+        const A = mpl(g, L.a, { size: 17, fill: "#BFF0D8" }).g, B = mpl(g, L.b, { size: 17, fill: "#CFE6FF" }).g, C = mpl(g, L.c, { size: 20, fill: "#FFF0A8" }).g;
+        return (t) => { const S = pan(t); [[A, 0.3, GA], [B, 0.5, GB]].forEach(([q, a, gy]) => { if (S > 60) see(q, 0); else popPut(q, t, a, (17.5 - S) * 4, (gy - 27) * 4); }); popPut(C, t, Q1 + 0.15, (LX + 2) * 4, 9 * 4); };
       });
     },
   };

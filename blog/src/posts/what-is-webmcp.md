@@ -78,7 +78,7 @@ That depends on what your site runs on. Our view:
 | Your site | What to do |
 | --- | --- |
 | Shopify with a Liquid theme, or Hydrogen 2026-10 with Shopify's scripts | Nothing to build. Look at the tools you have |
-| Razorpay Magic or Standard Checkout, in India | Checkout tools are [on by default](https://razorpay.com/docs/payments/agent-ready-checkout), says Razorpay. When an agent uses them, payment offers are not applied. To opt out, ask its support |
+| Razorpay Magic or Standard Checkout, in India | Checkout tools are [on by default](https://razorpay.com/docs/payments/agent-ready-checkout), says Razorpay. When an agent uses them, payment offers are not applied, nor store credit or gift cards on Magic Checkout. To opt out, ask its support |
 | Another shop platform | Ask its support first, before you pay a developer |
 | Custom shop | Later. Look again when Chrome has shipped it |
 | Custom shop, developer with spare time | A small test: one search tool that changes nothing |

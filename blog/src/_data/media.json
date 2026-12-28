@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: Open Maker Designs in 3D, 27 Dec 2026",
+    "title": "Agent Tools Today: TinyASR Turns Speech Into Text, 28 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 27 Dec 2026. A white card lists Open Maker, Alma and Blood Browser beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 28 Dec 2026. A white card lists TinyASR, Gemini safeguards and OpenAI preprints beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -4981,12 +4981,12 @@
     "inline": {}
   },
   "claude-code-alternatives": {
-    "title": "Claude Code Alternatives: 7 Coding Agents to Switch To",
+    "title": "Claude Code Alternatives: 6 to Switch To, and 3 to Think Twice About",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/claude-code-alternatives/hero.png",
-      "alt": "Title card on white. The words Claude Code alternatives, 7 coding agents to switch to, above a tray of seven coloured pegs: a circle, square, triangle, hexagon, star and cross sit in place and a diamond hovers over its empty slot",
-      "prompt": "Title card: the hero scene in assets/media/claude-code-alternatives/motion.js, shot at 1600 by 900.",
+      "alt": "Pixel art. On a small sunny stage a giraffe, a duck, a hedgehog, an octopus, a tiny mouse and a big bear stand in a row, and all six wear the same paper mask of a small agent's face. In front of them the real small agent sits at the jury table with a pencil and an empty score card. Title: Claude Code alternatives.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
     "inline": {}
@@ -9410,17 +9410,6 @@
     },
     "inline": {}
   },
-  "claude-for-blender": {
-    "title": "Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe",
-    "category": "guides",
-    "hero": {
-      "file": "assets/media/claude-for-blender/hero.png",
-      "alt": "Pixel art. A creator on a stool speaks through a small megaphone in a bright studio with a grid floor. Three colleagues on scaffolding turn a cube as tall as a house into a cosy home: one lifts off a corner, one rolls in a round window and one hangs a lamp. A second, untouched cube stands under a glass dome. Title: Claude for Blender: tell it what to build.",
-      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
-      "status": "ready"
-    },
-    "inline": {}
-  },
   "what-is-jev": {
     "title": "What Is Jev? TypeSafe AI's Model That Picks and Scores Instead of Writing",
     "category": "concepts",
@@ -9438,6 +9427,17 @@
     "hero": {
       "file": "assets/media/what-is-webmcp/hero.png",
       "alt": "Pixel art. A small robot with a basket stands on a stepladder, about to press a brass counter bell as big as the corner shop beside it. The shopkeeper leans out smiling, and a customer waits with a coffee. Title: What is WebMCP?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-tinyasr": {
+    "title": "What Is TinyASR? Telegram's Speech to Text Model That Runs on Your Device",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-tinyasr/hero.png",
+      "alt": "Pixel art. A huge light blue elephant kneels on the office floor, one ear lifted and trunk curled, and whispers to a tiny agent. The agent sits in an open matchbox on a stool, with headphones on, and types on a tiny typewriter. A long strip of paper runs from it across the floor. A person behind them holds a finger to their lips. Title: What is TinyASR?",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

@@ -8,14 +8,6 @@
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
   <entry>
-    <title>Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe</title>
-    <link href="https://munderdiffl.in/blog/claude-for-blender/" />
-    <id>https://munderdiffl.in/blog/claude-for-blender/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude for Blender: two ways to connect Claude to your scene and who makes each, what it can make, what it runs on your computer, and three requests to copy.</summary>
-  </entry>
-  <entry>
     <title>Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</title>
     <link href="https://munderdiffl.in/blog/claude-for-legal/" />
     <id>https://munderdiffl.in/blog/claude-for-legal/</id>
@@ -70,6 +62,14 @@
     <published>2026-12-28T00:00:00.000Z</published>
     <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
     <summary>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</summary>
+  </entry>
+  <entry>
+    <title>What Is TinyASR? Telegram&#39;s Speech to Text Model That Runs on Your Device</title>
+    <link href="https://munderdiffl.in/blog/what-is-tinyasr/" />
+    <id>https://munderdiffl.in/blog/what-is-tinyasr/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>TinyASR is Telegram&#39;s free speech to text model: packs of about 34 MB, 75 languages, on your own device. How to try it, where it wins and where it loses.</summary>
   </entry>
   <entry>
     <title>What Is WebMCP, and Should Your Shop Add It Now?</title>

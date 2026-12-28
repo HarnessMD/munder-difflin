@@ -54,13 +54,13 @@ On 16 Nov 2026 the Grok Bot page added: "Already on an eligible Premium, Super, 
 
 ## Is Grok Bot free?
 
-No, not as a plan: on 12 Dec 2026 [xAI's FAQ](https://docs.grok.com/grok-bot/faq) says "Plus and Free don't include it". The lowest plan that includes it is Premium, $30 a month on 26 Dec 2026. The FAQ adds, though "Some accounts can try Grok Bot before they pay": "The trial is a usage credit, and a 7-day window also applies."
+No, not as a plan: on 12 Dec 2026 [xAI's FAQ](https://docs.grok.com/grok-bot/faq) says "Plus and Free don't include it". The lowest plan that includes it is Premium, $30 a month on 26 Dec 2026. The FAQ adds, though "Some accounts can try Grok Bot before they pay": "The trial is a usage credit, and a 7-day window also applies." A trial started in the iPhone app is different: it "turns into a paid Apple subscription unless you cancel first."
 
 ## Does Grok Bot eat into your plan's usage?
 
 Yes on Premium, Super and Ultra. On 12 Dec 2026 [xAI's FAQ](https://docs.grok.com/grok-bot/faq) says "Grok Bot draws from the same weekly usage pool as Grok Build and the Grok apps, and prepaid credit covers usage past the pool". On 26 August [SpaceXSI had said](https://x.ai/news/grok-bot-more-plans) it "comes with its own usage, separate from your Grok and Cursor plans". On 16 Nov 2026 the [Grok Bot page](https://x.ai/bot) listed "Weekly Grok Bot usage included" on Premium, "3.5x Premium usage" on Super and "12x Premium usage" on Ultra. It gave multipliers, not task counts.
 
-The same page said Grok Bot subscriptions came with weekly usage included, "with additional usage billed based on token cost." At launch, eesel's review noted there was [no spend cap](https://www.eesel.ai/blog/grok-bot-pricing) on extra usage. If you turn on paid extra usage, keep an eye on it.
+The same page said Grok Bot subscriptions came with weekly usage included, "with additional usage billed based on token cost." At launch, eesel's review noted there was [no spend cap](https://www.eesel.ai/blog/grok-bot-pricing) on extra usage. If you turn on paid extra usage, set a monthly limit: the [FAQ](https://docs.grok.com/grok-bot/faq) says where.
 
 ## What you get for the money
 
@@ -86,11 +86,11 @@ Start with Premium, [$30 a month](https://docs.grok.com/x-subscription/pricing.m
 
 If your Bots would do research, writing, ops or code, compare running the agents yourself.
 
-Munder Difflin's agents run on engines such as Claude Code, Codex and Gemini CLI, take work in from Slack and webhooks, and use MCP servers, skills and plugins.
+Munder Difflin's agents run on engines such as Claude Code, Codex and Antigravity, take work in from Slack and webhooks, and use MCP servers, skills and plugins.
 
 If you already pay for a Claude or ChatGPT plan, the agents run on that. To spend nothing on tokens, [run it on open models](/blog/run-munder-difflin-on-open-models/).
 
-The honest trade: Munder Difflin will not do errands like booking travel. Its agents run on your computer, or in its Cloud Office with your computer off. For overnight work, a [Mac mini that stays awake](/blog/run-munder-difflin-on-a-mac-mini/) does the job for a one time cost.
+The honest trade: Munder Difflin will not do errands like booking travel. Its agents run on your computer or, on the paid Max plan, in its Cloud Office with your computer off. For overnight work, a [Mac mini that stays awake](/blog/run-munder-difflin-on-a-mac-mini/) does the job for a one time cost.
 
 Want to see how Grok Bot stacks up against Meta's new agent? Read [Meta Muse vs Grok Bot](/blog/meta-muse-vs-grok-bot/).
 

@@ -15,7 +15,7 @@ faq:
   - q: "Muse vs Claude: which one for email and meetings?"
     a: "Claude Duet, in our view. Anthropic says it sends a brief each morning with your priorities and prep for each meeting. It needs a paid Claude plan, and it isn't offered on plans billed in the UK, Switzerland or the EEA (read 26 Dec 2026)."
   - q: "Which of the four can I start for free?"
-    a: "Muse is free up to a usage limit, Meta says. The Grok Bot FAQ says some accounts can start a trial, a usage credit with a 7 day window. OpenAI's dots page names Plus, Pro, Business and larger plans, and Anthropic says Duet needs a paid plan. Read 26 Dec 2026."
+    a: "Muse is free up to a usage limit, Meta says. The Grok Bot FAQ says some accounts can start a trial, a usage credit with a 7 day window; one started in the iPhone app turns into a paid Apple subscription unless you cancel. OpenAI's dots page names Plus, Pro, Business and larger plans, and Anthropic says Duet needs a paid plan. Read 26 Dec 2026."
   - q: "Which of them work in the UK and the EU?"
     a: "Meta names both for Muse, and OpenAI names the UK and the EEA for dots. Claude Duet isn't offered on plans billed there yet, though Anthropic has a waitlist. Grok Bot's computers run in the United States, its security page says, so check that, and ask the same of the other three, if your data must stay in Europe. Read 26 Dec 2026."
 ---
@@ -43,7 +43,7 @@ Pick the one built for the job that eats most of your week. The facts are the ma
 
 **1. You need errands, calls or Facebook posts done: Meta Muse.** On paid plans in the US it can [call businesses](https://www.meta.com/help/superintelligence/1355022073359111/) and asks before every call. Meta's [business post](https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/) of 10 Dec 2026 adds Facebook content plans and ad reviews. Weakness: calls reach US numbers only, and Muse isn't in every country yet.
 
-**2. You have long work for a team, on your own computer: Munder Difflin.** It runs engines such as Claude Code, Codex and Gemini CLI as a team of agents, for research, writing, ops and code. It's an office, not one assistant, so it isn't in the table. Weakness: you install the engines yourself, and it doesn't run errands such as booking a table.
+**2. You have long work for a team, on your own computer: Munder Difflin.** It runs engines such as Claude Code, Codex and Antigravity as a team of agents, for research, writing, ops and code. It's an office, not one assistant, so it isn't in the table. Weakness: you sign in to each engine yourself, and it doesn't run errands such as booking a table.
 
 **3. You have one job that never ends: a ChatGPT dot.** OpenAI's example is a sales proposal: as seats or terms change, the dot updates the figures and brings you the next decisions. You reach it in ChatGPT, in Slack or by calling it. Weakness: on Plus it is "rolling out gradually", so you may not have it yet. More in [what is ChatGPT dots](/blog/what-is-chatgpt-dots/).
 

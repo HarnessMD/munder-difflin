@@ -53,14 +53,14 @@ Claude Code is not on Claude's Free plan. claude.com/pricing, read 27 Dec 2026, 
 
 ## Does Pi cost less per task than Claude Code?
 
-Often, but it depends on the model. [HarnessTax](https://arxiv.org/abs/2612.05657), a preprint of 3 Dec 2026 by researchers at UC Berkeley and Arena, ran the same eight models in Claude Code, Codex and Pi. For four of them, these are the average token costs of one run on Terminal-Bench 4.0, a set of 63 long terminal tasks, at maximum effort and list prices:
+Often, but it depends on the model. [HarnessTax](https://arxiv.org/abs/2612.05657), a preprint of 3 Dec 2026 by researchers at UC Berkeley and Arena, ran the same eight models in Claude Code, Codex and Pi. For four of them, these are the average token costs per task, over 63 long terminal tasks from Terminal-Bench 4.0, at maximum effort and list prices:
 
 | Model | Claude Code | Pi |
 | :-- | :-- | :-- |
 | Claude Fable 5 | $26.26 | $12.24 |
 | Claude Opus 5.5 | $11.97 | $12.02 |
 | Claude Sonnet 4.6 | $7.36 | $13.98 |
-| GPT-5.6 Sol | $27.81 | $4.56 |
+| GPT-5.6 Sol (not supported by Anthropic in Claude Code) | $27.81 | $4.56 |
 
 With the same model, the study found no statistically detectable gap in success between Claude Code and Pi on these tasks. That does not prove they do equally well: the test misses a true 10 point gap about half the time. The study puts much of the extra cost down to what the tool sends again with every call: the system prompt, tool definitions and earlier context.
 
@@ -104,6 +104,6 @@ Still deciding? [Pi agent alternatives](/blog/pi-agent-alternatives/) lists six 
 
 ## Can you run Pi and Claude Code together?
 
-Yes. In Munder Difflin you pick the engine per agent, so a Pi agent and a Claude Code agent can work side by side, each in its own terminal, while other agents take research, writing or ops. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+Yes. In Munder Difflin you pick the engine per agent, so a Pi agent and a Claude Code agent can work side by side, each in its own terminal. Claude Code starts on our Free plan; Pi needs Pro, Max or a Teams seat. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 <link rel="stylesheet" href="/blog/assets/media/pi-vs-claude-code/motion.css"><script defer src="/blog/assets/media/pi-vs-claude-code/motion.js"></script>
