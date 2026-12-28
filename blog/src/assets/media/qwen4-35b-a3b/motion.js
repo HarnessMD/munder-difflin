@@ -135,11 +135,11 @@
       el("path", { d: "M0 0V36", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, tag);
       el("path", { d: "M-112 46H-12L0 34L12 46H112Q120 46 120 54V106Q120 114 112 114H-112Q-120 114 -120 106V54Q-120 46 -112 46Z", fill: YEL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, tag);
       el("circle", { cx: 0, cy: 55, r: 5, fill: "#fff", stroke: INK, "stroke-width": 2 }, tag);
-      const tagTxt = mono(tag, 0, 96, "Q4_K_M 21.9 GB", 24, { "text-anchor": "middle" });
-      const Q = [["Q4_K_M 21.9 GB", "32 GB Mac"], ["Q6_K 29.2 GB", "48 GB Mac"]];
+      const tagTxt = mono(tag, 0, 96, "4 bit build", 24, { "text-anchor": "middle" });
+      const Q = [["4 bit build", "32 GB Mac"], ["4 bit build", "M4 or M5"]];
       const HOLD = 3.7;
       let big = false, swapAt = -99, lastT = 0;
-      button(bp, "Swap the quant and the Mac", () => { big = !big; swapAt = api.now(); lastT = HOLD; api.seek(HOLD); });
+      button(bp, "Swap the desk label", () => { big = !big; swapAt = api.now(); lastT = HOLD; api.seek(HOLD); });
       const flip = (s) => (s < 0 ? 1 : s < 0.18 ? 1 - io(seg(s, 0, 0.18)) : ob(seg(s, 0.18, 0.46)));
       return (t, now) => {
         if (t < lastT - 1) { big = false; swapAt = -99; }

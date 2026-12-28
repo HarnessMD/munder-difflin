@@ -83,7 +83,7 @@ Call `gemini-transcribe-1` for a recorded file, or `gemini-transcribe-live-1` ov
 
 Our view: use Gemini Transcribe 1 in VERBATIM mode when you need timestamps or speaker labels, and SMART mode for notes you will read, since the two do not mix.
 
-For Google's live voice model, see [Gemini 4 Live: Price, API and Where to Use It (Dec 2026)](/blog/gemini-4-live/). For a free tool that runs on your own computer, see [Buzz: free, offline Whisper transcription for a long recording](/blog/buzz-whisper-transcription/). Gemini CLI is one of the engines you can run in Munder Difflin; [download it here](https://harnessmd.com/download?src=gemini-transcribe-1&cta=end).
+For Google's live voice model, see [Gemini 4 Live: Price, API and Where to Use It (Dec 2026)](/blog/gemini-4-live/). For a free tool that runs on your own computer, see [Buzz: free, offline Whisper transcription for a long recording](/blog/buzz-whisper-transcription/). To try a small model in your browser, see [what TinyASR is](/blog/what-is-tinyasr/). Gemini CLI is one of the engines you can run in Munder Difflin; [download it here](https://harnessmd.com/download?src=gemini-transcribe-1&cta=end).
 
 ## Sources
 

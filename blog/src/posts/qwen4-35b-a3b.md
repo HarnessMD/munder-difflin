@@ -3,6 +3,7 @@ title: "Qwen4-35B-A3B: Size, Licence and How to Run It Locally"
 seoTitle: "Qwen4-35B-A3B: Specs, Licence, Ollama and llama.cpp"
 description: "Qwen4-35B-A3B is Qwen's open weights model: 35B total, 3B active, 1M context, Apache 2.0. Its size, Mac memory and how to run it, checked 4 Dec 2026."
 date: 2026-12-04
+updated: 2026-12-28
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -15,14 +16,14 @@ faq:
   - q: "Is Qwen4-35B-A3B open source?"
     a: "It is open weights under Apache 2.0. The Hugging Face card lists the licence as apache-2.0 and the repository ships the Apache License 2.0 text next to the weights, checked 4 Dec 2026."
   - q: "Can I run Qwen4-35B-A3B on a Mac?"
-    a: "The ggml-org GGUF repository says its Q4_K_M build runs on a 32 GB Mac, Q6_K on a 48 GB Mac and Q8_0 on a 64 GB Mac under llama.cpp's default settings, checked 4 Dec 2026."
+    a: "Meta's launch table for Muse Glimmer 1.5, read 27 Dec 2026, also ticks 4 bit Qwen4-35B-A3B for a 32 GB Mac with an M4 or M5, with extra memory for context. ggml-org's Q4_K_M build is 32.9 GB on disk, and part of it stays out of RAM by default."
   - q: "Is Qwen4-35B-A3B on Ollama?"
     a: "Yes. Ollama's qwen4 page, checked 4 Dec 2026, describes the model as Qwen4-35B-A3B, lists tags including qwen4:35b-a3b and qwen4:35b-a3b-q4_K_M at 37GB, and gives the command ollama run qwen4."
   - q: "How is Qwen4-35B-A3B different from Qwen4-Max?"
     a: "Both are Qwen4 models with a 1M token context and text, image and video input. You can download Qwen4-35B-A3B; Qwen4-Max is sold through QwenCloud's API at $1.50 per million input tokens and $4.50 per million output tokens, QwenCloud's own price as of 4 Dec 2026. QwenCloud also serves Qwen4-35B-A3B at $0.06 and $0.36 per million tokens."
 ---
 
-Qwen4-35B-A3B is Qwen's new open weights model on Hugging Face: 35B parameters with 3B active, a native 1M token context, text, image and video input, and the Apache 2.0 licence. Ollama and llama.cpp already list builds, and ggml-org says its Q4_K_M build runs on a 32 GB Mac. Checked 4 Dec 2026.
+Qwen4-35B-A3B is Qwen's open weights model on Hugging Face: 35B parameters with 3B active, a native 1M token context, text, image and video input, and the Apache 2.0 licence. Ollama and llama.cpp already list builds, and Meta ticks its 4 bit form for a 32 GB Mac with an M4 or M5. Checked 4 and 27 Dec 2026.
 
 ## What is Qwen4-35B-A3B?
 
@@ -40,20 +41,19 @@ The card's citation dates the model December 2026. Hugging Face shows the reposi
 
 ## Can you run Qwen4-35B-A3B on your own computer?
 
-Yes, if it has the memory: [ggml-org's GGUF repository](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), checked 4 Dec 2026, says its Q4_K_M build runs on a 32 GB Mac. It lists four builds:
+Yes, if it has the memory: [Meta's launch table for Muse Glimmer 1.5](https://research.meta.ai/blog/muse-glimmer-1-5), read 27 Dec 2026, also ticks its 4 bit form for a 32 GB Mac with an M4 or M5. [ggml-org's GGUF repository](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), read the same day, lists three sizes:
 
-| Build | File size | Resident in RAM |
-| --- | --- | --- |
-| Q4_K_M | 36.0 GB | 21.9 GB |
-| Q6_K | 51.0 GB | 29.2 GB |
-| Q8_0 | 59.4 GB | 37.6 GB |
-| BF16 | 111.1 GB | 70.1 GB |
+| Build | File size |
+| --- | --- |
+| Q2_K | 27.9 GB |
+| Q4_K_M | 32.9 GB |
+| Q8_0 | 49.0 GB |
 
-The repository explains the gap between file and memory: under llama.cpp's default `--lazy-mode auto`, the embedding table "stays on disk and is read on demand rather than loaded into RAM, so `Q4_K_M` runs on a 32 GB Mac, `Q6_K` on a 48 GB Mac, and `Q8_0` on a 64 GB Mac."
+The repository says the n-gram table "is lazy-loaded from disk under the default `--lazy-mode auto`, so it is not resident in RAM." The model therefore needs less memory than its file size.
 
-[Ollama's qwen4 page](https://ollama.com/library/qwen4) lists `qwen4:35b-a3b-q4_K_M` at 37GB and `qwen4:35b-a3b-bf16` at 114GB, as of 4 Dec 2026.
+[Ollama's qwen4 page](https://ollama.com/library/qwen4) lists `qwen4:35b-a3b-q4_K_M` at 37GB and `qwen4:35b-a3b-bf16` at 114GB, as of 4 Dec 2026. Another open weights model for a 32 GB Mac with an M4 or M5 chip, by Meta's own table, is [Muse Glimmer 1.5](/blog/muse-glimmer-1-5/), released on 18 Dec 2026.
 
-<figure class="mg" data-scene="backpack"><img src="/blog/assets/media/qwen4-35b-a3b/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac backpack with a yellow tag reading Q4_K_M 21.9 GB slides onto a soft white desk labelled 32 GB Mac and settles in place, then a small mint tick appears beside it. Tapping the backpack swaps the tag to Q6_K 29.2 GB and the desk label to 48 GB Mac."><figcaption>ggml-org's GGUF repository, checked 4 Dec 2026: Q4_K_M keeps 21.9 GB resident in RAM and runs on a 32 GB Mac.</figcaption></figure>
+<figure class="mg" data-scene="backpack"><img src="/blog/assets/media/qwen4-35b-a3b/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac backpack with a yellow tag reading 4 bit build slides onto a soft white desk labelled 32 GB Mac and settles in place, then a small mint tick appears beside it. Tapping the backpack changes the desk label to M4 or M5 and back."><figcaption>Meta's launch table for Muse Glimmer 1.5, read 27 Dec 2026, ticks the 4 bit form for a 32 GB Mac with an M4 or M5. Context needs extra memory.</figcaption></figure>
 
 ## How do you run Qwen4-35B-A3B?
 
@@ -72,7 +72,7 @@ The same page gives `ollama launch claude --model qwen4` to use it from Claude C
 **llama.cpp.** [Release b12969](https://github.com/ggml-org/llama.cpp/releases/tag/b12969), published on 3 Dec 2026, lists the change "model: qwen4 (#33626)". The ggml-org repository gives:
 
 ```bash
-llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF
 ```
 
 Adding `--spec-type draft-mtp --spec-draft-n-max 3` turns on the optional MTP speculative decoding head. For the 1.0 release itself, see [llama.cpp 1.0](/blog/llama-cpp-1-0/).
@@ -113,7 +113,7 @@ Same family, different delivery: you can download Qwen4-35B-A3B, while Qwen4-Max
 | Input | Text, image, video | Hugging Face card |
 | Licence | Apache 2.0, open weights | Hugging Face card |
 | Repository created | 3 Dec 2026 | Hugging Face |
-| Smallest ggml-org build | Q4_K_M: 36.0 GB file, 21.9 GB in RAM | ggml-org |
+| Smallest ggml-org build | Q2_K: 27.9 GB file | ggml-org, 27 Dec 2026 |
 | Ollama tag | `qwen4:35b-a3b` | Ollama |
 
 ## Can you run Qwen4-35B-A3B in a team of agents?

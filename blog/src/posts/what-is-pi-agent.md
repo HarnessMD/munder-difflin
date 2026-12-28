@@ -21,7 +21,7 @@ faq:
 
 Pi agent is Earendil's open source coding agent harness: a minimal, MIT licensed terminal agent that reads your repo, edits files and runs shell commands with the model provider you choose. You extend it with TypeScript extensions instead of waiting for features. Pi 1.0 shipped on 1 Oct 2026. Checked on pi.dev and GitHub on 2 Oct 2026.
 
-You can run Pi on its own, or in [Munder Difflin](https://harnessmd.com/download), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of its engines, next to Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. If the word harness is new to you, start with [what is a multi-agent harness](/blog/what-is-a-multi-agent-harness/).
+You can run Pi on its own, or in [Munder Difflin](https://harnessmd.com/download), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of its engines, next to Claude Code and Codex; it needs our Pro, Max or Teams plan. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. If the word harness is new to you, start with [what is a multi-agent harness](/blog/what-is-a-multi-agent-harness/).
 
 ## What is Pi agent?
 
@@ -45,7 +45,7 @@ Pi needs Node 22.19 or newer, and the installers can add it for you. The README 
 
 ## Which model providers does Pi support?
 
-Pi supports more than 15 providers. pi.dev lists Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter and Ollama, with API keys or OAuth. The 1.0 providers doc adds DeepSeek, GitHub Copilot, OpenCode Zen and Go, and Radius, among others. Switch models mid session with `/model` or Ctrl+L, and add your own in `models.json`.
+Pi "works with 40+ model providers", says [pi.dev](https://pi.dev/), read 27 Dec 2026. Its providers doc names Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter, DeepSeek, GitHub Copilot, OpenCode Zen and Radius, among others, with an API key or a sign in. Switch models mid session with `/model` or Ctrl+L, and add your own, such as Ollama, in `models.json`.
 
 {% img "note-1" %}
 
@@ -95,7 +95,7 @@ Pi if you want an agent you reshape yourself, Claude Code for Anthropic's own ag
 
 | | Maker | Licence | Install | Models |
 | --- | --- | --- | --- | --- |
-| Pi | Earendil | MIT | `curl -fsSL https://pi.dev/install.sh \| sh` | 15+ providers, Ollama |
+| Pi | Earendil | MIT | `curl -fsSL https://pi.dev/install.sh \| sh` | 40+ providers (27 Dec 2026), Ollama |
 | Munder Difflin | Munder Difflin | MIT, free and open source | Desktop app download | Whatever each CLI you run supports |
 | Claude Code | Anthropic | Proprietary | `curl -fsSL https://claude.ai/install.sh \| bash` | Claude only |
 | Codex CLI | OpenAI | Apache-2.0 | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | OpenAI, Ollama or LM Studio with `--oss` |

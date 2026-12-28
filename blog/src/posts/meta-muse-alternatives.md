@@ -81,7 +81,7 @@ Anthropic's [Cowork guide](https://support.claude.com/en/articles/13345190-get-s
 
 [OpenMausBot](https://github.com/milind-soni/OpenMausBot) calls itself "The open-source Grok Bot alternative", and its README also names it an alternative to Meta Muse. Each bot is Claude or Codex running locally, with its own model and connected apps. Apache 2.0, and on GitHub trending on 30 Oct 2026.
 
-Two more to watch: [Instinct](/blog/what-is-instinct-ai/), a texting agent still in private beta, and OpenAI's dots, covered in [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/).
+Two more to watch: [Instinct](/blog/what-is-instinct-ai/), a texting agent still in private beta, and OpenAI's dots, covered in [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/). Weighing ChatGPT and Claude too? See [Muse vs ChatGPT vs Claude vs Grok Bot](/blog/muse-vs-chatgpt-vs-claude/), compared by job.
 
 <figure class="mg" data-scene="sliders"><img src="/blog/assets/media/meta-muse-alternatives/sliders.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a settings panel titled Muse shows one switch labelled Use my interactions to improve models. It starts On. A second line reads Settings, Data controls, and the switch slides to Off. Tapping the switch turns it back on or off."><figcaption>Meta's help page, read 30 Oct 2026: the training setting is on when you first use Muse, and you can turn it off under Data controls.</figcaption></figure>
 
