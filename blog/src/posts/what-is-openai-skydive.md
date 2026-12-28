@@ -11,7 +11,7 @@ secondaryKeywords: ["what is openai skydive", "chatgpt skydive", "skydive chatgp
 tags: ["Concepts", "AI Agents", "OpenAI"]
 faq:
   - q: "Who can use OpenAI Skydive?"
-    a: "Pro users outside the European Economic Area, the United Kingdom and Switzerland, and Business Premium users wherever ChatGPT is available. It runs in the ChatGPT desktop app on macOS 26 or later and, since 18 Dec 2026, on Windows 10 version 2004 or later. Eligible Plus and Business Standard users can try it until 2 Jan 2027. Checked 25 Dec 2026."
+    a: "Pro users outside the European Economic Area, the United Kingdom and Switzerland, and Business Premium users wherever ChatGPT is available. It runs in the ChatGPT desktop app on macOS 26 or later and, since 18 Dec 2026, on Windows 10 version 2004 or later. OpenAI also set up a holiday trial for eligible Plus and Business Standard users, ending 2 Jan 2027. Checked 25 Dec 2026."
   - q: "Does Skydive cost extra?"
     a: "Not while you have plan allowance left: Skydive draws from your existing ChatGPT and Codex usage limits while it acts or listens. After that it can use credits, at 50 per minute on Default speed, per OpenAI's help page on 25 Dec 2026. Spending the whole allowance on it gives about 5 hours a week on Pro 100 and 25 hours on Pro 500 at Default speed."
   - q: "Does Skydive record my screen?"
@@ -53,7 +53,7 @@ The speed comes from a rebuild. Older computer use ran a loop: take a screenshot
 
 **Pro users outside the EEA, the UK and Switzerland, and Business Premium users wherever ChatGPT is available**. OpenAI's [Skydive docs](https://learn.chatgpt.com/docs/features/skydive), read 25 Dec 2026, ask for macOS 26 or later, or Windows 10 version 2004 (build 19041) or later, Windows 11 included. Update the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) to the latest version to try it.
 
-**On Plus or a Business Standard seat?** OpenAI is rolling out a holiday trial to eligible users: up to 60 minutes a week at Default speed. For Plus, the EEA, the UK and Switzerland are left out. Its [help page](https://help.openai.com/en/articles/20001745) says access ends on 2 Jan 2027 at 10 a.m. Pacific time unless you upgrade.
+**On Plus or a Business Standard seat?** OpenAI set up a holiday trial for eligible users: up to 60 minutes a week at Default speed. For Plus, the EEA, the UK and Switzerland are left out. Its [help page](https://help.openai.com/en/articles/20001745) gives 2 Jan 2027 at 10 a.m. Pacific time as the end of access unless you upgrade.
 
 Skydive has no separate price on the launch page. It draws on your existing ChatGPT and Codex usage limits while it acts or listens, and background listening counts even when you say nothing. If the allowance runs out and you have credits, OpenAI's help page says your task can keep running on them, at 50 credits a minute on Default speed. OpenAI's own estimate of weekly time if you spend the whole allowance on Skydive:
 
@@ -84,7 +84,7 @@ One limit OpenAI names: Skydive still waits for slow pages and apps, like you do
 **Skydive is for work you want to watch on one screen; a team of agents is for work you hand off and check later**. Skydive works on the computer you are sitting at.
 
 * **Pick Skydive** to learn new software, edit with someone driving, or finish quick screen chores.
-* **Pick [Munder Difflin](https://harnessmd.com/download)** for a team of agents on research, writing, analysis, ops and code, running on your own computer with engines such as Claude Code, Codex and Gemini CLI. Its Cloud Office keeps agents working in the cloud with your computer off.
+* **Pick [Munder Difflin](https://harnessmd.com/download)** for a team of agents on research, writing, analysis, ops and code, running on your own computer with engines such as Claude Code and Codex. Its paid Cloud Office keeps agents working in the cloud with your computer off.
 * **Pick [ChatGPT dots](/blog/what-is-chatgpt-dots/)** for an always on OpenAI agent with its own cloud computer.
 
 For the older feature Skydive is measured against, see our [Codex computer use guide](/blog/codex-computer-use/). On Linux, or no Pro plan? Compare the [OpenAI Skydive alternatives](/blog/openai-skydive-alternatives/).
