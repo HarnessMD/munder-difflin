@@ -138,6 +138,9 @@ const CONTEXT_COMMANDS: Record<AgentProvider, ProviderContextCommands> = {
   // auto-compact. Revisit when a shipped command table is transcribed.
   cursor: NO_CONTEXT_COMMANDS,
 
+  // `/new` drops the hive brief, and with no hook bridge nothing gives it back.
+  muse: NO_CONTEXT_COMMANDS,
+
   // An arbitrary user binary. We cannot know its command surface, and guessing
   // means typing slashes into someone's unknown REPL.
   custom: NO_CONTEXT_COMMANDS
@@ -601,7 +604,12 @@ const ASK_ON_SCREEN: readonly RegExp[] = [
   // Codex: an approval.
   /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i
 ];
-export function promptOnScreen(lines: readonly string[]): boolean {
+export function promptOnScreen(lines: readonly string[], provider?: AgentProvider): boolean {
+  const blockingTexts = provider ? providerPreset(provider).blockingScreenTexts : undefined;
+  if (blockingTexts) {
+    const bottomRows = lines.filter((l) => l.trim() !== '').slice(-ASK_ROWS);
+    if (bottomRows.some((l) => blockingTexts.some((text) => l.includes(text)))) return true;
+  }
   let lastRule = -1;
   lines.forEach((l, i) => { if (isBoxRule(l)) lastRule = i; });
   const tail = (lastRule >= 0 ? lines.slice(lastRule + 1) : lines).filter((l) => l.trim() !== '').slice(-ASK_ROWS);

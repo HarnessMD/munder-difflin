@@ -166,6 +166,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     return skillsOffNamesOnDisk(folders, skillRootsFor(cwd));
   }
 
+  /** Agents whose failed brief was already reported, so a retrying wake reports it once. */
+  const briefFailureShown = new Set<string>();
+
   async function spawnAgentCore(opts: AgentSpawnOptions, owner: O | null): Promise<SpawnResult> {
     // An agent never starts with a short PATH: a start that beats the login
     // shell's answer waits for it here (0.5.5, Plan G).
@@ -334,6 +337,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // `isolate:true` recipe spawned against an already-existing worktree path would
     // make addWorktree below conflict (path/branch exists) and fall back to the base
     // cwd — reuse-existing-worktree handling here is the follow-up.
+    let newWorktree: { path: string; origin: string; base: string } | undefined;
     if (opts.isolate === true && await isRepo(opts.cwd)) {
       try {
         const origCwd = opts.cwd;
@@ -355,6 +359,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             worktreePaths.set(opts.id, wtPath);
             worktreeOrigins.set(opts.id, origCwd);
             worktreeBases.set(opts.id, baseBranch);
+            newWorktree = { path: wtPath, origin: origCwd, base: baseBranch };
             const deps = await linkWorktreeDeps(origCwd, wtPath);
             if (!deps.ok) console.error('[worktree] dependency link failed:', deps.error);
           } else {
@@ -463,6 +468,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
         seedPrompt = inj.seedPrompt;
+        briefFailureShown.delete(opts.hive.id);
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
         // setting. The hive already logged it and pushed hive:degraded to the floor.
@@ -471,8 +477,31 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         // enterprise knowledge store (both no-ops / empty when their flags are off).
         opts.env = { ...(opts.env ?? {}), ...inj.env, ...memory.env(), ...knowledge.env() };
       } catch (e) {
-        // Hive provisioning is best-effort; never block a spawn on it.
         console.error('[hive] ensureAgent failed:', e);
+        // Best-effort for every other CLI; without its brief file this one would start knowing nothing of the hive.
+        if (providerPreset(provider).initialPromptViaFile) {
+          // Callers read "already exists" in an error as a terminal that is running, so a file error goes by its code.
+          const { code, path: failedPath, message } = e as NodeJS.ErrnoException;
+          const cause = code ? `${code} ${failedPath ?? ''}`.trim() : message ?? String(e);
+          let error = `${opts.hive.name} was not started: its hive brief could not be prepared (${cause}). Check the hive folder, then start it again.`;
+          // Never a worktree from an earlier start: it can hold work.
+          if (newWorktree) {
+            const gone = await discardNewWorktree(newWorktree.origin, newWorktree.path, newWorktree.base);
+            if (gone.ok) {
+              worktreePaths.delete(opts.id);
+              worktreeOrigins.delete(opts.id);
+              worktreeBases.delete(opts.id);
+            } else {
+              console.error('[worktree] a start with no brief could not take its new worktree back:', gone.error);
+              error += ` Its new worktree is still at ${newWorktree.path}.`;
+            }
+          }
+          if (!briefFailureShown.has(opts.hive.id)) {
+            briefFailureShown.add(opts.hive.id);
+            hive.emitDegraded(opts.hive.id, opts.hive.name, 'hive-brief', error);
+          }
+          return { ok: false, error };
+        }
       }
     }
     // Batch 2: the sign in step after an install. Here, and not earlier, because

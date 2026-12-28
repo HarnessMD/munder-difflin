@@ -19,7 +19,7 @@
  * Everything here runs in the Electron main process.
  */
 import { officePaths } from '../core/paths';
-import { agentIdentity, HIVE_IDENTITY_FILE, writeCursorIdentity } from '../core/agentIdentity';
+import { agentIdentity, HIVE_IDENTITY_FILE, writeCursorIdentity, writeHiveBrief } from '../core/agentIdentity';
 import { hookSockTooLong, shortHookSockPath } from '../core/hookSockPlace';
 import { PendingNotices, type DegradedNotice } from './degradedPending';
 import {
@@ -1630,6 +1630,11 @@ export class HiveManager {
     const cursor = join(dir, 'cursor.json');
     if (!existsSync(cursor)) this.writeJson(cursor, { lastProcessed: null });
 
+    // Before the registry row, so a failed brief never leaves a row that says the agent is up.
+    const briefPointer = providerPreset(meta.provider ?? 'claude').initialPromptViaFile
+      ? writeHiveBrief(dir, this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath))
+      : undefined;
+
     // upsert registry — spread the PRIOR entry first so a respawn preserves
     // fields the spawn `meta` doesn't carry, above all `sessionId`. Without this,
     // ensureAgent (which runs before the resume lookup in the pty:spawn handler)
@@ -1723,7 +1728,7 @@ export class HiveManager {
     if (!isHiveAwareProvider(meta.provider)) {
       const preset = providerPreset(meta.provider ?? 'claude');
       const flag = preset.initialPromptFlag;
-      const prompt = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      const prompt = briefPointer ?? this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
       // agy, codex, and grok expose a Claude-style lifecycle-hook surface, so each
       // gets the SAME live status + Stop→inbox-drain Claude does — selected by the
       // preset's `hookBridge`. agy needs a translating shim (its hook stdin/stdout

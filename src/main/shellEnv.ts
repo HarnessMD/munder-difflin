@@ -271,6 +271,11 @@ const WINDOWS_FALLBACK_LOCATIONS: readonly WindowsFallbackLocation[] = [
     commands: ['agy'],
     root: 'LOCALAPPDATA',
     segments: ['agy', 'bin', 'agy.exe']
+  },
+  {
+    commands: ['muse'],
+    root: 'LOCALAPPDATA',
+    segments: ['Programs', 'muse', 'muse.cmd']
   }
 ];
 

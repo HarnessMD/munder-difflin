@@ -34,6 +34,7 @@ export type AgentProvider =
   | 'pi'
   | 'copilot'
   | 'cursor'
+  | 'muse'
   | 'custom';
 
 /** Structured descriptor for how a NON-hiveAware provider gets hive lifecycle
@@ -127,6 +128,10 @@ export interface AgentProviderPreset {
    *  provider has no flag form; positional delivery must be declared explicitly
    *  with `positionalInitialPrompt`. */
   initialPromptFlag?: string;
+  /** Pass the brief as a file path: cmd.exe cuts an argument at its first newline. */
+  initialPromptViaFile?: boolean;
+  /** Text this CLI shows only while it waits for a person (promptOnScreen). */
+  blockingScreenTexts?: readonly string[];
   /** How the hive protocol seed is delivered for a CLI that takes NEITHER a flag
    *  nor a positional seed. `'type-into-tui'` = the CLI is a bare interactive TUI
    *  that rejects a positional initial prompt (Crush: its first positional is read
@@ -628,6 +633,39 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     docsUrl: 'https://cursor.com/docs/cli/install'
   },
   {
+    // Flags and screens checked against Muse Code 1.5.5.
+    id: 'muse',
+    label: 'Muse Code',
+    defaultCommand: 'muse',
+    commandGroups: [],
+    // --yolo also turns off Muse's sandbox, and leaves its question tool on.
+    autoModeFlag: '--yolo --disable-request-user-input',
+    autoFlag: '--yolo --disable-request-user-input',
+    autoStanceTokens: [
+      '--disable-approval', '--disable-sandbox', '--approval-mode',
+      '--approval-judge', '--permission-profile', '--sandbox-network'
+    ],
+    supportsModel: true,
+    modelFlag: '--model',
+    hiveAware: false,
+    // No hook bridge yet, so workers only.
+    canReceiveInbox: false,
+    initialPromptFlag: '--',
+    initialPromptViaFile: true,
+    blockingScreenTexts: [
+      'Allow this stage once',
+      'Change approval defaults in /permissions',
+      'Enter to select · ↑/↓ to move',
+      'Use Up/Down or 1/2, then Enter.',
+      'Waiting for approval…'
+    ],
+    nativeInstallCommand: {
+      posix: 'curl -fsSL https://dev.meta.ai/install.sh | bash',
+      win32: 'powershell -c irm https://dev.meta.ai/install.ps1 ^| iex'
+    },
+    docsUrl: 'https://dev.meta.ai/docs/muse-code'
+  },
+  {
     id: 'custom',
     label: 'Custom',
     defaultCommand: '',
@@ -654,6 +692,7 @@ export function isAgentProvider(value: unknown): value is AgentProvider {
     value === 'pi' ||
     value === 'copilot' ||
     value === 'cursor' ||
+    value === 'muse' ||
     value === 'custom'
   );
 }
@@ -708,6 +747,7 @@ export function inferAgentProvider(command: string | undefined, explicit?: unkno
   // Cursor ships as `cursor-agent`; `agent` is a shorter alias (generic name — check last).
   if (bin === 'cursor-agent') return 'cursor';
   if (bin === 'agent') return 'cursor';
+  if (bin === 'muse') return 'muse';
   if (bin === 'claude' || !bin) return 'claude';
   return 'custom';
 }
