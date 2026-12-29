@@ -49,7 +49,7 @@ Its [README](https://github.com/NousResearch/hermes-agent), read 20 Nov 2026, ca
 
 ## 2. Munder Difflin: a team of agents for any work
 
-Munder Difflin gives you a team of agents, not one agent. Its [README](https://github.com/HarnessMD/munder-difflin), read 20 Nov 2026, says you "hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." It also says "Each agent runs the real CLI you already use, signed in with your own plan", with engines such as Claude Code, Codex and Gemini CLI. Agents can use MCP servers, skills and plugins, and pick up work from Slack or webhooks. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits people who want a team of agents for any work, code included. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin gives you a team of agents, not one agent. Its [README](https://github.com/HarnessMD/munder-difflin), read 20 Nov 2026, says you "hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." It also says "Each agent runs the real CLI you already use, signed in with your own plan", with engines such as Claude Code and Codex. Agents can use MCP servers, skills and plugins, and pick up work from Slack or webhooks. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits people who want a team of agents for any work, code included. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. OpenCode: an open source coding agent
 
@@ -68,7 +68,7 @@ Its [README](https://github.com/openai/codex), read 20 Nov 2026, says "Codex CLI
 Pick by how you want to work. Our view:
 
 - A general agent you reach from chat apps: Hermes Agent.
-- A team of agents for any knowledge work, on your computer or in the Cloud Office: Munder Difflin.
+- A team of agents for any knowledge work, on your computer or in its paid Cloud Office: Munder Difflin.
 - A coding agent in a terminal or a desktop app: OpenCode.
 - A control center that runs several coding agents: OpenHands.
 - OpenAI's agent on a ChatGPT plan: Codex CLI.
@@ -85,7 +85,7 @@ Checked 20 Nov 2026: licences and releases from GitHub, prices from vendor pages
 | Tool | Licence | Latest release | Runs where | Price, 20 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Hermes Agent | MIT | v0.23.3, 20 Nov 2026 | Desktop app, terminal, chat apps | Free; Nous Portal Plus $20 a month. |
-| Munder Difflin | Free and open source | See the download page | Your computer, or the Cloud Office | Free and open source. |
+| Munder Difflin | App free and open source | See the download page | Your computer, or its paid Cloud Office | App free and open source. |
 | OpenCode | MIT | v2.3.2, 18 Nov 2026 (latest on npm) | Terminal, desktop app in beta | Free models; OpenCode Go from $10 a month. |
 | OpenHands | MIT | v1.42.0, 18 Nov 2026 | Local, Docker, VMs, OpenHands Cloud | Free to self host; Teams $500 a month for 10 users. |
 | Codex CLI | Apache 2.0 | 0.171.0, 20 Nov 2026 | Terminal, IDE, desktop app | In ChatGPT Plus, $20 a month, or an API key. |

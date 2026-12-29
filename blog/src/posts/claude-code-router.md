@@ -24,7 +24,7 @@ faq:
 
 Claude Code Router (CCR) is an MIT licensed local gateway that points Claude Code, and other coding agents, at the providers and models you choose, such as OpenRouter or DeepSeek. Anthropic's [gateway docs](https://code.claude.com/docs/en/llm-gateway) say Anthropic doesn't support routing Claude Code to non-Claude models through any gateway. Checked 14 Oct 2026.
 
-Want several agents side by side rather than one agent on many models? [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. More explainers sit in our [Concepts hub](/blog/topics/concepts/).
+Want several agents side by side rather than one agent on many models? [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More explainers sit in our [Concepts hub](/blog/topics/concepts/).
 
 ## What is Claude Code Router?
 

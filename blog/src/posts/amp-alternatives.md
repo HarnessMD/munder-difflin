@@ -17,7 +17,7 @@ faq:
   - q: "Why do people look for an Amp alternative?"
     a: "Our view: pace of change. Amp's About page says \"If you're looking for a product that will stay the same and check every procurement box, this isn't it.\" On 12 Nov 2026 it replaced the Dial with a model selector, and its post says \"Dial settings don't carry over.\""
   - q: "What is the closest Amp alternative?"
-    a: "Our view: Claude Code, Anthropic's agentic coding tool for the terminal, IDE, desktop app and web. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a Cloud Office that keeps working with your computer off. Codex CLI, OpenCode and Cursor follow."
+    a: "Our view: Claude Code, Anthropic's agentic coding tool for the terminal, IDE, desktop app and web. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a paid Cloud Office that keeps working with your computer off. Codex CLI, OpenCode and Cursor follow."
   - q: "Is there an open source Amp alternative?"
     a: "Yes. OpenCode calls itself \"The open source AI coding agent\" and is MIT licensed. Munder Difflin is free and open source. Codex CLI is Apache 2.0 licensed, per its README read 19 Nov 2026."
 ---
@@ -54,7 +54,7 @@ Five, checked 19 Nov 2026. Each one from another maker shipped a release or chan
 | --- | --- | --- | --- |
 | Amp | "coding agent and development environment" | Hobby free; Megawatt $20 a month. | News post, 17 Nov 2026 |
 | Claude Code | "agentic coding tool" | Claude subscription or Console account. | v2.1.328, 19 Nov 2026 |
-| Munder Difflin | A team of AI agents for knowledge work, coding included | Desktop app free and open source. | Cloud Office live |
+| Munder Difflin | A team of AI agents for knowledge work, coding included | Desktop app free and open source. | Paid Cloud Office live |
 | Codex CLI | "a coding agent from OpenAI" | ChatGPT plan or API key. | rust-v0.170.0, 18 Nov 2026 |
 | OpenCode | "The open source AI coding agent." | Free, MIT licence. | v2.3.2, 18 Nov 2026 |
 | Cursor | "your coding agent for building ambitious software" | Free $0 to Ultra $200 a month. | Changelog, 6 Nov 2026 |
@@ -65,7 +65,7 @@ Claude Code is the nearest fit: one agent that works in your terminal and your e
 
 ## 2. Munder Difflin: a team of agents for more than code
 
-Munder Difflin is the pick when you want a team of agents rather than one coding agent. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and names Gemini CLI, OpenCode and Cursor in the same list. So engines like those become one part of larger work. Agents take work from Slack or a webhook and use MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits mixed work: research, writing and code. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is the pick when you want a team of agents rather than one coding agent. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and names Gemini CLI, OpenCode and Cursor in the same list. So engines like those become one part of larger work. Agents take work from Slack or a webhook and use MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits mixed work: research, writing and code. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Codex CLI: OpenAI's agent on your computer
 
@@ -84,7 +84,7 @@ Cursor suits people who want agents inside a full editor. Its [home page](https:
 Pick by where the agent should live and who pays for the model. Our view:
 
 - Terminal and IDE, on a Claude plan: Claude Code.
-- Team of agents for all kinds of work, on your computer or in the Cloud Office: Munder Difflin.
+- Team of agents for all kinds of work, on your computer or in its paid Cloud Office: Munder Difflin.
 - ChatGPT plan: Codex CLI.
 - Open source: OpenCode.
 - Editor: Cursor.

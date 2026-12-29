@@ -16,7 +16,7 @@ faq:
   - q: "Does it keep working while my laptop sleeps?"
     a: "No. Agents and schedules run while the computer is awake and Munder Difflin is open. If a weekly automation misses its slot, it still fires when the app comes back within six hours; after that it waits for the next slot. Claude Code's own cloud Routines can run with the laptop off, but they sit outside the office."
   - q: "Can the agents use models other than Claude?"
-    a: "Yes. Each agent picks its own engine, so a Claude Code orchestrator can hand work to Codex, OpenCode and other CLI agents in the same office. Each CLI needs its own login or API key, and an agent without working credentials sits idle."
+    a: "Yes. Each agent picks its own engine, so a Claude Code orchestrator can hand work to Codex, Antigravity and other CLI agents in the same office. Each CLI needs its own login or API key, and an agent without working credentials sits idle."
   - q: "Does the free version of Munder Difflin do this?"
     a: "Mostly. The screenshots in this guide show the Pro workspace. The free version runs the Classic layout, which also has agents, schedules and the Slack connection. What each plan includes is on the Munder Difflin pricing page."
 ---

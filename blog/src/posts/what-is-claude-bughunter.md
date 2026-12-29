@@ -24,7 +24,7 @@ faq:
 
 Claude-BugHunter is "a self-contained Claude skill bundle for bug hunting and external red-team work", per its [README](https://github.com/elementalsouls/Claude-BugHunter). It is a set of Claude Code skills and slash commands, published on GitHub by elementalsouls. Checked 27 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is Claude-BugHunter?
 

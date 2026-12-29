@@ -109,7 +109,7 @@ Take five steps, one a day.
    Draft replies here. Send, publish, buy and book nothing without my yes.
    ```
 
-3. **Open the office with two seats,** researcher and checker. Add the others when these two earn their place. In [Munder Difflin](https://harnessmd.com/download?src=founder-os&cta=end) each seat is an agent on an engine such as Claude Code, Codex or Gemini CLI. Elsewhere, use one chat per role and start it yourself.
+3. **Open the office with two seats,** researcher and checker. Add the others when these two earn their place. In [Munder Difflin](https://harnessmd.com/download?src=founder-os&cta=end) each seat is an agent on an engine such as Claude Code or Codex. Elsewhere, use one chat per role and start it yourself.
 
    ```text
    RESEARCHER: Answer one question on one page. Link each claim to the page you read. Mark what you could not open.

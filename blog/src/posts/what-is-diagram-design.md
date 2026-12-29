@@ -24,7 +24,7 @@ faq:
 
 Diagram Design, or diagram-design on GitHub, is an open source agent skill that "draws diagrams as one self-contained HTML + SVG file, in your brand", per its [README](https://github.com/cathrynlavery/diagram-design). The code is at cathrynlavery/diagram-design under the MIT licence, and the README counts 52 diagram types. Checked 26 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is diagram-design?
 

@@ -22,7 +22,7 @@ faq:
   - q: "Does Meta Muse train on my data?"
     a: "By default, yes. Meta's help page, read 26 Dec 2026, says the setting that lets Meta use your Muse interactions to improve its models is on when you first use Muse, and you can turn it off in Settings under Data controls. The same page says Muse does not share your conversations or VM data with its ad systems, with one exception: the Interests Connector. It shares a summary of your interests with your linked Meta accounts to shape content and, from 31 March 2027 at the earliest, ads. Where Meta offers it (most regions, its blog says), it is on automatically if you signed up on or after 22 December 2026. You can disconnect it in Settings, but Meta says it still uses information from Muse to personalise content across accounts in the same Accounts Centre."
   - q: "What is the best free alternative to Meta Muse?"
-    a: "OpenClaw, Munder Difflin, Hermes Agent and OpenMausBot are free and open source. With OpenClaw, Hermes Agent and OpenMausBot you pay only for the AI model you connect; Munder Difflin uses engines such as Claude Code, Codex and Gemini CLI. Checked 30 Oct 2026."
+    a: "OpenClaw, Munder Difflin, Hermes Agent and OpenMausBot are free and open source. With OpenClaw, Hermes Agent and OpenMausBot you pay only for the AI model you connect; Munder Difflin uses engines such as Claude Code and Codex. Checked 30 Oct 2026."
 ---
 
 Our view: the best Meta Muse alternative depends on why you are leaving. Outside Muse's countries, start with OpenClaw, an open source assistant on your own computer. For a team of agents on your work, try Munder Difflin. For a hosted agent, Grok Bot, Gemini tasks and Claude Cowork are closest. Checked 30 Oct 2026.
@@ -59,7 +59,7 @@ Seven, checked on 30 Oct 2026.
 
 ## 2. Munder Difflin: a team of agents for your work
 
-[Munder Difflin](https://harnessmd.com/download) is what we make. It runs a team of agents for research, writing, ops and coding on engines such as Claude Code, Codex and Gemini CLI. Each agent has its own memory and inbox, and they share a task board. Work comes in from Slack and webhooks, and tools connect through MCP servers, skills and plugins. Agents run on your computer, or in its Cloud Office, always on, with your computer off. A mobile app is coming soon.
+[Munder Difflin](https://harnessmd.com/download) is what we make. It runs a team of agents for research, writing, ops and coding on engines such as Claude Code and Codex. Each agent has its own memory and inbox, and they share a task board. Work comes in from Slack and webhooks, and tools connect through MCP servers, skills and plugins. Agents run on your computer, or in its paid Cloud Office, always on, with your computer off. A mobile app is coming soon.
 
 ## 3. Grok Bot: hosted bots that keep working
 

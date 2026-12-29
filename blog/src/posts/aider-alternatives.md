@@ -45,7 +45,7 @@ OpenCode's [README](https://github.com/anomalyco/opencode), read 20 Nov 2026, ca
 
 ## 2. Munder Difflin: a team of agents on the engines you pick
 
-Munder Difflin runs a team of agents, and each can run its own engine, such as Claude Code, Codex or Gemini CLI. Its [README](https://github.com/HarnessMD/munder-difflin), read 20 Nov 2026, says "Each agent runs the real CLI you already use, signed in with your own plan" and "Each agent picks its own, so one office can mix them." You hand them "research, writing, analysis, planning, support, operations, and code too." Agents can use MCP servers, skills and plugins, and take work from Slack or webhooks. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits Aider users who want several agents on code and the work around it. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of agents, and each can run its own engine, such as Claude Code or Codex. Its [README](https://github.com/HarnessMD/munder-difflin), read 20 Nov 2026, says "Each agent runs the real CLI you already use, signed in with your own plan" and "Each agent picks its own, so one office can mix them." You hand them "research, writing, analysis, planning, support, operations, and code too." Agents can use MCP servers, skills and plugins, and take work from Slack or webhooks. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits Aider users who want several agents on code and the work around it. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Qwen Code: any provider or local model
 
@@ -70,7 +70,7 @@ Claude Code is Anthropic's agent, and it is not open source. Its [README](https:
 Pick by what you liked about Aider. Our view:
 
 - Many providers, open source, in the terminal: OpenCode.
-- A team of agents for code, research and writing, on your computer or in the Cloud Office: Munder Difflin.
+- A team of agents for code, research and writing, on your computer or in its paid Cloud Office: Munder Difflin.
 - Local models, with a switch at runtime: Qwen Code.
 - One agent for code and other work, with a desktop app: goose.
 - Your ChatGPT plan: Codex CLI.
@@ -86,7 +86,7 @@ Checked 20 Nov 2026.
 | Tool | Licence | Newest stable release | Runs where | Price |
 | --- | --- | --- | --- | --- |
 | OpenCode | MIT | v2.3.2, 18 Nov 2026 | Terminal, desktop app, web app | Free tool; bring a model |
-| Munder Difflin | Free and open source | See the download page | Your computer, or the Cloud Office | Free and open source |
+| Munder Difflin | App free and open source | See the download page | Your computer, or its paid Cloud Office | App free and open source |
 | Qwen Code | Apache 2.0 | v0.28.0, 17 Nov 2026 | Terminal, editor, desktop, browser, chat | Free tool; Qwen subscription or API key |
 | goose | Apache 2.0 | v1.60.1, 18 Nov 2026 | Desktop app, CLI | Free tool; bring a model |
 | Codex CLI | Apache 2.0 | 0.171.0, 20 Nov 2026 | Terminal, IDE, desktop app | ChatGPT plan or API key |

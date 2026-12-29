@@ -12,7 +12,7 @@ tags: ["Comparisons", "AI Agents", "Local-First", "Multi-Agent", "Open Source"]
 ogImage: "https://munderdiffl.in/blog/assets/media/munder-difflin-vs-chatgpt-dots/lead-still.png"
 faq:
   - q: "What is the difference between ChatGPT dots and Munder Difflin?"
-    a: "A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code, Codex or Gemini CLI."
+    a: "A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code or Codex."
   - q: "Is there an open source alternative to ChatGPT dots?"
     a: "Yes. Munder Difflin is MIT licensed and runs on macOS, Windows and Linux. It is built for work on files and code rather than personal errands, and it uses the AI subscriptions or API keys you already have."
   - q: "Can I have more than one dot?"
@@ -37,13 +37,13 @@ Pick dots for a hosted personal agent inside ChatGPT that works while your lapto
 | Made by | OpenAI | Open source project, MIT licence |
 | Where the agent works | OpenAI's cloud computer and browser; optional access to your computer, off by default | Terminal sessions on your own computer |
 | Agents today | One primary dot; more dots are a stated future plan | As many named agents as you hire, each with a role |
-| Models | GPT-6 Astra and GPT-6.1 Terra | 12 CLI engines, such as Claude Code, Codex and Gemini CLI, or local models via Ollama or LM Studio through OpenCode, Crush or Pi |
+| Models | GPT-6 Astra and GPT-6.1 Terra | 12 CLI engines, such as Claude Code and Codex, or local models via Ollama or LM Studio through OpenCode, Crush or Pi |
 | Memory | Memories from ChatGPT plus its own, including from connected apps | A plain `memory.md` file per agent on your disk |
 | Works without you asking | Proactive research (read only), scheduled tasks and reminders | Scheduled missions (interval or weekly), webhook and Slack triggers |
 | Approvals | Custom Rules per action, auto review, some tasks always stay with you | Webhook triggers held for approval by default, ASK ME board, circuit breaker |
 | Where you talk to it | ChatGPT desktop, web and mobile, Slack, Teams, voice calls, email, texting beta on Pro in the US, Canada and Mexico | The desktop app; Slack and webhooks as inbound triggers |
 | App connections | Over 4,000 apps through plugins | MCP servers wired into each agent; write access off by default |
-| Keeps working with your laptop closed | Yes | On your computer, only while it stays on; in the Cloud Office (Max), yes, read 24 Dec 2026 |
+| Keeps working with your laptop closed | Yes | On your computer, only while it stays on; in its paid Cloud Office (Max), yes, read 24 Dec 2026 |
 | Who can get it | Plus, Pro and all Business plans worldwide, age 18 and over; on by default in Enterprise | Anyone; macOS, Windows and Linux |
 | Cost to start | Included in Plus, Pro or Business | App free; you pay for your engine subscriptions or API keys |
 | Setup | Create and name it in the ChatGPT mobile app, desktop app or desktop web; rollout on Plus is gradual | Install the app plus the engine CLIs you want |
@@ -76,7 +76,7 @@ Dots run on GPT-6 Astra and, since 3 Nov 2026, GPT-6.1 Terra for parts of the wo
 
 Dots gate each action with Custom Rules; Munder Difflin gates inbound webhooks and throttles stuck agents. Custom Rules let you set each kind of action to act freely, act if approved in advance, ask first, or hand off to you. Auto review checks actions that touch accounts or share information, and saved passwords are used without showing them to the model.
 
-Munder Difflin's controls are aimed at a team of coding agents. A request from a webhook waits for your approval unless you loosen the mode. As of 0.5.3 the default is set in `src/shared/triggers.ts`:
+Munder Difflin's controls are aimed at a team of agents. A request from a webhook waits for your approval unless you loosen the mode. As of 0.5.3 the default is set in `src/shared/triggers.ts`:
 
 ```ts
 export type TriggerMode = 'strict' | 'allow-all' | 'communication-only';

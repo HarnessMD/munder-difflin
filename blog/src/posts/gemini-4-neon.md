@@ -24,7 +24,7 @@ faq:
 
 Gemini 4 Neon is Google's Gemini 4 model for coding, office work and science, [released](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) on 18 Nov 2026. Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing) lists $3.00 input and $15.00 output per 1M tokens on the paid tier, with no free tier. It is also Google's faster choice for Gemini API users leaving Gemini 4 Argon. Checked 24 Dec 2026.
 
-New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Gemini CLI, Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
+New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex, and Gemini CLI on our paid plans. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
 
 ## What is Gemini 4 Neon?
 

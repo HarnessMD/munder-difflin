@@ -120,6 +120,6 @@ Our [OpenCode 2.0 guide](/blog/opencode-2-0/) covers the service, Code Mode and 
 
 ## Munder Difflin and OpenCode
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its [README](https://github.com/HarnessMD/munder-difflin), read on 13 Nov 2026, names OpenCode among the agent CLIs it "Wraps". For other options, see [OpenCode alternatives](/blog/opencode-alternatives/) and [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/).
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its [README](https://github.com/HarnessMD/munder-difflin), read on 13 Nov 2026, names OpenCode among the agent CLIs it "Wraps". OpenCode needs our Pro, Max or Teams plan. For other options, see [OpenCode alternatives](/blog/opencode-alternatives/) and [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/).
 
 <link rel="stylesheet" href="/blog/assets/media/opencode-2-3/motion.css"><script defer src="/blog/assets/media/opencode-2-3/motion.js"></script>

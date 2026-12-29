@@ -23,7 +23,7 @@ faq:
 
 last30days is an open source skill for AI agents that researches what people said about a topic in the last 30 days, across Reddit, X, YouTube, Hacker News, Polymarket and the web, then writes one brief. Its [GitHub repo](https://github.com/mvanhorn/last30days-skill) is mvanhorn/last30days-skill, under the MIT licence. Checked 25 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI, and its [README](https://github.com/HarnessMD/munder-difflin#readme) lists "MCP servers and skills", read 25 Nov 2026. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex, and its [README](https://github.com/HarnessMD/munder-difflin#readme) lists "MCP servers and skills", read 25 Nov 2026. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is last30days?
 

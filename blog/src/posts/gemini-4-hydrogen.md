@@ -27,7 +27,7 @@ Our view: start everyday agent work on Gemini 4 Hydrogen or its successor, Gemin
 
 Since 15 Dec 2026, API calls to `gemini-4-argon` go to `gemini-4-carbon` at Carbon rates, and new projects can't call Argon, says Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog). The entry of 18 Dec 2026 brings Gemini Helium, "Succeeding `gemini-4-hydrogen`", at the same price. Our [Gemini Helium page](/blog/gemini-helium/) has a table of which agent jobs to give it. [Gemini API pricing](/blog/gemini-api-pricing-2027/) covers what changes in January 2027.
 
-Models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Gemini CLI, Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [Herdr alternatives](/blog/herdr-alternatives/) compares other ways to run several agents side by side.
+Models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex, and Gemini CLI on our paid plans. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [Herdr alternatives](/blog/herdr-alternatives/) compares other ways to run several agents side by side.
 
 ## What is Gemini 4 Hydrogen?
 

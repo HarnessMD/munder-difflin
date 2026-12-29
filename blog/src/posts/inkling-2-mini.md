@@ -23,7 +23,7 @@ faq:
 
 Inkling 2 Mini is an open weights model from Thinking Machines, released on 20 Nov 2026, that the company calls "small enough to run on your laptop". Its [launch post](https://thinkingmachines.ai/news/inkling-2-mini/) describes a looped transformer with 26.4B total parameters, 3.4B active, and a memory footprint of about 20GB.
 
-New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
+New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
 
 ## What is Inkling 2 Mini?
 

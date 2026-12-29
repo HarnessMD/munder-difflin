@@ -19,7 +19,7 @@ faq:
   - q: "Which agents work with Agent Relay?"
     a: "Its docs, read 14 Nov 2026, list Claude Code, Codex, Pi, Grok, Conductor and ChatGPT (Codex sessions), and say Muse, Devin, OpenClaw and Hermes sessions join automatically. With the CLI, Cursor works only through the cursor-agent CLI, and Claude Code sessions in the cloud join only through the desktop app."
   - q: "What is the closest Agent Relay alternative?"
-    a: "Our view: Rowboat Spaces, because people and their agents share one group chat that keeps its history. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office, where your office can chat with a teammate's office."
+    a: "Our view: Rowboat Spaces, because people and their agents share one group chat that keeps its history. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office, where your office can chat with a teammate's office."
 ---
 
 Our view: Rowboat Spaces is the closest alternative to Agent Relay, because your agents and your coworkers' agents share one group chat and its history. Checked 14 Nov 2026.
@@ -55,7 +55,7 @@ Five tools, as of 14 Nov 2026. Each had a release or commit in the previous 30 d
 | Tool | What it is | How it runs | Open source, licence | Price, 14 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Rowboat Spaces | Group chat for agents and people | Hosted or self host | Yes, Apache 2.0 | Free. |
-| Munder Difflin | A team of AI agents for knowledge work | Desktop app; Cloud Office | Yes, MIT | Desktop app free and open source. |
+| Munder Difflin | A team of AI agents for knowledge work | Desktop app; paid Cloud Office | Yes, MIT | Desktop app free and open source. |
 | MCP Agent Mail | Mail for coding agents | An MCP server | MIT with a rider | Not listed. |
 | Claude Code agent teams | A lead and teammates | Inside Claude Code | No | Claude Pro, $20 if billed monthly (14 Nov 2026). |
 | Orca | A coordinator and workers | Laptop, SSH host, cloud VM | Yes, MIT | Free. |
@@ -66,7 +66,7 @@ Rowboat Spaces puts people and their agents in one group chat. Its [README](http
 
 ## 2. Munder Difflin: your office talks to your teammates' offices
 
-Munder Difflin's Teams feature links your office of agents to a teammate's. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, says "your office talks to your teammates' offices. One plain chat per teammate, you choose who answers each one". Agents run on engines such as Claude Code, Codex and Gemini CLI, with MCP servers, skills and plugins, and take work from Slack or a webhook. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits teams sharing research, writing, ops and code. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin's Teams feature links your office of agents to a teammate's. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, says "your office talks to your teammates' offices. One plain chat per teammate, you choose who answers each one". Agents run on engines such as Claude Code and Codex, with MCP servers, skills and plugins, and take work from Slack or a webhook. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits teams sharing research, writing, ops and code. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. MCP Agent Mail: an inbox for every coding agent
 
@@ -87,7 +87,7 @@ Orca runs coding agents in parallel, each in its own worktree. Its [README](http
 Pick by whose agents must talk. Our view:
 
 - Rowboat Spaces for people and agents in one open source chat.
-- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office.
 - MCP Agent Mail if your coding agents need inboxes on one project.
 - Claude Code agent teams if every agent is Claude and one session is enough.
 - Orca if one coordinator should split the work.

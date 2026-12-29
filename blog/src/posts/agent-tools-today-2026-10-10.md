@@ -14,7 +14,7 @@ tags: ["Daily Brief", "Claude Code", "Codex", "Skills", "Open Source"]
 
 Agent tools today, 10 Oct 2026, in one line: Microsoft shipped the first stable SDK for its code sandbox and a new decision model, Claude Code and Codex both shipped releases, and the Deno team said it is joining Cloudflare. Every number was checked on 10 Oct, one day after [the 9 Oct edition](/blog/agent-tools-today-2026-10-09/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-10/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A blue rubber ball bounces across a white background. A glass cake dome lowers over it and the ball keeps bouncing inside the dome. Three labels appear beside the dome one after another: filesystem policy, network policy, UI policy."><figcaption>The MXC README on 10 Oct 2026 lists three kinds of sandbox policy: filesystem, network and UI. The drawing shows untrusted code as a ball under a dome. Tap a label for its one line.</figcaption></figure>
 

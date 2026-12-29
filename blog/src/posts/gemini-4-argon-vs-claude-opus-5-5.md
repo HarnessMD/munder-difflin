@@ -25,7 +25,7 @@ Gemini 4 Argon is retired from the Gemini API: since 15 December 2026, Google se
 
 Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog) has the notice, and new projects can't call Argon there. Google Cloud [still lists it](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon), with a retirement date of 13 October 2027 or later (24 Dec 2026). For a choice you can make today, read [Gemini 4 Neon vs Claude Opus 5.5](/blog/gemini-4-neon-vs-claude-opus-5-5/) or our [Gemini 4 Carbon page](/blog/gemini-4-carbon/).
 
-Every score below is Google's own figure. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, the [Comparisons hub](/blog/topics/comparisons/) has more match ups, and our [Gemini 4 Argon page](/blog/gemini-4-argon/) covers the launch and where Argon still runs.
+Every score below is Google's own figure. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, the [Comparisons hub](/blog/topics/comparisons/) has more match ups, and our [Gemini 4 Argon page](/blog/gemini-4-argon/) covers the launch and where Argon still runs.
 
 ## Which model won the most rows in Google's table?
 

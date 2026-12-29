@@ -18,7 +18,7 @@ faq:
   - q: "What changed in OpenHands v1.42.0?"
     a: "The notes of 18 Nov 2026 add a cloud feature to \"pick the exact connected git provider for repositories\" and a fix to \"restore native webhook source validation\" for automations. The macOS note says \"The app isn't signed with an Apple Developer ID yet\"."
   - q: "What is the closest OpenHands alternative?"
-    a: "Our view: OpenCode, which its README calls \"The open source AI coding agent.\" It is MIT licensed and runs in a terminal or a desktop app in beta. Munder Difflin is the pick for a team: a desktop app that runs a team of AI agents for all kinds of knowledge work, plus a Cloud Office that keeps working with your computer off. goose, Cline and Claude Code follow."
+    a: "Our view: OpenCode, which its README calls \"The open source AI coding agent.\" It is MIT licensed and runs in a terminal or a desktop app in beta. Munder Difflin is the pick for a team: a desktop app that runs a team of AI agents for all kinds of knowledge work, plus a paid Cloud Office that keeps working with your computer off. goose, Cline and Claude Code follow."
 ---
 
 Our view: OpenCode is the closest OpenHands alternative, because it is also an MIT licensed, open source coding agent that you install and run yourself. Checked 19 Nov 2026.
@@ -55,7 +55,7 @@ Five tools, as of 19 Nov 2026. The four from other makers each shipped a release
 | --- | --- | --- | --- |
 | OpenHands | MIT | Local, Docker, VMs, OpenHands Cloud | v1.42.0, 18 Nov |
 | OpenCode | MIT | Terminal, desktop app in beta | CLI 2.3.2 on npm, 18 Nov |
-| Munder Difflin | Free and open source | Your computer, or the Cloud Office | See the download page |
+| Munder Difflin | App free and open source | Your computer, or its paid Cloud Office | See the download page |
 | goose | Apache 2.0 | Desktop app, CLI, API | v1.60.1, 18 Nov |
 | Cline | Apache 2.0 | IDE, terminal, desktop | v4.1.26, 26 Oct |
 | Claude Code | All rights reserved | Terminal, IDE, GitHub | v2.1.328, 19 Nov |
@@ -66,7 +66,7 @@ We think OpenCode is the nearest fit. Its [README](https://github.com/anomalyco/
 
 ## 2. Munder Difflin: a team of agents for wider work
 
-Munder Difflin gives you a team of agents, not one agent or one control center for code. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex, xAI Grok, Kimi Code, Gemini CLI, Qwen, OpenCode, Crush, pi.dev, GitHub Copilot CLI, and Cursor, with bring-your-own keys and local LLMs." So OpenCode or Claude Code can be one member of a team that also does research, writing and ops. Its agents can use MCP servers, skills and plugins, and pick up work from Slack or webhooks. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits people who want agents for code and the work around it. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin gives you a team of agents, not one agent or one control center for code. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex, xAI Grok, Kimi Code, Gemini CLI, Qwen, OpenCode, Crush, pi.dev, GitHub Copilot CLI, and Cursor, with bring-your-own keys and local LLMs." So OpenCode or Claude Code can be one member of a team that also does research, writing and ops. Its agents can use MCP servers, skills and plugins, and pick up work from Slack or webhooks. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits people who want agents for code and the work around it. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. goose: one open source agent for code and more
 
@@ -85,7 +85,7 @@ Claude Code is Anthropic's own coding agent. Its [README](https://github.com/ant
 Pick by what you want to run. Our view:
 
 - An open source agent you run yourself, in a terminal or a desktop app: OpenCode.
-- A team of agents for code, research, writing and ops, on your computer or in the Cloud Office: Munder Difflin.
+- A team of agents for code, research, writing and ops, on your computer or in its paid Cloud Office: Munder Difflin.
 - One general purpose agent with a desktop app, a CLI and an API: goose.
 - Your editor, VS Code or JetBrains, with approval on each step: Cline, if you accept maintenance mode.
 - Anthropic's own agent, with a Claude account: Claude Code.

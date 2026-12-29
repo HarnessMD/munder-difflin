@@ -24,7 +24,7 @@ faq:
 
 A Claude Code skill is a folder holding a `SKILL.md` file of instructions, which Claude loads when your request matches its description or when you type `/skill-name`. Anthropic's [skills docs](https://code.claude.com/docs/en/skills) put personal skills in `~/.claude/skills/` and project skills in `.claude/skills/`. Checked 14 Oct 2026.
 
-Everything below applies to a plain Claude Code session. If you run several agents side by side, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. More walkthroughs sit in our [Guides hub](/blog/topics/guides/).
+Everything below applies to a plain Claude Code session. If you run several agents side by side, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More walkthroughs sit in our [Guides hub](/blog/topics/guides/).
 
 ## What is a Claude Code skill?
 

@@ -103,6 +103,6 @@ Yes. Codex is one CLI among several, and they can run side by side.
 
 For an example with two sales exports, see [how to connect Grok Bot to Codex](/blog/connect-grok-bot-to-codex/).
 
-Munder Difflin is one place to do that. It runs a team of agents for research, writing, ops and coding on engines such as Claude Code, Codex and Gemini CLI, takes work in from Slack and webhooks, and connects tools through MCP servers, skills and plugins. The agents run on your computer, or in its Cloud Office, always on, with your computer off; a mobile app is coming soon. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
+Munder Difflin is one place to do that. It runs a team of agents for research, writing, ops and coding on engines such as Claude Code and Codex, takes work in from Slack and webhooks, and connects tools through MCP servers, skills and plugins. The agents run on your computer, or in its paid Cloud Office, always on, with your computer off; a mobile app is coming soon. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
 
 <link rel="stylesheet" href="/blog/assets/media/codex-vs-chatgpt/motion.css"><script defer src="/blog/assets/media/codex-vs-chatgpt/motion.js"></script>

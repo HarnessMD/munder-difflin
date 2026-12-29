@@ -14,7 +14,7 @@ author:
   initials: CG
 faq:
   - q: "Can Munder Difflin run entirely on open source models?"
-    a: "Yes. OpenCode, Crush, Qwen and Pi can all run open weight models, either on your own machine or through a provider with your own API key. You can put open models in every seat on the floor, including Michael's."
+    a: "Yes. OpenCode, Crush, Qwen and Pi can all run open weight models, either on your own machine or through a provider with your own API key. On our Free plan, Crush and Qwen start; OpenCode and Pi need our Pro, Max or Teams plan. You can put open models in every seat on the floor, including Michael's."
   - q: "What is the difference between running local and using a provider?"
     a: "Local means Ollama, LM Studio or vLLM runs the weights on your machine: private, no per token bill, and limited by your memory. A provider such as OpenRouter or Groq hosts the same open weights on its hardware and bills your own key per token, so you can reach models far too big for a laptop."
   - q: "Which open model should I give the orchestrator?"
@@ -30,7 +30,7 @@ end to end.</strong> Two routes: <strong>fully local</strong> with Ollama, LM St
 token bill, limited by your memory), or a <strong>provider</strong> such as OpenRouter or Groq (their hardware,
 your key, much bigger models). Four engines do the wiring: <strong>OpenCode</strong>, <strong>Crush</strong> and
 <strong>Qwen</strong> take a local base URL in <strong>Settings → AI Engines</strong>, and <strong>Pi</strong> reads
-your own <code>~/.pi/agent/models.json</code>. Keys go in the same panel and are stored write only.</p></div>
+your own <code>~/.pi/agent/models.json</code>. On our Free plan, Crush and Qwen start; OpenCode and Pi need Pro, Max or Teams. Keys go in the same panel and are stored write only.</p></div>
 
 Munder Difflin started out wrapping the closed frontier CLIs. Today it supports twelve, and several of them will
 point at any model you like. That means a whole office of agents can run on models whose weights anyone can download.

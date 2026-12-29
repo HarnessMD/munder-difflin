@@ -27,7 +27,7 @@ Gemini 4 Argon is retired from the Gemini API. Since 15 December 2026, Google se
 
 The notice is in Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog), which calls Argon deprecated. If you have code that names it, see [how to move a project to Carbon](/blog/how-to-use-gemini-4-argon/). Most of this page is a record of Argon as it launched.
 
-New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
+New models end up inside the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
 ## What is Gemini 4 Argon?
 

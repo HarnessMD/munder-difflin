@@ -107,7 +107,7 @@ Our guide on [how to check an agent skill before you install it](/blog/check-age
 
 ## Where does Munder Difflin fit?
 
-Cursor plugins extend Cursor. Munder Difflin is a separate desktop app whose agents can use MCP servers, skills and plugins, on engines such as Claude Code, Codex and Gemini CLI. For other tools in Cursor's space, see our [Cursor alternatives](/blog/cursor-alternatives/).
+Cursor plugins extend Cursor. Munder Difflin is a separate desktop app whose agents can use MCP servers, skills and plugins, on engines such as Claude Code and Codex. For other tools in Cursor's space, see our [Cursor alternatives](/blog/cursor-alternatives/).
 
 ## Cursor plugins at a glance
 

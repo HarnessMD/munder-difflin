@@ -17,7 +17,7 @@ faq:
   - q: "Is Nimbalyst open source?"
     a: "Yes. Its home page, read 14 Nov 2026, says \"The desktop and iOS apps are MIT licensed.\" The code is on GitHub at Nimbalyst/nimbalyst."
   - q: "What is the closest Nimbalyst alternative?"
-    a: "Our view: Orca. It is a free, MIT licensed desktop app that runs Claude Code, Codex and other agents in parallel, each in its own worktree, with GitHub and Linear tasks in one place. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office."
+    a: "Our view: Orca. It is a free, MIT licensed desktop app that runs Claude Code, Codex and other agents in parallel, each in its own worktree, with GitHub and Linear tasks in one place. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office."
   - q: "Does Nimbalyst run on Windows and Linux?"
     a: "Yes. Its README, read 14 Nov 2026, lists downloads for macOS, Windows and Linux, and describes an iOS companion app."
 ---
@@ -55,7 +55,7 @@ Five tools. As of 14 Nov 2026, each had a release or commit in the previous 30 d
 | Tool | What it is | Platforms | Open source, licence | Price, 14 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Orca | Parallel agents in worktrees | macOS, Windows, Linux; iOS, Android | Yes, MIT | Free. |
-| Munder Difflin | A team of AI agents for knowledge work | Desktop app; Cloud Office | Yes, MIT | Desktop app free and open source. |
+| Munder Difflin | A team of AI agents for knowledge work | Desktop app; paid Cloud Office | Yes, MIT | Desktop app free and open source. |
 | T3 Code | One interface for your local agents | macOS, Windows, Linux; web; iOS, Android | Yes, MIT | Free. |
 | Paradev | CLI agents in parallel | macOS; Linux experimental | Yes, MIT | Free; Pro $20 per user a month (14 Nov 2026). |
 | Emdash Classic | One Git worktree per task | macOS, Windows, Linux | Yes, Apache 2.0 | No price listed. |
@@ -66,7 +66,7 @@ Orca runs Claude Code, Codex and other agents in parallel, each in its own workt
 
 ## 2. Munder Difflin: a team of AI agents for all kinds of knowledge work
 
-Munder Difflin runs a team of AI agents for all kinds of knowledge work, coding included. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human." Its Command Center has "Kanban tasks with dependencies". Send it work from Slack or a webhook, and give agents MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits anyone who wants several agents on research, writing, ops and code at once; setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of AI agents for all kinds of knowledge work, coding included. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human." Its Command Center has "Kanban tasks with dependencies". Send it work from Slack or a webhook, and give agents MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits anyone who wants several agents on research, writing, ops and code at once; setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 <figure class="mg" data-scene="conveyor"><img src="/blog/assets/media/nimbalyst-alternatives/conveyor.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a conveyor belt carries paper task cards toward a row of desks. A sorting arm labelled Routes tasks pushes each card onto a desk, and now and then one card lifts into a tray labelled Needs a human. Tapping the belt sends another card along."><figcaption>Munder Difflin's orchestrator "routes tasks, adjudicates traffic, and escalates only what needs a human", per its README, read 14 Nov 2026.</figcaption></figure>
 
@@ -87,7 +87,7 @@ Emdash Classic is an Apache 2.0 desktop app where each task runs in its own Git 
 Pick by how you work with agents. Our view:
 
 - Orca for parallel sessions with a lead agent.
-- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office.
 - T3 Code to steer agents from your phone.
 - Paradev on a Mac, with tasks from Linear.
 - Emdash Classic for Apache 2.0 on any OS.

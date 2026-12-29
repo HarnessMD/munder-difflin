@@ -16,7 +16,7 @@ faq:
   - q: "Is Claude Duet available in the UK or Europe?"
     a: "Not yet. Anthropic's help article, checked 14 Dec 2026, lists a paid plan billed in the UK, Switzerland or the EEA among the reasons you might not have access, and says Anthropic is working to bring Duet there. It is available in 153 countries elsewhere."
   - q: "Which Claude Duet alternative keeps working when my laptop is off?"
-    a: "Claude Cowork and Munder Difflin. Anthropic's help page says Cowork's scheduled tasks run in the cloud with no device online, and the Munder Difflin Cloud Office keeps its agents working in the cloud, always on, with your computer off. Hermes Agent can live on a small server or cloud machine you control."
+    a: "Claude Cowork and Munder Difflin. Anthropic's help page says Cowork's scheduled tasks run in the cloud with no device online, and Munder Difflin's paid Cloud Office keeps its agents working in the cloud, always on, with your computer off. Hermes Agent can live on a small server or cloud machine you control."
   - q: "Which Claude Duet alternative gives me a team of agents?"
     a: "Munder Difflin. It runs a team of AI agents for all kinds of knowledge work, coding included: research, writing, analysis, ops and code, each agent with its own role and model. Duet is one agent with one main thread."
 ---
@@ -44,13 +44,13 @@ Who approves what, and who helps when an order goes wrong, is in our page on [ag
 
 ## Does it run in a vendor's cloud or on your hardware?
 
-This decides whether a closed laptop stops the work and who holds your files. Duet works on its own computer in the cloud, so your laptop can be off. Two picks can: Claude Cowork, and Munder Difflin in its Cloud Office. With the laptop lid closed, work on your own hardware is paused until it wakes, while work in a cloud is still working. The figure sorts six names, counting Munder Difflin twice: once on your computer and once in its Cloud Office.
+This decides whether a closed laptop stops the work and who holds your files. Duet works on its own computer in the cloud, so your laptop can be off. Two picks can: Claude Cowork, and Munder Difflin in its paid Cloud Office. With the laptop lid closed, work on your own hardware is paused until it wakes, while work in a cloud is still working. The figure sorts six names, counting Munder Difflin twice: once on your computer and once in its paid Cloud Office.
 
 <figure class="mg" data-scene="where"><img src="/blog/assets/media/claude-duet-alternatives/where.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Six name tokens drop into two zones. Claude Duet, Claude Cowork and Munder Difflin Cloud Office settle in a cloud labelled A vendor's cloud. Munder Difflin, OpenClaw and Hermes Agent settle on a desk labelled Hardware you control. Flip the Laptop lid closed switch and the desk dims with the tag Paused until it wakes, while the cloud keeps pulsing with the tag Still working."><figcaption>Where each agent runs, from vendor pages checked on 14 Dec 2026.</figcaption></figure>
 
 **1. Claude Cowork.** [Cowork](/blog/what-is-claude-cowork/) is Anthropic's agent for longer work: you describe an outcome, step away and come back to finished work. Its [help page](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) says it is on paid plans (Pro, Max, Ultra, Team, Enterprise) and that "Scheduled tasks run in the cloud, with no device online." For local file access it uses "The Claude Desktop app for macOS or Windows." Best for: Enterprise plans and work on files on your own computer.
 
-**2. Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make. Its [README](https://github.com/HarnessMD/munder-difflin), checked 14 Dec 2026, says: "Use the subscriptions you already pay for to run an office of AI agents on your own computer." "Each agent picks its own" engine, such as Claude Code, Codex or Gemini CLI. Michael, the orchestrator, "puts anything that needs you (spend, deletions, a change of scope)" in Ask me. "Schedules run a prompt on a clock. Webhooks let an outside system post work in." The free plan lets you use Pro features up to a monthly allowance of work tokens. Agents run on your computer, or in the Cloud Office, always on, with your computer off. Best for: a proactive team for research, writing, analysis, ops and code. [Claude Duet vs Munder Difflin](/blog/claude-duet-vs-munder-difflin/) compares the two in full.
+**2. Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make. Its [README](https://github.com/HarnessMD/munder-difflin), checked 14 Dec 2026, says: "Use the subscriptions you already pay for to run an office of AI agents on your own computer." "Each agent picks its own" engine, such as Claude Code or Codex. Michael, the orchestrator, "puts anything that needs you (spend, deletions, a change of scope)" in Ask me. "Schedules run a prompt on a clock. Webhooks let an outside system post work in." The free plan lets you use Pro features up to a monthly allowance of work tokens. Agents run on your computer, or in Munder Difflin's paid Cloud Office, always on, with your computer off. Best for: a proactive team for research, writing, analysis, ops and code. [Claude Duet vs Munder Difflin](/blog/claude-duet-vs-munder-difflin/) compares the two in full.
 
 **3. OpenClaw.** [OpenClaw](https://github.com/openclaw/openclaw) is an open source (MIT) assistant that "runs on your own computer and meets you in the channels you already use": Discord, iMessage, Slack, Teams, Telegram, WhatsApp "and 20+ more." Best for: personal errands in your chat apps, which Anthropic's launch post said "aren't quite as strong."
 
@@ -66,7 +66,7 @@ Three of the four can. Duet's whole idea is that it comes to you first: over a 2
 | --- | --- | --- | --- |
 | Claude Duet | Anthropic's cloud | Morning brief, checks every few hours | Pro, Max, Ultra, Team; not UK, Switzerland, EEA |
 | Claude Cowork | Anthropic's cloud | Scheduled tasks | Paid Claude plans |
-| Munder Difflin | Your computer (macOS, Windows, Linux), or the Cloud Office | Schedules, Slack and webhooks | Anyone, free |
+| Munder Difflin | Your computer (macOS, Windows, Linux), or its paid Cloud Office | Schedules, Slack and webhooks | Anyone; app free |
 | OpenClaw | Your computer | Answers when you message it in your chat apps | Anyone, free |
 | Hermes Agent | Your computer or server | Cron scheduler | Anyone, free |
 
@@ -74,7 +74,7 @@ Our view: a schedule you wrote is less clever than Duet's judgment about what is
 
 ## Which Claude Duet alternative should you pick?
 
-Start from the gap, not the feature list. If the work must go on with your laptop shut, pick Claude Cowork or Munder Difflin's Cloud Office. If you want a team of agents with different roles, pick Munder Difflin. If you want an assistant inside WhatsApp or Telegram, pick OpenClaw, and if you want any model with memory that learns, pick Hermes Agent.
+Start from the gap, not the feature list. If the work must go on with your laptop shut, pick Claude Cowork or Munder Difflin's paid Cloud Office. If you want a team of agents with different roles, pick Munder Difflin. If you want an assistant inside WhatsApp or Telegram, pick OpenClaw, and if you want any model with memory that learns, pick Hermes Agent.
 
 <figure class="mg" data-scene="pick"><img src="/blog/assets/media/claude-duet-alternatives/pick.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A marble drops through three question gates on a white marble run: Must it work with your laptop shut?, Want a team of agents, not one? and Want it in WhatsApp or Telegram? Each Yes or No exit leads to one of four bins, labelled Claude Cowork or Cloud Office, Munder Difflin, OpenClaw and Hermes Agent. Steer the marble with the Yes and No buttons."><figcaption>Three questions that pick an alternative.</figcaption></figure>
 

@@ -23,7 +23,7 @@ faq:
 
 Our view: the Gemini 4 coding stories Google published in October 2026 are Google's own account, and still worth reading, because they describe dull work that agents suit. The model in them, Gemini 4 Argon, is retired from the Gemini API: since 15 Dec 2026 Google sends calls to Gemini 4 Carbon. Checked 24 Dec 2026.
 
-Every number below is Google describing its own model on its own code, as read on 13 Oct 2026. The retirement notice is in Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog). [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, the [Concepts hub](/blog/topics/concepts/) explains the terms, and our [Gemini 4 Argon page](/blog/gemini-4-argon/) covers the launch and what to use now.
+Every number below is Google describing its own model on its own code, as read on 13 Oct 2026. The retirement notice is in Google's [changelog](https://ai.google.dev/gemini-api/docs/changelog). [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, the [Concepts hub](/blog/topics/concepts/) explains the terms, and our [Gemini 4 Argon page](/blog/gemini-4-argon/) covers the launch and what to use now.
 
 ## How widely did Google use Gemini 4 Argon?
 

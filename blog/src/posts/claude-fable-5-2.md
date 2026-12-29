@@ -92,7 +92,7 @@ For subscribers, the 9 Nov 2026 announcement describes a launch week offer: "Fab
 
 ## Running Fable 5.2 inside a team of agents
 
-Pick the model inside each engine, because that is where the setting lives. The same holds when an engine runs inside [Munder Difflin](https://harnessmd.com/download), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI, and the model an engine uses is that engine's setting.
+Pick the model inside each engine, because that is where the setting lives. The same holds when an engine runs inside [Munder Difflin](https://harnessmd.com/download), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex, and the model an engine uses is that engine's setting.
 
 Anthropic describes two team roles for Fable 5.2. As an Advisor, "Haiku, Sonnet, or Opus models consult it to help solve harder problems". As an Orchestrator, "it delegates simpler tasks to smaller models".
 

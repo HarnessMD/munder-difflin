@@ -47,7 +47,7 @@ We think LangGraph suits teams that want to draw the graph themselves. Its [READ
 
 ## 2. Munder Difflin: a team of agents without framework code
 
-Munder Difflin is an app, not a framework: you do not write your agents in Python. Its [README](https://github.com/HarnessMD/munder-difflin), read 24 Nov 2026, says "Use the subscriptions you already pay for to run an office of AI agents on your own computer." and "You hire agents, give each one a role, a face and a model, and hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." It says "Each agent runs the real CLI you already use, signed in with your own plan", and its engines include Claude Code, Codex and Gemini CLI. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is an app, not a framework: you do not write your agents in Python. Its [README](https://github.com/HarnessMD/munder-difflin), read 24 Nov 2026, says "Use the subscriptions you already pay for to run an office of AI agents on your own computer." and "You hire agents, give each one a role, a face and a model, and hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." It says "Each agent runs the real CLI you already use, signed in with your own plan", and its engines include Claude Code and Codex. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. OpenAI Agents SDK: handoffs between agents
 
