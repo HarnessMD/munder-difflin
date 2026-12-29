@@ -142,7 +142,7 @@ test('muse is a worker engine that takes its brief as a file', () => {
     assert.strictEqual(ap.inferAgentProvider(command), 'muse', command);
   }
   assert.strictEqual(ap.canReceiveInbox('muse'), false);
-  assert.strictEqual(ap.bridgeOf('muse'), undefined);
+  assert.deepStrictEqual(ap.bridgeOf('muse'), { kind: 'hooks', shim: 'muse' });
   assert.strictEqual(ap.providerPreset('muse').initialPromptViaFile, true);
 });
 

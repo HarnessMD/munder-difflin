@@ -79,9 +79,9 @@ function usesHookStandingGoal(agent: Agent): boolean {
 
 /** Prepend `<goal>…</goal>` for engines that cannot inject via hooks. Reads the
  *  live store field, so a just-saved goal is picked up on the next queue flush. */
-function withStandingGoal(agent: Agent, text: string): string {
+function withStandingGoal(agent: Agent, text: string, hookless: boolean): string {
   const goal = agent.goal?.trim();
-  if (!goal || usesHookStandingGoal(agent)) return text;
+  if (!goal || (!hookless && usesHookStandingGoal(agent))) return text;
   if (text.includes('<goal>')) return text;
   return `<goal>\n${goal}\n</goal>\n\n${text}`;
 }
@@ -92,8 +92,8 @@ function withStandingGoal(agent: Agent, text: string): string {
  *  Rendered by the SHARED renderer, never by a copy of the string here, so the
  *  two delivery paths cannot drift apart. Unlike the goal there is always a
  *  brief: an unset value normalizes to the shipped default. */
-function withResponseStyle(agent: Agent, text: string, style: string | undefined): string {
-  if (usesHookStandingGoal(agent)) return text;
+function withResponseStyle(agent: Agent, text: string, style: string | undefined, hookless: boolean): string {
+  if (!hookless && usesHookStandingGoal(agent)) return text;
   if (text.includes(`<${RESPONSE_STYLE_TAG}>`)) return text;
   return `${renderResponseStyle(style)}\n\n${text}`;
 }
@@ -102,10 +102,10 @@ function withResponseStyle(agent: Agent, text: string, style: string | undefined
  *  same order the hook channel uses (main/hooks.ts): HOW to answer, then WHAT to
  *  do, then the message itself. One helper so neither submit site can pick up
  *  one of the two and forget the other. */
-function withStandingContext(agent: Agent, text: string, style: string | undefined): string {
+function withStandingContext(agent: Agent, text: string, style: string | undefined, hookless = false): string {
   // A Custom engine may be a shell, where each typed line runs as a command. This stays on the engines we know.
   if (inferAgentProvider(agent.command, agent.provider) === 'custom') return text;
-  return withResponseStyle(agent, withStandingGoal(agent, text), style);
+  return withResponseStyle(agent, withStandingGoal(agent, text, hookless), style, hookless);
 }
 
 // The first thing Michael (god) is told on a fresh spawn — orient him and put
@@ -1115,7 +1115,10 @@ export function useHive(config: HarnessConfig | null): void {
       if (!jump && !canDeliverToAgent(target.status, ptyQuietMs(target.ptyId, now), QUIESCE_IDLE_MS, openQuestions.isOpen(target.id), !!target.exit)) {
         return { sent: false };
       }
-      const control = await window.cth.controlSnapshot(target.id);
+      const [control, hookless] = await Promise.all([
+        window.cth.controlSnapshot(target.id),
+        window.cth.hiveIsHookless(target.id).catch(() => false)
+      ]);
       // The pause gate holds everything EXCEPT messages the user explicitly
       // released with "send now" (m.manual) — otherwise a paused floor leaves
       // the queue with no escape hatch at all. Idle/draft/picker safety below
@@ -1192,7 +1195,7 @@ export function useHive(config: HarnessConfig | null): void {
       lastFlush.current[target.id] = now;
       // `instruction` (when present) is the authoritative text to type into
       // the PTY; UI/card surfaces continue to show the readable `text`.
-      const typed = withStandingContext(target, wrap ? wrap(next) : (wake ?? next.instruction ?? next.text), responseStyle.current);
+      const typed = withStandingContext(target, wrap ? wrap(next) : (wake ?? next.instruction ?? next.text), responseStyle.current, hookless);
       const typedAt = Date.now();
       submitting.set(target.ptyId!, { queueId: srcId, messageId: next.id });
       try {
@@ -1216,7 +1219,7 @@ export function useHive(config: HarnessConfig | null): void {
             removeQueuedMessage(srcId, next.id);
             // An engine whose CLI reports its prompts: with no prompt by then, the person is told it was not
             // delivered, never left on Sent for good (Pam, round 6; Stanley, A3 x1). A late prompt still proves it.
-            if (!proved && !wakeOptionsFor(inferAgentProvider(target.command, target.provider)).selfFile) notDeliveredLater(target.id, srcId, next.id, promptTail(typed), typedAt);
+            if (!proved && !wakeOptionsFor(inferAgentProvider(target.command, target.provider), hookless).selfFile) notDeliveredLater(target.id, srcId, next.id, promptTail(typed), typedAt);
             // Zero the gauge on a DELIVERED /clear — the new session's context
             // isn't known until statusLine fires after the first post-clear
             // response, so leaving it at the old value shows a stale-full bar.

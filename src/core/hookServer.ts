@@ -59,6 +59,8 @@ interface HookPayload {
   prompt?: string;
   source?: string;
   notification_type?: string;
+  /** The engine's own name for the tool, when `tool_name` is the app's: a gate on either holds. */
+  engine_tool_name?: string;
   /** Notification hook text, e.g. "Claude is waiting for your input" (idle) vs a
    *  permission request. Used to tell "needs you" from "just done / lingering". */
   message?: string;
@@ -580,6 +582,8 @@ export class HookServer {
   private handle(p: HookPayload): unknown {
     const agentId = p.agent_id ?? undefined;
     const event = p.hook_event_name ?? 'Unknown';
+    // Before the proof: a script that failed says nothing about the agent.
+    if (event === 'HookFault') { this.hookFault(agentId, p.message); return {}; }
     // Autosend proof first, before any other work here can delay it.
     this.proof.note(agentId, event, p.prompt, { message: p.message, tool: p.tool_name, notificationType: p.notification_type });
     // The session and turn events as they arrive, so a hook lost in the CLI can be told from one lost here.
@@ -738,7 +742,8 @@ export class HookServer {
     // renderer round-trip → can't hit the shim timeout). Slow human APPROVAL is
     // deliberately left to Claude's native permission prompt.
     if (event === 'PreToolUse' && agentId && this.control) {
-      const d = this.control.toolDecision(agentId, p.tool_name ?? '');
+      let d = this.control.toolDecision(agentId, p.tool_name ?? '');
+      if (!d.deny && p.engine_tool_name) d = this.control.toolDecision(agentId, p.engine_tool_name);
       if (d.deny) {
         this.emitControl(agentId, p.tool_name, d.reason);
         this.emit(agentId, event, p);
@@ -873,6 +878,22 @@ export class HookServer {
     return {};
   }
 
+
+  /** agentId → the fault reasons already told, until its next start. */
+  private toldFaults = new Map<string, Set<string>>();
+  noteSpawn(agentId: string): void {
+    this.toldFaults.delete(agentId);
+  }
+
+  /** An engine's hook script could not pass an event on. */
+  private hookFault(agentId: string | undefined, reason = 'unknown'): void {
+    if (!agentId) return;
+    const told = this.toldFaults.get(agentId) ?? new Set();
+    if (told.has(reason)) return;
+    this.toldFaults.set(agentId, told.add(reason));
+    const name = this.hive.registry().agents[agentId]?.name ?? agentId;
+    this.hive.emitDegraded(agentId, name, 'hook-fault', `${name}: a hook event could not be read (${reason}), so its live status may be wrong until the next one.`);
+  }
 
   /** Fire a native desktop notification — gated on the user's `notifications`
    *  setting. Only the OS toast is gated; the hive:hookEvent emit is always sent

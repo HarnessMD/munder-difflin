@@ -24,7 +24,7 @@ test('hive.ts and memory.ts write the one shared ignore list', () => {
     assert.match(src, /mergeIgnoreLines\(existing, AGENT_IGNORE_LINES\)/, rel);
     assert.doesNotMatch(src, /MINE_IGNORE_LINES/, `${rel} must not keep a list of its own`);
   }
-  for (const line of ['.codex/', 'inbox/', 'outbox/', '.broker', 'hive-brief.md']) {
+  for (const line of ['.codex/', 'inbox/', 'outbox/', '.broker', 'hive-brief.md', '.muse-hive/']) {
     assert.ok(AGENT_IGNORE_LINES.includes(line), `${line} must stay out of the index`);
   }
 });

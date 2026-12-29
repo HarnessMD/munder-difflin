@@ -17,6 +17,7 @@
  * and the fresh run is not a resume, so a CLI that cannot start for its own
  * reasons cannot loop: it meets the crash loop hold instead.
  */
+import type { AgentProviderPreset } from './agentProvider';
 import { withoutCodexResume } from './codexRemote';
 
 /** How long after launch an abnormal exit still counts as "it never started".
@@ -101,9 +102,64 @@ export function isResumeRefusalTail(tail: string | undefined | null): boolean {
 }
 
 /** How an engine takes a session id back (AgentProviderPreset). */
-export interface ResumeForm {
-  resumeFlag?: string;
-  resumeSubcommand?: string;
+export type ResumeForm = Partial<Pick<AgentProviderPreset,
+  'resumeFlag' | 'resumeSubcommand' | 'trailingResumeSubcommand' | 'optionsWithValue' | 'optionModes' | 'subcommands' | 'defaultCommand'
+>>;
+
+const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** A resume typed into the command, taken out of its arguments. */
+export interface TypedResume {
+  /** The options and any wrapper, without the resume or prompt. */
+  args: string[];
+  /** The user's prompt, including its separator so a retry can restore it verbatim. */
+  prompt?: string[];
+  /** The subcommand and what it names: a UUID, a session name, `--last`, or nothing for the CLI's picker. */
+  resume?: string[];
+  /** Set when it names a UUID. */
+  sessionId?: string;
+}
+
+/** Find `resume [ref]` for a CLI whose options may stand on either side of it. */
+export function takeTrailingResume(args: readonly string[], form: ResumeForm, command?: string): TypedResume {
+  const isCli = (name = ''): boolean =>
+    name.split(/[\\/]/).pop()?.replace(/\.(exe|cmd|bat|com)$/i, '').toLowerCase() === form.defaultCommand;
+  const direct = isCli(command);
+  const separator = args.indexOf('--');
+  let start = 0;
+  if (!direct && separator >= 0) {
+    // A wrapper may run another program first, as in mise exec -- env A=1 muse.
+    const target = args.findIndex((word, index) => index > separator && (word === '--' || isCli(word)));
+    if (target >= 0 && isCli(args[target])) start = target + 1;
+    else if (command) return { args: [...args] }; // Unknown wrapper target: keep its entire command.
+  }
+  const prompt = args.indexOf('--', start);
+  const end = prompt < 0 ? args.length : prompt;
+  let at = -1;
+  let ref = -1;
+  let positional = -1;
+  for (let index = start; index < end && ref < 0; index++) {
+    const word = args[index];
+    if (at >= 0 && word === '--last') ref = index;
+    else if (word.startsWith('-') && (form.optionsWithValue?.includes(word) || form.optionModes?.[word]?.includes(args[index + 1]))) index++;
+    else if (word.startsWith('-')) continue;
+    else if (at >= 0) ref = index;
+    else if (word === form.trailingResumeSubcommand) at = index;
+    else if (direct || start > 0) {
+      // Only the interactive form takes a positional prompt. Leave other subcommands alone.
+      if (form.subcommands?.includes(word)) return { args: [...args] };
+      if (prompt < 0) positional = index;
+      break;
+    }
+  }
+  const result: TypedResume = { args: args.slice(0, end).filter((_, index) => index !== at && index !== ref && index !== positional) };
+  if (prompt >= 0) result.prompt = args.slice(prompt);
+  if (positional >= 0) result.prompt = ['--', args[positional]];
+  if (at >= 0) {
+    result.resume = ref < 0 ? [args[at]] : [args[at], args[ref]];
+    if (ref >= 0 && UUID_RE.test(args[ref])) result.sessionId = args[ref];
+  }
+  return result;
 }
 
 /**
@@ -113,7 +169,11 @@ export interface ResumeForm {
  * word is kept, the prompt included. What the app starts after a refusal, so
  * the next run cannot be that resume.
  */
-export function withoutResume(args: readonly string[], form: ResumeForm): string[] {
+export function withoutResume(args: readonly string[], form: ResumeForm, command?: string): string[] {
+  if (form.trailingResumeSubcommand) {
+    const { args: options, prompt = [], resume } = takeTrailingResume(args, form, command);
+    return resume ? [...options, ...prompt] : [...args];
+  }
   const out = form.resumeSubcommand === 'resume' ? withoutCodexResume(args) : [...args];
   const flag = form.resumeFlag;
   if (!flag) return out;

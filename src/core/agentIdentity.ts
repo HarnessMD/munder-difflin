@@ -27,13 +27,21 @@ export function pathFitsArgv(path: string, platform: NodeJS.Platform = process.p
   return posix.isAbsolute(path);
 }
 
+const BRIEF_POINTER = 'Before anything else, read this file in full and follow it: ';
+
+/** The arguments without the brief pointer the app put at their end. */
+export function withoutBriefPointer(args: readonly string[], promptFlag: string | undefined): string[] {
+  const has = !!promptFlag && args[args.length - 2] === promptFlag && args[args.length - 1].startsWith(BRIEF_POINTER);
+  return has ? args.slice(0, -2) : [...args];
+}
+
 /** Write the brief and return the one-line prompt that points at it. Throws when it cannot. */
 export function writeHiveBrief(dir: string, brief: string, platform: NodeJS.Platform = process.platform): string {
   if (!brief.trim()) throw new Error('the hive brief is empty');
   const briefPath = join(dir, HIVE_BRIEF_FILE);
   if (!pathFitsArgv(briefPath, platform)) throw new Error(`the path cannot be passed on a command line: ${briefPath}`);
   writeFileSync(briefPath, brief, 'utf8');
-  return `Before anything else, read this file in full and follow it: ${briefPath}`;
+  return `${BRIEF_POINTER}${briefPath}`;
 }
 
 /** Cursor has no reply-bearing hive hook. A private plugin's always rule is

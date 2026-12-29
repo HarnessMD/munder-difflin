@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { supportsResume } from '@shared/agentProvider';
 import { namedAgentId } from '@shared/tempAgent';
 import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
@@ -253,7 +254,7 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
     const nextModel = isClaudeProvider(id) ? config.defaultModel : config.providerDefaultModels?.[id];
     setModel(nextModel);
     const nextPreset = providerPreset(id);
-    if (!isClaudeProvider(id) && !nextPreset.resumeFlag && !nextPreset.resumeSubcommand) {
+    if (!isClaudeProvider(id) && !supportsResume(nextPreset)) {
       setResumeSessionId('');
       setFolderNote(undefined);
     }
@@ -499,8 +500,8 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
     setHeld(null);
     // #2 — the requested resume session id wasn't found anywhere; main fell back
     // to a fresh session. Don't block the spawn, but make it visible.
-    if (a.resuming && spawnRes.resumeNotFound) {
-      console.warn(`[add-agent] resume session "${a.resumeSessionId}" not found — started a fresh session`);
+    if (spawnRes.resumeNotFound) {
+      console.warn(`[add-agent] resume session "${a.resumeSessionId || a.command}" not found — started a fresh session`);
     }
 
     // Main expands `~` at ingestion and echoes back the absolute path it actually
@@ -525,7 +526,7 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
       cwd: spawnedCwd,
       goal: a.goal,
       status: 'idle',
-      action: a.resuming && spawnRes.resumeNotFound ? 'session not found — fresh start' : 'starting up',
+      action: spawnRes.resumeNotFound ? 'session not found — fresh start' : 'starting up',
       progress: 0,
       currentStation: 'desk',
       ptyId: a.ptyId,

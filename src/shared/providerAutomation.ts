@@ -431,11 +431,12 @@ export function submitEncodingFor(
  * `selfFile`: the app files a wake's mail when the agent's turn ends, and it
  * hears a turn end only from the CLI's own hooks or a hooks bridge. A CLI with
  * neither (Cursor) is told to file its own mail, as every agent did before.
+ * So is one whose hooks could not be set up at this start (`hookless`).
  */
-export function wakeOptionsFor(provider: AgentProvider): { oneLine: boolean; selfFile: boolean } {
+export function wakeOptionsFor(provider: AgentProvider, hookless = false): { oneLine: boolean; selfFile: boolean } {
   return {
     oneLine: !submitEncodingFor(provider, 'a\nb').bracketed,
-    selfFile: !(providerPreset(provider).hiveAware || bridgeOf(provider)?.kind === 'hooks')
+    selfFile: hookless || !(providerPreset(provider).hiveAware || bridgeOf(provider)?.kind === 'hooks')
   };
 }
 

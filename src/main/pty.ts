@@ -653,6 +653,13 @@ export class PtyManager {
     return r.found ? r.path : null;
   }
 
+  /** Whether spawn() hands this command's arguments to cmd.exe: a Windows script that is not an npm shim. */
+  runsThroughCmd(command: string): boolean {
+    if (process.platform !== 'win32') return false;
+    const resolved = this.resolveCommand(command).path;
+    return !/\.(exe|com)$/i.test(resolved) && !this.resolveWindowsShimSpawn(resolved);
+  }
+
   /** Session cache of SUCCESSFUL command resolutions, each good for the PATH
    *  it was made against (`gen`): a lookup made before the login shell
    *  answered is made again once it has. A miss is a walk of the PATH's

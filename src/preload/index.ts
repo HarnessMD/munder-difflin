@@ -1102,6 +1102,8 @@ const api = {
   hiveInbox: (id: string): Promise<HiveMessage[]> => ipcRenderer.invoke('hive:inbox', id),
   /** The agent's absolute inbox directory, named in the wake nudge (#559). */
   hiveInboxPath: (id: string): Promise<string | null> => ipcRenderer.invoke('hive:inboxPath', id),
+  /** Whether this agent's engine has hooks but this start could not set them up. */
+  hiveIsHookless: (id: string): Promise<boolean> => ipcRenderer.invoke('hive:isHookless', id),
   /** The inbox wake as it is to be typed right now (0.5.6): every pending
    *  message no earlier wake has carried. Null when there is none. */
   hiveWakeText: (id: string): Promise<string | null> => ipcRenderer.invoke('hive:wakeText', id),
