@@ -1,115 +1,121 @@
 ---
-title: "What Is Sculta? The Text to 3D Tool AI Agents Use, Explained"
-description: "Sculta turns a short text script into GLB, STL or STEP 3D files for AI agents. What it does, its limits, the GPL licence and how to try v0.4.7 safely."
+title: "What Is Sculta? The Free 3D Tool for AI Agents, Now MIT Licensed"
+seoTitle: "Sculta: What It Is, the New MIT License, Safe Download"
+description: "Sculta is a free program that turns a short script into 3D files for AI agents. What v0.6.0 changed, the new MIT license, and where to download it safely."
 date: 2026-12-15
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Technical
 primaryKeyword: "what is sculta"
-secondaryKeywords: ["sculta", "sculta 3d", "sculta mcp", "sculta-3d npm", "wrong-nebula sculta", "sculta github"]
+secondaryKeywords: ["sculta", "sculta 3d", "sculta mcp", "sculta-3d npm", "sculta download", "sculta github"]
 tags: ["Concepts", "Open Source", "MCP", "Skills"]
 faq:
-  - q: "Is Sculta free and open source?"
-    a: "Yes. The code is on GitHub at wrong-nebula/sculta under GPL 3.0 or later, per its README and LICENSE file, read 15 Dec 2026. It needs no account and no API key, and the npm package sculta-3d carries the same licence."
-  - q: "Is Sculta made by Munder Difflin?"
-    a: "No. Sculta is a third party open source project by wrong-nebula, and we have no partnership with its makers. We list it in our public awesome-agent-capabilities list, pinned to v0.4.7 with SHA-256 values, since 14 Dec 2026."
+  - q: "Is Sculta free?"
+    a: "Yes. Since v0.6.0 of 28 Dec 2026 its code is under the MIT License. It needs no account and no API key. The npm package, sculta-3d, carries the same license."
+  - q: "Is sculta.cc the official Sculta site?"
+    a: "No. The project's README, read 29 Dec 2026, names that site as not affiliated with Sculta and warns not to run programs from sites like it. The official places are the GitHub releases page and the npm package sculta-3d."
+  - q: "Can I use Sculta in a commercial product?"
+    a: "From v0.6.0 on, yes, closed source products included, as long as you keep the copyright and license notice, say the release notes. Older versions stay under the license they came with, so check which one you have. This is not legal advice."
   - q: "Can Sculta animate a model or make a video?"
-    a: "No. Sculta builds still 3D objects and renders still PNG previews. Its README points to separate projects from the same maker for rigging, animation and rendering: BoneDry and Jolteon. Those are other tools, and this page does not cover them."
-  - q: "Does Sculta need a GPU or an API key?"
-    a: "No. The README describes a renderer that needs no GPU and a program that runs on the CPU in about 6 to 14 MB of memory, which are the author's figures. There is no model inside it and no key to set."
+    a: "No. It builds still 3D objects and still previews. Its turntable option saves a turn around the object as separate pictures. For rigging and animation, the README points to BoneDry, another project by the same maker."
   - q: "How do I add Sculta to Claude Code?"
-    a: "Put the checked v0.4.7 program on your PATH, then run claude mcp add with the name sculta, the double dash separator and sculta-mcp. Add --root and an existing folder so the server can only write there, a flag added in v0.4.7. Or save its `SKILL.md` in your skills folder."
+    a: "Download and check v0.6.0, put its two programs on your PATH and make a folder for your 3D files. Then run the `claude mcp add` command from this page. It adds the server for all your projects and keeps it inside that folder."
 ---
 
-Sculta is a free program that turns a short text script into a 3D object file, so AI agents can build parts and props without Blender. It is GPL licensed, runs on the CPU, and makes objects only: no animation, no video. It is a third party open source project by [wrong-nebula](https://github.com/wrong-nebula/sculta), not ours. Checked 15 Dec 2026.
+Sculta is a free program that turns a short text script into a 3D object file, so an AI agent can build parts and props without Blender. Since v0.6.0 of 28 Dec 2026 it is under the MIT License. It makes still objects, no animation or video. Its maker is [wrong-nebula](https://github.com/wrong-nebula/sculta), not us. Checked 29 Dec 2026.
 
-**Why it matters to you:** your agents can now make a real 3D file in one tool call. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Download it, then browse our [capabilities list](https://github.com/HarnessMD/awesome-agent-capabilities), where Sculta is listed. New here? Start with [your first hour in Munder Difflin](/blog/your-first-hour-with-munder-difflin/).
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=what-is-sculta&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
-## What is Sculta?
+## Where do you download the real Sculta?
 
-**Sculta is one small Rust program that reads a script and writes 3D files**. You describe a shape in a few lines (a box, minus a cylinder, with four holes) and it builds a watertight solid. The [README](https://github.com/wrong-nebula/sculta#readme), read 15 Dec 2026, lists what comes out:
+**From its GitHub releases page or from npm, as `sculta-3d`.** You can also build it from the source code. The [v0.6.0 README](https://github.com/wrong-nebula/sculta/blob/v0.6.0/README.md), read 29 Dec 2026, says there are no other official places. It names one site, sculta.cc, as not connected to the project and warns not to run programs from sites like it.
 
-* **3D files:** GLB, STL, STEP, 3MF and OBJ.
-* **A PNG preview:** one view or four views, with a transparent background if you ask.
-* **An SVG blueprint:** a dimensioned drawing of the part.
+On a Mac with Apple silicon:
 
-You can drive it four ways: a command line program, an MCP server with four tools (`eval`, `inspect`, `tx` and `export`), an npm package called `sculta-3d` that runs as WebAssembly, and a [`SKILL.md`](https://github.com/wrong-nebula/sculta/blob/main/SKILL.md) file that teaches an agent the script format. The scene below types a shortened version of the README's flange example, saved as `flange.sculta`. If MCP is new to you, our explainer on [what an MCP server is](/blog/what-is-an-mcp-server/) covers it.
+1. Download `sculta-macos-aarch64.tar.gz` from the [v0.6.0 release page](https://github.com/wrong-nebula/sculta/releases/tag/v0.6.0). Linux and Windows files are there too.
+2. Check it before you unpack it:
 
-<figure class="mg" data-scene="script"><img src="/blog/assets/media/what-is-sculta/script.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white code card headed flange.sculta types three lines one by one: flange = box(4, 2, 0.4), then | cut(cyl(0.5, 1)), then | cut(cyl(0.25, 1), at=[...]). Beside it a lilac plate drops in, a round hole is cut through its centre, then four small holes near its corners. A row of chips pops in under the plate: GLB, STL, STEP, 3MF, OBJ, PNG, SVG. A tag reads Illustration, not Sculta output. Tap the card to build it again."><figcaption>A shortened version of the flange example in Sculta's README, read 15 Dec 2026. Illustration, not Sculta output.</figcaption></figure>
-
-## Why did Sculta take off so fast?
-
-**It promises agents a 3D tool that is tiny, fast and cheap on tokens**. The repo was created on 2 Dec 2026. At 18:50 UTC on 14 Dec it had 25,920 stars, 2,014 forks and 256 open issues, per the GitHub API. That is about 25.9K stars in 12 days. It was twelve days old then, which in open source is roughly the age of a carton of milk.
-
-The README pitches it against running Blender without a screen. These are the author's own figures, not ours:
-
-* **Size:** about 1.7 MB as a native program and 0.8 MB as WebAssembly, against 953 MB for Blender.
-* **Speed:** 15.3 ms to build and export its 8 model test suite as GLB, against 1,306.8 ms for Blender 5.3. A four view PNG takes about 2.8 ms.
-* **Tokens:** the MCP server's four tools cost about 900 tokens of schema.
-
-Seven releases shipped between v0.4.1 on 2 Dec and [v0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) on 14 Dec, and the v0.4.7 notes tell users of the old `forma-3d` package to switch to `sculta-3d`. The README says it takes contributions through GitHub issues only: "Pull requests are disabled."
-
-## What can Sculta do, and what can it not do?
-
-**It makes objects: mechanical parts, props, enclosures, gears and 3D text**. The [`SKILL.md`](https://github.com/wrong-nebula/sculta/blob/main/SKILL.md) names gears, enclosures, brackets, threads, lofts and pipes. Its strict mode refuses a result that is not a clean solid instead of saving a broken file.
-
-<figure class="mg" data-scene="turntable"><img src="/blog/assets/media/what-is-sculta/turntable.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a lilac plate with a round centre hole and four small corner holes turns slowly on a sky disc, shown in three quarter view. A yellow tag reads PNG preview and a small tag reads Illustration, not Sculta output. Drag the plate, or use the arrow keys, to turn it."><figcaption>That flange as a 3D object. Illustration, not Sculta output.</figcaption></figure>
-
-**It does not animate, and it has no characters, video or voice**. Sculta builds still objects and still previews. For rigging and animation the README points to BoneDry, and for lighting and rendering to Jolteon, both separate projects by the same maker. A talking character or a finished reel is not this tool: Sculta is one part of the pipeline.
-
-<figure class="mg" data-scene="objects"><img src="/blog/assets/media/what-is-sculta/objects.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a yellow badge reads CPU only above two open trays. Chips fall into a mint tray labelled Objects: parts, props, 3D text, enclosures, gears. Other chips fall into a lilac tray labelled Not this tool: animation, characters, video, voice. Tap a tray to fill it again."><figcaption>Objects in; animation, characters, video and voice out.</figcaption></figure>
-
-**CPU only: no GPU, no model and no key.** The README gives about 6 to 14 MB of peak memory. One more limit: shapes are built from flat faces (a polyhedral kernel, in the README's words), so a curve is many small facets.
-
-## How do you try Sculta safely?
-
-**Pin one release, check its checksum, and skip the one line installers**. It changes every few days, so:
-
-1. Download the file for your system from the [v0.4.7 release page](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7). Each CLI archive holds `sculta` and `sculta-mcp`, per the release notes.
-2. Check it before you unpack it. On a Mac with Apple silicon:
-
-```
+```bash
 shasum -a 256 sculta-macos-aarch64.tar.gz
 ```
 
-   The result must match `5dad2c36edd2341759995ee164d1462e0f54d67aeedbf73d1cc2a4467e7ae554`, the value on the release page and in its `.sha256` file, read 14 Dec 2026. If it differs, stop. Our [listing](https://github.com/HarnessMD/awesome-agent-capabilities/pull/40) has the values for all five platforms.
-3. Unpack it, put `sculta` on your PATH and run `sculta spec` to read the script format.
+3. Compare the result with `11931dc683487fd4a494975b23c4d63b44dd5b50ab285766d333528525a4b148`, the value on the release page, read 29 Dec 2026. If it differs, stop.
+4. Unpack it, put `sculta` and `sculta-mcp` on your PATH, and run `sculta spec` to see the script format.
 
-Do not use the README's curl into sh installer, and do not paste its "set up Sculta for me" line into your agent. Both run whatever is on the main branch that day. If you use npm instead, pin it: `npx -y -p sculta-3d@0.4.7 sculta-mcp`.
+The README also has a one line installer, and a line to paste into your coding agent. Neither line pins a release. With npm, use `Node.js` 18 or newer and name the version. This example starts the server without a folder limit unless you set SCULTA_MCP_ROOT: `npx -y -p sculta-3d@0.6.0 sculta-mcp`.
 
-**The licence:** using Sculta and the files it makes is fine. Bundling its code inside your own product is a GPL 3.0 question, so read the [LICENSE](https://github.com/wrong-nebula/sculta/blob/main/LICENSE) or ask a lawyer first.
+## What changed in v0.6.0?
 
-## How do Munder Difflin agents use Sculta?
+**The license, and files that come out the same every time.** From the [release notes](https://github.com/wrong-nebula/sculta/releases/tag/v0.6.0) of 28 Dec 2026:
 
-**Any Munder Difflin agent on the Claude Code engine can use an MCP server or skill you add to Claude Code, so you can give it Sculta today**. It is not yet in the app's built in Capabilities catalog: the app is at 0.6.3, and Sculta's catalog entry is set to arrive with 0.6.4. The steps for now:
+* **MIT instead of GPL 3.0 or later.** You can use it, change it and ship it in closed source products if you keep the copyright and license notice. v0.5.1 and earlier keep the license they came with.
+* **Same script, same file.** `hull` and `imprint` could write a different file on each run. Now they don't.
+* **No more gaps from thin triangles.** They could be dropped from GLB files, which left open edges.
+* **Before you update from v0.5.1:** automatic texture layouts changed, so bake textures again if you painted on them. Saved checksums for scripts with `hull` or `imprint` need an update too.
 
-1. Install and check the program as above.
-2. Give it to your agents one of two ways. Save the v0.4.7 `SKILL.md` as `~/.claude/skills/sculta/SKILL.md`, and every Claude Code agent picks it up at its next start. Or make the folder, then add the MCP server fenced to it. sculta-mcp will not start if the folder does not exist:
+Three releases came just before it, on 24 and 25 Dec. They added more kinds of gears, your own fonts for 3D text, PDF drawings and previews with a ground shadow.
 
-```
+## What does Sculta do?
+
+**It reads a few lines of text and writes a solid 3D object.** You describe a shape, such as a box minus a cylinder with four holes. In strict mode, the default of the command line program, it refuses a result that isn't a clean solid instead of saving a broken file. You get:
+
+* **3D files:** GLB, STL, STEP, 3MF, OBJ, USDZ and more. It also converts between 20 formats.
+* **A PNG preview:** one view or four.
+* **A technical drawing** with dimensions, as SVG or PDF.
+
+<figure class="mg" data-scene="script"><img src="/blog/assets/media/what-is-sculta/script.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white code card headed flange.sculta types three lines one by one: flange = box(4, 2, 0.4), then | cut(cyl(0.5, 1)), then | cut(cyl(0.25, 1), at=[...]). Beside it a lilac plate drops in, a round hole is cut through its centre, then four small holes near its corners. A row of chips pops in under the plate: GLB, STL, STEP, 3MF, OBJ, PNG, SVG. A tag reads Illustration, not Sculta output. Tap the card to build it again."><figcaption>A shortened version of the flange example in Sculta's README. Illustration, not Sculta output.</figcaption></figure>
+
+It runs on the processor, with no graphics card and no AI model inside. Curves are built from many small flat faces.
+
+## What can Sculta not do?
+
+**It has no characters, video or voice, and it doesn't animate.** It is made for objects: brackets, gears, enclosures, props and 3D text. The nearest thing to motion is a turntable option, which saves a turn around the object as separate pictures. For rigging and animation the README points to BoneDry, and for lighting and rendering to Jolteon, two other projects by the same maker.
+
+<figure class="mg" data-scene="objects"><img src="/blog/assets/media/what-is-sculta/objects.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a yellow badge reads CPU only above two open trays. Chips fall into a mint tray labelled Objects: parts, props, 3D text, enclosures, gears. Other chips fall into a lilac tray labelled Not this tool: animation, characters, video, voice. Tap a tray to fill it again."><figcaption>Objects in; animation, characters, video and voice out.</figcaption></figure>
+
+## How does Sculta compare with Blender?
+
+**In the maker's own tests, AI models got simple parts right more often with Sculta, and with less text.** The [tests](https://github.com/wrong-nebula/sculta/blob/main/docs/BENCHMARKS.md) covered Sculta versions through v0.5.0. The maker hasn't repeated them for v0.6.0. Blender 5.3 ran Python scripts without a window.
+
+| The maker's figures | Blender 5.3 | Sculta |
+| --- | --- | --- |
+| Right within three tries, 67 paired trials, 12 AI models | 79.1% | 95.5% |
+| Text the models wrote, in tokens | 294,661 | 84,551 |
+| Size | 953 MB | about 5.7 to 7.2 MB |
+
+The tests were six small objects, among them a flange, a nut and a mug. They say nothing about scenes, characters or film, where Sculta isn't the tool. For more on this kind of work, see [what Claude can build in 3D](/blog/claude-3d-builds/).
+
+<figure class="mg" data-scene="turntable"><img src="/blog/assets/media/what-is-sculta/turntable.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a lilac plate with a round centre hole and four small corner holes turns slowly on a sky disc, shown in three quarter view. A yellow tag reads PNG preview and a small tag reads Illustration, not Sculta output. Drag the plate, or use the arrow keys, to turn it."><figcaption>A flange like the one in the maker's tests. Illustration, not Sculta output.</figcaption></figure>
+
+## How do you give Sculta to your agents?
+
+**Add it as an MCP server and fence it into one folder.** New to the term? Read [what an MCP server is](/blog/what-is-an-mcp-server/). For Claude Code, after the download above:
+
+```bash
 mkdir -p ~/Documents/3d
 claude mcp add --scope user sculta -- sculta-mcp --root ~/Documents/3d
 ```
 
-3. Open **Capabilities**. It has three tabs: **Marketplace**, **Installed** and **Who has what**. Open **Installed**. It lists the skills and MCP servers it finds on this machine, including ones the catalog does not list, and **Who has what** shows which agent has which.
-4. Brief an agent in plain words: "Make a desk lamp with Sculta, and save lamp.glb and a PNG preview, lamp.png, in ~/Documents/3d."
+`--root` keeps the server's reading and writing inside that folder. The maker recommends it whenever an agent reads content you don't fully trust. Then ask in plain words: "Make a desk lamp with Sculta, and save lamp.glb and a PNG preview, lamp.png, in ~/Documents/3d."
 
-<figure class="mg" data-scene="flow"><img src="/blog/assets/media/what-is-sculta/flow.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, three cards joined by a dashed ink path with a yellow dot moving along it. Card 1 is a folder labelled skills folder holding a file labelled SKILL&#46;md. Card 2 is a panel headed Capabilities with tabs Marketplace, Installed and Who has what; Installed is yellow and shows a row reading sculta with a chip reading skill. Card 3 reads an agent and sends out two file chips, lamp.glb and lamp.png. A label reads Illustration of the flow, not the app. Tap to step through."><figcaption>The skill goes in the skills folder, Capabilities lists it, an agent makes the files. Illustration of the flow, not the app.</figcaption></figure>
+In Munder Difflin, agents that run on Claude Code can use what you add to Claude Code. **Capabilities**, under **Installed**, shows what it found on your computer. Our public [capabilities list](https://github.com/HarnessMD/awesome-agent-capabilities) still pins v0.4.7, so for v0.6.0 use the checksum above.
 
-For more on how skills load, see our guide to [Claude Code skills](/blog/claude-code-skills/), and before you add any skill, our checklist on [checking an agent skill](/blog/check-agent-skill-before-install/).
+<figure class="mg" data-scene="flow"><img src="/blog/assets/media/what-is-sculta/flow.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, three cards joined by a dashed ink path with a yellow dot moving along it. Card 1 is a folder labelled skills folder holding a file labelled SKILL&#46;md. Card 2 is a panel headed Capabilities with tabs Marketplace, Installed and Who has what; Installed is yellow and shows a row reading sculta with a chip reading skill. Card 3 reads an agent and sends out two file chips, lamp.glb and lamp.png. A label reads Illustration of the flow, not the app. Tap to step through."><figcaption>Sculta also comes as a skill for your skills folder. Illustration of the flow, not the app.</figcaption></figure>
+
+The [skill file](https://github.com/wrong-nebula/sculta/blob/v0.6.0/skills/sculta/SKILL.md) teaches an agent the script format. Before you add any skill, use our checklist on [checking an agent skill](/blog/check-agent-skill-before-install/).
 
 ## Sculta at a glance
 
 | Item | Detail |
 | --- | --- |
-| What it is | A text to 3D modelling program for AI agents |
-| Made by | [wrong-nebula](https://github.com/wrong-nebula), not affiliated with us |
-| Licence | GPL 3.0 or later |
-| Created | 2 Dec 2026 |
-| Latest release | v0.4.7, 14 Dec 2026 (checked 15 Dec) |
-| Stars, forks | 25,920 and 2,014 at 18:50 UTC on 14 Dec 2026 |
-| Outputs | GLB, STL, STEP, 3MF, OBJ, PNG, SVG |
+| Maker | [wrong-nebula](https://github.com/wrong-nebula), not connected with us |
+| License | MIT since v0.6.0 |
+| First published | 2 Dec 2026 |
+| Newest release | v0.6.0, 28 Dec 2026 |
+| Stars on GitHub | 41,122 on 28 Dec 2026 |
+| Contributions | Through GitHub issues; pull requests are off |
 
-**Ready to give your agents a 3D tool?** [Download Munder Difflin](https://harnessmd.com/download), then browse the [capabilities list](https://github.com/HarnessMD/awesome-agent-capabilities) for Sculta and the rest.
+[Munder Difflin](https://harnessmd.com/download?src=what-is-sculta&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-sculta/motion.css"><script defer src="/blog/assets/media/what-is-sculta/motion.js"></script>

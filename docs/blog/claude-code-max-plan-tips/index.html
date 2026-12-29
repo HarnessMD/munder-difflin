@@ -99,7 +99,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Does Claude Code Max have weekly limits?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Max has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic's Max plan article as checked on 27 Dec 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance." } },
-    { "@type": "Question", "name": "Does Claude Code Max include Fable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's help article on Fable, updated 2 Sep 2026, says Fable 5 and Fable 5.1 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model." } },
+    { "@type": "Question", "name": "Does Claude Code Max include Fable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's help article on Fable, read 28 Dec 2026, says Fable 5.2, 5.1 and 5 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model." } },
     { "@type": "Question", "name": "Is Claude Code Max unlimited?", "acceptedAnswer": { "@type": "Answer", "text": "No. Max gives five times Pro's usage, and Ultra, once called Max 20x, ten times Pro's weekly usage (27 Dec 2026). Anthropic says it may limit usage in other ways too. If you turn on usage credits, work past the limit is billed at standard API rates, so decline them if you want to stay inside what the plan includes." } },
     { "@type": "Question", "name": "When does the Claude Code usage limit reset?", "acceptedAnswer": { "@type": "Answer", "text": "The session limit resets every five hours and the weekly limit at a fixed day and time assigned to your account. Run /usage in Claude Code or open Settings > Usage on claude.ai to see both reset times. In an interactive session, Claude Code 2.1.234 and later can wait for a session reset and then continue the task on its own." } },
     { "@type": "Question", "name": "Can you share a Claude Code Max plan?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's Consumer Terms say you may not share your login or make your account available to anyone else, and its Claude Code legal page says advertised Pro and Max limits assume ordinary, individual use. A team that needs shared capacity should look at Team seats or an API key instead." } }
@@ -264,7 +264,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="which-model-should-you-use-on-a-max-plan" tabindex="-1">Which model should you use on a Max plan? <a class="anchor" href="#which-model-should-you-use-on-a-max-plan" aria-hidden="true">#</a></h2>
 <p>Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5.6. Anthropic’s cost docs (27 Dec 2026) say to start with Opus for most coding and switch to Sonnet, which costs less, for lighter, well scoped tasks. Or set <code>/model opusplan</code> so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower <code>/effort</code> for routine work; asking Opus at <code>max</code> effort to rename a variable is a very thorough way to spend a morning.</p>
-<p>Fable needs a budget of its own. Anthropic’s <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable help article</a>, updated 2 Sep 2026, says Max can spend up to 50% of its weekly limit on Fable 5 and 5.1, and those models use limits faster than the others. Save Fable for the long, ambiguous task, not the quick fix.</p>
+<p>Fable needs a budget of its own. Anthropic’s <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable help article</a>, read 28 Dec 2026, says Max can spend up to 50% of its weekly limit on the Fable models, now 5.2, 5.1 and 5, and that they use limits faster than other Claude models. Save Fable for the long, ambiguous task, not the quick fix.</p>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -292,7 +292,7 @@
 <li>Keep <code>CLAUDE.md</code> under 200 lines and move workflow instructions into skills, which load only when used.</li>
 <li>Run <code>/context</code> to see what is loaded, and disable MCP servers you are not using.</li>
 </ul>
-<p>Plan before editing. Shift+Tab into <a href="/blog/how-to-use-claude-code-plan-mode/">plan mode</a> for anything that touches several files, press Escape the moment Claude heads the wrong way, and use <code>/rewind</code> instead of stacking “try again” on a bad attempt. Each retry rereads everything before it.</p>
+<p>Plan before editing. Start in <a href="/blog/how-to-use-claude-code-plan-mode/">plan mode</a> for anything that touches several files, press Escape the moment Claude heads the wrong way, and use <code>/rewind</code> instead of stacking “try again” on a bad attempt. Each retry rereads everything before it.</p>
 
         </section>
         <section class="sec" aria-labelledby="does-prompt-caching-help-on-a-subscription">
@@ -326,7 +326,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Does Claude Code Max have weekly limits?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Max has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic&#39;s Max plan article as checked on 27 Dec 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance.</p></details>
-          <details><summary>Does Claude Code Max include Fable?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s help article on Fable, updated 2 Sep 2026, says Fable 5 and Fable 5.1 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model.</p></details>
+          <details><summary>Does Claude Code Max include Fable?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s help article on Fable, read 28 Dec 2026, says Fable 5.2, 5.1 and 5 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model.</p></details>
           <details><summary>Is Claude Code Max unlimited?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Max gives five times Pro&#39;s usage, and Ultra, once called Max 20x, ten times Pro&#39;s weekly usage (27 Dec 2026). Anthropic says it may limit usage in other ways too. If you turn on usage credits, work past the limit is billed at standard API rates, so decline them if you want to stay inside what the plan includes.</p></details>
           <details><summary>When does the Claude Code usage limit reset?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The session limit resets every five hours and the weekly limit at a fixed day and time assigned to your account. Run /usage in Claude Code or open Settings &gt; Usage on claude.ai to see both reset times. In an interactive session, Claude Code 2.1.234 and later can wait for a session reset and then continue the task on its own.</p></details>
           <details><summary>Can you share a Claude Code Max plan?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s Consumer Terms say you may not share your login or make your account available to anyone else, and its Claude Code legal page says advertised Pro and Max limits assume ordinary, individual use. A team that needs shared capacity should look at Team seats or an API key instead.</p></details>
@@ -340,27 +340,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

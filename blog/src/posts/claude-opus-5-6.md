@@ -75,7 +75,7 @@ It costs $4 per million input tokens and $20 per million output tokens on Anthro
 | Cache write, 1 hour | $8 |
 | Cache read | $0.20 |
 | Batch API | $2 input, $10 output |
-| Fast mode | $8 input, $40 output, on Claude Models on Google Cloud (Anthropic managed) only as of 22 Dec 2026 (coming soon to the Claude API) |
+| Fast mode | $8 input, $40 output, on Google Cloud only, 28 Dec 2026 (Anthropic managed; Google prices its own version). Coming soon to the Claude API |
 
 The full 1M token context is billed at the standard rate, per the same page. It also says the tokenizer used since Claude 4.7 "produces approximately 30% more tokens for the same text", which matters only if you are moving from an older model. Every price, with a worked example, is on our [Opus 5.6 pricing page](/blog/claude-opus-5-6-pricing/).
 

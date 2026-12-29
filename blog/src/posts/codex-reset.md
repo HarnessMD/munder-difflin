@@ -3,6 +3,7 @@ title: "Codex Reset: When Your Limits Reset and How to Check"
 seoTitle: "Codex Reset: When Limits Reset and How to Check"
 description: "Codex reset rules, checked 27 Dec 2026: which limit comes back when on Go, Plus, Pro and Business, where to see the time, and when to spend a banked reset."
 date: 2026-12-27
+updated: 2026-12-29
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -88,7 +89,7 @@ Resets don't stack. In OpenAI's example, you use a banked reset, spend 5%, and t
 
 ## Can a Codex reset tracker tell me when mine is due?
 
-No. A tracker can report an offer, but your own Usage page is where OpenAI tells you to check your next refresh. OpenAI picks the accounts, limits and timing for each offer, and free resets have no guaranteed availability or schedule. So don't promise a client Monday delivery on a rumoured holiday reset.
+No. A tracker can report an offer, but your own Usage page is where OpenAI tells you to check your next refresh. OpenAI picks the accounts, limits and timing for each offer, and free resets have no guaranteed availability or schedule. So don't promise a client Monday delivery on a rumoured holiday reset. For example, on 28 Dec 2026 the [Retro AI Tracker](https://retroaitracker.com/codex-resets/2026-12-28-reset-completed) listed a reset as completed, going by a post of 27 Dec at 4:04 p.m. Pacific time. Which plans got it was not stated.
 
 ## Can I buy a Codex reset?
 

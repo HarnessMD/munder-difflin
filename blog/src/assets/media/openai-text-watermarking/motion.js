@@ -129,7 +129,7 @@
         txt(svg, X[i], 524, r[2], { "text-anchor": "middle", "font-size": 20, "font-weight": 500, fill: MUTE }); txt(svg, X[i], 550, r[3], { "text-anchor": "middle", "font-size": 20, "font-weight": 500, fill: MUTE });
       });
       const c0 = chip(svg, X[0], 454, "Off by default", "#fff");
-      chip(svg, X[1], 454, "Over the coming weeks", SKY);
+      chip(svg, X[1], 454, "Since 2 Dec 2026", SKY);
       chip(svg, X[2], 454, "Not included", SOFT);
       let user = null, uT = -9, cur = false, shown = null;
       button(plates[0], "OpenAI API switch. Opt in, off by default.", () => { user = !cur; uT = api.now(); api.poke(); });

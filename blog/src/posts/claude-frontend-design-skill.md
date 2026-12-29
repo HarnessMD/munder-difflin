@@ -38,7 +38,7 @@ On version 2.1.339 or later, that installs it for you in every project on this m
 
 Then ask for a page. The [plugin's README](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) says Claude uses the skill automatically for frontend work. To be sure, start your message with `/frontend-design`.
 
-Two notes on where it lives:
+Two notes on where the skill lives:
 
 * The same file is in [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design), inside a bundle of 12 example skills. For this one skill, the command above is enough.
 * Some older guides start with `/plugin marketplace add anthropics/claude-code`. Anthropic's docs call that marketplace [deprecated](https://code.claude.com/docs/en/plugins/anthropic-marketplaces) and say to skip the step.
@@ -105,7 +105,7 @@ It sets direction before the build; others add commands, checks or data. From ea
 | [Vercel's web design guidelines](https://github.com/vercel-labs/agent-skills) | Audits code against 100+ rules for accessibility, performance and UX | Review: before you ship |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Picks a layout, writes the copy and checks the result in a browser | A whole site from a brief |
 
-A fifth, UI UX Pro Max, works from searchable lists of styles and palettes: [our explainer](/blog/what-is-ui-ux-pro-max-skill/).
+A fifth, UI UX Pro Max, works from searchable lists of styles and palettes: [our explainer](/blog/what-is-ui-ux-pro-max-skill/). For slides, spreadsheets and video, see our [best Claude skills by job](/blog/best-claude-skills/).
 
 <figure class="mg" data-scene="house"><img src="/blog/assets/media/claude-frontend-design-skill/house.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A web page shaped like a small house stands on a lawn as a dotted outline. An architect unrolls a drawing, labelled plan: frontend design, and the house fills in. An inspector sticks small flags at a door handle and a window, labelled review: Vercel guidelines. A repair cart swaps only the porch, labelled refine: Impeccable. Tapping the scene plays it again."><figcaption>Plan: frontend design. Review: Vercel guidelines. Refine: Impeccable.</figcaption></figure>
 

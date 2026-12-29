@@ -51,6 +51,8 @@ It is in your Claude privacy settings, under the name Help Improve our AI models
 
 New users [pick a setting at sign up](https://www.anthropic.com/news/updates-to-our-consumer-terms), so look even if you do not remember choosing.
 
+This switch is separate from [the Umber Finch file in Claude Desktop](/blog/what-is-umber-finch/), a fraud check that Anthropic tested in December 2026 and has turned off.
+
 With the switch off, and apart from the exceptions in the table, new chats are not used for future training and old chats are left out of future training runs. What you cannot call back is data in training already started, or in models already trained. So look before the first paste, not after. That train does not reverse.
 
 <figure class="mg" data-scene="train"><img src="/blog/assets/media/does-claude-train-on-your-data/train.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. On a small railway platform, two carts of speech bubbles wait, labelled new chats and old chats, while a train labelled training already started pulls out. An agent pulls a lever labelled switch off, the gate closes, and the next train leaves without either cart. The carts roll back to a shelf while the first train keeps going in the distance. Tapping the scene plays it again."><figcaption>The switch stops the next train, not the one that has left.</figcaption></figure>

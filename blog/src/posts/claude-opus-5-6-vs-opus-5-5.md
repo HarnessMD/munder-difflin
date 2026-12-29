@@ -66,7 +66,7 @@ No. As of 22 Dec 2026, every line on Anthropic's [pricing page](https://platform
 | Cache write, 1 hour | $8 | $8 |
 | Cache read | $0.20 | $0.20 |
 | Batch API | $2 and $10 | $2 and $10 |
-| Fast mode | $8 and $40, on Claude Models on Google Cloud (Anthropic managed) only | $8 and $40 |
+| Fast mode | $8 and $40, on Google Cloud only (Anthropic managed; Google prices its own version) | $8 and $40 |
 
 The [migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) says the same: "Claude Opus 5.6 has the same prices as Claude Opus 5.5, and your settings for thinking and tool choice carry over." Per task, the medium effort result above suggests the newer model can cost less, but that is Anthropic's measure, not yours. Our [Opus 5.6 pricing page](/blog/claude-opus-5-6-pricing/) has a worked example.
 

@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: TinyASR Turns Speech Into Text, 28 Dec 2026",
+    "title": "Agent Tools Today: Check Your Claude Files, 29 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 28 Dec 2026. A white card lists TinyASR, Gemini safeguards and OpenAI preprints beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 29 Dec 2026. A white card lists FastAPI with MCP, Tinydroid and SomebodyGPT beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -3234,11 +3234,11 @@
     "youtube": []
   },
   "what-is-instinct-ai": {
-    "title": "What Is Instinct AI? Access, Privacy and 6 Alternatives You Can Use Now (Oct 2026)",
+    "title": "What Is Instinct AI? App, Access, Privacy and 6 Alternatives (Dec 2026)",
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-instinct-ai/hero.png",
-      "alt": "Title card on white. What is Instinct AI? in large ink type, a Concepts pill, the line Private beta, plus 6 alternatives, Checked 30 Oct 2026, and three small chat bubbles",
+      "alt": "Title card on white. What is Instinct AI? in large ink type, a Concepts pill, the line Its own app, plus 6 alternatives, Checked 27 Dec 2026, and three small chat bubbles",
       "prompt": "Still of the hero scene in assets/media/what-is-instinct-ai/motion.js.",
       "status": "ready"
     },
@@ -8169,7 +8169,7 @@
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-sculta/hero.png",
-      "alt": "Title card on white. A yellow pill reading Explainer, the title What is Sculta?, the line The text to 3D tool AI agents use, and a Checked 15 Dec 2026 line. On the right, a lilac plate with a round centre hole and four corner holes sits on a sky disc in three quarter view, with chips reading GLB and PNG under it.",
+      "alt": "Title card on white. A yellow pill reading Explainer, the title What is Sculta?, the line The text to 3D tool AI agents use, and a line reading Now MIT. Checked 29 Dec 2026. On the right, a lilac plate with a round center hole and four corner holes sits on a sky disc in three quarter view, with chips reading GLB and PNG under it.",
       "prompt": "Title card: the hero scene in assets/media/what-is-sculta/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
@@ -9438,6 +9438,127 @@
     "hero": {
       "file": "assets/media/what-is-tinyasr/hero.png",
       "alt": "Pixel art. A huge light blue elephant kneels on the office floor, one ear lifted and trunk curled, and whispers to a tiny agent. The agent sits in an open matchbox on a stool, with headphones on, and types on a tiny typewriter. A long strip of paper runs from it across the floor. A person behind them holds a finger to their lips. Title: What is TinyASR?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "agentic-ai-interview-questions": {
+    "title": "AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/agentic-ai-interview-questions/hero.png",
+      "alt": "Pixel art. An office desk on four big wheels drives along a marked indoor road. A person on top holds a steering wheel, a small robot in a safety vest is strapped to the front and points at five yellow cones, and a colleague with a clipboard takes notes. Title: Can they really run AI agents? 5 tests.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "agentic-payments": {
+    "title": "Agentic Payments: What an AI Agent Can Buy, and What You Approve",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/agentic-payments/hero.png",
+      "alt": "Pixel art. A mint piggy bank as big as a car fills a bright office. A small robot on a ladder holds a gold coin over the slot, and a person with a coffee sits on the pig's back with a key as long as an arm across their knees. Title: AI agents and your money: who says yes?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "best-local-llm-by-memory": {
+    "title": "Best Local LLM for Your Computer, by Memory: 8 GB to 64 GB and Up",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/best-local-llm-by-memory/hero.png",
+      "alt": "Pixel art. In a tailor's shop, a laptop with a smiling face stands on a stool in front of a mirror while a person measures it with a tape. Six round glowing robots, from tiny to huge, hang from a rail that bends under the biggest one. Title: Which local LLM fits your computer?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "is-nvidia-personaplex-free": {
+    "title": "Is NVIDIA PersonaPlex Free for Business Calls? Licence, Hardware, Limits",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/is-nvidia-personaplex-free/hero.png",
+      "alt": "Pixel art. A small robot with a headset sits at a reception desk with a tag that reads no charge, and an owner presses the bell. Under the floor, thick cables run from the desk to a cellar full of computer cabinets. Title: Is PersonaPlex free for business calls?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "is-claude-opus-5-6-free": {
+    "title": "Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/is-claude-opus-5-6-free/hero.png",
+      "alt": "Pixel art. On a sunny roof terrace, a person stands at a huge telescope with a coin slot, aimed at a smiling star. Next to them another person looks up through small binoculars on a chain. Title: Is Claude Opus 5.6 free?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "best-claude-skills": {
+    "title": "Best Claude Skills by Job, and a 15 Minute Test for Each",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/best-claude-skills/hero.png",
+      "alt": "Pixel art. A person in a blindfold and a napkin holds a fork taller than they are, between two giant silver serving domes. Behind each dome a small robot in a chef's hat is ready to lift it. Title: Best Claude skills: taste before you trust.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-employee-or-ai-assistant": {
+    "title": "AI Employee or AI Assistant? A Five Question Test and a Role Card",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-employee-or-ai-assistant/hero.png",
+      "alt": "Pixel art. In a bright office a small robot holds up an empty name badge bigger than itself, on a yellow strap. A person with a coffee stands beside it with a pencil as tall as they are. Title: Do you need an AI employee?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "whatsapp-ai-agent-rules": {
+    "title": "WhatsApp AI Agent Rules: What Your Business May Run Now",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/whatsapp-ai-agent-rules/hero.png",
+      "alt": "Pixel art. A shop stands inside a giant mint speech bubble. A small robot behind the counter hands a bag to the first of three customers in a queue, while a person on a ladder reads a tall rule book with a magnifying glass. Title: WhatsApp AI agent: what may your shop run?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "founder-os": {
+    "title": "The Founder OS: One Personal Agent Outside, an Office of Agents Inside",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/founder-os/hero.png",
+      "alt": "Pixel art title picture: The Founder OS. A person on a stepladder in a bright room holds up a giant mobile by one string. On the left hangs a strip of street with a tree and one agent with a phone, on the right a slice of office with a lamp and four agents at their desks. The two sides are level.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "muse-or-office-of-agents": {
+    "title": "One AI Agent or Many? Build It in Muse or Hand It to the Office",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/muse-or-office-of-agents/hero.png",
+      "alt": "Pixel art title picture: Muse or the office? A person on a kerb holds one wrapped parcel. On the left waits a small agent on a cargo bicycle with a phone on the handlebar. On the right stands a huge lorry with an open side, and inside it is an office with five desks and five agents who reach out for the parcel.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-umber-finch": {
+    "title": "What Is Umber Finch? The Claude Desktop File, Explained",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/what-is-umber-finch/hero.png",
+      "alt": "Pixel art. A small brown finch sits on top of a computer screen in a sunny office. A person kneels behind a chair and looks at it through binoculars that are far too big, and a small agent holds an open bird book as tall as itself. Title: What is Umber Finch?",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

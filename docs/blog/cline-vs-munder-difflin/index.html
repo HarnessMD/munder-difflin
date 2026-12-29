@@ -67,7 +67,7 @@
   "description": "Cline vs Munder Difflin on 17 Oct 2026: what each one is, how they compare on models, teams and price, and when to pick which.",
   "image": ["https://munderdiffl.in/blog/assets/media/cline-vs-munder-difflin/hero.png"],
   "datePublished": "2026-06-05T00:00:00.000Z",
-  "dateModified": "2026-10-17T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -98,10 +98,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What's the difference between Cline and Munder Difflin?", "acceptedAnswer": { "@type": "Answer", "text": "Cline is an open source coding agent that you use in VS Code, a terminal or its desktop app (and JetBrains on its Enterprise plan), on the model you choose. Munder Difflin is a free and open source desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer, with an orchestrator that splits a job between them." } },
-    { "@type": "Question", "name": "Is Cline free?", "acceptedAnswer": { "@type": "Answer", "text": "Cline's pricing page says Cline is free for individual developers and that you pay only for AI inference on a usage basis, with your own API keys or the Cline provider. JetBrains support, SSO and team management sit in its Enterprise plan, priced through sales. Checked 17 Oct 2026." } },
-    { "@type": "Question", "name": "Can Cline run a team of agents?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cline's README describes multi agent teams in which a coordinator agent breaks the work into subtasks and delegates to specialist agents, started with the --team-name flag. Those teams run inside Cline. Munder Difflin's team mixes different coding agents, such as Claude Code, Codex and Gemini CLI." } },
-    { "@type": "Question", "name": "Can you use Cline and Munder Difflin together?", "acceptedAnswer": { "@type": "Answer", "text": "They are separate apps, so you can keep Cline in your editor and run Munder Difflin beside it. Munder Difflin's agents run on engines such as Claude Code, Codex and Gemini CLI, and you install and sign in to each one yourself." } }
+    { "@type": "Question", "name": "What's the difference between Cline and Munder Difflin?", "acceptedAnswer": { "@type": "Answer", "text": "Cline is an open source coding agent that you use in VS Code, JetBrains, a terminal or its desktop app, on the model you choose. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer." } },
+    { "@type": "Question", "name": "Is Cline free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The agent is free and open source, and you pay your model provider through your own API key, or run a local model. New account sign ups are closed, and Cline credits and ClinePass stop on 15 Jan 2027. Checked 27 Dec 2026." } },
+    { "@type": "Question", "name": "Can Cline run a team of agents?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cline's README describes multi agent teams in which a coordinator agent breaks the work into subtasks and delegates to specialist agents, started with the --team-name flag. Those teams run inside Cline. Munder Difflin's team mixes different agents, such as Claude Code and Codex." } },
+    { "@type": "Question", "name": "Can you use Cline and Munder Difflin together?", "acceptedAnswer": { "@type": "Answer", "text": "They are separate apps, so you can keep Cline in your editor and run Munder Difflin beside it. Munder Difflin's agents run on engines such as Claude Code and Codex, and you install and sign in to each one yourself." } }
     
   ]
 }
@@ -185,7 +185,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-05">5 Jun 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-10-17">17 Oct 2026</time></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>4 min read</span>
     </div>
@@ -238,8 +238,9 @@
           </figure>
         </div>
 
-        <p>Pick Cline if you want one open source coding agent that follows you from VS Code to the terminal to a desktop app; pick Munder Difflin if you want several different coding agents working one job as a team. Checked 17 Oct 2026.</p>
-<p><a href="https://harnessmd.com/download">Munder Difflin</a> is what we make. It is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Cline is a different kind of tool, and for plenty of people it is the right one. This page sets out where each fits.</p>
+        <p>Pick Cline if you want one open source coding agent that follows you from VS Code to the terminal to a desktop app; pick Munder Difflin if you want several different agents working one job as a team. Checked 17 Oct 2026.</p>
+<p>Cline is joining Replit, announced on 16 Dec 2026: new account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in <a href="https://github.com/cline/cline/blob/main/SECURITY.md">maintenance mode</a>, so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per <a href="https://docs.cline.bot/joining-replit">Cline’s docs</a>, read 27 Dec 2026.</p>
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is what we make. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Cline is a different kind of tool, and for plenty of people it is the right one.</p>
 <figure class="mg" data-scene="sockets"><img src="/blog/assets/media/cline-vs-munder-difflin/sockets.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. One block labelled Cline sits in the middle on white, with four cables running to four tiles labelled VS Code, Terminal, Desktop and SDK. The tiles light up one at a time."><figcaption>Four of the places Cline runs, from its README on 17 Oct 2026.</figcaption></figure>
 
         <section class="sec" aria-labelledby="what-is-cline">
@@ -250,17 +251,17 @@
 <li><strong>VS Code extension.</strong> Edits show as diffs you can review or revert, with checkpoints to undo the agent’s work.</li>
 <li><strong>CLI.</strong> Installed with <code>npm i -g cline</code>, with an interactive chat or a headless mode for scripts and CI.</li>
 <li><strong>Desktop app.</strong> A native app for macOS and Windows that runs agent sessions in any folder, schedules routines and manages models, plugins and MCP servers.</li>
-<li><strong>JetBrains plugin.</strong> The README says Cline is currently not open sourcing its JetBrains plugins, and the pricing page lists the JetBrains extension under Enterprise.</li>
+<li><strong>JetBrains plugin.</strong> The README says Cline is currently not open sourcing its JetBrains plugins.</li>
 <li><strong>SDK.</strong> <code>@cline/sdk</code>, for building your own agents on the same engine.</li>
 </ul>
 <p>Cline works in a Plan mode and an Act mode, and the README says every file edit and terminal command needs your approval unless you turn on auto approve. It is not tied to one provider: the README lists Anthropic, OpenAI, Google, OpenRouter, Bedrock, Vertex and any OpenAI compatible API, plus Ollama and LM Studio for local models.</p>
-<p>It has grown well past an editor plugin. The README now describes multi agent teams, where “A coordinator agent breaks the work into subtasks and delegates to specialist agents”, scheduled agents on cron and chat connectors for Slack, Telegram, Discord and others. Releases are frequent: <a href="https://github.com/cline/cline/releases/tag/cli-v3.0.73">CLI v3.0.73</a> and <a href="https://github.com/cline/cline/releases/tag/desktop-v0.0.48">desktop v0.0.48</a> on 17 Oct, and <a href="https://github.com/cline/cline/releases/tag/v4.1.25">extension v4.1.25</a> on 16 Oct, which began rolling out Cline Cloud sessions in a hosted sandbox.</p>
+<p>The README also describes multi agent teams, where “A coordinator agent breaks the work into subtasks and delegates to specialist agents”, scheduled agents on cron and chat connectors for Slack, Telegram, Discord and others. On 16 Dec 2026, <a href="https://github.com/cline/cline/releases/tag/cli-v3.0.77">CLI v3.0.77</a>, <a href="https://github.com/cline/cline/releases/tag/desktop-v0.0.52">desktop v0.0.52</a> and <a href="https://github.com/cline/cline/releases/tag/v4.1.29">extension v4.1.29</a> extended local model support.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-is-munder-difflin">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-munder-difflin" tabindex="-1">What is Munder Difflin? <a class="anchor" href="#what-is-munder-difflin" aria-hidden="true">#</a></h2>
-<p>Munder Difflin is an office for coding agents. You talk to one orchestrator; it splits a job into pieces, hires other agents and hands the pieces out, and comes back to you when something needs your decision. Each agent runs on an engine such as Claude Code, Codex or Gemini CLI. The app is the office around them: tasks, memory, schedules and messages between agents.</p>
+<p>Munder Difflin is an office for AI agents. You talk to one orchestrator; it splits a job into pieces, hires other agents and hands the pieces out, and comes back to you when something needs your decision. Each agent runs on an engine such as Claude Code or Codex. The app is the office around them: tasks, memory, schedules and messages between agents.</p>
 <p>You still install each engine and sign in with your own plan or key; Munder Difflin does not run a model by itself. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through setup, and <a href="/blog/what-is-a-multi-agent-harness/">what is a multi agent harness</a> explains the idea.</p>
 <figure class="mg" data-scene="office"><img src="/blog/assets/media/cline-vs-munder-difflin/office.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a desk marked orchestrator sends three task cards along paths to three desks labelled Claude Code, Codex and Gemini CLI. Each desk light turns green as its card arrives."><figcaption>One orchestrator hands work to different coding agents.</figcaption></figure>
 
@@ -297,11 +298,11 @@
 <tr>
 <td>What it is</td>
 <td>One coding agent with many front ends</td>
-<td>A desktop app that runs a team of coding agents</td>
+<td>A desktop app that runs a team of AI agents</td>
 </tr>
 <tr>
 <td>Where you use it</td>
-<td>VS Code, JetBrains (Enterprise), terminal, desktop app, SDK</td>
+<td>VS Code, JetBrains, terminal, desktop app, SDK (27 Dec 2026)</td>
 <td>Its desktop app, with each agent in its own terminal</td>
 </tr>
 <tr>
@@ -312,7 +313,7 @@
 <tr>
 <td>Teams</td>
 <td>A coordinator and specialist agents, inside Cline</td>
-<td>Different agents, such as Claude Code, Codex and Gemini CLI, led by an orchestrator</td>
+<td>Different agents, such as Claude Code and Codex, led by an orchestrator</td>
 </tr>
 <tr>
 <td>Licence</td>
@@ -321,25 +322,25 @@
 </tr>
 <tr>
 <td>Price</td>
-<td>Free for individual developers; you pay for inference. Enterprise through sales</td>
+<td>Free, with your own key or a local model (27 Dec 2026)</td>
 <td>Free and open source; you bring your agents’ plans or keys</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Sources: Cline’s <a href="https://github.com/cline/cline">README</a> and <a href="https://cline.bot/pricing">pricing page</a>, read 17 Oct 2026.</p>
+<p>Sources: Cline’s <a href="https://github.com/cline/cline">README</a>, read 17 Oct 2026, and <a href="https://docs.cline.bot/joining-replit">docs</a>, read 27 Dec 2026.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-should-you-pick-cline">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="when-should-you-pick-cline" tabindex="-1">When should you pick Cline? <a class="anchor" href="#when-should-you-pick-cline" aria-hidden="true">#</a></h2>
-<p>Pick Cline when one capable agent is enough and you want it close to your code.</p>
+<p>Pick Cline when one capable agent is enough, you want it close to your code, and you can accept maintenance mode.</p>
 <ul>
 <li><strong>You want one agent in the editor you already use.</strong> The VS Code extension shows each edit as a diff, and Plan mode lets you agree on a plan before anything changes.</li>
 <li><strong>You want to choose your own model.</strong> Cline takes keys from many providers, and Ollama or LM Studio if you want local models.</li>
 <li><strong>You want one tool in many places.</strong> The same engine runs in the editor, the terminal, CI, the desktop app and your own code through the SDK.</li>
 </ul>
-<p>If those cover you, Cline is the more direct fit. Weighing it against a similar editor agent? Read <a href="/blog/kilo-code-vs-cline/">Kilo Code vs Cline</a>. For other tools in this space, see our <a href="/blog/opencode-alternatives/">OpenCode alternatives</a> and <a href="/blog/claude-code-alternatives/">Claude Code alternatives</a>.</p>
+<p>If those cover you, Cline is the more direct fit. For similar tools, see <a href="/blog/kilo-code-vs-cline/">Kilo Code vs Cline</a>, our <a href="/blog/opencode-alternatives/">OpenCode alternatives</a> and <a href="/blog/claude-code-alternatives/">Claude Code alternatives</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="when-should-you-pick-munder-difflin">
@@ -347,7 +348,7 @@
           <h2 id="when-should-you-pick-munder-difflin" tabindex="-1">When should you pick Munder Difflin? <a class="anchor" href="#when-should-you-pick-munder-difflin" aria-hidden="true">#</a></h2>
 <p>Pick Munder Difflin when the job is big enough to split, or when you want different agents on it.</p>
 <ul>
-<li><strong>You already pay for more than one agent.</strong> If you have Claude Code, Codex and Gemini CLI, Munder Difflin puts them on one team instead of three terminal tabs.</li>
+<li><strong>You already pay for more than one agent.</strong> If you have Claude Code and Codex, Munder Difflin puts them on one team instead of two terminal tabs.</li>
 <li><strong>You want a job split for you.</strong> The orchestrator breaks the work up, hires agents and asks you only when it needs a decision.</li>
 <li><strong>You want the team to keep its context.</strong> Everything the team does lives in one workspace folder: its work, memory, tasks and history.</li>
 </ul>
@@ -358,17 +359,17 @@
         <section class="sec" aria-labelledby="can-you-use-cline-and-munder-difflin-together">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="can-you-use-cline-and-munder-difflin-together" tabindex="-1">Can you use Cline and Munder Difflin together? <a class="anchor" href="#can-you-use-cline-and-munder-difflin-together" aria-hidden="true">#</a></h2>
-<p>Yes, side by side. They are separate apps, so nothing stops you keeping Cline in your editor for hands on work while Munder Difflin runs a team on a bigger job. Munder Difflin’s agents run on engines such as Claude Code, Codex and Gemini CLI. For a head to head with another team tool, see <a href="/blog/claude-squad-vs-munder-difflin/">Claude Squad vs Munder Difflin</a>.</p>
+<p>Yes, side by side. They are separate apps, so nothing stops you keeping Cline in your editor for hands on work while Munder Difflin runs a team on a bigger job. Munder Difflin’s agents run on engines such as Claude Code and Codex. See also <a href="/blog/claude-squad-vs-munder-difflin/">Claude Squad vs Munder Difflin</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/cline-vs-munder-difflin/motion.css"><script defer src="/blog/assets/media/cline-vs-munder-difflin/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What&#39;s the difference between Cline and Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Cline is an open source coding agent that you use in VS Code, a terminal or its desktop app (and JetBrains on its Enterprise plan), on the model you choose. Munder Difflin is a free and open source desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer, with an orchestrator that splits a job between them.</p></details>
-          <details><summary>Is Cline free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Cline&#39;s pricing page says Cline is free for individual developers and that you pay only for AI inference on a usage basis, with your own API keys or the Cline provider. JetBrains support, SSO and team management sit in its Enterprise plan, priced through sales. Checked 17 Oct 2026.</p></details>
-          <details><summary>Can Cline run a team of agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Cline&#39;s README describes multi agent teams in which a coordinator agent breaks the work into subtasks and delegates to specialist agents, started with the --team-name flag. Those teams run inside Cline. Munder Difflin&#39;s team mixes different coding agents, such as Claude Code, Codex and Gemini CLI.</p></details>
-          <details><summary>Can you use Cline and Munder Difflin together?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They are separate apps, so you can keep Cline in your editor and run Munder Difflin beside it. Munder Difflin&#39;s agents run on engines such as Claude Code, Codex and Gemini CLI, and you install and sign in to each one yourself.</p></details>
+          <details open><summary>What&#39;s the difference between Cline and Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Cline is an open source coding agent that you use in VS Code, JetBrains, a terminal or its desktop app, on the model you choose. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p></details>
+          <details><summary>Is Cline free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The agent is free and open source, and you pay your model provider through your own API key, or run a local model. New account sign ups are closed, and Cline credits and ClinePass stop on 15 Jan 2027. Checked 27 Dec 2026.</p></details>
+          <details><summary>Can Cline run a team of agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Cline&#39;s README describes multi agent teams in which a coordinator agent breaks the work into subtasks and delegates to specialist agents, started with the --team-name flag. Those teams run inside Cline. Munder Difflin&#39;s team mixes different agents, such as Claude Code and Codex.</p></details>
+          <details><summary>Can you use Cline and Munder Difflin together?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They are separate apps, so you can keep Cline in your editor and run Munder Difflin beside it. Munder Difflin&#39;s agents run on engines such as Claude Code and Codex, and you install and sign in to each one yourself.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/cline/">Cline</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a></p>

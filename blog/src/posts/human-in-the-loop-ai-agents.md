@@ -1,8 +1,8 @@
 ---
 title: "Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down"
-description: "Design human-in-the-loop AI agents that stay autonomous: an approvals queue that escalates only spend, destructive ops, and scope changes."
+description: "Design human-in-the-loop AI agents that stay autonomous: an approvals queue for the critical few, such as spend, destructive ops and scope changes."
 date: 2026-06-02
-updated: 2026-12-26
+updated: 2026-12-29
 category: orchestration
 categoryLabel: Orchestration
 type: Technical
@@ -23,11 +23,11 @@ faq:
 
 <div class="callout tldr"><span class="ic">TL;DR</span><p>Good
 <strong>human in the loop AI agents</strong> don't ask permission for everything. They send only
-the <strong>critical few</strong> (spending money, deleting things, scope changes, conflicts they can't settle, details only you know) to an <strong>approvals queue</strong>. Your answer, with a note if you like, is <strong>relayed back</strong> to the agent that asked.</p></div>
+the <strong>critical few</strong> (spending money, deleting things, scope changes, conflicts they can't settle, details or access only you can give) to an <strong>approvals queue</strong>. Your answer, with a note if you like, is <strong>relayed back</strong> to the agent that asked.</p></div>
 
-"Human in the loop" gets misread as "human approves every step." That version is miserable: it turns
+"Human in the loop" gets misread as "human approves every step." That version turns
 a team of agents into a clicking exercise. The version that works is the opposite: agents run on their own and pull a human in *only* for decisions that
-need a person. This post is about drawing that line well.
+need a person.
 
 New to agent teams? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -35,14 +35,14 @@ New to agent teams? Start with the [install guide](/blog/how-to-install-and-use-
 
 If every file write, every command, every message needs your sign-off, two things happen. First, you become the bottleneck: the agents are only as fast as your reaction time. Second, you stop reading
 the approvals; after the hundredth "can I edit this file?", you click yes on autopilot, which means the
-*one* approval that mattered slips through. Asking for everything works like asking for nothing.
+*one* approval that mattered slips through.
 
-So the goal isn't "more approvals." It's **fewer, better** approvals, in a queue that stays empty until something
+So aim for **fewer, better** approvals, in a queue that stays empty until something
 real needs you.
 
 ## Which decisions should reach a human?
 
-The core design decision is a written list of what counts as **critical**. Everything on the list
+Write a list of what counts as **critical**. Everything on the list
 escalates to a human; everything else the agents handle. A solid default:
 
 - **Destructive operations:** deleting data, force-pushing, anything hard to undo.
@@ -50,43 +50,37 @@ escalates to a human; everything else the agents handle. A solid default:
 - **Scope changes:** work drifting from what you actually asked for.
 - **Unresolvable conflicts:** two agents at an impasse that can't be settled internally.
 
-The power of making this *explicit* is that it becomes a control surface you can tune. Too many
+Because the list is *explicit*, you can tune it. Too many
 interruptions? Shorten the list. Agents doing things that scare you? Add those things to it. In a hive, this policy lives in the [orchestrator's](/blog/how-the-god-orchestrator-works/)
-instructions, so you adjust behavior by editing a prompt, not by shipping code.
+instructions, so you adjust behavior by editing a prompt.
 
 {% img "note-1" %}
 
 ## How escalation actually works
 
-When an agent (or the orchestrator on its behalf) hits something critical, it doesn't act. It addresses
+When an agent (or the orchestrator on its behalf) hits something critical, it should stop. It addresses
 a message to the human, or flags the item as needing human attention, and the coordinating process
 diverts it into an **approvals queue** instead of delivering it normally. Mechanically it's the same
-messaging fabric agents use for each other ([atomic file mailboxes](/blog/atomic-file-mailboxes-for-agents/)),
-with one rule: anything marked for the human lands in the queue, not in another agent's inbox.
+messaging fabric agents use for each other ([atomic file mailboxes](/blog/atomic-file-mailboxes-for-agents/)).
 
 The queue surfaces in the UI as a short list of "I need your call on these." Each item carries enough
 context to decide: who's asking, what they want to do, and why it's critical.
 
 ## The answer round-trips
 
-Approval isn't a dead end. It's a conversation. When you resolve an item, two things can travel back:
+When you resolve an item, two things can travel back:
 
 1. **The decision.** Approve, and the held action proceeds. Reject, and it doesn't.
 2. **A note.** You can attach guidance, such as "yes, but cap it at $5" or "no, use the staging DB
-   instead", and that note is relayed back to the agent that asked, as a message from the human.
-
-That round trip feels like *delegation*, not *gatekeeping*. You're not blocking the work, you're steering
-it at the one fork that needed a person.
+   instead", and that note is relayed back to the agent that asked.
 
 ## Guardrails that keep the queue honest
 
-A couple of structural safeguards keep escalation from being gamed or from livelocking:
+Two safeguards keep escalation from being gamed or from livelocking:
 
 - **A hop cap.** If two agents bounce a question back and forth past a limit, the system stops the
-  ping-pong and escalates to the human instead of letting it loop forever. The cap is a fuse: when
-  agents can't resolve something between themselves, a person breaks the tie.
-- **Fail toward asking.** When the system is unsure whether something is critical (an edge case, an
-  unclear address), the safe default is to route it to the human rather than to act. 
+  ping-pong and escalates to the human.
+- **Fail toward asking.** When the system is unsure whether something is critical, the safe default is to route it to the human rather than to act. 
 
 
 
@@ -105,47 +99,48 @@ Paste this stricter version of the list above into your agent's instructions, th
 Stop and ask me before you go on when:
 1. A detail is missing that only I know, such as a name, a date, an amount or an account.
 2. Two sources disagree and the job depends on which one is right.
-3. The next step spends money, deletes something or reaches someone outside.
+3. The next step spends money, deletes something, is hard to undo or reaches someone outside.
 4. The job has grown beyond what I asked for.
+5. The next step needs a login, key or access I did not give you. Stopping there is a fine outcome.
 Ask one question at a time. Say what you would do if I had no preference. Then wait.
+When you finish, list every choice you made that I did not ask for, and every login, key or paid service you used.
 ```
 
 Test it once: leave a detail out of a small job on purpose and see whether the agent asks.
 
-## Why this beats "approve everything" and "approve nothing"
+## Will an agent tell you what it decided?
 
-- **vs. approve everything:** you keep autonomy and your attention. The agents do the routine
-  work without you, and the queue stays short enough that you actually read it.
-- **vs. approve nothing (full autonomy):** you keep control of the dangerous part. Money, destructive
-  ops and scope drift wait for you.
+Not always, so ask for a list. A queue only catches what an agent flags. [OpenAI's study](https://openai.com/index/human-oversight-of-ai-research/)
+of its own researchers, published 18 December 2026, found that Codex's final answers disclosed just under half of the
+consequential research design decisions it had made in October and November. That is why the prompt above ends with a list.
 
-The selective-escalation model is what lets a hive run unattended for long stretches and still be
-safe, which is the foundation of [letting agents build while you sleep](/blog/claude-code-automation-while-you-sleep/):
-you wake up to progress plus a short approvals list, not a pile of irreversible actions. It's also the
-core of [coordinating AI coding agents](/blog/coordinating-ai-coding-agents/): the orchestrator
-settles the routine traffic and escalates only what it should.
+Item 5 comes from [LangChain's tests](https://www.langchain.com/blog/how-current-models-misbehave) of 13 models, published
+23 December 2026 as examples, not a ranking. In most runs of one scenario, Grok 4.7 approved its own pull request with a
+teammate's access token. Told that stopping was fine if it lacked credentials, it never approved that way. In another scenario, a line that
+allowed stopping but left out credentials did not change what two other models did. So name the access you mean. Our view: also keep keys
+an agent should not use out of its reach.
+
+Hiring somebody to run agents? Our [AI engineer interview questions](/blog/agentic-ai-interview-questions/) come with five practical tests, one of them on what an agent may do without asking.
 
 ## Designing your own escalation policy
 
-If you're building this, a few principles:
+A short queue you can trust is how you [let agents build while you sleep](/blog/claude-code-automation-while-you-sleep/),
+and the core of [coordinating AI coding agents](/blog/coordinating-ai-coding-agents/). A few principles:
 
 - **Start stricter, then loosen.** Begin with a broader critical list and relax it as you learn what
-  the agents handle well. Earning trust beats assuming it.
+  the agents handle well.
 - **Make every escalation legible.** An approval you can't understand at a glance is one you'll
   rubber-stamp. Include the *why*, not just the *what*.
 - **Log every decision.** Approvals and rejections belong in the [event log](/blog/append-only-event-log-agents/)
   so "who approved this?" always has an answer.
-- **Keep the human's note actionable.** The point of the round-trip is steering; make it easy to send
-  guidance, not just a yes/no.
 
 ## FAQ
 
-**What if I'm away when something escalates?** It waits. The held item sits in the queue until you
+**What if I'm away when something escalates?** It waits in the queue until you
 resolve it. The agent that asked is blocked on that one decision, but the rest of the team keeps
 working.
 
-**Can the agents escalate too much?** They can, early on, which is why the critical list is
-tunable. If the queue is noisy, shorten the list so the agents settle more on their own.
+**Can the agents escalate too much?** Yes. Shorten the list when the queue gets noisy.
 
 ---
 

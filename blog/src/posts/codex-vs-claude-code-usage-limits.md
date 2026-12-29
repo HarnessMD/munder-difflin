@@ -20,7 +20,7 @@ faq:
   - q: "How do I check my Codex or Claude Code usage?"
     a: "In Codex, type /status in an active CLI session or open the usage dashboard at chatgpt.com/codex/settings/usage. In Claude Code, run /usage to see your plan limits and when they reset. Both come from each vendor's own docs, checked 25 Dec 2026."
   - q: "What happens when I hit a limit in Codex or Claude Code?"
-    a: "In Codex, eligible requests on Plus and Pro can use credits, or you wait for the reset. Claude Code blocks further requests until the reset time in the message, unless you turn on usage credits, which are billed at standard API rates."
+    a: "In Codex, eligible requests on Plus and Pro can use credits, or you wait for the reset. Claude Code blocks further requests until the reset time in the message, unless you turn on usage credits, which are billed at standard API rates. After an Opus, Sonnet or Fable limit, you can also switch to another model family."
 ---
 
 On paper you can count only the Codex limits: OpenAI publishes estimated messages per five hours for ChatGPT Plus, while Anthropic publishes multipliers for Claude Code and no counts. Checked 25 Dec 2026.
@@ -92,7 +92,7 @@ Claude Code's error docs say to run `/usage` to see your plan limits and when th
 
 Wait for the reset, pay for more, or move up a plan. In Codex on Plus and Pro, eligible requests can use credits you already have, and you can buy more without changing plan. OpenAI's pricing page adds that anyone can run extra local chats with an API key.
 
-In Claude Code, the error docs say it blocks further requests until the reset time shown in the message. The session and weekly limits are shared across all models, so switching models does not restore access. You can then:
+In Claude Code, the error docs say it blocks further requests until the reset time shown in the message. Session and weekly limits cover all models, so switching helps only after an Opus, Sonnet or Fable limit. Otherwise you can:
 
 1. Wait for the limits to reset.
 2. Turn on usage credits in Settings > Usage. They are billed at standard API rates, and you can set a monthly spend limit.

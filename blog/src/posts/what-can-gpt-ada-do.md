@@ -3,6 +3,7 @@ title: "What Can GPT-Ada Do? 7 Things From OpenAI's Own Demos (Dec 2026)"
 seoTitle: "What Can GPT-Ada Do? 7 Demos, One Best Number Each"
 description: "Seven demos from OpenAI's Voyager page: a CPU core, faster GPU code, a game, a piano robot, a laptop, forecasts and a JavaScript engine. Checked 22 Dec 2026."
 date: 2026-12-22
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -59,9 +60,11 @@ Yes, by rewriting kernels, the small programs that do the maths on a GPU. For ea
 
 ## 3. Animation and games: can it build a 3D world?
 
-Yes, a whole playable one. Working with the team behind the CRITTERZ film, a small OpenAI team used GPT-Ada to turn CRITTERZ Island into a playable Unreal Engine game in a short sprint. The model built the characters, animations, environment and game mechanics. Everything in the demo except the music came from the model.
+Yes, a whole playable one. Working with the team behind the CRITTERZ film, a small OpenAI team used GPT-Ada to turn CRITTERZ Island into a playable Unreal Engine game in a short sprint. The model built the characters, animations, environment and game mechanics, everything in the demo except the music.
 
-**Best number:** in a separate demo, a candidate Voyager model built a rally car scene in Blender. Its physics simulation checks the road under each tire **480 times a second**, and it wrote all 12 audio tracks in code. The sound of rain on the windshield comes from the same droplets you see the wipers sweep away. Slightly extra, in a good way.
+OpenAI's [Animating worlds](https://openai.com/index/animating-worlds/) page of 23 Dec, read 27 Dec 2026, shows film work. Artists can change characters, environments and camera movements separately, by chatting with GPT-Ada or by hand. OpenAI is giving select companies and research organizations early access through Voyager.
+
+**Best number:** in a separate demo, a candidate Voyager model built a rally car scene in Blender. Its physics simulation checks the road under each tire **480 times a second**, and it wrote all 12 audio tracks in code. The sound of rain on the windshield comes from the same droplets the wipers sweep away.
 
 <figure class="mg" data-scene="rally"><img src="/blog/assets/media/what-can-gpt-ada-do/rally.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, under the heading Rally scene by a candidate Voyager model, an ink outline of a rally car rolls along a wavy road between simple pine trees. Small sky blue dots tap under each wheel as a label reads Road checked 480 times a second. Blue raindrops fall and a wiper sweeps across the windshield. A row of twelve yellow sound bars pops up below, labelled 12 audio tracks, all in code. Tapping the scene drives the car again."><figcaption>The rally car demo, by a candidate Voyager model, per OpenAI's Voyager page, read 22 Dec 2026.</figcaption></figure>
 
@@ -102,6 +105,7 @@ Only if OpenAI invites your organization: the system card calls it a limited pre
 ## Sources
 
 - [OpenAI: Introducing OpenAI Voyager](https://openai.com/index/voyager/), read 22 Dec 2026
+- [OpenAI: Animating worlds](https://openai.com/index/animating-worlds/), read 27 Dec 2026
 - [OpenAI: GPT-Ada system card addendum](https://deploymentsafety.openai.com/gpt-ada), read 22 Dec 2026
 
 <link rel="stylesheet" href="/blog/assets/media/what-can-gpt-ada-do/motion.css"><script defer src="/blog/assets/media/what-can-gpt-ada-do/motion.js"></script>

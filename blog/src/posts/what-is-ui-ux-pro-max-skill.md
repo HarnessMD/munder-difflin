@@ -79,12 +79,12 @@ npm install -g ui-ux-pro-max-cli
 cd /path/to/your/project
 
 # Install for your AI assistant
-uipro init --ai claude      # Claude Code
-uipro init --ai codex       # Codex CLI
-uipro init --ai gemini      # Gemini CLI
+uipro init --ai claude
+uipro init --ai codex
+uipro init --ai gemini
 ```
 
-Add `--global` to install for every project, for example `uipro init --ai claude --global`, which installs to `~/.claude/skills/`. The README says "The npm package is `ui-ux-pro-max-cli`" and "Older `uipro-cli` releases are stale". The search script needs Python 3.x.
+Run only the `init` line for the agent you use. Add `--global` to install for every project, for example `uipro init --ai claude --global`, which installs to `~/.claude/skills/`. The README says "The npm package is `ui-ux-pro-max-cli`" and "Older `uipro-cli` releases are stale". The search script needs Python 3.x.
 
 Then you ask for UI work in plain words. The README's example prompt is:
 

@@ -15,7 +15,7 @@ faq:
   - q: "Does Claude Code Max have weekly limits?"
     a: "Yes. Max has a session limit that resets every five hours and a weekly limit across all models that resets at a fixed time assigned to your account, per Anthropic's Max plan article as checked on 27 Dec 2026. Claude chat, Claude Code and the IDE extensions all draw from the same allowance."
   - q: "Does Claude Code Max include Fable?"
-    a: "Yes. Anthropic's help article on Fable, updated 2 Sep 2026, says Fable 5 and Fable 5.1 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model."
+    a: "Yes. Anthropic's help article on Fable, read 28 Dec 2026, says Fable 5.2, 5.1 and 5 are a standard part of Max, and you can spend up to half of your weekly limit on them at no extra cost. That half is a ceiling inside the same weekly allowance, not extra room. Past it you either pay with usage credits or switch to another model."
   - q: "Is Claude Code Max unlimited?"
     a: "No. Max gives five times Pro's usage, and Ultra, once called Max 20x, ten times Pro's weekly usage (27 Dec 2026). Anthropic says it may limit usage in other ways too. If you turn on usage credits, work past the limit is billed at standard API rates, so decline them if you want to stay inside what the plan includes."
   - q: "When does the Claude Code usage limit reset?"
@@ -44,7 +44,7 @@ Yes, from 14 Sep 2026. On 29 Aug 2026 Anthropic's ClaudeDevs account announced t
 
 Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5.6. Anthropic's cost docs (27 Dec 2026) say to start with Opus for most coding and switch to Sonnet, which costs less, for lighter, well scoped tasks. Or set `/model opusplan` so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower `/effort` for routine work; asking Opus at `max` effort to rename a variable is a very thorough way to spend a morning.
 
-Fable needs a budget of its own. Anthropic's [Fable help article](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), updated 2 Sep 2026, says Max can spend up to 50% of its weekly limit on Fable 5 and 5.1, and those models use limits faster than the others. Save Fable for the long, ambiguous task, not the quick fix.
+Fable needs a budget of its own. Anthropic's [Fable help article](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), read 28 Dec 2026, says Max can spend up to 50% of its weekly limit on the Fable models, now 5.2, 5.1 and 5, and that they use limits faster than other Claude models. Save Fable for the long, ambiguous task, not the quick fix.
 
 ## How do you stop context from eating the plan?
 
@@ -55,7 +55,7 @@ Keep the conversation short, because Claude Code resends it with every request. 
 * Keep `CLAUDE.md` under 200 lines and move workflow instructions into skills, which load only when used.
 * Run `/context` to see what is loaded, and disable MCP servers you are not using.
 
-Plan before editing. Shift+Tab into [plan mode](/blog/how-to-use-claude-code-plan-mode/) for anything that touches several files, press Escape the moment Claude heads the wrong way, and use `/rewind` instead of stacking "try again" on a bad attempt. Each retry rereads everything before it.
+Plan before editing. Start in [plan mode](/blog/how-to-use-claude-code-plan-mode/) for anything that touches several files, press Escape the moment Claude heads the wrong way, and use `/rewind` instead of stacking "try again" on a bad attempt. Each retry rereads everything before it.
 
 ## Does prompt caching help on a subscription?
 

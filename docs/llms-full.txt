@@ -855,7 +855,7 @@ Yes, from 14 Sep 2026. On 29 Aug 2026 Anthropic's ClaudeDevs account announced t
 
 Match the model to the job, because model and effort both change how fast you use the limit. Claude Code starts Max accounts on Opus 5.6. Anthropic's cost docs (27 Dec 2026) say to start with Opus for most coding and switch to Sonnet, which costs less, for lighter, well scoped tasks. Or set `/model opusplan` so Opus plans and Sonnet executes, though each plan mode toggle then starts a fresh cache. Lower `/effort` for routine work; asking Opus at `max` effort to rename a variable is a very thorough way to spend a morning.
 
-Fable needs a budget of its own. Anthropic's [Fable help article](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), updated 2 Sep 2026, says Max can spend up to 50% of its weekly limit on Fable 5 and 5.1, and those models use limits faster than the others. Save Fable for the long, ambiguous task, not the quick fix.
+Fable needs a budget of its own. Anthropic's [Fable help article](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), read 28 Dec 2026, says Max can spend up to 50% of its weekly limit on the Fable models, now 5.2, 5.1 and 5, and that they use limits faster than other Claude models. Save Fable for the long, ambiguous task, not the quick fix.
 
 #### How do you stop context from eating the plan?
 
@@ -866,7 +866,7 @@ Keep the conversation short, because Claude Code resends it with every request. 
 * Keep `CLAUDE.md` under 200 lines and move workflow instructions into skills, which load only when used.
 * Run `/context` to see what is loaded, and disable MCP servers you are not using.
 
-Plan before editing. Shift+Tab into [plan mode](https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/) for anything that touches several files, press Escape the moment Claude heads the wrong way, and use `/rewind` instead of stacking "try again" on a bad attempt. Each retry rereads everything before it.
+Plan before editing. Start in [plan mode](https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/) for anything that touches several files, press Escape the moment Claude heads the wrong way, and use `/rewind` instead of stacking "try again" on a bad attempt. Each retry rereads everything before it.
 
 #### Does prompt caching help on a subscription?
 
@@ -888,13 +888,13 @@ Background sessions and `/loop` tasks draw on the same subscription, and each sc
 
 No to sharing, and be careful with other apps. Anthropic's Consumer Terms bar sharing your login, and its [Claude Code legal page](https://code.claude.com/docs/en/legal-and-compliance) says advertised Pro and Max limits assume ordinary, individual use. The same page bars third party developers from routing requests through Pro or Max credentials for their users, and says that does not stop you signing in to the unmodified Claude Code binary with your own subscription. If you are building a product on Claude, it points you to an API key.
 
-### Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)
+### Codex Max Plan? What ChatGPT Pro Gives You in Codex (Dec 2026)
 
 Page: https://munderdiffl.in/blog/codex-max-plan-tips/
-Published: 14 Sep 2026. Updated: 25 Nov 2026
-Summary: There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+Published: 14 Sep 2026. Updated: 29 Dec 2026
+Summary: There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Dec 2026) with no five hour limit: how the weekly limit works and how to stretch it.
 
-OpenAI has no plan called Codex Max. The plan people mean is ChatGPT Pro, which comes at $100, $200 or $500 a month (OpenAI pricing, checked 21 Oct 2026). To make the most of it, run the smallest model and effort that works, keep one chat per task, and check `/status` before big jobs.
+OpenAI has no plan called Codex Max. The plan people mean is ChatGPT Pro, which comes at $100, $200 or $500 a month (OpenAI pricing, checked 28 Dec 2026). To make the most of it, run the smallest model and effort that works, keep one chat per task, and check `/status` before big jobs.
 
 Three things muddy the name: Anthropic's Claude Max plan, OpenAI's older GPT-5.1-Codex-Max model, and Codex's **Max** reasoning effort, one of the settings between Light and Ultra ([OpenAI, Models](https://learn.chatgpt.com/docs/models)). None is a Codex plan. Still choosing between tools? Our [Codex CLI vs Claude Code comparison](https://munderdiffl.in/blog/codex-cli-vs-claude-code/) covers that. The habits in [managing several Claude Code sessions](https://munderdiffl.in/blog/manage-multiple-claude-code-sessions/), like one scope per session, carry straight over to Codex.
 
@@ -902,52 +902,40 @@ You can apply every tip below by hand, or use [Munder Difflin](https://harnessmd
 
 #### Is there a Codex max plan?
 
-No, but ChatGPT Pro is the closest thing. OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), checked on 21 Oct 2026, lists Pro as "Plans at $100, $200, or $500 USD per month". OpenAI's [Pro article](https://help.openai.com/en/articles/9793128), read 25 Nov 2026, says "Pro 200 includes Ultrafast for GPT-6.2 Sol in Codex only. Pro 500 also includes Ultrafast."
+No, but ChatGPT Pro is the closest thing. OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), checked on 28 Dec 2026, lists Pro as "Plans at $100, $200, or $500 USD per month". OpenAI's [Pro article](https://help.openai.com/en/articles/9793128), read 28 Dec 2026, lists Ultrafast mode on Pro $200 for GPT-6.2 Sol only and on Pro $500 for more models.
 
-| Plan (21 Oct 2026) | Price a month | Five hour limit | Notes |
+| Plan (28 Dec 2026) | Price a month | Five hour limit | Notes |
 | --- | --- | --- | --- |
 | Plus | $20 | Yes | The page's usage estimates are for Plus |
 | Pro $100 | $100 | No | Everything in Plus |
-| Pro $200 | $200 | No | Everything in Plus; Ultrafast for GPT-6.2 Sol in Codex only (Pro article, 25 Nov 2026) |
-| Pro $500 | $500 | No | Adds Ultrafast mode |
+| Pro $200 | $200 | No | Everything in Plus; Ultrafast for GPT-6.2 Sol only (Pro article, 28 Dec 2026) |
+| Pro $500 | $500 | No | Ultrafast on more models (28 Dec 2026) |
 
-The page links to a comparison of Pro plans but gives no Pro message estimates, so the usage dashboard is the only place to see your own pace.
+The page links to a comparison of Pro plans but gives no Pro message estimates, so your own usage dashboard is the best guide to your pace.
 
 #### Does Codex have weekly limits?
 
-They may; on Pro right now the weekly limit is the one that matters. OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing) says local messages and cloud chats share one allowance and that weekly limits may also apply. The same pool covers the Codex CLI, the IDE extension, the ChatGPT desktop app and ChatGPT Work. OpenAI's [help article](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits), read 25 Nov 2026, says "Starting in December, Plus, Pro, and Business plans’ usage allowance will be shared across ChatGPT and Codex", with usage "measured in tokens", and that "A small group of users may see the usage changes before December".
+Yes; on Pro right now the weekly limit is the one that matters. OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing) says local messages and cloud chats share one allowance. The same pool covers the Codex CLI, the IDE extension, the ChatGPT desktop app and ChatGPT Work. OpenAI's [help article](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits), read 28 Dec 2026, says Plus, Pro and Business share one allowance across ChatGPT and Codex from December, each with a weekly limit. So voice, images and higher reasoning in ChatGPT use it up too; text chats on Instant don't. Pro has this already, Plus is [still getting it](https://help.openai.com/en/articles/20001354).
 
-The same page says "Pro plans currently have no five-hour limit," while its estimates for Plus are per five hour period. On Pro, nothing refills after five hours, so a long unattended run keeps drawing down the whole week. Budget by the week, not by the sitting.
+The pricing page says "Pro plans currently have no five-hour limit," while its estimates for Plus are per five hour period. On Pro, nothing refills after five hours, so a long unattended run keeps drawing down the whole week. Budget by the week, not by the sitting.
 
 #### Do cloud tasks use more than local ones?
 
-Often, yes. OpenAI's pricing page says "Cloud tasks may use more of your allowance than local messages." Local work in the CLI or IDE runs whichever model you pick, including the cheaper GPT-6 Luna. Code review follows the same split: reviews Codex runs through GitHub count as Code Review usage, while a local `/review` counts toward your general limits.
+They can. OpenAI's pricing page says "Cloud tasks may use more of your allowance than local messages." Local work in the CLI or IDE runs whichever model you pick, including the cheaper GPT-6 Luna. Code review follows the same split: reviews Codex runs through GitHub count as Code Review usage, while a local `/review` counts toward your general limits.
 
-So send work to the cloud because you want it off your laptop and running in parallel, not to save usage. From the terminal, `codex cloud exec` needs an environment id and makes one attempt unless you ask for more. Checked on 14 Sep 2026 (output trimmed):
-
-```
-$ codex --version
-codex-cli 0.153.4
-$ codex cloud exec --help
-Usage: codex cloud exec [OPTIONS] --env <ENV_ID> [QUERY]
-      --attempts <ATTEMPTS>
-          Number of assistant attempts (best-of-N)
-          [default: 1]
-```
-
-Leave `--attempts` at 1 unless you want to compare versions, since each attempt is its own run.
+So send work to the cloud because you want it off your laptop and running in parallel, not to save usage. On the web or in the desktop app, start a chat and choose [**Work in > Cloud**](https://learn.chatgpt.com/docs/cloud). The CLI no longer has the `codex cloud` commands: OpenAI [removed them](https://github.com/openai/codex/commit/21e643d32e5da0639724a24a0a8c9f5fedc67b7a) in December 2026, so change any script that calls `codex cloud exec`.
 
 #### How do I check my Codex usage?
 
 Type `/status` in an active Codex CLI session, or open the usage dashboard at `chatgpt.com/codex/settings/usage`. OpenAI's pricing page points to both and suggests checking the dashboard every week or two to learn your pace. In the CLI, `/statusline` can pin rate limits to the footer so you see them without asking.
 
-If you run out mid task, Codex keeps working on that turn, subject to fair use, and Plus and Pro users can buy credits rather than upgrade. Better still, follow OpenAI's advice and switch to a smaller model while you are approaching the limit.
+If you run out mid task, Codex [can continue that turn](https://help.openai.com/en/articles/11369540), but OpenAI doesn't guarantee that the task gets finished. After that, on Plus and Pro, Codex can use credits you already have without asking, or you can buy some rather than upgrade. Better still, switch to a smaller model while you are approaching the limit.
 
 #### Which model makes Codex usage last longest?
 
-GPT-6 Luna, by a wide margin. OpenAI's estimates for Plus, checked 21 Oct 2026, are 5 to 45 local messages per five hours on GPT-6 Astra, 15 to 160 on GPT-6.1 Sol, 15 to 150 on GPT-6 Sol and 350 to 3,000 on GPT-6 Luna. OpenAI publishes no Pro estimates, but the ratio between models is the useful part: Luna goes roughly twenty times as far as Sol. The models page says to "Start with the default effort and increase it when the task needs deeper planning or analysis," and that Ultra, the top effort, uses subagents.
+GPT-6 Luna, by a wide margin. OpenAI's estimates for Plus, checked 28 Dec 2026, are 18 to 150 local messages per five hours on GPT-6.3 Astra, 17 to 180 on GPT-6.2 Sol, 15 to 160 on GPT-6.1 Sol and 350 to 3,000 on GPT-6 Luna. OpenAI publishes no Pro estimates, but the ratio between models is the useful part: Luna goes roughly twenty times as far as Sol. The models page says to "Start with the default effort and increase it when the task needs deeper planning or analysis," and that Ultra, the top effort, uses subagents.
 
-A workable split, close to OpenAI's own advice: Luna for focused, repeatable edits, and GPT-6.1 Sol, which OpenAI calls "near-Astra performance for complex work at a lower cost than Astra", for the bug that has beaten you twice. Switch with `/model` inside a chat, or pass `codex exec -m gpt-6-luna` for scripted runs. Fast mode is the quiet drain: it uses included usage at 2.5x the Standard rate, and Ultrafast on Pro $500 at 8x (OpenAI pricing, 21 Oct 2026). If an old `config.toml` still pins `gpt-5.5`, change it to `gpt-6.1-sol`: GPT-5.5 left Codex for ChatGPT sign ins on 14 Oct 2026.
+A workable split, close to OpenAI's advice on 28 Dec 2026: Luna for focused, repeatable edits, GPT-6.2 Sol for everyday coding, and GPT-6.3 Astra, if your picker shows it, for the bug that has beaten you twice. Switch with `/model` inside a chat, or pass `codex exec -m gpt-6-luna` for scripted runs. Fast mode is the quiet drain: on GPT-6.1 Sol it uses included usage at 2.5x the Standard rate, and Ultrafast at 8x. On GPT-6.2 Sol it is 2x and 6x (OpenAI pricing, 28 Dec 2026). If an old `config.toml` still pins `gpt-5.5`, change it to `gpt-6.2-sol`: GPT-5.5 left Codex for ChatGPT sign ins on 14 Oct 2026.
 
 #### How do I reduce Codex token usage?
 
@@ -966,7 +954,7 @@ Yes, and that is where a Pro allowance goes fastest. Worktrees, cloud chats and 
 ### Grok Bot Alternatives: 9 Picks, Hosted or on Your Computer
 
 Page: https://munderdiffl.in/blog/grok-bot-alternatives/
-Published: 14 Sep 2026. Updated: 26 Dec 2026
+Published: 14 Sep 2026. Updated: 29 Dec 2026
 Summary: Grok Bot runs every Bot on one shared cloud computer in the US. Nine alternatives checked on 30 Sep 2026, from ChatGPT dots to open source agents you run.
 
 The best Grok Bot alternatives are ChatGPT dots for another always on agent with its own cloud computer, [Munder Difflin](https://harnessmd.com/download) or OpenClaw for agents on your own computer, and Claude Cowork, Gemini Spark or Meta Muse if you live in those apps. Every pick was rechecked on vendor pages on 30 Sep 2026.
@@ -975,17 +963,17 @@ The best Grok Bot alternatives are ChatGPT dots for another always on agent with
 
 #### What is Grok Bot?
 
-Grok Bot is a team of AI agents, called Bots, that work on a cloud computer of their own. SpaceXAI [announced it in beta](https://x.ai/news/introducing-grok-bot) on 11 Aug 2026; xAI's [Grok Bot page](https://x.ai/bot) says "Grok Bot is out of beta." and links the [Grok Bot 1.0](https://x.ai/news/grok-bot-1-0) post, dated 2 Nov 2026, which lists improvements since the beta: "multiplayer teammates" you can share and bring into Slack, Microsoft Teams and video calls (meetings need Team, Enterprise or Ultra), Bots that spot work and "offer to take it on", and better browser, document and presentation work. Bots sign into your tools and ask for approval when needed: a [multi agent harness](https://munderdiffl.in/blog/what-is-a-multi-agent-harness/), hosted for you. SpaceXAI's FAQ says closing the app does not stop a background turn or routine. [Cursor's Grok Bot plans page](https://cursor.com/help/grok-bot/plans) now lists Premium, Super and Ultra on The X Subscription, plus legacy paid Cursor plans; [Grok Bot pricing](https://munderdiffl.in/blog/grok-bot-pricing/) has the September 2026 tiers.
+Grok Bot is a team of AI agents, called Bots, that work on a cloud computer of their own. SpaceXSI (xAI) [announced it in beta](https://x.ai/news/introducing-grok-bot) on 11 Aug 2026. Its [Grok Bot 1.0](https://x.ai/news/grok-bot-1-0) post, dated 11 Nov 2026, lists improvements since the beta: "Multiplayer teammates" you can share and bring into Slack, Microsoft Teams and video calls (meetings need Super, Ultra, Team or Enterprise), and Bots that spot work and "offer to take it on". Bots sign into your tools and ask for approval when needed: a [multi agent harness](https://munderdiffl.in/blog/what-is-a-multi-agent-harness/), hosted for you. SpaceXSI's [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq) says closing the app does not stop a background turn or routine. It lists Premium, Super and Ultra on The X Subscription, plus legacy Grok Build (formerly Cursor) plans; [Grok Bot pricing](https://munderdiffl.in/blog/grok-bot-pricing/) has the prices.
 
 #### Why look for a Grok Bot alternative?
 
-People leave over where it runs, what each Bot can reach and who picks the model, per SpaceXAI's [security FAQ](https://docs.x.ai/grok-bot/security-faq) (read 30 Sep 2026).
+Three reasons, from SpaceXSI's [security page](https://docs.grok.com/grok-bot/security) and FAQ, read 27 Dec 2026: where it runs, what each Bot can reach and who picks the model.
 
-**It only runs in Cursor's cloud, in the United States today.** No on premises or bring your own image deployments. See [why local first matters for AI agents](https://munderdiffl.in/blog/why-local-first-matters-for-ai-agents/).
+**It only runs in SpaceXSI's cloud, on computers in the United States.** No on premises or bring your own image deployments. See [why local first matters for AI agents](https://munderdiffl.in/blog/why-local-first-matters-for-ai-agents/).
 
-**Every Bot shares one computer.** The security FAQ treats its logins and files as every Bot's; the [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) says separate Bots are no security boundary.
+**Every Bot shares one computer.** The [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq) says they share its files and logins, and that separate Bots are no security boundary.
 
-**Grok Bot picks the model.** The security FAQ says the team model allowlist "does not govern Grok Bot". A helper that reads the open web, holds your logins and sends email is [the lethal trifecta](https://munderdiffl.in/blog/the-lethal-trifecta-for-coding-agents/).
+**Grok Bot picks the model.** The FAQ says a team's model allowlist "does not apply to Grok Bot". A helper that reads the open web, holds your logins and sends email is [the lethal trifecta](https://munderdiffl.in/blog/the-lethal-trifecta-for-coding-agents/).
 
 #### What are the best Grok Bot alternatives?
 
@@ -993,7 +981,7 @@ Nine, each tagged with where it runs.
 
 **1. ChatGPT dots (OpenAI's cloud).** The closest match, launched 29 Sep 2026, with plugins for over 4,000 apps. See [ChatGPT dots alternatives](https://munderdiffl.in/blog/chatgpt-dots-alternatives/).
 
-**2. Munder Difflin (your computer).** [Munder Difflin](https://harnessmd.com/download) is what we make. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Each agent runs on an engine you choose, such as Claude Code, Codex or Gemini CLI. A Slack message or a webhook can start work, and skills, plugins and MCP servers add what your agents can reach. Agents work on your computer, or in the Cloud Office, always on, with your computer off. Start with [how to install and use Munder Difflin](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/).
+**2. Munder Difflin (your computer).** This is what we make, free and open source. Each agent runs on an engine you choose, such as Claude Code or Codex. Slack or a webhook can start work; skills, plugins and MCP servers add reach. Agents work on your computer, or in the Cloud Office, always on, with your computer off. Start with the [install guide](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/).
 
 **3. ChatGPT Work (OpenAI's cloud, or your desktop).** OpenAI's [Work help page](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) says it runs in the cloud, can use local files in the desktop app and can start on a schedule or a Gmail, Slack or GitHub event.
 
@@ -1007,15 +995,17 @@ Nine, each tagged with where it runs.
 
 **8. Hermes Agent (your computer or server).** [Hermes Agent](https://github.com/NousResearch/hermes-agent) from Nous Research is the pick if memory matters most: it curates its own memory and writes skills after complex tasks.
 
-**9. NanoClaw (your computer, in containers).** [NanoClaw](https://github.com/nanocoai/nanoclaw) is the direct fix for Grok Bot's shared computer: each agent group gets its own Linux container and sees only the folders you mount.
+**9. NanoClaw (your computer, in containers).** [NanoClaw](https://github.com/nanocoai/nanoclaw) gives each agent group its own Linux container, which sees only the folders you mount.
+
+**Added 29 Dec 2026: Nod (your computer or server).** [Nod](https://github.com/n8n-io/nod) (Apache 2.0), from the team behind n8n, is a personal agent in research preview, says its README, read 27 Dec 2026. It runs on macOS 14+, Windows 11 (preview) and Linux (preview), uses the model you choose and works while that machine is on. Its bots share one memory and [don't assign work to each other](https://nod.n8n.io/docs/use/bots/); you or the main Nod can.
 
 #### How do the Grok Bot alternatives compare?
 
-The split: does work carry on with your laptop shut? Versions read on 30 Sep 2026: OpenClaw v2026.9.7, Hermes Agent v2026.9.24, NanoClaw v2.4.0.
+The split: does work carry on with your laptop shut?
 
 | Agent | Runs on | Laptop shut | Models | Access | Price |
 | --- | --- | --- | --- | --- | --- |
-| Grok Bot | Cursor's cloud, US | Yes | Grok Bot picks | Premium or higher, legacy Cursor, linked SuperGrok | Premium, $30/month on 12 Nov 2026. |
+| Grok Bot | SpaceXSI's cloud, US | Yes | Grok Bot picks | Premium or higher, legacy Grok Build, linked SuperGrok | Premium, $30/month on 27 Dec 2026. |
 | ChatGPT dots | OpenAI's cloud | Yes | OpenAI | Plus, Pro and Business, 18+ | ChatGPT Plus, checked 24 Dec 2026. |
 | Munder Difflin | Your computer or its Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | Free and open source. |
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
@@ -1028,7 +1018,7 @@ The split: does work carry on with your laptop shut? Versions read on 30 Sep 202
 
 #### Is there a free or open source Grok Bot alternative?
 
-Yes: OpenClaw, Munder Difflin, Hermes Agent and NanoClaw are all free and open source. The software costs nothing, but a model still does. Munder Difflin drives the CLIs you already have, so the Claude or ChatGPT subscription you pay for today does the work. You also need an always on machine, and security is your job.
+Yes: OpenClaw, Munder Difflin, Hermes Agent, NanoClaw and Nod are free and open source. You still pay for a model. Munder Difflin drives the CLIs you already have, so your Claude or ChatGPT subscription does the work. Self hosted, you also need an always on machine, and security is your job.
 
 #### Gemini Spark vs Grok Bot: which is better?
 
@@ -1036,16 +1026,16 @@ Spark is better if your day happens in Gmail and Calendar; Grok Bot suits the re
 
 #### Is Grok Bot worth it?
 
-Grok Bot is worth it if you want almost no setup and are fine with the cloud. Look elsewhere for data outside the US, a model you choose or walls between helpers.
+Grok Bot is worth it if you want almost no setup and are fine with the cloud. Look elsewhere for data outside the US, your own choice of model or walls between helpers.
 
 - **Pick ChatGPT dots** for one always on OpenAI agent.
-- **Pick Munder Difflin** if you want a team of agents for research, writing, ops or code, each on the engine that suits it, on your own computer.
+- **Pick Munder Difflin** for a team of agents for research, writing, ops or code, on your own computer.
 - **Pick Claude Cowork** for cloud reports, files and research.
 - **Pick Gemini Spark** if you live in Google apps, outside Europe.
 - **Pick Meta Muse** for a free hosted agent, where Meta offers it.
 - **Pick OpenClaw, Hermes Agent or NanoClaw** to keep everything on your own hardware.
 
-Grok Bot's shared computer is a bit like Dunder Mifflin's shared fridge: fine until someone labels nothing and eats your lunch.
+Grok Bot's shared computer is a bit like Dunder Mifflin's shared fridge: fine until someone eats your lunch.
 
 ### Herdr Alternatives: What to Pick and Who Each One Fits
 
@@ -1156,7 +1146,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-621 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+632 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### guides
 
@@ -1164,7 +1154,16 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Your First Hour With Munder Difflin 0.6.0: Onboarding From First Sign In to a Working Office](https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/) (3 Jul 2026): Your first hour with Munder Difflin 0.6.0: sign in, brief your orchestrator on Home, hire a team, set up automations, tour Pro, then the Cloud Office.
 - [AI Agent Use Cases From a Real Company: Every Agent on Our Floor and the Job It Does](https://munderdiffl.in/blog/ai-agent-use-cases-our-office/) (14 Oct 2026): We run our company on Munder Difflin. Every seat on our floor: what each AI agent does, how its work starts, what comes out, and how to copy it.
 - [How to Get the Most Out of Your Claude Code Max Plan](https://munderdiffl.in/blog/claude-code-max-plan-tips/) (14 Sep 2026): Stretch a Claude Code Max plan: model choice, context hygiene, prompt caching, subagents and unattended runs, checked against Anthropic's own pages.
-- [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Oct 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Oct 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Dec 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Dec 2026) with no five hour limit: how the weekly limit works and how to stretch it.
+- [AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests](https://munderdiffl.in/blog/agentic-ai-interview-questions/) (29 Dec 2026): AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.
+- [AI Employee or AI Assistant? A Five Question Test and a Role Card](https://munderdiffl.in/blog/ai-employee-or-ai-assistant/) (29 Dec 2026): Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.
+- [Best Claude Skills by Job, and a 15 Minute Test for Each](https://munderdiffl.in/blog/best-claude-skills/) (29 Dec 2026): The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.
+- [Best Local LLM for Your Computer, by Memory: 8 GB to 64 GB and Up](https://munderdiffl.in/blog/best-local-llm-by-memory/) (29 Dec 2026): Best local LLM for 8, 16, 24, 32, 48 and 64 GB of memory: which open weights models fit, which to try first for which job, and the licence of each.
+- [The Founder OS: One Personal Agent Outside, an Office of Agents Inside](https://munderdiffl.in/blog/founder-os/) (29 Dec 2026): A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.
+- [Is NVIDIA PersonaPlex Free for Business Calls? Licence, Hardware, Limits](https://munderdiffl.in/blog/is-nvidia-personaplex-free/) (29 Dec 2026): Is NVIDIA PersonaPlex free for business calls? What the licence allows, the graphics cards NVIDIA names, what it can't do, and a first test with staff.
+- [One AI Agent or Many? Build It in Muse or Hand It to the Office](https://munderdiffl.in/blog/muse-or-office-of-agents/) (29 Dec 2026): One AI agent or many? Five questions tell you when Meta Muse should do a job itself and when a team of agents should, with a handoff brief to copy.
+- [What Is Umber Finch? The Claude Desktop File, Explained](https://munderdiffl.in/blog/what-is-umber-finch/) (29 Dec 2026): Umber Finch was a hidden fraud check in Claude Desktop, tested December 15 to 27, 2026. What it collected, what the file means and how to remove it.
+- [WhatsApp AI Agent Rules: What Your Business May Run Now](https://munderdiffl.in/blog/whatsapp-ai-agent-rules/) (29 Dec 2026): WhatsApp AI agent rules for small businesses: which bots Meta allows today, where general assistants are barred, a checklist and bot instructions to copy.
 - [Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check](https://munderdiffl.in/blog/claude-for-legal/) (28 Dec 2026): Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.
 - [Claude Frontend Design Skill: What It Does and How to Steer It](https://munderdiffl.in/blog/claude-frontend-design-skill/) (28 Dec 2026): The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.
 - [Muse Glimmer 1.5: Will It Run on Your Computer, and for What?](https://munderdiffl.in/blog/muse-glimmer-1-5/) (28 Dec 2026): Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta's install steps, the licence, and which jobs to give it.
@@ -1304,7 +1303,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [The Multi-Agent Cost Playbook: Five Levers to Cut AI Agent Spend](https://munderdiffl.in/blog/the-multi-agent-cost-playbook/) (5 Jun 2026): Caching, batching, model tiering, context discipline, local-first — the five levers that cut a multi-agent fleet's bill, and how they compound.
 - [Running AI Agents Safely: Permission Modes and Sandboxing](https://munderdiffl.in/blog/agent-security-and-sandboxing/) (4 Jun 2026): How to run autonomous AI agents safely: permission modes and the bypassPermissions foot-gun, workspace isolation, and what to gate vs. allow.
 - [Building Reliable AI Agents: Failure Is the Default](https://munderdiffl.in/blog/building-reliable-ai-agents/) (4 Jun 2026): Agents fail constantly: tools error, steps stall, output goes wrong. Reliability isn't avoiding failure — it's making each one contained and recoverable.
-- [Claude Code Automation: Let Agents Build While You Sleep](https://munderdiffl.in/blog/claude-code-automation-while-you-sleep/) (4 Jun 2026): Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.
+- [Claude Code Automation: Let Agents Build While You Sleep](https://munderdiffl.in/blog/claude-code-automation-while-you-sleep/) (4 Jun 2026): Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos.
 - [Context Engineering for AI Agents: Budgeting the Window](https://munderdiffl.in/blog/context-engineering-for-ai-agents/) (4 Jun 2026): Why context engineering beats prompt wording for agents — and the tactics (isolation, retrieval, externalized state, compaction) that keep the window lean.
 - [How to Debug a Multi-Agent System](https://munderdiffl.in/blog/debugging-multi-agent-systems/) (4 Jun 2026): How to debug a multi-agent system: use the event log, per-agent terminals, message trails, and git history to find why a hive of AI agents went sideways.
 - [Evaluating AI Agent Reliability: How to Measure What You Can Trust](https://munderdiffl.in/blog/evaluating-ai-agent-reliability/) (4 Jun 2026): How to measure whether an AI agent is reliable enough to trust: reliability thresholds, why benchmarks overstate, and evaluating on your own codebase.
@@ -1323,6 +1322,8 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ### concepts
 
+- [Agentic Payments: What an AI Agent Can Buy, and What You Approve](https://munderdiffl.in/blog/agentic-payments/) (29 Dec 2026): Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet's status, who approves, and a safe setup.
+- [Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs](https://munderdiffl.in/blog/is-claude-opus-5-6-free/) (29 Dec 2026): Is Claude Opus 5.6 free? Not on Claude's Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.
 - [What Is Jev? TypeSafe AI's Model That Picks and Scores Instead of Writing](https://munderdiffl.in/blog/what-is-jev/) (28 Dec 2026): What is Jev? TypeSafe AI's model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.
 - [What Is TinyASR? Telegram's Speech to Text Model That Runs on Your Device](https://munderdiffl.in/blog/what-is-tinyasr/) (28 Dec 2026): TinyASR is Telegram's free speech to text model: packs of about 34 MB, 75 languages, on your own device. How to try it, where it wins and where it loses.
 - [What Is WebMCP, and Should Your Shop Add It Now?](https://munderdiffl.in/blog/what-is-webmcp/) (28 Dec 2026): What is WebMCP? A proposed way for a website to give AI agents named tools. Its status in Chrome, what it means for a shop, and 3 questions for your developer.
@@ -1330,8 +1331,8 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Meta's Real AI Strategy: Personal Superintelligence, Not Another Chatbot](https://munderdiffl.in/blog/meta-ai-strategy/) (27 Dec 2026): Meta's AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.
 - [What Is Copilot Cowork? How It Differs From Claude Cowork](https://munderdiffl.in/blog/what-is-copilot-cowork/) (27 Dec 2026): Copilot Cowork does whole tasks in Microsoft 365. What it can touch, how it is billed, how an admin switches it on, and how it differs from Claude Cowork.
 - [What Is Meta Muse? An AI Agent With Its Own Computer](https://munderdiffl.in/blog/what-is-meta-muse/) (27 Dec 2026): What is Meta Muse? Meta's AI agent with its own cloud computer: how it differs from a chatbot, its price, where it works and three first tasks to type.
-- [Grok 4.8: Release Date, What Musk Has Said, and What Is Still Unknown](https://munderdiffl.in/blog/grok-4-8/) (26 Dec 2026): Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 26 Dec 2026.
-- [Kimi K3.2 Flash: price, what it costs a month, and how to get it](https://munderdiffl.in/blog/kimi-k3-2-flash/) (25 Dec 2026): Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi's own API isn't open yet, but OpenRouter lists it. A sample month beside its rivals.
+- [Grok 4.8: Release Date, What Musk Has Said, and What Is Still Unknown](https://munderdiffl.in/blog/grok-4-8/) (26 Dec 2026): Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 28 Dec 2026.
+- [Kimi K3.2 Flash: price, what it costs a month, and how to get it](https://munderdiffl.in/blog/kimi-k3-2-flash/) (25 Dec 2026): Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi's own API is open now, and OpenRouter lists it too. A sample month beside its rivals.
 - [What Is DSH Go? What Runs on Your Phone, and Is It Safe](https://munderdiffl.in/blog/what-is-dsh-go/) (25 Dec 2026): DSH Go puts DeepSeek Harness, Claude Code and Codex in one phone and desktop app. What runs where, how to install it, what it sends, and what to switch off.
 - [What Is Graphify? What It Does, Is It Safe, and When It Is Worth It](https://munderdiffl.in/blog/what-is-graphify/) (25 Dec 2026): Graphify maps a codebase into a graph your coding agent can query. How to install it, what goes to a model, what it writes, and when to skip it.
 - [AI Agent Swarms for Work Without Tests: Who Checks the Result?](https://munderdiffl.in/blog/ai-agent-swarms-without-tests/) (22 Dec 2026): How do you test AI agent swarms on writing and research? See how a reviewer caught two errors on our blog and what a person still had to decide.
@@ -1341,7 +1342,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Claude Opus 5.6 for knowledge work: what it does well and how to use it](https://munderdiffl.in/blog/claude-opus-5-6-for-knowledge-work/) (22 Dec 2026): Claude Opus 5.6 for knowledge work: what Anthropic and its customers report on documents, legal, finance and reports, plus three tasks with example prompts.
 - [How to use Claude Opus 5.6 and Sonnet 5.6 in Munder Difflin](https://munderdiffl.in/blog/claude-opus-5-6-in-munder-difflin/) (22 Dec 2026): Opus 5.6 and Sonnet 5.6 are in Munder Difflin's model pickers with no app update. Where to pick them, per agent or as the default. Checked 22 Dec 2026.
 - [Migrate to Claude Opus 5.6: the 400 errors to fix first](https://munderdiffl.in/blog/claude-opus-5-6-migration-guide/) (22 Dec 2026): Moving API code to Claude Opus 5.6 from Opus 5.5 or Sonnet 5.5: the 400 errors, data retention, effort and before and after requests. Checked 22 Dec 2026.
-- [Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs](https://munderdiffl.in/blog/claude-opus-5-6-pricing/) (22 Dec 2026): Claude Opus 5.6 pricing on 22 Dec 2026: $4 input and $20 output per million tokens. Sonnet 5.6, batch, cache, fast mode, US only inference and worked costs.
+- [Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs](https://munderdiffl.in/blog/claude-opus-5-6-pricing/) (22 Dec 2026): Claude Opus 5.6 costs $4 per million tokens in and $20 out on the API, or comes with Claude Pro at $20 a month. Batch, cache and fast mode prices too.
 - [Claude Opus 5.6 safeguards: what gets redirected, and to which model](https://munderdiffl.in/blog/claude-opus-5-6-safeguards/) (22 Dec 2026): Claude Opus 5.6 safeguards in Anthropic's own words: which requests get redirected to an older model, why the release was held back, and trigger rates.
 - [Claude Opus 5.6 vs Opus 5.5: benchmarks, price and should you upgrade](https://munderdiffl.in/blog/claude-opus-5-6-vs-opus-5-5/) (22 Dec 2026): Opus 5.6 vs Opus 5.5: same $4 and $20 price on 22 Dec 2026, higher scores on Anthropic's figures, and a few behaviour changes to check before you switch.
 - [Claude Opus 5.6: what is new, price, model IDs and who should use it](https://munderdiffl.in/blog/claude-opus-5-6/) (22 Dec 2026): Claude Opus 5.6 came out on 21 Dec 2026 at $4 input and $20 output per million tokens. What changed, the model IDs and who should start with it.
@@ -1360,14 +1361,14 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Agent Swarm or Agent Team? An Answer to Elad Gil's AI 10X in 2027](https://munderdiffl.in/blog/agent-swarm-vs-agent-team/) (20 Dec 2026): Elad Gil expects swarms of AI agents in 2027. We agree on the trend and argue for a plainer word, team, with his ideas drawn in 8 scenes.
 - [OpenCode 2.6: should you upgrade now, and what breaks?](https://munderdiffl.in/blog/opencode-2-6/) (18 Dec 2026): OpenCode 2.6.4 brings back the sessions sidebar and supports older browsers. Check plugin changes, installer sizes and backup steps before upgrading.
 - [Gemini Titanium: Who Gets Access, What It Costs, What It Is Not](https://munderdiffl.in/blog/gemini-titanium/) (17 Dec 2026): Gemini Titanium is Google's cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google's claims and the limits, 17 Dec 2026.
-- [ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)](https://munderdiffl.in/blog/chatgpt-usage-limits/) (16 Dec 2026): Since 14 Dec 2026, ChatGPT and Codex draw on one usage allowance on Plus, Pro and Business. What counts, what stays unlimited, and what to do at the limit.
+- [ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)](https://munderdiffl.in/blog/chatgpt-usage-limits/) (16 Dec 2026): ChatGPT and Codex now share one usage allowance on Pro and Business, and Plus is getting it. What counts, what stays unlimited, what to do at the limit.
 - [ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)](https://munderdiffl.in/blog/chatgpt-work/) (16 Dec 2026): ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch.
 - [What Is the Anthropic Economic Index? The Dec 2026 Report](https://munderdiffl.in/blog/what-is-the-anthropic-economic-index/) (16 Dec 2026): The Anthropic Economic Index tracks what people use Claude for, task by task. What the new report and monthly data show and how to read them (16 Dec 2026).
 - [OpenAI's Beal Conjecture Preprint: What It Claims (Dec 2026)](https://munderdiffl.in/blog/openai-beal-conjecture/) (15 Dec 2026): On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal's conjecture, plus a Lean proof. What it says and what is still unchecked.
 - [What Is Context Mode? A Plugin That Keeps Tool Output Out of Context](https://munderdiffl.in/blog/what-is-context-mode/) (15 Dec 2026): Context Mode is a free plugin that keeps tool output out of a coding agent's context window. How it works, a pinned install and its limits, 15 Dec 2026.
 - [Gemini Agent: What Google's New Agent Does, Who Gets It and the Price](https://munderdiffl.in/blog/what-is-gemini-agent/) (15 Dec 2026): Gemini agent is Google's free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026).
 - [What Is OpenAI Skydive? ChatGPT's Fast Computer Use, Explained](https://munderdiffl.in/blog/what-is-openai-skydive/) (15 Dec 2026): OpenAI Skydive drives your Mac or Windows PC by voice or text in the ChatGPT desktop app. Who gets it, hours per plan and limits, checked 25 Dec 2026.
-- [What Is Sculta? The Text to 3D Tool AI Agents Use, Explained](https://munderdiffl.in/blog/what-is-sculta/) (15 Dec 2026): Sculta turns a short text script into GLB, STL or STEP 3D files for AI agents. What it does, its limits, the GPL licence and how to try v0.4.7 safely.
+- [What Is Sculta? The Free 3D Tool for AI Agents, Now MIT Licensed](https://munderdiffl.in/blog/what-is-sculta/) (15 Dec 2026): Sculta is a free program that turns a short script into 3D files for AI agents. What v0.6.0 changed, the new MIT license, and where to download it safely.
 - [DeepSeek V4.1 Flash 1214: What Changed, the Price and Agent Setup](https://munderdiffl.in/blog/deepseek-v4-1-flash-1214/) (14 Dec 2026): DeepSeek V4.1 Flash 1214, released 14 Dec 2026: parallel tool calls, computer use, DeepSeek's benchmarks, the unchanged API price and agent setup.
 - [What is Claude Tag? Claude in Slack, explained](https://munderdiffl.in/blog/what-is-claude-tag/) (14 Dec 2026): Claude Tag is Claude in Slack: tag @Claude in a channel and hand it work. Plans, setup steps, billing and limits, from Anthropic's own pages.
 - [OpenAI's abc Conjecture Paper: What It Claims (Dec 2026)](https://munderdiffl.in/blog/openai-abc-conjecture/) (13 Dec 2026): On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check.
@@ -1417,7 +1418,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [What is NVIDIA OpenShell? The agent sandbox, explained](https://munderdiffl.in/blog/what-is-nvidia-openshell/) (11 Nov 2026): NVIDIA OpenShell runs AI agents in a sandbox with file, network and credential policy. What it is, how to install it, what v0.1.8 changed, alternatives.
 - [Claude Fable 5.2: price, fast mode, Mythos 5.2 and when to pick it](https://munderdiffl.in/blog/claude-fable-5-2/) (10 Nov 2026): Claude Fable 5.2 is Anthropic's model for the hardest technical work. Its price as of 9 Nov 2026, fast mode, Mythos 5.2 and when to pick it.
 - [Claude Sheets, Whiteboards and Data: what launched on 10 Nov 2026](https://munderdiffl.in/blog/claude-sheets-whiteboards-data/) (10 Nov 2026): Claude Sheets and Whiteboards launched in beta on 10 Nov 2026 and Dashboards became Claude Data. What each does, which plans get it, admin defaults.
-- [What Is Instinct AI? Access, Privacy and 6 Alternatives You Can Use Now (Oct 2026)](https://munderdiffl.in/blog/what-is-instinct-ai/) (30 Oct 2026): Instinct is a personal AI agent you text or call, still in private beta. What it does, what its privacy policy says, and six texting agents you can use today.
+- [What Is Instinct AI? App, Access, Privacy and 6 Alternatives (Dec 2026)](https://munderdiffl.in/blog/what-is-instinct-ai/) (30 Oct 2026): Instinct is a personal AI agent you text, call or use in its own app. How to reach it after WhatsApp, what it costs, its privacy policy and six alternatives.
 - [Gemini 4 Carbon: Price, Access, Scores vs Argon (Dec 2026)](https://munderdiffl.in/blog/gemini-4-carbon/) (29 Oct 2026): Gemini 4 Carbon costs $4 input and $20 output per 1M tokens and now answers Gemini API calls to Argon. Who can use it, and how the two compared.
 - [What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Dec 2026)](https://munderdiffl.in/blog/what-is-kimi-k3-1-pro/) (29 Oct 2026): Kimi K3.1 Pro is Moonshot's 1M context coding model, now with open weights. Price, Terminal-Bench score and setup in Kimi Code, Codex and Claude Code.
 - [GPT-6.1 Terra: Price, Specs and How to Use It in Codex (Oct 2026)](https://munderdiffl.in/blog/gpt-6-1-terra/) (27 Oct 2026): GPT-6.1 Terra is OpenAI's fast new model for images, computer use and writing: price, specs and how to pick it in Codex, checked 27 Oct 2026.
@@ -1441,12 +1442,12 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [ZCode: Z.ai's coding agent harness, explained](https://munderdiffl.in/blog/what-is-zcode/) (8 Oct 2026): ZCode is Z.ai's Apache-2.0 coding workspace: desktop app, browser view and terminal agent. How to install it, which models it lists, and what it costs.
 - [OpenAI Decisions API: what it is, price and limits](https://munderdiffl.in/blog/openai-decisions-api/) (7 Oct 2026): OpenAI's Decisions API returns a probability, a pick or a score. Generally available since 22 Oct 2026. Price, limits and how to call it, checked 12 Nov 2026.
 - [Mistral Large 4 (Le Chonk): size, price, scores and weights](https://munderdiffl.in/blog/mistral-large-4/) (6 Oct 2026): Mistral Large 4 is a 1 trillion parameter open weight model, with weights out since 29 Oct 2026. Context window, API price, scores, licence and hardware.
-- [OpenAI text watermarking: textGrain, who gets it, limits](https://munderdiffl.in/blog/openai-text-watermarking/) (6 Oct 2026): OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.
+- [OpenAI text watermarking: textGrain, who gets it, limits](https://munderdiffl.in/blog/openai-text-watermarking/) (6 Oct 2026): OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can't prove.
 - [Reflection AI Beam: the 501B open weight model, explained](https://munderdiffl.in/blog/reflection-beam/) (6 Oct 2026): Reflection AI Beam is a 501B parameter open weight model. Size, Reflection's own scores, licence and when you can get it, checked 6 Oct 2026.
 - [What Is Claude Cowork? Plans, Prices and How to Use It](https://munderdiffl.in/blog/what-is-claude-cowork/) (3 Oct 2026): Claude Cowork is Anthropic's agent for multi-step office work, now part of Claude itself. Plans, prices, where it runs and how to start, checked 27 Dec 2026.
 - [Gemini Spark Is Now Tasks in Gemini: What It Is, What It Costs and Who Gets It](https://munderdiffl.in/blog/what-is-gemini-spark/) (3 Oct 2026): Google renamed Gemini Spark to Tasks in Gemini and made it free in six countries on 17 Nov 2026. Plans, US prices, limits and what it can do.
 - [Hermes Agent: what it is, how to install it and what it costs](https://munderdiffl.in/blog/what-is-hermes-agent/) (3 Oct 2026): Hermes Agent 1.0 explained: Nous Research's MIT licensed agent with memory, skills and chat channels. What changed, how to install it and what it costs.
-- [What Is Codex? OpenAI's Coding Agent, Its Free Plan and Models](https://munderdiffl.in/blog/what-is-codex/) (2 Oct 2026): Codex is OpenAI's coding agent for your terminal, editor, desktop app and cloud. ChatGPT Free, Go, Plus and Pro include it. Plans and models, 15 Oct 2026.
+- [What Is Codex? OpenAI's Coding Agent, Its Free Plan and Models](https://munderdiffl.in/blog/what-is-codex/) (2 Oct 2026): Codex is OpenAI's coding agent for your terminal, editor, desktop app and cloud. ChatGPT Free, Go, Plus and Pro include it. Plans and models, 27 Dec 2026.
 - [What is Pi agent? The open source coding agent harness, explained](https://munderdiffl.in/blog/what-is-pi-agent/) (2 Oct 2026): Pi agent is Earendil's MIT licensed coding agent harness. What it is, how to install it, what Pi 1.0 and Pi Durable add, and how it compares.
 - [What Is ChatGPT Dots? Who Gets a Dot, What It Costs, What It Does](https://munderdiffl.in/blog/what-is-chatgpt-dots/) (30 Sep 2026): A ChatGPT dot is an always on agent with its own cloud computer. Since December 2026 it comes with Plus, Pro and Business, in the UK and EU too.
 - [What Is OpenCode? Free, MIT Licensed, and What You Pay For](https://munderdiffl.in/blog/what-is-opencode/) (29 Sep 2026): OpenCode is a free, MIT licensed coding agent from Anomaly. The tool costs nothing; you pay for the model you connect, unless it is local or free.
@@ -1507,7 +1508,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Sintra Alternatives: 5 Tools Like Sintra AI for Small Business (Nov 2026)](https://munderdiffl.in/blog/sintra-alternatives/) (14 Nov 2026): Sintra sells 12 named AI helpers to small businesses. Five alternatives compared by how they run, open source status and price, checked 14 Nov 2026.
 - [Pentagon Alternatives: 5 Tools Like Pentagon for AI Teammates (Nov 2026)](https://munderdiffl.in/blog/pentagon-alternatives/) (13 Nov 2026): Pentagon puts AI agents on a shared canvas as teammates. Five alternatives with how they run, licence and price, checked 13 Nov 2026.
 - [Rowboat Alternatives: 5 Tools Like Rowboat for an AI Coworker (Nov 2026)](https://munderdiffl.in/blog/rowboat-alternatives/) (13 Nov 2026): Rowboat is a free, open source AI coworker with a local knowledge graph and Spaces for agent teams. Five alternatives, checked 13 Nov 2026.
-- [Gemini Decisions API vs OpenAI Decisions API: Price, Inputs and Limits](https://munderdiffl.in/blog/gemini-decisions-api-vs-openai-decisions-api/) (12 Nov 2026): Gemini Decisions API vs OpenAI Decisions API: both list $0.10 per 1M input tokens. Inputs, models, status, limits and which to pick, checked 12 Nov 2026.
+- [Gemini Decisions API vs OpenAI Decisions API: Price, Inputs and Limits](https://munderdiffl.in/blog/gemini-decisions-api-vs-openai-decisions-api/) (12 Nov 2026): Gemini Decisions API vs OpenAI Decisions API: both list $0.10 per 1M input tokens. Inputs, models, status, limits and which to pick, checked 28 Dec 2026.
 - [Marblism Alternatives: 5 Tools Like Marblism for AI Employees (Nov 2026)](https://munderdiffl.in/blog/marblism-alternatives/) (12 Nov 2026): Marblism sells seven named AI employees to businesses. Five alternatives, from Sintra to Claude Cowork, with prices checked 12 Nov 2026.
 - [Maxxwell Alternatives: 5 Tools for Running Many Coding Agents at Once (Nov 2026)](https://munderdiffl.in/blog/maxxwell-alternatives/) (11 Nov 2026): Maxxwell, from YC startup Rindler, runs coding agents in one window under an orchestrator. Five alternatives, from Orca to Agent Deck, checked 11 Nov 2026.
 - [OpenCode Browse vs agent-browser: Your Browser or a CLI (Nov 2026)](https://munderdiffl.in/blog/opencode-browse-vs-agent-browser/) (11 Nov 2026): OpenCode Browse lets agents drive your signed in browser over MCP; agent-browser is a Rust CLI with its own Chrome. Setup, licence and picks, 11 Nov 2026.
@@ -1529,7 +1530,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [T3 Code Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)](https://munderdiffl.in/blog/t3-code-alternatives/) (3 Nov 2026): T3 Code is free but very early by its own account. Six alternatives sorted by why you would leave, with agents and prices checked 3 Nov 2026.
 - [DeepSeek Harness Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)](https://munderdiffl.in/blog/deepseek-harness-alternatives/) (2 Nov 2026): DeepSeek Harness is a developer preview with breaking changes coming. Six alternatives by reason for leaving, with models and prices checked 2 Nov 2026.
 - [Mistral Large 4 vs Claude Opus 5.5: Price, Coding Scores and Open Weights (Oct 2026)](https://munderdiffl.in/blog/mistral-large-4-vs-claude-opus-5-5/) (29 Oct 2026): Claude Opus 5.5 leads on coding scores; Mistral Large 4 costs about a tenth per output token and you can download it. Prices and scores, checked 29 Oct 2026.
-- [ChatGPT Dots vs Claude Cowork: Plans, Price and Safety](https://munderdiffl.in/blog/chatgpt-dots-vs-claude-cowork/) (28 Oct 2026): ChatGPT Dots keeps an ongoing job moving; Claude Cowork hands back finished files. Plans, prices and safety. Dots plans checked 24 Dec 2026, the rest 28 Oct.
+- [ChatGPT Dots vs Claude Cowork: Plans, Price and Safety](https://munderdiffl.in/blog/chatgpt-dots-vs-claude-cowork/) (28 Oct 2026): ChatGPT Dots keeps an ongoing job moving; Claude Cowork hands back finished files. Plans, prices and safety. Plans checked 28 Dec 2026, the rest 28 Oct.
 - [Codex vs ChatGPT: What Is the Difference? (Dec 2026)](https://munderdiffl.in/blog/codex-vs-chatgpt/) (28 Oct 2026): Codex is OpenAI's coding agent and ChatGPT is its assistant. Which plans include Codex, the limits, where each runs and which to use, updated 25 Dec 2026.
 - [Claude Cowork Alternatives: 6 AI Agents for Office Work, Free Picks Included](https://munderdiffl.in/blog/claude-cowork-alternatives/) (27 Oct 2026): Claude Cowork needs a paid plan and runs in Anthropic's cloud. Six alternatives for office work, from free local apps to ChatGPT Work, checked 27 Oct 2026.
 - [Pi vs Claude Code: Price, Models and Permissions Compared (Dec 2026)](https://munderdiffl.in/blog/pi-vs-claude-code/) (27 Oct 2026): Pi vs Claude Code, checked 27 Dec 2026: Pi is free, MIT and works with 40+ providers; Claude Code is from $20 a month billed monthly, plan mode built in.
@@ -1589,7 +1590,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 ### news
 
 - [Who Is xQc? The Streamer Building Games With AI Agent Swarms](https://munderdiffl.in/blog/who-is-xqc/) (21 Dec 2026): Who xQc is, what he is building with AI coding agents, his biggest projects, how much he has spent on tokens and why his streams blew up in December 2026.
-- [Agent Tools Today: TinyASR Turns Speech Into Text, 28 Dec 2026](https://munderdiffl.in/blog/agent-tools-today/) (18 Dec 2026): TinyASR writes down speech on your own device, Gemini gets a limit on code breaking, and OpenAI claims a famous proof, plus new skills for 28 Dec 2026.
+- [Agent Tools Today: Check Your Claude Files, 29 Dec 2026](https://munderdiffl.in/blog/agent-tools-today/) (18 Dec 2026): Which Claude files to check after the outage of 27 Dec, Android apps on your computer, and a stranger who plays the AI, plus new skills for 29 Dec 2026.
 - [Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1](https://munderdiffl.in/blog/agent-tools-today-2026-12-17/) (17 Dec 2026): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 16 to 17 Dec 2026, each with its source and date.
 - [Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index](https://munderdiffl.in/blog/agent-tools-today-2026-12-16/) (16 Dec 2026): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.
 - [Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent](https://munderdiffl.in/blog/agent-tools-today-2026-12-15/) (15 Dec 2026): The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.
@@ -1796,7 +1797,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Git Worktrees vs a Hive: Two Ways to Parallelize Claude Code](https://munderdiffl.in/blog/claude-code-git-worktrees-vs-hive/) (4 Jun 2026): Claude Code git worktrees vs a hive: when isolated worktrees suffice for parallel agents, and when you need memory, messaging, and an orchestrator on top.
 - [Local-First AI Agent Orchestration: How a Hive Runs Without a Cloud](https://munderdiffl.in/blog/local-first-ai-agent-orchestration/) (4 Jun 2026): How local-first AI agent orchestration works under the hood — the loop, mailboxes, scheduler, and audit log that coordinate a hive on one machine.
 - [Make a Hive Work While You Sleep: Scheduling Autonomous Agent Missions](https://munderdiffl.in/blog/scheduling-autonomous-agent-missions/) (4 Jun 2026): How scheduled missions make a Claude Code hive work on a cadence — recurring requests that fire on an interval and land in an agent's queue, hands-free.
-- [Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down](https://munderdiffl.in/blog/human-in-the-loop-ai-agents/) (2 Jun 2026): Design human-in-the-loop AI agents that stay autonomous: an approvals queue that escalates only spend, destructive ops, and scope changes.
+- [Human-in-the-Loop AI Agents: Approvals That Don't Slow You Down](https://munderdiffl.in/blog/human-in-the-loop-ai-agents/) (2 Jun 2026): Design human-in-the-loop AI agents that stay autonomous: an approvals queue for the critical few, such as spend, destructive ops and scope changes.
 - [Inside the GOD Orchestrator: Routing, Adjudication, Escalation](https://munderdiffl.in/blog/how-the-god-orchestrator-works/) (30 May 2026): A deep dive into the Claude Code orchestrator: how a GOD agent reads requests, routes work, adjudicates routine traffic, and escalates the critical few.
 - [The Best Way to Coordinate AI Coding Agents](https://munderdiffl.in/blog/coordinating-ai-coding-agents/) (29 May 2026): The best way to coordinate AI coding agents: single-writer files, a message router, a one-scribe plan, and an orchestrator — cooperate, not clobber.
 - [Orchestrating Claude Code Agents: A Practical Guide](https://munderdiffl.in/blog/claude-code-orchestration-guide/) (28 May 2026): How to orchestrate Claude Code agents in practice: what orchestration means, how a GOD orchestrator routes and escalates work, and how to wire it up.

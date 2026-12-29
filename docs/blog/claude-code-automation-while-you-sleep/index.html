@@ -19,7 +19,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Claude Code Automation: Let Agents Build While You Sleep — Munder Difflin Blog</title>
-<meta name="description" content="Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos." />
+<meta name="description" content="Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos." />
 <link rel="canonical" href="https://munderdiffl.in/blog/claude-code-automation-while-you-sleep/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Claude Code Automation: Let Agents Build While You Sleep — Munder Difflin Blog" />
-<meta property="og:description" content="Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos." />
+<meta property="og:description" content="Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos." />
 <meta property="og:url" content="https://munderdiffl.in/blog/claude-code-automation-while-you-sleep/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -48,7 +48,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Claude Code Automation: Let Agents Build While You Sleep — Munder Difflin Blog" />
-<meta name="twitter:description" content="Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos." />
+<meta name="twitter:description" content="Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/claude-code-automation-while-you-sleep/hero.png" />
 <meta name="twitter:image:alt" content="Illustration: Claude Code Automation: Let Agents Build While You Sleep" />
 
@@ -64,10 +64,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Claude Code Automation: Let Agents Build While You Sleep",
-  "description": "Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.",
+  "description": "Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-code-automation-while-you-sleep/hero.png"],
   "datePublished": "2026-06-04T00:00:00.000Z",
-  "dateModified": "2026-06-04T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -98,8 +98,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "How do I make Claude Code keep working without me approving every step?", "acceptedAnswer": { "@type": "Answer", "text": "Run it with a permission mode that bypasses approval prompts for routine actions, and pair that with an autonomous loop so the agent picks up the next task on its own. The safety comes from scoping what it can do and escalating the genuinely risky calls, not from approving each keystroke." } },
-    { "@type": "Question", "name": "Is it safe to run AI coding agents unattended overnight?", "acceptedAnswer": { "@type": "Answer", "text": "It's safe in proportion to your guardrails. Autonomy without guardrails is how you wake up to a mess. With a clear escalation policy (destructive ops, spend, scope changes go to a human queue), bounded scope, and a full audit log, unattended runs become low-risk and productive." } },
+    { "@type": "Question", "name": "How do I make Claude Code keep working without me approving every step?", "acceptedAnswer": { "@type": "Answer", "text": "Start it in auto mode, where a classifier model reviews actions and blocks the ones it judges risky, and pair that with a loop so the agent picks up the next task on its own. Bypass mode turns off most prompts and safety checks. Anthropic's docs, read 27 Dec 2026, say to use it only in an isolated container or virtual machine without internet access." } },
+    { "@type": "Question", "name": "Is it safe to run AI coding agents unattended overnight?", "acceptedAnswer": { "@type": "Answer", "text": "Only as safe as the place they run in and the limits you set. Use an isolated container or virtual machine without your secrets, or Claude Code's auto mode, which Anthropic says does not guarantee safety. Keep the task small, send deletes, spending and scope changes to a person, and read the log in the morning." } },
     { "@type": "Question", "name": "What does an agent do when it runs out of work overnight?", "acceptedAnswer": { "@type": "Answer", "text": "In a well-built loop it simply stops. The autonomous loop only continues an agent while it has unread tasks in its inbox; when the queue is empty, the Stop hook lets it finish instead of spinning." } }
     
   ]
@@ -177,12 +177,14 @@
       </ol>
     </nav>
     <h1 id="post-title">Claude Code Automation: Let Agents Build While You Sleep</h1>
-    <p class="dek">Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos.</p>
+    <p class="dek">Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">CG</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-04">4 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
     </div>
@@ -203,7 +205,7 @@ themselves (built on the <code>Stop</code> hook), a <strong>permission mode that
 approvals</strong> so they don't stall waiting for you, and <strong>guardrails</strong> — a clear
 escalation policy plus an audit log — so you wake up to progress, not chaos. Autonomy and guardrails
 are the same project, not opposites.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-04">4 Jun 2026</time></p>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-29">29 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -261,7 +263,7 @@ leave running.</p>
           <h2 id="the-two-ingredients-of-autonomy" tabindex="-1">The two ingredients of autonomy <a class="anchor" href="#the-two-ingredients-of-autonomy" aria-hidden="true">#</a></h2>
 <p>For an agent to work unattended, it has to clear two hurdles that normally require you:</p>
 <ol>
-<li><strong>It can’t stop to ask permission for every action.</strong> By default an agent pauses for approval before
+<li><strong>It can’t stop to ask permission for every action.</strong> In Claude Code’s Manual mode an agent pauses for approval before
 many operations. Multiply that by a night of work and it’ll be stalled on the first prompt while you
 sleep.</li>
 <li><strong>It can’t stop when a task ends.</strong> Finishing one task and going idle is the opposite of overnight
@@ -274,15 +276,25 @@ them with the brakes already installed.</p>
         <section class="sec" aria-labelledby="ingredient-1-skip-routine-approvals-deliberately">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="ingredient-1-skip-routine-approvals-deliberately" tabindex="-1">Ingredient 1 — Skip routine approvals (deliberately) <a class="anchor" href="#ingredient-1-skip-routine-approvals-deliberately" aria-hidden="true">#</a></h2>
-<p>Claude Code can run in a permission mode that bypasses the approval prompt for routine actions —
-effectively “don’t ask me before each edit or command.” For an unattended run that’s not optional;
-it’s the difference between an agent that works and one that waits.</p>
-<p>In Munder Difflin this is the <strong>auto mode</strong> toggle: when it’s on, agents are launched with
-<code>--permission-mode bypassPermissions</code> so they proceed without pausing on every step. You’ll see the
-exact command in the spawn dialog, so there’s no mystery about what’s being run.</p>
+<p>Two of Claude Code’s permission modes run almost everything without asking, and they are not equal. From Anthropic’s
+<a href="https://code.claude.com/docs/en/permission-modes">permission modes page</a>, read 27 Dec 2026:</p>
+<ul>
+<li><strong>Auto mode</strong> (<code>--permission-mode auto</code>). A classifier model reviews actions before they run and
+blocks the ones it judges risky. It needs no container, though one adds protection. After 3 blocks
+in a row, or 20 in total, it can stop and wait for you. Anthropic says it “does not guarantee
+safety”.</li>
+<li><strong>Bypass mode</strong> (<code>--permission-mode bypassPermissions</code>). Almost everything runs with no such check.
+Anthropic says to use it only in an isolated container or virtual machine without internet access.</li>
+</ul>
+<p>Munder Difflin has its own <strong>Auto Mode</strong> toggle, on by default, and it uses the second one: Claude
+Code agents start with <code>--permission-mode bypassPermissions</code>. For an overnight run, put the app and
+the work in a virtual machine without your secrets and with a limited network, or
+<a href="/blog/rethinking-claude-code-best-practices/">give each agent you add Claude Code’s auto mode</a>. See
+<a href="/blog/is-claude-dangerously-skip-permissions-safe/">is the skip permissions flag safe?</a></p>
 <p>The important word is <strong>deliberately.</strong> Bypassing approvals is a real grant of authority, so you pair
-it with the boundaries below. Turn it off when you want to confirm each action; turn it on when you’ve
-scoped the work and you trust the guardrails.</p>
+it with the boundaries below. Use bypass mode only when you’ve scoped the work and a mistake can’t
+reach anything you need. To approve most edits and commands yourself, start the agent with
+<code>--permission-mode default</code>. With our toggle off, Claude Code can still start in its own auto mode.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/claude-code-automation-while-you-sleep/note-1.png" alt="Hand-drawn sketch from “Claude Code Automation: Let Agents Build While You Sleep”" loading="lazy" decoding="async" /></figure>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
@@ -364,7 +376,7 @@ duration. Trust is earned by observation, not assumed.</p>
 <p>Putting it together, a sane overnight automation looks like this:</p>
 <ol>
 <li><strong>Scope a finishable goal</strong> and break it into tasks.</li>
-<li><strong>Turn on auto mode</strong> so agents don’t stall on approvals.</li>
+<li><strong>Pick the permission mode:</strong> Claude Code’s auto mode, or bypass mode inside an isolated virtual machine.</li>
 <li><strong>Let the orchestrator route</strong> the tasks into agents’ inboxes; the autonomous loop keeps them
 working through the queue.</li>
 <li><strong>Keep the escalation policy tight</strong> so anything risky lands in the approvals queue instead of
@@ -388,7 +400,7 @@ shouldn’t be handed open-ended mandates with money or production access. The r
 diligent overnight shift with a clear ticket list and a manager who escalates — not a genie. Keep the
 goals concrete and the guardrails tight, and the overnight shift earns its keep.</p>
 <hr>
-<p>Munder Difflin gives you <a href="https://munderdiffl.in/#why">everything an overnight hive needs</a>: an autonomous Stop-hook loop, an auto mode that skips routine
+<p>Munder Difflin gives you <a href="https://munderdiffl.in/#why">everything an overnight hive needs</a>: an autonomous Stop-hook loop, an Auto Mode toggle that skips most
 approvals, an orchestrator that escalates only the critical few, and a git audit log of the night.
 <a href="https://munderdiffl.in/#install">Download Munder Difflin</a> to let a hive of Claude Code agents build
 while you sleep; it’s free and open source.</p>
@@ -397,8 +409,8 @@ while you sleep; it’s free and open source.</p>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>How do I make Claude Code keep working without me approving every step?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run it with a permission mode that bypasses approval prompts for routine actions, and pair that with an autonomous loop so the agent picks up the next task on its own. The safety comes from scoping what it can do and escalating the genuinely risky calls, not from approving each keystroke.</p></details>
-          <details><summary>Is it safe to run AI coding agents unattended overnight?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It&#39;s safe in proportion to your guardrails. Autonomy without guardrails is how you wake up to a mess. With a clear escalation policy (destructive ops, spend, scope changes go to a human queue), bounded scope, and a full audit log, unattended runs become low-risk and productive.</p></details>
+          <details open><summary>How do I make Claude Code keep working without me approving every step?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start it in auto mode, where a classifier model reviews actions and blocks the ones it judges risky, and pair that with a loop so the agent picks up the next task on its own. Bypass mode turns off most prompts and safety checks. Anthropic&#39;s docs, read 27 Dec 2026, say to use it only in an isolated container or virtual machine without internet access.</p></details>
+          <details><summary>Is it safe to run AI coding agents unattended overnight?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only as safe as the place they run in and the limits you set. Use an isolated container or virtual machine without your secrets, or Claude Code&#39;s auto mode, which Anthropic says does not guarantee safety. Keep the task small, send deletes, spending and scope changes to a person, and read the log in the morning.</p></details>
           <details><summary>What does an agent do when it runs out of work overnight?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In a well-built loop it simply stops. The autonomous loop only continues an agent while it has unread tasks in its inbox; when the queue is empty, the Stop hook lets it finish instead of spinning.</p></details>
         </section>
 
@@ -410,27 +422,27 @@ while you sleep; it’s free and open source.</p>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

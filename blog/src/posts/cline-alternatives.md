@@ -3,6 +3,7 @@ title: "Cline Alternatives: 6 Picks and 2 Names to Skip (Oct 2026)"
 seoTitle: "Cline Alternatives (Oct 2026): 6 Coding Agents Compared"
 description: "Six Cline alternatives checked on 19 Oct 2026: Kilo Code, Munder Difflin, OpenCode, Codex, Claude Code and Cursor, plus two you can skip, by licence and price."
 date: 2026-10-21
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -26,13 +27,15 @@ thumb: "/blog/assets/media/cline-alternatives/hero.png"
 
 The best Cline alternative is Kilo Code if you want the same open source agent in your editor, and [Munder Difflin](https://harnessmd.com/download) if you want several agents on one job. OpenCode, Codex, Claude Code and Cursor cover the terminal, ChatGPT plans, Anthropic plans and an editor with its own models. Skip Roo Code and Continue. Checked 19 Oct 2026.
 
+Cline is joining Replit (announced 16 Dec 2026): new account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026.
+
 <figure class="mg" data-scene="shelf"><img src="/blog/assets/media/cline-alternatives/shelf.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Six seed packets slide onto a rack one by one, one per pick: Kilo Code, Munder Difflin, OpenCode, Codex, Claude Code and Cursor, each with its Best for line. Set apart under Skip are two faded packets: Roo Code, archived, and Continue, no longer actively maintained."><figcaption>Six picks and two names to skip, checked on 19 Oct 2026.</figcaption></figure>
 
-This guide sits in our [Comparisons hub](/blog/topics/comparisons/), next to [Kilo Code vs Cline](/blog/kilo-code-vs-cline/) and [Cursor vs Cline](/blog/cursor-vs-cline/).
+This guide sits in our [Comparisons hub](/blog/topics/comparisons/).
 
 ## Why look for a Cline alternative?
 
-Cline is a good agent, so the reasons are about fit. It is Apache 2.0 on GitHub, and its pricing page says it is "free for individual developers", with AI inference paid at cost or with your own key (19 Oct 2026). People look elsewhere when they want:
+People with Cline credits or ClinePass need another model provider or tool by 15 Jan 2027. Others want:
 
 - **Another licence or a stated model count.** Kilo Code is MIT and lists 500+ models.
 - **More than one agent at a time.** That is a different kind of tool.
@@ -41,7 +44,7 @@ Cline is a good agent, so the reasons are about fit. It is Apache 2.0 on GitHub,
 
 ## Six Cline alternatives, by job
 
-**1. Kilo Code.** [Kilo Code](https://github.com/Kilo-Org/kilocode) is "an AI coding agent that meets you everywhere you work": VS Code, JetBrains and the CLI. Its README says you can use "500+ models, switch between them mid-task, and pay the model provider's rate with zero markup". MIT, 27,659 stars on 19 Oct 2026. Its pricing page lists Teams at $15 per user per month (19 Oct 2026). Best for: the closest swap. See [Kilo Code vs Cline](/blog/kilo-code-vs-cline/).
+**1. Kilo Code.** [Kilo Code](https://github.com/Kilo-Org/kilocode) is "an AI coding agent that meets you everywhere you work": VS Code, JetBrains and the CLI. Its README says you can use "500+ models, switch between them mid-task, and pay the model provider's rate with zero markup". MIT licensed. Its pricing page lists Teams at $15 per user per month (19 Oct 2026). Best for: the closest swap. See [Kilo Code vs Cline](/blog/kilo-code-vs-cline/).
 
 **2. Munder Difflin.** This is what we make, and it is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It is not an editor extension. The [install guide](/blog/how-to-install-and-use-munder-difflin/) takes you from download to a first agent. Best for: splitting one job across several agents.
 
@@ -59,7 +62,7 @@ Cline is a good agent, so the reasons are about fit. It is Apache 2.0 on GitHub,
 
 | Tool | Licence | Where it runs | Price |
 | --- | --- | --- | --- |
-| Cline | Apache 2.0 | VS Code, JetBrains, CLI, desktop app, SDK | Free for individuals; pay for inference (19 Oct 2026). |
+| Cline | Apache 2.0 | VS Code, JetBrains, CLI, desktop app, SDK | Free, with your own key or a local model (27 Dec 2026). |
 | Kilo Code | MIT | VS Code, JetBrains, CLI, web | Free; Teams $15 per user per month (19 Oct 2026). |
 | Munder Difflin | Open source | Your own computer | Free and open source. |
 | OpenCode | MIT | Terminal, desktop app (beta) | Free and open source. |
@@ -67,13 +70,13 @@ Cline is a good agent, so the reasons are about fit. It is Apache 2.0 on GitHub,
 | Claude Code | None listed on GitHub | Terminal, IDE, desktop app, web | In Claude Pro, $20 if billed monthly (19 Oct 2026). |
 | Cursor | None listed on GitHub | Desktop editor, CLI, cloud agents | Plus $8, Premium $30 a month (19 Oct 2026). |
 
-Licences come from the GitHub API and prices from each vendor's pricing page, all read on 19 Oct 2026.
+Licences come from the GitHub API, prices from each vendor's pages.
 
 ## Which Cline alternatives should you skip?
 
-Both still show up in lists; neither is actively maintained.
+Neither Roo Code nor Continue is actively maintained.
 
-<figure class="mg" data-scene="clock"><img src="/blog/assets/media/cline-alternatives/clock.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two wall clocks stop: Roo Code, archived, last push 15 May 2026, and Continue, final 2.0.0 release, read only. A third clock, Cline, keeps ticking."><figcaption>Two projects that stopped, from GitHub and the Continue README on 19 Oct 2026.</figcaption></figure>
+<figure class="mg" data-scene="clock"><img src="/blog/assets/media/cline-alternatives/clock.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two wall clocks stop: Roo Code, archived, last push 15 May 2026, and Continue, final 2.0.0 release, read only. A third clock, Cline, keeps ticking."><figcaption>Two projects that stopped, from GitHub and the Continue README on 19 Oct 2026. Cline has been in maintenance mode since 16 Dec 2026.</figcaption></figure>
 
 - **Roo Code.** GitHub marks the repository as archived; its last push was on 15 May 2026. See [what is Roo Code](/blog/what-is-roo-code/).
 - **Continue.** Its README says the repository "is no longer actively maintained and is read-only for all users", after a final 2.0.0 release.

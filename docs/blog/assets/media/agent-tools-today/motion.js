@@ -21,7 +21,7 @@
   const SC = {};
   const box = (p,x,y,width,height,fill,rx=16) =>
     el("rect",{x,y,width,height,rx,fill,stroke:INK,"stroke-width":3},p);
-  const items = [["TinyASR",YEL],["Gemini safeguards",SKY],["OpenAI preprints",LIL]];
+  const items = [["FastAPI with MCP",YEL],["Tinydroid",SKY],["SomebodyGPT",LIL]];
   SC.press = {
     dur: 9, still: 6,
     build(svg,api) {
@@ -58,7 +58,7 @@
       box(svg,55,57,860,440,SKY,28);
       box(svg,42,42,860,440,"white",28);
       box(svg,94,94,240,55,MINT,26);
-      txt(svg,118,131,"28 Dec 2026",{"font-size":30});
+      txt(svg,118,131,"29 Dec 2026",{"font-size":30});
       txt(svg,92,247,"Agent Tools Today",{"font-size":76,"font-weight":700});
       items.forEach(([name,color],i)=>{
         box(svg,98,300+i*50,28,28,color,7);

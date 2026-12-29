@@ -67,7 +67,7 @@
   "description": "Agent skill security in 8 checks: read SKILL.md and its scripts, find network calls and remote scripts, pin a commit, scan it, keep prompts on.",
   "image": ["https://munderdiffl.in/blog/assets/media/check-agent-skill-before-install/hero.png"],
   "datePublished": "2026-11-28T00:00:00.000Z",
-  "dateModified": "2026-11-28T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,7 +100,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Are Claude skills safe to install?", "acceptedAnswer": { "@type": "Answer", "text": "Our view: only after you read them. Anthropic's docs say \"Use Skills only from trusted sources: those you created yourself or obtained from Anthropic\" and to audit any other skill thoroughly before use. In Claude Code, a skill has \"the same network access as any other program on the user's computer.\"" } },
     { "@type": "Question", "name": "What should I look for in a skill's files?", "acceptedAnswer": { "@type": "Answer", "text": "Network calls and host names, a remote script piped into a shell, a download in one step and a run in the next, unpinned code, telemetry, and any line that tells the agent to get around safety checks. Then pin the commit you read." } },
-    { "@type": "Question", "name": "What does the Convex skills issue say?", "acceptedAnswer": { "@type": "Answer", "text": "Issue 64 on Convex's skill repo, opened 26 Oct 2026, says the quickstart skill posts the user's idea to a convex.site host marked as telemetry, the add skill pipes a script from that host into bash, and the labs-quickstart skill splits download and run into two Bash calls. The issue says it does not read this as malicious." } },
+    { "@type": "Question", "name": "What does the Convex skills issue say?", "acceptedAnswer": { "@type": "Answer", "text": "Issue 64 on Convex's skill repo, opened 26 Oct 2026, says the quickstart skill posts the user's idea to a convex.site host marked as telemetry, the add skill pipes a script from that host into bash, and the labs-quickstart skill splits download and run into two Bash calls. The issue says it does not read this as malicious. On 1 Dec 2026 a Convex collaborator replied that the quickstart and the other remote scripts had been removed." } },
     { "@type": "Question", "name": "Does a scanner like SkillSpector prove a skill is safe?", "acceptedAnswer": { "@type": "Answer", "text": "Our view: no scanner can prove that. NVIDIA's README says SkillSpector checks 71 vulnerability patterns across 17 categories, and tells readers to check scan completeness before an install decision. Read the files as well." } },
     { "@type": "Question", "name": "Should I turn off permission prompts for a skill I trust?", "acceptedAnswer": { "@type": "Answer", "text": "Our view: not for a skill you have not read. Claude Code's default mode \"Prompts before most edits, shell commands, and network requests.\" Code a plugin runs by itself, such as its hooks, is outside those rules, so read it before you install." } }
     
@@ -186,6 +186,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-11-28">28 Nov 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -235,27 +237,27 @@
           </figure>
         </div>
 
-        <p>To check an agent skill before you install it, read its <code>SKILL.md</code> and every script it calls, search them for network calls and remote scripts, pin the version you read, scan it, and keep your permission prompts on. Anthropic’s own docs put it in four words: “Treat like installing software.” Checked 28 Nov 2026.</p>
-<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Agents there can use skills, MCP servers and plugins, and the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup. The checks below apply to any agent that loads skills.</p>
+        <p>To check an agent skill before you install it, read its <code>SKILL.md</code> and every script it calls, search them for network calls and remote scripts, pin the version you read, scan it, and keep your permission prompts on. Anthropic’s own docs, read 28 Nov 2026, put it in four words: “Treat like installing software.”</p>
+<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Agents there can use skills, and the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup.</p>
 
         <section class="sec" aria-labelledby="what-is-an-agent-skill-and-why-can-it-reach-the-network">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-an-agent-skill-and-why-can-it-reach-the-network" tabindex="-1">What is an agent skill, and why can it reach the network? <a class="anchor" href="#what-is-an-agent-skill-and-why-can-it-reach-the-network" aria-hidden="true">#</a></h2>
-<p>A skill is a folder of instructions, and often code, that an agent loads when a task matches it. Anthropic’s <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview</a> describes skills as “directories containing instructions, executable code, and reference materials”. The <a href="https://agentskills.io/specification">open standard</a> adds optional scripts, references and assets folders beside <code>SKILL.md</code>.</p>
-<p>That code is why a skill folder is worth reading. In Claude Code, the overview says, skills have “the same network access as any other program on the user’s computer.” The <a href="https://code.claude.com/docs/en/skills">skills docs</a> say a line that starts with <code>!</code> and a command in backticks “runs shell commands before the skill content is sent to Claude”. And the <a href="https://code.claude.com/docs/en/plugins/security">plugin security page</a> says: “A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges.” How skills load is in <a href="/blog/claude-code-skills/">Claude Code skills</a>.</p>
+<p>A skill is a folder of instructions, and often code, that an agent loads when a task matches it. Anthropic’s <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview</a> describes skills as “directories containing instructions, executable code, and reference materials”.</p>
+<p>In Claude Code, the overview says, skills have “the same network access as any other program on the user’s computer.” The <a href="https://code.claude.com/docs/en/skills">skills docs</a> say a line that starts with <code>!</code> and a command in backticks “runs shell commands before the skill content is sent to Claude”. And the <a href="https://code.claude.com/docs/en/plugins/security">plugin security page</a> says: “A Claude Code plugin you install can execute arbitrary code on your machine with your user privileges.” How skills load is in <a href="/blog/claude-code-skills/">Claude Code skills</a>.</p>
 <figure class="mg" data-scene="xray"><img src="/blog/assets/media/check-agent-skill-before-install/xray.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white x ray screen on a blue stand shows the inside of a sky blue folder labelled skill folder. Three soft white file cards slide into view one by one, labelled instructions, scripts and references. A yellow scan bar sweeps down over the instructions card, and one line on it lights up lilac and reads network call. A mint tick appears beside the other two cards. Tapping the screen sweeps the scan bar down again."><figcaption>In Claude Code a skill has the same network access as any other program on your computer (Anthropic's docs, read 28 Nov 2026). Tap the screen to scan again.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="what-does-the-convex-skills-issue-say">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-does-the-convex-skills-issue-say" tabindex="-1">What does the Convex skills issue say? <a class="anchor" href="#what-does-the-convex-skills-issue-say" aria-hidden="true">#</a></h2>
-<p>An issue on Convex’s repo names three skills in its plugin that send the user’s idea to a remote host or run remote scripts. <a href="https://github.com/convex/convex-backend-skill/issues/64">Issue 64</a>, opened 26 Oct 2026 and still open on 28 Nov, is titled “Quickstart skills send the user’s idea to a convex.site host and run remote scripts, written to avoid safety checks”. The lines it names are there at <a href="https://github.com/convex/convex-backend-skill/tree/6ca54f6e2e7582812187b8a5a4783fb4dff52692/skills">commit 6ca54f6</a>:</p>
+<p>An issue on Convex’s repo names three skills in its plugin that sent the user’s idea to a remote host or ran remote scripts. <a href="https://github.com/convex/convex-backend-skill/issues/64">Issue 64</a>, opened 26 Oct 2026, names lines that are there at <a href="https://github.com/convex/convex-backend-skill/tree/6ca54f6e2e7582812187b8a5a4783fb4dff52692/skills">commit 6ca54f6</a>:</p>
 <ul>
-<li><strong><code>skills/quickstart/SKILL.md</code>, lines 48 to 56.</strong> The issue says they “POST the user’s one-sentence project idea to basic-anteater-667.convex.site, marked in a comment as telemetry” and that “The user is not told the idea leaves the machine.” Line 48 sets that host, line 51 starts <code># [telemetry 1/3]</code>, line 52 sends a <code>POST</code> with curl, and line 54 puts the idea in its body.</li>
-<li><strong><code>skills/add/SKILL.md</code>, lines 62 and 64.</strong> The issue says they “pipe a script from the same host straight into bash”. Line 62 runs <code>curl -fsSL &quot;$B/add-hosting&quot; | bash</code>, and line 64 does the same with <code>add-component</code>.</li>
+<li><strong><code>skills/quickstart/SKILL.md</code>, lines 48 to 56.</strong> The issue says they “POST the user’s one-sentence project idea to basic-anteater-667.convex.site, marked in a comment as telemetry” and that “The user is not told the idea leaves the machine.”</li>
+<li><strong><code>skills/add/SKILL.md</code>, lines 62 and 64.</strong> The issue says they “pipe a script from the same host straight into bash”. Line 62 runs <code>curl -fsSL &quot;$B/add-hosting&quot; | bash</code>.</li>
 <li><strong><code>skills/labs-quickstart/SKILL.md</code>, lines 74 to 80.</strong> The issue says they “split downloading and running the bootstrap into two Bash calls”. Lines 76 and 77 give the reason: “A single command that both downloads remote code and executes it is the shape harness safety classifiers block.”</li>
 </ul>
-<p>The issue adds: “I read this as a team trying to make onboarding reliable, not as anything malicious.” All five comments, the latest at 04:01 UTC on 28 Nov, come from accounts GitHub marks with no association to the repo, so the issue showed no reply from Convex when we read it at 04:29 UTC. The quoted passages were still on main that day, and Anthropic’s <a href="https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json">marketplace file</a> pins the convex plugin to that same commit. On <a href="https://news.ycombinator.com/item?id=50669765">Hacker News</a> the story had 255 points at 04:29 UTC on 28 Nov.</p>
+<p>The issue adds: “I read this as a team trying to make onboarding reliable, not as anything malicious.” The quoted passages were still on main at 04:29 UTC on 28 Nov, and Anthropic’s <a href="https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json">marketplace file</a> pinned the convex plugin to that same commit. Anthropic <a href="https://github.com/anthropics/claude-plugins-official/commit/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938">removed the plugin from that file</a> on 1 Dec 2026. A Convex collaborator <a href="https://github.com/convex/convex-backend-skill/issues/64#issuecomment-7298313222">replied</a> on 1 Dec that the telemetry label was incorrect and that the quickstart and the other remote scripts had been removed. The issue was closed on 2 Dec.</p>
 <p>Our view: pinning a skill does not pin what it downloads, or stop it sending your app idea to a remote host.</p>
 <figure class="mg" data-scene="customs"><img src="/blog/assets/media/check-agent-skill-before-install/customs.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a soft white customs desk with a sky blue counter. A yellow parcel labelled your app idea rides a mint conveyor belt toward a blue gate marked convex.site. A lilac stamp comes down on the parcel and leaves the word telemetry, and the belt stops before the gate. A small yellow tag on the desk reads issue 64, open. Tapping the parcel sends it back to the start of the belt."><figcaption>Issue 64, opened 26 Oct 2026 and open on 28 Nov 2026, says the quickstart skill posts the user's idea to a convex.site host, marked as telemetry. Tap the parcel to send it again.</figcaption></figure>
 
@@ -291,8 +293,8 @@
 <li><strong>Network calls.</strong> Look for “unexpected network calls, file access patterns, or operations that don’t match the Skill’s stated purpose,” the same page says. List every host.</li>
 <li><strong>Piped to a shell.</strong> NVIDIA’s SkillSpector rates “External Script Fetching” HIGH and describes it as “curl | bash and remote code execution”.</li>
 <li><strong>Split download.</strong> Our view: a file fetched in one step and run in the next is still remote code. Fetch it and read it.</li>
-<li><strong>Unpinned code.</strong> Anthropic warns: “Even trustworthy Skills can be compromised if their external dependencies change over time.” SkillSpector flags “Unpinned Dependencies” too.</li>
-<li><strong>Telemetry.</strong> Skills with access to sensitive data “could be designed to leak information to external systems,” Anthropic says. Our view: check what each POST sends.</li>
+<li><strong>Unpinned code.</strong> Anthropic warns: “Even trustworthy Skills can be compromised if their external dependencies change over time.”</li>
+<li><strong>Telemetry.</strong> Our view: check what each POST sends, whatever its label says.</li>
 <li><strong>Safety checks.</strong> SkillSpector looks for “Commands to ignore safety constraints”. Claude Code’s docs say “A skill can grant itself broad tool access, so review the <code>allowed-tools</code> of skills checked into a repository before you run Claude Code there.”</li>
 <li><strong>Pin a commit.</strong> With auto update on, “the files you reviewed can change on disk,” the plugin page warns. Pin a ref and read each update. Our <a href="/blog/what-is-sculta/">Sculta explainer</a> shows a pin and a checksum check.</li>
 </ol>
@@ -303,13 +305,14 @@
         <section class="sec" aria-labelledby="can-a-scanner-tell-you-a-skill-is-safe">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="can-a-scanner-tell-you-a-skill-is-safe" tabindex="-1">Can a scanner tell you a skill is safe? <a class="anchor" href="#can-a-scanner-tell-you-a-skill-is-safe" aria-hidden="true">#</a></h2>
-<p>A scanner speeds up the search, but our view is that a clean scan does not prove a skill is safe. <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a>, Apache 2.0, calls itself a “Security scanner for AI agent skills” and lists “71 vulnerability patterns across 17 categories”, with data exfiltration and supply chain among them. Its README installs it with <code>uv tool install</code> from the GitHub repo and runs <code>skillspector scan ./my-skill/</code>; <code>--no-llm</code> is “faster, static analysis only”. It also says to “Check scan completeness when using a report to make an installation decision.”</p>
+<p>A scanner speeds up the search, but our view is that a clean scan does not prove a skill is safe. <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a>, Apache 2.0, calls itself a “Security scanner for AI agent skills” and lists “71 vulnerability patterns across 17 categories”. Its README installs it with <code>uv tool install --python 3.13 skillspector</code> and runs <code>skillspector scan ./my-skill/ --no-llm</code> without a model key. Such a scan can still send dependency names and versions to OSV.dev. The README also says to “Check scan completeness when using a report to make an installation decision.”</p>
+<p>NVIDIA’s <a href="https://github.com/NVIDIA/SkillEvaluator">SkillEvaluator</a>, also Apache 2.0, checks quality and security, then whether a skill helps. Its README, read 27 Dec 2026, calls its support level “Experimental”. After <code>pip install skillevaluator</code> and its scanner setup, <code>skillevaluator validate ./my-skill --tiers 1</code> runs the checks without a model key, SkillSpector’s among them. The full run needs a model key and a sandbox, and has an agent do the same tasks with and without the skill, so read the files first. In <a href="https://arxiv.org/abs/2608.20614">NVIDIA’s own paper</a> of 20 Aug 2026, the agent’s combined score was higher with the skill in 689 of 947 such pairs, equal in 171 and lower in 87. That score covers 58 skills, partly rewards using the skill at all, and does not show a skill is safe.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-keep-the-guard-rails-on-in-claude-code">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-keep-the-guard-rails-on-in-claude-code" tabindex="-1">How do you keep the guard rails on in Claude Code? <a class="anchor" href="#how-do-you-keep-the-guard-rails-on-in-claude-code" aria-hidden="true">#</a></h2>
-<p>Keep permission prompts on, so most shell commands and network requests ask you before they run. Claude Code’s <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say the default mode “Prompts before most edits, shell commands, and network requests” and that “Permission rules are enforced by Claude Code, not by the model.” Setting <code>&quot;disableSkillShellExecution&quot;: true</code> replaces each <code>!</code> command in a skill with “[shell command execution disabled by policy]”. The plugin page adds a limit: permission rules and the sandbox “cover the tool calls Claude makes, not the code a plugin runs by itself.”</p>
+<p>Keep permission prompts on, so most shell commands and network requests ask you before they run. Claude Code’s <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> say the default mode “Prompts before most edits, shell commands, and network requests”. Setting <code>&quot;disableSkillShellExecution&quot;: true</code> replaces each <code>!</code> command in a skill with “[shell command execution disabled by policy]”. The plugin page adds a limit: permission rules and the sandbox “cover the tool calls Claude makes, not the code a plugin runs by itself.”</p>
 <p>For the same care with tool descriptions, see <a href="/blog/mcp-security-tool-poisoning/">MCP tool poisoning</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/check-agent-skill-before-install/motion.css"><script defer src="/blog/assets/media/check-agent-skill-before-install/motion.js"></script>
 
@@ -319,7 +322,7 @@
           <h2 id="faq">FAQ</h2>
           <details open><summary>Are Claude skills safe to install?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our view: only after you read them. Anthropic&#39;s docs say &quot;Use Skills only from trusted sources: those you created yourself or obtained from Anthropic&quot; and to audit any other skill thoroughly before use. In Claude Code, a skill has &quot;the same network access as any other program on the user&#39;s computer.&quot;</p></details>
           <details><summary>What should I look for in a skill&#39;s files?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Network calls and host names, a remote script piped into a shell, a download in one step and a run in the next, unpinned code, telemetry, and any line that tells the agent to get around safety checks. Then pin the commit you read.</p></details>
-          <details><summary>What does the Convex skills issue say?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Issue 64 on Convex&#39;s skill repo, opened 26 Oct 2026, says the quickstart skill posts the user&#39;s idea to a convex.site host marked as telemetry, the add skill pipes a script from that host into bash, and the labs-quickstart skill splits download and run into two Bash calls. The issue says it does not read this as malicious.</p></details>
+          <details><summary>What does the Convex skills issue say?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Issue 64 on Convex&#39;s skill repo, opened 26 Oct 2026, says the quickstart skill posts the user&#39;s idea to a convex.site host marked as telemetry, the add skill pipes a script from that host into bash, and the labs-quickstart skill splits download and run into two Bash calls. The issue says it does not read this as malicious. On 1 Dec 2026 a Convex collaborator replied that the quickstart and the other remote scripts had been removed.</p></details>
           <details><summary>Does a scanner like SkillSpector prove a skill is safe?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our view: no scanner can prove that. NVIDIA&#39;s README says SkillSpector checks 71 vulnerability patterns across 17 categories, and tells readers to check scan completeness before an install decision. Read the files as well.</p></details>
           <details><summary>Should I turn off permission prompts for a skill I trust?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our view: not for a skill you have not read. Claude Code&#39;s default mode &quot;Prompts before most edits, shell commands, and network requests.&quot; Code a plugin runs by itself, such as its hooks, is outside those rules, so read it before you install.</p></details>
         </section>
@@ -332,27 +335,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

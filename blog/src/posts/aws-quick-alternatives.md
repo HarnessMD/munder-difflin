@@ -62,7 +62,7 @@ Google's [AI page](https://workspace.google.com/solutions/ai/) promises "Gemini 
 
 ### 4. ChatGPT Business
 
-OpenAI's [pricing page](https://chatgpt.com/pricing/) names the plan ChatGPT Business. OpenAI's [pricing docs](https://learn.chatgpt.com/docs/pricing) say Business gives "Access ChatGPT and Codex across desktop and mobile apps". Price: $20 per user a month for two or more users billed annually, or $25 per user per month billed monthly (30 Nov 2026).
+OpenAI's [pricing page](https://chatgpt.com/pricing/) names the plan ChatGPT Business. OpenAI's [pricing docs](https://learn.chatgpt.com/docs/pricing) say Business gives "Access ChatGPT and Codex across desktop and mobile apps". Price: $20 per user a month billed annually, or $25 per user per month billed monthly (30 Nov 2026).
 
 ### 5. Notion AI
 

@@ -4,9 +4,97 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-28T00:00:00.000Z</updated>
+  <updated>2026-12-29T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</title>
+    <link href="https://munderdiffl.in/blog/agentic-ai-interview-questions/" />
+    <id>https://munderdiffl.in/blog/agentic-ai-interview-questions/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</summary>
+  </entry>
+  <entry>
+    <title>Agentic Payments: What an AI Agent Can Buy, and What You Approve</title>
+    <link href="https://munderdiffl.in/blog/agentic-payments/" />
+    <id>https://munderdiffl.in/blog/agentic-payments/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</summary>
+  </entry>
+  <entry>
+    <title>AI Employee or AI Assistant? A Five Question Test and a Role Card</title>
+    <link href="https://munderdiffl.in/blog/ai-employee-or-ai-assistant/" />
+    <id>https://munderdiffl.in/blog/ai-employee-or-ai-assistant/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</summary>
+  </entry>
+  <entry>
+    <title>Best Claude Skills by Job, and a 15 Minute Test for Each</title>
+    <link href="https://munderdiffl.in/blog/best-claude-skills/" />
+    <id>https://munderdiffl.in/blog/best-claude-skills/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</summary>
+  </entry>
+  <entry>
+    <title>Best Local LLM for Your Computer, by Memory: 8 GB to 64 GB and Up</title>
+    <link href="https://munderdiffl.in/blog/best-local-llm-by-memory/" />
+    <id>https://munderdiffl.in/blog/best-local-llm-by-memory/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Best local LLM for 8, 16, 24, 32, 48 and 64 GB of memory: which open weights models fit, which to try first for which job, and the licence of each.</summary>
+  </entry>
+  <entry>
+    <title>The Founder OS: One Personal Agent Outside, an Office of Agents Inside</title>
+    <link href="https://munderdiffl.in/blog/founder-os/" />
+    <id>https://munderdiffl.in/blog/founder-os/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.</summary>
+  </entry>
+  <entry>
+    <title>Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</title>
+    <link href="https://munderdiffl.in/blog/is-claude-opus-5-6-free/" />
+    <id>https://munderdiffl.in/blog/is-claude-opus-5-6-free/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</summary>
+  </entry>
+  <entry>
+    <title>Is NVIDIA PersonaPlex Free for Business Calls? Licence, Hardware, Limits</title>
+    <link href="https://munderdiffl.in/blog/is-nvidia-personaplex-free/" />
+    <id>https://munderdiffl.in/blog/is-nvidia-personaplex-free/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Is NVIDIA PersonaPlex free for business calls? What the licence allows, the graphics cards NVIDIA names, what it can&#39;t do, and a first test with staff.</summary>
+  </entry>
+  <entry>
+    <title>One AI Agent or Many? Build It in Muse or Hand It to the Office</title>
+    <link href="https://munderdiffl.in/blog/muse-or-office-of-agents/" />
+    <id>https://munderdiffl.in/blog/muse-or-office-of-agents/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>One AI agent or many? Five questions tell you when Meta Muse should do a job itself and when a team of agents should, with a handoff brief to copy.</summary>
+  </entry>
+  <entry>
+    <title>What Is Umber Finch? The Claude Desktop File, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-umber-finch/" />
+    <id>https://munderdiffl.in/blog/what-is-umber-finch/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Umber Finch was a hidden fraud check in Claude Desktop, tested December 15 to 27, 2026. What it collected, what the file means and how to remove it.</summary>
+  </entry>
+  <entry>
+    <title>WhatsApp AI Agent Rules: What Your Business May Run Now</title>
+    <link href="https://munderdiffl.in/blog/whatsapp-ai-agent-rules/" />
+    <id>https://munderdiffl.in/blog/whatsapp-ai-agent-rules/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
+    <summary>WhatsApp AI agent rules for small businesses: which bots Meta allows today, where general assistants are barred, a checklist and bot instructions to copy.</summary>
+  </entry>
   <entry>
     <title>Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</title>
     <link href="https://munderdiffl.in/blog/claude-for-legal/" />
@@ -124,7 +212,7 @@
     <link href="https://munderdiffl.in/blog/codex-reset/" />
     <id>https://munderdiffl.in/blog/codex-reset/</id>
     <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
     <summary>Codex reset rules, checked 27 Dec 2026: which limit comes back when on Go, Plus, Pro and Business, where to see the time, and when to spend a banked reset.</summary>
   </entry>
   <entry>
@@ -236,8 +324,8 @@
     <link href="https://munderdiffl.in/blog/grok-4-8/" />
     <id>https://munderdiffl.in/blog/grok-4-8/</id>
     <published>2026-12-26T00:00:00.000Z</published>
-    <updated>2026-12-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 26 Dec 2026.</summary>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 28 Dec 2026.</summary>
   </entry>
   <entry>
     <title>Is Claude&#39;s Dangerously Skip Permissions Flag Safe? What It Turns Off and What Stays On</title>
@@ -252,8 +340,8 @@
     <link href="https://munderdiffl.in/blog/kimi-k3-2-flash/" />
     <id>https://munderdiffl.in/blog/kimi-k3-2-flash/</id>
     <published>2026-12-25T00:00:00.000Z</published>
-    <updated>2026-12-26T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi&#39;s own API isn&#39;t open yet, but OpenRouter lists it. A sample month beside its rivals.</summary>
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi&#39;s own API is open now, and OpenRouter lists it too. A sample month beside its rivals.</summary>
   </entry>
   <entry>
     <title>Real Estate Agent Business Plan for 2027: Template and AI Prompt</title>
@@ -292,7 +380,7 @@
     <link href="https://munderdiffl.in/blog/chatgpt-sound-generation/" />
     <id>https://munderdiffl.in/blog/chatgpt-sound-generation/</id>
     <published>2026-12-24T00:00:00.000Z</published>
-    <updated>2026-12-24T00:00:00.000Z</updated><category term="Guides" />
+    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
     <summary>ChatGPT sound generation makes effects, ambience, instrumental music and speech. Which plans have it, what it can&#39;t do, and whether a business may use it.</summary>
   </entry>
   <entry>
@@ -398,93 +486,5 @@
     <published>2026-12-22T00:00:00.000Z</published>
     <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Opus 5.6 and Sonnet 5.6 are in Munder Difflin&#39;s model pickers with no app update. Where to pick them, per agent or as the default. Checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Migrate to Claude Opus 5.6: the 400 errors to fix first</title>
-    <link href="https://munderdiffl.in/blog/claude-opus-5-6-migration-guide/" />
-    <id>https://munderdiffl.in/blog/claude-opus-5-6-migration-guide/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Moving API code to Claude Opus 5.6 from Opus 5.5 or Sonnet 5.5: the 400 errors, data retention, effort and before and after requests. Checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs</title>
-    <link href="https://munderdiffl.in/blog/claude-opus-5-6-pricing/" />
-    <id>https://munderdiffl.in/blog/claude-opus-5-6-pricing/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Opus 5.6 pricing on 22 Dec 2026: $4 input and $20 output per million tokens. Sonnet 5.6, batch, cache, fast mode, US only inference and worked costs.</summary>
-  </entry>
-  <entry>
-    <title>Claude Opus 5.6 safeguards: what gets redirected, and to which model</title>
-    <link href="https://munderdiffl.in/blog/claude-opus-5-6-safeguards/" />
-    <id>https://munderdiffl.in/blog/claude-opus-5-6-safeguards/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Opus 5.6 safeguards in Anthropic&#39;s own words: which requests get redirected to an older model, why the release was held back, and trigger rates.</summary>
-  </entry>
-  <entry>
-    <title>Claude Opus 5.6 vs Opus 5.5: benchmarks, price and should you upgrade</title>
-    <link href="https://munderdiffl.in/blog/claude-opus-5-6-vs-opus-5-5/" />
-    <id>https://munderdiffl.in/blog/claude-opus-5-6-vs-opus-5-5/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Opus 5.6 vs Opus 5.5: same $4 and $20 price on 22 Dec 2026, higher scores on Anthropic&#39;s figures, and a few behaviour changes to check before you switch.</summary>
-  </entry>
-  <entry>
-    <title>Claude Opus 5.6: what is new, price, model IDs and who should use it</title>
-    <link href="https://munderdiffl.in/blog/claude-opus-5-6/" />
-    <id>https://munderdiffl.in/blog/claude-opus-5-6/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Opus 5.6 came out on 21 Dec 2026 at $4 input and $20 output per million tokens. What changed, the model IDs and who should start with it.</summary>
-  </entry>
-  <entry>
-    <title>Claude Sonnet 5.6 free: what the Free plan gets and what needs a paid plan</title>
-    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6-free-plan/" />
-    <id>https://munderdiffl.in/blog/claude-sonnet-5-6-free-plan/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Sonnet 5.6 is the default model on the claude.ai Free plan. What free users get, what needs a paid plan, and the 2x holiday limits. Checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Sonnet 5.6 vs Opus 5.6: which Claude model to pick, by job, price and speed</title>
-    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6-vs-opus-5-6/" />
-    <id>https://munderdiffl.in/blog/claude-sonnet-5-6-vs-opus-5-6/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Sonnet 5.6 vs Opus 5.6: Opus for long running agents and the hardest work, Sonnet at half the price per token. Checked 22 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Claude Sonnet 5.6: what is new, price and where you get it</title>
-    <link href="https://munderdiffl.in/blog/claude-sonnet-5-6/" />
-    <id>https://munderdiffl.in/blog/claude-sonnet-5-6/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Claude Sonnet 5.6 came out on 21 Dec 2026 at $2 input and $10 output per million tokens, and it is the Free plan default. What changed and where to get it.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Claude Duet, Grok Bot and Meta Muse Together</title>
-    <link href="https://munderdiffl.in/blog/connect-claude-duet-grok-bot-and-meta-muse/" />
-    <id>https://munderdiffl.in/blog/connect-claude-duet-grok-bot-and-meta-muse/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude Duet, Grok Bot and Meta Muse can share one Munder Difflin office if Muse accepts it. Setup for all three, one permission setting, who sent what.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Claude Duet With Grok Bot</title>
-    <link href="https://munderdiffl.in/blog/connect-claude-duet-with-grok-bot/" />
-    <id>https://munderdiffl.in/blog/connect-claude-duet-with-grok-bot/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude Duet and Grok Bot don&#39;t talk to each other. Add one Munder Difflin office to both, and work one starts the other can find.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Claude Duet with Meta Muse</title>
-    <link href="https://munderdiffl.in/blog/connect-claude-duet-with-meta-muse/" />
-    <id>https://munderdiffl.in/blog/connect-claude-duet-with-meta-muse/</id>
-    <published>2026-12-22T00:00:00.000Z</published>
-    <updated>2026-12-22T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude Duet and Meta Muse don&#39;t connect directly. Add one Munder Difflin office to Claude, ask Muse to add it too, and share work if Muse accepts it.</summary>
   </entry>
 </feed>

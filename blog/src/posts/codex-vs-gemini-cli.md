@@ -3,7 +3,7 @@ title: "Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?"
 seoTitle: "Codex vs Gemini CLI (Oct 2026): Plans, Limits, Who Can Use Each"
 description: "Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick."
 date: 2026-10-19
-updated: 2026-12-24
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -19,7 +19,7 @@ faq:
   - q: "Can I use Gemini 4 Argon in Gemini CLI?"
     a: "No, not by Google's own advice. Argon is retired from the Gemini API: since 15 Dec 2026 calls to it go to Gemini 4 Carbon, and new projects can't call it. The Gemini CLI README, read 24 Dec 2026, says the tool is not tuned for the Gemini 4 series and points you to Antigravity CLI."
   - q: "How much does Codex cost?"
-    a: "OpenAI's Codex pricing page on 19 Oct 2026 lists Free at $0, Go at $8 a month, Plus at $20, Pro from $100 and Business at $20 per user a month billed annually for 2 or more users. Plus is the first plan that lists the CLI and the IDE extension. You can also sign in with an API key and pay API prices."
+    a: "OpenAI's Codex pricing page on 19 Oct 2026 lists Free at $0, Go at $8 a month, Plus at $20, Pro from $100 and Business at $20 per user a month billed annually. Plus is the first plan that lists the CLI and the IDE extension. You can also sign in with an API key and pay API prices."
   - q: "Are Codex and Gemini CLI open source?"
     a: "Yes. Both repos are Apache 2.0 according to the GitHub API on 19 Oct 2026."
 thumb: "/blog/assets/media/codex-vs-gemini-cli/hero.png"
@@ -45,7 +45,7 @@ If you want both agents at once rather than one, [Munder Difflin](https://harnes
 | Who can sign in | ChatGPT Plus and up, or an OpenAI API key | Paid Gemini API key, Vertex AI, Code Assist licences |
 | Free use | Free and Go list the desktop app only (19 Oct 2026) | Ended 18 Jun 2026, per Google's notice |
 | First plan with the CLI | Plus, $20 a month (19 Oct 2026) | Pay as you go with an API key; prices vary |
-| Models on the Plus card | GPT-6.1 Sol and GPT-6 Luna on Plus | Not tuned for the Gemini 4 series, per its README (24 Dec 2026) |
+| Models on the Plus card | GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna (28 Dec 2026) | Not tuned for the Gemini 4 series, per its README (24 Dec 2026) |
 | Other places | IDE extension, desktop app, Codex Web, iOS | IDE integration |
 | Latest stable release | rust-v0.163.0, 15 Oct 2026 | v0.64.0, 13 Oct 2026 |
 
@@ -66,9 +66,9 @@ The CLI is free to install; you pay through a ChatGPT plan or an OpenAI API key.
 OpenAI's Codex pricing page lists these plans on 19 Oct 2026:
 
 - **Free, $0, and Go, $8 a month:** GPT-6 Luna at Standard speed in the desktop app, "subject to rollout".
-- **Plus, $20 a month:** Codex on the web, in the CLI, in the IDE extension and on iOS, with GPT-6.1 Sol and GPT-6 Luna.
-- **Pro, from $100 a month:** plans at $100, $200 or $500, with Ultrafast mode on Pro $500.
-- **Business, $20 per user a month:** billed annually for 2 or more users, or $25 billed monthly.
+- **Plus, $20 a month:** Codex on the web, in the CLI, in the IDE extension and on iOS, with GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna (28 Dec 2026).
+- **Pro, from $100 a month:** plans at $100, $200 or $500, with Ultrafast mode on Pro $500 and, for GPT-6.2 Sol only, on Pro $200 (28 Dec 2026).
+- **Business, $20 per user a month:** billed annually, or $25 billed monthly.
 - **API key:** Codex in the CLI, SDK or IDE extension, paid at API prices, with no cloud features.
 
 See [Codex pricing](/blog/codex-pricing/) for the plan details.

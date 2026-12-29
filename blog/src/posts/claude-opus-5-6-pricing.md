@@ -1,8 +1,9 @@
 ---
 title: "Claude Opus 5.6 pricing: every price for Opus 5.6 and Sonnet 5.6, with worked costs"
-seoTitle: "Claude Opus 5.6 Pricing: API, Batch, Cache and Fast Mode"
-description: "Claude Opus 5.6 pricing on 22 Dec 2026: $4 input and $20 output per million tokens. Sonnet 5.6, batch, cache, fast mode, US only inference and worked costs."
+seoTitle: "Claude Opus 5.6 Price: $4 In, $20 Out, Pro $20 a Month"
+description: "Claude Opus 5.6 costs $4 per million tokens in and $20 out on the API, or comes with Claude Pro at $20 a month. Batch, cache and fast mode prices too."
 date: 2026-12-22
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -12,6 +13,8 @@ tags: ["Concepts", "Claude Code", "AI Agents"]
 faq:
   - q: "How much does Claude Opus 5.6 cost?"
     a: "Anthropic's pricing page, read 22 Dec 2026, lists $4 per million input tokens and $20 per million output tokens, the same as Opus 5.5."
+  - q: "What is the Claude Opus 5.6 subscription price?"
+    a: "The cheapest personal plan with Opus 5.6 is Claude Pro: $20 a month, or $200 up front for a year. US prices before tax, from Anthropic's plans page, read 27 Dec 2026. The Free plan has no Opus."
   - q: "How much does Claude Sonnet 5.6 cost?"
     a: "$2 per million input tokens and $10 per million output tokens on 22 Dec 2026. Through the Batch API it is $1 and $5, and cache reads cost $0.10 per million tokens."
   - q: "Is there a fast mode for Opus 5.6, and what does it cost?"
@@ -32,6 +35,7 @@ Read from Anthropic's pages on 22 Dec 2026:
 | --- | --- | --- |
 | Opus 5.6, input and output, 22 Dec 2026 | $4 and $20 per 1M tokens | Pricing page |
 | Sonnet 5.6, input and output, 22 Dec 2026 | $2 and $10 per 1M tokens | Pricing page |
+| Opus 5.6 by subscription, 27 Dec 2026 | From Pro, $20 a month in the US; [not on Free](/blog/is-claude-opus-5-6-free/) | Plans page |
 | Batch API | 50% off input and output | Pricing page |
 | Opus 5.6 fast mode, Google Cloud (Anthropic managed), 22 Dec 2026 | $8 and $40 per 1M tokens | Pricing page |
 | 1M token context | Standard pricing | Pricing page |
@@ -51,7 +55,7 @@ Opus 5.6 costs $4 per million input tokens and $20 per million output tokens as 
 | Cache read | $0.20 | $0.10 |
 | Batch input | $2 | $1 |
 | Batch output | $10 | $5 |
-| Fast mode input and output, Google Cloud (Anthropic managed) only | $8 and $40 | not listed |
+| Fast mode input and output, Google Cloud (Anthropic managed) | $8 and $40 | not listed |
 
 The launch post of 21 Dec 2026 says Opus 5.6 "is available at the same price" as Opus 5.5, and that Sonnet 5.6 "is priced the same per token" as Sonnet 5.5. For scale, the pricing page lists Fable 5.2 at $8 input and $40 output on 22 Dec 2026. The [Claude Fable 5.2 page](/blog/claude-fable-5-2/) covers that model.
 
@@ -94,7 +98,7 @@ Cache multipliers also stack with the batch discount and data residency pricing,
 
 ## What does fast mode cost?
 
-Fast mode on Opus 5.6 costs $8 per million input tokens and $40 per million output tokens, on Claude Models on Google Cloud (Anthropic managed) only as of 22 Dec 2026, double the standard rate, for "up to 2.5x higher output tokens per second". The pricing page says these Opus 5.6 prices apply on Claude Models on Google Cloud (Anthropic managed), that fast mode does not work with the Batch API, and that caching and data residency multipliers apply on top. The page lists no fast mode price for Sonnet 5.6.
+Fast mode on Opus 5.6 costs $8 per million input tokens and $40 per million output tokens, on Claude Models on Google Cloud (Anthropic managed) as of 28 Dec 2026, double the standard rate, for "up to 2.5x higher output tokens per second". On the version Google manages, Google sets the price. The pricing page also says that fast mode does not work with the Batch API, and that caching and data residency multipliers apply on top. The page lists no fast mode price for Sonnet 5.6.
 
 The 200,000 in, 20,000 out job in fast mode on Google Cloud (Anthropic managed), at 22 Dec 2026 prices: 200,000 × $8 ÷ 1,000,000 = $1.60, plus 20,000 × $40 ÷ 1,000,000 = $0.80, total $2.40.
 
@@ -117,6 +121,7 @@ Tokens and behaviour can both change. The pricing page, read 22 Dec 2026, says m
 ## Sources
 
 * [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), Anthropic, read 22 Dec 2026
+* [Plans and pricing](https://claude.com/pricing), Anthropic, read 27 Dec 2026
 * [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), Anthropic, 21 Dec 2026
 * [Claude Opus 5.6 model page](https://platform.claude.com/docs/en/models/opus-5-6/overview), read 22 Dec 2026
 

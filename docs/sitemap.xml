@@ -10,7 +10,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://munderdiffl.in/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -23,6 +23,72 @@
   <url><loc>https://munderdiffl.in/blog/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://munderdiffl.in/blog/topics/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://munderdiffl.in/blog/about/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url>
+    <loc>https://munderdiffl.in/blog/agentic-ai-interview-questions/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/agentic-payments/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/ai-employee-or-ai-assistant/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/best-claude-skills/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/best-local-llm-by-memory/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/founder-os/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/is-claude-opus-5-6-free/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/is-nvidia-personaplex-free/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/muse-or-office-of-agents/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/what-is-umber-finch/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/whatsapp-ai-agent-rules/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-for-legal/</loc>
     <lastmod>2026-12-28</lastmod>
@@ -109,7 +175,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/codex-reset/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -193,7 +259,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/grok-4-8/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -205,7 +271,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/kimi-k3-2-flash/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -235,7 +301,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/chatgpt-sound-generation/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -325,7 +391,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-opus-5-6-pricing/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -409,7 +475,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-can-gpt-ada-do/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -583,7 +649,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/agent-tools-today/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -655,13 +721,13 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/chatgpt-usage-limits/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/chatgpt-work/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -721,7 +787,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-sculta/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1333,7 +1399,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/check-agent-skill-before-install/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1759,7 +1825,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/openhands-alternatives/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1921,7 +1987,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/gemini-decisions-api-vs-openai-decisions-api/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1987,7 +2053,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-sheets-whiteboards-data/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2065,13 +2131,13 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/windsurf-alternatives/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/agent-tools-today-2026-11-05/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2089,7 +2155,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/antigravity-alternatives/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2101,7 +2167,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/roo-code-alternatives/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2155,7 +2221,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-instinct-ai/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2197,7 +2263,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/chatgpt-dots-vs-claude-cowork/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2245,7 +2311,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/codex-alternatives/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2347,13 +2413,13 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/cline-alternatives/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/cursor-vs-cline/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2371,7 +2437,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/codex-vs-gemini-cli/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2383,7 +2449,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/kilo-code-vs-cline/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2413,7 +2479,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-roo-code/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2587,7 +2653,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/cursor-alternatives/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2647,7 +2713,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-cowork-vs-claude-code/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2659,7 +2725,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/openai-text-watermarking/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2707,7 +2773,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/openclaw-alternatives/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2725,7 +2791,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-claude-cowork/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2743,7 +2809,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/what-is-codex/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2755,7 +2821,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/open-source-ai-agents/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2863,7 +2929,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/codex-max-plan-tips/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2875,7 +2941,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/grok-bot-alternatives/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2923,7 +2989,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/why-does-claude-code-keep-asking-for-permission/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3271,13 +3337,13 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/best-ai-coding-agents/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/cline-vs-munder-difflin/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3355,7 +3421,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-code-automation-while-you-sleep/</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3625,7 +3691,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/human-in-the-loop-ai-agents/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3733,7 +3799,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/claude-code-multi-agent-setup-tutorial/</loc>
-    <lastmod>2026-05-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

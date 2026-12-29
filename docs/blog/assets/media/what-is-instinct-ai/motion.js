@@ -71,7 +71,7 @@
     },
   };
 
-  /* ---- 2. a private beta guest list on a clipboard ---- */
+  /* ---- 2. an invite list on a clipboard ---- */
   SC.guestlist = {
     dur: 7, still: 6,
     build(svg, api) {
@@ -82,7 +82,7 @@
       el("rect", { x: 154, y: 112, width: 272, height: 418, rx: 12, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, paper);
       const p1 = el("g", {}, paper), p2 = el("g", {}, paper);
       const title = el("g", {}, p1);
-      txt(title, C, 180, "Private beta", { "text-anchor": "middle", "font-size": 34, "font-weight": 700 });
+      txt(title, C, 180, "Invite list", { "text-anchor": "middle", "font-size": 34, "font-weight": 700 });
       el("path", { d: `M${C - 96} 200 H${C + 96}`, stroke: YEL, "stroke-width": 8, "stroke-linecap": "round" }, title);
       const rows = [["Invited", true], ["Invited", true], ["Waiting", false]].map(([s, ok], i) => {
         const y = 270 + i * 80, g = el("g", {}, p1);
@@ -92,8 +92,8 @@
         el("path", { d: `M186 ${y + 36} H394`, stroke: SOFT, "stroke-width": 3, "stroke-linecap": "round" }, g);
         return { g, box, tk, ok };
       });
-      txt(p2, C, 300, "Price not", { "text-anchor": "middle", "font-size": 40, "font-weight": 700 });
-      txt(p2, C, 352, "published", { "text-anchor": "middle", "font-size": 40, "font-weight": 700 });
+      txt(p2, C, 300, "Free", { "text-anchor": "middle", "font-size": 40, "font-weight": 700 });
+      txt(p2, C, 352, "for now", { "text-anchor": "middle", "font-size": 40, "font-weight": 700 });
       el("path", { d: `M${C - 90} 380 H${C + 90}`, stroke: LIL, "stroke-width": 8, "stroke-linecap": "round" }, p2);
       el("rect", { x: 230, y: 40, width: 120, height: 50, rx: 14, fill: LIL, stroke: INK, "stroke-width": 3 }, board);
       el("rect", { x: 266, y: 54, width: 48, height: 14, rx: 7, fill: "#fff", stroke: INK, "stroke-width": 2 }, board);
@@ -101,10 +101,10 @@
       const note = el("g", {}, root);
       el("rect", { x: 0, y: 0, width: 190, height: 110, rx: 10, fill: SKY, stroke: INK, "stroke-width": 3 }, note);
       el("rect", { x: 65, y: -12, width: 60, height: 22, rx: 4, fill: SOFT, stroke: INK, "stroke-width": 2 }, note);
-      txt(note, 95, 66, "18 or older", { "text-anchor": "middle", "font-size": 28, "font-weight": 700 });
+      txt(note, 95, 66, "Rated 18+", { "text-anchor": "middle", "font-size": 28, "font-weight": 700 });
       const st = { on: false, at: -99 };
       let touched = false;
-      button(board, "Private beta guest list", () => { touched = true; st.on = !st.on; st.at = api.now(); api.poke(); });
+      button(board, "Invite list", () => { touched = true; st.on = !st.on; st.at = api.now(); api.poke(); });
       return (t, now) => {
         const T = touched ? 6 : t;
         root.setAttribute("opacity", 1 - seg(T, 6.6, 7));
@@ -135,7 +135,7 @@
       el("rect", { x: 70, y: 20, width: 660, height: 476, rx: 28, fill: SOFT, stroke: INK, "stroke-width": 3 }, root);
       const TOP = 170, BOT = 320, LY = [108, 376];
       const ch = [
-        { c: 230, name: "Your messages and use", lamp: "Used to train models", up: true, col: YEL },
+        { c: 230, name: "Your messages and use", lamp: "May be used to train", up: true, col: YEL },
         { c: 570, name: "Google Workspace data", lamp: "Not used to train", up: false, col: MINT },
       ];
       let sel = -1, selAt = -99, touched = false;
@@ -157,7 +157,7 @@
       });
       const card = el("g", {}, svg);
       el("rect", { x: 110, y: 508, width: 580, height: 84, rx: 22, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, card);
-      txt(card, 400, 542, "Privacy policy, read 30 Oct 2026", { "text-anchor": "middle", "font-size": 20, "font-weight": 500, fill: MUTE });
+      txt(card, 400, 542, "Privacy policy, read 27 Dec 2026", { "text-anchor": "middle", "font-size": 20, "font-weight": 500, fill: MUTE });
       const line = txt(card, 400, 574, "", { "text-anchor": "middle", "font-size": 24, "font-weight": 700 });
       return (t, now) => {
         const T = touched ? 6 : t;
@@ -183,12 +183,12 @@
     build(svg, api) {
       const root = el("g", {}, svg);
       const BOX = [
-        ["Poke", ["Text"], "No price in list", SKY, YEL],
+        ["Poke", ["Text"], "Free, Pro $19 a month", SKY, YEL],
         ["Munder Difflin", ["Desktop", "and Slack"], "Free, open source", YEL, BLUE],
-        ["Folk", ["iMessage"], "Free, Pro $8.33 a month", LIL, YEL],
-        ["Martin", ["SMS and", "phone"], "From $21 a month", MINT, LIL],
+        ["Folk", ["iMessage"], "Free, Folk+ $14.99 a month", LIL, YEL],
+        ["Martin", ["SMS and", "phone"], "$35 a month, $21 billed yearly", MINT, LIL],
         ["Comma", ["Signal and", "Telegram"], "Free to start, open source", BLUE, YEL],
-        ["Maverick", ["iMessage"], "Free beta, Pro €27 a month", SKY, LIL],
+        ["Maverick", ["Browser"], "Beta, Pro $48.50 a month", SKY, LIL],
       ];
       const G = 352;
       el("path", { d: `M30 ${G} H770`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, root);
@@ -243,8 +243,8 @@
       txt(svg, 64, 222, "What is", { "font-size": 76, "font-weight": 700 });
       txt(svg, 64, 306, "Instinct AI?", { "font-size": 76, "font-weight": 700 });
       el("path", { d: "M66 334 H420", stroke: LIL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 392, "Private beta, plus 6 alternatives", { "font-size": 27, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 446, "Checked 30 Oct 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 392, "Its own app, plus 6 alternatives", { "font-size": 27, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 446, "Checked 27 Dec 2026", { "font-family": MONO, "font-size": 18, "font-weight": 500, fill: MUTE });
       const bub = (x, y, w, col, right) => {
         const h = 70, r = 26, g = el("g", {}, svg);
         const d = right

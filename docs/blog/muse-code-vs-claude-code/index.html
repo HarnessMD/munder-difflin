@@ -189,7 +189,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Updated <time datetime="2026-12-27">27 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>4 min read</span>
+      <span>5 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a>
@@ -339,11 +339,8 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="where-do-they-run" tabindex="-1">Where do they run? <a class="anchor" href="#where-do-they-run" aria-hidden="true">#</a></h2>
 <p>Claude Code runs on more surfaces, by each vendor’s own list. Claude Code’s overview names the terminal, IDE extensions for VS Code and JetBrains, a desktop app and the web at <a href="http://claude.ai/code">claude.ai/code</a>. Meta’s page offers “Muse Code in your CLI” and says “Available for MacOS and Windows.”</p>
-<p>The terminal installs are near twins, down to the pipe into bash:</p>
-<pre class="language-bash"><code class="language-bash"><span class="token comment"># Muse Code, from Meta's Muse Code page</span>
-<span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://dev.meta.ai/install.sh <span class="token operator">|</span> <span class="token function">bash</span>
-
-<span class="token comment"># Claude Code on macOS, Linux and WSL, from Anthropic's overview</span>
+<p>The terminal installs are near twins, down to the pipe into bash. The first line is Muse Code’s, from Meta’s Muse Code page. The second is Claude Code’s on macOS, Linux and WSL, from Anthropic’s overview:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://dev.meta.ai/install.sh <span class="token operator">|</span> <span class="token function">bash</span>
 <span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://claude.ai/install.sh <span class="token operator">|</span> <span class="token function">bash</span></code></pre>
 <figure class="mg" data-scene="telescope"><img src="/blog/assets/media/muse-code-vs-claude-code/telescope.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A brass telescope on a tripod swings slowly across two signs. Pointed at Muse Code it brings MacOS and Windows into focus. Pointed at Claude Code it brings terminal, IDE, desktop app and web into focus, one after another."><figcaption>Where each runs, by Meta's Muse Code page and Anthropic's Claude Code overview, read 14 Oct 2026.</figcaption></figure>
 <p>Claude Code’s overview also lists Windows PowerShell and CMD installs and a desktop app in beta on Ubuntu or Debian. The Muse Code page does not mention Linux.</p>

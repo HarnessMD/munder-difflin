@@ -62,7 +62,7 @@
   "description": "Kilo Code vs Cline, checked 19 Oct 2026: licences, where each runs, how you pay for models, team prices and which one to pick.",
   "image": ["https://munderdiffl.in/blog/assets/media/kilo-code-vs-cline/hero.png"],
   "datePublished": "2026-10-19T00:00:00.000Z",
-  "dateModified": "2026-10-19T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -93,11 +93,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Kilo Code better than Cline?", "acceptedAnswer": { "@type": "Answer", "text": "Neither wins outright. Kilo Code fits people who want 500+ models through one account and $15 team seats. Cline fits people who want the Apache 2.0 licence, a desktop app and an SDK. Both are free for individuals." } },
-    { "@type": "Question", "name": "Are Kilo Code and Cline free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, for individuals. Kilo Code's Free plan says usage is billed separately, and Cline's pricing page says you pay only for AI inference on a usage basis. Bring your own key and you pay your model provider directly. Checked 19 Oct 2026." } },
+    { "@type": "Question", "name": "Is Kilo Code better than Cline?", "acceptedAnswer": { "@type": "Answer", "text": "Neither wins outright. Kilo Code fits people who want 500+ models through one account and $15 team seats. Cline fits people who want the Apache 2.0 licence, a desktop app and an SDK, and who accept maintenance mode (since 16 Dec 2026). Both are free for individuals." } },
+    { "@type": "Question", "name": "Are Kilo Code and Cline free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, for individuals. Kilo Code's Free plan says usage is billed separately (19 Oct 2026). Cline is free with your own key or a local model; its own credits and ClinePass stop on 15 Jan 2027 (27 Dec 2026)." } },
     { "@type": "Question", "name": "Which is open source, Kilo Code or Cline?", "acceptedAnswer": { "@type": "Answer", "text": "Both. Kilo Code is MIT licensed and Cline is Apache 2.0, according to the GitHub API on 19 Oct 2026. Kilo's README says its CLI is a fork of OpenCode." } },
-    { "@type": "Question", "name": "Do Kilo Code and Cline work in JetBrains?", "acceptedAnswer": { "@type": "Answer", "text": "Both list a JetBrains plugin next to the VS Code extension and a CLI. Cline's pricing page lists the JetBrains extension under its Enterprise plan, so check that page before you plan a team rollout." } },
-    { "@type": "Question", "name": "Can Kilo Code or Cline run in the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "Kilo Code runs from the web at app.kilo.ai/cloud. Cline extension v4.1.25 (16 Oct 2026) added Cline Cloud sessions, rolling out gradually, which run a task in a hosted sandbox on a GitHub repo and branch you pick." } }
+    { "@type": "Question", "name": "Do Kilo Code and Cline work in JetBrains?", "acceptedAnswer": { "@type": "Answer", "text": "Both list a JetBrains plugin next to the VS Code extension and a CLI. Cline's docs, read 27 Dec 2026, say its plugin works with any model provider you connect." } },
+    { "@type": "Question", "name": "Can Kilo Code or Cline run in the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "Kilo Code runs from the web at app.kilo.ai/cloud (19 Oct 2026). Cline Cloud tasks are deprecated: Cline's docs, read 27 Dec 2026, say you can't start new ones." } }
     
   ]
 }
@@ -181,6 +181,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-19">19 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>4 min read</span>
     </div>
     <div class="head-chips">
@@ -231,7 +233,8 @@
           </figure>
         </div>
 
-        <p>Kilo Code and Cline are free, open source coding agents that live in your editor and terminal. Pick Kilo Code for 500+ models through one account and $15 team seats (19 Oct 2026). Pick Cline for the Apache 2.0 licence, a desktop app and an SDK, with model use at cost or on your own key. Checked 19 Oct 2026.</p>
+        <p>Kilo Code and Cline are free, open source coding agents that live in your editor and terminal. Pick Kilo Code for 500+ models through one account and $15 team seats (19 Oct 2026). Pick Cline for the Apache 2.0 licence, a desktop app and an SDK, with your own model key. Checked 19 Oct 2026.</p>
+<p>Cline is joining Replit, announced on 16 Dec 2026. New account sign ups are closed and Cline credits and ClinePass end on 15 Jan 2027. The project is in <a href="https://github.com/cline/cline/blob/main/SECURITY.md">maintenance mode</a>, so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per <a href="https://docs.cline.bot/joining-replit">Cline’s docs</a>, read 27 Dec 2026.</p>
 <figure class="mg" data-scene="belts"><img src="/blog/assets/media/kilo-code-vs-cline/belts.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two tool belts, one above the other. The Kilo Code belt fills its pouches with VS Code, JetBrains, CLI and cloud; the Cline belt fills VS Code, JetBrains, CLI, desktop app and SDK."><figcaption>Where each one runs, from each README on 19 Oct 2026.</figcaption></figure>
 <p>If you would rather run several agents at once than one in your editor, <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More picks in our <a href="/blog/topics/comparisons/">Comparisons hub</a>.</p>
 
@@ -239,7 +242,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-are-kilo-code-and-cline" tabindex="-1">What are Kilo Code and Cline? <a class="anchor" href="#what-are-kilo-code-and-cline" aria-hidden="true">#</a></h2>
 <p><strong>Kilo Code</strong> calls itself “an AI coding agent that meets you everywhere you work”: VS Code, JetBrains and the CLI. Its README says you pick from 500+ models and can switch models in the middle of a task. It ships agents named Code, Plan, Ask and Debug, and you can build your own. The Kilo Marketplace adds agents, skills, MCP servers and plugins. The README also says “Kilo CLI is a fork of OpenCode”. MIT licensed, 27,654 stars and VS Code release v7.8.12 (15 Oct) on 19 Oct 2026.</p>
-<p><strong>Cline</strong> calls itself “The open source coding agent in your IDE, terminal, &amp; desktop.” It runs as a CLI that also works headless for CI and scripts, a desktop app for macOS and Windows, a VS Code extension, a JetBrains plugin and an SDK for building your own agents. By default it asks for your approval before it acts. Apache 2.0, 70,527 stars on 19 Oct 2026. Our <a href="/blog/cline-vs-munder-difflin/">Cline vs Munder Difflin</a> page has more on Cline’s own releases.</p>
+<p><strong>Cline</strong> calls itself “The open source coding agent in your IDE, terminal, &amp; desktop.” It runs as a CLI that also works headless for CI and scripts, a desktop app for macOS and Windows, a VS Code extension, a JetBrains plugin and an SDK for building your own agents. By default it asks for your approval before it acts. It is Apache 2.0. See also <a href="/blog/cline-vs-munder-difflin/">Cline vs Munder Difflin</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="kilo-code-vs-cline-at-a-glance-checked-19-oct-2026">
@@ -263,7 +266,7 @@
 <tr>
 <td>Editors</td>
 <td>VS Code, JetBrains</td>
-<td>VS Code; JetBrains on Enterprise</td>
+<td>VS Code, JetBrains (27 Dec 2026)</td>
 </tr>
 <tr>
 <td>Terminal</td>
@@ -273,32 +276,32 @@
 <tr>
 <td>Other places</td>
 <td>Web at <a href="http://app.kilo.ai/cloud">app.kilo.ai/cloud</a></td>
-<td>Desktop app (macOS, Windows), SDK, Cline Cloud sessions (rolling out)</td>
+<td>Desktop app (macOS, Windows), SDK</td>
 </tr>
 <tr>
 <td>Models</td>
 <td>500+ through one account, or your own key</td>
-<td>At cost through Cline, or your own key</td>
+<td>Your own key or a local model (27 Dec 2026)</td>
 </tr>
 <tr>
 <td>Individual price</td>
 <td>Free, usage billed separately (19 Oct 2026)</td>
-<td>Free, pay for inference (19 Oct 2026)</td>
+<td>Free, pay your model provider (27 Dec 2026)</td>
 </tr>
 <tr>
 <td>Team price</td>
 <td>Teams $15 per user per month; Enterprise custom (19 Oct 2026)</td>
-<td>Enterprise, contact sales (19 Oct 2026)</td>
+<td>No new organizations (27 Dec 2026)</td>
 </tr>
 <tr>
-<td>Latest release</td>
+<td>Latest release on 19 Oct 2026</td>
 <td>v7.8.12 (VS Code and CLI), 15 Oct 2026</td>
 <td>Extension v4.1.25, 16 Oct 2026; CLI v3.0.73, 17 Oct 2026</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Licences and releases come from the GitHub API, prices from <a href="https://kilo.ai/pricing">kilo.ai/pricing</a> and <a href="https://cline.bot/pricing">cline.bot/pricing</a>, all read on 19 Oct 2026.</p>
+<p>Licences and releases come from the GitHub API and Kilo’s prices from <a href="https://kilo.ai/pricing">kilo.ai/pricing</a>, read on 19 Oct 2026. Cells dated 27 Dec 2026 come from <a href="https://docs.cline.bot/joining-replit">Cline’s docs</a>.</p>
 
           <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -319,10 +322,10 @@
         <section class="sec" aria-labelledby="where-does-each-one-run">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="where-does-each-one-run" tabindex="-1">Where does each one run? <a class="anchor" href="#where-does-each-one-run" aria-hidden="true">#</a></h2>
-<p>Both list a VS Code extension, a JetBrains plugin and a CLI, though Cline’s pricing page puts JetBrains under Enterprise. After that they split.</p>
+<p>Both list a VS Code extension, a JetBrains plugin and a CLI. After that they split.</p>
 <ul>
 <li><strong>Kilo Code</strong> adds the web. Its README says you can run Kilo “from the web, no local machine needed” at <a href="http://app.kilo.ai/cloud">app.kilo.ai/cloud</a>, and set up automated code reviews on pull requests.</li>
-<li><strong>Cline</strong> adds a desktop app and an SDK. The desktop app runs agent sessions in any folder and schedules routines. Extension v4.1.25 (16 Oct 2026) added Cline Cloud sessions, “rolling out gradually”, which run a task in a hosted sandbox on a GitHub repo and branch you pick.</li>
+<li><strong>Cline</strong> adds a desktop app and an SDK. The desktop app runs agent sessions in any folder and schedules routines.</li>
 </ul>
 
         </section>
@@ -330,22 +333,22 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="how-do-you-pay-for-models" tabindex="-1">How do you pay for models? <a class="anchor" href="#how-do-you-pay-for-models" aria-hidden="true">#</a></h2>
 <p>Neither charges for the agent itself if you work alone. You pay for the model, plus Kilo’s cloud compute if you use it.</p>
-<figure class="mg" data-scene="pumps"><img src="/blog/assets/media/kilo-code-vs-cline/pumps.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two fuel pumps stand side by side. The Kilo Code pump has nozzles for free models, local models, BYOK, Kilo Gateway and Kilo Pass; the Cline pump has nozzles for at cost and BYOK."><figcaption>How you pay for the model, from each pricing page on 19 Oct 2026. Tap a pump to light its options.</figcaption></figure>
+<figure class="mg" data-scene="pumps"><img src="/blog/assets/media/kilo-code-vs-cline/pumps.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two fuel pumps stand side by side. The Kilo Code pump has nozzles for free models, local models, BYOK, Kilo Gateway and Kilo Pass; the Cline pump has nozzles for at cost and BYOK."><figcaption>How you pay for the model, from each pricing page on 19 Oct 2026. Cline's at cost option ends on 15 Jan 2027. Tap a pump to light its options.</figcaption></figure>
 <ul>
 <li><strong>Kilo Code</strong>: its pricing page says “Choose free models, local models, BYOK, Kilo Gateway, or Kilo Pass.” BYOK means bring your own key: you pay your model provider directly.</li>
-<li><strong>Cline</strong>: its pricing page says “Pay only for AI inference on a usage basis”, and lists model inference “at Cost or BYOK”.</li>
+<li><strong>Cline</strong>: BYOK or a local model. You can’t buy Cline credits any more, and those you have work until 15 Jan 2027.</li>
 </ul>
-<p>Kilo Code’s page names five ways to pay, and Cline’s names two. On Kilo, Kilo Pass starts at $19 a month with up to 50% bonus credits, and credit purchases carry a 5% processing fee (19 Oct 2026).</p>
+<p>Kilo Pass starts at $19 a month with up to 50% bonus credits, and Kilo credit purchases carry a 5% processing fee (19 Oct 2026).</p>
 
         </section>
         <section class="sec" aria-labelledby="what-do-teams-pay">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="what-do-teams-pay" tabindex="-1">What do teams pay? <a class="anchor" href="#what-do-teams-pay" aria-hidden="true">#</a></h2>
 <p>This is where they differ most.</p>
-<figure class="mg" data-scene="seats"><img src="/blog/assets/media/kilo-code-vs-cline/seats.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two rows of cinema seats. Seats in the Kilo Code row light up one by one, each with a tag of 15 dollars per user per month; the Cline row has a single sign that reads Enterprise, contact sales."><figcaption>Team plans on 19 Oct 2026. Drag the slider to light more seats.</figcaption></figure>
+<figure class="mg" data-scene="seats"><img src="/blog/assets/media/kilo-code-vs-cline/seats.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two rows of cinema seats. Seats in the Kilo Code row light up one by one, each with a tag of 15 dollars per user per month; the Cline row has a single sign that reads Enterprise, contact sales."><figcaption>Team plans on 19 Oct 2026. Cline has taken no new organizations since 16 Dec 2026. Drag the slider to light more seats.</figcaption></figure>
 <ul>
 <li><strong>Kilo Code</strong> lists Teams at “$15/user/month” on 19 Oct 2026, with a 14 day Enterprise trial, and Enterprise at a custom price with SSO, audit logs and an SLA.</li>
-<li><strong>Cline</strong> lists two plans: the free open source plan, and Enterprise at a custom price with SSO, an SLA and dedicated support. Its pricing page lists the JetBrains extension under Enterprise.</li>
+<li><strong>Cline</strong> has no team plan you can start today. Its docs, read 27 Dec 2026, say you can no longer create an organization, and that Cline will contact Enterprise customers to plan their move.</li>
 </ul>
 
         </section>
@@ -354,22 +357,22 @@
           <h2 id="which-should-you-pick" tabindex="-1">Which should you pick? <a class="anchor" href="#which-should-you-pick" aria-hidden="true">#</a></h2>
 <p>Pick by where you work and who pays for the model.</p>
 <ul>
-<li><strong>Pick Kilo Code</strong> if you want one account for 500+ models, a per seat team plan, or a browser option without waiting for a rollout.</li>
-<li><strong>Pick Cline</strong> if you want the Apache 2.0 licence, a desktop app, or an SDK to build on.</li>
+<li><strong>Pick Kilo Code</strong> if you want one account for 500+ models, a per seat team plan, or a browser option.</li>
+<li><strong>Pick Cline</strong> if you want the Apache 2.0 licence, a desktop app, or an SDK to build on. It has been in maintenance mode since 16 Dec 2026, so don’t count on fixes.</li>
 <li><strong>Pick neither</strong> if you want different agents, such as Claude Code and Codex, working one job side by side: see <a href="/blog/best-claude-code-multi-agent-tools/">best Claude Code multi agent tools</a>.</li>
 </ul>
-<p>Both ship releases every few days, so recheck the prices before you commit a team. New to running agents side by side? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">Munder Difflin install guide</a>.</p>
+<p>Recheck the prices before you commit a team. New to running agents side by side? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">Munder Difflin install guide</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/kilo-code-vs-cline/motion.css"><script defer src="/blog/assets/media/kilo-code-vs-cline/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is Kilo Code better than Cline?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Neither wins outright. Kilo Code fits people who want 500+ models through one account and $15 team seats. Cline fits people who want the Apache 2.0 licence, a desktop app and an SDK. Both are free for individuals.</p></details>
-          <details><summary>Are Kilo Code and Cline free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, for individuals. Kilo Code&#39;s Free plan says usage is billed separately, and Cline&#39;s pricing page says you pay only for AI inference on a usage basis. Bring your own key and you pay your model provider directly. Checked 19 Oct 2026.</p></details>
+          <details open><summary>Is Kilo Code better than Cline?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Neither wins outright. Kilo Code fits people who want 500+ models through one account and $15 team seats. Cline fits people who want the Apache 2.0 licence, a desktop app and an SDK, and who accept maintenance mode (since 16 Dec 2026). Both are free for individuals.</p></details>
+          <details><summary>Are Kilo Code and Cline free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, for individuals. Kilo Code&#39;s Free plan says usage is billed separately (19 Oct 2026). Cline is free with your own key or a local model; its own credits and ClinePass stop on 15 Jan 2027 (27 Dec 2026).</p></details>
           <details><summary>Which is open source, Kilo Code or Cline?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both. Kilo Code is MIT licensed and Cline is Apache 2.0, according to the GitHub API on 19 Oct 2026. Kilo&#39;s README says its CLI is a fork of OpenCode.</p></details>
-          <details><summary>Do Kilo Code and Cline work in JetBrains?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both list a JetBrains plugin next to the VS Code extension and a CLI. Cline&#39;s pricing page lists the JetBrains extension under its Enterprise plan, so check that page before you plan a team rollout.</p></details>
-          <details><summary>Can Kilo Code or Cline run in the cloud?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Kilo Code runs from the web at app.kilo.ai/cloud. Cline extension v4.1.25 (16 Oct 2026) added Cline Cloud sessions, rolling out gradually, which run a task in a hosted sandbox on a GitHub repo and branch you pick.</p></details>
+          <details><summary>Do Kilo Code and Cline work in JetBrains?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both list a JetBrains plugin next to the VS Code extension and a CLI. Cline&#39;s docs, read 27 Dec 2026, say its plugin works with any model provider you connect.</p></details>
+          <details><summary>Can Kilo Code or Cline run in the cloud?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Kilo Code runs from the web at app.kilo.ai/cloud (19 Oct 2026). Cline Cloud tasks are deprecated: Cline&#39;s docs, read 27 Dec 2026, say you can&#39;t start new ones.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/ide-agents/">IDE Agents</a></p>

@@ -55,7 +55,7 @@ Seven, checked on 30 Oct 2026.
 
 ## 1. OpenClaw: the closest thing to Muse that you own
 
-[OpenClaw](https://github.com/openclaw/openclaw) is "an open-source AI assistant that runs on your own computer", MIT licensed, with more than 390,000 stars on 30 Oct 2026. It replies in Discord, iMessage, Slack, Teams, Telegram, WhatsApp "and 20+ more". The catch, per its README: tools run on the host "unless you configure sandboxing", so set that up first.
+[OpenClaw](https://github.com/openclaw/openclaw) is "an open-source AI assistant that runs on your own computer", MIT licensed, with more than 390,000 stars on 30 Oct 2026. It replies in Discord, iMessage, Slack, Teams, Telegram, WhatsApp "and 20+ more". The catch, per its README: tools run on the host "unless you configure sandboxing", so set that up first. On WhatsApp, read [the rules for bots](/blog/whatsapp-ai-agent-rules/) before you connect it.
 
 ## 2. Munder Difflin: a team of agents for your work
 
@@ -63,7 +63,7 @@ Seven, checked on 30 Oct 2026.
 
 ## 3. Grok Bot: hosted bots that keep working
 
-[Grok Bot's plans page](https://cursor.com/help/grok-bot/plans), read 30 Oct 2026, says it is included on Premium, Super and Ultra in The X Subscription, and on paid legacy Cursor plans. Its [FAQ](https://docs.x.ai/grok-bot/faq) says every Bot on an account shares "one persistent cloud computer", and closing your laptop does not stop a background turn. See [Meta Muse vs Grok Bot](/blog/meta-muse-vs-grok-bot/).
+The [Grok Bot FAQ](https://docs.grok.com/grok-bot/faq), read 27 Dec 2026, says it is included on Premium, Super and Ultra in The X Subscription, and on legacy paid Grok Build (formerly Cursor) plans. It also says every Bot on an account shares "one persistent cloud computer", and closing your laptop does not stop a background turn. See [Meta Muse vs Grok Bot](/blog/meta-muse-vs-grok-bot/).
 
 ## 4. Gemini tasks: for people who live in Google
 
@@ -81,7 +81,7 @@ Anthropic's [Cowork guide](https://support.claude.com/en/articles/13345190-get-s
 
 [OpenMausBot](https://github.com/milind-soni/OpenMausBot) calls itself "The open-source Grok Bot alternative", and its README also names it an alternative to Meta Muse. Each bot is Claude or Codex running locally, with its own model and connected apps. Apache 2.0, and on GitHub trending on 30 Oct 2026.
 
-Two more to watch: [Instinct](/blog/what-is-instinct-ai/), a texting agent still in private beta, and OpenAI's dots, covered in [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/). Weighing ChatGPT and Claude too? See [Muse vs ChatGPT vs Claude vs Grok Bot](/blog/muse-vs-chatgpt-vs-claude/), compared by job.
+Two more to watch: [Instinct](/blog/what-is-instinct-ai/), a texting agent that now has its own app, and OpenAI's dots, covered in [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/). Weighing ChatGPT and Claude too? See [Muse vs ChatGPT vs Claude vs Grok Bot](/blog/muse-vs-chatgpt-vs-claude/), compared by job.
 
 <figure class="mg" data-scene="sliders"><img src="/blog/assets/media/meta-muse-alternatives/sliders.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a settings panel titled Muse shows one switch labelled Use my interactions to improve models. It starts On. A second line reads Settings, Data controls, and the switch slides to Off. Tapping the switch turns it back on or off."><figcaption>Meta's help page, read 30 Oct 2026: the training setting is on when you first use Muse, and you can turn it off under Data controls.</figcaption></figure>
 

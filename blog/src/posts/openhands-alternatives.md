@@ -3,6 +3,7 @@ title: "OpenHands Alternatives: 5 Picks After v1.42.0 (Nov 2026)"
 seoTitle: "5 OpenHands Alternatives (Nov 2026): OpenCode, goose, Cline"
 description: "OpenHands ships as Agent Canvas, a control center for coding agents. Five alternatives by licence, release and fit, checked 19 Nov 2026."
 date: 2026-11-19
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -73,7 +74,7 @@ goose is one general purpose agent with a desktop app, a CLI and an API. Its [RE
 
 ## 4. Cline: a coding agent in your editor
 
-Cline puts an open source coding agent in your editor. Its [README](https://github.com/cline/cline), read 19 Nov 2026, calls it "The open source coding agent in your IDE, terminal, & desktop" and says "Every file edit and terminal command requires your approval", unless you turn on auto approve. The code is Apache 2.0, but the README also says "Currently we are not open-sourcing JetBrains plugins". [v4.1.26](https://github.com/cline/cline/releases/tag/v4.1.26) came out on 26 Oct 2026. We think it suits people who want the agent inside their editor. See [Cline alternatives](/blog/cline-alternatives/).
+Cline puts an open source coding agent in your editor. Its [README](https://github.com/cline/cline), read 19 Nov 2026, calls it "The open source coding agent in your IDE, terminal, & desktop" and says "Every file edit and terminal command requires your approval", unless you turn on auto approve. The code is Apache 2.0, but the README also says "Currently we are not open-sourcing JetBrains plugins". [v4.1.26](https://github.com/cline/cline/releases/tag/v4.1.26) came out on 26 Oct 2026. Cline has been in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md) since 16 Dec 2026, so security fixes are no longer guaranteed (read 27 Dec 2026). See [Cline alternatives](/blog/cline-alternatives/).
 
 ## 5. Claude Code: Anthropic's own agent
 
@@ -86,7 +87,7 @@ Pick by what you want to run. Our view:
 - An open source agent you run yourself, in a terminal or a desktop app: OpenCode.
 - A team of agents for code, research, writing and ops, on your computer or in the Cloud Office: Munder Difflin.
 - One general purpose agent with a desktop app, a CLI and an API: goose.
-- Your editor, VS Code or JetBrains, with approval on each step: Cline.
+- Your editor, VS Code or JetBrains, with approval on each step: Cline, if you accept maintenance mode.
 - Anthropic's own agent, with a Claude account: Claude Code.
 - A self hosted control center that runs several agents and automations: stay on OpenHands.
 

@@ -67,7 +67,7 @@
   "description": "The best open source AI agents in 2026, sorted by job: personal assistants, coding agents, agent teams and a framework. Licences checked 1 Oct 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/open-source-ai-agents/hero.png"],
   "datePublished": "2026-10-01T00:00:00.000Z",
-  "dateModified": "2026-10-01T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -98,7 +98,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is the best open source AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal or Cline in your editor." } },
+    { "@type": "Question", "name": "What is the best open source AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal." } },
     { "@type": "Question", "name": "Are open source AI agents free?", "acceptedAnswer": { "@type": "Answer", "text": "The software is. All ten picks here are MIT or Apache 2.0 licensed, checked on 1 Oct 2026. You still pay for the model behind them, unless you run a local one or the agent reuses a subscription you already have." } },
     { "@type": "Question", "name": "What is a self hosted AI agent?", "acceptedAnswer": { "@type": "Answer", "text": "An agent whose code runs on hardware you control, such as your laptop, a home server or a VPS, instead of a vendor's cloud. Your prompts still go to whichever model provider you configure. OpenClaw, Hermes Agent and OpenHands are built to live on a server, so they keep working when your laptop is shut." } },
     { "@type": "Question", "name": "Can I run an open source AI agent with a local model?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenCode works with local models, Goose lists Ollama among its providers, and Hermes Agent takes your own endpoint. Check each tool's provider docs for the exact setup." } },
@@ -186,6 +186,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-01">1 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -237,7 +239,7 @@
           </figure>
         </div>
 
-        <p>The best open source AI agents right now are OpenClaw for a personal assistant, <a href="https://harnessmd.com/download">Munder Difflin</a> for a team of agents on your computer, Hermes Agent for memory that learns, and OpenCode or Cline for coding. All ten picks below are MIT or Apache 2.0, checked on their repos on 1 Oct 2026.</p>
+        <p>The best open source AI agents right now are OpenClaw for a personal assistant, <a href="https://harnessmd.com/download">Munder Difflin</a> for a team of agents on your computer, Hermes Agent for memory that learns, and OpenCode for coding. All ten picks below are MIT or Apache 2.0, checked on their repos on 1 Oct 2026.</p>
 <p>Eigent’s agent workforce is compared in <a href="/blog/eigent-alternatives/">Eigent alternatives</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-an-open-source-ai-agent">
@@ -256,7 +258,7 @@
 <p><strong>4. NanoClaw.</strong> <a href="https://github.com/nanocoai/nanoclaw">NanoClaw</a> is a lightweight alternative to OpenClaw that runs each agent in its own Linux container, so isolation comes from the operating system rather than permission checks. Its author writes that they couldn’t have slept after giving software they didn’t understand full access to their life, which is a fair review of most agents. Best for: reading every line of the thing that touches your accounts.</p>
 <h3 id="coding-agents" tabindex="-1">Coding agents <a class="anchor" href="#coding-agents" aria-hidden="true">#</a></h3>
 <p><strong>5. OpenCode.</strong> OpenCode is an MIT terminal coding agent that works with many model providers, local models included. Our <a href="/blog/what-is-opencode/">what is OpenCode</a> explainer walks through it. Leaving it? See our <a href="/blog/opencode-alternatives/">OpenCode alternatives</a>. Best for: a Claude Code style agent you can fork.</p>
-<p><strong>6. Cline.</strong> Cline (Apache 2.0) calls itself the open source coding agent in your IDE, terminal and desktop. Best for: working inside your editor.</p>
+<p><strong>6. Cline.</strong> Cline (Apache 2.0) is an open source coding agent, in <a href="https://github.com/cline/cline/blob/main/SECURITY.md">maintenance mode</a> since 16 Dec 2026. Best for: working inside your editor.</p>
 <p><strong>7. Aider.</strong> <a href="https://github.com/Aider-AI/aider">Aider</a> (Apache 2.0) is AI pair programming in your terminal, with git built into the loop. Its latest release is from August 2025. Best for: a small, proven tool, if slow updates are fine.</p>
 <p>One more for the terminal: Pi, Earendil’s MIT licensed agent harness, which leaves out plan mode and subagents on purpose. Our <a href="/blog/what-is-pi-agent/">what is Pi agent</a> explainer covers its 1.0 release.</p>
 <p><strong>8. OpenHands.</strong> OpenHands (MIT), formerly OpenDevin, leads its README with Agent Canvas: a self hosted control center that runs the OpenHands agent, Claude Code, Codex or Gemini on local, Docker, VM or cloud backends. Best for: a shared agent server for a team.</p>
@@ -398,7 +400,7 @@ v0.86.0 2025-08-09T17:42:19Z
 <li>Pick <strong>Munder Difflin</strong> if you want several named agents with roles, each on the CLI you already use.</li>
 <li>Pick <strong>Hermes Agent</strong> if you want a server agent whose memory and skills grow.</li>
 <li>Pick <strong>NanoClaw</strong> if container isolation matters more than features.</li>
-<li>Pick <strong>OpenCode</strong> or <strong>Cline</strong> if you want one coding agent, in the terminal or the editor.</li>
+<li>Pick <strong>OpenCode</strong> if you want one coding agent in the terminal.</li>
 <li>Pick <strong>OpenHands</strong> if your team wants a shared, self hosted agent server.</li>
 <li>Pick <strong>CrewAI</strong> if you are writing your own agent product in Python.</li>
 </ul>
@@ -407,7 +409,7 @@ v0.86.0 2025-08-09T17:42:19Z
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What is the best open source AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal or Cline in your editor.</p></details>
+          <details open><summary>What is the best open source AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal.</p></details>
           <details><summary>Are open source AI agents free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The software is. All ten picks here are MIT or Apache 2.0 licensed, checked on 1 Oct 2026. You still pay for the model behind them, unless you run a local one or the agent reuses a subscription you already have.</p></details>
           <details><summary>What is a self hosted AI agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An agent whose code runs on hardware you control, such as your laptop, a home server or a VPS, instead of a vendor&#39;s cloud. Your prompts still go to whichever model provider you configure. OpenClaw, Hermes Agent and OpenHands are built to live on a server, so they keep working when your laptop is shut.</p></details>
           <details><summary>Can I run an open source AI agent with a local model?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenCode works with local models, Goose lists Ollama among its providers, and Hermes Agent takes your own endpoint. Check each tool&#39;s provider docs for the exact setup.</p></details>

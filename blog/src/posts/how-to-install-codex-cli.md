@@ -71,11 +71,11 @@ The script also looks for an existing Homebrew or npm copy, warns that "PATH ord
 
 {% img "note-1" %}
 
-Prefer a package manager? OpenAI's README lists both:
+Prefer a package manager? OpenAI's README lists Homebrew, the first line here, and npm, the second. Run one:
 
 ```bash
-brew install --cask codex      # Homebrew
-npm install -g @openai/codex   # npm
+brew install --cask codex
+npm install -g @openai/codex
 ```
 
 The npm package declares Node 16 or newer in its `engines` field (npm registry, checked 29 Sep 2026). Some guides ask for Node 18 or 22; that's stricter than the package itself. Mind the scope: `npm install -g codex` without `@openai/` installs somebody else's project entirely.
@@ -130,11 +130,11 @@ Run `codex --version`, which prints `codex-cli` followed by the version number. 
 
 ## How do I uninstall Codex CLI?
 
-Uninstall with the tool you installed with: `npm uninstall -g @openai/codex` or `brew uninstall --cask codex`. The standalone script has no uninstall option, so remove what it created (paths from the script, read on 29 Sep 2026):
+Uninstall with the tool you installed with: `npm uninstall -g @openai/codex` or `brew uninstall --cask codex`. The standalone script has no uninstall option, so remove what it created (paths from the script, read on 29 Sep 2026; the second file is on macOS only):
 
 ```bash
 rm ~/.local/bin/codex
-rm ~/.local/bin/codex-code-mode-host   # macOS only
+rm ~/.local/bin/codex-code-mode-host
 rm -rf ~/.codex/packages/standalone
 ```
 

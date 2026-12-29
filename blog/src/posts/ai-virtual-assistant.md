@@ -32,6 +32,8 @@ This guide is on the blog of [Munder Difflin](https://harnessmd.com/download?src
 
 It reads what came in, sorts it and drafts the easy replies, so you start the day deciding. It knows only the files you give it, not your calendar or what you said on the phone, and it can misread a date. So it drafts, and you send.
 
+Assistant or AI employee? Our [five question test](/blog/ai-employee-or-ai-assistant/) tells you which one a job needs.
+
 ## What do you need?
 
 You need the app, one AI engine signed in, and a folder of saved emails. The [Munder Difflin README](https://github.com/HarnessMD/munder-difflin) says "Agents, memory and tasks are plain files in a folder you choose."

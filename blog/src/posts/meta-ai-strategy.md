@@ -66,7 +66,7 @@ The status can change quickly. On [24 Sep](https://about.fb.com/news/2026/09/the
 The four bold lines are our inference, not Meta's words. The facts after them have a source.
 
 1. **The agent is the product and the model is its engine.** On [6 Nov](https://research.meta.ai/blog/specialized-models-for-muse-and-metaai) Meta said it was giving Muse versions of its existing models "trained using Muse Wonder".
-2. **Reach counts as much as cleverness.** In India you can sign up for Muse and chat with it inside WhatsApp, with no other app to download. [TechCrunch](https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/) reported on 15 Dec that WhatsApp had just cut off rival agents such as Instinct; its [10 Dec report](https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/) names Europe, Brazil and Turkey as exceptions.
+2. **Reach counts as much as cleverness.** In India you can sign up for Muse and chat with it inside WhatsApp, with no other app to download. [TechCrunch](https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/) reported on 15 Dec that WhatsApp had just cut off rival agents such as Instinct; its [10 Dec report](https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/) names Europe, Brazil and Turkey among the exceptions. The UK joined them on 15 Dec, after its regulator's [order of 14 Dec](https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp).
 3. **Meta wants other companies inside Muse.** On its [connector platform](https://muse.ai/platform), companies submit a connector, Meta reviews it, and approved ones appear in a directory.
 4. **One person comes first, the team later.** The launch was about personal goals. Access for up to 20 people, depending on the plan, was still to be tested on 10 Dec.
 
@@ -106,6 +106,7 @@ In our view, in the layer where people hand out work and check it. That is where
 
 * [How to connect Muse to your office of agents over MCP](/blog/connect-munder-difflin-to-meta-muse/)
 * [What is Meta Muse?](/blog/what-is-meta-muse/)
+* [The founder OS: one personal agent outside, an office of agents inside](/blog/founder-os/)
 
 ## Sources
 

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic Payments: What Agents Can Buy, What You Approve</title>
+<meta name="description" content="Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup." />
+<link rel="canonical" href="https://munderdiffl.in/blog/agentic-payments/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Agentic Payments: What Agents Can Buy, What You Approve" />
+<meta property="og:description" content="Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup." />
+<meta property="og:url" content="https://munderdiffl.in/blog/agentic-payments/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/agentic-payments/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art. A mint piggy bank as big as a car fills a bright office. A small robot on a ladder holds a gold coin over the slot, and a person with a coffee sits on the pig&#39;s back with a key as long as an arm across their knees. Title: AI agents and your money: who says yes?" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-29T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="AI Agents" />
+<meta property="article:tag" content="Human-in-the-Loop" />
+<meta property="article:tag" content="founders" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agentic Payments: What Agents Can Buy, What You Approve" />
+<meta name="twitter:description" content="Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/agentic-payments/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art. A mint piggy bank as big as a car fills a bright office. A small robot on a ladder holds a gold coin over the slot, and a person with a coffee sits on the pig&#39;s back with a key as long as an arm across their knees. Title: AI agents and your money: who says yes?" />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agentic Payments: What an AI Agent Can Buy, and What You Approve",
+  "description": "Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet's status, who approves, and a safe setup.",
+  "image": ["https://munderdiffl.in/blog/assets/media/agentic-payments/hero.png"],
+  "datePublished": "2026-12-29T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/agentic-payments/" },
+  "keywords": "agentic payments, ai agent payments, agentic commerce, chatgpt wallet, claude duet link, razorpay ace, agent payments protocol",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/agentic-payments/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Agentic Payments: What an AI Agent Can Buy, and What You Approve", "item": "https://munderdiffl.in/blog/agentic-payments/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Can an AI agent pay without asking me?", "acceptedAnswer": { "@type": "Answer", "text": "Not by default in the tools on this page. The help pages for Claude Duet, ChatGPT Wallet and Google's agentic checkout, read 27 Dec 2026, all describe your approval before a purchase. But some services let you approve a limit in advance, such as a Link balance or UPI Reserve Pay. Up to that limit, the agent can pay without asking again." } },
+    { "@type": "Question", "name": "Can I pay with ChatGPT today?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI's help page, read 27 Dec 2026, says ChatGPT Wallet is temporarily unavailable. It was built for eligible Plus and Pro users in the United States who have a dot." } },
+    { "@type": "Question", "name": "Should I give an AI agent my card number?", "acceptedAnswer": { "@type": "Answer", "text": "Not in the chat. OpenAI's Wallet page says to enter card details in its secure form, not in chat. With Link, Anthropic says Claude Duet can see the last four digits and your billing address, but does not have access to your full card number." } },
+    { "@type": "Question", "name": "Who is responsible if the agent buys the wrong thing?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the tool. Link's FAQ says you are responsible for all purchases your agent makes, even if it buys a different product by accident. For a wrong item, Google sends you to the merchant. Anthropic asks you to contact its support if Claude Duet chose a different product than you requested." } },
+    { "@type": "Question", "name": "Can an AI agent pay by UPI?", "acceptedAnswer": { "@type": "Answer", "text": "It can prepare the payment. In Razorpay's agent checkout, its docs, read 27 Dec 2026, say only the customer can approve a UPI payment, in their own UPI app. With UPI Reserve Pay, the customer approves a limit for one shop once, and payments within it need no new PIN. Cash on delivery on Magic Checkout is different: the agent places the order. It is told to get the customer's yes first, but Razorpay says it cannot check that." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">Agentic Payments</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Agentic Payments: What an AI Agent Can Buy, and What You Approve</h1>
+    <p class="dek">Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-29">29 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a>
+      <a class="chip c-plain" href="/blog/tags/founders/">founders</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-can-an-ai-agent-pay-for-today">What can an AI agent pay for today?</a></li>
+          <li><a href="#what-do-you-still-approve-yourself">What do you still approve yourself?</a></li>
+          <li><a href="#what-about-upi-in-india">What about UPI in India?</a></li>
+          <li><a href="#are-visa-mastercard-and-american-express-ready">Are Visa, Mastercard and American Express ready?</a></li>
+          <li><a href="#what-is-a-safe-agentic-payments-setup-for-a-small-business">What is a safe agentic payments setup for a small business?</a></li>
+          <li><a href="#what-can-agents-do-before-the-payment">What can agents do before the payment?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-can-an-ai-agent-pay-for-today">What can an AI agent pay for today?</a></li>
+            <li><a href="#what-do-you-still-approve-yourself">What do you still approve yourself?</a></li>
+            <li><a href="#what-about-upi-in-india">What about UPI in India?</a></li>
+            <li><a href="#are-visa-mastercard-and-american-express-ready">Are Visa, Mastercard and American Express ready?</a></li>
+            <li><a href="#what-is-a-safe-agentic-payments-setup-for-a-small-business">What is a safe agentic payments setup for a small business?</a></li>
+            <li><a href="#what-can-agents-do-before-the-payment">What can agents do before the payment?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/agentic-payments/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. A mint piggy bank as big as a car fills a bright office. A small robot on a ladder holds a gold coin over the slot, and a person with a coffee sits on the pig&#39;s back with a key as long as an arm across their knees. Title: AI agents and your money: who says yes?">
+          </figure>
+        </div>
+
+        <p>For owners of small and mid size businesses: agentic payments mean that an AI agent finds the item, fills in the order and pays from a card or wallet you connected, once you say yes. The tools below are built to ask you first. Country, limits and who helps you afterwards differ. Checked 27 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=agentic-payments&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="what-can-an-ai-agent-pay-for-today">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-can-an-ai-agent-pay-for-today" tabindex="-1">What can an AI agent pay for today? <a class="anchor" href="#what-can-an-ai-agent-pay-for-today" aria-hidden="true">#</a></h2>
+<p>Ordinary online orders, such as printer ink or shipping labels, in a few countries and at shops that accept it. From the makers’ help pages, read 27 Dec 2026:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Who can use it</th>
+<th>Who approves</th>
+<th>If it goes wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet">Claude Duet with Link</a></td>
+<td>Pro, Max and Ultra plans in the US, Brazil, Canada, Japan, Mexico and Singapore. <a href="https://claude.com/changelog/claude-duet-pays-with-link">Announced</a> 21 Oct 2026 as a research preview</td>
+<td>You, each purchase, in Link</td>
+<td>The store for refunds, Link Support for a payment you do not recognize</td>
+</tr>
+<tr>
+<td><a href="https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet">Claude Duet with Shop Pay</a></td>
+<td>The same plans, US only, with a US payment method</td>
+<td>You, each purchase, in Shop Pay</td>
+<td>The store, or Shop support for a charge</td>
+</tr>
+<tr>
+<td><a href="https://support.google.com/googlepay/answer/16421147">Google’s agentic checkout</a></td>
+<td>US and Australia, in English, at select merchants. The page’s section on fixing issues names only the US</td>
+<td>You <a href="https://support.google.com/googleshopping/answer/13971184">confirm</a> item, card and address. If the price then goes up, it does not buy</td>
+<td>The merchant</td>
+</tr>
+<tr>
+<td><a href="https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet">ChatGPT Wallet</a></td>
+<td>“Temporarily unavailable”. Built for eligible Plus and Pro users in the US who have a <a href="/blog/what-is-chatgpt-dots/">dot</a></td>
+<td>You, each purchase, with Face ID or similar</td>
+<td>The merchant for refunds, your card issuer for disputed charges</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In Claude Duet, you approve the amount. The agent then pays with a one time card that works once, up to that amount. <a href="https://support.link.com/questions/link-agent-wallet-faq">Link’s FAQ</a> lists the same countries without Brazil, so check your account first. Stripe, which owns Link, <a href="https://stripe.com/use-cases/agentic-commerce/agents">also names</a> Meta Muse, for US customers, and Grok Bot as agents that pay with it.</p>
+<figure class="mg" data-scene="press"><img src="/blog/assets/media/agentic-payments/press.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent with a full basket waits beside a tall metal card press and holds up a slip. A person puts a hand on a yellow plate, with the label you approve the amount. The press lights up and pushes out a plain card, labelled one time card. The agent hands the card over at a shop counter and the card breaks into small pixels, with the label works once. Tapping the scene plays it again."><figcaption>In Claude Duet you approve the amount. The one time card works once.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-still-approve-yourself">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="what-do-you-still-approve-yourself" tabindex="-1">What do you still approve yourself? <a class="anchor" href="#what-do-you-still-approve-yourself" aria-hidden="true">#</a></h2>
+<p>The shop, the item and the total, before the money moves. Read them on the approval screen, not in the chat: a web page or an email <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks">can carry instructions</a> meant to redirect the agent.</p>
+<p>Three details in the small print matter:</p>
+<ul>
+<li><strong>A yes given in advance.</strong> In the US, <a href="https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/balance-and-approval-policies">except New York</a>, Link also offers a <a href="https://support.link.com/questions/set-up-a-balance-for-agent-wallet-purchases">balance</a> with a limit per purchase that you choose. Up to that limit, the agent need not ask again. To be asked each time, do not set one up. If you have one, set the limit to $0: Link’s help page, read 27 Dec 2026, says that stops the agent from skipping approvals. Anthropic says Claude Duet is designed to ask before paying, even if you have set a rule. <a href="https://openai.com/policies/chatgpt-wallet-terms/">OpenAI’s Wallet terms</a> mention approval in advance too.</li>
+<li><strong>Who carries the mistake.</strong> Link’s FAQ says you are responsible for all purchases your agent makes, even if it buys a different product by accident. OpenAI’s terms say it assumes no liability for purchases, and that the dispute rights in your card agreement still apply.</li>
+<li><strong>Whose card.</strong> For a business card, OpenAI’s terms say your organization must permit you to store it.</li>
+</ul>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-about-upi-in-india">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-about-upi-in-india" tabindex="-1">What about UPI in India? <a class="anchor" href="#what-about-upi-in-india" aria-hidden="true">#</a></h2>
+<p>The customer approves, in their own UPI app. <a href="https://razorpay.com/blog/razorpay-ace-agentic-commerce">Razorpay’s post of 21 Dec 2026</a> says ACE is live with more than 5,000 brands. On a brand’s own site, the agent fills in the order and creates a UPI link or QR code. A limit in advance exists too: <a href="https://razorpay.com/docs/payments/recurring-payments/upi-reserve-pay">UPI Reserve Pay</a>, which Razorpay activates on request. Its docs, read 27 Dec 2026, say a customer can approve up to ₹10,000 once, for up to 90 days. The shop’s charges within that need no new PIN. More such options are being built with NPCI and card networks.</p>
+<figure class="mg" data-scene="relay"><img src="/blog/assets/media/agentic-payments/relay.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An office corridor is painted as a running track with a white line across the middle. An agent runs in with a rolled up order form, with the label the agent fills in the order, and stops exactly on the line. A customer takes the form, reads it and taps a plain phone once, with the label the customer approves in their UPI app. A parcel lands at the end of the track. Tapping the scene plays it again."><figcaption>The agent fills in the order. The customer approves in their UPI app.</figcaption></figure>
+<p>Do you sell through Razorpay’s Magic or Standard Checkout? Its <a href="https://razorpay.com/docs/payments/agent-ready-checkout">docs</a> say the agent tools are on by default. With cash on delivery on Magic Checkout, the agent places the order. It is told to get the customer’s yes first, but Razorpay says it cannot check that. See <a href="/blog/what-is-webmcp/">what WebMCP means for your shop</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="are-visa-mastercard-and-american-express-ready">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="are-visa-mastercard-and-american-express-ready" tabindex="-1">Are Visa, Mastercard and American Express ready? <a class="anchor" href="#are-visa-mastercard-and-american-express-ready" aria-hidden="true">#</a></h2>
+<p>Partly. All three have a programme for agent payments, each at its own stage. Ask your bank what it offers.</p>
+<ul>
+<li><strong>Visa</strong> says its <a href="https://www.visa.com/en-us/solutions/intelligent-commerce">Intelligent Commerce</a> product is still being deployed. Its <a href="https://corporate.visa.com/en/sites/visa-perspectives/innovation/visa-openai-partnership.html">plan with OpenAI</a>, of 10 June 2026, names spending limits and approval thresholds set by the consumer or business.</li>
+<li><strong>Mastercard’s</strong> <a href="https://developer.mastercard.com/mdes-customer-service/documentation/release-history/release-notes-july2026/">developer notes</a> say card issuers enabled for Agent Pay can set limits per day, week, month or transaction.</li>
+<li><strong>American Express</strong> says that “in the future” it will <a href="https://www.americanexpress.com/en-us/company/agentic-commerce/">protect eligible customers</a> from charges related to a registered agent’s error, if the agent sent it what the customer approved.</li>
+</ul>
+<p>There is also <a href="https://ap2-protocol.org/">AP2</a>, an open protocol that Google said on 28 Apr 2026 it was <a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/">donating to the FIDO Alliance</a>. The buyer approves one checkout or a set of limits, and the signed record can serve as evidence. How that settles a dispute is outside the scope of version 0.2.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-is-a-safe-agentic-payments-setup-for-a-small-business">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="what-is-a-safe-agentic-payments-setup-for-a-small-business" tabindex="-1">What is a safe agentic payments setup for a small business? <a class="anchor" href="#what-is-a-safe-agentic-payments-setup-for-a-small-business" aria-hidden="true">#</a></h2>
+<p>One agent, one card, a cap, and a person’s yes on every payment. This setup is ours, not a maker’s. Copy it into your agent’s instructions. An instruction is not a lock, so also set the cap in the wallet or with your card issuer, if they offer one.</p>
+<pre class="language-text"><code class="language-text">You may: search, compare, fill the basket, prepare the order.
+Shops: only the ones on this list: ___
+Cap: ___ per purchase, ___ per month. Over the cap: stop.
+Under the cap: ask me before every payment. Show shop, items, total, delivery address, and if it repeats.
+Leave to a person: new suppliers, changed bank details, invoices, payroll, tax, refunds, subscriptions.
+Never ask for or accept card numbers, security codes or passwords in the chat.
+After an order: save the shop's confirmation. If there is none, do not try again. Tell me.</code></pre>
+<figure class="mg" data-scene="barrier"><img src="/blog/assets/media/agentic-payments/barrier.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A car park height bar with the sign cap hangs across a lane in an office. An agent pushes a tall parcel, bumps the bar and turns round, with the label over the cap: stop. It comes back with a low parcel, rolls under the bar and stops at a desk, with the label under the cap: ask me. A person checks the slip and stamps it, and only then a gate opens. Tapping the scene plays it again."><figcaption>Over the cap: stop. Under the cap: ask me.</figcaption></figure>
+<p>This is not financial advice. Start with one cheap order you can return.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-agents-do-before-the-payment">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="what-can-agents-do-before-the-payment" tabindex="-1">What can agents do before the payment? <a class="anchor" href="#what-can-agents-do-before-the-payment" aria-hidden="true">#</a></h2>
+<p>Most of the work: compare quotes, check an invoice against the order, draft the purchase list. None of that needs a card. <a href="https://harnessmd.com/download?src=agentic-payments&amp;cta=end">Munder Difflin</a> is not a payment tool. It runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. See <a href="/blog/what-is-claude-duet/">what Claude Duet is</a>, or our <a href="/blog/topics/concepts/">Concepts hub</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Can an AI agent pay without asking me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by default in the tools on this page. The help pages for Claude Duet, ChatGPT Wallet and Google&#39;s agentic checkout, read 27 Dec 2026, all describe your approval before a purchase. But some services let you approve a limit in advance, such as a Link balance or UPI Reserve Pay. Up to that limit, the agent can pay without asking again.</p></details>
+          <details><summary>Can I pay with ChatGPT today?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI&#39;s help page, read 27 Dec 2026, says ChatGPT Wallet is temporarily unavailable. It was built for eligible Plus and Pro users in the United States who have a dot.</p></details>
+          <details><summary>Should I give an AI agent my card number?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not in the chat. OpenAI&#39;s Wallet page says to enter card details in its secure form, not in chat. With Link, Anthropic says Claude Duet can see the last four digits and your billing address, but does not have access to your full card number.</p></details>
+          <details><summary>Who is responsible if the agent buys the wrong thing?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on the tool. Link&#39;s FAQ says you are responsible for all purchases your agent makes, even if it buys a different product by accident. For a wrong item, Google sends you to the merchant. Anthropic asks you to contact its support if Claude Duet chose a different product than you requested.</p></details>
+          <details><summary>Can an AI agent pay by UPI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can prepare the payment. In Razorpay&#39;s agent checkout, its docs, read 27 Dec 2026, say only the customer can approve a UPI payment, in their own UPI app. With UPI Reserve Pay, the customer approves a limit for one shop once, and payments within it need no new PIN. Cash on delivery on Magic Checkout is different: the agent places the order. It is told to get the customer&#39;s yes first, but Razorpay says it cannot check that.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Read 27 Dec 2026:</p>
+<ul>
+<li><a href="https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet">Anthropic</a>, <a href="https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet">OpenAI</a>, <a href="https://support.google.com/googlepay/answer/16421147">Google</a>, <a href="https://razorpay.com/blog/razorpay-ace-agentic-commerce">Razorpay</a></li>
+<li><a href="https://www.visa.com/en-us/solutions/intelligent-commerce">Visa</a>, <a href="https://developer.mastercard.com/mdes-customer-service/documentation/release-history/release-notes-july2026/">Mastercard</a>, <a href="https://www.americanexpress.com/en-us/company/agentic-commerce/">American Express</a>, <a href="https://ap2-protocol.org/">AP2</a></li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/agentic-payments/motion.css"><script defer src="/blog/assets/media/agentic-payments/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="chip c-plain" href="/blog/tags/founders/">founders</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-opus-5-6-free/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/is-claude-opus-5-6-free/">Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</a></h3>
+    <p>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-jev/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-jev/">What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</a></h3>
+    <p>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-tinyasr/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-tinyasr/">What Is TinyASR? Telegram&#39;s Speech to Text Model That Runs on Your Device</a></h3>
+    <p>TinyASR is Telegram&#39;s free speech to text model: packs of about 34 MB, 75 languages, on your own device. How to try it, where it wins and where it loses.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

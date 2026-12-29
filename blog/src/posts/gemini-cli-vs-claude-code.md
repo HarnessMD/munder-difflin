@@ -78,7 +78,7 @@ The [Claude Code model docs](https://code.claude.com/docs/en/model-config) list 
 
 ## Which features differ?
 
-Fewer than you might expect, going by the docs. Both sets of docs describe MCP servers, hooks, subagents and a plan mode you enter with `Shift+Tab` or `/plan`. The [Gemini CLI plan mode page](https://geminicli.com/docs/cli/plan-mode/) calls it "a read-only environment", and [Claude Code's permission docs](https://code.claude.com/docs/en/permission-modes) say plan mode has Claude "research and propose changes without making them".
+Fewer than you might expect, going by the docs. Both sets of docs describe MCP servers, hooks, subagents and a plan mode. The [Gemini CLI plan mode page](https://geminicli.com/docs/cli/plan-mode/) calls it "a read-only environment", and [Claude Code's permission docs](https://code.claude.com/docs/en/permission-modes) say shell commands run during planning "can change your files", and `/plan` may open a sidebar instead, where Claude can edit if your current mode allows it.
 
 The differences we could source:
 

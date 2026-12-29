@@ -397,7 +397,7 @@
       const fit = (n, max, size) => { const w = n.getComputedTextLength(); if (w > max) n.setAttribute("font-size", Math.floor((size * max) / w)); };
       const title = txt(svg, 100, 350, "What is Sculta?", { "font-size": 112, "font-weight": 700 }); fit(title, 840, 112);
       const sub = txt(svg, 104, 440, "The text to 3D tool AI agents use", { "font-size": 48, "font-weight": 500, fill: MUTE }); fit(sub, 840, 48);
-      const chk = mono(svg, 104, 516, "Checked 15 Dec 2026", 34, { "font-weight": 400, fill: CAP });
+      const chk = mono(svg, 104, 516, "Now MIT. Checked 29 Dec 2026", 34, { "font-weight": 400, fill: CAP });
       const CX = 1250, CY = 520, S = 112, PITCH = 0.82, YAW = -0.62;
       const stage = el("g", {}, svg);
       disc(stage, CX, CY, S, PITCH, 2.6, 26);

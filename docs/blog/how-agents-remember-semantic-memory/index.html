@@ -325,8 +325,8 @@ One less moving part, and no hang.</p>
           <h2 id="recall-search-and-wake-up" tabindex="-1">Recall: <code>search</code> and <code>wake-up</code> <a class="anchor" href="#recall-search-and-wake-up" aria-hidden="true">#</a></h2>
 <p>With notes mined, an agent recalls in two ways — both plain CLI calls it runs itself:</p>
 <pre class="language-bash"><code class="language-bash">mempalace search <span class="token string">"how do we build the web bundle?"</span> <span class="token parameter variable">--results</span> <span class="token number">5</span>
-mempalace search <span class="token string">"build quirks"</span> <span class="token parameter variable">--wing</span> dwight-abc123   <span class="token comment"># scope to one agent's wing</span>
-mempalace wake-up                                       <span class="token comment"># session-start digest</span></code></pre>
+mempalace search <span class="token string">"build quirks"</span> <span class="token parameter variable">--wing</span> dwight-abc123
+mempalace wake-up</code></pre>
 <ul>
 <li><strong><code>search</code></strong> returns the most relevant notes <em>by meaning</em> — so “how do we build the web bundle?”
 finds a note about electron-vite even with no shared keywords. You can widen with <code>--results N</code> or
