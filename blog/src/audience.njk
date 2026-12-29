@@ -1,0 +1,40 @@
+---
+layout: base.njk
+pagination:
+  data: landing.audiences
+  size: 1
+  alias: aud
+permalink: "/for/{{ aud.slug }}/index.html"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ aud.title }}"
+  description: "{{ aud.description }}"
+  seoTitle: "{{ aud.title }} | Munder Difflin Blog"
+  canonicalUrl: "{{ site.origin }}/blog/for/{{ aud.slug }}/"
+---
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ aud.title | dump | safe }},
+  "description": {{ aud.description | dump | safe }},
+  "url": "{{ site.origin }}/blog/for/{{ aud.slug }}/",
+  "isPartOf": { "@type": "Blog", "name": "{{ site.blogName }}", "url": "{{ site.baseUrl }}" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.origin }}/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ site.baseUrl }}" },
+    { "@type": "ListItem", "position": 3, "name": {{ aud.name | dump | safe }}, "item": "{{ site.origin }}/blog/for/{{ aud.slug }}/" }
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+{% include "corkboard/audience.njk" %}
+{% endblock %}

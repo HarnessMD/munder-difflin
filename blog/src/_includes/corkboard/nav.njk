@@ -7,6 +7,8 @@
     <a class="brand-tag" href="{{ '/' | u }}">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="{{ '/' | u }}"{% if onIndex %} aria-current="page"{% endif %}>Latest</a>
+      <a href="{{ '/#for-you' | u }}"{% if '/for/' in page.url %} aria-current="page"{% endif %}>For your work</a>
+      <a href="{{ '/#how-to' | u }}">How to</a>
       <a href="{{ '/topics/' | u }}"{% if '/topics/' in page.url %} aria-current="page"{% endif %}>Topics</a>
       <a href="{{ '/about/' | u }}"{% if '/about/' in page.url %} aria-current="page"{% endif %}>About</a>
       <a href="{{ site.origin }}/">Product</a>

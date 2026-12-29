@@ -429,6 +429,22 @@ export default function (eleventyConfig) {
     ...(rest || []).filter((p) => p.url !== featuredUrl),
   ]);
 
+  // The posts for a list of slugs, in that order (src/_data/landing.js). A slug
+  // in `soon` is skipped until its post exists; any other missing one stops the
+  // build, so a renamed post can't drop off the home page unseen.
+  eleventyConfig.addFilter("pickPosts", (posts, slugs, soon) => {
+    const by = new Map((posts || []).map((p) => [p.fileSlug, p]));
+    return (slugs || []).flatMap((s) => {
+      if (by.has(s)) return [by.get(s)];
+      if ((soon || []).includes(s)) return [];
+      throw new Error(`landing.js names a post that does not exist: ${s}`);
+    });
+  });
+  eleventyConfig.addFilter("withoutSlugs", (posts, slugs) => {
+    const out = new Set(slugs || []);
+    return (posts || []).filter((p) => !out.has(p.fileSlug));
+  });
+
   // ---- config ----
   return {
     dir: {
