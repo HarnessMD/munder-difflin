@@ -103,6 +103,6 @@ Two more catches in the Migrate from V1 guide: V2 "does not run language servers
 
 ## OpenCode in Munder Difflin
 
-Munder Difflin's [README](https://github.com/HarnessMD/munder-difflin), read 13 Nov 2026, names OpenCode among the agent CLIs it "Wraps". For comparisons, see [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/) and [Claude Code alternatives](/blog/claude-code-alternatives/).
+Munder Difflin's [README](https://github.com/HarnessMD/munder-difflin), read 13 Nov 2026, names OpenCode among the agent CLIs it "Wraps". OpenCode needs our Pro, Max or Teams plan. See [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/) and [Claude Code alternatives](/blog/claude-code-alternatives/).
 
 <link rel="stylesheet" href="/blog/assets/media/opencode-2-0/motion.css"><script defer src="/blog/assets/media/opencode-2-0/motion.js"></script>

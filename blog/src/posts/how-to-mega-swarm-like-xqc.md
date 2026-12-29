@@ -52,7 +52,7 @@ Every way below does the same three things. One lead holds the plan. Workers tak
 
 ## 1. Munder Difflin: an office that swarms for you
 
-Munder Difflin turns a mega swarm into an office you can watch. You tell Michael, the orchestrator, what you want. He splits it into tasks and hands each one to the right agent. Each agent runs the real command line tool, like Claude Code, Codex or Gemini CLI, signed in with your own plan, so you can mix them the way xQc mixed Claude and Codex.
+Munder Difflin turns a mega swarm into an office you can watch. You tell Michael, the orchestrator, what you want. He splits it into tasks and hands each one to the right agent. Each agent runs the real command line tool, like Claude Code or Codex, signed in with your own plan, so you can mix them the way xQc mixed Claude and Codex.
 
 A board shows who is on what. A circuit breaker watches every agent for loops and runaway spend, and you can set a token cap for each agent.
 

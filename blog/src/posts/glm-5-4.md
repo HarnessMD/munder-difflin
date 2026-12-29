@@ -25,7 +25,7 @@ faq:
 
 GLM-5.4, Z.ai's first loop transformer model, is now open weights and has a public API. The download is about 780 GB, so it needs a server, not a laptop. You can also use it in the GLM Coding Plan, ZCode and Z.ai Chat. Checked 24 Dec 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with engines such as Claude Code, Codex and Gemini CLI. ZCode is a separate app, Z.ai's own. Setup for ours is in the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with engines such as Claude Code and Codex. ZCode is a separate app, Z.ai's own. Setup for ours is in the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 | GLM-5.4 at a glance | As of 24 Dec 2026 |
 | --- | --- |

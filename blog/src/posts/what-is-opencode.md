@@ -24,7 +24,7 @@ faq:
 
 OpenCode is an open source AI coding agent made by Anomaly, the company behind the SST framework, released under the MIT licence. It reads your repo, edits files and runs commands from your terminal, a desktop app or your IDE, using any of 75+ model providers, local models included. Checked on opencode.ai and GitHub on 29 Sep 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It can run OpenCode agents next to Claude Code and Codex; the [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs OpenCode on our Pro, Max and Teams plans; the [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is OpenCode?
 
@@ -116,7 +116,7 @@ OpenCode if you want to choose the model, Claude Code if you want Anthropic's ow
 
 **Pick OpenCode if** you want to switch models per task, run local models, or reuse a Copilot or ChatGPT subscription.
 
-**Pick Munder Difflin if** you'd rather not choose: it runs all three side by side, each agent a real CLI in its own terminal.
+**Pick Munder Difflin if** you'd rather not choose: it runs all three side by side on our Pro, Max and Teams plans.
 
 **Pick Claude Code if** you're on a Claude plan and want Anthropic's agent. Anthropic's gateway docs say it doesn't support routing Claude Code to non Claude models.
 
@@ -128,7 +128,7 @@ Our [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) comparison goes 
 
 ## Does Munder Difflin run OpenCode?
 
-Yes. In Munder Difflin 0.5.3, `src/shared/agentProvider.ts` lists OpenCode as an engine, with a comment naming anomalyco/opencode and ruling out the archived Go project. It starts the normal `opencode` interface in the agent's terminal and passes the brief with `--prompt`.
+Yes, except on Free. In Munder Difflin 0.5.3, `src/shared/agentProvider.ts` lists OpenCode as an engine, with a comment naming anomalyco/opencode and ruling out the archived Go project. It starts the normal `opencode` interface in the agent's terminal and passes the brief with `--prompt`.
 
 It picks no model for you. `--model provider/model` goes on the command only when you choose one, so otherwise OpenCode uses whatever you configured. If `opencode` is missing, the app installs it in that terminal, then relaunches the agent. Each agent gets an `OPENCODE_CONFIG_CONTENT` value that turns auto update off, and edit, bash and webfetch are set to allow only when the floor's Auto Mode is on.
 

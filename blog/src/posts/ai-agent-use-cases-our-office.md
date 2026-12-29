@@ -28,7 +28,7 @@ faq:
 
 We run our own company on [Munder Difflin](https://harnessmd.com/download), and these are the AI agent use cases on our floor: fourteen agents, each with one job, one way its work starts and one thing it hands back. Checked against our own records on 14 Oct 2026.
 
-Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. New here? The [install guide](/blog/how-to-install-and-use-munder-difflin/) gets you a working office, [your first hour](/blog/your-first-hour-with-munder-difflin/) covers the first jobs, and the [Guides hub](/blog/topics/guides/) has the rest.
+Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New here? The [install guide](/blog/how-to-install-and-use-munder-difflin/) gets you a working office, [your first hour](/blog/your-first-hour-with-munder-difflin/) covers the first jobs, and the [Guides hub](/blog/topics/guides/) has the rest.
 
 ## What does the whole floor look like?
 

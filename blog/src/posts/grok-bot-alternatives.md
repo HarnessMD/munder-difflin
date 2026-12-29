@@ -52,7 +52,7 @@ Nine, each tagged with where it runs.
 
 **1. ChatGPT dots (OpenAI's cloud).** The closest match, launched 29 Sep 2026, with plugins for over 4,000 apps. See [ChatGPT dots alternatives](/blog/chatgpt-dots-alternatives/).
 
-**2. Munder Difflin (your computer).** This is what we make, free and open source. Each agent runs on an engine you choose, such as Claude Code or Codex. Slack or a webhook can start work; skills, plugins and MCP servers add reach. Agents work on your computer, or in the Cloud Office, always on, with your computer off. Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+**2. Munder Difflin (your computer).** This is what we make, free and open source. Each agent runs on an engine you choose, such as Claude Code or Codex. Slack or a webhook can start work; skills, plugins and MCP servers add reach. Agents work on your computer, or in its paid Cloud Office, always on, with your computer off. Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 **3. ChatGPT Work (OpenAI's cloud, or your desktop).** OpenAI's [Work help page](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) says it runs in the cloud, can use local files in the desktop app and can start on a schedule or a Gmail, Slack or GitHub event.
 
@@ -78,7 +78,7 @@ The split: does work carry on with your laptop shut?
 | --- | --- | --- | --- | --- | --- |
 | Grok Bot | SpaceXSI's cloud, US | Yes | Grok Bot picks | Premium or higher, legacy Grok Build, linked SuperGrok | Premium, $30/month on 27 Dec 2026. |
 | ChatGPT dots | OpenAI's cloud | Yes | OpenAI | Plus, Pro and Business, 18+ | ChatGPT Plus, checked 24 Dec 2026. |
-| Munder Difflin | Your computer or its Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | Free and open source. |
+| Munder Difflin | Your computer or its paid Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | App free and open source. |
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
 | Claude Cowork | Anthropic's cloud | Yes | Claude | Paid Claude plans | Claude Pro, $20/month on 30 Sep 2026. |
 | Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free in six countries, checked 24 Dec 2026. |

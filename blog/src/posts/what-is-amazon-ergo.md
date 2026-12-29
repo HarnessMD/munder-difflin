@@ -103,6 +103,6 @@ The other three cover a narrower focus, incorrect output and bias. On incorrect 
 
 For Kimi K3.1 Pro, which scores 77.9 to Ergo's 74.2 on DeepSWE in Amazon's runs, see [What is Kimi K3.1 Pro?](/blog/what-is-kimi-k3-1-pro/). Our [AWS re:Invent 2026 guide](/blog/aws-reinvent-2026-agent-team/) has the keynote times for the week.
 
-Munder Difflin's README, read 2 Dec 2026, calls it "a desktop app that runs a team of AI agents as an office you can watch." Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) walks through setup, and the [blog](/blog/) has the rest.
+Munder Difflin's README, read 2 Dec 2026, calls it "a desktop app that runs a team of AI agents as an office you can watch." Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) walks through setup, and the [blog](/blog/) has the rest.
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-amazon-ergo/motion.css"><script defer src="/blog/assets/media/what-is-amazon-ergo/motion.js"></script>

@@ -25,7 +25,7 @@ UI UX Pro Max is "An AI skill that provides design intelligence for building pro
 
 The README's troubleshooting notes that raising Claude Code's output token limit "can also increase latency and usage". We think that makes usage worth planning for; see [How to Get the Most Out of Your Claude Code Max Plan](/blog/claude-code-max-plan-tips/).
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is UI UX Pro Max?
 

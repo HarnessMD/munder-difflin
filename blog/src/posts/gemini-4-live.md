@@ -24,7 +24,7 @@ faq:
 
 Gemini 4 Live is Google's real time voice model and Gemini 4 Live Translate its live speech translation model, both [announced by Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) on 2 Dec 2026. Google says Gemini 4 Live is already available in Antigravity and the Gemini app, and both are rolling out in Google AI Studio and the Gemini Live API. Checked 3 Dec 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex.
 
 ## What is Gemini 4 Live?
 

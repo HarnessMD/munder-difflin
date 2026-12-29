@@ -712,7 +712,7 @@ Summary: We run our company on Munder Difflin. Every seat on our floor: what eac
 
 We run our own company on [Munder Difflin](https://harnessmd.com/download), and these are the AI agent use cases on our floor: fourteen agents, each with one job, one way its work starts and one thing it hands back. Checked against our own records on 14 Oct 2026.
 
-Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. New here? The [install guide](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/) gets you a working office, [your first hour](https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/) covers the first jobs, and the [Guides hub](https://munderdiffl.in/blog/topics/guides/) has the rest.
+Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New here? The [install guide](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/) gets you a working office, [your first hour](https://munderdiffl.in/blog/your-first-hour-with-munder-difflin/) covers the first jobs, and the [Guides hub](https://munderdiffl.in/blog/topics/guides/) has the rest.
 
 #### What does the whole floor look like?
 
@@ -981,7 +981,7 @@ Nine, each tagged with where it runs.
 
 **1. ChatGPT dots (OpenAI's cloud).** The closest match, launched 29 Sep 2026, with plugins for over 4,000 apps. See [ChatGPT dots alternatives](https://munderdiffl.in/blog/chatgpt-dots-alternatives/).
 
-**2. Munder Difflin (your computer).** This is what we make, free and open source. Each agent runs on an engine you choose, such as Claude Code or Codex. Slack or a webhook can start work; skills, plugins and MCP servers add reach. Agents work on your computer, or in the Cloud Office, always on, with your computer off. Start with the [install guide](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/).
+**2. Munder Difflin (your computer).** This is what we make, free and open source. Each agent runs on an engine you choose, such as Claude Code or Codex. Slack or a webhook can start work; skills, plugins and MCP servers add reach. Agents work on your computer, or in its paid Cloud Office, always on, with your computer off. Start with the [install guide](https://munderdiffl.in/blog/how-to-install-and-use-munder-difflin/).
 
 **3. ChatGPT Work (OpenAI's cloud, or your desktop).** OpenAI's [Work help page](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) says it runs in the cloud, can use local files in the desktop app and can start on a schedule or a Gmail, Slack or GitHub event.
 
@@ -1007,7 +1007,7 @@ The split: does work carry on with your laptop shut?
 | --- | --- | --- | --- | --- | --- |
 | Grok Bot | SpaceXSI's cloud, US | Yes | Grok Bot picks | Premium or higher, legacy Grok Build, linked SuperGrok | Premium, $30/month on 27 Dec 2026. |
 | ChatGPT dots | OpenAI's cloud | Yes | OpenAI | Plus, Pro and Business, 18+ | ChatGPT Plus, checked 24 Dec 2026. |
-| Munder Difflin | Your computer or its Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | Free and open source. |
+| Munder Difflin | Your computer or its paid Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | App free and open source. |
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
 | Claude Cowork | Anthropic's cloud | Yes | Claude | Paid Claude plans | Claude Pro, $20/month on 30 Sep 2026. |
 | Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free in six countries, checked 24 Dec 2026. |
@@ -1122,7 +1122,7 @@ The setup is more than one download. The README lists Python 3.12 or newer, `uv`
 
 Everything goes through a server. Even solo, you run one on your laptop and every client attaches to it. That is what makes shared sessions possible, and it is more moving parts than one person at one desk needs. Our piece on [local first vs cloud agent SDKs](https://munderdiffl.in/blog/local-first-vs-cloud-agent-sdks/) covers that trade in general.
 
-If a server is more than you need, [Munder Difflin](https://harnessmd.com/download) is the local version of the idea: a free and open source desktop app for macOS, Windows and Linux where every agent is a real CLI in its own terminal, across twelve providers including Claude Code, Codex, Gemini CLI, Copilot and Cursor. Michael, your clone, takes your brief and hands out the work, agents share memory, and per agent token caps plus a circuit breaker keep spend in check. It has no server wide policy layer like Omnigent's. Its agents run on your computer, or in its Cloud Office with your computer off.
+If a server is more than you need, [Munder Difflin](https://harnessmd.com/download) is the local version of the idea: a free and open source desktop app for macOS, Windows and Linux where every agent is a real CLI in its own terminal, on engines such as Claude Code and Codex. Michael, your clone, takes your brief and hands out the work, agents share memory, and per agent token caps plus a circuit breaker keep spend in check. It has no server wide policy layer like Omnigent's. Its agents run on your computer, or in its paid Cloud Office with your computer off.
 
 Governance is written as code. Omnigent policies return allow, deny or ask, and they stack at three levels: server wide for admins, per agent in the YAML, and per session in the UI, with session rules checked first. Built-in handlers ask before file and shell tool calls, cap tool calls per session and block expensive models past a spend limit, with optional warnings before that. You can toggle the built-ins in the UI, but a rule beyond them means writing a Python handler, which is either a relief or a chore depending on who owns Python on your team. On the managed service, [Databricks' docs](https://docs.databricks.com/aws/en/omnigent/) (updated 11 Sep 2026) say only the built-in contextual policies are supported.
 

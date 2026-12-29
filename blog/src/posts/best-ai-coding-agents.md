@@ -61,7 +61,7 @@ Aider deserves a flag. Its last release is 0.86.2, published to PyPI on 12 Feb 2
 Pick by where you work and what you already pay for, not by a leaderboard.
 
 1. **Pick Claude Code if** you work in the terminal and hand the agent long, multi file tasks. [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) covers the head to head.
-2. **Pick [Munder Difflin](https://harnessmd.com/download) if** you want to run several of these at once, free and open source. It is not a coding agent itself. It is a desktop app that runs seven of the ten tools in this table side by side (all but Cline, Aider and Devin), with an orchestrator you brief, and it is MIT licensed.
+2. **Pick [Munder Difflin](https://harnessmd.com/download) if** you want to run several of these at once, free and open source. It is not a coding agent itself. It is a desktop app that runs seven of the ten tools in this table side by side (all but Cline, Aider and Devin; our Free plan starts only Claude Code, Codex and Antigravity), with an orchestrator you brief, and it is MIT licensed.
 3. **Pick Cursor if** you want the agent inside your editor with the least setup. See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/).
 4. **Pick Codex if** you already have ChatGPT. Every plan includes it, even Free.
 5. **Pick GitHub Copilot if** your team's issues and reviews already live on GitHub.

@@ -14,7 +14,7 @@ tags: ["Daily Brief", "Claude Code", "Codex", "Skills", "Open Source"]
 
 Agent tools today, 12 Oct 2026, in one line: WordCraft shipped a Word clone that agents can drive through an MCP server, Google's Genkit Dart reached 1.0, and a report on 500 billion tokens of decompilation started the day's argument. Every number was checked on 12 Oct, after [the 11 Oct edition](/blog/agent-tools-today-2026-10-11/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-12/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small yellow doorbell hangs on a white background. Three push buttons sit below it, each joined to the bell by a wire. The buttons are pressed one after another and the same bell rings each time. Four labels appear one after another: ribbon, command-line tool, MCP server, 422 commands."><figcaption>The WordCraft README on 12 Oct 2026 says the same 422 commands drive the ribbon, a command-line tool and an MCP server. The drawing shows the commands as one doorbell with three buttons. Tap a label to press its button.</figcaption></figure>
 

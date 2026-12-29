@@ -14,7 +14,7 @@ tags: ["Daily Brief", "Claude Code", "Codex", "Skills", "Open Source"]
 
 Agent tools today, 11 Oct 2026, in one line: Anthropic put dynamic workflows into Claude Managed Agents, TypeSafe AI said it raised $870 million, and OpenCode shipped the release that leads to OpenCode 2. Every number was checked on 11 Oct, after [the 9 Oct edition](/blog/agent-tools-today-2026-10-09/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-11/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small yellow music box sits on a white background. A paper strip with punched holes feeds into it. The teeth of its comb light up in groups, one group after another. One line of notes comes out of the other side. Three labels appear one after another: a program, many agents in phases, results combined."><figcaption>Anthropic's release notes entry of 9 Oct 2026 describes a workflow as a program that runs many agents in phases and combines their results. The drawing shows the program as the paper strip in a music box. Tap a label to light up its part of the box.</figcaption></figure>
 

@@ -14,7 +14,7 @@ tags: ["Daily Brief", "OpenCode", "Claude Code", "MCP", "Open Source"]
 
 Agent tools today, 15 Oct 2026, in one line: Anomaly shipped OpenCode 2.0, a fresh Hermes Agent v0.22.0 desktop install sets itself up on a free trial model, and the loudest argument was whether agents go rogue or labs skip security basics. Every number was checked on 15 Oct. The edition before this one on the site is [13 Oct](/blog/agent-tools-today-2026-10-13/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-15/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A jigsaw puzzle on a white background. Four pieces slide in one after another and lock together, labelled Service, Code Mode, Background and Plugins. A final piece in the middle reads 2.0."><figcaption>Anomaly's OpenCode 2.0 post lists a background service, Code Mode, background tasks and a rebuilt plugin system among its changes. The drawing shows them as puzzle pieces. Tap the puzzle to scatter and rebuild it.</figcaption></figure>
 

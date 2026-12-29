@@ -25,7 +25,7 @@ Superpowers is "a complete software development methodology for your coding agen
 
 The README says "It's not uncommon for your agent to work autonomously for a couple hours at a time". We think runs that long make usage limits worth planning for; see [How to Get the Most Out of Your Claude Code Max Plan](/blog/claude-code-max-plan-tips/).
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is Superpowers?
 

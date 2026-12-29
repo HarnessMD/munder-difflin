@@ -71,7 +71,7 @@ Our [Codex vs ChatGPT](/blog/codex-vs-chatgpt/) page explains which product does
 You have five routes, and the first one costs nothing but time:
 
 1. **Wait for the reset.** Settings, Usage shows both reset times. On Plus, a five hour reset does not refill the weekly allowance. If Usage shows a saved reset, you may be able to use it now: the rules are in [Codex reset](/blog/codex-reset/).
-2. **Munder Difflin.** Each agent in the office runs on an engine you choose, such as Claude Code, Codex or Gemini CLI, so a long task can move to an agent on an engine whose plan still has room while your OpenAI allowance resets. It does not raise OpenAI's limit; it spreads work across the plans you already have.
+2. **Munder Difflin.** Each agent in the office runs on an engine you choose, such as Claude Code or Codex, so a long task can move to an agent on an engine whose plan still has room while your OpenAI allowance resets. It does not raise OpenAI's limit; it spreads work across the plans you already have.
 3. **Buy credits.** OpenAI says you can buy credits for eligible features where available. On Business, workspace credits cover only eligible requests and spending limits still apply.
 4. **Upgrade your plan.** Pro and Business Premium drop the five hour window.
 5. **Keep chatting on Instant.** Text chats on Instant keep working after the limit, so questions and drafts can go on while the heavy work waits.

@@ -31,7 +31,7 @@ faq:
   - q: "Are SequentialAgent and ParallelAgent deprecated in Google ADK?"
     a: "Yes. Google ADK for Python 2.17.1 marks both as deprecated in favour of Workflow. They are still available in that version."
   - q: "Can one agent swarm use Claude, GPT and Gemini together?"
-    a: "Yes. In Munder Difflin you pick an engine for each agent, so one office can run Claude Code, Codex, Gemini CLI and a local model side by side."
+    a: "Yes. In Munder Difflin you pick an engine for each agent, so one office can run Claude Code, Codex, Antigravity (Gemini) and a local model side by side."
   - q: "How much more does a swarm cost than one agent?"
     a: "Anthropic measured about 15 times the tokens of a chat for its multi agent research system, against about 4 times for a single agent. Cap spend per run or per agent before you scale up."
 ---
@@ -123,7 +123,7 @@ Yes. Cursor built SQLite compatible databases in Rust. In July 2026, costs for i
 
 <figure class="mg" data-scene="cost"><img src="/blog/assets/media/how-to-build-an-agent-swarm/cost.png" width="1600" height="960" loading="lazy" decoding="async" alt="Two price tags compare Cursor’s mixed model run at $1,339 with the single model configuration at $10,565."><figcaption>Both configurations passed sqllogictest in Cursor’s July 2026 study.</figcaption></figure>
 
-A framework can route requests to different models. In Munder Difflin, pick an engine for each desk. Claude Code, Codex, Gemini CLI and OpenCode with a local model can share an office. Michael, the orchestrator, routes jobs through a board and mailboxes.
+A framework can route requests to different models. In Munder Difflin, pick an engine for each desk. Claude Code, Codex, Antigravity and Crush with a local model can share an office. Michael, the orchestrator, routes jobs through a board and mailboxes.
 
 In October 2026 [our research scout](/blog/ai-agent-use-cases-our-office/) ran on Antigravity while other agents ran on Claude Code. The scout supplied links for the writer to work from.
 

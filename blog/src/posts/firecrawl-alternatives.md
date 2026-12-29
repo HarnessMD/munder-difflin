@@ -60,7 +60,7 @@ We think Crawl4AI is the nearest fit: an open source crawler with a hosted API b
 
 ## 2. Munder Difflin: a team of agents, not a scraper
 
-Munder Difflin is not a scraper: it is a desktop app that runs a team of agents, who do the work the web data is for. Its [README](https://github.com/HarnessMD/munder-difflin), read 25 Nov 2026, says you "hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." Agents run on engines such as Claude Code, Codex and Gemini CLI and can use MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is not a scraper: it is a desktop app that runs a team of agents, who do the work the web data is for. Its [README](https://github.com/HarnessMD/munder-difflin), read 25 Nov 2026, says you "hand them work in plain words: research, writing, analysis, planning, support, operations, and code too." Agents run on engines such as Claude Code and Codex and can use MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Jina Reader: Markdown from a URL prefix
 

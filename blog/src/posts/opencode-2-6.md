@@ -25,7 +25,7 @@ faq:
 
 If you use OpenCode in the terminal or the desktop app, upgrade to [OpenCode 2.6.4](https://github.com/anomalyco/opencode/releases/tag/v2.6.4) unless you depend on an older desktop plugin for the graphical interface (GUI). If you held off because your iPhone could not run OpenCode Web, check again. The minimum fell from iOS 27 in [2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0) to iOS 17.4 in 2.6.4.
 
-To run OpenCode beside other agents, there is [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to OpenCode? Read [what is OpenCode](/blog/what-is-opencode/), [OpenCode 2.4](/blog/opencode-2-4/) or the [Concepts hub](/blog/topics/concepts/).
+To run OpenCode beside other agents, there is [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. OpenCode needs our Pro, Max or Teams plan. New to OpenCode? Read [what is OpenCode](/blog/what-is-opencode/), [OpenCode 2.4](/blog/opencode-2-4/) or the [Concepts hub](/blog/topics/concepts/).
 
 ## Should you upgrade to OpenCode 2.6 now?
 
@@ -126,7 +126,7 @@ The [macOS accent picker](https://github.com/anomalyco/opencode/issues/72199) an
 
 ## Can Munder Difflin run OpenCode?
 
-Yes. Its [README](https://github.com/HarnessMD/munder-difflin), read on 18 Dec 2026, lists OpenCode under Engines and says "Each agent runs the real CLI you already use". See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/), or compare [OpenCode alternatives](/blog/opencode-alternatives/).
+Yes, on our Pro, Max and Teams plans. Its [README](https://github.com/HarnessMD/munder-difflin), read on 18 Dec 2026, lists OpenCode under Engines and says "Each agent runs the real CLI you already use". See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/), or compare [OpenCode alternatives](/blog/opencode-alternatives/).
 
 ## OpenCode 2.6 facts, checked 18 Dec 2026
 

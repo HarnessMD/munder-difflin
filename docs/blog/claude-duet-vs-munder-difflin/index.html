@@ -98,9 +98,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Munder Difflin made by Anthropic?", "acceptedAnswer": { "@type": "Answer", "text": "No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic's Claude Code as one of its engines, next to Codex, Gemini CLI, OpenCode and others. Claude Duet is Anthropic's own app." } },
+    { "@type": "Question", "name": "Is Munder Difflin made by Anthropic?", "acceptedAnswer": { "@type": "Answer", "text": "No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic's Claude Code as one of its engines, next to Codex, Antigravity, Grok and others. Claude Duet is Anthropic's own app." } },
     { "@type": "Question", "name": "Can Munder Difflin work with my business apps like Claude Duet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, through what you connect. Its agents do research, writing, email drafts, analysis, ops and code, and reach other apps through MCP servers, skills and plugins you add, plus Slack and webhooks. Duet comes with more than 6,000 connectors in the Claude Marketplace, ready from your Claude account." } },
-    { "@type": "Question", "name": "Does Munder Difflin work while my computer is off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in the Munder Difflin Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic's virtual machine." } },
+    { "@type": "Question", "name": "Does Munder Difflin work while my computer is off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in Munder Difflin's paid Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic's virtual machine." } },
     { "@type": "Question", "name": "Can I use both?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. They do not overlap much. Duet can brief you on your inbox and invoices in the morning, while a Munder Difflin team runs your research, reports, ops and code on a schedule. Both can use the same Claude subscription, so watch your usage page." } }
     
   ]
@@ -238,9 +238,9 @@
         <section class="sec" aria-labelledby="what-is-the-main-difference">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-main-difference" tabindex="-1">What is the main difference? <a class="anchor" href="#what-is-the-main-difference" aria-hidden="true">#</a></h2>
-<p>One agent versus a team. Duet is a single agent: you talk to it “in one ongoing thread”, by typing or voice, and it carries over your memory, skills and connected apps from your Claude account. Munder Difflin runs several named agents with their own roles, such as research, writing, ops or code. Each runs on an engine you pick, such as Claude Code, Codex, Gemini CLI, OpenCode or Qwen Code. They pass messages through a shared hive, which the README describes as “a local git repo of plain files”, and an orchestrator called Michael routes the work.</p>
+<p>One agent versus a team. Duet is a single agent: you talk to it “in one ongoing thread”, by typing or voice, and it carries over your memory, skills and connected apps from your Claude account. Munder Difflin runs several named agents with their own roles, such as research, writing, ops or code. Each runs on an engine you pick, such as Claude Code, Codex or Qwen Code. They pass messages through a shared hive, which the README describes as “a local git repo of plain files”, and an orchestrator called Michael routes the work.</p>
 <figure class="mg" data-scene="team"><img src="/blog/assets/media/claude-duet-vs-munder-difflin/team.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On the left, under Claude Duet, message bubbles stack in one ongoing thread. On the right, under Munder Difflin, terminal tiles for Claude Code, Codex, Gemini CLI and OpenCode pass envelopes through a central Shared hive box. Tap Add an agent to add a Qwen Code tile."><figcaption>One thread versus a team that shares a hive. Based on Anthropic's Duet pages and the Munder Difflin README, 22 Oct 2026.</figcaption></figure>
-<p>Where they run differs too. Duet “has a virtual machine with its own browser”, so it keeps working with your laptop and phone off. Munder Difflin runs on macOS, Windows or Linux, and its agents work there while that computer is awake. Its Cloud Office runs them in the cloud, always on, so work goes on with the computer off.</p>
+<p>Where they run differs too. Duet “has a virtual machine with its own browser”, so it keeps working with your laptop and phone off. Munder Difflin runs on macOS, Windows or Linux, and its agents work there while that computer is awake. Its paid Cloud Office runs them in the cloud, always on, so work goes on with the computer off.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-they-keep-you-in-control">
@@ -302,12 +302,12 @@
 <tr>
 <td>Runs on</td>
 <td>Anthropic’s virtual machine</td>
-<td>Your computer, or the Cloud Office, always on</td>
+<td>Your computer, or its paid Cloud Office, always on</td>
 </tr>
 <tr>
 <td>Works with</td>
 <td>More than 6,000 connectors and plugins</td>
-<td>MCP servers, skills and plugins; engines such as Claude Code, Codex and Gemini CLI</td>
+<td>MCP servers, skills and plugins; engines such as Claude Code and Codex</td>
 </tr>
 <tr>
 <td>Acts first by</td>
@@ -327,7 +327,7 @@
 </tbody>
 </table>
 </div>
-<p>Be honest about the catch on our side. Munder Difflin needs an engine such as Claude Code installed and signed in, a little setup per agent, and a computer that stays awake unless agents run in the Cloud Office. Duet needs none of that: Anthropic says setup “requires minimal work” because your memory, skills and connected apps carry over from your Claude account.</p>
+<p>Be honest about the catch on our side. Munder Difflin needs an engine such as Claude Code installed and signed in, a little setup per agent, and a computer that stays awake unless agents run in its paid Cloud Office. Duet needs none of that: Anthropic says setup “requires minimal work” because your memory, skills and connected apps carry over from your Claude account.</p>
 <p>Duet is the better pick if your day is email, invoices, payroll and contracts, and you are in the US on Pro or Max. Munder Difflin is the better pick if you want a team that splits research, writing, analysis, ops and code, if you are outside the US, or if you want several engines at once. <a href="/blog/build-your-own-claude-duet/">Build your own Claude Duet</a> shows a morning brief agent, step by step, and <a href="/blog/claude-duet-alternatives/">Claude Duet alternatives</a> lists more options. New to Munder Difflin? Start with <a href="/blog/your-first-hour-with-munder-difflin/">your first hour</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-duet-vs-munder-difflin/motion.css"><script defer src="/blog/assets/media/claude-duet-vs-munder-difflin/motion.js"></script>
 
@@ -335,9 +335,9 @@
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is Munder Difflin made by Anthropic?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic&#39;s Claude Code as one of its engines, next to Codex, Gemini CLI, OpenCode and others. Claude Duet is Anthropic&#39;s own app.</p></details>
+          <details open><summary>Is Munder Difflin made by Anthropic?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Munder Difflin is an independent open source project, and we make it. It runs Anthropic&#39;s Claude Code as one of its engines, next to Codex, Antigravity, Grok and others. Claude Duet is Anthropic&#39;s own app.</p></details>
           <details><summary>Can Munder Difflin work with my business apps like Claude Duet?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, through what you connect. Its agents do research, writing, email drafts, analysis, ops and code, and reach other apps through MCP servers, skills and plugins you add, plus Slack and webhooks. Duet comes with more than 6,000 connectors in the Claude Marketplace, ready from your Claude account.</p></details>
-          <details><summary>Does Munder Difflin work while my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in the Munder Difflin Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic&#39;s virtual machine.</p></details>
+          <details><summary>Does Munder Difflin work while my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in Munder Difflin&#39;s paid Cloud Office, which runs agents in the cloud, always on, so work goes on with your computer off. On your own computer, the app has a setting that keeps it awake while agents are live. A dedicated mobile app is coming soon. Claude Duet already runs in Anthropic&#39;s virtual machine.</p></details>
           <details><summary>Can I use both?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. They do not overlap much. Duet can brief you on your inbox and invoices in the morning, while a Munder Difflin team runs your research, reports, ops and code on a schedule. Both can use the same Claude subscription, so watch your usage page.</p></details>
         </section>
 

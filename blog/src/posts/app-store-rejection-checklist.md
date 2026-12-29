@@ -24,7 +24,7 @@ faq:
 
 An app store rejection checklist is a list of the causes reviewers reject apps for, checked before you submit; the [App Store Compliance Playbook](https://github.com/mjmirza/app-store-compliance) (mjmirza/app-store-compliance) turns one into a scan you can run from a terminal or an AI coding tool. Checked 27 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI, and can use skills, MCP servers and plugins. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex, and can use skills, MCP servers and plugins. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## Why do apps get rejected?
 

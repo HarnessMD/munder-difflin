@@ -24,7 +24,7 @@ faq:
 
 Google made its [Workspace MCP servers generally available](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html) on 24 Nov 2026, and the Gmail server can search, read and draft mail, but its reference lists no tool that sends. Eight servers are GA, and each needs an OAuth client marked for AI agents. Checked 26 Nov 2026.
 
-Running agents that use MCP servers? [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI, and its agents can use MCP servers. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+Running agents that use MCP servers? [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex, and its agents can use MCP servers. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What did Google ship on 24 Nov 2026?
 

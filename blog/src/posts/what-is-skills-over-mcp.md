@@ -23,7 +23,7 @@ faq:
 
 Skills over MCP lets an MCP server publish skills alongside its tools, so Claude learns how to do a job with them, not only what they are. [Anthropic put it in public beta](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) in Claude and Claude Code on 24 Nov 2026, with Tasks and Elicitation generally available. Checked 25 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is Skills over MCP?
 

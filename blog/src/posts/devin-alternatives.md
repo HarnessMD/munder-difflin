@@ -48,7 +48,7 @@ We think OpenHands is the most complete open source pick. Its [README](https://g
 
 ## 2. Munder Difflin: a team of agents for all your work
 
-Munder Difflin runs a team of agents, not one agent for code. Its [README](https://github.com/HarnessMD/munder-difflin), read 21 Nov 2026, says "Use the subscriptions you already pay for to run an office of AI agents on your own computer." You hand them work "in plain words: research, writing, analysis, planning, support, operations, and code too." Each agent can run an engine such as Claude Code, Codex or Gemini CLI, use MCP servers, skills and plugins, and take work from Slack or webhooks. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of agents, not one agent for code. Its [README](https://github.com/HarnessMD/munder-difflin), read 21 Nov 2026, says "Use the subscriptions you already pay for to run an office of AI agents on your own computer." You hand them work "in plain words: research, writing, analysis, planning, support, operations, and code too." Each agent can run an engine such as Claude Code or Codex, use MCP servers, skills and plugins, and take work from Slack or webhooks. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. OpenAI Codex: cloud tasks on a ChatGPT plan
 
@@ -73,7 +73,7 @@ OpenComputer is new as a Devin alternative. Its [README](https://github.com/digg
 Our view:
 
 - Open source, on your own machine or servers: OpenHands.
-- A team of agents for code, research, writing and ops, on your computer or in the Cloud Office: Munder Difflin.
+- A team of agents for code, research, writing and ops, on your computer or in its paid Cloud Office: Munder Difflin.
 - A ChatGPT plan: OpenAI Codex.
 - Code on GitHub: GitHub Copilot.
 - Google and Gemini: Antigravity.
@@ -89,7 +89,7 @@ Checked 21 Nov 2026, except Copilot's plans and Antigravity, checked 25 Dec 2026
 | Tool | Licence | Runs where | Latest release or plan | Price, 21 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | OpenHands | MIT | Local, Docker, VMs, cloud | v1.43.0, 20 Nov | Free to self host. |
-| Munder Difflin | Free and open source | Your computer, or the Cloud Office | See the download page | Desktop app free. |
+| Munder Difflin | App free and open source | Your computer, or its paid Cloud Office | See the download page | Desktop app free. |
 | OpenAI Codex | CLI Apache 2.0 | OpenAI cloud, CLI | Plus, Pro | Plus $20 a month. |
 | GitHub Copilot | Closed source | Cloud sandbox, Actions | Paid plans; GitHub's pages disagree on Free | Pro $10 per user per month. |
 | Google Antigravity | Google service | Google's cloud | Free, AI Plus, AI Pro, AI Ultra | Free plan included, 25 Dec 2026. |

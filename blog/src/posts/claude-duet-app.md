@@ -97,7 +97,7 @@ It messages you first. It runs on Claude Opus by default (Opus 5.5 on 10 Dec 202
 Use something that works where you are. If your plan is billed in the UK, Switzerland or the EEA, you are on Free, or your company is on Enterprise, three places to start:
 
 1. [Claude Duet alternatives](/blog/claude-duet-alternatives/): agents for the jobs Duet does not do.
-2. [Munder Difflin](https://harnessmd.com/download): free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. Setup is in our [install guide](/blog/how-to-install-and-use-munder-difflin/).
+2. [Munder Difflin](https://harnessmd.com/download): free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. Setup is in our [install guide](/blog/how-to-install-and-use-munder-difflin/).
 3. [Build your own Claude Duet](/blog/build-your-own-claude-duet/): a daily brief you set up yourself.
 
 More guides like this one sit on our [guides page](/blog/topics/guides/).

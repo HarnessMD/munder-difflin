@@ -26,7 +26,7 @@ On 30 Nov 2026 Cursor became the Grok Build desktop app, as [grok.com announced]
 
 Our view: Premium is the real starting plan for coding, because Plus runs Grok Build's own models only.
 
-If you run Cursor's CLI next to other agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, and Cursor's `cursor-agent` is one of the engines it can run ([setup guide](/blog/how-to-install-and-use-munder-difflin/)).
+If you run Cursor's CLI next to other agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, and Cursor's `cursor-agent` runs on our Pro, Max and Teams plans ([setup guide](/blog/how-to-install-and-use-munder-difflin/)).
 
 ## How much does Cursor cost?
 

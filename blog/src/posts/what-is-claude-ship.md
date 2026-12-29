@@ -23,7 +23,7 @@ faq:
 
 Claude Ship is Anthropic's set of agents for GitHub pull requests, announced on 23 Nov 2026. In [Anthropic's words](https://claude.com/blog/introducing-claude-ship), "Claude can now review pull requests, fix them, and approve the ones that a team's policy allows." It has three agents, Code Review, PR Steward and Claude Approvals, on Team and Enterprise plans. Checked on 24 Nov 2026.
 
-If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run AI agents, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What is Claude Ship?
 

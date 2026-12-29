@@ -14,11 +14,11 @@ faq:
   - q: "Is GitHub Copilot CLI free?"
     a: "There is a free way in. GitHub's docs say \"GitHub Copilot CLI is available with all Copilot plans\", and on 19 Nov 2026 the plans page listed Free at $0 with \"Limited chat and agent usage\". Pro was $10 per user a month with $15 monthly total credits. Use is metered in AI credits by the tokens processed."
   - q: "What is the best GitHub Copilot CLI alternative?"
-    a: "Our view: Claude Code, because it is the same kind of agent in your terminal and editor. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a Cloud Office that keeps working with your computer off. Codex CLI, OpenCode and Qwen Code follow."
+    a: "Our view: Claude Code, because it is the same kind of agent in your terminal and editor. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a paid Cloud Office that keeps working with your computer off. Codex CLI, OpenCode and Qwen Code follow."
   - q: "Is there an open source Copilot CLI alternative?"
     a: "Yes. OpenCode is MIT licensed. Munder Difflin is free and open source. Qwen Code and Codex CLI are Apache 2.0. Copilot CLI itself ships under GitHub's own licence, which allows redistribution only \"in unmodified form\". Checked 19 Nov 2026."
   - q: "Can I keep my Copilot subscription and use another agent?"
-    a: "Yes. OpenCode's site, read 19 Nov 2026, says \"Log in with ChatGPT Plus or Pro or GitHub Copilot.\" Munder Difflin's README lists \"GitHub Copilot CLI\" among the CLIs it wraps, so Copilot CLI can run next to Claude Code or Codex."
+    a: "Yes. OpenCode's site, read 19 Nov 2026, says \"Log in with ChatGPT Plus or Pro or GitHub Copilot.\" Munder Difflin's README lists \"GitHub Copilot CLI\" among the CLIs it wraps, so Copilot CLI can run next to Claude Code or Codex on our Pro, Max and Teams plans."
 ---
 
 Our view: Claude Code is the closest GitHub Copilot CLI alternative, because it is the same kind of agent, in your terminal and your editor. Checked 19 Nov 2026.
@@ -61,7 +61,7 @@ Five, checked on 19 Nov 2026. The four from other makers each shipped a stable r
 | Tool | In its own words | Licence | How you pay, 19 Nov 2026 | Newest release |
 | --- | --- | --- | --- | --- |
 | Claude Code | "agentic coding tool" | None listed on GitHub | Pro $17 a month billed yearly, $20 monthly. | v2.1.328, 19 Nov 2026 |
-| Munder Difflin | A team of AI agents for knowledge work, coding included | Free and open source | Desktop app free. | Cloud Office live |
+| Munder Difflin | A team of AI agents for knowledge work, coding included | Free and open source | Desktop app free. | Paid Cloud Office live |
 | Codex CLI | "a coding agent from OpenAI" | Apache 2.0 | Plus $20 a month, or an API key | rust-v0.170.0, 18 Nov 2026 |
 | OpenCode | "The open source AI coding agent." | MIT | Free models; Go from $10 a month. | v2.3.2, 18 Nov 2026 |
 | Qwen Code | "The open-source AI coding agent" | Apache 2.0 | Qwen Plus or Pro, or an API key. | v0.28.0, 17 Nov 2026 |
@@ -72,7 +72,7 @@ Claude Code is the nearest fit. Anthropic's [docs](https://code.claude.com/docs/
 
 ## 2. Munder Difflin: keep Copilot CLI and add a team
 
-Munder Difflin is the pick when one agent at a time is the bottleneck. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and names "GitHub Copilot CLI" in the same list, so Copilot CLI can stay as one engine. Agents take work from Slack or a webhook and use MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits mixed work: research, writing, ops and code. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is the pick when one agent at a time is the bottleneck. Its [README](https://github.com/HarnessMD/munder-difflin), read 19 Nov 2026, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and names "GitHub Copilot CLI" in the same list, so Copilot CLI can stay as one engine on our Pro, Max and Teams plans. Agents take work from Slack or a webhook and use MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits mixed work: research, writing, ops and code. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Codex CLI: for a ChatGPT plan
 
@@ -91,7 +91,7 @@ Qwen Code suits people who want an open agent and open models. Its [README](http
 Pick by who pays for the model. Our view:
 
 - Claude plan: Claude Code.
-- Team of agents for all kinds of work, on your computer or in the Cloud Office: Munder Difflin.
+- Team of agents for all kinds of work, on your computer or in its paid Cloud Office: Munder Difflin.
 - ChatGPT plan: Codex CLI.
 - Any model, Copilot login included: OpenCode.
 - Qwen models or local models: Qwen Code.

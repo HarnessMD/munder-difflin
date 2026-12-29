@@ -26,7 +26,7 @@ faq:
 
 On 20 Nov 2026 the mathematician Levent Alpöge announced a [proof of the Riemann Hypothesis](https://alpo.ge/remark.pdf) that Alpöge says came from "working with Claude", presented only as Lean code. On 21 Nov the [Lean and Mathlib communities](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) wrote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." Updated 26 Nov 2026.
 
-If you run Claude yourself, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI. People use it to run long Claude Code jobs on their own computer or in the Cloud Office, where agents run in the cloud, always on, even with your computer off. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run Claude yourself, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex. People use it to run long Claude Code jobs on their own computer or in its paid Cloud Office, where agents run in the cloud, always on, even with your computer off. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 ## What happened with the Riemann Hypothesis proof?
 

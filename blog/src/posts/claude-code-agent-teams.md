@@ -25,7 +25,7 @@ Claude Code agent teams let one lead session run several teammate sessions that 
 
 Our sources are Anthropic's [agent teams docs](https://code.claude.com/docs/en/agent-teams) and [costs page](https://code.claude.com/docs/en/costs), plus the Claude Code [GitHub releases](https://github.com/anthropics/claude-code/releases), all read on 8 Oct 2026. New here? See [how to use Claude Code](/blog/how-to-use-claude-code/) or the [concepts hub](/blog/topics/concepts/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It is not part of agent teams. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It is not part of agent teams. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it.
 
 ## What are Claude Code agent teams?
 

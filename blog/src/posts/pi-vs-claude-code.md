@@ -20,12 +20,12 @@ faq:
   - q: "Does Pi have plan mode like Claude Code?"
     a: "Not built in. Pi's README says it skips subagents and plan mode on purpose, and asks you to build what you want or install a package that does it. Claude Code has plan mode as one of its permission modes."
   - q: "Can I run Pi and Claude Code together?"
-    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi and Claude Code are both engines its agents can run on."
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi and Claude Code are both engines its agents can run on; Pi needs our Pro, Max or Teams plan."
 ---
 
 Pick Pi if you want a free, MIT licensed agent you shape yourself on any of 40+ model providers; pick Claude Code if you want plan mode, subagents and permission modes in the box on Anthropic's models, from $20 a month billed monthly on 27 Dec 2026. Both work in your terminal.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi and Claude Code are both engines it runs. New to Pi? Start with [what is Pi agent](/blog/what-is-pi-agent/).
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs Claude Code, and Pi on our paid plans. New to Pi? Start with [what is Pi agent](/blog/what-is-pi-agent/).
 
 <figure class="mg" data-scene="box"><img src="/blog/assets/media/pi-vs-claude-code/box.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, two open boxes sit side by side. The Claude Code box fills with labelled cards: Plan mode, Subagents, Permission modes, Hooks, MCP. The Pi box holds four small cards, Read, Write, Edit and Bash, plus an empty dashed slot labelled Your extension that fills with a card when tapped."><figcaption>Pi's four default tools, per its CLI docs, against Claude Code's built in features, per its docs, read 27 Dec 2026. Pi also has MCP built in.</figcaption></figure>
 

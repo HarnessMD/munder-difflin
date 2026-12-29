@@ -95,7 +95,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is the difference between ChatGPT dots and Munder Difflin?", "acceptedAnswer": { "@type": "Answer", "text": "A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code, Codex or Gemini CLI." } },
+    { "@type": "Question", "name": "What is the difference between ChatGPT dots and Munder Difflin?", "acceptedAnswer": { "@type": "Answer", "text": "A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code or Codex." } },
     { "@type": "Question", "name": "Is there an open source alternative to ChatGPT dots?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Munder Difflin is MIT licensed and runs on macOS, Windows and Linux. It is built for work on files and code rather than personal errands, and it uses the AI subscriptions or API keys you already have." } },
     { "@type": "Question", "name": "Can I have more than one dot?", "acceptedAnswer": { "@type": "Answer", "text": "No. Each person starts with one primary dot, and OpenAI says it plans to let you add more dots and have teams of dots work together later. Specialist dots with their own identity are limited to enterprise pilots." } },
     { "@type": "Question", "name": "How much does ChatGPT dots cost?", "acceptedAnswer": { "@type": "Answer", "text": "Your first dot comes with ChatGPT Plus, Pro or a Business plan. OpenAI's pricing page, read 24 Dec 2026, lists no dots on Free or Go." } },
@@ -272,7 +272,7 @@
 <tr>
 <td>Models</td>
 <td>GPT-6 Astra and GPT-6.1 Terra</td>
-<td>12 CLI engines, such as Claude Code, Codex and Gemini CLI, or local models via Ollama or LM Studio through OpenCode, Crush or Pi</td>
+<td>12 CLI engines, such as Claude Code and Codex, or local models via Ollama or LM Studio through OpenCode, Crush or Pi</td>
 </tr>
 <tr>
 <td>Memory</td>
@@ -302,7 +302,7 @@
 <tr>
 <td>Keeps working with your laptop closed</td>
 <td>Yes</td>
-<td>On your computer, only while it stays on; in the Cloud Office (Max), yes, read 24 Dec 2026</td>
+<td>On your computer, only while it stays on; in its paid Cloud Office (Max), yes, read 24 Dec 2026</td>
 </tr>
 <tr>
 <td>Who can get it</td>
@@ -367,7 +367,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-the-controls-and-approvals-compare" tabindex="-1">How do the controls and approvals compare? <a class="anchor" href="#how-do-the-controls-and-approvals-compare" aria-hidden="true">#</a></h2>
 <p>Dots gate each action with Custom Rules; Munder Difflin gates inbound webhooks and throttles stuck agents. Custom Rules let you set each kind of action to act freely, act if approved in advance, ask first, or hand off to you. Auto review checks actions that touch accounts or share information, and saved passwords are used without showing them to the model.</p>
-<p>Munder Difflin’s controls are aimed at a team of coding agents. A request from a webhook waits for your approval unless you loosen the mode. As of 0.5.3 the default is set in <code>src/shared/triggers.ts</code>:</p>
+<p>Munder Difflin’s controls are aimed at a team of agents. A request from a webhook waits for your approval unless you loosen the mode. As of 0.5.3 the default is set in <code>src/shared/triggers.ts</code>:</p>
 <pre class="language-ts"><code class="language-ts"><span class="token keyword">export</span> <span class="token keyword">type</span> <span class="token class-name">TriggerMode</span> <span class="token operator">=</span> <span class="token string">'strict'</span> <span class="token operator">|</span> <span class="token string">'allow-all'</span> <span class="token operator">|</span> <span class="token string">'communication-only'</span><span class="token punctuation">;</span>
 <span class="token comment">// ...</span>
 <span class="token keyword">export</span> <span class="token keyword">const</span> <span class="token constant">DEFAULT_TRIGGER_MODE</span><span class="token operator">:</span> TriggerMode <span class="token operator">=</span> <span class="token string">'strict'</span><span class="token punctuation">;</span></code></pre>
@@ -405,7 +405,7 @@
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What is the difference between ChatGPT dots and Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code, Codex or Gemini CLI.</p></details>
+          <details open><summary>What is the difference between ChatGPT dots and Munder Difflin?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A dot is one always on agent that OpenAI hosts on its own cloud computer, powered by GPT-6 Astra and GPT-6.1 Terra and reached through ChatGPT, Slack, Teams or a voice call. Munder Difflin is a free and open source desktop app that runs a team of named agents on your own computer, each one a CLI engine you choose, such as Claude Code or Codex.</p></details>
           <details><summary>Is there an open source alternative to ChatGPT dots?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Munder Difflin is MIT licensed and runs on macOS, Windows and Linux. It is built for work on files and code rather than personal errands, and it uses the AI subscriptions or API keys you already have.</p></details>
           <details><summary>Can I have more than one dot?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Each person starts with one primary dot, and OpenAI says it plans to let you add more dots and have teams of dots work together later. Specialist dots with their own identity are limited to enterprise pilots.</p></details>
           <details><summary>How much does ChatGPT dots cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Your first dot comes with ChatGPT Plus, Pro or a Business plan. OpenAI&#39;s pricing page, read 24 Dec 2026, lists no dots on Free or Go.</p></details>

@@ -14,7 +14,7 @@ tags: ["Daily Brief", "Claude Code", "Codex", "Skills", "Open Source"]
 
 Agent tools today, 9 Oct 2026, in one line: Google announced one Gemini agent for all of work, Codex and Claude Code both shipped releases, and OpenAI withdrew three maths papers. Every number was checked on 9 Oct, one day after [the 8 Oct edition](/blog/agent-tools-today-2026-10-08/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-09/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A closed blue pocket knife lies on a white background. Four tools unfold from it one after another: a magnifying glass, a pen, a paintbrush and a screwdriver. A label appears beside each tool in turn: answers questions, knowledge work, images and media, writes and runs code."><figcaption>Google's post of 9 Oct 2026 gives the Gemini agent four jobs. The drawing shows one tool per job. Tap a tool for its one line.</figcaption></figure>
 

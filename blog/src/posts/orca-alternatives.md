@@ -14,7 +14,7 @@ faq:
   - q: "Is Orca free?"
     a: "Yes. Orca's FAQ, read 19 Nov 2026, says \"Orca is completely free and open source under the MIT license.\" You bring your own agent subscriptions, and its docs say \"Orca does not sell managed VPS hosting.\""
   - q: "What is the closest Orca alternative?"
-    a: "Our view: T3 Code, because it is also free, MIT licensed, and drives the agents on your machine from a desktop, the web or a phone. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a Cloud Office that keeps working with your computer off."
+    a: "Our view: T3 Code, because it is also free, MIT licensed, and drives the agents on your machine from a desktop, the web or a phone. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a paid Cloud Office that keeps working with your computer off."
   - q: "Orca vs Conductor: which should I pick?"
     a: "Our view: Orca if you need Windows or Linux, or would rather not wait to see what Conductor's move to Meta brings. Conductor's site, read 19 Nov 2026, says \"Conductor is joining Meta\", and its announcement says Conductor Cloud \"will shut down over the next few weeks\". Orca's migration guide says Conductor workspaces are ordinary git worktrees that Orca opens in place."
   - q: "Is there an open source Orca alternative?"
@@ -50,7 +50,7 @@ Six, each opened on 19 Nov 2026.
 | Tool | Where it runs | Licence and price, 19 Nov 2026 |
 | --- | --- | --- |
 | T3 Code | macOS, Windows, Linux, web, iOS, Android | MIT, free |
-| Munder Difflin | Your computer, or the Cloud Office | Free and open source |
+| Munder Difflin | Your computer, or its paid Cloud Office | App free and open source |
 | Emdash | Classic on macOS, Windows, Linux; 2.0 in early access | Classic is Apache 2.0, open source |
 | Paradev | macOS; Linux experimental | MIT; free tier and paid plans |
 | Herdr | macOS, Linux, Windows, iPhone, iPad, Android | Apache 2.0, free |
@@ -63,7 +63,7 @@ T3 Code is the nearest fit: free, MIT licensed, with desktop, web and phone apps
 
 ## 2. Munder Difflin: a team of agents for more than code
 
-Munder Difflin is the pick when the work is wider than code. [harnessmd.com](https://harnessmd.com), read 19 Nov 2026, says agents "take on any knowledge work you can describe: research, writing, design, planning, support and operations, and code too." Its [README](https://github.com/HarnessMD/munder-difflin), read the same day, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is the pick when the work is wider than code. [harnessmd.com](https://harnessmd.com), read 19 Nov 2026, says agents "take on any knowledge work you can describe: research, writing, design, planning, support and operations, and code too." Its [README](https://github.com/HarnessMD/munder-difflin), read the same day, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Emdash: if your work starts in an issue tracker
 

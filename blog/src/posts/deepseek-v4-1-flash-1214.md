@@ -23,7 +23,7 @@ faq:
 
 DeepSeek V4.1 Flash 1214 is an upgrade at no extra cost for anyone already on deepseek-flash: the same API name and price, with DeepSeek's own figures showing large gains on agent tasks and new computer use. DeepSeek announced it on 14 Dec 2026 and says it is "now live across Web, App & API". Checked 14 Dec 2026.
 
-Models like this need an agent around them. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI; start with our [install guide](/blog/how-to-install-and-use-munder-difflin/).
+Models like this need an agent around them. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex; start with our [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 ## What is DeepSeek V4.1 Flash 1214?
 
