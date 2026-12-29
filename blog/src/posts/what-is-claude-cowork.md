@@ -3,7 +3,7 @@ title: "What Is Claude Cowork? Plans, Prices and How to Use It"
 seoTitle: "Claude Cowork: What It Is, Price and How to Use It"
 description: "Claude Cowork is Anthropic's agent for multi-step office work, now part of Claude itself. Plans, prices, where it runs and how to start, checked 27 Dec 2026."
 date: 2026-10-03
-updated: 2026-12-27
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -16,7 +16,7 @@ faq:
   - q: "What is the difference between Claude Cowork and Claude Code?"
     a: "Same engine, different job. Anthropic's help page says Cowork uses the same agentic architecture that powers Claude Code, with no terminal required, and brings it to knowledge work beyond coding: research, analysis, documents and spreadsheets."
   - q: "Does Claude Cowork work on Windows?"
-    a: "Yes. Anthropic's help page, read 27 Dec 2026, lists Claude Desktop for macOS, for Windows and, in beta, for Linux on all paid plans. Computer use, where Claude clicks and types on your screen, works on macOS and Windows but not on Linux. On Team and Enterprise it is in beta and works once an owner turns it on."
+    a: "Yes. Anthropic's help page, read 27 Dec 2026, lists Claude Desktop for macOS, for Windows and, in beta, for Linux on all paid plans. Computer use, where Claude clicks and types on your screen, works on macOS and Windows, not Linux. On Team and Enterprise it's in beta, only in the new Claude, once an owner allows it."
   - q: "Does Claude Cowork need my computer to stay on?"
     a: "Not for work in the cloud. Anthropic says the task keeps running if you close your laptop, and that scheduled tasks can run with no device online. Claude Desktop has to be open when a task needs your local files, the built in browser or your screen."
   - q: "Where did the Cowork button go?"
@@ -42,7 +42,7 @@ It is the part of Claude that does a whole task for you, where chat only answers
 Look at the message box. If it shows **Chat** and **Cowork**, you have the older version. If it doesn't, chat and Cowork are usually one conversation, and Claude decides whether you asked a quick question or gave it a task. On a work plan, an admin may have turned Cowork off instead. From Anthropic's [Cowork docs](https://claude.com/docs/cowork/overview), read 27 Dec 2026:
 
 * **Pro, Max and Ultra.** There is no setting to turn on. Your chats, tasks and projects move with you, and you can't switch back.
-* **Team and Enterprise.** You have it where **Chat and Cowork unified** is turned on. Ask an Owner.
+* **Team and Enterprise.** You have it where **Chat and Cowork unified** is turned on. Ask an Owner. On Team, the older version [ends February 1, 2027](https://support.claude.com/en/articles/18342806), except with zero data retention.
 * **What the new version lacks.** Adding files from GitHub, and branching a conversation from an earlier point. Incognito chats can't create files or run code.
 
 {% img "note-1" %}
@@ -61,7 +61,7 @@ Cowork has no price of its own: it is included in every paid Claude plan. US pri
 | Team, Premium seat | $125 a seat monthly, or $100 billed annually | Yes |
 | Enterprise | $20 a seat a month, billed annually, 20 seats or more, plus usage at API rates | Yes; on web and mobile, when an owner enables it |
 
-Tasks count toward your plan's usage limits, and a long task that searches the web, runs code or creates files generally uses more than a quick question. Check Settings, Usage after your first big one. Our [Claude Code pricing breakdown](/blog/how-much-does-claude-code-cost/) explains the same plans from the coding side, and [is Claude Max worth it](/blog/is-claude-code-max-worth-it/) covers when to move up from Pro.
+For work in the UK, the EEA or Switzerland, use Team or Enterprise: Anthropic's consumer terms ([UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf), [EEA and Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf)) rule out business use on Pro, Max and Ultra. Tasks count toward your plan's usage limits, and a long task that searches the web, runs code or creates files generally uses more than a quick question. Check Settings, Usage after your first big one. Our [Claude Code pricing breakdown](/blog/how-much-does-claude-code-cost/) explains the same plans from the coding side, and [is Claude Max worth it](/blog/is-claude-code-max-worth-it/) covers when to move up from Pro.
 
 ## Which devices does Claude Cowork run on?
 
@@ -100,7 +100,7 @@ It depends on the mode, so look before you start. Anthropic's docs describe thre
 * **Manual.** Claude asks before it uses new tools or opens new sites. Connector tools you set to Always allow still run without asking. It is the default on Enterprise, except in the Chrome side panel.
 * **Skip all approvals.** Offered in the older version and for some scheduled tasks. Claude doesn't pause for most actions, and nothing checks them automatically. Use it only if you completely trust everything in the task.
 
-Our advice: choose Manual for anything that sends, buys or changes shared files. Scheduled tasks that Claude creates can start in Auto, so check those too. By default, Claude also asks before it permanently deletes files in folders you have connected, but that doesn't cover computer use, desktop extensions or local MCP servers.
+Our advice: choose Manual for anything that sends, buys or changes shared files. Scheduled tasks that Claude creates can start in Auto, so check those too. By default, Claude also asks before it permanently deletes files in folders you have connected, but that doesn't cover computer use, desktop extensions or local MCP servers. One yes covers the whole folder for the rest of the session.
 
 ## What can Claude Cowork not do?
 

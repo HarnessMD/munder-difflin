@@ -3,6 +3,7 @@ title: "Codex Alternatives: 7 Picks Beyond OpenAI's Agent (Oct 2026)"
 seoTitle: "Codex Alternatives (Oct 2026): 7 AI Agents Compared"
 description: "Seven Codex alternatives checked 26 Oct 2026: Claude Code, Munder Difflin, Copilot CLI, OpenCode, Goose, Cline and Cursor, with licences and prices."
 date: 2026-10-26
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -17,7 +18,7 @@ faq:
   - q: "Is there a Codex alternative that runs local models?"
     a: "Yes. OpenCode's site says it connects to 75+ LLM providers, local models included, and Goose's README lists Ollama among the 15+ providers it works with. Both checked on 26 Oct 2026."
   - q: "Can I keep Codex and use another agent too?"
-    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Codex is one of its engines, next to Claude Code and Gemini CLI."
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Codex is one of its engines, next to Claude Code."
   - q: "Which Codex alternative works beyond coding?"
     a: "Goose and Munder Difflin. Goose's README calls it a general purpose agent for code, workflows and everything in between. Munder Difflin runs a team of agents for research, writing, ops and code. Codex's own README calls it a coding agent."
 ---
@@ -58,7 +59,7 @@ Seven tools pass, each checked on 26 Oct 2026.
 
 **5. Goose.** [Goose](https://github.com/aaif-goose/goose) is "a general-purpose AI agent that runs on your machine", as a desktop app and a CLI, "for code, workflows, and everything in between". It "works with 15+ providers", Ollama included, and is part of the Agentic AI Foundation at the Linux Foundation. Apache 2.0, release v1.56.0 on 23 Oct 2026. Best for: one agent for code and other work. See also [goose alternatives](/blog/goose-alternatives/), checked 20 Nov 2026.
 
-**6. Cline.** [Cline](https://github.com/cline/cline) is "The open source coding agent in your IDE, terminal, & desktop", Apache 2.0. Its [pricing page](https://cline.bot/pricing) says "Cline is free for individual developers", with inference bought at cost or paid with your own key, as of 26 Oct 2026. Best for: an open source agent in your editor.
+**6. Cline.** [Cline](https://github.com/cline/cline) is "The open source coding agent in your IDE, terminal, & desktop", Apache 2.0. Bring your own key or local model: Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); credits and ClinePass end 15 Jan 2027 ([docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). Best for: an open source agent in your editor.
 
 **7. Cursor.** An editor with its own agent and cloud agents, sold through The X Subscription. [Cursor's pricing page](https://cursor.com/pricing) lists Plus at $8 a month, where "Only Grok models are available on this plan", and Premium at $30 a month with other labs' models at API list price, as of 26 Oct 2026. Best for: an editor first setup on one bill. See [Codex vs Cursor](/blog/codex-vs-cursor/).
 
@@ -74,10 +75,10 @@ Seven tools pass, each checked on 26 Oct 2026.
 | Copilot CLI | GitHub's own licence | Several labs, such as Anthropic, Google and OpenAI | Free $0; Pro $10 per month. |
 | OpenCode | MIT | 75+ LLM providers, local included | Free to use. |
 | Goose | Apache 2.0 | 15+ providers, Ollama included | Free and open source. |
-| Cline | Apache 2.0 | Your key, or inference at cost | Free for individual developers. |
+| Cline | Apache 2.0 | Your key, or local | Free; pay your model provider (27 Dec 2026). |
 | Cursor | None listed on GitHub | Grok on Plus, other labs on Premium | Plus $8, Premium $30 a month. |
 
-The rows are our selection. Licences come from GitHub and prices from each vendor's pricing page, all read on 26 Oct 2026.
+The rows are our selection. Licences come from GitHub and prices from each vendor's pages, read on 26 Oct 2026 unless dated.
 
 ## What about Gemini CLI?
 

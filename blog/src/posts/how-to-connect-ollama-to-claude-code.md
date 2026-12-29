@@ -36,11 +36,11 @@ Anthropic does not back it: its [LLM gateway docs](https://code.claude.com/docs/
 
 ## What does ollama launch claude do?
 
-It does the wiring for you. Added in Ollama 0.15.0, it lets you pick a model, configures Claude Code and starts a session. Per Ollama's release notes, 0.15.6 made it download missing models and 0.30.11 made it install Claude Code when absent.
+It does the wiring for you. Added in Ollama 0.15.0, it lets you pick a model, configures Claude Code and starts a session. Per Ollama's release notes, 0.15.6 made it download missing models and 0.30.11 made it install Claude Code when absent. Run one: the first lets you choose a model, the second names it.
 
 ```bash
-ollama launch claude                       # choose a model, then start
-ollama launch claude --model qwen3-coder   # name the model up front
+ollama launch claude
+ollama launch claude --model qwen3-coder
 ```
 
 For scripts and CI, Ollama 0.18.0 added `--yes`, which skips every prompt and requires `--model`.

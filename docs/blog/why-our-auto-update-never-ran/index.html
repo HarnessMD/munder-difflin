@@ -261,7 +261,7 @@ was a new version. It found the release. It just refused to install it.</p>
 <p>The obvious suspect on macOS is notarization. An update that isn’t properly signed and
 stapled gets refused by Gatekeeper, and the failure is quiet. So the published asset went
 under a microscope first:</p>
-<pre class="language-bash"><code class="language-bash">shasum <span class="token parameter variable">-a</span> <span class="token number">512</span> Munder-Difflin-0.3.6-mac-universal.zip   <span class="token comment"># matches latest-mac.yml exactly</span>
+<pre class="language-bash"><code class="language-bash">shasum <span class="token parameter variable">-a</span> <span class="token number">512</span> Munder-Difflin-0.3.6-mac-universal.zip
 codesign <span class="token parameter variable">--verify</span> <span class="token parameter variable">--deep</span> <span class="token parameter variable">--strict</span> <span class="token parameter variable">--verbose</span><span class="token operator">=</span><span class="token number">2</span> <span class="token string">"Munder Difflin.app"</span>
 xcrun stapler validate <span class="token string">"Munder Difflin.app"</span>
 spctl <span class="token parameter variable">--assess</span> <span class="token parameter variable">-vv</span> <span class="token string">"Munder Difflin.app"</span></code></pre>

@@ -78,7 +78,7 @@ The coding gap is the one to notice. On Terminal-Bench 4.0, Haiku 5.5 is at 39.2
 
 Anthropic says it "is available now on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure". The [model page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) lists the Claude API, Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS. The ID is `claude-haiku-5-5`, except on Amazon Bedrock, where it is `anthropic.claude-haiku-5-5`.
 
-Neither page says which Claude app plans include it, so we leave that out.
+In the Claude app, Haiku 5.5 is on [every plan](https://www.anthropic.com/claude/haiku), Free included (read 28 Dec 2026).
 
 ## How do you use Claude Haiku 5.5 in Claude Code?
 

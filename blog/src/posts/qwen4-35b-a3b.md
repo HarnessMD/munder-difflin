@@ -51,7 +51,7 @@ Yes, if it has the memory: [Meta's launch table for Muse Glimmer 1.5](https://re
 
 The repository says the n-gram table "is lazy-loaded from disk under the default `--lazy-mode auto`, so it is not resident in RAM." The model therefore needs less memory than its file size.
 
-[Ollama's qwen4 page](https://ollama.com/library/qwen4) lists `qwen4:35b-a3b-q4_K_M` at 37GB and `qwen4:35b-a3b-bf16` at 114GB, as of 4 Dec 2026. Another open weights model for a 32 GB Mac with an M4 or M5 chip, by Meta's own table, is [Muse Glimmer 1.5](/blog/muse-glimmer-1-5/), released on 18 Dec 2026.
+[Ollama's qwen4 page](https://ollama.com/library/qwen4) lists `qwen4:35b-a3b-q4_K_M` at 37GB and `qwen4:35b-a3b-bf16` at 114GB, as of 4 Dec 2026. Another open weights model for a 32 GB Mac with an M4 or M5 chip, by Meta's own table, is [Muse Glimmer 1.5](/blog/muse-glimmer-1-5/), released on 18 Dec 2026. For our picks from 8 GB to 64 GB, see [the best local LLM by memory](/blog/best-local-llm-by-memory/).
 
 <figure class="mg" data-scene="backpack"><img src="/blog/assets/media/qwen4-35b-a3b/backpack.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac backpack with a yellow tag reading 4 bit build slides onto a soft white desk labelled 32 GB Mac and settles in place, then a small mint tick appears beside it. Tapping the backpack changes the desk label to M4 or M5 and back."><figcaption>Meta's launch table for Muse Glimmer 1.5, read 27 Dec 2026, ticks the 4 bit form for a 32 GB Mac with an M4 or M5. Context needs extra memory.</figcaption></figure>
 

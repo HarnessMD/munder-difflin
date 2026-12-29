@@ -64,7 +64,7 @@ The usage limit is not a fixed number of messages. The page's footnote says: "Ho
 
 ## What needs a paid plan?
 
-Opus 5.6, Claude Code and computer use all need a paid plan. The launch post says "both models are available on all paid plans and surfaces", and the pricing page lists Opus as not included on Free.
+Opus 5.6, Claude Code and computer use all need a paid plan. The launch post says "both models are available on all paid plans and surfaces", and the pricing page lists Opus as not included on Free. For guest passes, other free programs and prices, see [is Claude Opus 5.6 free?](/blog/is-claude-opus-5-6-free/).
 
 The Pro card starts "Everything in Free, plus:" and lists more usage than Free, Fable paid with usage credits, Claude Code, Claude Duet, Claude Science, Projects and Claude in Chrome, among others. The comparison table on the same page also marks Research and Claude 3D Builds (beta) as Pro features, not Free ones. Pro costs $20 billed monthly, or $17 a month with annual billing ($200 up front), on 22 Dec 2026.
 

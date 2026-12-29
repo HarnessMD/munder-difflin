@@ -27,7 +27,7 @@
   /* ---- the seven picks, in the post's order: name, colour, the post's "Best for" line ---- */
   const PICKS = [
     ["Hermes Agent", LIL, "the same job, with memory that grows"],
-    ["Munder Difflin", YEL, "people who used OpenClaw mostly to get code written"],
+    ["Munder Difflin", YEL, "several agents on one job, code or not"],
     ["NanoClaw", SKY, "isolation first"],
     ["ZeroClaw", BLUE, "a small always on service"],
     ["nanobot", MINT, "Python people who want to read the core"],
@@ -217,7 +217,7 @@
       txt(svg, 756, 60, "tap to flip", { "text-anchor": "end", "font-size": 20, fill: MUTE, "font-weight": 500 });
       const combos = [
         { a: 0, b: 0, dim: 0, pick: "Hermes Agent", col: LIL, why: "OpenClaw's job with a learning loop and an import command" },
-        { a: 1, b: 0, dim: 0, pick: "Munder Difflin", col: YEL, why: "The work is code and you want several agents on it at once" },
+        { a: 1, b: 0, dim: 0, pick: "Munder Difflin", col: YEL, why: "You want several agents on a job at once, code included" },
         { a: 1, b: 1, dim: 1, pick: "Claude", col: SKY, why: "You would rather pay than host" },
       ];
       let cur = 0;
@@ -237,7 +237,7 @@
           L.setAttribute("font-weight", p < 0.5 ? 700 : 500); R.setAttribute("font-weight", p >= 0.5 ? 700 : 500);
         };
       };
-      const s1 = sw(170, "first, the job", "chat assistant", "code", SKY), s2 = sw(288, "then, whose computer", "yours", "Anthropic's", MINT);
+      const s1 = sw(170, "first, the job", "chat assistant", "team of agents", SKY), s2 = sw(288, "then, whose computer", "yours", "Anthropic's", MINT);
       button(hit, "Flip to the next combination", () => api.seek(((cur + 1) % 3) * P + 0.01));
       const chev = el("path", { d: "M-13 -7 L0 7 L13 -7", stroke: INK, "stroke-width": 4, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
       const card = el("g", {}, svg);

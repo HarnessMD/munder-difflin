@@ -68,7 +68,7 @@
   "description": "Claude Code keeps asking because Manual mode gates edits, shell commands and web requests. The fixes, safest first: modes, allow rules, sandboxing, then bypass.",
   "image": ["https://munderdiffl.in/blog/assets/media/why-does-claude-code-keep-asking-for-permission/hero.png"],
   "datePublished": "2026-09-14T00:00:00.000Z",
-  "dateModified": "2026-12-25T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -187,7 +187,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>6 min read</span>
     </div>
@@ -204,7 +204,7 @@
       <div class="answer">
         <p class="lbl">The short answer</p>
         <div class="a"><p>Claude Code asks because the session is in <strong>Manual</strong> mode, or because a saved rule doesn't match the exact command. Fix it in order of safety: check the mode with <code>Shift+Tab</code>, add narrow allow rules, turn on the Bash sandbox with <code>/sandbox</code>, and save <code>--dangerously-skip-permissions</code> for a container.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-25">25 Dec 2026</time></p>
+        <p class="checked"><span class="dot" aria-hidden="true"></span>Updated <time datetime="2026-12-29">29 Dec 2026</time></p>
       </div>
     </div>
   </section>
@@ -255,7 +255,7 @@
         
 <p>Claude Code keeps asking for permission because the session is in Manual mode, which stops before file edits, most shell commands and web requests, or because your saved rule doesn’t match the command Claude actually wrote. Stop it by switching modes with Shift+Tab, adding narrow allow rules, turning on the Bash sandbox, and bypassing checks only inside a container.</p>
 <p>Worried about a secret saved in a rule? See <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a>.</p>
-<p>Run four sessions and you have four queues of approvals: see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270; starting modes, bypass mode and sandboxing were checked again on 25 Dec 2026.</p>
+<p>Run four sessions and you have four queues of approvals: see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>. The Claude Code facts below come from its docs, checked on 14 Sep 2026 against 2.1.270; starting modes, bypass mode and sandboxing were checked again on 28 Dec 2026.</p>
 <p>You can tune these rules by hand, or use <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app that runs a team of AI agents for all kinds of knowledge work. Its Auto Mode is on by default and starts every Claude Code agent with <code>--permission-mode bypassPermissions</code>, so agents stop asking. That is the bypass mode Claude Code’s docs keep for containers and VMs, not its classifier based auto mode. It also turns on Claude Code’s Bash sandbox per agent (macOS, and Linux with bubblewrap and socat), but that covers shell commands only, a blocked command can be retried outside it, and file edits and MCP tools run outside it without a prompt. Deny rules in your <code>~/.claude/settings.json</code> still block. On your main machine, switch Autonomy to ask-first under Settings, Autonomy &amp; Budgets; agents you add after that start with no permission flag, so Claude Code uses its own starting mode, which can be auto. To approve most edits and commands yourself, put <code>--permission-mode default</code> in the agent’s Command field. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a> shows how to give one agent auto mode.</p>
 
         <section class="sec" aria-labelledby="what-does-manual-mode-ask-about">
@@ -267,7 +267,7 @@
         <section class="sec" aria-labelledby="which-permission-mode-are-you-in-and-how-do-you-switch">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="which-permission-mode-are-you-in-and-how-do-you-switch" tabindex="-1">Which permission mode are you in, and how do you switch? <a class="anchor" href="#which-permission-mode-are-you-in-and-how-do-you-switch" aria-hidden="true">#</a></h2>
-<p>Check the status bar, then press Shift+Tab to cycle. Manual (config value <code>default</code>) prompts for edits and commands; <code>acceptEdits</code> approves file edits and common file commands such as <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code> and <code>sed</code> in your working directory; <code>plan</code> reads and proposes without editing (<a href="/blog/how-to-use-claude-code-plan-mode/">plan mode in practice</a>); <code>auto</code> hands approvals to a classifier model; <code>dontAsk</code> denies anything that would prompt; <code>bypassPermissions</code> skips most checks. On Claude Code 2.1.283 or later, a terminal or VS Code session starts in <code>auto</code> by default on every plan and provider, or in Manual if auto mode is unavailable. <code>claude -p</code> starts in Manual too (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>, read 25 Dec 2026). Pass <code>--permission-mode</code> for one session, or set <code>permissions.defaultMode</code> in a settings file. A project’s <code>.claude/settings.json</code> can’t set <code>auto</code> or <code>bypassPermissions</code>.</p>
+<p>Check the status bar, then press Shift+Tab to cycle. Manual (config value <code>default</code>) prompts for edits and commands; <code>acceptEdits</code> approves file edits and common file commands such as <code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code> and <code>sed</code> in your working directory; <code>plan</code> usually holds edits until you approve, though shell commands can change files (<a href="/blog/how-to-use-claude-code-plan-mode/">plan mode in practice</a>); <code>auto</code> hands approvals to a classifier; <code>dontAsk</code> denies anything that would prompt; <code>bypassPermissions</code> skips most checks. On Claude Code 2.1.283 or later, terminal and VS Code sessions start in <code>auto</code> by default, or in Manual if auto mode is unavailable. <code>claude -p</code> starts in Manual too (<a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>, read 28 Dec 2026). Pass <code>--permission-mode</code> for one session, or set <code>permissions.defaultMode</code> in a settings file. A project’s <code>.claude/settings.json</code> can’t set <code>auto</code> or <code>bypassPermissions</code>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/why-does-claude-code-keep-asking-for-permission/note-1.png" alt="Hand drawn sketch: a shield with a check mark stopping a lightning bolt" loading="lazy" decoding="async" /></figure>
 
         </section>
@@ -355,27 +355,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

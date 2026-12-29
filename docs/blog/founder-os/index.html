@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Founder OS: Run a One Person Company With AI Agents</title>
+<meta name="description" content="A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role." />
+<link rel="canonical" href="https://munderdiffl.in/blog/founder-os/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Founder OS: Run a One Person Company With AI Agents" />
+<meta property="og:description" content="A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role." />
+<meta property="og:url" content="https://munderdiffl.in/blog/founder-os/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/founder-os/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art title picture: The Founder OS. A person on a stepladder in a bright room holds up a giant mobile by one string. On the left hangs a strip of street with a tree and one agent with a phone, on the right a slice of office with a lamp and four agents at their desks. The two sides are level." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-29T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="AI Agents" />
+<meta property="article:tag" content="founders" />
+<meta property="article:tag" content="solopreneurs" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Founder OS: Run a One Person Company With AI Agents" />
+<meta name="twitter:description" content="A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/founder-os/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art title picture: The Founder OS. A person on a stepladder in a bright room holds up a giant mobile by one string. On the left hangs a strip of street with a tree and one agent with a phone, on the right a slice of office with a lamp and four agents at their desks. The two sides are level." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Founder OS: One Personal Agent Outside, an Office of Agents Inside",
+  "description": "A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.",
+  "image": ["https://munderdiffl.in/blog/assets/media/founder-os/hero.png"],
+  "datePublished": "2026-12-29T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/founder-os/" },
+  "keywords": "founder os, ai agents for founders, one person company ai, solo founder ai agents",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/founder-os/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "The Founder OS: One Personal Agent Outside, an Office of Agents Inside", "item": "https://munderdiffl.in/blog/founder-os/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is a founder OS something I can install?", "acceptedAnswer": { "@type": "Answer", "text": "Not as we use the word. It is a way to divide work: who does what, which day it happens, who checks it and what stays with you. You can start with the AI tools you already have." } },
+    { "@type": "Question", "name": "How many AI agents does a solo founder need?", "acceptedAnswer": { "@type": "Answer", "text": "Start with three: a personal agent, a researcher and a checker. Add a maker and a scorekeeper once you use what the first three hand back. That is our advice, not a rule." } },
+    { "@type": "Question", "name": "Can one person run a company with AI agents?", "acceptedAnswer": { "@type": "Answer", "text": "One person can hand over research, drafts, checks and counting. Decisions, approvals and promises to customers stay with that person. That is our advice, not a limit set by the tools." } },
+    { "@type": "Question", "name": "Do I need Meta Muse and Munder Difflin for this?", "acceptedAnswer": { "@type": "Answer", "text": "No. You can fill the same seats with another personal assistant and one AI chat per role. For Muse to hand work to a Munder Difflin office, you need Munder Difflin Pro, on trial or paid, hand offs switched on in the app, and a Muse that accepts the address." } },
+    { "@type": "Question", "name": "What should a solo founder measure each week?", "acceptedAnswer": { "@type": "Answer", "text": "New customers first, then customers lost and conversations that could bring a new one. Views can explain a result, but they should not decide what you stop." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">The Founder OS</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">The Founder OS: One Personal Agent Outside, an Office of Agents Inside</h1>
+    <p class="dek">A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-29">29 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a>
+      <a class="chip c-plain" href="/blog/tags/founders/">founders</a>
+      <a class="chip c-plain" href="/blog/tags/solopreneurs/">solopreneurs</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-does-the-founder-os-org-chart-look-like">What does the founder OS org chart look like?</a></li>
+          <li><a href="#what-does-a-founders-week-look-like">What does a founder’s week look like?</a></li>
+          <li><a href="#how-do-you-decide-what-to-stop">How do you decide what to stop?</a></li>
+          <li><a href="#what-should-you-never-hand-over">What should you never hand over?</a></li>
+          <li><a href="#how-do-you-set-up-a-small-version-this-week">How do you set up a small version this week?</a></li>
+          <li><a href="#when-is-this-too-much">When is this too much?</a></li>
+          <li><a href="#more-in-this-series">More in this series</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-does-the-founder-os-org-chart-look-like">What does the founder OS org chart look like?</a></li>
+            <li><a href="#what-does-a-founders-week-look-like">What does a founder’s week look like?</a></li>
+            <li><a href="#how-do-you-decide-what-to-stop">How do you decide what to stop?</a></li>
+            <li><a href="#what-should-you-never-hand-over">What should you never hand over?</a></li>
+            <li><a href="#how-do-you-set-up-a-small-version-this-week">How do you set up a small version this week?</a></li>
+            <li><a href="#when-is-this-too-much">When is this too much?</a></li>
+            <li><a href="#more-in-this-series">More in this series</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/founder-os/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art title picture: The Founder OS. A person on a stepladder in a bright room holds up a giant mobile by one string. On the left hangs a strip of street with a tree and one agent with a phone, on the right a slice of office with a lamp and four agents at their desks. The two sides are level.">
+          </figure>
+        </div>
+
+        <p>A founder OS, as we use the term, is a set of roles, weekly routines and rules for running a one person company with AI agents. It is for solo founders and very small teams. One personal agent handles the outside world, an office of agents does the longer work, and you decide and approve. Checked 26 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=founder-os&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="what-does-the-founder-os-org-chart-look-like">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-does-the-founder-os-org-chart-look-like" tabindex="-1">What does the founder OS org chart look like? <a class="anchor" href="#what-does-the-founder-os-org-chart-look-like" aria-hidden="true">#</a></h2>
+<p>The one we suggest has six seats: you on top, one personal agent outside, four agents in the office.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Who holds it</th>
+<th>What it hands back</th>
+<th>Who checks it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner</td>
+<td>You</td>
+<td>Priorities, a yes or a no</td>
+<td>Your customers</td>
+</tr>
+<tr>
+<td>Chief of staff</td>
+<td>A personal agent, such as Meta Muse</td>
+<td>Morning brief, drafted replies</td>
+<td>You</td>
+</tr>
+<tr>
+<td>Researcher</td>
+<td>An agent in the office</td>
+<td>One page, a link for each claim</td>
+<td>The checker</td>
+</tr>
+<tr>
+<td>Maker</td>
+<td>An agent in the office</td>
+<td>A draft: offer, page, email</td>
+<td>The checker, then you</td>
+</tr>
+<tr>
+<td>Checker</td>
+<td>A second agent that didn’t write it</td>
+<td>Pass or fix, claim by claim</td>
+<td>You, by spot check</td>
+</tr>
+<tr>
+<td>Scorekeeper</td>
+<td>An agent in the office</td>
+<td>Friday’s numbers, with sources</td>
+<td>You</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Outside means your calendar, messages and errands. For tasks that take more time, Muse “keeps working after people close the app”, says Meta’s <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">launch post</a> of 8 Sep 2026, for the US first. Inside means longer work that lands on a board. You can fill the same seats with other tools.</p>
+<figure class="mg" data-scene="chart"><img src="/blog/assets/media/founder-os/chart.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An org chart grows from one person at a desk, labelled you. One line ends on a bright street, labelled outside, at a personal agent with a phone. The other goes through a wall into an office of agents, where four desks light up: researcher, maker, checker and scorekeeper. A sheet slides from desk to desk, then up to the person, who stamps it, labelled you approve. Tapping the scene plays it again."><figcaption>A one person company. Drafts end with you.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-a-founders-week-look-like">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="what-does-a-founders-week-look-like" tabindex="-1">What does a founder’s week look like? <a class="anchor" href="#what-does-a-founders-week-look-like" aria-hidden="true">#</a></h2>
+<p>It has one fixed job a day that only you can do, and the agents work around it. It’s our suggestion, not a record of our own week, so adjust the hours.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Your own hours</th>
+<th>What the agents do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monday</td>
+<td>1 hour: pick three jobs</td>
+<td>Bring the calendar, start the research</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td>3 hours: talk to customers</td>
+<td>Draft from the research</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td>3 hours: on camera, demos, whatever needs you</td>
+<td>Check the drafts</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>1 hour: approve, then send</td>
+<td>Fix what you marked</td>
+</tr>
+<tr>
+<td>Friday</td>
+<td>1 hour: weekly review</td>
+<td>Bring the numbers</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>That’s nine fixed hours, not a nine hour week. The founder of Munder Difflin puts 40 to 50 hours a week into distribution, by their own figure of 26 December 2026. In our view, agents change what fills the hours more than how many there are.</p>
+<figure class="mg" data-scene="week"><img src="/blog/assets/media/founder-os/week.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Five rooms light up in a row, Monday to Friday, and one person walks through them: pick three jobs, talk to customers, on camera, approve and weekly review. A small round clock in each room fills by one slice or three. On the floor below, four agents keep working and send sheets up in a small lift. Tapping the scene plays it again."><figcaption>A suggested week, one job a day for you.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-decide-what-to-stop">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="how-do-you-decide-what-to-stop" tabindex="-1">How do you decide what to stop? <a class="anchor" href="#how-do-you-decide-what-to-stop" aria-hidden="true">#</a></h2>
+<p>Let customers decide on channels and offers, not views. Every Friday, each running thing gets one verdict:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Running thing</th>
+<th>The number</th>
+<th>Stop</th>
+<th>Change</th>
+<th>Do more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A channel</td>
+<td>Customers from it in four weeks, then conversations</td>
+<td>No customer, no conversations</td>
+<td>Conversations, no customer</td>
+<td>A customer or more</td>
+</tr>
+<tr>
+<td>An offer</td>
+<td>Yeses from the last ten people asked</td>
+<td>0</td>
+<td>1 or 2</td>
+<td>3 or more</td>
+</tr>
+<tr>
+<td>An agent</td>
+<td>Its last ten pieces of work you used with small edits</td>
+<td>Under 5</td>
+<td>5 to 7</td>
+<td>8 or more</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The cut offs are our rule of thumb. Give no verdict before the four weeks or the ten are full. If your sales take months, use a quarter. Copy this scoreboard, which has no line for views:</p>
+<pre class="language-text"><code class="language-text">WEEKLY REVIEW, Friday, 1 hour
+New customers:
+Customers lost:
+Conversations that could bring a new one:
+
+For each channel, offer and agent:
+Name, my hours, the number that decides:
+Verdict: STOP / CHANGE / DO MORE
+Why, in one sentence:
+Where the freed hours go:</code></pre>
+<figure class="mg" data-scene="review"><img src="/blog/assets/media/founder-os/review.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. In a greenhouse a person takes down a sign that reads views and hangs up one that reads customers. A big plant tagged no customer, no conversations goes to the compost, labelled stop. A plant tagged conversations moves to another pot, labelled change. A small plant tagged a customer gets the water and the free place, and grows, labelled do more. Tapping the scene plays it again."><figcaption>Stop, change or do more. Customers decide.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-should-you-never-hand-over">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="what-should-you-never-hand-over" tabindex="-1">What should you never hand over? <a class="anchor" href="#what-should-you-never-hand-over" aria-hidden="true">#</a></h2>
+<p>In our view, three things: taste, approvals and being on camera when you give your word.</p>
+<ul>
+<li><strong>Taste.</strong> What you make, for whom, and when it’s good enough. Agents list options, you pick.</li>
+<li><strong>Approvals.</strong> Anything that sends, publishes, spends or promises.</li>
+<li><strong>Being on camera.</strong> When you give your word, say it yourself, on customer calls too.</li>
+</ul>
+<p>In our own office, as of 26 December 2026, the founder approves every finished cut and caption. New pages on this blog get a fact check from a second agent that didn’t write them.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-set-up-a-small-version-this-week">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="how-do-you-set-up-a-small-version-this-week" tabindex="-1">How do you set up a small version this week? <a class="anchor" href="#how-do-you-set-up-a-small-version-this-week" aria-hidden="true">#</a></h2>
+<p>Take five steps, one a day.</p>
+<ol>
+<li>
+<p><strong>List what runs.</strong> One line per channel, offer and chore, with your hours.</p>
+</li>
+<li>
+<p><strong>Brief your personal agent.</strong> Muse is free up to a usage limit, though Meta’s <a href="https://www.meta.com/help/subscriptions/1021145227643680/">help page</a>, read 26 Dec 2026, says it’s in limited testing and not in all locations yet. Give it read only access to your calendar and email where you can, then paste:</p>
+<pre class="language-text"><code class="language-text">You are my chief of staff.
+Every weekday at 8am: today's calendar, messages that need me, one job I keep putting off.
+Draft replies here. Send, publish, buy and book nothing without my yes.</code></pre>
+</li>
+<li>
+<p><strong>Open the office with two seats,</strong> researcher and checker. Add the others when these two earn their place. In <a href="https://harnessmd.com/download?src=founder-os&amp;cta=end">Munder Difflin</a> each seat is an agent on an engine such as Claude Code, Codex or Gemini CLI. Elsewhere, use one chat per role and start it yourself.</p>
+<pre class="language-text"><code class="language-text">RESEARCHER: Answer one question on one page. Link each claim to the page you read. Mark what you could not open.
+
+CHECKER: You did not write this. List each claim, the words that support it, and pass or fix.
+
+MAKER: Turn the research page into one [offer, page, email]. Add no new facts. Write "not sent" on top. Send and publish nothing.
+
+SCOREKEEPER: Every Friday at 9am, fill in the numbers in the weekly review. Leave verdict, reason and freed hours to me. Name the source of each number. Write "unknown" instead of guessing.</code></pre>
+</li>
+<li>
+<p><strong>Join the two.</strong> Pasting a brief by hand is enough. For Muse to hand work over itself, you need Munder Difflin Pro, on trial or paid (not open source), hand offs switched on in the app, and a Muse that accepts the address. That link is a private custom connector, a kind Meta <a href="https://www.meta.com/help/superintelligence/1687253048996149/">says it doesn’t review</a>. <a href="/blog/connect-munder-difflin-to-meta-muse/">The steps</a>.</p>
+</li>
+<li>
+<p><strong>Hold the first review</strong> on Friday.</p>
+</li>
+</ol>
+
+        </section>
+        <section class="sec" aria-labelledby="when-is-this-too-much">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="when-is-this-too-much" tabindex="-1">When is this too much? <a class="anchor" href="#when-is-this-too-much" aria-hidden="true">#</a></h2>
+<p>When you have no customers yet, or only one job a week to hand over. One chat and a calendar will do. Otherwise, watch for:</p>
+<ul>
+<li><strong>More drafts than you can read.</strong> Cut an agent, not your reading. No exit interview needed.</li>
+<li><strong>Agents that agree.</strong> A checker can find a claim without a source, not whether customers care.</li>
+<li><strong>Small numbers.</strong> One customer earns a channel more hours, not your week.</li>
+<li><strong>Mistakes.</strong> Meta’s <a href="https://www.meta.com/help/superintelligence/1331373868832401/">getting started page</a> says Muse “may be inaccurate or take unexpected actions”.</li>
+</ul>
+<p>Next: <a href="/blog/agency-agents/">six agent roles for working alone</a>, <a href="/blog/ai-agents-for-business/">a weekly loop for a one person studio</a> and <a href="/blog/topics/guides/">all guides</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="more-in-this-series">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="more-in-this-series" tabindex="-1">More in this series <a class="anchor" href="#more-in-this-series" aria-hidden="true">#</a></h2>
+<ul>
+<li><a href="/blog/connect-munder-difflin-to-meta-muse/">Connect Muse to your office over MCP</a></li>
+<li><a href="/blog/what-is-meta-muse/">What is Meta Muse?</a></li>
+</ul>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is a founder OS something I can install?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not as we use the word. It is a way to divide work: who does what, which day it happens, who checks it and what stays with you. You can start with the AI tools you already have.</p></details>
+          <details><summary>How many AI agents does a solo founder need?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Start with three: a personal agent, a researcher and a checker. Add a maker and a scorekeeper once you use what the first three hand back. That is our advice, not a rule.</p></details>
+          <details><summary>Can one person run a company with AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>One person can hand over research, drafts, checks and counting. Decisions, approvals and promises to customers stay with that person. That is our advice, not a limit set by the tools.</p></details>
+          <details><summary>Do I need Meta Muse and Munder Difflin for this?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. You can fill the same seats with another personal assistant and one AI chat per role. For Muse to hand work to a Munder Difflin office, you need Munder Difflin Pro, on trial or paid, hand offs switched on in the app, and a Muse that accepts the address.</p></details>
+          <details><summary>What should a solo founder measure each week?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>New customers first, then customers lost and conversations that could bring a new one. Views can explain a result, but they should not decide what you stop.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Meta’s pages, read 26 Dec 2026: <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">launch post</a>, <a href="https://www.meta.com/help/subscriptions/1021145227643680/">subscriptions page</a>, <a href="https://www.meta.com/help/superintelligence/1687253048996149/">connectors page</a> and <a href="https://www.meta.com/help/superintelligence/1331373868832401/">getting started page</a>.</p>
+<link rel="stylesheet" href="/blog/assets/media/founder-os/motion.css"><script defer src="/blog/assets/media/founder-os/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/founders/">founders</a><a class="chip c-plain" href="/blog/tags/solopreneurs/">solopreneurs</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

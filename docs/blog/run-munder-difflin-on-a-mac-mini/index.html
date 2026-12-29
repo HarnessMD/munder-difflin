@@ -103,7 +103,7 @@
     { "@type": "Question", "name": "Can a Mac mini run a Munder Difflin office offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Mac mini serves an open model through Ollama or LM Studio, and OpenCode, Crush, Qwen and Pi agents point at that local server. Munder Difflin's routing, mailboxes, memory and schedules already run on your machine, so once the model is local, the agents' work loop does not need the internet." } },
     { "@type": "Question", "name": "How much memory does a Mac mini need for local AI agents?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the size of the model, not the number of agents, because every agent shares one model server. As a rule of thumb for 4 bit models: 16 GB runs about 8B comfortably, 24 GB up to about 14B, 32 GB up to about 32B, and 64 GB runs a 70B class model." } },
     { "@type": "Question", "name": "Which Mac mini should I buy for local models?", "acceptedAnswer": { "@type": "Answer", "text": "Buy for the biggest model you want to run, because the memory cannot be upgraded later. As of September 2026 the M6 Mac mini goes up to 32 GB and the M5 Pro model goes up to 64 GB. For 30B class models, 32 GB is the sweet spot. For 70B class models, get the M5 Pro with 64 GB." } },
-    { "@type": "Question", "name": "Ollama or LM Studio on a Mac mini?", "acceptedAnswer": { "@type": "Answer", "text": "Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama is a light background service that suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports." } },
+    { "@type": "Question", "name": "Ollama or LM Studio on a Mac mini?", "acceptedAnswer": { "@type": "Answer", "text": "Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama can run as a light background service, which suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports." } },
     { "@type": "Question", "name": "How does Pi use a local model?", "acceptedAnswer": { "@type": "Answer", "text": "Through Pi's own config. Add the local server to ~/.pi/agent/models.json, and Munder Difflin copies that file into every Pi agent it starts." } }
     
   ]
@@ -396,9 +396,10 @@ which means a Mac Studio rather than a mini.</p></div>
 <p>Ollama or LM Studio. Both serve an OpenAI compatible endpoint, which is what the engines talk to.</p>
 <h3 id="ollama-light-good-for-an-always-on-box" tabindex="-1">Ollama: light, good for an always on box <a class="anchor" href="#ollama-light-good-for-an-always-on-box" aria-hidden="true">#</a></h3>
 <pre class="language-bash"><code class="language-bash">brew <span class="token function">install</span> ollama
-ollama serve              <span class="token comment"># serves the API on http://localhost:11434</span>
-ollama pull gpt-oss:20b   <span class="token comment"># swap in the tag for your memory size</span></code></pre>
-<p>Its OpenAI compatible API lives at <strong><code>http://localhost:11434/v1</code></strong>. It runs as a background service, which suits a box you leave on.</p>
+ollama serve
+ollama pull gpt-oss:20b</code></pre>
+<p><code>ollama serve</code> keeps its window busy, so run the last line in a second one, with the tag for your memory size. For a box you leave on, <code>brew services start ollama</code> runs it in the background instead.</p>
+<p>Its OpenAI compatible API lives at <strong><code>http://localhost:11434/v1</code></strong>.</p>
 <h3 id="lm-studio-an-app-with-a-model-browser" tabindex="-1">LM Studio: an app with a model browser <a class="anchor" href="#lm-studio-an-app-with-a-model-browser" aria-hidden="true">#</a></h3>
 <p>Download it from <a href="https://lmstudio.ai">lmstudio.ai</a>, find and download a model inside the app, then start its local server from the
 Developer section. It serves an OpenAI compatible API at <strong><code>http://localhost:1234/v1</code></strong>.</p>
@@ -467,7 +468,7 @@ machine awake while at least one agent is running.</li>
           <details open><summary>Can a Mac mini run a Munder Difflin office offline?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Mac mini serves an open model through Ollama or LM Studio, and OpenCode, Crush, Qwen and Pi agents point at that local server. Munder Difflin&#39;s routing, mailboxes, memory and schedules already run on your machine, so once the model is local, the agents&#39; work loop does not need the internet.</p></details>
           <details><summary>How much memory does a Mac mini need for local AI agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It depends on the size of the model, not the number of agents, because every agent shares one model server. As a rule of thumb for 4 bit models: 16 GB runs about 8B comfortably, 24 GB up to about 14B, 32 GB up to about 32B, and 64 GB runs a 70B class model.</p></details>
           <details><summary>Which Mac mini should I buy for local models?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Buy for the biggest model you want to run, because the memory cannot be upgraded later. As of September 2026 the M6 Mac mini goes up to 32 GB and the M5 Pro model goes up to 64 GB. For 30B class models, 32 GB is the sweet spot. For 70B class models, get the M5 Pro with 64 GB.</p></details>
-          <details><summary>Ollama or LM Studio on a Mac mini?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama is a light background service that suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports.</p></details>
+          <details><summary>Ollama or LM Studio on a Mac mini?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama can run as a light background service, which suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports.</p></details>
           <details><summary>How does Pi use a local model?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Through Pi&#39;s own config. Add the local server to ~/.pi/agent/models.json, and Munder Difflin copies that file into every Pi agent it starts.</p></details>
         </section>
 
@@ -479,27 +480,27 @@ machine awake while at least one agent is running.</li>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

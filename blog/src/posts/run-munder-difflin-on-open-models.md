@@ -79,13 +79,13 @@ Pull a model, tell the engine where it lives, and pick it for an agent.
 
 Want a local model behind Claude Code itself? That route is covered in [how to connect Ollama to Claude Code](/blog/how-to-connect-ollama-to-claude-code/). Hosted models instead? See [Claude Code Router](/blog/claude-code-router/). A newer open weight model to watch is [Reflection AI's Beam](/blog/reflection-beam/); its weights were not out when we checked on 6 Oct 2026.
 
-**1. Pull a model.** With [Ollama](https://ollama.com) installed, grab one sized to your memory:
+**1. Pull a model.** With [Ollama](https://ollama.com) installed, grab one sized to your memory. `gpt-oss:20b`, about 14 GB, fits a 16 GB Mac. For 32 GB, `qwen3:30b-a3b`, about 19 GB, is a fast generalist, and `deepseek-r1:32b`, about 20 GB, is strong at reasoning. The last line serves the OpenAI compatible API on port 11434:
 
 ```bash
-ollama pull gpt-oss:20b        # about 14 GB, fits a 16 GB Mac
-ollama pull qwen3:30b-a3b      # about 19 GB, a fast generalist for 32 GB
-ollama pull deepseek-r1:32b    # about 20 GB, strong reasoning for 32 GB
-ollama serve                   # serves the OpenAI compatible API on port 11434
+ollama pull gpt-oss:20b
+ollama pull qwen3:30b-a3b
+ollama pull deepseek-r1:32b
+ollama serve
 ```
 
 LM Studio works the same way: load a model in the app and start its local server on port 1234.

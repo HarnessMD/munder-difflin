@@ -19,7 +19,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ChatGPT Watermark: OpenAI Text Watermarking (textGrain)</title>
-<meta name="description" content="OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026." />
+<meta name="description" content="OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can&#39;t prove." />
 <link rel="canonical" href="https://munderdiffl.in/blog/openai-text-watermarking/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="ChatGPT Watermark: OpenAI Text Watermarking (textGrain)" />
-<meta property="og:description" content="OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026." />
+<meta property="og:description" content="OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can&#39;t prove." />
 <meta property="og:url" content="https://munderdiffl.in/blog/openai-text-watermarking/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/openai-text-watermarking/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -47,7 +47,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ChatGPT Watermark: OpenAI Text Watermarking (textGrain)" />
-<meta name="twitter:description" content="OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026." />
+<meta name="twitter:description" content="OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can&#39;t prove." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/openai-text-watermarking/hero.png" />
 <meta name="twitter:image:alt" content="Title card on white. The words OpenAI text watermarking above two rows of grey word shapes, where a frame hanging from a large key has turned some of the words yellow in a pattern" />
 
@@ -63,10 +63,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "OpenAI text watermarking: textGrain, who gets it, limits",
-  "description": "OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.",
+  "description": "OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can't prove.",
   "image": ["https://munderdiffl.in/blog/assets/media/openai-text-watermarking/hero.png"],
   "datePublished": "2026-10-06T00:00:00.000Z",
-  "dateModified": "2026-10-06T00:00:00.000Z",
+  "dateModified": "2026-12-29T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,11 +97,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Does ChatGPT watermark text outside the EU?", "acceptedAnswer": { "@type": "Answer", "text": "Not by default. OpenAI's 5 Oct 2026 announcement says the ChatGPT and Codex rollout is for the EU only, and that it is not making text watermarking a global default at launch. Outside the EU, text is marked when an API customer has switched watermarking on for a supported model." } },
-    { "@type": "Question", "name": "Can you remove a ChatGPT watermark?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI does not claim the watermark is permanent. In its test of 400 token passages, replacing 10% of words with synonyms cut detection from about 92% to 66%, and replacing 25% cut it to 17%. OpenAI's help page adds that substantial paraphrasing or translation can make the watermark undetectable. Light edits and copy and paste are what it is designed to survive." } },
-    { "@type": "Question", "name": "Is there a public OpenAI watermark detector for text?", "acceptedAnswer": { "@type": "Answer", "text": "No. OpenAI says the text detector is limited to approved researchers and expert organizations, reviewed case by case, because of the risk of missed watermarks and false positives. Its openai.com/verify tool checks images and audio, not text." } },
+    { "@type": "Question", "name": "Does ChatGPT watermark text outside the EU?", "acceptedAnswer": { "@type": "Answer", "text": "Not by default. OpenAI's 5 Oct 2026 announcement says the ChatGPT and Codex rollout is for the EU only, and that it is not making text watermarking a global default at launch. Outside the EU, text is marked when a customer of the API, Azure, Bedrock or Vertex AI has switched watermarking on for a supported model." } },
+    { "@type": "Question", "name": "Can you remove a ChatGPT watermark?", "acceptedAnswer": { "@type": "Answer", "text": "It can get lost, so a missing mark does not prove human authorship, OpenAI says. In its test of 400 token passages, replacing 10% of words with synonyms cut detection from about 92% to 66%, and replacing 25% cut it to 17%. OpenAI's help page adds that substantial paraphrasing or translation can make the watermark undetectable. Light edits and copy and paste are what it is designed to survive." } },
+    { "@type": "Question", "name": "Is there a public OpenAI watermark detector for text?", "acceptedAnswer": { "@type": "Answer", "text": "No. OpenAI says the text detector is limited to approved researchers and expert organizations, reviewed case by case, because of the risk of missed watermarks and false positives. Its openai.com/verify tool checks images, audio and PDF files. In a PDF it reads attached data, not the wording." } },
     { "@type": "Question", "name": "Does the ChatGPT watermark add hidden characters?", "acceptedAnswer": { "@type": "Answer", "text": "No. OpenAI's help page says textGrain does not add hidden characters, invisible spaces or unusual punctuation. The signal is in the pattern of word choices, so copying and pasting adds no hidden material. The watermark is part of the wording, so OpenAI expects it to remain when the wording is kept." } },
-    { "@type": "Question", "name": "Does text watermarking make OpenAI models worse or slower?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI says no. Its published benchmark table for its Astra model shows moves in both directions, which OpenAI says fall within normal run to run noise, for example 72.80% without the watermark and 71.68% with it on DeepSWE v1.1. The help page calls the speed impact negligible. These are OpenAI's own tests, checked 6 Oct 2026." } }
+    { "@type": "Question", "name": "Does text watermarking make OpenAI models worse or slower?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI says no. Its published benchmark table for its Astra model shows moves in both directions, which OpenAI says fall within normal run to run noise, for example 72.80% without the watermark and 71.68% with it on DeepSWE v1.1. The help page calls the speed impact negligible. These are OpenAI's own tests, checked 28 Dec 2026." } }
     
   ]
 }
@@ -178,12 +178,14 @@
       </ol>
     </nav>
     <h1 id="post-title">OpenAI text watermarking: textGrain, who gets it, limits</h1>
-    <p class="dek">OpenAI text watermarking (textGrain) is opt in for the API now and is coming to eligible ChatGPT and Codex text in the EU. Limits checked 6 Oct 2026.</p>
+    <p class="dek">OpenAI text watermarking (textGrain) is opt in for the API and on for eligible ChatGPT and Codex text in the EU since 2 Dec 2026. What it can&#39;t prove.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-06">6 Oct 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-29">29 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -239,22 +241,22 @@
           </figure>
         </div>
 
-        <p>OpenAI text watermarking is textGrain, an invisible signal in the model’s word choices. <a href="https://openai.com/index/eu-text-provenance">OpenAI announced it</a> on 5 Oct 2026: opt in for API customers worldwide, and on for eligible ChatGPT and Codex text output in the EU over the coming weeks. Our view: a compliance signal, not proof of who wrote a text. Checked 6 Oct 2026.</p>
-<p>Codex is one of the coding agents people run inside <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/topics/concepts/">Concepts hub</a> has more explainers. Also new: <a href="/blog/openai-decisions-api/">the OpenAI Decisions API</a>. Claude marks its text too: see <a href="/blog/does-claude-watermark-text/">what the Claude watermark marks and who can check</a>.</p>
+        <p>OpenAI text watermarking is textGrain, an invisible signal in the model’s word choices. <a href="https://openai.com/index/eu-text-provenance">OpenAI announced it</a> on 5 Oct 2026: opt in for API customers worldwide, and on for eligible ChatGPT and Codex text output in the EU since 2 Dec 2026. Our view: a compliance signal, not proof of who wrote a text. Checked 28 Dec 2026.</p>
+<p>Codex is one of the coding agents people run inside <a href="https://harnessmd.com/download">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The <a href="/blog/topics/concepts/">Concepts hub</a> has more explainers. See also <a href="/blog/openai-decisions-api/">the OpenAI Decisions API</a>. Claude marks its text too: see <a href="/blog/does-claude-watermark-text/">what the Claude watermark marks and who can check</a>.</p>
 
         <section class="sec" aria-labelledby="what-is-openai-text-watermarking">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-openai-text-watermarking" tabindex="-1">What is OpenAI text watermarking? <a class="anchor" href="#what-is-openai-text-watermarking" aria-hidden="true">#</a></h2>
 <p>It is a way to mark text from OpenAI models so software can spot it later. OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a> says the EU AI Act requires generative AI providers to make generated text identifiable in a machine-readable way. textGrain is OpenAI’s answer for text.</p>
 <p>The watermark is not something you can see. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says it does not add hidden characters, invisible spaces or unusual punctuation. It is part of the wording itself.</p>
-<p>It is also not an AI detector of the usual kind. The same page says third party tools typically use classifiers that analyze text after it is written, while the EU AI Act requires a signal embedded in the generated text. OpenAI says it plans to release textGrain as open source.</p>
-<figure class="mg" data-scene="grain"><img src="/blog/assets/media/openai-text-watermarking/grain.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A paragraph of plain grey word shapes is scanned by a frame that carries a key, and some of the words light up yellow in a pattern. Three labels below say it does not add hidden characters, invisible spaces or unusual punctuation."><figcaption>The signal is in the word choices, not in extra characters. From OpenAI's help page, checked 6 Oct 2026.</figcaption></figure>
+<p>It is also not an AI detector of the usual kind. The same page says third party tools typically use classifiers that analyze text after it is written, while the EU AI Act requires a signal embedded in the generated text. OpenAI published the textGrain code on GitHub on 8 Dec 2026.</p>
+<figure class="mg" data-scene="grain"><img src="/blog/assets/media/openai-text-watermarking/grain.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A paragraph of plain grey word shapes is scanned by a frame that carries a key, and some of the words light up yellow in a pattern. Three labels below say it does not add hidden characters, invisible spaces or unusual punctuation."><figcaption>The signal is in the word choices, not in extra characters. From OpenAI's help page, checked 28 Dec 2026.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="who-gets-the-watermark-and-when">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="who-gets-the-watermark-and-when" tabindex="-1">Who gets the watermark, and when? <a class="anchor" href="#who-gets-the-watermark-and-when" aria-hidden="true">#</a></h2>
-<p>Eligible ChatGPT and Codex users in the EU get it over the coming weeks, and API customers anywhere can opt in for select models. These scopes come from OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a>. <a href="https://www.unite.ai/openai-begins-phased-text-watermarking-under-eu-ai-act-rules/">Unite.AI</a> dates it 5 October 2026:</p>
+<p>Eligible ChatGPT and Codex text in the EU has carried it since 2 Dec 2026, and API customers anywhere can opt in for select models. These scopes come from OpenAI’s <a href="https://openai.com/index/eu-text-provenance">announcement</a> and its update of 2 December:</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -268,7 +270,7 @@
 <tr>
 <td>ChatGPT and Codex in the EU</td>
 <td>Watermark added to eligible text output, across all plans</td>
-<td>Over the coming weeks</td>
+<td>Since 2 Dec 2026</td>
 </tr>
 <tr>
 <td>ChatGPT and Codex outside the EU</td>
@@ -278,25 +280,25 @@
 <tr>
 <td>OpenAI API, worldwide</td>
 <td>Opt in, for select models. Off by default</td>
-<td>From 5 Oct 2026</td>
+<td>From 5 Oct 2026. Through Azure, Bedrock and Vertex AI since 2 Dec</td>
 </tr>
 <tr>
 <td>Text watermark detector</td>
-<td>Applications open for approved researchers and expert organizations</td>
+<td>Research, academic and similar institutions that study such marks can apply. Other uses are out of scope for now</td>
 <td>From 5 Oct 2026</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The EU rules behind this already apply. The European Commission’s <a href="https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content">Code of Practice page</a> says the Article 50 transparency obligations apply from 2 August 2026. Signing the code is voluntary. The obligations are not.</p>
-<figure class="mg" data-scene="switches"><img src="/blog/assets/media/openai-text-watermarking/switches.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three hanging lamps. The OpenAI API lamp has a switch marked opt in, the lamp for ChatGPT and Codex in the EU runs on a timer marked over the coming weeks, and the lamp for ChatGPT and Codex outside the EU has no switch and is marked not included."><figcaption>Who gets the watermark, from OpenAI's announcement. Flip the API switch. Checked 6 Oct 2026.</figcaption></figure>
+<p>The EU rules behind this already apply. The European Commission’s <a href="https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content">Code of Practice page</a> says the Article 50 transparency obligations apply from 2 August 2026. Signing the code is voluntary, and OpenAI has signed it. The obligations are not voluntary.</p>
+<figure class="mg" data-scene="switches"><img src="/blog/assets/media/openai-text-watermarking/switches.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three hanging lamps. The OpenAI API lamp has a switch marked opt in, the lamp for ChatGPT and Codex in the EU runs on a timer marked since 2 Dec 2026, and the lamp for ChatGPT and Codex outside the EU has no switch and is marked not included."><figcaption>Who gets the watermark, as announced on 5 Oct 2026. The EU part went live on 2 Dec. Flip the API switch.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-does-textgrain-work">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-does-textgrain-work" tabindex="-1">How does textGrain work? <a class="anchor" href="#how-does-textgrain-work" aria-hidden="true">#</a></h2>
 <p>It nudges the model’s random word choices with a secret key, and a detector with the same key looks for the pattern. A model writes one token at a time, a token being a word or a piece of one. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says the system builds several adjusted sets of likelihoods for the next token, and the key selects which set to use. Averaged together, the sets match the model’s original likelihoods.</p>
-<p>The <a href="https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf">technical report</a>, dated 5 October 2026, says the detector needs the generated text and the secret key. Our reading: without that key, a third party site cannot run this check, and OpenAI has not said it shares the key.</p>
+<p>The <a href="https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf">technical report</a>, dated 5 October 2026, says the detector needs the generated text and the secret key. Our reading: without that key, a third party site cannot run this check. The code on GitHub comes with an example key, for a demo.</p>
 
           <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -362,9 +364,9 @@
 </tbody>
 </table>
 </div>
-<p>OpenAI says it raised the watermark strength for languages under 60%, and gives no figures for the result in the text.</p>
-<p>So can you remove a ChatGPT watermark? OpenAI’s numbers say replacing one word in ten with a synonym already weakens it a lot, and the help page says substantial paraphrasing or translation can make it undetectable. OpenAI <a href="https://openai.com/index/eu-text-provenance">says</a> these limits are part of why the detector is not public at launch.</p>
-<figure class="mg" data-scene="signal"><img src="/blog/assets/media/openai-text-watermarking/signal.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A dial needle swings to about 80% for 200 token passages and about 95% for 400 token passages. In a second test it falls from about 92% unedited to 66% with 10% of words replaced and 17% with 25% replaced."><figcaption>OpenAI's own detection figures. Drag the slider to replace words. Checked 6 Oct 2026.</figcaption></figure>
+<p>OpenAI says it raised the watermark strength for languages under 60%. Its <a href="https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf">longer paper of December 2026</a> says some still stay below that.</p>
+<p>So the mark can get lost when a text is edited or translated, and a missing mark proves nothing. OpenAI <a href="https://openai.com/index/eu-text-provenance">says</a> these limits are part of why the detector is not public at launch.</p>
+<figure class="mg" data-scene="signal"><img src="/blog/assets/media/openai-text-watermarking/signal.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A dial needle swings to about 80% for 200 token passages and about 95% for 400 token passages. In a second test it falls from about 92% unedited to 66% with 10% of words replaced and 17% with 25% replaced."><figcaption>OpenAI's own detection figures. Drag the slider to replace words. Checked 28 Dec 2026.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-watermark-not-prove">
@@ -378,13 +380,13 @@
 <li><strong>Not accuracy.</strong> It does not tell you whether the passage is true.</li>
 <li><strong>No watermark is not proof of a human.</strong> The text may be too short, edited, translated, from an unsupported model, older than the watermark, or from another company’s tools.</li>
 </ul>
-<figure class="mg" data-scene="stamp"><img src="/blog/assets/media/openai-text-watermarking/stamp.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A stamp marked proof slides along a rail and bounces off five tags without leaving a mark: not human effort, not ownership, not identity, not accuracy, and no watermark is not proof of a human."><figcaption>The five limits OpenAI lists for its text watermark. Checked 6 Oct 2026.</figcaption></figure>
+<figure class="mg" data-scene="stamp"><img src="/blog/assets/media/openai-text-watermarking/stamp.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A stamp marked proof slides along a rail and bounces off five tags without leaving a mark: not human effort, not ownership, not identity, not accuracy, and no watermark is not proof of a human."><figcaption>The five limits OpenAI lists for its text watermark. Checked 28 Dec 2026.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="does-it-affect-codex-and-code">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="does-it-affect-codex-and-code" tabindex="-1">Does it affect Codex and code? <a class="anchor" href="#does-it-affect-codex-and-code" aria-hidden="true">#</a></h2>
-<p>Eligible Codex text output in the EU is in scope, and OpenAI does not spell out what happens to code. The <a href="https://openai.com/index/eu-text-provenance">announcement</a> covers “eligible ChatGPT and Codex text output” and does not define eligible. The <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says code is harder to watermark, because there are fewer plausible choices for what comes next. It adds that the EU Code of Practice does not require watermarks in code snippets, or in outputs shorter than 200 tokens, about 150 words in English. That page names ChatGPT alone for the EU watermark, so we go by the announcement.</p>
+<p>Codex text is in scope. The <a href="https://openai.com/index/eu-text-provenance">announcement</a> says: “Eligible text outputs from ChatGPT and Codex in the European Union now contain an invisible watermark.” It does not define eligible. The <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says code is harder to watermark, because there are fewer plausible choices for what comes next. It adds that the EU Code of Practice does not require watermarks in code snippets, or in outputs shorter than 200 tokens, about 150 words in English.</p>
 <p>If Codex is new to you, start with <a href="/blog/what-is-codex/">what Codex is</a> and <a href="/blog/how-to-install-codex-cli/">how to install the Codex CLI</a>.</p>
 
         </section>
@@ -404,9 +406,8 @@
           <h2 id="what-should-you-do-now" tabindex="-1">What should you do now? <a class="anchor" href="#what-should-you-do-now" aria-hidden="true">#</a></h2>
 <p>Very little, unless you build on the API.</p>
 <ul>
-<li><strong>In the EU, on ChatGPT or Codex:</strong> nothing to set up. The pages we opened describe no user switch for it.</li>
+<li><strong>In the EU, on ChatGPT or Codex:</strong> nothing to set up. OpenAI adds it while the text is written.</li>
 <li><strong>Building on the API:</strong> it stays off unless you choose it. OpenAI’s <a href="https://help.openai.com/en/articles/8912793-provenance-signals-content-credentials-synthid-in-openai-generated-content">help page</a> says it cannot advise on your legal obligations, so ask your own legal team.</li>
-<li><strong>Judging someone’s text:</strong> do not treat a missing watermark as proof of anything.</li>
 <li><strong>Choosing a coding agent:</strong> our view is that this should not decide it. <a href="/blog/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</a> and our <a href="/blog/codex-max-plan-tips/">Codex Max plan tips</a> cover what does.</li>
 </ul>
 <link rel="stylesheet" href="/blog/assets/media/openai-text-watermarking/motion.css"><script defer src="/blog/assets/media/openai-text-watermarking/motion.js"></script>
@@ -415,11 +416,11 @@
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Does ChatGPT watermark text outside the EU?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by default. OpenAI&#39;s 5 Oct 2026 announcement says the ChatGPT and Codex rollout is for the EU only, and that it is not making text watermarking a global default at launch. Outside the EU, text is marked when an API customer has switched watermarking on for a supported model.</p></details>
-          <details><summary>Can you remove a ChatGPT watermark?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI does not claim the watermark is permanent. In its test of 400 token passages, replacing 10% of words with synonyms cut detection from about 92% to 66%, and replacing 25% cut it to 17%. OpenAI&#39;s help page adds that substantial paraphrasing or translation can make the watermark undetectable. Light edits and copy and paste are what it is designed to survive.</p></details>
-          <details><summary>Is there a public OpenAI watermark detector for text?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. OpenAI says the text detector is limited to approved researchers and expert organizations, reviewed case by case, because of the risk of missed watermarks and false positives. Its openai.com/verify tool checks images and audio, not text.</p></details>
+          <details open><summary>Does ChatGPT watermark text outside the EU?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by default. OpenAI&#39;s 5 Oct 2026 announcement says the ChatGPT and Codex rollout is for the EU only, and that it is not making text watermarking a global default at launch. Outside the EU, text is marked when a customer of the API, Azure, Bedrock or Vertex AI has switched watermarking on for a supported model.</p></details>
+          <details><summary>Can you remove a ChatGPT watermark?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can get lost, so a missing mark does not prove human authorship, OpenAI says. In its test of 400 token passages, replacing 10% of words with synonyms cut detection from about 92% to 66%, and replacing 25% cut it to 17%. OpenAI&#39;s help page adds that substantial paraphrasing or translation can make the watermark undetectable. Light edits and copy and paste are what it is designed to survive.</p></details>
+          <details><summary>Is there a public OpenAI watermark detector for text?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. OpenAI says the text detector is limited to approved researchers and expert organizations, reviewed case by case, because of the risk of missed watermarks and false positives. Its openai.com/verify tool checks images, audio and PDF files. In a PDF it reads attached data, not the wording.</p></details>
           <details><summary>Does the ChatGPT watermark add hidden characters?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. OpenAI&#39;s help page says textGrain does not add hidden characters, invisible spaces or unusual punctuation. The signal is in the pattern of word choices, so copying and pasting adds no hidden material. The watermark is part of the wording, so OpenAI expects it to remain when the wording is kept.</p></details>
-          <details><summary>Does text watermarking make OpenAI models worse or slower?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI says no. Its published benchmark table for its Astra model shows moves in both directions, which OpenAI says fall within normal run to run noise, for example 72.80% without the watermark and 71.68% with it on DeepSWE v1.1. The help page calls the speed impact negligible. These are OpenAI&#39;s own tests, checked 6 Oct 2026.</p></details>
+          <details><summary>Does text watermarking make OpenAI models worse or slower?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI says no. Its published benchmark table for its Astra model shows moves in both directions, which OpenAI says fall within normal run to run noise, for example 72.80% without the watermark and 71.68% with it on DeepSWE v1.1. The help page calls the speed impact negligible. These are OpenAI&#39;s own tests, checked 28 Dec 2026.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/openai/">OpenAI</a></p>
@@ -430,27 +431,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-payments/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-payments/">Agentic Payments: What an AI Agent Can Buy, and What You Approve</a></h3>
+    <p>Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-opus-5-6-free/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/is-claude-opus-5-6-free/">Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</a></h3>
+    <p>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-jev/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
     <h3><a href="/blog/what-is-jev/">What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</a></h3>
     <p>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-tinyasr/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-tinyasr/">What Is TinyASR? Telegram&#39;s Speech to Text Model That Runs on Your Device</a></h3>
-    <p>TinyASR is Telegram&#39;s free speech to text model: packs of about 34 MB, 75 languages, on your own device. How to try it, where it wins and where it loses.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-webmcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-webmcp/">What Is WebMCP, and Should Your Shop Add It Now?</a></h3>
-    <p>What is WebMCP? A proposed way for a website to give AI agents named tools. Its status in Chrome, what it means for a shop, and 3 questions for your developer.</p>
   </div>
 </div>
 

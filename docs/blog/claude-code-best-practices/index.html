@@ -99,7 +99,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What are the most important Claude Code best practices?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's best practices page opens with giving Claude a way to verify its work, then exploring and planning before coding. It says most best practices are based on one constraint: the context window fills up fast and performance degrades as it fills. So keep `CLAUDE.md` short and run /clear between unrelated tasks." } },
     { "@type": "Question", "name": "How long should `CLAUDE.md` be?", "acceptedAnswer": { "@type": "Answer", "text": "Short. Anthropic's memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not." } },
-    { "@type": "Question", "name": "When should I use plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's best practices page says planning is most useful when you are uncertain about the approach, when the change touches multiple files, or when you are unfamiliar with the code. For small, clear fixes it says to ask Claude directly. Its rule of thumb: if you could describe the diff in one sentence, skip the plan." } },
+    { "@type": "Question", "name": "When should I use plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Use it when you are unsure about the approach, when the change touches several files, or when the code is new to you. For small, clear fixes, ask Claude directly. A rule of thumb: if you could describe the diff in one sentence, skip the plan." } },
     { "@type": "Question", "name": "How do I get fewer permission prompts in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs." } },
     { "@type": "Question", "name": "Can I run more than one Claude Code session at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer." } }
     
@@ -250,7 +250,7 @@
         <p>The core Claude Code best practices, from Anthropic’s own docs, are to give Claude a check it can run, plan before coding, keep <code>CLAUDE.md</code> short and clear context between unrelated tasks. Checked 15 Oct 2026.</p>
 <p>To run several sessions at once, you can also use <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers it. New to the tool itself? Read <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a> first, or browse the <a href="/blog/topics/guides/">Guides hub</a>.</p>
 <p>Anthropic’s December playbook moves many of these habits into your setup: <a href="/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices, explained</a>.</p>
-<p>Every tip below comes from <a href="https://code.claude.com/docs/en/best-practices">Anthropic’s best practices page</a> unless it names another Anthropic page or says “Our view”.</p>
+<p>Every tip below comes from <a href="https://code.claude.com/docs/en/best-practices">Anthropic’s best practices page</a> as it stood on 15 Oct 2026, unless it names another Anthropic page or says “Our view”. Anthropic has since rewritten that page, so the quotes may no longer be on it.</p>
 
         <section class="sec" aria-labelledby="why-does-the-context-window-shape-every-tip">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
@@ -270,9 +270,9 @@
         <section class="sec" aria-labelledby="2-explore-first-then-plan-then-code">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="2-explore-first-then-plan-then-code" tabindex="-1">2. Explore first, then plan, then code <a class="anchor" href="#2-explore-first-then-plan-then-code" aria-hidden="true">#</a></h2>
-<p>Separate research and planning from implementation, so Claude does not solve the wrong problem. Anthropic’s best practices page gives four phases: explore, plan, implement, commit. Enter plan mode by pressing <code>Shift+Tab</code> until the status bar shows plan mode on, or start with:</p>
+<p>Separate research and planning from implementation, so Claude does not solve the wrong problem. Anthropic’s best practices page gives four phases: explore, plan, implement, commit. Start a session in plan mode with:</p>
 <pre class="language-bash"><code class="language-bash">claude --permission-mode plan</code></pre>
-<p>Press <code>Ctrl+G</code> to edit the plan in your text editor before Claude proceeds. The page also says “If you could describe the diff in one sentence, skip the plan.” More in our <a href="/blog/how-to-use-claude-code-plan-mode/">plan mode guide</a>.</p>
+<p>Press <code>Ctrl+G</code> to edit the plan in your text editor before Claude proceeds. Skip the plan if you could describe the diff in one sentence. More in our <a href="/blog/how-to-use-claude-code-plan-mode/">plan mode guide</a>.</p>
 <figure class="mg" data-scene="map"><img src="/blog/assets/media/claude-code-best-practices/map.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A paper treasure map unrolls. A dotted route draws itself from a start mark to a cross, and only then does a solid line follow the dots, step by step."><figcaption>Draw the route, then walk it: explore, plan, implement, commit, from Anthropic's best practices page.</figcaption></figure>
 
         </section>
@@ -357,7 +357,7 @@
 </tr>
 <tr>
 <td>Plan</td>
-<td><code>Shift+Tab</code> to plan mode, then implement</td>
+<td><code>claude --permission-mode plan</code>, then implement</td>
 <td>Explore first, then plan, then code</td>
 </tr>
 <tr>
@@ -419,7 +419,7 @@
           <h2 id="faq">FAQ</h2>
           <details open><summary>What are the most important Claude Code best practices?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page opens with giving Claude a way to verify its work, then exploring and planning before coding. It says most best practices are based on one constraint: the context window fills up fast and performance degrades as it fills. So keep `CLAUDE.md` short and run /clear between unrelated tasks.</p></details>
           <details><summary>How long should `CLAUDE.md` be?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Short. Anthropic&#39;s memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not.</p></details>
-          <details><summary>When should I use plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page says planning is most useful when you are uncertain about the approach, when the change touches multiple files, or when you are unfamiliar with the code. For small, clear fixes it says to ask Claude directly. Its rule of thumb: if you could describe the diff in one sentence, skip the plan.</p></details>
+          <details><summary>When should I use plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Use it when you are unsure about the approach, when the change touches several files, or when the code is new to you. For small, clear fixes, ask Claude directly. A rule of thumb: if you could describe the diff in one sentence, skip the plan.</p></details>
           <details><summary>How do I get fewer permission prompts in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs.</p></details>
           <details><summary>Can I run more than one Claude Code session at once?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p></details>
         </section>
@@ -432,27 +432,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-for-legal/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-for-legal/">Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</a></h3>
-    <p>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
+    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-frontend-design-skill/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/claude-frontend-design-skill/">Claude Frontend Design Skill: What It Does and How to Steer It</a></h3>
-    <p>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
+    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/muse-glimmer-1-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/muse-glimmer-1-5/">Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</a></h3>
-    <p>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
+    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
+    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
   </div>
 </div>
 

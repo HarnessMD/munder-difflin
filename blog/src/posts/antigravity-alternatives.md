@@ -3,7 +3,7 @@ title: "Antigravity Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)"
 seoTitle: "6 Google Antigravity Alternatives (Nov 2026): Models and Prices"
 description: "Antigravity added Gemini 4 Neon, Hydrogen and Orchestrator, but your own API key works for Gemini models only. Six alternatives by why you are leaving."
 date: 2026-11-04
-updated: 2026-12-24
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -14,7 +14,7 @@ faq:
   - q: "Is Google Antigravity free?"
     a: "Yes, with limits. Google's pricing page, read 19 Nov 2026, lists the Individual plan at $0 a month with a \"Baseline agent quota refreshed weekly\". Google's plans post of 19 May 2026 puts Google AI Pro at $20 a month and Google AI Ultra at $100 or $200 a month for higher limits."
   - q: "Can I use my own API key in Antigravity?"
-    a: "Yes, for Gemini models only. Google's plans docs, read 24 Dec 2026, let a personal Google Account add a Gemini API key in the desktop app and the CLI. Keys for other model providers and cloud conversations are not supported. If you want keys from several providers, Cline is built around them."
+    a: "Yes, for Gemini models only. Google's plans docs, read 24 Dec 2026, let a personal Google Account add a Gemini API key in the desktop app and the CLI. Keys for other model providers and cloud conversations are not supported. If you want keys from several providers, Cline is built around them, but in maintenance mode since 16 Dec 2026."
   - q: "What is Orchestrator in Google Antigravity?"
     a: "A model selector option Google added on 12 Nov 2026. It pairs two models in one conversation: a larger one plans and reviews, and a faster one does the work. Google's models page, read 24 Dec 2026, gives Gemini 4 Neon as the default planner and Gemini Helium as the default executor. It needs paid Google AI Pro, Ultra, a business plan or an eligible trial."
   - q: "Which Claude models does Antigravity have?"
@@ -22,7 +22,7 @@ faq:
   - q: "Can Antigravity agents keep working with my computer off?"
     a: "Yes, on every personal plan. Google's remote agents page, read 24 Dec 2026, says they run in a Google managed environment and keep working with your laptop asleep. On a personal account, cloud automations need Google AI Pro or Ultra."
   - q: "What is the best open source Antigravity alternative?"
-    a: "Our view: Cline, if you want a coding agent that takes your own API keys. Munder Difflin is free and open source too, if you want a team of agents on your computer. Zed and the Codex CLI are open source as well. Checked 4 Nov 2026."
+    a: "Zed and the Codex CLI are open source. Munder Difflin is free and open source too, if you want a team of agents on your computer. Cline takes keys from several providers, if you can accept maintenance mode (since 16 Dec 2026). Checked 4 Nov 2026, Cline on 27 Dec 2026."
 ---
 
 Our view: Claude Code is the first Google Antigravity alternative to try, because it gets Anthropic's newest models such as Fable 5.2, which Antigravity's models page doesn't list. If you want a lower price or API keys from several providers, the open source picks below fit better. Checked 19 Nov 2026.
@@ -53,7 +53,7 @@ Six, sorted by why you would leave. Pages were read on 4 Nov 2026 unless dated o
 | Munder Difflin | A team of AI agents for knowledge work, coding included | Your computer | Free and open source. |
 | Codex | OpenAI's coding agent | CLI, IDE, desktop app, web | Apache 2.0 CLI. Plus $20 a month, 19 Nov 2026, or API pricing. |
 | Cursor | Coding agent and editor | Desktop, CLI, cloud agents | Free plan. Premium $30 a month, 19 Nov 2026. |
-| Cline | Open source coding agent | VS Code, JetBrains, terminal, desktop | Apache 2.0. Free; you pay for inference. |
+| Cline | Open source coding agent | VS Code, JetBrains, terminal, desktop | Apache 2.0. Free; you pay your model provider. |
 | Zed | Open source code editor with AI | Your computer | Mostly GPL 3.0 or later. Personal $0, Pro $10 a month, 19 Nov 2026. |
 
 <figure class="mg" data-scene="vending"><img src="/blog/assets/media/antigravity-alternatives/vending.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a vending machine holds six snacks in a row, each labelled: Claude Code, Munder Difflin, Codex, Cursor, Cline, Zed. A coil turns, one snack drops, and a card slides out of the tray that reads where it runs, such as Your computer. Tapping a button drops that snack and shows its card."><figcaption>Six Antigravity alternatives, from each vendor's own pages, read 4 Nov 2026.</figcaption></figure>
@@ -78,9 +78,9 @@ Cursor fits if you want one vendor for the editor, the CLI and cloud agents. Its
 
 ## 5. Cline: if you want keys from several providers
 
-We think Cline is the closest answer if you want keys from more than one provider. Its [README](https://github.com/cline/cline) lists a CLI, a VS Code extension, a JetBrains plugin and "a native app for macOS and Windows". It's Apache 2.0 and shipped v4.1.26 on 26 Oct 2026. The [pricing page](https://cline.bot/pricing), read 4 Nov 2026, says "Cline is free for individual developers" and that you can "bring your own API keys from providers like OpenAI, Anthropic, Google, and others."
+We think Cline is the closest answer if you want keys from more than one provider. Its [README](https://github.com/cline/cline) lists a CLI, a VS Code extension, a JetBrains plugin and "a native app for macOS and Windows". It's Apache 2.0. Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); its credits and ClinePass end on 15 Jan 2027. The agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026.
 
-<figure class="mg" data-scene="wallet"><img src="/blog/assets/media/antigravity-alternatives/wallet.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a wallet opens and three cards slide up one by one: Anthropic key, OpenAI key, Google key. A note on the flap reads Free for individual developers. Tapping the wallet closes it and opens it again so the cards slide up once more."><figcaption>Cline's pricing page, read 4 Nov 2026: free for individual developers, with your own API keys.</figcaption></figure>
+<figure class="mg" data-scene="wallet"><img src="/blog/assets/media/antigravity-alternatives/wallet.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a wallet opens and three cards slide up one by one: Anthropic key, OpenAI key, Google key. A note on the flap reads Free for individual developers. Tapping the wallet closes it and opens it again so the cards slide up once more."><figcaption>Cline's old pricing page, read 4 Nov 2026: free for individual developers, with your own API keys.</figcaption></figure>
 
 ## 6. Zed: if you want local control
 

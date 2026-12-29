@@ -349,7 +349,7 @@
         <section class="sec" aria-labelledby="which-features-differ">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="which-features-differ" tabindex="-1">Which features differ? <a class="anchor" href="#which-features-differ" aria-hidden="true">#</a></h2>
-<p>Fewer than you might expect, going by the docs. Both sets of docs describe MCP servers, hooks, subagents and a plan mode you enter with <code>Shift+Tab</code> or <code>/plan</code>. The <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode page</a> calls it “a read-only environment”, and <a href="https://code.claude.com/docs/en/permission-modes">Claude Code’s permission docs</a> say plan mode has Claude “research and propose changes without making them”.</p>
+<p>Fewer than you might expect, going by the docs. Both sets of docs describe MCP servers, hooks, subagents and a plan mode. The <a href="https://geminicli.com/docs/cli/plan-mode/">Gemini CLI plan mode page</a> calls it “a read-only environment”, and <a href="https://code.claude.com/docs/en/permission-modes">Claude Code’s permission docs</a> say shell commands run during planning “can change your files”, and <code>/plan</code> may open a sidebar instead, where Claude can edit if your current mode allows it.</p>
 <p>The differences we could source:</p>
 <ul>
 <li><strong>Instruction file.</strong> Gemini CLI reads <code>GEMINI.md</code>, and its <a href="https://geminicli.com/docs/cli/gemini-md/">context file docs</a> say <code>context.fileName</code> can add names such as <code>AGENTS.md</code>. Claude Code reads <code>CLAUDE.md</code> and can read an <code>AGENTS.md</code> in its place.</li>

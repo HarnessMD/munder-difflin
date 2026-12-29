@@ -53,7 +53,7 @@ No, an API key works too, but a plan decides where you can use Codex. OpenAI's p
 - **Free at $0 and Go at $8 a month (28 Oct 2026):** "GPT-6 Luna at Standard speed in the desktop app, subject to rollout".
 - **Plus at $20 a month (28 Oct 2026):** "Codex on the web, in the CLI, in the IDE extension, and on iOS", automatic code review and Slack. On 25 Dec 2026 its models include GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna.
 - **Pro from $100 a month (28 Oct 2026):** "Plans at $100, $200, or $500 USD per month". On 25 Dec 2026, Pro 200 has Ultrafast mode on GPT-6.2 Sol only and Pro 500 on more models.
-- **Business at $20 per user a month (28 Oct 2026):** for two or more users billed annually, or $25 billed monthly.
+- **Business at $20 per user a month (28 Oct 2026):** billed annually, or $25 billed monthly.
 - **API key:** Codex "in the CLI, SDK, or IDE extension", with "No cloud-based features", billed at API pricing.
 
 Limits are estimates, not caps. On 25 Dec 2026 the page estimated these local messages per five hours for Plus and Standard Business: 17 to 180 on GPT-6.2 Sol, 18 to 150 on GPT-6.3 Astra and 350 to 3,000 on GPT-6 Luna. It says weekly limits may also apply. Pro has a weekly limit only. ChatGPT and Codex now share one allowance on Pro, on seats in eligible self serve Business workspaces and on Plus accounts with shared usage, per OpenAI's [help page](https://help.openai.com/en/articles/20001733). Text chats on Instant don't count. [Codex pricing](/blog/codex-pricing/) has the credit rates, and [ChatGPT usage limits](/blog/chatgpt-usage-limits/) covers what counts.

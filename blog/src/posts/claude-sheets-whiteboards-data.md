@@ -3,6 +3,7 @@ title: "Claude Sheets, Whiteboards and Data: what launched on 10 Nov 2026"
 seoTitle: "Claude Sheets, Whiteboards and Data: What Launched, Who Gets It"
 description: "Claude Sheets and Whiteboards launched in beta on 10 Nov 2026 and Dashboards became Claude Data. What each does, which plans get it, admin defaults."
 date: 2026-11-10
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -11,18 +12,18 @@ secondaryKeywords: ["claude whiteboards", "claude data", "claude dashboards", "c
 tags: ["Concepts", "AI Agents", "Automation"]
 faq:
   - q: "Is Claude Sheets free?"
-    a: "No. Anthropic's announcement of 10 November 2026 says Sheets, Whiteboards and Data are available on all paid plans. Claude's pricing page, read 10 Nov 2026, marks all three as not included on Free."
+    a: "Yes. Since 17 December 2026, Anthropic says, Sheets and Whiteboards are available on all plans, including Free. They're still rolling out. Claude Data needs a paid plan. Read 28 Dec 2026."
   - q: "What happened to Claude Dashboards?"
     a: "It became generally available as Claude Data on 10 November 2026. Anthropic says it changed the name because the way companies use their data is broader than dashboards."
   - q: "Can I export Claude Sheets to Excel?"
     a: "Yes. Anthropic says you can export a sheet to .xlsx or CSV, or use Claude for Excel when you need the full functionality of Excel."
   - q: "When does Claude Data turn on for Enterprise plans?"
-    a: "On 19 November 2026, per Anthropic's announcement. Whiteboards and Sheets stay off by default on Enterprise. Admins change all three in Organization settings > Artifacts."
+    a: "On 20 November 2026, per Anthropic's announcement. Whiteboards and Sheets follow on 6 January 2027 for most Enterprise organizations, say its help pages. Admins change all three in Organization settings > Artifacts."
   - q: "Does Claude Data need a connector?"
     a: "Yes. Anthropic says Claude Data needs a data connector, such as a warehouse or CRM."
 ---
 
-Claude Sheets and Claude Whiteboards launched in beta on 10 Nov 2026, and Claude Dashboards became generally available as Claude Data, on all paid Claude plans, per [Anthropic's announcement](https://claude.com/resources/articles/sheets-whiteboards-data). They work on web, desktop and mobile. Team plans get all three on by default. Checked 10 Nov 2026.
+Claude Sheets and Whiteboards launched in beta on 10 Nov 2026, and Claude Dashboards became Claude Data. Since 17 Dec, Sheets and Whiteboards are out of beta and on all plans, Free included, per [Anthropic's announcement](https://claude.com/resources/articles/sheets-whiteboards-data). Claude Data needs a paid plan. All three work on web, desktop and mobile. Team plans get them by default. Checked 28 Dec 2026.
 
 We think this matters most if you brainstorm, plan a budget or read company numbers in Claude, then copy the result elsewhere. Anthropic's pitch: "Now, your documents, boards, sheets, and dashboards can stay in Claude, with access for your team to continue editing together." Our [Agent Tools Today for 10 Nov](/blog/agent-tools-today-2026-11-10/) has the rest of that day's news, and our [Claude Fable 5.2 page](/blog/claude-fable-5-2/) covers the model Anthropic released on 9 Nov.
 
@@ -34,7 +35,7 @@ Three apps inside Claude, plus a bigger window for interactive connectors. The a
 | --- | --- | --- |
 | Claude Whiteboards | Beta | "a shared board where your team brainstorms with Claude" |
 | Claude Sheets | Beta | "a spreadsheet Claude builds and edits with you" |
-| Claude Data | Generally available, with certified queries and live sharing in beta | Formerly Claude Dashboards; it "adds data stories, certified queries, and live sharing" |
+| Claude Data | Generally available. Certified queries and live sharing were in beta then | Formerly Claude Dashboards; it "adds data stories, certified queries, and live sharing" |
 
 Anthropic's [overview post](https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors) of the same date says "an idea can carry over from a whiteboard to a spreadsheet to a dashboard".
 
@@ -75,20 +76,20 @@ Claude Data is the new name for Claude Dashboards, now out of beta. Dashboards [
 
 What is new, per the 10 Nov announcement:
 
-* **Certified queries, in beta.** Your data team certifies the queries everyone should use, and charts built on them carry a "certified" badge.
-* **Live sharing, in beta.** Colleagues see current numbers in a shared dashboard even without access to the connectors behind it. "Viewers see dashboard results rather than the underlying data, and they can run only the queries you’ve approved."
+* **Certified queries, on Team and Enterprise.** Your data team certifies the queries everyone should use, and charts built on them carry a "certified" badge.
+* **Live sharing, on Team and Enterprise.** Colleagues see current numbers in a shared dashboard even without access to the connectors behind it. They "can see everything a shared query returns, even if it isn't on the page", and can change its parameters, says the [help page](https://support.claude.com/en/articles/17454700-get-started-with-claude-data).
 * **Data stories.** Claude drafts data stories or narrated videos from your metrics, for you to review before sharing.
 * **Caching.** Dashboards no longer reload on every load, and you set the refresh cadence for each dashboard.
 * **Tracked changes.** You see who edited what and can roll back to a specific version.
 * **Design systems.** Supported now, so a dashboard can match your look and feel.
 
-Anthropic names Amplitude, Mixpanel, Omni, PostHog and Sigma as its partners for Claude Data.
+Anthropic names Amplitude, Mixpanel, Omni, PostHog, Sigma and ThoughtSpot as its partners for Claude Data.
 
-<figure class="mg" data-scene="barometer"><img src="/blog/assets/media/claude-sheets-whiteboards-data/barometer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round brass barometer hangs on a white wall. Its needle swings across the dial and settles, and a small window under the needle reads live. A blue ribbon tied below the dial unrolls and reads certified. Tapping the dial makes the needle swing and settle again."><figcaption>Claude Data adds certified queries and live sharing, both in beta, per Anthropic's announcement of 10 Nov 2026.</figcaption></figure>
+<figure class="mg" data-scene="barometer"><img src="/blog/assets/media/claude-sheets-whiteboards-data/barometer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A round brass barometer hangs on a white wall. Its needle swings across the dial and settles, and a small window under the needle reads live. A blue ribbon tied below the dial unrolls and reads certified. Tapping the dial makes the needle swing and settle again."><figcaption>Claude Data adds certified queries and live sharing, per Anthropic's announcement of 10 Nov 2026.</figcaption></figure>
 
 ## Who gets it and how do admins turn it on?
 
-Every paid plan gets all three, and Free does not. Claude's [pricing page](https://claude.com/pricing), read 10 Nov 2026, marks Claude Data, Claude Sheets (beta) and Claude Whiteboards (beta) as included on Pro, Max and Ultra, and not on Free. Its Team plan card lists "Claude Data, plus Motion, Sheets, and Whiteboards (beta)".
+Every plan gets Sheets and Whiteboards, Free included. Claude Data needs a paid plan, says Claude's [pricing page](https://claude.com/pricing), read 28 Dec 2026. Sheets and Whiteboards are still rolling out, so you may not see them yet. On Free, your [whiteboards](https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards) are private and can't be shared.
 
 The announcement says the three "work on web, desktop, and mobile", and that "Claude Data needs a data connector, such as a warehouse or CRM."
 
@@ -97,19 +98,19 @@ Admin defaults depend on the plan:
 | Plan | Whiteboards and Sheets | Claude Data |
 | --- | --- | --- |
 | Team | On by default | On by default |
-| Enterprise | Off by default | On by default from 19 Nov 2026 |
+| Enterprise | On by default for most from 6 Jan 2027 | On by default for most since 20 Nov 2026 |
 
-Admins can change these at any time in **Organization settings > Artifacts**. Our view: if you run an Enterprise workspace, look at that setting before 19 Nov, not after.
+On Enterprise, live sharing is off by default, and certified queries turn on for most on 6 Jan 2027. Admins can change these at any time in **Organization settings > Artifacts**. Our view: if you run an Enterprise workspace, look at that setting now.
 
 ## What changed for interactive connectors?
 
-They can now open as a full tool beside your chat. A [companion article](https://claude.com/resources/articles/interactive-connectors-full-tool) of 10 Nov 2026 says that "where a connector supports it, you can open a tool beside your conversation or expand it to full screen". It is rolling out on the web and in the Claude desktop app on all plans.
+They can now open as a full tool beside your chat. A [companion article](https://claude.com/resources/articles/interactive-connectors-full-tool) of 10 Nov 2026 says that "where a connector supports it, you can open a tool beside your conversation or expand it to full screen". It was then rolling out on the web and in the Claude desktop app on all plans.
 
 Claude can then make changes in the open tool, and you "approve its actions the same way you approve a connector’s actions." The first group includes Asana, Canva, Carta, Dropbox, `monday.com`, Smartsheet, Vercel and Webflow, per that article. They run on MCP Apps, "the open extension to the Model Context Protocol".
 
 ## Working with these next to a team of agents
 
-Sheets, Whiteboards and Data are Claude apps, and they sit next to whatever agents you already run. If you also want a team of agents working on your own computer, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code, Codex and Gemini CLI.
+Sheets, Whiteboards and Data are Claude apps, and they sit next to whatever agents you already run. If you also want a team of agents working on your own computer, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It runs engines such as Claude Code and Codex.
 
 Our [Claude Cowork explainer](/blog/what-is-claude-cowork/) covers Anthropic's agent for office work, and our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover usage limits on paid plans. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 

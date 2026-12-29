@@ -3,6 +3,7 @@ title: "Cursor Alternatives: 7 AI Coding Tools to Switch To"
 seoTitle: "7 Cursor Alternatives in 2026: Free, Open Source, Cheaper"
 description: "Seven Cursor alternatives by licence and price: Claude Code, Codex, Cline, OpenCode, Zed, Devin Desktop and GitHub Copilot. Cursor plans rechecked 26 Oct 2026."
 date: 2026-10-08
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -13,7 +14,7 @@ faq:
   - q: "What is the best Cursor alternative?"
     a: "We think Devin Desktop is the closest swap. Its own page says it is the new name for Windsurf, an editor with agents built in. On 8 Oct 2026 its pricing page listed a Free plan and Pro at $20 per month. On 26 Oct 2026 Cursor's pricing page listed Plus at $8 a month with Grok models only and Premium at $30. If you want the editor to be open source, pick Zed."
   - q: "Is there a free Cursor alternative?"
-    a: "Yes. On 8 Oct 2026 Zed's pricing page listed its Personal plan at $0 forever, Cline's said it is free for individual developers, and OpenCode's site said free models are included. Devin Desktop has a Free plan with a light quota and GitHub Copilot has a Free plan with limited chat and agent usage. With Cline you still pay for AI inference."
+    a: "Yes. On 8 Oct 2026 Zed's pricing page listed its Personal plan at $0 forever, and OpenCode's site said free models are included. Cline is free, and you pay your model provider or run a local model (27 Dec 2026). Devin Desktop has a Free plan with a light quota and GitHub Copilot has a Free plan with limited chat and agent usage."
   - q: "Is there an open source alternative to Cursor?"
     a: "Yes, four of the seven in the sources we opened. On 8 Oct 2026 GitHub listed Codex CLI and Cline under Apache 2.0 and OpenCode under MIT. Zed's README says its source is licensed primarily under GPL-3.0-or-later, with Apache-2.0 components where marked."
   - q: "Is there a cheaper alternative to Cursor?"
@@ -44,7 +45,7 @@ The Best for lines are our view.
 
 **3. Codex.** [Codex CLI](https://github.com/openai/codex) is "a coding agent from OpenAI that runs locally on your computer", with an IDE extension too. The CLI code is Apache 2.0. On OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing), Plus, $20 a month, is the first plan that lists the CLI and IDE extension. Best for: OpenAI models in the editor you already have. See [what is Codex](/blog/what-is-codex/).
 
-**4. Cline.** [Cline](https://github.com/cline/cline) calls itself "The open source coding agent in your IDE, terminal, & desktop." It is Apache 2.0. Its [pricing page](https://cline.bot/pricing) says "Cline is free for individual developers" on the Open Source plan. You pay for AI inference, with your own API keys or the Cline provider. Best for: an open agent inside VS Code. For the two side by side, see [Cursor vs Cline](/blog/cursor-vs-cline/).
+**4. Cline.** [Cline](https://github.com/cline/cline) calls itself "The open source coding agent in your IDE, terminal, & desktop." It is Apache 2.0. You bring your own API key or a local model: Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); credits and ClinePass end 15 Jan 2027 ([its docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). Best for: an open agent inside VS Code. See [Cursor vs Cline](/blog/cursor-vs-cline/).
 
 **5. OpenCode.** [OpenCode](https://opencode.ai/) is "The open source AI coding agent", under MIT. Its site says "Free models included or connect any model from any provider". Its [Go docs](https://opencode.ai/docs/go/) listed OpenCode Go at $10 a month. Best for: model freedom. See [what is OpenCode](/blog/what-is-opencode/).
 
@@ -64,7 +65,7 @@ Each row comes from the tool's own site or GitHub repo. The prices are our selec
 | Claude Code | Terminal, IDE, desktop, browser | All rights reserved. | Claude Pro, $20 if billed monthly. | Claude. |
 | Munder Difflin | Desktop app for a team of agents | Open source. | Free and open source. | Whatever your agents run. |
 | Codex | Terminal and IDE extension | Apache 2.0 (CLI). | Plus, $20 a month, for the CLI and IDE extension. | OpenAI. |
-| Cline | IDE extension and CLI | Apache 2.0. | Free; pay for inference. | Your keys, or Cline's provider. |
+| Cline | IDE extension and CLI | Apache 2.0. | Free; pay your model provider (27 Dec 2026). | Your keys, or a local model. |
 | OpenCode | Coding agent | MIT. | Free models; Go, $10 a month. | Any provider. |
 | Zed | Editor | Primarily GPL 3.0 or later. | Personal, $0 forever; Pro, $10 per month. | Your keys, or Zed hosted. |
 | Devin Desktop | Editor | None found. | Free, light quota; Pro, $20 per month. | Several labs on Pro. |
@@ -97,7 +98,7 @@ Our view: pick by the reason you are leaving. Price alone rarely settles it: thr
 - **You want the same kind of editor:** Devin Desktop.
 - **You want several agents working as a team:** Munder Difflin.
 - **You want an open source editor:** Zed.
-- **You want to stay in VS Code:** Cline, or the Codex IDE extension.
+- **You want to stay in VS Code:** the Codex IDE extension, or Cline.
 - **You want any model:** OpenCode.
 - **You want to hand over whole tasks:** Claude Code.
 - **Your team already lives on GitHub:** GitHub Copilot.

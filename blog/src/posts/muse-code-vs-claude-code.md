@@ -64,13 +64,10 @@ The model table on Meta's Muse Code page listed muse-spark-1.3 with a 1M context
 
 Claude Code runs on more surfaces, by each vendor's own list. Claude Code's overview names the terminal, IDE extensions for VS Code and JetBrains, a desktop app and the web at claude.ai/code. Meta's page offers "Muse Code in your CLI" and says "Available for MacOS and Windows."
 
-The terminal installs are near twins, down to the pipe into bash:
+The terminal installs are near twins, down to the pipe into bash. The first line is Muse Code's, from Meta's Muse Code page. The second is Claude Code's on macOS, Linux and WSL, from Anthropic's overview:
 
 ```bash
-# Muse Code, from Meta's Muse Code page
 curl -fsSL https://dev.meta.ai/install.sh | bash
-
-# Claude Code on macOS, Linux and WSL, from Anthropic's overview
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 

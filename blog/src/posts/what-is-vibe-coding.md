@@ -53,7 +53,7 @@ It bites in three places.
 
 Keep the speed of prompting and add a check wherever a mistake gets expensive. Three habits cover most of it.
 
-**Plan before editing.** Ask the agent for a plan and approve it before any file changes. In Claude Code that is [plan mode](/blog/how-to-use-claude-code-plan-mode/), where it reads files and proposes a plan but makes no edits until you approve ([Claude Code common workflows](https://code.claude.com/docs/en/common-workflows)). We tried it on 14 Sep 2026 with Claude Code 2.1.270 in an empty folder (output trimmed):
+**Plan before editing.** Ask the agent for a plan and approve it before any file changes. In Claude Code that is [plan mode](/blog/how-to-use-claude-code-plan-mode/), where it reads files and proposes a plan before starting the work ([Claude Code common workflows](https://code.claude.com/docs/en/common-workflows)). We tried it on 14 Sep 2026 with Claude Code 2.1.270 in an empty folder (output trimmed):
 
 ```
 $ claude -p --permission-mode plan --model sonnet "Create a file called hello.txt containing the word hi."
@@ -62,7 +62,7 @@ $ ls
 $
 ```
 
-It wrote the plan and stopped. The folder stayed empty, because nobody had said yes. In a normal session, pressing `Shift+Tab` cycles to plan mode.
+It wrote the plan and stopped. The folder stayed empty, because nobody had said yes. For a normal session, start with `claude --permission-mode plan`. Shell commands can still change files while it plans.
 
 **Make a test the finish line.** Tell the agent the task is done when a named test command passes, and have it paste the output. A green run you can see beats "all tests pass" in a summary. [How AI agents verify their own work](/blog/how-ai-agents-verify-their-own-work/) covers how to make agents prove what they claim.
 

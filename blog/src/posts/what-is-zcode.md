@@ -39,12 +39,12 @@ The GitHub API for [zai-org/ZCode](https://github.com/zai-org/ZCode) showed this
 
 Download the desktop installer from zcode.z.ai, or build from source. The [install docs](https://zcode.z.ai/en/docs/install) list macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (x64 and ARM64, as AppImage, DEB or RPM). The download page marks Linux as Beta.
 
-To build from source, the README asks for Git, Node 24.14.0 and pnpm 10.33.2, then:
+To build from source, the README asks for Git, Node 24.14.0 and pnpm 10.33.2. Then the first line installs the dependencies and prepares the desktop assets, the second runs the desktop app, and the third builds the command line distribution:
 
 ```bash
-pnpm bootstrap      # install dependencies, prepare desktop assets
-pnpm dev:desktop    # run the desktop app
-pnpm build:zcode    # build the command line distribution
+pnpm bootstrap
+pnpm dev:desktop
+pnpm build:zcode
 ```
 
 The command line build gives one `zcode` command. With no arguments it starts the terminal UI. `zcode --web` starts the browser interface. The README says both modes run locally without Electron, and that the distribution still requires Node.

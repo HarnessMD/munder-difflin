@@ -1,8 +1,9 @@
 ---
 title: "Grok 4.8: Release Date, What Musk Has Said, and What Is Still Unknown"
-seoTitle: "Grok 4.8 Release Date: What Is Known on 26 Dec 2026"
-description: "Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 26 Dec 2026."
+seoTitle: "Grok 4.8 Release Date: What Is Known on 28 Dec 2026"
+description: "Grok 4.8 release date: Musk says at least a beta comes shortly after Christmas. What is known, what is not, and what founders should do now. Read 28 Dec 2026."
 date: 2026-12-26
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -13,7 +14,7 @@ faq:
   - q: "When is Grok 4.8 coming out?"
     a: "There is no exact date. Musk said on 24 December 2026 that at least a beta comes shortly after Christmas, as reported by The Economic Times on 25 December. Musk's earlier estimates for Grok 4.8 have moved."
   - q: "Is Grok 4.8 out yet?"
-    a: "The maker's news page, read 26 Dec 2026, ends its Grok timeline at Grok 4.7, September 2026, and its models page recommends Grok 4.7 for everything except audio, images and video. Musk said in November that some Grok Bot users had an early version of 4.8, TestingCatalog reported on 6 December."
+    a: "Not on the maker's own pages. Its news page, read 28 Dec 2026, ends its Grok timeline at Grok 4.7, September 2026, and its models page recommends Grok 4.7 for everything except audio, images and video. Musk said in November that some Grok Bot users had an early version of 4.8, TestingCatalog reported on 6 December."
   - q: "How much will Grok 4.8 cost?"
     a: "Musk has not shared pricing, The Economic Times reported on 25 December 2026. For comparison, Grok 4.7 costs $2 for input and $6 for output per 1M tokens on the Grok API for prompts under 200,000 tokens, read 26 Dec 2026."
   - q: "What does looped mean in Grok 4.8?"
@@ -22,7 +23,7 @@ faq:
     a: "No, not if the work has to ship now. Choose a model you can use today, record what each finished job costs, and run the same jobs on Grok 4.8 when it opens."
 ---
 
-Grok 4.8 has no exact release date. Elon Musk said on 24 December that at least a beta comes shortly after Christmas, as The Economic Times and Tesla North reported, and shared no price or test scores. If you're a founder with work to ship, choose a model now and test Grok 4.8 when it opens. Checked 26 Dec 2026.
+Grok 4.8 has no exact release date and no price. Elon Musk said on 24 December that at least a beta comes shortly after Christmas, as The Economic Times reported. The only test scores are Musk's own. If you're a founder with work to ship, choose a model now and test Grok 4.8 when it opens. Checked 28 Dec 2026.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=grok-4-8&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -35,6 +36,7 @@ Shortly after Christmas, as a beta at least, if Musk's latest estimate holds. Ea
 * **17 Nov:** Musk said some Grok Bot users had an early version and general release needed "another week or two", as [TestingCatalog](https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/) reported on 6 December.
 * **17 Dec:** a model with 1.7 trillion parameters (the values a model learns in training) would come out "next week" as Grok 4.8, as [Tesla North](https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/) reported.
 * **24 Dec:** a different model takes the name, with at least a beta "shortly after Christmas", as [The Economic Times](https://economictimes.indiatimes.com/articleshow/137033235.cms) reported on 25 December. It gave no exact date.
+* **27 Dec:** no new date. Musk shared a chart that puts the model sixth overall, then claimed the latest results show it "meeting or exceeding" all public frontier models at "real-world chip design", as [i10x](https://i10x.ai/news/xai-switches-grok-4-8-to-1-8t-looped-model-starts-3-6t-training) quoted Musk on 28 December.
 
 <figure class="mg" data-scene="dates"><img src="/blog/assets/media/grok-4-8/dates.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent pins a yellow flag on a long wall calendar, reading 17 Nov: another week or two. The page curls past it, and the agent moves the flag right twice more: 17 Dec: next week, then 24 Dec: shortly after Christmas, beside a small green tree. Last, a blank card with a blue question mark slides in, reading no exact date. Tapping the scene plays it again."><figcaption>Musk's estimates for Grok 4.8, as reported by TestingCatalog, Tesla North and The Economic Times.</figcaption></figure>
 
@@ -44,19 +46,20 @@ Grok 4.7 is announced; most of what follows on Grok 4.8 is Musk's word, as repor
 
 | Question | What is known | Source and date |
 | --- | --- | --- |
-| What is the newest announced Grok? | Announced: Grok 4.7, from 21 Sep 2026, ends the maker's Grok timeline | [SpaceXSI news](https://spacexsi.com/news), read 26 Dec 2026 |
+| What is the newest announced Grok? | Announced: Grok 4.7, from 21 Sep 2026, ends the maker's Grok timeline | [SpaceXSI news](https://spacexsi.com/news), read 28 Dec 2026 |
 | When does 4.8 arrive? | Reported: at least a beta, shortly after Christmas | The Economic Times, 25 Dec 2026 |
 | Which model is it? | Reported: a looped one with 1.8 trillion parameters, replacing a 1.7 trillion one that was not looped | The Economic Times, 25 Dec 2026 |
 | Is it finished? | Reported: still in reinforcement learning, where feedback on its answers trains it further | The Economic Times, 25 Dec 2026 |
 | Is it better? | Reported: it "far outperformed" the 1.7 trillion one; not independently verified | The Economic Times, 25 Dec 2026 |
-| What are the price and test scores? | Not said | The Economic Times, 25 Dec 2026 |
+| Is it best at chip design? | Musk's claim only: no test results, no rivals named, no word on how it was tested | i10x, 28 Dec 2026 |
+| What are the price and test scores? | Price: not said. Scores: reported, not independently verified. Musk's internal chart puts the 1.8 trillion model sixth on the Artificial Analysis index, with 56.8 to Grok 4.7's 34.4 | [i10x](https://i10x.ai/news/grok-4-8-benchmark-musk-internal-chart), 27 Dec 2026 |
 | Who gets the beta first? | Not said | [Tesla North](https://teslanorth.com/2026/12/25/musk-grok-4-8-1-8t-looped-beta-after-christmas/), 25 Dec 2026 |
 
 Musk also said a 3.6 trillion parameter looped model has started training and needs about 20 days, The Economic Times reported.
 
 ## What does "looped" mean?
 
-A looped model runs through some of the same layers more than once, so it can do more work on an answer without getting much bigger, as Tesla North explained on 25 December. Picture one editor reading a draft twice, not a second editor on the payroll. A model that is not looped goes once through its layers. A looped one runs some layers again.
+A looped model runs through some of the same layers more than once, so it can do more work on an answer without getting much bigger, as Tesla North explained on 25 December. Picture one editor reading a draft twice, not a second editor on the payroll.
 
 <figure class="mg" data-scene="loop"><img src="/blog/assets/media/grok-4-8/loop.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two machines of the same height, each a stack of five desks, take in a page of paper. On the left, not looped: once through, the page gets one stamp at each desk and drops out. On the right, looped: some layers again, a round belt lifts the page back up and three desks stamp it a second time before it drops out. Tapping the scene plays it again."><figcaption>A looped model reuses some of its layers. Based on Tesla North's explanation, 25 Dec 2026.</figcaption></figure>
 
@@ -87,7 +90,7 @@ Use what exists today, and make the later swap cheap:
 
 ## How will you know Grok 4.8 is out?
 
-Check the maker's own pages, not a screenshot. On 26 Dec 2026 they showed:
+Check the maker's own pages, not a screenshot. On 28 Dec 2026 they showed:
 
 * **[News page](https://spacexsi.com/news):** the top story is "Introducing Grok 4.7".
 * **[API pricing page](https://docs.grok.com/developers/pricing):** the first row of the text price table is `grok-4.7`. A `grok-4.8` row with a price means you can build on it.
@@ -104,7 +107,8 @@ A small beta can come first. TestingCatalog reported on 6 December that the rele
 
 * The Economic Times, [Grok 4.8 will use 1.8T looped model](https://economictimes.indiatimes.com/articleshow/137033235.cms), 25 Dec 2026
 * Tesla North, [the 24 December change](https://teslanorth.com/2026/12/25/musk-grok-4-8-1-8t-looped-beta-after-christmas/), 25 Dec 2026
-* SpaceXSI, [Models](https://docs.grok.com/developers/models), [API pricing](https://docs.grok.com/developers/pricing) and [release notes](https://docs.grok.com/developers/release-notes), read 26 Dec 2026
+* i10x, [the chart](https://i10x.ai/news/grok-4-8-benchmark-musk-internal-chart), 27 Dec 2026, and [the chip design claim](https://i10x.ai/news/xai-switches-grok-4-8-to-1-8t-looped-model-starts-3-6t-training), 28 Dec 2026
+* SpaceXSI, [Models](https://docs.grok.com/developers/models), [API pricing](https://docs.grok.com/developers/pricing) and [release notes](https://docs.grok.com/developers/release-notes), read 28 Dec 2026
 * Grok, [Evals](https://grok.com/evals), read 26 Dec 2026
 
 <link rel="stylesheet" href="/blog/assets/media/grok-4-8/motion.css"><script defer src="/blog/assets/media/grok-4-8/motion.js"></script>

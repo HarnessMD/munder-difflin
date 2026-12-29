@@ -2,6 +2,7 @@
 title: "What Is Roo Code? The Archived VS Code Agent, Explained"
 description: "Roo Code was an open source AI coding agent for VS Code. Its GitHub repo was archived in May 2026. What the pages say happened, and what to use now."
 date: 2026-10-17
+updated: 2026-12-29
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -76,9 +77,9 @@ Pick a successor, then carry your settings across by hand where the guides say s
 
 ## What to use instead
 
-Roo Code's README points to ZooCode, covered above, and Cline. For six picks sorted by why you are leaving, with prices checked 4 Nov 2026, see [Roo Code alternatives](/blog/roo-code-alternatives/). Here are five ways to go, Cline included, each with its own source:
+Roo Code's README points to ZooCode, covered above, and Cline. For six picks with prices, see [Roo Code alternatives](/blog/roo-code-alternatives/). Five ways to go:
 
-1. **Cline.** Its [README](https://github.com/cline/cline) says "The open source coding agent in your IDE, terminal, & desktop." Apache 2.0; latest extension release v4.1.25 (16 Oct 2026). See [Cline vs Munder Difflin](/blog/cline-vs-munder-difflin/).
+1. **Cline.** Its [README](https://github.com/cline/cline) says "The open source coding agent in your IDE, terminal, & desktop." Apache 2.0. Bring your own key: Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); its credits and ClinePass end on 15 Jan 2027 ([docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). See [Cline vs Munder Difflin](/blog/cline-vs-munder-difflin/).
 2. **Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make, and it is not an editor extension. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Start with [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 3. **Kilo Code.** Kilo's [README](https://github.com/Kilo-Org/kilocode) offers VS Code, JetBrains and a CLI, MIT licensed, and its Roo migration guide maps `RooVeterinaryInc.roo-cline` to `kilocode.Kilo-Code`.
 4. **Claude Code.** Anthropic's [overview](https://code.claude.com/docs/en/overview) says it is "Available in your terminal, IDE, desktop app, and browser." Its [licence file](https://github.com/anthropics/claude-code/blob/main/LICENSE.md) says "All rights reserved". See [Claude Code alternatives](/blog/claude-code-alternatives/).

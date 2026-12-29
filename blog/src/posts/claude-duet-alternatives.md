@@ -40,6 +40,8 @@ Anthropic lists most of the gaps itself, in its help article [Get started with C
 
 Duet has real strengths: a morning brief, approval before payments, Claude Code sessions you can start from the app, and "over 15,000 connectors and plugins in the Claude Marketplace." If it reaches you and none of the gaps above bite, use it.
 
+Who approves what, and who helps when an order goes wrong, is in our page on [agentic payments](/blog/agentic-payments/).
+
 ## Does it run in a vendor's cloud or on your hardware?
 
 This decides whether a closed laptop stops the work and who holds your files. Duet works on its own computer in the cloud, so your laptop can be off. Two picks can: Claude Cowork, and Munder Difflin in its Cloud Office. With the laptop lid closed, work on your own hardware is paused until it wakes, while work in a cloud is still working. The figure sorts six names, counting Munder Difflin twice: once on your computer and once in its Cloud Office.

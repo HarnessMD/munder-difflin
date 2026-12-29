@@ -67,7 +67,7 @@ You set a Custom Rule per action, choosing one of four behaviours: "Take action 
 
 On top of that, auto review checks actions that affect your accounts or share information, and some tasks, such as changing a password, always stay with you. Saved passwords are used without exposing them to the model. You can follow progress in the Activity View and pause the dot from its profile menu.
 
-Reset deletes the dot, its conversations, memories and scheduled tasks. Disconnecting an app does not delete what the dot already learned from it; only Reset does. OpenAI's warning: "Dots can still make mistakes, so always review consequential work." Our piece on [human in the loop AI agents](/blog/human-in-the-loop-ai-agents/) covers where such approvals belong.
+Deleting the dot cannot be undone. It removes its own memories, archives its main conversation and keeps separate chats it created, says OpenAI's help page, read 28 Dec 2026. Stop its scheduled tasks yourself. Disconnecting an app does not delete what the dot learned from it. OpenAI's warning: "Dots can still make mistakes, so always review consequential work." Our piece on [human in the loop AI agents](/blog/human-in-the-loop-ai-agents/) covers where such approvals belong.
 
 On training: Business, Enterprise and Edu content is not used by default. On personal plans you choose. OpenAI says it does not train directly on proactive research or on the dot's notes to itself.
 
@@ -99,8 +99,8 @@ On Pro and Business Premium, chatting with your dot does not count toward ChatGP
 
 A dot still cannot:
 
-* Be one of several. You get one primary dot. "Over time, we envision teams of dots working together," OpenAI writes, and specialist dots with their own identity and credentials are in enterprise pilots only.
-* Be created on mobile web. The ChatGPT mobile app works.
+* Be one of several. You get one primary dot. Specialist dots with their own identity and credentials are in enterprise pilots only.
+* Be created on mobile web.
 
 ## Who should use ChatGPT dots?
 

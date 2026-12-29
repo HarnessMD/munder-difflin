@@ -101,7 +101,7 @@ For a repository with secrets nearby, Manual mode, which the docs call `default`
 
 * `default`: prompts on first use of each tool.
 * `acceptEdits`: accepts file edits and common file commands in the working directory.
-* `plan`: reads and explores but doesn't edit your source files.
+* `plan`: explores first, and its edit tools usually wait, but shell commands can change files.
 * `auto`: a background classifier checks actions such as shell commands and network requests.
 * `dontAsk`: denies every call that would otherwise prompt.
 * `bypassPermissions`: skips prompts, except for the actions no mode auto approves.
