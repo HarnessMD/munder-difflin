@@ -9821,5 +9821,49 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "parallel-coding-agents": {
+    "title": "Parallel Coding Agents: Worktrees, Subagents or Cloud Agents?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/parallel-coding-agents/hero.png",
+      "alt": "Pixel art of a sunny office with three chess tables in a row, an agent behind each one. A person with a mug has just moved a piece on the first board and already looks at the second. Two agents think with their chins on their hands, and the third has fallen asleep. Title: Parallel coding agents",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agents-for-solopreneurs": {
+    "title": "AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agents-for-solopreneurs/hero.png",
+      "alt": "Pixel art of a sunny street with a zebra crossing. A person in a lilac top walks in front with one hand raised to stop the traffic. Behind them five small agents walk in a row, each holding its own loop of one long yellow rope and each wearing a new backpack that is a little too big. The last one waves at a waiting mint green bus, and the bus driver waves back. Title: Your first five hires",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "startup-hiring": {
+    "title": "Startup Hiring in 2027: Which Roles Go to Agents, Which to People First?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/startup-hiring/hero.png",
+      "alt": "Pixel art of a sunny garden with a startup office no larger than a garden shed. On the doormat stands a founder behind a bunch of flowers as big as a car, so only two shoes and two hands can be seen. A new colleague with a small bag arrives and laughs. Behind the window two small agents work through a tall stack of paper. Title: Startup hiring in 2027",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-automation-ideas": {
+    "title": "AI Automation Ideas: What Can You Automate This Week Without Code?",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/ai-automation-ideas/hero.png",
+      "alt": "Pixel art of a huge, happy machine that runs through a whole sunny office: a ball over a gutter, a boot on a string, a desk fan, a toy crane, a seesaw with a potted plant and a wheel with three cups. At the far right end a teaspoon stirs one small cup of tea. Behind the cup sits a person, chin on their hands, completely delighted. Title: AI automation ideas",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

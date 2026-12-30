@@ -79,7 +79,7 @@ Results land in **Inbox**, on the thread of the agent the run went to, or on the
 
 ## What can different roles set up?
 
-Any role can put a standing ask on a schedule and send it to the agent that should do it.
+Any role can put [a standing ask](/blog/ai-automation-ideas/) on a schedule and send it to the agent that should do it.
 
 **A founder** wants a morning brief before the first call. A schedule labelled Morning brief runs **Weekly** on weekdays at 09:00 and sends to the orchestrator: "List what the office finished yesterday and what is blocked." The brief waits in the orchestrator's thread in **Inbox**.
 

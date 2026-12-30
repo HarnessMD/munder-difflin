@@ -1146,7 +1146,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ## Every blog post
 
-658 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
+662 posts, grouped by topic, pinned guides first and then newest first, each with the date it was published and its one line description. Topic hubs: https://munderdiffl.in/blog/topics/
 
 ### guides
 
@@ -1157,6 +1157,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [Codex Max Plan? What ChatGPT Pro Gives You in Codex (Dec 2026)](https://munderdiffl.in/blog/codex-max-plan-tips/) (14 Sep 2026): There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Dec 2026) with no five hour limit: how the weekly limit works and how to stretch it.
 - [AI Agents for Founders: 7 Articles on Running a Company](https://munderdiffl.in/blog/ai-agent-articles-for-founders/) (30 Dec 2026): Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.
 - [How Do You Design an AI Agent Team for Your Department?](https://munderdiffl.in/blog/ai-agent-team-for-your-department/) (30 Dec 2026): Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.
+- [AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?](https://munderdiffl.in/blog/ai-agents-for-solopreneurs/) (30 Dec 2026): Five AI agent roles for a one person business: first job, what each needs to read, what done looks like and who says yes. With a role card to copy.
 - [10 AI Articles to Read for 2027, With Reading Times](https://munderdiffl.in/blog/ai-articles-to-read/) (30 Dec 2026): Ten free AI articles to read for 2027: who wrote each one, how many minutes it takes, where they disagree, and a prompt to test them.
 - [ChatGPT Mobile and MCP: Can the Phone App Use Your Own Server?](https://munderdiffl.in/blog/chatgpt-mobile-mcp/) (30 Dec 2026): ChatGPT mobile and MCP: OpenAI lets you connect a custom server on the web only. Which plans can, what the phone app does instead, and other ways in.
 - [Claude Cyber Verification Program: Who Can Apply and Which Level You Need](https://munderdiffl.in/blog/claude-cyber-verification-program/) (30 Dec 2026): Claude's Cyber Verification Program: which level fits your security work, who can apply, what you give up and what stays blocked. Checked 27 Dec 2026.
@@ -1171,6 +1172,8 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 - [No Code AI Agents: Which Five Skills Matter If You Don't Code?](https://munderdiffl.in/blog/no-code-ai-agents/) (30 Dec 2026): No code AI agents take orders in plain words. Learn five skills, each with a ten minute exercise, plus a score sheet and a plan for your first week.
 - [One Person Company Stack in 2027: What Do Solo Founders Run?](https://munderdiffl.in/blog/one-person-company/) (30 Dec 2026): What a one person company needs to build, run, get paid and talk to customers, with prices, two solo founders' own lists and a stack sheet to copy.
 - [OpenAI EIM1: What Happened, What Is Unclear, and a Permissions Checklist](https://munderdiffl.in/blog/openai-eim1/) (30 Dec 2026): OpenAI EIM1 for teams that give AI agents real access: what happened, what OpenAI is still unsure of, and an AI agent permissions checklist to copy.
+- [Parallel Coding Agents: Worktrees, Subagents or Cloud Agents?](https://munderdiffl.in/blog/parallel-coding-agents/) (30 Dec 2026): Parallel coding agents compared: what subagents, worktrees and cloud agents keep apart, the start command in four tools, the cost, and a safe first try.
+- [Startup Hiring in 2027: Which Roles Go to Agents, Which to People First?](https://munderdiffl.in/blog/startup-hiring/) (30 Dec 2026): Startup hiring in 2027: twelve early jobs split between AI agents and people, a one page test before you open a role, and what research says about juniors.
 - [What Is MotionSites? What Is Free, the Claude Skill and Client Work](https://munderdiffl.in/blog/what-is-motionsites/) (30 Dec 2026): MotionSites sells website designs with their AI prompts and gives away a Claude skill. What is free, how to add it, a prompt to copy and what clients may get.
 - [AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests](https://munderdiffl.in/blog/agentic-ai-interview-questions/) (29 Dec 2026): AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.
 - [AI Employee or AI Assistant? A Five Question Test and a Role Card](https://munderdiffl.in/blog/ai-employee-or-ai-assistant/) (29 Dec 2026): Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.
@@ -1685,6 +1688,7 @@ It also wins when people need to share, co-drive or fork a live session, or run 
 
 ### use-cases
 
+- [AI Automation Ideas: What Can You Automate This Week Without Code?](https://munderdiffl.in/blog/ai-automation-ideas/) (30 Dec 2026): Five AI automation ideas without code: digest, inbox, meeting notes, customer research and posts. Each with an order to copy and a two minute check.
 - [How to Catch Claude Changing Your Data or Your Decisions](https://munderdiffl.in/blog/claude-changing-your-data/) (26 Dec 2026): Claude can change more than you asked. A prompt to copy, five ways to compare the edited file with your original, and a two agent check. Checked 26 Dec 2026.
 - [Real Estate Agent Business Plan for 2027: Template and AI Prompt](https://munderdiffl.in/blog/real-estate-agent-business-plan/) (25 Dec 2026): A one page real estate agent business plan for 2027 to copy, an AI prompt that fills it with your numbers, and the sum from income to weekly conversations.
 - [Mistral 5 Nano vs Flash: Price Support Replies With an AI Agent Team](https://munderdiffl.in/blog/mistral-5-nano-vs-flash/) (18 Dec 2026): Compare Mistral 5 Nano and Flash preview prices. Copy a support email test and count editing time to see which model costs less per reply you can send.

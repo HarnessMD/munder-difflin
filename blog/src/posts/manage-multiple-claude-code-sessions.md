@@ -98,7 +98,7 @@ add sessions.
 
 Two to four sessions are manageable with the habits above. Past that, the overhead curve bends the
 wrong way — you spend more time being the message bus and the traffic cop than you save running the
-sessions in parallel. That's the signal to move from "managing sessions" to running a **team**.
+[sessions in parallel](/blog/parallel-coding-agents/). That's the signal to move from "managing sessions" to running a **team**.
 
 A harness automates all four habits at once:
 

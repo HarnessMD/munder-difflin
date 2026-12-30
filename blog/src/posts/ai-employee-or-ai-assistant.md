@@ -43,7 +43,7 @@ Count the yes answers to questions 1 to 4:
 | 0 to 2 | **AI assistant.** You ask, it answers, you do the rest |
 | 3 | **AI assistant for now.** If you can, fix the no and take the test again |
 | 4, and no to question 5 | **AI employee.** It does this one job and asks before it acts |
-| 4, and yes to question 5 | **AI employee first, AI team later.** Start with one role |
+| 4, and yes to question 5 | **AI employee first, AI team later.** [Start with one role](/blog/ai-agents-for-solopreneurs/) |
 
 This is our own rule of thumb. A no to question 3 or 4 counts for an assistant too: do not paste what you may not share, and do not use an answer you cannot check. If the only no is question 1, an agent can still do a big job once, with a brief.
 

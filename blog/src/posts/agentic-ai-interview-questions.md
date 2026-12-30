@@ -120,7 +120,7 @@ When it is long and unpaid, or when you use the work afterwards. Our rules:
 * Made up material, never your live problem. Do not use the candidate's work.
 * The same tests, tools and score sheet for every candidate, announced beforehand. The same time too, unless a candidate needs an adjustment. Offer that to everyone.
 
-This is not legal advice: hiring rules differ by country.
+This is not legal advice: hiring rules differ by country. Not sure yet that the job needs a person? Our [startup hiring](/blog/startup-hiring/) page has a test.
 
 ## When do these tests not help?
 
