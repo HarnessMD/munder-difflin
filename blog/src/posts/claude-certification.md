@@ -102,7 +102,7 @@ Three habits save trouble later:
 
 ## When is certification worth paying for?
 
-When somebody outside your team needs the proof. Developer and Architect passes count toward a firm's partner standing, and Anthropic's FAQ, read 24 Dec 2026, says certification signals to customers that you have invested in Claude. If you only want better daily work, the free courses cover it. That is our view, not Anthropic's.
+When somebody outside your team needs the proof. Developer and Architect passes count toward a firm's partner standing, and Anthropic's FAQ, read 24 Dec 2026, says certification signals to customers that you have invested in Claude. If you only want [better daily work](/blog/no-code-ai-agents/), the free courses cover it. That is our view, not Anthropic's.
 
 ## Put the training to work
 

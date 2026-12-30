@@ -23,8 +23,22 @@
   <url><loc>https://munderdiffl.in/blog/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://munderdiffl.in/blog/topics/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://munderdiffl.in/blog/about/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/solopreneurs/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/founders/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/engineers/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/teams/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/no-code/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/small-business/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/marketers/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://munderdiffl.in/blog/for/educators/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://munderdiffl.in/blog/ai-agent-articles-for-founders/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/ai-agent-team-for-your-department/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -42,13 +56,55 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://munderdiffl.in/blog/ai-teammates/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://munderdiffl.in/blog/cancel-claude-subscription/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://munderdiffl.in/blog/chatgpt-mobile-mcp/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://munderdiffl.in/blog/claude-cyber-verification-program/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/claude-mobile-connectors/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/codex-and-claude-code-together/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-grok-bot/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/gemini-custom-apps-on-your-phone/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/how-much-do-startups-spend-on-ai/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -61,6 +117,30 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/humanizer-skill/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/munder-difflin-mcp-server/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/munder-difflin-themes/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/no-code-ai-agents/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://munderdiffl.in/blog/one-person-company/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1291,25 +1371,25 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-ai-with-mcp/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-chatgpt/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-claude/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/connect-munder-difflin-to-gemini/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3277,7 +3357,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/run-a-mixed-engine-office/</loc>
-    <lastmod>2026-07-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3577,7 +3657,7 @@
   </url>
   <url>
     <loc>https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

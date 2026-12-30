@@ -1,14 +1,27 @@
-{#- The blog index as the board: header, the featured card, then every post. -#}
+{#- The blog home in three parts: pages by kind of work, how to guides, then the
+    board (the featured card and every other post). Lists: src/_data/landing.js. -#}
 {%- set lead = collections.featured[0] if collections.featured.length else false -%}
 <header class="wrap ix-head">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Notes from the office floor</p>
   <h1 class="ix-title">The Munder Difflin <mark>Blog.</mark></h1>
   <p class="ix-lead">{{ site.description }} <a href="/blog/agent-tools-today/">Read Agent Tools Today</a>.</p>
+  {% include "corkboard/search-field.njk" %}
+  <nav class="ix-jump" aria-label="On this page">
+    <a class="btn btn-ghost btn-sm" href="#for-you">For your work</a>
+    <a class="btn btn-ghost btn-sm" href="#how-to">How to guides</a>
+    <a class="btn btn-ghost btn-sm" href="#posts">The blog</a>
+  </nav>
+</header>
+{% include "corkboard/home-audiences.njk" %}
+{% include "corkboard/home-howto.njk" %}
+<section class="wrap ix-sec" id="posts" aria-labelledby="posts-h">
+  <div class="ix-sec-head">
+    <h2 id="posts-h">The blog</h2>
+    <p>News, comparisons, prices and notes from the office, newest first.</p>
+  </div>
   {%- set current = "all" %}
   {% include "corkboard/board-chips.njk" %}
-</header>
-<div class="wrap">
   {%- if lead %}
   {%- set ld = lead.data %}
   {%- set lcs = (ld.category | slug) if ld.category else "notes" %}
@@ -16,19 +29,18 @@
   <div class="feat">
     <span class="tape c t-pink"></span>
     {%- if lh or ld.thumb %}
-    <a class="thumb" href="{{ lead.url | u }}" tabindex="-1" aria-hidden="true">{% if lh %}<img src="{{ lh.src }}" width="{{ lh.width }}" height="{{ lh.height }}" fetchpriority="high" decoding="async" alt="">{% else %}<img src="{{ ld.thumb }}" decoding="async" alt="">{% endif %}</a>
+    <a class="thumb" href="{{ lead.url | u }}" tabindex="-1" aria-hidden="true">{% if lh %}<img src="{{ lh.src }}" width="{{ lh.width }}" height="{{ lh.height }}" loading="lazy" decoding="async" alt="">{% else %}<img src="{{ ld.thumb }}" loading="lazy" decoding="async" alt="">{% endif %}</a>
     {%- endif %}
     <div class="body">
       <span class="pill">Featured</span>
       <p class="meta"><span class="chip {{ corkboard.chipClass[lcs] or 'c-plain' }}" style="height:24px;font-size:10.5px;vertical-align:1px">{{ ld.categoryLabel or ld.category or "Notes" }}</span>&nbsp; <time datetime="{{ lead.date | htmlDate }}">{{ lead.date | cbDate }}</time> &middot; {{ lead.content | readingTime }} min read</p>
-      <h2 id="feat-h"><a href="{{ lead.url | u }}">{{ ld.title }}</a></h2>
+      <h3 id="feat-h"><a href="{{ lead.url | u }}">{{ ld.title }}</a></h3>
       {% if ld.description %}<p>{{ ld.description }}</p>{% endif %}
       <a class="btn btn-acc" href="{{ lead.url | u }}">Read the post</a>
     </div>
   </div>
   {%- endif %}
-  <h2 class="sr">All posts</h2>
   {%- set board = "index" %}
-  {%- set boardList = collections.startHere | boardPosts(collections.notStartHere, lead.url if lead else "") %}
+  {%- set boardList = collections.startHere | boardPosts(collections.notStartHere, lead.url if lead else "") | withoutSlugs(landing.guideSlugs) %}
   {% include "corkboard/board.njk" %}
-</div>
+</section>

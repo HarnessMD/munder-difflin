@@ -84,7 +84,7 @@ Two rules save confusion:
 
 The **List** view. Each card's row there has a Project column and a Due column, so you can read both down the page. The Tasks screen has four views: **Board**, **List**, **Cards** and **Projects**. A late card's due day carries a small warning mark. Cards you already had stay as they were until you change them.
 
-If you build your own office theme in code, it now gets the board and the projects too.
+If you build [your own office theme](/blog/munder-difflin-themes/) in code, it now gets the board and the projects too.
 
 ## What does the Projects view show?
 

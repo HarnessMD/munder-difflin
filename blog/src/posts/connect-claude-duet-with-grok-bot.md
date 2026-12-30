@@ -48,7 +48,7 @@ You add it to Claude, and Duet picks it up from there.
 
 ## How do you add the office to Grok Bot?
 
-Use the Grok Bot desktop app, where xAI documents custom connectors.
+Use [the Grok Bot desktop app](/blog/connect-munder-difflin-to-grok-bot/), where xAI documents custom connectors.
 
 1. Open **Connect apps** and choose **Add a custom connector** at the bottom.
 2. Enter **Munder Difflin** as **Name**, pick **Remote HTTPS** as **Type** and paste the address into **Server URL**. The **HTTP headers** and **Client ID** fields are optional.

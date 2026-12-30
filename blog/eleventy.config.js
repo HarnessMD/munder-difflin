@@ -262,6 +262,39 @@ export default function (eleventyConfig) {
     return items;
   });
 
+  // The blog search's data (src/search-index.njk): one line per post, newest
+  // first, then the pages by kind of work, with what assets/corkboard/search.js looks through and shows.
+  eleventyConfig.addFilter("searchIndex", (posts, audiences = []) => {
+    const plain = { amp: "&", quot: '"', "#39": "'" };
+    // A heading as plain words. It keeps only what stands outside < and >, so no
+    // tag, whole or broken, can reach the file.
+    const text = (h) => {
+      let out = "", tag = false;
+      for (const ch of h.replace(/<a class="anchor"[\s\S]*?<\/a>/gi, "")) {
+        if (ch === "<") tag = true;
+        else if (ch === ">") tag = false;
+        else if (!tag) out += ch;
+      }
+      return out.replace(/&(amp|quot|#39|lt|gt|nbsp);/g, (_, e) => plain[e] || " ").replace(/\s+/g, " ").trim();
+    };
+    const line = (p) => {
+      const d = p.data;
+      const heads = [...String(p.content || "").matchAll(/<h2[^>]*\bid="[^"]+"[^>]*>(.*?)<\/h2>/gis)].map((m) => text(m[1]));
+      return JSON.stringify({
+        t: d.title,
+        u: p.url.replace(/^\/|\/$/g, ""),
+        d: d.description || "",
+        c: d.categoryLabel || d.category || "",
+        p: DateTime.fromJSDate(p.date, { zone: "utc" }).toFormat("d LLL yyyy"),
+        k: [...new Set([d.primaryKeyword, ...(d.secondaryKeywords || []), ...(d.tags || [])].filter(Boolean).map(String))],
+        h: [...new Set(heads.filter(Boolean))],
+      });
+    };
+    // The pages by kind of work (/blog/for/<slug>/) come after the posts.
+    const page = (a) => JSON.stringify({ t: a.title, u: `for/${a.slug}`, d: a.description, c: "For your work", p: "", k: [a.name, a.who], h: [] });
+    return `[\n${[...posts.map(line), ...audiences.map(page)].join(",\n")}\n]`;
+  });
+
   eleventyConfig.addFilter("byTag", (posts, tag) =>
     (posts || []).filter((p) => (p.data.tags || []).includes(tag))
   );
@@ -428,6 +461,22 @@ export default function (eleventyConfig) {
     ...(startHere || []).filter((p) => p.url !== featuredUrl),
     ...(rest || []).filter((p) => p.url !== featuredUrl),
   ]);
+
+  // The posts for a list of slugs, in that order (src/_data/landing.js). A slug
+  // in `soon` is skipped until its post exists; any other missing one stops the
+  // build, so a renamed post can't drop off the home page unseen.
+  eleventyConfig.addFilter("pickPosts", (posts, slugs, soon) => {
+    const by = new Map((posts || []).map((p) => [p.fileSlug, p]));
+    return (slugs || []).flatMap((s) => {
+      if (by.has(s)) return [by.get(s)];
+      if ((soon || []).includes(s)) return [];
+      throw new Error(`landing.js names a post that does not exist: ${s}`);
+    });
+  });
+  eleventyConfig.addFilter("withoutSlugs", (posts, slugs) => {
+    const out = new Set(slugs || []);
+    return (posts || []).filter((p) => !out.has(p.fileSlug));
+  });
 
   // ---- config ----
   return {

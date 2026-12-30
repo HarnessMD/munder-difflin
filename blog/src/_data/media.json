@@ -1800,29 +1800,15 @@
     "youtube": []
   },
   "human-in-the-loop-approving-ai-agents": {
-    "title": "Approving AI Agents: Human-in-the-Loop Without a Queue",
+    "title": "AI Agent Approval: How Do You Make Agents Ask Before They Act?",
     "category": "guides",
     "hero": {
       "file": "assets/media/human-in-the-loop-approving-ai-agents/hero.png",
-      "alt": "Illustration: Approving AI Agents: Human-in-the-Loop Without a Queue",
-      "prompt": "Hero image for a blog post titled \"Approving AI Agents: Human-in-the-Loop Without a Queue\". The post is about: How to approve what AI agents do without a parallel approval queue: native permission prompts, routing 'to: human' to the orchestrator, remote approval.",
+      "alt": "Pixel art of a sunny concert hall in an office. Twenty small agents stand in a half circle with instruments far too large for them, every bow up in the air, and one agent on a ladder holds two huge cymbals wide apart. One person stands in front with a very small baton held low and still drinks tea. Title: Ask before you act",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/human-in-the-loop-approving-ai-agents/note-1.png",
-        "alt": "Hand-drawn sketch from “Approving AI Agents: Human-in-the-Loop Without a Queue”",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/human-in-the-loop-approving-ai-agents/note-2.png",
-        "alt": "Hand-drawn sketch from “Approving AI Agents: Human-in-the-Loop Without a Queue”",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "is-claude-code-max-worth-it": {
     "title": "Is the Claude Max Plan Worth It? Max vs Pro and Ultra",
@@ -2742,29 +2728,15 @@
     "youtube": []
   },
   "run-a-mixed-engine-office": {
-    "title": "Run a Mixed-Engine Office: the Right CLI for Every Desk",
+    "title": "How Do You Run Several AI Engines in One Office?",
     "category": "guides",
     "hero": {
       "file": "assets/media/run-a-mixed-engine-office/hero.png",
-      "alt": "Illustration: Run a Mixed-Engine Office: the Right CLI for Every Desk",
-      "prompt": "Hero image for a blog post titled \"Run a Mixed-Engine Office: the Right CLI for Every Desk\". The post is about: A practical guide to mixing agent engines on one Munder Difflin floor: Claude Code as orchestrator, Codex for coding bursts, Copilot for dispatched tasks, and OpenCode/Crush/pi.dev for BYOK keys and local models.",
+      "alt": "Pixel art of a sunny street. Five animals side by side pull a white office desk on wooden runners by soft ribbons: a goose, a goat, a big dog, a small elephant and a tortoise on roller skates, each with its own small lunch bag round the neck. A person at the desk holds a paper map and points the way. Title: Several AI engines, one office",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/run-a-mixed-engine-office/note-1.png",
-        "alt": "Hand-drawn sketch from “Run a Mixed-Engine Office: the Right CLI for Every Desk”",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/run-a-mixed-engine-office/note-2.png",
-        "alt": "Hand-drawn sketch from “Run a Mixed-Engine Office: the Right CLI for Every Desk”",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "run-a-release-train-with-agents": {
     "title": "Run a Release Train with Agents",
@@ -9713,6 +9685,138 @@
     "hero": {
       "file": "assets/media/was-gemini-hacked/hero.png",
       "alt": "Pixel art. In a bright test room a tall window stands open to a snowy morning. A trail of snowy footprints leads across the shiny blue floor to an open filing cabinet and back. A person in a lilac bathrobe and two small agents follow it, bent low, each with a huge magnifying glass. The office cat sleeps on top of the cabinet. Title: Was Gemini hacked?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "one-person-company": {
+    "title": "One Person Company Stack in 2027: What Do Solo Founders Run?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/one-person-company/hero.png",
+      "alt": "Pixel art of a company photo in a sunny courtyard. Three long wooden risers have room for sixty people, and one beaming person in a yellow shirt and a mint bow tie stands on the middle one. A small agent beside a huge old camera waves with both arms for everyone to move closer together. Title: One person company",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "how-much-do-startups-spend-on-ai": {
+    "title": "How Much Do Startups Spend on AI? Four Sources and a Budget Sheet",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/how-much-do-startups-spend-on-ai/hero.png",
+      "alt": "Pixel art of payday in a sunny office. A founder leans out of a small wooden cash window with a plain yellow envelope and raises an eyebrow. In the queue, one person holds out an open hand, a small mint agent holds open a hiking backpack several times its own size, and another person waits with a small lunch bag. Title: How much do startups spend on AI?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "no-code-ai-agents": {
+    "title": "No Code AI Agents: Which Five Skills Matter If You Don't Code?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/no-code-ai-agents/hero.png",
+      "alt": "Pixel art of a sunny lawn in front of a white office, with a white keyboard as big as a picnic blanket. A person sits on the space bar with sandwiches and tea and points at an apple tree, where a small agent on a stepladder holds up two apples. A cat sleeps on the number keys. Title: No code AI agents",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-teammates": {
+    "title": "Are AI Teammates Better Than Tools? What the P&G Study Found",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/ai-teammates/hero.png",
+      "alt": "Pixel art of a three legged race on the sunny lawn of an office. A person and a small blue agent have one leg each tied together with a mint ribbon and hop along at full stretch, both beaming. Right beside them, exactly level, two people hop along tied together the same way. On a bench at the side sits a very large, polite hammer with a face and the number 7 on its bib, waiting to be picked up. Title: Are AI teammates better than tools?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "codex-and-claude-code-together": {
+    "title": "How Do You Use Codex and Claude Code Together Without Losing Control?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/codex-and-claude-code-together/hero.png",
+      "alt": "Pixel art of a sunny office. A tall pale blue camel and a short fluffy white sheep walk side by side in step, both very serious, and pull a small mint cart with a desk on it. A person sits on the cart, holds one pair of reins in one hand and a mug in the other. Two colleagues pull their chairs out of the way. Title: Codex and Claude Code together",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ai-agent-team-for-your-department": {
+    "title": "How Do You Design an AI Agent Team for Your Department?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ai-agent-team-for-your-department/hero.png",
+      "alt": "Pixel art of a whole department in one desk drawer. In a sunny room, a person on a stool pulls open the long drawer of a wooden desk. Inside, as neat as cutlery, are four little rooms: in the first an agent sorts cards into a shelf, in the next two an agent works at a tiny desk each, and in the last one an agent holds a magnifying glass over a page. In the other hand the person holds a big mint stamp and waits for the page. Title: Design your AI agent team.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-mobile-connectors": {
+    "title": "Claude Mobile Connectors: How Do You Reach Your Office From Your Phone?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-mobile-connectors/hero.png",
+      "alt": "Pixel art. A person with long dark hair and a lavender shirt leans on the open window of a bright train in a sunny green valley, a phone in one hand and a cup in the other. Beside the window rolls a handcar with a whole office on it: a drawer with a plant, a desk and a lamp. A small yellow agent on the desk holds a sheet of paper up to the window, and two agents with puffed cheeks pump the lever. Title: Your office, on your phone",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "connect-munder-difflin-to-grok-bot": {
+    "title": "How Do You Connect Munder Difflin to Grok Bot?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/connect-munder-difflin-to-grok-bot/hero.png",
+      "alt": "Pixel art of a blue sky over a small old town. On the right stands a sunny house on a cloud, with a laundry line and flower pots. A lilac Bot leans far over its balcony and holds a long rope with a wicker basket. On the left, two mint agents lean out of the open window of a bright office and lay papers and a loaf of bread into the basket, while a third holds on to their legs. A cat already sits in the basket. Title: Munder Difflin in Grok Bot",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "gemini-custom-apps-on-your-phone": {
+    "title": "Gemini Custom Apps on Your Phone: How Do You Reach Your Office?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/gemini-custom-apps-on-your-phone/hero.png",
+      "alt": "Pixel art of a sunny street with a zebra crossing. A person holds a phone and lifts a big lilac hat, and on their head a tiny office is at work, with desks, a lamp and two agents typing. A third agent leans over the edge and shows the person a small sheet of paper. Title: Gemini custom apps on your phone",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "chatgpt-mobile-mcp": {
+    "title": "ChatGPT Mobile and MCP: Can the Phone App Use Your Own Server?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-mobile-mcp/hero.png",
+      "alt": "Pixel art of a sunny square with a plain phone as tall as a house. A small agent in a courier's cap stands on a bucket with a parcel bigger than itself and feels along the edge of the phone for a slot. On a table nearby a cat holds open the letter slot of a laptop. Title: ChatGPT mobile and MCP",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "munder-difflin-mcp-server": {
+    "title": "Munder Difflin MCP Server: How Do You Use It in Claude Code, Codex or VS Code?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-mcp-server/hero.png",
+      "alt": "Pixel art in two parts. On a sunny balcony a person in a blue and white striped shirt sits at a laptop, a mug in one hand, the other arm deep inside the screen. Far away, in a bright office cut open like a doll's house, the same striped arm comes out of a desk drawer. A small blue agent lays a yellow folder in the open hand, and a small green agent shakes its little finger. Title: Your office, from your coding tool",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "munder-difflin-themes": {
+    "title": "Munder Difflin Themes: How Do You Change the Look of Your Office?",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/munder-difflin-themes/hero.png",
+      "alt": "Pixel art of a sunny office whose back wall is one long painted cloth between two tall wooden rollers. The left half shows a plain office with a clock and a filing cabinet, the right half a glass greenhouse with lemon trees. At the side a person turns a crank, tongue out. Four small agents type at their desks in front. One of them holds up a lemon it has picked from the painted tree, and it is real. Title: Change the look of your office",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
