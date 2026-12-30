@@ -1,8 +1,8 @@
 ---
 title: "Gemini Spark Is Now Tasks in Gemini: What It Is, What It Costs and Who Gets It"
-description: "Google renamed Gemini Spark to Tasks in Gemini and made it free in six countries on 17 Nov 2026. Plans, US prices, limits and what it can do."
+description: "Google renamed Gemini Spark to Tasks in Gemini and has made it free, with limits, in 190+ countries. Plans, US prices, limits and what it can do."
 date: 2026-10-03
-updated: 2026-12-27
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -11,7 +11,7 @@ secondaryKeywords: ["what is gemini spark", "tasks in gemini", "gemini spark pri
 tags: ["Concepts", "AI Agents", "Pricing"]
 faq:
   - q: "Is Gemini Spark free?"
-    a: "Yes, with limits, in six countries. Google's release note of 17 Nov 2026 says Tasks in Gemini, the new name for Gemini Spark, is rolling out free of charge in the US, India, Canada, Australia, Japan and Korea. Google's US plans page, read 24 Dec 2026, marks it Limited on the free plan and gives paid plans more."
+    a: "Yes, with limits, in 190+ countries, says Google's post of 14 Dec 2026. Tasks in Gemini, the new name for Gemini Spark, is not offered in the EEA, Nigeria, Switzerland or the UK. Google's US plans page, read 28 Dec 2026, marks it Limited on the free plan and gives paid plans more."
   - q: "Is Gemini Spark available in the UK or Europe?"
     a: "No. Google's help page, read 24 Dec 2026, says tasks in Gemini are available everywhere Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom."
   - q: "Does Gemini Spark work when my laptop is off?"
@@ -22,7 +22,7 @@ faq:
     a: "Up to 15. Google's help page says you can have up to 15 tasks running at a given time, and you wait for one to finish before adding another. Your plan's compute based usage limits apply on top of that."
 ---
 
-Gemini Spark is now called Tasks in Gemini. It is Google's AI agent in the Gemini app: you hand it a task or a schedule, and it works through your Gmail, Calendar, Drive and the web. Since 17 Nov 2026 it is free, with limits, in the US, India, Canada, Australia, Japan and Korea. Checked 24 Dec 2026.
+Gemini Spark is now called Tasks in Gemini. It is Google's AI agent in the Gemini app: you hand it a task or a schedule, and it works through your Gmail, Calendar, Drive and the web. It is free, with limits, in [190+ countries](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/), says Google, but not in the EEA, Nigeria, Switzerland or the UK. Checked 28 Dec 2026.
 
 Google's newer [Gemini agent](/blog/what-is-gemini-agent/) builds on the same tasks, in one ongoing chat. Our [Concepts hub](/blog/topics/concepts/) explains the ideas behind agents like this, and [Grok Bot alternatives](/blog/grok-bot-alternatives/) lines it up against the rest.
 
@@ -42,9 +42,9 @@ Because it [runs in the cloud](https://support.google.com/gemini/answer/17094710
 
 ## How much does Gemini Spark cost?
 
-Nothing, with limits, in the six free countries. A paid Google AI plan buys more room. These are the US prices on Google's [plans page](https://gemini.google/us/subscriptions/?hl=en), checked 24 Dec 2026:
+Nothing, with limits, wherever Google offers it. A paid Google AI plan buys more room. These are the US prices on Google's [plans page](https://gemini.google/us/subscriptions/?hl=en), checked 28 Dec 2026:
 
-| Plan | US price (checked 24 Dec 2026) | Tasks in Gemini |
+| Plan | US price (checked 28 Dec 2026) | Tasks in Gemini |
 | --- | --- | --- |
 | Free | $0 | Limited |
 | Google AI Plus | $4.99 a month | More |
@@ -58,9 +58,9 @@ The [limits page](https://support.google.com/gemini/answer/16275805) says Gemini
 
 ## Who can get Gemini Spark?
 
-You need to be 18 or over, on a personal Google Account, with History on. A paid plan is no longer a must in the six free countries. The help page says work and school accounts are out for now.
+You need to be 18 or over, on a personal Google Account, with History on. A paid plan is no longer a must. The help page says work and school accounts are out for now.
 
-On countries, the help page says tasks in Gemini are available wherever Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom. It runs in the Gemini mobile app, the Gemini app on Mac and on the web at gemini.google.com.
+On countries, the help page says tasks in Gemini are available wherever Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland and the United Kingdom. It runs in the Gemini mobile app, the Gemini app on Mac and on the web at gemini.google.com. The release notes of 15 December add Windows.
 
 The dates below come from Google's Spark changelog, read 3 Oct 2026, its [30 July post](https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-updates-july-2026/) and its [release notes](https://gemini.google/us/release-notes/):
 
@@ -72,7 +72,7 @@ The dates below come from Google's Spark changelog, read 3 Oct 2026, its [30 Jul
 | 14 July | All Gemini Apps languages for Ultra subscribers, minus the four excluded regions |
 | 16 July | Google AI Pro subscribers in the US, in English |
 | 30 July | Google AI Pro subscribers in over 160 more countries |
-| 17 November | Free, as Tasks in Gemini, in the US, India, Canada, Australia, Japan and Korea |
+| 17 November | Free, as Tasks in Gemini, in the US, India, Canada, Australia, Japan and Korea; by 14 December in 190+ countries |
 
 ## What can Gemini Spark do?
 

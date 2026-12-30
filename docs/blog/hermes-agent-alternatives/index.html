@@ -98,7 +98,7 @@
     { "@type": "Question", "name": "Is there a free Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot and Goose are all free and open source, checked on 19 Oct 2026. You still bring a model: an API key, a subscription you already pay for, or a local model." } },
     { "@type": "Question", "name": "Is there a Hermes Agent alternative for coding?", "acceptedAnswer": { "@type": "Answer", "text": "Goose handles code as one general agent with a desktop app and a CLI. Munder Difflin puts a team on it: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer." } },
     { "@type": "Question", "name": "Is there a hosted Hermes Agent alternative?", "acceptedAnswer": { "@type": "Answer", "text": "Claude is the hosted pick. Anthropic's help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly." } },
-    { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". The move goes from OpenClaw to Hermes Agent, not the other way." } }
+    { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". For the way back, OpenClaw's docs, read 27 Dec 2026, have `openclaw migrate hermes`." } }
     
   ]
 }
@@ -148,13 +148,16 @@
     <a class="brand-tag" href="/blog/">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
       <a href="/blog/topics/">Topics</a>
       <a href="/blog/about/">About</a>
       <a href="https://munderdiffl.in/">Product</a>
     </nav>
     <span class="nav-sp"></span>
     <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
-    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -359,7 +362,7 @@
         <section class="sec" aria-labelledby="what-is-the-best-hermes-agent-alternative">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-is-the-best-hermes-agent-alternative" tabindex="-1">What is the best Hermes Agent alternative? <a class="anchor" href="#what-is-the-best-hermes-agent-alternative" aria-hidden="true">#</a></h2>
-<p>OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from OpenClaw through <code>hermes import-agent openclaw</code>.</p>
+<p>OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with the larger project behind it and ClawHub, its public skills registry. Both have phone apps, both can write their own skills, and each can import from the other (read 27 Dec 2026). Hermes Agent keeps its memory small and capped.</p>
 <figure class="mg" data-scene="lift"><img src="/blog/assets/media/hermes-agent-alternatives/lift.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A lift panel with three buttons: your computer, a server and Anthropic's servers. Each press lights a button and a card slides out with the picks for that floor."><figcaption>Pick by whose computer does the work. Tap a button to change floors.</figcaption></figure>
 <p>If your agent only needs to answer you on Telegram and remember things, stay with Hermes Agent.</p>
 
@@ -377,7 +380,7 @@
           <h2 id="who-should-pick-what" tabindex="-1">Who should pick what? <a class="anchor" href="#who-should-pick-what" aria-hidden="true">#</a></h2>
 <p>Pick by the job first.</p>
 <ul>
-<li><strong>OpenClaw</strong> if you want Hermes Agent’s job with more channels and native phone apps.</li>
+<li><strong>OpenClaw</strong> if you want Hermes Agent’s job from the larger project, or skills from ClawHub.</li>
 <li><strong>Munder Difflin</strong> if you want several agents with different roles on one job.</li>
 <li><strong>NanoClaw</strong> if every agent should sit in its own container.</li>
 <li><strong>ZeroClaw</strong> if you want one Rust binary running as a service.</li>
@@ -396,7 +399,7 @@
           <details><summary>Is there a free Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenClaw, Munder Difflin, NanoClaw, ZeroClaw, nanobot and Goose are all free and open source, checked on 19 Oct 2026. You still bring a model: an API key, a subscription you already pay for, or a local model.</p></details>
           <details><summary>Is there a Hermes Agent alternative for coding?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Goose handles code as one general agent with a desktop app and a CLI. Munder Difflin puts a team on it: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p></details>
           <details><summary>Is there a hosted Hermes Agent alternative?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Claude is the hosted pick. Anthropic&#39;s help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly.</p></details>
-          <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` &quot;still works as the older spelling&quot;. The move goes from OpenClaw to Hermes Agent, not the other way.</p></details>
+          <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` &quot;still works as the older spelling&quot;. For the way back, OpenClaw&#39;s docs, read 27 Dec 2026, have `openclaw migrate hermes`.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a></p>
@@ -479,6 +482,7 @@
 <script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
 <aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
   <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">

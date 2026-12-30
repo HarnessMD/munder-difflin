@@ -18,8 +18,8 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Oct 2026)</title>
-<meta name="description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026." />
+<title>Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Dec 2026)</title>
+<meta name="description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar." />
 <link rel="canonical" href="https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -29,13 +29,13 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Oct 2026)" />
-<meta property="og:description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026." />
+<meta property="og:title" content="Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Dec 2026)" />
+<meta property="og:description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar." />
 <meta property="og:url" content="https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="Illustration: How to Use Claude Code Plan Mode" />
+<meta property="og:image:alt" content="Pixel art. On a sunny lawn a person in a deckchair studies a big treasure map with a magnifying glass. Beside the chair a small agent waits with a spade twice its size, and with one hand it covers a small molehill with a daisy on top. Title: Claude Code plan mode" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-09-11T00:00:00.000Z" />
 <meta property="article:author" content="Chaitanya Giri" />
@@ -47,10 +47,10 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Oct 2026)" />
-<meta name="twitter:description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026." />
+<meta name="twitter:title" content="Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Dec 2026)" />
+<meta name="twitter:description" content="Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" />
-<meta name="twitter:image:alt" content="Illustration: How to Use Claude Code Plan Mode" />
+<meta name="twitter:image:alt" content="Pixel art. On a sunny lawn a person in a deckchair studies a big treasure map with a magnifying glass. Beside the chair a small agent waits with a spade twice its size, and with one hand it covers a small molehill with a daisy on top. Title: Claude Code plan mode" />
 
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,11 +63,11 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)",
-  "description": "Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026.",
+  "headline": "Claude Code Plan Mode: Shortcut, Exit and Sidebar (Dec 2026)",
+  "description": "Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar.",
   "image": ["https://munderdiffl.in/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png"],
   "datePublished": "2026-09-11T00:00:00.000Z",
-  "dateModified": "2026-10-27T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -88,7 +88,7 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
-    { "@type": "ListItem", "position": 3, "name": "Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)", "item": "https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/" }
+    { "@type": "ListItem", "position": 3, "name": "Claude Code Plan Mode: Shortcut, Exit and Sidebar (Dec 2026)", "item": "https://munderdiffl.in/blog/how-to-use-claude-code-plan-mode/" }
   ]
 }
 </script>
@@ -98,12 +98,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is Claude Code plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "It is one of Claude Code's permission modes. Claude reads files and runs shell commands to explore, then writes a plan, but its edit tools usually wait until you approve that plan." } },
-    { "@type": "Question", "name": "What is the shortcut for plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Shift+Tab cycles permission modes. A new terminal session with no mode set starts in auto mode, and from there plan mode is usually three presses away. On Windows terminals where Shift+Tab does not register, Alt+M does the same job. You can also start with claude --permission-mode plan; /plan may open a sidebar that doesn't block edits." } },
-    { "@type": "Question", "name": "How do you exit plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Approve the plan, or press Shift+Tab while no approval prompt is open. At the prompt, press Esc first: Shift+Tab there approves the plan (28 Dec 2026). The approval prompt offers Yes, and use auto mode, Yes, manually approve edits, and No, keep planning. Approving switches the session to the mode you picked and Claude starts editing." } },
-    { "@type": "Question", "name": "Can Claude run shell commands in plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Plan mode usually holds edit tools, but shell commands can change files. Read only commands run, and other shell commands either go to the auto mode classifier (when auto mode is available and useAutoModeDuringPlan is on, the default) or ask you first." } },
-    { "@type": "Question", "name": "Which model does Claude Code use in plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "The session's model, unless you pick the opusplan alias, which runs Opus while you plan and Sonnet once you approve. A Haiku session also moves up to Sonnet for planning." } },
-    { "@type": "Question", "name": "Which Claude Code version made auto mode the starting mode?", "acceptedAnswer": { "@type": "Answer", "text": "The sources differ by one release. The permission modes docs, read 27 Oct 2026, say v2.1.283 or later. The changelog lists 2.1.283 for third party providers and sessions with telemetry off, and 2.1.284 for every plan and provider." } }
+    { "@type": "Question", "name": "What is Claude Code plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "It is one of Claude Code's permission modes. Claude reads files, runs shell commands to explore and writes a plan. Its edit tools usually wait until you approve the edit or the plan, but a shell command that runs during planning can change files." } },
+    { "@type": "Question", "name": "What is the shortcut for plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Shift+Tab cycles permission modes. A new terminal session with no mode set starts in auto mode, and from there plan mode is usually three presses away. Where Shift+Tab does nothing on Windows, try Alt+M. Sessions that open plans in a sidebar skip plan mode, so start those with claude --permission-mode plan." } },
+    { "@type": "Question", "name": "How do you exit plan mode in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Approve the plan, or press Shift+Tab while no approval prompt is open. At the approval prompt, press Esc first, because Shift+Tab there approves the plan. Approving switches the session to the mode named in the option you picked, and Claude starts editing." } },
+    { "@type": "Question", "name": "Why does /plan open a sidebar in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "In Claude Code 2.1.346 or later, /plan can open the plan in a sidebar when the session starts in fullscreen mode in a terminal at least 110 columns wide. Claude then stays in your current permission mode and can edit files while it plans, if that mode allows it. For plan mode, start with claude --permission-mode plan." } },
+    { "@type": "Question", "name": "Can Claude run shell commands in plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and they can change files. When auto mode is available, its classifier reviews most of them instead of asking you. Otherwise, commands outside the built in read only set ask you first. In a terminal session with bypass permissions available, commands can run with neither check." } },
+    { "@type": "Question", "name": "Which model does Claude Code use in plan mode?", "acceptedAnswer": { "@type": "Answer", "text": "The session's model, unless your model setting is opusplan or haiku. The opusplan setting uses Opus in plan mode and Sonnet to carry the plan out. The haiku setting uses Sonnet in plan mode." } }
     
   ]
 }
@@ -153,13 +153,16 @@
     <a class="brand-tag" href="/blog/">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
       <a href="/blog/topics/">Topics</a>
       <a href="/blog/about/">About</a>
       <a href="https://munderdiffl.in/">Product</a>
     </nav>
     <span class="nav-sp"></span>
     <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
-    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -179,17 +182,17 @@
         <li aria-current="page">Claude Code Plan Mode</li>
       </ol>
     </nav>
-    <h1 id="post-title">Claude Code Plan Mode: Shortcut, Exit and Default (Oct 2026)</h1>
-    <p class="dek">Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, what it blocks, checked 27 Oct 2026.</p>
+    <h1 id="post-title">Claude Code Plan Mode: Shortcut, Exit and Sidebar (Dec 2026)</h1>
+    <p class="dek">Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-11">11 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-10-27">27 Oct 2026</time></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>5 min read</span>
+      <span>6 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
@@ -205,6 +208,7 @@
         <p class="toc-h">On this page</p>
         <ol>
           <li><a href="#what-is-the-claude-code-plan-mode-shortcut">What is the Claude Code plan mode shortcut?</a></li>
+          <li><a href="#why-does-plan-open-a-sidebar">Why does /plan open a sidebar?</a></li>
           <li><a href="#how-do-you-make-plan-mode-the-default">How do you make plan mode the default?</a></li>
           <li><a href="#what-can-claude-do-in-plan-mode">What can Claude do in plan mode?</a></li>
           <li><a href="#how-do-you-exit-plan-mode-in-claude-code">How do you exit plan mode in Claude Code?</a></li>
@@ -224,9 +228,10 @@
     <div class="cb-flow">
       <div class="sheet prose">
         <details class="toc-m">
-          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
             <li><a href="#what-is-the-claude-code-plan-mode-shortcut">What is the Claude Code plan mode shortcut?</a></li>
+            <li><a href="#why-does-plan-open-a-sidebar">Why does /plan open a sidebar?</a></li>
             <li><a href="#how-do-you-make-plan-mode-the-default">How do you make plan mode the default?</a></li>
             <li><a href="#what-can-claude-do-in-plan-mode">What can Claude do in plan mode?</a></li>
             <li><a href="#how-do-you-exit-plan-mode-in-claude-code">How do you exit plan mode in Claude Code?</a></li>
@@ -240,78 +245,86 @@
         <div class="hero-wrap">
           <figure class="hero">
             <span class="tape c t-pink"></span>
-            <img src="/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: How to Use Claude Code Plan Mode">
+            <img src="/blog/assets/media/how-to-use-claude-code-plan-mode/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. On a sunny lawn a person in a deckchair studies a big treasure map with a magnifying glass. Beside the chair a small agent waits with a spade twice its size, and with one hand it covers a small molehill with a daisy on top. Title: Claude Code plan mode">
           </figure>
         </div>
 
-        <p>Claude Code plan mode is the permission mode where Claude reads your code, runs exploratory commands and writes a plan, but its edit tools usually wait until you approve it. Press Shift+Tab until the status bar shows <code>⏸ plan mode on</code>, or start with <code>claude --permission-mode plan</code>.</p>
-<p><a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its Claude Code agents can plan first too; the last section shows how. Everything below was checked against Anthropic’s <a href="https://code.claude.com/docs/en/permission-modes">permission modes docs</a> and changelog on 27 Oct 2026.</p>
+        <p>Claude Code plan mode, or planning mode, is the permission mode where Claude explores your code and writes a plan first. Its edit tools usually wait for your approval. Press Shift+Tab until the status bar shows <code>⏸ plan mode on</code>, or start with <code>claude --permission-mode plan</code>. Typing <code>/plan</code> can open a sidebar instead, where Claude may edit while it plans.</p>
+<p><a href="https://harnessmd.com/download?src=how-to-use-claude-code-plan-mode&amp;cta=intro">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its Claude Code agents can plan first too (last section). Checked against Anthropic’s <a href="https://code.claude.com/docs/en/permission-modes">permission modes docs</a> and changelog on 28 Dec 2026.</p>
 
         <section class="sec" aria-labelledby="what-is-the-claude-code-plan-mode-shortcut">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-claude-code-plan-mode-shortcut" tabindex="-1">What is the Claude Code plan mode shortcut? <a class="anchor" href="#what-is-the-claude-code-plan-mode-shortcut" aria-hidden="true">#</a></h2>
-<p>Shift+Tab is the shortcut, and plan mode sits three presses away from where a new session starts. A terminal or VS Code session with no permission mode set starts in auto mode, or in Manual if auto mode isn’t available. From auto, the first press goes to Manual, the second to accept edits and the third usually to plan. On Windows terminals that don’t send Shift+Tab, use Alt+M (interactive mode docs, read 27 Oct 2026).</p>
-<p>Which version made auto the starting mode? The docs say “With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions.” The <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">changelog</a> lists that change for third party providers and telemetry off sessions in 2.1.283, and for every plan and provider in 2.1.284.</p>
+<p>Shift+Tab is the shortcut, and plan mode is usually three presses from auto mode, where new terminal sessions start unless you’ve set another mode. The first press goes to Manual (your start if auto isn’t available), the second to accept edits and the third to plan. If Shift+Tab does nothing on Windows, try Alt+M. If the cycle skips plan, you probably have the sidebar described below.</p>
 <div class="table-scroll">
 <table>
 <thead>
 <tr>
-<th style="text-align:left">Way in or out (checked 27 Oct 2026)</th>
+<th style="text-align:left">Way in (checked 28 Dec 2026)</th>
 <th style="text-align:left">What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>Shift+Tab</code> (Alt+M on some Windows terminals)</td>
-<td style="text-align:left">Cycles auto, Manual, accept edits, plan, then any optional modes</td>
+<td style="text-align:left"><code>claude --permission-mode plan</code></td>
+<td style="text-align:left">Starts that session in plan mode, even where <code>/plan</code> opens a sidebar</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Shift+Tab</code></td>
+<td style="text-align:left">Cycles Manual, accept edits, plan, then bypass permissions and auto where available</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>/plan fix the auth bug</code></td>
-<td style="text-align:left">Plans it; sidebar plans allow edits (28 Dec 2026)</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>claude --permission-mode plan</code></td>
-<td style="text-align:left">Starts the session in plan mode</td>
+<td style="text-align:left">Plans that task, in plan mode or in the sidebar</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>&quot;defaultMode&quot;: &quot;plan&quot;</code> under <code>permissions</code> in <code>.claude/settings.json</code></td>
-<td style="text-align:left">Every terminal session in that project starts in plan mode</td>
+<td style="text-align:left">Terminal sessions in that project start in plan mode</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>claudeCode.initialPermissionMode: &quot;plan&quot;</code></td>
+<td style="text-align:left"><code>claudeCode.initialPermissionMode: &quot;plan&quot;</code> in VS Code user or remote settings</td>
 <td style="text-align:left">Same for the VS Code extension, which ignores project settings here</td>
-</tr>
-<tr>
-<td style="text-align:left">Approve the plan</td>
-<td style="text-align:left">Leaves plan mode and switches to the mode you picked</td>
 </tr>
 </tbody>
 </table>
 </div>
 
         </section>
-        <section class="sec" aria-labelledby="how-do-you-make-plan-mode-the-default">
+        <section class="sec" aria-labelledby="why-does-plan-open-a-sidebar">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="why-does-plan-open-a-sidebar" tabindex="-1">Why does /plan open a sidebar? <a class="anchor" href="#why-does-plan-open-a-sidebar" aria-hidden="true">#</a></h2>
+<p>Since version 2.1.346, <code>/plan</code> can show the plan in a sidebar instead of switching to plan mode. You see it only if the session starts in fullscreen mode in a terminal at least 110 columns wide. Claude then stays in your current mode and, Anthropic says, “can take any action your current mode allows, including edits, while it plans”. In auto mode, it may be editing before you’ve read line one.</p>
+<p>In the sidebar, Enter on an empty prompt carries out the plan, and <code>→</code> lets you comment on a line first. To get plan mode instead:</p>
+<ul>
+<li><strong>For one session</strong>: start with <code>claude --permission-mode plan</code>.</li>
+<li><strong>For every session</strong>: in a session that has the sidebar, run <code>/plugin</code>, search the <strong>Built-in</strong> tab for <code>cc-plugin-plan</code> and disable it. <code>/plan</code> and Shift+Tab then enter plan mode again.</li>
+</ul>
+<p>Either way, look for <code>⏸ plan mode on</code> before you rely on it.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-make-plan-mode-the-default">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-make-plan-mode-the-default" tabindex="-1">How do you make plan mode the default? <a class="anchor" href="#how-do-you-make-plan-mode-the-default" aria-hidden="true">#</a></h2>
-<p>Put it in the project’s settings file. Terminal sessions started in that folder then open in plan mode:</p>
+<p>Put this in the project’s <code>.claude/settings.json</code>, and terminal sessions there start in plan mode:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"permissions"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"defaultMode"</span><span class="token operator">:</span> <span class="token string">"plan"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
-<p>Save that as <code>.claude/settings.json</code> in the repo. It also works from <code>~/.claude/settings.json</code> for every project on the machine. The docs add one catch: project settings honour every starting mode except <code>auto</code> and <code>bypassPermissions</code>, so <code>plan</code> is fine there.</p>
+<p>In <code>~/.claude/settings.json</code> it covers terminal sessions in every project that doesn’t set its own mode.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-can-claude-do-in-plan-mode">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="what-can-claude-do-in-plan-mode" tabindex="-1">What can Claude do in plan mode? <a class="anchor" href="#what-can-claude-do-in-plan-mode" aria-hidden="true">#</a></h2>
-<p>Claude can read, search and run shell commands to explore, but its edit tools usually wait. Plan mode does not ban Bash. The docs say “a shell command that runs during planning can change your files” (28 Dec 2026). What happens to a given command depends on the session, and the first case that matches applies:</p>
+<p>Claude can read, search and run shell commands, while its edit tools usually wait until you approve the edit or the plan. It isn’t a lock: the docs warn that “a shell command that runs during planning can change your files”. What happens to a command depends on the session, and the first case that matches applies:</p>
 <ul>
-<li><strong>Interactive terminal session with bypass permissions available</strong>: neither the classifier nor a prompt applies, and edits are not blocked until approval. More on that below.</li>
-<li><strong>Auto mode available and <code>useAutoModeDuringPlan</code> on</strong> (the default): a classifier reviews each shell command except critical path removals instead of prompting you. Approved ones run, rejected ones are blocked.</li>
-<li><strong>Auto mode unavailable, or that setting off</strong>: anything outside the built in read only command set asks you first.</li>
+<li><strong>Interactive terminal session with bypass permissions available</strong>: edits and commands can run without a prompt. Anthropic says not to rely on plan mode’s blocks here.</li>
+<li><strong>Auto mode available and <code>useAutoModeDuringPlan</code> on</strong> (the default): a classifier reviews shell commands, except some critical path removals, instead of asking you. Set it to <code>false</code> in <code>~/.claude/settings.json</code> to be asked yourself.</li>
+<li><strong>Auto mode unavailable, or that setting off</strong>: commands outside the built in read only set ask you first.</li>
 </ul>
-<p>Plan mode saves the plan itself, by default under <code>~/.claude/plans/</code>. Set <code>plansDirectory</code> to a path inside the project, such as <code>./plans</code>, if you want a teammate to read the plan before anyone approves it, the approach in <a href="/blog/human-in-the-loop-approving-ai-agents/">approving AI agents without a queue</a>.</p>
+<p>From 16 February 2027, in 2.1.348 or later, permission prompts can replace that classifier in some sessions, such as those on Amazon Bedrock or in VS Code with telemetry off.</p>
+<p>Plans are saved under <code>~/.claude/plans/</code> by default. Set <code>plansDirectory</code> to a project path such as <code>./plans</code> if a teammate should read them first, as in <a href="/blog/human-in-the-loop-approving-ai-agents/">approving AI agents without a queue</a>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-use-claude-code-plan-mode/note-1.png" alt="Hand-drawn sketch from “How to Use Claude Code Plan Mode”" loading="lazy" decoding="async" /></figure>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
@@ -331,40 +344,40 @@
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-exit-plan-mode-in-claude-code">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-exit-plan-mode-in-claude-code" tabindex="-1">How do you exit plan mode in Claude Code? <a class="anchor" href="#how-do-you-exit-plan-mode-in-claude-code" aria-hidden="true">#</a></h2>
-<p>To leave without approving, press Shift+Tab while no approval prompt is open. At the prompt, press Esc first, because Shift+Tab there approves the plan (28 Dec 2026). When the plan is ready, Claude Code asks how to proceed:</p>
+<p>To leave without approving, press Shift+Tab while no approval prompt is open. At the prompt, press Esc first, because Shift+Tab there approves the plan. You land in the next mode of the cycle, often auto, so read the status bar. When the plan is ready, you can choose:</p>
 <ul>
-<li><strong>Yes, and use auto mode</strong>: approve and continue in auto mode. It reads <strong>Yes, auto-accept edits</strong> when auto mode isn’t available, and offers bypass permissions instead if you started the session with them.</li>
+<li><strong>Yes, and use auto mode</strong>: approve and continue in auto mode. It reads <strong>Yes, auto-accept edits</strong> when auto mode isn’t available. If you started with bypass permissions enabled, it switches to those instead, with no further prompts.</li>
 <li><strong>Yes, manually approve edits</strong>: approve, then review each edit.</li>
 <li><strong>No, keep planning</strong>: stay in plan mode and say what to change.</li>
 </ul>
-<p>Press Ctrl+G at that prompt to open the plan in your own editor and change it before Claude starts. If you want a fresh context for the build, set <code>showClearContextOnPlanAccept</code> to <code>true</code> and the list gains a first option that approves and clears the planning context.</p>
+<p>Press Ctrl+G to change the plan in your own text editor first. With <code>showClearContextOnPlanAccept</code> set to <code>true</code>, the list gains a first option that approves the plan and clears the planning context.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/how-to-use-claude-code-plan-mode/note-2.png" alt="Hand-drawn sketch from “How to Use Claude Code Plan Mode”" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="which-model-does-claude-code-use-for-planning">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="which-model-does-claude-code-use-for-planning" tabindex="-1">Which model does Claude Code use for planning? <a class="anchor" href="#which-model-does-claude-code-use-for-planning" aria-hidden="true">#</a></h2>
-<p>Your session’s model, unless you choose <code>opusplan</code>. That alias runs Opus while you plan and switches to Sonnet once you approve, set with <code>/model opusplan</code> or <code>--model opusplan</code> (<a href="https://code.claude.com/docs/en/model-config">Model configuration</a>, read 27 Oct 2026). A Haiku session moves up to Sonnet for planning. The <a href="/blog/claude-code-max-plan-tips/">Max plan tips</a> cover when Opus planning is worth the usage.</p>
+<p>Your session’s model, unless your model setting is <code>opusplan</code> or <code>haiku</code>. With <code>/model opusplan</code>, Opus plans and Sonnet carries the plan out. With <code>haiku</code>, Sonnet plans (<a href="https://code.claude.com/docs/en/model-config">model configuration</a>, read 28 Dec 2026). Both switches belong to plan mode, so use the flag if you have the sidebar. The <a href="/blog/claude-code-max-plan-tips/">Max plan tips</a> say what <code>opusplan</code> does to your cache.</p>
 
         </section>
         <section class="sec" aria-labelledby="plan-mode-vs-auto-mode-vs-accept-edits-which-should-you-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="plan-mode-vs-auto-mode-vs-accept-edits-which-should-you-use" tabindex="-1">Plan mode vs auto mode vs accept edits: which should you use? <a class="anchor" href="#plan-mode-vs-auto-mode-vs-accept-edits-which-should-you-use" aria-hidden="true">#</a></h2>
-<p>Use them in order. Plan mode decides what to change, accept edits approves file writes, and auto mode has a classifier review actions instead of you. When you don’t yet know what you want, Anthropic’s <a href="https://code.claude.com/docs/en/best-practices">best practices page</a> suggests asking Claude to interview you until it could write a spec, then building from that spec in a fresh session.</p>
+<p>Use plan mode to decide what to change, accept edits to let file edits and <code>rm</code> through, and auto mode to have a classifier review actions instead of you. Not sure what you want yet? Anthropic’s <a href="https://code.claude.com/docs/en/best-practices">best practices page</a> suggests having Claude interview you until it could write the spec.</p>
 <ul>
-<li><strong>Pick plan mode if</strong> the change touches several files, the code is new to you, or you want to redirect Claude before anything is written.</li>
+<li><strong>Pick plan mode if</strong> the change touches several files or the code is new to you.</li>
 <li><strong>Pick accept edits if</strong> you already know the change and will read <code>git diff</code> afterwards.</li>
-<li><strong>Pick auto mode if</strong> it’s a long task you’ve already planned and you’d rather not click through prompts.</li>
+<li><strong>Pick auto mode if</strong> it’s a long task you’ve already planned and nothing in it is sensitive.</li>
 </ul>
-<p>If one risky command is the real worry, a <a href="/blog/claude-code-hooks-explained/">PreToolUse hook</a> blocks just that call, and <a href="/blog/why-does-claude-code-keep-asking-for-permission/">why Claude Code keeps asking for permission</a> explains the prompts you’ll see in Manual mode. New to the tool? Start with <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a>.</p>
+<p>If one risky command is the real worry, a <a href="/blog/claude-code-hooks-explained/">PreToolUse hook</a> can block just that call. See also <a href="/blog/why-does-claude-code-keep-asking-for-permission/">why Claude Code keeps asking for permission</a> and <a href="/blog/how-to-use-claude-code/">how to use Claude Code</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-changed-in-plan-mode-recently">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="what-changed-in-plan-mode-recently" tabindex="-1">What changed in plan mode recently? <a class="anchor" href="#what-changed-in-plan-mode-recently" aria-hidden="true">#</a></h2>
-<p>The names and defaults moved, per the changelog read 27 Oct 2026:</p>
+<p>The sidebar, above all. Its version is from the docs, the rest from the <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">changelog</a>, read 28 Dec 2026:</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -376,23 +389,23 @@
 <tbody>
 <tr>
 <td style="text-align:left">2.1.200</td>
-<td style="text-align:left"><code>default</code> mode renamed Manual; <code>manual</code> accepted as an alias</td>
-</tr>
-<tr>
-<td style="text-align:left">2.1.218</td>
-<td style="text-align:left">Classifier, not a prompt, judges commands it can’t prove read only</td>
-</tr>
-<tr>
-<td style="text-align:left">2.1.222</td>
-<td style="text-align:left">Ultraplan removed</td>
-</tr>
-<tr>
-<td style="text-align:left">2.1.283</td>
-<td style="text-align:left">Auto start on third party providers and telemetry off sessions</td>
+<td style="text-align:left"><code>default</code> mode renamed Manual</td>
 </tr>
 <tr>
 <td style="text-align:left">2.1.284</td>
-<td style="text-align:left">Auto start on every plan and provider</td>
+<td style="text-align:left">Auto is the starting mode on every plan and provider (docs: 2.1.283)</td>
+</tr>
+<tr>
+<td style="text-align:left">2.1.345</td>
+<td style="text-align:left">Claude suggests plan mode only when the right approach is unclear</td>
+</tr>
+<tr>
+<td style="text-align:left">2.1.346</td>
+<td style="text-align:left"><code>/plan</code> can open a sidebar</td>
+</tr>
+<tr>
+<td style="text-align:left">2.1.347</td>
+<td style="text-align:left">Asks you more often before planning, where your request is unclear</td>
 </tr>
 </tbody>
 </table>
@@ -400,21 +413,21 @@
 
         </section>
         <section class="sec" aria-labelledby="does-plan-mode-work-with-munder-difflin">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="does-plan-mode-work-with-munder-difflin" tabindex="-1">Does plan mode work with Munder Difflin? <a class="anchor" href="#does-plan-mode-work-with-munder-difflin" aria-hidden="true">#</a></h2>
-<p>Yes, once you stop Munder Difflin from skipping permissions for that agent. In the app source on main, read 27 Oct 2026, Auto Mode is on by default (<code>autoMode: true</code> in <code>src/main/config.ts</code>), and with it on, Claude Code agents launch with <code>--permission-mode bypassPermissions</code> (<code>src/shared/agentProvider.ts</code>). Each agent is an interactive <code>claude</code> in its own terminal, which is exactly the case where Claude Code doesn’t enforce plan mode’s blocks. For what bypass mode turns off and what stays on, see <a href="/blog/is-claude-dangerously-skip-permissions-safe/">is Claude’s dangerously skip permissions flag safe?</a></p>
-<p>Two ways around it. In the Add Agent dialog the command field is editable, so replace the prefilled flag with <code>--permission-mode plan</code> for the agents you want planning first. Or switch Auto Mode off in Settings, add a new agent, and cycle into plan mode with Shift+Tab in its terminal. Approval happens in Claude Code’s own prompt, inside the agent’s terminal. For running several sessions at once, see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>.</p>
+<p>Yes, if you give that agent the plan flag. In the app source on main, read 28 Dec 2026, Auto Mode is on by default (<code>autoMode: true</code> in <code>src/main/config.ts</code>), and Claude Code agents then launch with <code>--permission-mode bypassPermissions</code> (<code>src/shared/agentProvider.ts</code>). That’s the case where Anthropic says not to rely on plan mode’s blocks (<a href="/blog/is-claude-dangerously-skip-permissions-safe/">what that flag turns off</a>).</p>
+<p>So when you add an agent, pick the model first (that resets the command), then replace that flag in the Command field with <code>--permission-mode plan</code>. You approve the plan in that agent’s terminal. For several at once, see <a href="/blog/manage-multiple-claude-code-sessions/">managing multiple Claude Code sessions</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What is Claude Code plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is one of Claude Code&#39;s permission modes. Claude reads files and runs shell commands to explore, then writes a plan, but its edit tools usually wait until you approve that plan.</p></details>
-          <details><summary>What is the shortcut for plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Shift+Tab cycles permission modes. A new terminal session with no mode set starts in auto mode, and from there plan mode is usually three presses away. On Windows terminals where Shift+Tab does not register, Alt+M does the same job. You can also start with claude --permission-mode plan; /plan may open a sidebar that doesn&#39;t block edits.</p></details>
-          <details><summary>How do you exit plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Approve the plan, or press Shift+Tab while no approval prompt is open. At the prompt, press Esc first: Shift+Tab there approves the plan (28 Dec 2026). The approval prompt offers Yes, and use auto mode, Yes, manually approve edits, and No, keep planning. Approving switches the session to the mode you picked and Claude starts editing.</p></details>
-          <details><summary>Can Claude run shell commands in plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Plan mode usually holds edit tools, but shell commands can change files. Read only commands run, and other shell commands either go to the auto mode classifier (when auto mode is available and useAutoModeDuringPlan is on, the default) or ask you first.</p></details>
-          <details><summary>Which model does Claude Code use in plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The session&#39;s model, unless you pick the opusplan alias, which runs Opus while you plan and Sonnet once you approve. A Haiku session also moves up to Sonnet for planning.</p></details>
-          <details><summary>Which Claude Code version made auto mode the starting mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The sources differ by one release. The permission modes docs, read 27 Oct 2026, say v2.1.283 or later. The changelog lists 2.1.283 for third party providers and sessions with telemetry off, and 2.1.284 for every plan and provider.</p></details>
+          <details open><summary>What is Claude Code plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It is one of Claude Code&#39;s permission modes. Claude reads files, runs shell commands to explore and writes a plan. Its edit tools usually wait until you approve the edit or the plan, but a shell command that runs during planning can change files.</p></details>
+          <details><summary>What is the shortcut for plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Shift+Tab cycles permission modes. A new terminal session with no mode set starts in auto mode, and from there plan mode is usually three presses away. Where Shift+Tab does nothing on Windows, try Alt+M. Sessions that open plans in a sidebar skip plan mode, so start those with claude --permission-mode plan.</p></details>
+          <details><summary>How do you exit plan mode in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Approve the plan, or press Shift+Tab while no approval prompt is open. At the approval prompt, press Esc first, because Shift+Tab there approves the plan. Approving switches the session to the mode named in the option you picked, and Claude starts editing.</p></details>
+          <details><summary>Why does /plan open a sidebar in Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In Claude Code 2.1.346 or later, /plan can open the plan in a sidebar when the session starts in fullscreen mode in a terminal at least 110 columns wide. Claude then stays in your current permission mode and can edit files while it plans, if that mode allows it. For plan mode, start with claude --permission-mode plan.</p></details>
+          <details><summary>Can Claude run shell commands in plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, and they can change files. When auto mode is available, its classifier reviews most of them instead of asking you. Otherwise, commands outside the built in read only set ask you first. In a terminal session with bypass permissions available, commands can run with neither check.</p></details>
+          <details><summary>Which model does Claude Code use in plan mode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The session&#39;s model, unless your model setting is opusplan or haiku. The opusplan setting uses Opus in plan mode and Sonnet to carry the plan out. The haiku setting uses Sonnet in plan mode.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/getting-started/">Getting Started</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a></p>
@@ -425,27 +438,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-articles-for-founders/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
-    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-articles-for-founders/">AI Agents for Founders: 7 Articles on Running a Company</a></h3>
+    <p>Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-articles-to-read/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
-    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-articles-to-read/">10 AI Articles to Read for 2027, With Reading Times</a></h3>
+    <p>Ten free AI articles to read for 2027: who wrote each one, how many minutes it takes, where they disagree, and a prompt to test them.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-cyber-verification-program/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
-    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/claude-cyber-verification-program/">Claude Cyber Verification Program: Who Can Apply and Which Level You Need</a></h3>
+    <p>Claude&#39;s Cyber Verification Program: which level fits your security work, who can apply, what you give up and what stays blocked. Checked 27 Dec 2026.</p>
   </div>
 </div>
 
@@ -497,6 +510,7 @@
 <script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
 <aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
   <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">

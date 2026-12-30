@@ -1,9 +1,9 @@
 ---
 title: "Conductor Alternatives: 6 Picks Now That Conductor Is Joining Meta (Nov 2026)"
 seoTitle: "6 Conductor Alternatives (Nov 2026): Parallel Agents in Worktrees"
-description: "Conductor is joining Meta. Its site says \"Conductor Cloud runs on isolated microVMs\" (9 Dec 2026). Six picks for parallel coding agents in worktrees."
+description: "Conductor is now at Meta. Its site says \"Conductor Cloud runs on isolated microVMs\" (28 Dec 2026). Six picks for parallel coding agents in worktrees."
 date: 2026-11-06
-updated: 2026-12-10
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -23,7 +23,7 @@ faq:
     a: "Our view: Orca if you want cloud runs and a mobile app. Munder Difflin is free and open source too, if you want a team of agents for all kinds of work on your computer. Emdash and T3 Code call themselves free and open source, and Worktrunk is MIT or Apache 2.0, per their pages read 6 Nov 2026."
 ---
 
-Our view: Emdash is the closest Conductor alternative for local work, and Orca is the one if you relied on Conductor Cloud. Conductor is joining Meta, but its [site](https://www.conductor.build), checked 9 Dec 2026, now says "Get Conductor" and "Conductor Cloud runs on isolated microVMs".
+Our view: Emdash is the closest Conductor alternative for local work, and Orca is the one if you relied on Conductor Cloud. Conductor is now at Meta, and its [site](https://www.conductor.build), checked 28 Dec 2026, says "Get Conductor" and "Conductor Cloud runs on isolated microVMs".
 
 Paradev, formerly Superset, also calls itself a Conductor alternative, and our [Paradev alternatives](/blog/paradev-alternatives/) page compares six tools like it. Maxxwell, which adds an orchestrator agent, gets the same treatment in [Maxxwell alternatives](/blog/maxxwell-alternatives/).
 
@@ -31,7 +31,7 @@ Paradev, formerly Superset, also calls itself a Conductor alternative, and our [
 
 ## What is happening to Conductor?
 
-Conductor is joining Meta, but its shutdown plan has changed. [Conductor's announcement](https://www.conductor.build/announcement), read 6 Nov 2026 and dated 4 Nov 2026 in its [changelog](https://www.conductor.build), opens: "I have big news: Conductor is joining Meta."
+Conductor is now at Meta, and its shutdown plan has changed. [Conductor's announcement](https://www.conductor.build/announcement), read 6 Nov 2026 and dated 4 Nov 2026 in its [changelog](https://www.conductor.build), opens: "I have big news: Conductor is joining Meta."
 
 Its first timeline, quoted:
 
@@ -81,9 +81,9 @@ It says it "does not send your code or chats to Emdash servers", though "Agent C
 
 ## 4. T3 Code: if you want to steer agents from your phone
 
-T3 Code is for driving agents from a desktop, a browser or a phone. Its [README](https://github.com/pingdotgg/t3code), read 6 Nov 2026, calls it an "agent harness control surface" and names Conductor as an inspiration, adding that none "met our bar".
+T3 Code is for driving agents from a desktop, a browser or a phone. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents" and names Conductor as an inspiration, adding that none "met our bar".
 
-The [thread docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md) say to choose New worktree "when its code changes need a separate branch and working directory". The [T3 Code site](https://t3.codes) says it is "free, open source and fast", and it is MIT. Version 0.1.7 shipped on 4 Nov 2026, and the README warns: "We are very very early in this project. Expect bugs." See [T3 Code alternatives](/blog/t3-code-alternatives/).
+The [thread docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md) say to choose New worktree "when a task needs its own Git branch and working directory". T3 Code is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026. See [T3 Code alternatives](/blog/t3-code-alternatives/).
 
 ## 5. Worktrunk: if you only want the worktrees
 
@@ -99,12 +99,12 @@ The [LICENSE](https://github.com/anthropics/claude-code/blob/main/LICENSE.md) sa
 
 ## What did we leave out?
 
-Crystal. Its [README](https://github.com/stravu/crystal), read 6 Nov 2026, says it "has been deprecated and replaced by Nimbalyst", deprecated in February 2026. Our older [Conductor alternative](/blog/conductor-claude-code-alternative/) page predates the Meta news.
+Crystal. Its [README](https://github.com/stravu/crystal), read 6 Nov 2026, says it "has been deprecated and replaced by Nimbalyst", deprecated in February 2026. Our older [Conductor alternative](/blog/conductor-claude-code-alternative/) page looks at when Conductor fits and when it doesn't.
 
 For tools like Nimbalyst, see [Nimbalyst alternatives](/blog/nimbalyst-alternatives/).
 
 ## Which one should you pick?
 
-Our view: Orca if your work lived in Conductor Cloud. Munder Difflin if you want a team of agents on research, writing, ops and code at once. Emdash for the closest local swap on any OS. T3 Code if you steer from a phone and accept early software. Worktrunk or Claude Code's own flag if you just want the worktrees.
+Our view: Orca if your work lived in Conductor Cloud. Munder Difflin if you want a team of agents on research, writing, ops and code at once. Emdash for the closest local swap on any OS. T3 Code if you steer from a phone. Worktrunk or Claude Code's own flag if you just want the worktrees.
 
 <link rel="stylesheet" href="/blog/assets/media/conductor-alternatives/motion.css"><script defer src="/blog/assets/media/conductor-alternatives/motion.js"></script>

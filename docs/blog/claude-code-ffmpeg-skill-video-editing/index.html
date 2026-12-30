@@ -19,7 +19,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FFmpeg Skill: Edit Video With Claude Code or Codex</title>
-<meta name="description" content="Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026." />
+<meta name="description" content="Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026." />
 <link rel="canonical" href="https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="FFmpeg Skill: Edit Video With Claude Code or Codex" />
-<meta property="og:description" content="Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026." />
+<meta property="og:description" content="Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026." />
 <meta property="og:url" content="https://munderdiffl.in/blog/claude-code-ffmpeg-skill-video-editing/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -50,7 +50,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="FFmpeg Skill: Edit Video With Claude Code or Codex" />
-<meta name="twitter:description" content="Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026." />
+<meta name="twitter:description" content="Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png" />
 <meta name="twitter:image:alt" content="Title card on white. A small lilac pill reading How To, the title How to Edit Video With Claude Code Using an FFmpeg Skill, the line Install the skill, ask in plain words, check the file., a yellow chip reading 41 tools and a sky chip reading Licence: MIT, beside a mint film reel and blue scissors." />
 
@@ -66,10 +66,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "How to Edit Video With Claude Code Using an FFmpeg Skill",
-  "description": "Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.",
+  "description": "Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-code-ffmpeg-skill-video-editing/hero.png"],
   "datePublished": "2026-12-01T00:00:00.000Z",
-  "dateModified": "2026-12-01T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,11 +100,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What is ffmpeg-skill?", "acceptedAnswer": { "@type": "Answer", "text": "An Agent Skill under the MIT licence that gives Claude Code, Cursor, Codex or any MCP client tools that edit video with your local FFmpeg. Its README on 1 Dec 2026 counts 41 tools and says it needs no cloud and no API keys." } },
-    { "@type": "Question", "name": "How do I install the FFmpeg skill for Codex?", "acceptedAnswer": { "@type": "Answer", "text": "Run `npx ffmpeg-skill --codex`, which copies it to `~/.agents/skills/ffmpeg-skill`. The README also gives a plugin route: `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`." } },
-    { "@type": "Question", "name": "Is there an FFmpeg MCP server?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same package runs as a stdio MCP server with `npx -y ffmpeg-skill mcp`. By default it lists a core 12 tools; `FFMPEG_SKILL_MCP_FULL=1` lists all 41, and every tool can still be called by name." } },
-    { "@type": "Question", "name": "Does ffmpeg-skill upload my video?", "acceptedAnswer": { "@type": "Answer", "text": "Its `SECURITY.md` says the scripts and the MCP server open no network connection themselves. The network is used by npx and setup to download the package and FFmpeg, and by three of the speech engines `--transcribe` can run, which download their model weights the first time they run." } },
-    { "@type": "Question", "name": "Can the agent check its own edit?", "acceptedAnswer": { "@type": "Answer", "text": "Partly. The tools probe the written file for duration, frame size and audio, and the agent looks at a contact sheet when the picture changed. The README says the checks cannot tell you whether the result looks or sounds right, so watch the file before you post it." } }
+    { "@type": "Question", "name": "What is ffmpeg-skill?", "acceptedAnswer": { "@type": "Answer", "text": "A free program and Agent Skill under the MIT licence. It lets Claude Code, Codex, Cursor and other agents edit video with your local FFmpeg. Its README, read 28 Dec 2026, describes three commands, `edit`, `make short` and `review`, plus 41 single tools, and says it needs no account and no API key." } },
+    { "@type": "Question", "name": "How do I install the FFmpeg skill for Codex?", "acceptedAnswer": { "@type": "Answer", "text": "Run `npx ffmpeg-skill setup --codex`. It puts the skill in `~/.agents/skills/ffmpeg-skill` and gets FFmpeg when it is missing. As a plugin: `codex plugin marketplace add kajisho5/ffmpeg-skill`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`. The plugin needs Node 18 or newer, and FFmpeg." } },
+    { "@type": "Question", "name": "Is there an FFmpeg MCP server?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same package runs as an MCP server with `npx -y ffmpeg-skill mcp`. Version 5 lists four tools: `edit`, `make_short`, `look` and `tool`, which runs any of the 41 single tools by name. Set `FFMPEG_SKILL_ROOTS` to the folders it may read and write. Without it, all folders are allowed." } },
+    { "@type": "Question", "name": "Does ffmpeg-skill need Python?", "acceptedAnswer": { "@type": "Answer", "text": "Not since version 5.0.0 of 25 Dec 2026. It is one program now and needs FFmpeg 6.1 or newer. You need Node 18 or newer to install it with npx. Version 4 needed Python 3.10 or newer." } },
+    { "@type": "Question", "name": "Does ffmpeg-skill upload my video?", "acceptedAnswer": { "@type": "Answer", "text": "Its `SECURITY.md`, read 28 Dec 2026, says nothing you edit ever leaves your machine. The network is for installing: the package, FFmpeg when it is missing, and a speech model if you ask for one. Your agent still talks to its own model provider, so pictures and transcripts that it reads go there." } },
+    { "@type": "Question", "name": "Can the agent check its own edit?", "acceptedAnswer": { "@type": "Answer", "text": "Partly. The program opens each file it wrote and measures size, length, frame rate and sound, and says what it could not measure. That does not tell you whether the result looks or sounds right, so watch the file before you post it." } }
     
   ]
 }
@@ -154,13 +155,16 @@
     <a class="brand-tag" href="/blog/">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
       <a href="/blog/topics/">Topics</a>
       <a href="/blog/about/">About</a>
       <a href="https://munderdiffl.in/">Product</a>
     </nav>
     <span class="nav-sp"></span>
     <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
-    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -181,12 +185,14 @@
       </ol>
     </nav>
     <h1 id="post-title">How to Edit Video With Claude Code Using an FFmpeg Skill</h1>
-    <p class="dek">Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026.</p>
+    <p class="dek">Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-12-01">1 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -211,6 +217,7 @@
           <li><a href="#what-can-you-ask-it-to-do">What can you ask it to do?</a></li>
           <li><a href="#how-does-the-agent-check-its-own-edit">How does the agent check its own edit?</a></li>
           <li><a href="#what-stays-on-your-computer">What stays on your computer?</a></li>
+          <li><a href="#what-if-you-installed-version-4">What if you installed version 4?</a></li>
           <li><a href="#is-there-another-open-source-option">Is there another open source option?</a></li>
           <li><a href="#can-a-team-of-agents-run-the-whole-edit">Can a team of agents run the whole edit?</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -225,7 +232,7 @@
     <div class="cb-flow">
       <div class="sheet prose">
         <details class="toc-m">
-          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
             <li><a href="#what-is-an-ffmpeg-skill">What is an FFmpeg skill?</a></li>
             <li><a href="#what-do-you-need-before-you-start">What do you need before you start?</a></li>
@@ -233,6 +240,7 @@
             <li><a href="#what-can-you-ask-it-to-do">What can you ask it to do?</a></li>
             <li><a href="#how-does-the-agent-check-its-own-edit">How does the agent check its own edit?</a></li>
             <li><a href="#what-stays-on-your-computer">What stays on your computer?</a></li>
+            <li><a href="#what-if-you-installed-version-4">What if you installed version 4?</a></li>
             <li><a href="#is-there-another-open-source-option">Is there another open source option?</a></li>
             <li><a href="#can-a-team-of-agents-run-the-whole-edit">Can a team of agents run the whole edit?</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -245,97 +253,116 @@
           </figure>
         </div>
 
-        <p>To edit video with Claude Code using an FFmpeg skill, install FFmpeg, run <code>npx ffmpeg-skill</code> (add <code>--codex</code> for Codex), then ask for the edit in plain words. <a href="https://github.com/kajisho5/ffmpeg-skill">ffmpeg-skill</a> gives the agent 41 tools that cut, caption, reframe and fix loudness on your own files, then check the result. Checked 1 Dec 2026.</p>
+        <p>To edit video with Claude Code using an FFmpeg skill, run <code>npx ffmpeg-skill setup</code>, then ask for the edit in plain words. <a href="https://github.com/kajisho5/ffmpeg-skill">ffmpeg-skill</a> gives Claude Code, Codex or Cursor one command that cuts, captions, reframes and fixes loudness on your own files, then measures the result. Checked 28 Dec 2026, at version 5.5.2.</p>
 
         <section class="sec" aria-labelledby="what-is-an-ffmpeg-skill">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-an-ffmpeg-skill" tabindex="-1">What is an FFmpeg skill? <a class="anchor" href="#what-is-an-ffmpeg-skill" aria-hidden="true">#</a></h2>
-<p>An FFmpeg skill is a folder of instructions and scripts that teaches a coding agent to edit video through FFmpeg. The ffmpeg-skill README, read 1 Dec 2026, calls it an Agent Skill “for Claude Code, Cursor, Codex and any agent that reads <code>SKILL.md</code>”. It gives the agent a fixed workflow: probe, edit losslessly where possible, check, verify.</p>
-<p>Anthropic’s <a href="https://code.claude.com/docs/en/skills">skills docs</a> put personal skills in <code>~/.claude/skills/</code> and say they “are available across all your projects”. OpenAI’s <a href="https://learn.chatgpt.com/docs/build-skills">Codex docs</a> list <code>$HOME/.agents/skills</code> for skills “that apply to any repository the user may work in”. Our <a href="/blog/claude-code-skills/">Claude Code skills guide</a> explains the format.</p>
-<p>The <a href="https://github.com/kajisho5/ffmpeg-skill/releases">repository</a> on 1 Dec 2026:</p>
+<p>An FFmpeg skill is a page of instructions that teaches a coding agent to edit video through FFmpeg. With ffmpeg-skill 5, <code>setup</code> puts one program on your computer and that page into each agent’s skills folder.</p>
+<p>Anthropic’s <a href="https://code.claude.com/docs/en/skills">skills docs</a> say personal skills in <code>~/.claude/skills/</code> “are available across all your projects” on that machine, but not in Cowork or cloud sessions. OpenAI’s <a href="https://learn.chatgpt.com/docs/build-skills">Codex docs</a> list <code>$HOME/.agents/skills</code> for skills “that apply to any repository the user may work in”. Our <a href="/blog/claude-code-skills/">Claude Code skills guide</a> explains the format.</p>
+<p>The <a href="https://github.com/kajisho5/ffmpeg-skill/releases">repository</a> on 28 Dec 2026:</p>
 <div class="table-scroll">
 <table>
 <thead>
 <tr>
 <th>ffmpeg-skill</th>
-<th>1 Dec 2026</th>
+<th>28 Dec 2026</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GitHub stars</td>
-<td>13,084</td>
+<td>18,960</td>
 </tr>
 <tr>
 <td>Licence</td>
-<td>MIT, per its LICENSE file</td>
+<td>MIT</td>
 </tr>
 <tr>
-<td>Tools</td>
-<td>41 in the README; the GitHub About line says 42</td>
+<td>Commands</td>
+<td><code>edit</code>, <code>make short</code>, <code>review</code>, and 41 tools for single jobs</td>
 </tr>
 <tr>
-<td>Clients named</td>
-<td>Claude Code, Cursor, Codex, Gemini CLI and any MCP client</td>
+<td>Agents <code>setup</code> looks for</td>
+<td>Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Muse Code</td>
 </tr>
 <tr>
 <td>Latest release</td>
-<td>v4.38.0, published 1 Dec 2026</td>
+<td>v5.5.2, published 28 Dec 2026</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Version 5.6.1 followed on 30 Dec 2026. New since 5.6: help with building one video from <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/takes.md">several takes</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-do-you-need-before-you-start">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-do-you-need-before-you-start" tabindex="-1">What do you need before you start? <a class="anchor" href="#what-do-you-need-before-you-start" aria-hidden="true">#</a></h2>
-<p>You need FFmpeg 6.1 or newer, Python 3.10 or newer, and Claude Code, Codex or Cursor. Node 16 or newer is only for the <code>npx</code> installer, per the README. Python 3.10 is deprecated since 4.38.0; 5.0.0 requires 3.11 or newer.</p>
-<p>FFmpeg comes from <a href="https://ffmpeg.org/download.html">ffmpeg.org</a> or a package manager. The README’s install table:</p>
+<p>You need one of those agents, FFmpeg 6.1 or newer, and Node 18 or newer for <code>npx</code>. Version 5, out since 25 Dec 2026, no longer needs Python.</p>
+<p>If FFmpeg is missing, <code>setup</code> runs your package manager. Its source code names these commands:</p>
 <div class="table-scroll">
 <table>
 <thead>
 <tr>
-<th>OS</th>
-<th>Command</th>
+<th>System</th>
+<th>What <code>setup</code> runs</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>macOS</td>
-<td><code>brew install ffmpeg-full</code>, then put it on <code>PATH</code></td>
+<td>macOS, with Homebrew</td>
+<td><code>brew install ffmpeg</code></td>
 </tr>
 <tr>
 <td>Ubuntu or Debian</td>
-<td><code>sudo apt install ffmpeg</code></td>
+<td><code>sudo apt-get install -y ffmpeg</code></td>
 </tr>
 <tr>
 <td>Windows</td>
-<td><code>winget install Gyan.FFmpeg</code></td>
+<td><code>winget install --id Gyan.FFmpeg -e</code>, accepting its agreements for you</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>On macOS, the README says the plain <code>ffmpeg</code> formula “lacks the subtitles, drawtext and zscale filters”.</p>
+<p>An older Linux release may carry an older FFmpeg, so check with <code>ffmpeg -version</code>. On a Mac, the single tools <code>caption</code>, <code>graphics</code> and <code>overlay --text</code> still need the fuller build, <code>ffmpeg-full</code>.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex" tabindex="-1">How do you install the FFmpeg skill in Claude Code or Codex? <a class="anchor" href="#how-do-you-install-the-ffmpeg-skill-in-claude-code-or-codex" aria-hidden="true">#</a></h2>
-<p>Run one <code>npx</code> command. The README’s setup command installs the skill for every agent it finds, installs FFmpeg when <code>ffmpeg</code> does not run, and ends with a <code>doctor</code> check:</p>
+<p>Run one <code>npx</code> command in your terminal. It sets up every agent it finds:</p>
 <pre class="language-bash"><code class="language-bash">npx ffmpeg-skill setup</code></pre>
-<p><code>--no-ffmpeg</code> never runs a package manager. For one agent only, the README gives:</p>
-<pre class="language-bash"><code class="language-bash">npx ffmpeg-skill              <span class="token comment"># Claude Code   → ~/.claude/skills/ffmpeg-skill</span>
-npx ffmpeg-skill <span class="token parameter variable">--codex</span>      <span class="token comment"># Codex         → ~/.agents/skills/ffmpeg-skill (Cursor reads this location too)</span></code></pre>
-<p>Then <code>npx ffmpeg-skill doctor</code> checks the FFmpeg components the tools need. Prefer a plugin? In Claude Code 2.1.275 or later:</p>
-<pre class="language-bash"><code class="language-bash">/plugin <span class="token function">install</span> ffmpeg-skill <span class="token parameter variable">--marketplace</span> kajisho5/ffmpeg-skill</code></pre>
-<p>For Codex the plugin route is two commands:</p>
-<pre class="language-bash"><code class="language-bash">codex plugin marketplace <span class="token function">add</span> kajisho5/ffmpeg-skill <span class="token parameter variable">--sparse</span> .claude-plugin
+<p>Add <code>--dry-run</code> to see what it would do first, or <code>--no-ffmpeg</code> to leave the package manager out. For one agent only, run one of these lines. The first is for Claude Code (<code>~/.claude/skills/ffmpeg-skill</code>), the second for Codex (<code>~/.agents/skills/ffmpeg-skill</code>):</p>
+<pre class="language-bash"><code class="language-bash">npx ffmpeg-skill setup <span class="token parameter variable">--claude</span>
+npx ffmpeg-skill setup <span class="token parameter variable">--codex</span></code></pre>
+<p>Then <code>npx ffmpeg-skill doctor</code> says whether your machine is ready and what is missing. Captions from speech, and cutting ums, need a speech model, once. This fetches 250 MB from Hugging Face:</p>
+<pre class="language-bash"><code class="language-bash">npx ffmpeg-skill setup speech</code></pre>
+<p>Prefer a plugin? Type this inside Claude Code 2.1.275 or later:</p>
+<pre class="language-text"><code class="language-text">/plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill</code></pre>
+<p>For Codex, run two commands in the terminal:</p>
+<pre class="language-bash"><code class="language-bash">codex plugin marketplace <span class="token function">add</span> kajisho5/ffmpeg-skill
 codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</code></pre>
-<p>For an MCP client without a shell, the README’s command is <code>npx -y ffmpeg-skill mcp</code>. Its config example sets <code>FFMPEG_SKILL_ROOTS</code>, which it calls “optional and recommended over MCP”: every tool then refuses files outside the folders you name.</p>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"ffmpeg-skill"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"python3"</span><span class="token punctuation">,</span> <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"/Users/you/.claude/skills/ffmpeg-skill/mcp/server.py"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-  <span class="token property">"env"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"FFMPEG_SKILL_ROOTS"</span><span class="token operator">:</span> <span class="token string">"/Users/you/Videos"</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
-<p>Over MCP it lists a core 12 tools by default; <code>FFMPEG_SKILL_MCP_FULL=1</code> lists all 41, and any tool can still be called by name. Our guide to <a href="/blog/how-to-add-an-mcp-server-to-claude-code/">adding an MCP server to Claude Code</a> covers scopes.</p>
+<p>The plugin starts the program with <code>npx</code>, so it needs Node 18 too, and FFmpeg.</p>
+<p>For an app without a shell, the README gives this MCP block. Put your own folder in place of the Mac path:</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"ffmpeg-skill"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span> <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"ffmpeg-skill"</span><span class="token punctuation">,</span> <span class="token string">"mcp"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"env"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"FFMPEG_SKILL_ROOTS"</span><span class="token operator">:</span> <span class="token string">"/Users/me/Movies"</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
+<p><code>FFMPEG_SKILL_ROOTS</code> names the folders it may read and write. Leave it out and all are allowed, so we would set it. Version 5 lists four tools: <code>edit</code>, <code>make_short</code>, <code>look</code> and <code>tool</code>, which runs any of the 41 by name. Our guide to <a href="/blog/how-to-add-an-mcp-server-to-claude-code/">adding an MCP server to Claude Code</a> covers scopes.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-you-ask-it-to-do">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="what-can-you-ask-it-to-do" tabindex="-1">What can you ask it to do? <a class="anchor" href="#what-can-you-ask-it-to-do" aria-hidden="true">#</a></h2>
+<p>Ask in plain words, with several wishes at once. The README’s own example is “Cut the pauses, make it vertical, add captions.”</p>
+<p><strong>Take the dead air out.</strong> For a talk, the agent can call <code>make short</code>. It takes out pauses and ums, keeps a face in the frame, lights the captions word by word and sets the loudness.</p>
+<figure class="mg" data-scene="filmreel"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/filmreel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a mint film reel unspools a strip of soft white frames. A pair of blue scissors snips two quiet gaps out of the strip, the ends join, and a yellow tag on the shorter clip reads dead air out. Tapping the reel runs the cut again."><figcaption>The single silence tool keeps 0.2 s on each side of speech by default. Its help text, version 5.5.2.</figcaption></figure>
+<p><strong>Turn wide into tall.</strong> <code>--frame 9:16</code> makes an upright picture from a 16:9 one and follows a face. If there are several, it takes the one that fills most of the picture. Add <code>--bars</code> to keep the whole picture.</p>
+<figure class="mg" data-scene="projector"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/projector.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky projector throws a wide yellow screen, and a lilac tag under it reads 16:9. The screen narrows and stretches upward until it stands tall, and the tag changes to 9:16. Tapping the projector flips the screen between wide and tall."><figcaption>From 720p up, the 9:16 frame comes out at 1080×1920. ffmpeg-skill changelog, 5.0.0.</figcaption></figure>
+<p><strong>Burn your own captions.</strong> <code>edit --captions talk.srt</code> puts them on the picture. The single <code>caption</code> tool says “caption text unchanged” when it burned the cues exactly as given.</p>
+<figure class="mg" data-scene="captioncard"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/captioncard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three soft white caption cards drop into place one at a time under a blue video frame, reading word, by and word. A mint stamp then lands beside them reading caption text unchanged. Tapping the frame drops the cards again."><figcaption>The caption tool says caption text unchanged when the cues burn exactly as given. Source code, version 5.5.2.</figcaption></figure>
+<p><strong>Set the loudness.</strong> Ask for the sound of <code>talk.mp4</code>, cleaned, without the silence at both ends, at -16 LUFS. The call behind it:</p>
+<pre class="language-bash"><code class="language-bash">ffmpeg-skill edit talk.mp4 <span class="token parameter variable">-o</span> episode.mp3 <span class="token parameter variable">--trim</span> <span class="token parameter variable">--clean</span> <span class="token parameter variable">--lufs</span> <span class="token parameter variable">-16</span></code></pre>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -353,55 +380,57 @@ codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="what-can-you-ask-it-to-do">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="what-can-you-ask-it-to-do" tabindex="-1">What can you ask it to do? <a class="anchor" href="#what-can-you-ask-it-to-do" aria-hidden="true">#</a></h2>
-<p>Ask in plain words. Here are three requests from the README’s <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/use-cases/README.md">use case pages</a>, word for word.</p>
-<p><strong>Cut the dead air.</strong> “This recording has long pauses and a few 'um’s. Take the dead air out, keep a little room around the speech, and drop the fillers. Show me where you cut before you render.” The README says the silence tool keeps 0.2 s of air on each side by default.</p>
-<figure class="mg" data-scene="filmreel"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/filmreel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a mint film reel unspools a strip of soft white frames. A pair of blue scissors snips two quiet gaps out of the strip, the ends join, and a yellow tag on the shorter clip reads dead air out. Tapping the reel runs the cut again."><figcaption>The silence tool keeps 0.2 s of air on each side by default. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
-<p><strong>A vertical short with captions.</strong> “Here is <code>talk.mp4</code>, one camera on the speaker, and the two slides as PNGs. Make a Reels short: the slides on top, him below, the captions from <code>talk.srt</code> popping word by word.”</p>
-<p>For the reframe from 16:9 to 9:16, the README’s FAQ says a 1920×1080 source centre crops to 608×1080, and the Reels preset then scales it to 1080×1920.</p>
-<figure class="mg" data-scene="projector"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/projector.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky projector throws a wide yellow screen, and a lilac tag under it reads 16:9. The screen narrows and stretches upward until it stands tall, and the tag changes to 9:16. Tapping the projector flips the screen between wide and tall."><figcaption>1920×1080 crops to 608×1080, then scales to 1080×1920 for Reels. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
-<p>Captions burn as you wrote them: the caption tool says “caption text unchanged” when it burned the cues exactly as given.</p>
-<figure class="mg" data-scene="captioncard"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/captioncard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three soft white caption cards drop into place one at a time under a blue video frame, reading word, by and word. A mint stamp then lands beside them reading caption text unchanged. Tapping the frame drops the cards again."><figcaption>The caption tool says caption text unchanged when the cues burn exactly as given. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
-<p><strong>Podcast loudness.</strong> “Take the sound of <code>talk.mp4</code> as a podcast episode at podcast loudness. Then make a YouTube video of it: the cover image behind a waveform, the title, and the captions from <code>talk.srt</code>.” Per the audiogram page, the agent runs <code>python3 scripts/loudness.py episode.m4a -I -16 --tp -1.5 -o episode_podcast.m4a</code>, and the tool measures the written file again.</p>
-
-        </section>
         <section class="sec" aria-labelledby="how-does-the-agent-check-its-own-edit">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-does-the-agent-check-its-own-edit" tabindex="-1">How does the agent check its own edit? <a class="anchor" href="#how-does-the-agent-check-its-own-edit" aria-hidden="true">#</a></h2>
-<p>It measures the file it wrote. The README says the tools “probe the source and the written file, so the agent can check the actual duration, frame size and audio before reporting success.” When the picture changed, the agent inspects a PNG contact sheet from <code>look.py</code> with “the calling agent’s own vision, not a feature of this skill”, the README says.</p>
-<p>The README also states the limit: the checks cannot tell you whether the result looks or sounds right, and every writing tool lists what it did not measure under <code>unverified</code>. So the routine is: install the skill, ask in plain words, check the file.</p>
+<p>The program opens each file it wrote and measures it. The README lists size and shape, length, frame rate, and whether the sound is there and as loud as it should be. What it cannot measure “is reported as not measured”.</p>
+<p>Numbers do not tell you whether a cut feels right. So the routine is: install the skill, ask in plain words, check the file. To fix it by hand, <code>npx ffmpeg-skill review talk.mp4</code> opens an editor in your browser.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-stays-on-your-computer">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="what-stays-on-your-computer" tabindex="-1">What stays on your computer? <a class="anchor" href="#what-stays-on-your-computer" aria-hidden="true">#</a></h2>
-<p>The editing does. FFmpeg runs on your machine, and <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, read 1 Dec 2026, says “the scripts and the MCP server open no network connection themselves”. The network is used elsewhere: <code>npx</code> and <code>setup</code> download the package and FFmpeg, and three of the speech engines <code>--transcribe</code> can run download their model weights the first time they run.</p>
-<p>It also refuses a URL as input or output, a playlist, a pipe or device as input, and an existing output without <code>--overwrite</code>. Our view: your agent still talks to its model provider, so a contact sheet it opens goes into that conversation.</p>
+<p>The editing does. <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, read 28 Dec 2026, says “Nothing you edit ever leaves your machine”. The network is for installing.</p>
+<p>It reads the files you name and writes the output, sometimes with a picture beside it. It also keeps what it heard and saw in a cache folder; <code>FFMPEG_SKILL_CACHE=off</code> keeps nothing. It refuses web addresses, playlists, pipes and devices as input, and does not replace a file without <code>--overwrite</code>.</p>
+<p>Our view: your agent still talks to its model provider, so a picture or transcript it reads goes into that conversation.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-if-you-installed-version-4">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="what-if-you-installed-version-4" tabindex="-1">What if you installed version 4? <a class="anchor" href="#what-if-you-installed-version-4" aria-hidden="true">#</a></h2>
+<p>Run setup again. It replaces the old skill folder, so first copy out anything you added there:</p>
+<pre class="language-bash"><code class="language-bash">npx ffmpeg-skill@latest setup</code></pre>
+<p>The project’s <a href="https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/changes-5.0.md">change notes</a> list what else to change:</p>
+<ul>
+<li><strong>MCP settings:</strong> <code>python3</code> with <code>mcp/server.py</code> is gone. Use the block above.</li>
+<li><strong>Scripts:</strong> <code>python3 scripts/cut.py</code> is now <code>ffmpeg-skill cut</code>.</li>
+<li><strong>Speech:</strong> the program no longer uses your old speech engine by itself. Run <code>setup speech</code>, or name another listener in <code>FFMPEG_SKILL_LISTENER</code>.</li>
+<li><strong>Saved plans:</strong> a version 4 plan is refused, with the call that makes a new one.</li>
+</ul>
 
         </section>
         <section class="sec" aria-labelledby="is-there-another-open-source-option">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="is-there-another-open-source-option" tabindex="-1">Is there another open source option? <a class="anchor" href="#is-there-another-open-source-option" aria-hidden="true">#</a></h2>
-<p>Yes, for picking clips. <a href="https://github.com/zhouxiaoka/autoclip">AutoClip</a>, MIT licensed with 19,565 GitHub stars on 1 Dec 2026, calls itself “local-first AI clipping for podcasts, interviews, and gaming streams” with MCP for AI agents. ffmpeg-skill’s README says it “does not decide what to cut”. For game footage, see our <a href="/blog/gta-6-clipping-farm/">GTA 6 clipping farm guide</a>.</p>
+<p>Yes, for picking clips. <a href="https://github.com/zhouxiaoka/autoclip">AutoClip</a>, MIT licensed with 25,433 GitHub stars on 28 Dec 2026, calls itself “local-first AI clipping for podcasts, interviews, and gaming streams”. Not sure you need a terminal at all? See <a href="/blog/can-claude-edit-videos/">can Claude edit videos</a>. For game footage, there is our <a href="/blog/gta-6-clipping-farm/">GTA 6 clipping farm guide</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="can-a-team-of-agents-run-the-whole-edit">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="can-a-team-of-agents-run-the-whole-edit" tabindex="-1">Can a team of agents run the whole edit? <a class="anchor" href="#can-a-team-of-agents-run-the-whole-edit" aria-hidden="true">#</a></h2>
-<p>It can, if you split the job: one agent cuts, one captions and one checks the exports, each step on your own computer, and you approve what gets posted. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its <a href="https://github.com/HarnessMD/munder-difflin">README</a>, read 1 Dec 2026, says each agent “runs the real CLI you already use, signed in with your own plan”, and under MCP servers and skills: “Add tools to an agent from the catalog or by hand.” The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through setup.</p>
+<p>It can, if you split the job: one agent cuts, one captions, one checks the exports, and you approve what gets posted. <a href="https://harnessmd.com/download?src=claude-code-ffmpeg-skill-video-editing&amp;cta=end">Munder Difflin</a> is free and open source. It runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>, or browse more <a href="/blog/topics/guides/">guides</a>.</p>
 <link rel="stylesheet" href="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.css"><script defer src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.js"></script>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What is ffmpeg-skill?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>An Agent Skill under the MIT licence that gives Claude Code, Cursor, Codex or any MCP client tools that edit video with your local FFmpeg. Its README on 1 Dec 2026 counts 41 tools and says it needs no cloud and no API keys.</p></details>
-          <details><summary>How do I install the FFmpeg skill for Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run `npx ffmpeg-skill --codex`, which copies it to `~/.agents/skills/ffmpeg-skill`. The README also gives a plugin route: `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`.</p></details>
-          <details><summary>Is there an FFmpeg MCP server?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The same package runs as a stdio MCP server with `npx -y ffmpeg-skill mcp`. By default it lists a core 12 tools; `FFMPEG_SKILL_MCP_FULL=1` lists all 41, and every tool can still be called by name.</p></details>
-          <details><summary>Does ffmpeg-skill upload my video?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its `SECURITY.md` says the scripts and the MCP server open no network connection themselves. The network is used by npx and setup to download the package and FFmpeg, and by three of the speech engines `--transcribe` can run, which download their model weights the first time they run.</p></details>
-          <details><summary>Can the agent check its own edit?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Partly. The tools probe the written file for duration, frame size and audio, and the agent looks at a contact sheet when the picture changed. The README says the checks cannot tell you whether the result looks or sounds right, so watch the file before you post it.</p></details>
+          <details open><summary>What is ffmpeg-skill?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A free program and Agent Skill under the MIT licence. It lets Claude Code, Codex, Cursor and other agents edit video with your local FFmpeg. Its README, read 28 Dec 2026, describes three commands, `edit`, `make short` and `review`, plus 41 single tools, and says it needs no account and no API key.</p></details>
+          <details><summary>How do I install the FFmpeg skill for Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Run `npx ffmpeg-skill setup --codex`. It puts the skill in `~/.agents/skills/ffmpeg-skill` and gets FFmpeg when it is missing. As a plugin: `codex plugin marketplace add kajisho5/ffmpeg-skill`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`. The plugin needs Node 18 or newer, and FFmpeg.</p></details>
+          <details><summary>Is there an FFmpeg MCP server?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The same package runs as an MCP server with `npx -y ffmpeg-skill mcp`. Version 5 lists four tools: `edit`, `make_short`, `look` and `tool`, which runs any of the 41 single tools by name. Set `FFMPEG_SKILL_ROOTS` to the folders it may read and write. Without it, all folders are allowed.</p></details>
+          <details><summary>Does ffmpeg-skill need Python?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not since version 5.0.0 of 25 Dec 2026. It is one program now and needs FFmpeg 6.1 or newer. You need Node 18 or newer to install it with npx. Version 4 needed Python 3.10 or newer.</p></details>
+          <details><summary>Does ffmpeg-skill upload my video?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its `SECURITY.md`, read 28 Dec 2026, says nothing you edit ever leaves your machine. The network is for installing: the package, FFmpeg when it is missing, and a speech model if you ask for one. Your agent still talks to its own model provider, so pictures and transcripts that it reads go there.</p></details>
+          <details><summary>Can the agent check its own edit?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Partly. The program opens each file it wrote and measures size, length, frame rate and sound, and says what it could not measure. That does not tell you whether the result looks or sounds right, so watch the file before you post it.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/skills/">Skills</a><a class="chip c-plain" href="/blog/tags/mcp/">MCP</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
@@ -412,27 +441,27 @@ codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-ai-interview-questions/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-articles-for-founders/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/agentic-ai-interview-questions/">AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</a></h3>
-    <p>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-articles-for-founders/">AI Agents for Founders: 7 Articles on Running a Company</a></h3>
+    <p>Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-employee-or-ai-assistant/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-articles-to-read/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/ai-employee-or-ai-assistant/">AI Employee or AI Assistant? A Five Question Test and a Role Card</a></h3>
-    <p>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-articles-to-read/">10 AI Articles to Read for 2027, With Reading Times</a></h3>
+    <p>Ten free AI articles to read for 2027: who wrote each one, how many minutes it takes, where they disagree, and a prompt to test them.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-skills/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-cyber-verification-program/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/best-claude-skills/">Best Claude Skills by Job, and a 15 Minute Test for Each</a></h3>
-    <p>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/claude-cyber-verification-program/">Claude Cyber Verification Program: Who Can Apply and Which Level You Need</a></h3>
+    <p>Claude&#39;s Cyber Verification Program: which level fits your security work, who can apply, what you give up and what stays blocked. Checked 27 Dec 2026.</p>
   </div>
 </div>
 
@@ -484,6 +513,7 @@ codex plugin <span class="token function">add</span> ffmpeg-skill@ffmpeg-skill</
 <script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
 <aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
   <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">

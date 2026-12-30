@@ -2,7 +2,7 @@
 title: "Grok Bot Alternatives: 9 Picks, Hosted or on Your Computer"
 description: "Grok Bot runs every Bot on one shared cloud computer in the US. Nine alternatives checked on 30 Sep 2026, from ChatGPT dots to open source agents you run."
 date: 2026-09-14
-updated: 2026-12-29
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -81,7 +81,7 @@ The split: does work carry on with your laptop shut?
 | Munder Difflin | Your computer or its paid Cloud Office | Yes, with the Cloud Office | Yes, an engine per agent | Anyone on macOS, Windows, Linux | App free and open source. |
 | ChatGPT Work | OpenAI's cloud or desktop | Cloud tasks | OpenAI, with picker | Eligible paid plans | Included. |
 | Claude Cowork | Anthropic's cloud | Yes | Claude | Paid Claude plans | Claude Pro, $20/month on 30 Sep 2026. |
-| Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free in six countries, checked 24 Dec 2026. |
+| Gemini Spark | Google's cloud, your device | Partly | Google | Not EEA, Switzerland, UK, Nigeria | Free, with limits, checked 28 Dec 2026. |
 | Meta Muse | Meta's cloud VM | Yes | Meta | US, Canada, UK, EU, India and more | Free tier, checked 26 Dec 2026. |
 | OpenClaw | Your computer | If on | Any, local too | Anyone | Free, MIT. |
 | Hermes Agent | Your computer or server | On a server | Any provider | Anyone | Free, MIT. |

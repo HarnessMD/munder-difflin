@@ -3,6 +3,7 @@ title: "Claude Opus 5.6 effort levels: low to max, and when to change them"
 seoTitle: "Claude Opus 5.6 Effort Levels: Low, Medium, High, Xhigh, Max"
 description: "Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic's medium effort results and example settings. Checked 22 Dec 2026."
 date: 2026-12-22
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -11,9 +12,9 @@ secondaryKeywords: ["opus 5.6 default effort", "opus 5.6 medium effort", "opus 5
 tags: ["Concepts", "Claude API", "AI Agents"]
 faq:
   - q: "What are the effort levels for Claude Opus 5.6?"
-    a: "Low, medium, high, xhigh and max, per Anthropic's migration guide read on 22 Dec 2026. You set them with output_config.effort."
+    a: "Low, medium, high, xhigh and max, per Anthropic's migration guide read on 22 Dec 2026. On the API you set them with output_config.effort, in Claude Code with /effort."
   - q: "What is the default effort on Claude Opus 5.6?"
-    a: "Medium. Anthropic's model page lists the default effort as medium, the same as Sonnet 5.6. Fable 5.2 defaults to high."
+    a: "Medium, on the API and in Claude Code, the same as Sonnet 5.6. Fable 5.2 defaults to high on the API, but to medium in the Claude app and Claude Code. Anthropic's pages, read 28 Dec 2026."
   - q: "Can I turn thinking off on Opus 5.6?"
     a: "No. Thinking is adaptive and always on. Anthropic's launch post of 21 Dec 2026 says requests that turn it off will return an error. Use a lower effort level to get less thinking."
   - q: "Is medium effort good enough on Opus 5.6?"
@@ -22,7 +23,7 @@ faq:
     a: "Yes. Anthropic's migration guide says thinking tokens count toward max_tokens and are billed as output tokens, even when their text is not returned. Opus 5.6 output costs $20 per million tokens as of 22 Dec 2026."
 ---
 
-Claude Opus 5.6 has five effort levels: low, medium, high, xhigh and max. Medium is the default. Thinking is always on, so effort is the one dial for how much the model thinks. Anthropic's advice is to start at medium and test other levels on your own tasks. Checked 22 Dec 2026.
+Claude Opus 5.6 has five effort levels: low, medium, high, xhigh and max. Medium is the default, on the API and in Claude Code. Thinking is always on, so effort is the one dial for how much the model thinks. Anthropic's advice is to start at medium and test other levels on your own tasks. Checked 28 Dec 2026.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -31,9 +32,10 @@ The facts below come from Anthropic's [model page](https://platform.claude.com/d
 | Fact | Value | Source, read 22 Dec 2026 |
 | --- | --- | --- |
 | Effort levels | low, medium, high, xhigh, max | Migration guide |
-| Default effort | medium (Sonnet 5.6 also medium, Fable 5.2 high) | Model page |
+| Default effort on the API | medium (Sonnet 5.6 also medium, Fable 5.2 high) | Model page |
+| Default effort in Claude Code | medium, for all three | [Claude Code docs](https://code.claude.com/docs/en/model-config), read 28 Dec 2026 |
 | Thinking | "Adaptive (always on)" | Model page |
-| Setting | `output_config.effort` | Migration guide |
+| Setting on the API | `output_config.effort` | Migration guide |
 | Thinking tokens | Count toward `max_tokens`, billed as output | Migration guide |
 | Output price, 22 Dec 2026 | $20 per 1M tokens | Model page |
 
@@ -83,7 +85,7 @@ Each row is a starting point drawn from Anthropic's guidance above, not a rule.
 | --- | --- | --- |
 | Calls that used to run with thinking off | low | raise it, for example 16,000 |
 | Most work, before you have test results | medium | revisit it; thinking counts toward it |
-| Code moving from Sonnet 5.5 that relied on its default | high | revisit it; thinking counts toward it |
+| API code moving from Sonnet 5.5 that relied on its default | high | revisit it; thinking counts toward it |
 | Long agentic coding run | xhigh or max | 128,000, streamed |
 | Other long work at the top levels | xhigh or max | 64,000, streamed |
 
@@ -98,7 +100,7 @@ The low row matches the guide's own example request:
 }
 ```
 
-The high row comes from the guide's note for Sonnet 5.5 code: the default "drops from `high` to `medium`", so set `output_config.effort` to `high` to keep your current level. Moving code over? Our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/) lists the other changes, and our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/) pairs each common symptom with Anthropic's prompt fix.
+The high row comes from the guide's note for Sonnet 5.5 code: on the API, the default "drops from `high` to `medium`", so set `output_config.effort` to `high` to keep your current level. Moving code over? Our [Opus 5.6 migration guide](/blog/claude-opus-5-6-migration-guide/) lists the other changes, and our guide to [prompting Claude Opus 5.6](/blog/prompting-claude-opus-5-6/) pairs each common symptom with Anthropic's prompt fix.
 
 <figure class="mg" data-scene="budget"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/budget.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long bar reads max_tokens. As a slider steps from low to max, a lilac segment that reads thinking grows inside the bar and a green segment that reads answer sits after it. At xhigh and max, the bar stretches and a tag reads 128,000 for agentic coding. A line under the bar reads thinking is billed as output. Tapping the scene plays it again."><figcaption>Thinking counts toward max_tokens and is billed as output. Anthropic migration guide, read 22 Dec 2026.</figcaption></figure>
 
@@ -112,6 +114,6 @@ Effort is a setting per request, so different jobs can run at different levels. 
 * Anthropic, [Claude Opus 5.6 migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide), read 22 Dec 2026
 * Anthropic, [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), 21 Dec 2026
 * Anthropic, [Models overview](https://platform.claude.com/docs/en/models/overview), read 22 Dec 2026
-* Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), read 22 Dec 2026
+* Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), read 22 Dec 2026. For defaults by place, [Claude Code docs](https://code.claude.com/docs/en/model-config) and [Fable 5.2 announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2), read 28 Dec 2026
 
 <link rel="stylesheet" href="/blog/assets/media/claude-opus-5-6-effort-levels/motion.css"><script defer src="/blog/assets/media/claude-opus-5-6-effort-levels/motion.js"></script>

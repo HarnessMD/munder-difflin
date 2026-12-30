@@ -1,8 +1,9 @@
 ---
 title: "How to Edit Video With Claude Code Using an FFmpeg Skill"
 seoTitle: "FFmpeg Skill: Edit Video With Claude Code or Codex"
-description: "Install ffmpeg-skill with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 1 Dec 2026."
+description: "Install ffmpeg-skill 5 with npx, then ask Claude Code or Codex to cut, caption, reframe and fix loudness on local video files. Checked 28 Dec 2026."
 date: 2026-12-01
+updated: 2026-12-30
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -11,124 +12,156 @@ secondaryKeywords: ["claude code ffmpeg", "ffmpeg mcp server", "codex video edit
 tags: ["Guides", "Claude Code", "Codex", "Skills", "MCP", "Open Source"]
 faq:
   - q: "What is ffmpeg-skill?"
-    a: "An Agent Skill under the MIT licence that gives Claude Code, Cursor, Codex or any MCP client tools that edit video with your local FFmpeg. Its README on 1 Dec 2026 counts 41 tools and says it needs no cloud and no API keys."
+    a: "A free program and Agent Skill under the MIT licence. It lets Claude Code, Codex, Cursor and other agents edit video with your local FFmpeg. Its README, read 28 Dec 2026, describes three commands, `edit`, `make short` and `review`, plus 41 single tools, and says it needs no account and no API key."
   - q: "How do I install the FFmpeg skill for Codex?"
-    a: "Run `npx ffmpeg-skill --codex`, which copies it to `~/.agents/skills/ffmpeg-skill`. The README also gives a plugin route: `codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`."
+    a: "Run `npx ffmpeg-skill setup --codex`. It puts the skill in `~/.agents/skills/ffmpeg-skill` and gets FFmpeg when it is missing. As a plugin: `codex plugin marketplace add kajisho5/ffmpeg-skill`, then `codex plugin add ffmpeg-skill@ffmpeg-skill`. The plugin needs Node 18 or newer, and FFmpeg."
   - q: "Is there an FFmpeg MCP server?"
-    a: "Yes. The same package runs as a stdio MCP server with `npx -y ffmpeg-skill mcp`. By default it lists a core 12 tools; `FFMPEG_SKILL_MCP_FULL=1` lists all 41, and every tool can still be called by name."
+    a: "Yes. The same package runs as an MCP server with `npx -y ffmpeg-skill mcp`. Version 5 lists four tools: `edit`, `make_short`, `look` and `tool`, which runs any of the 41 single tools by name. Set `FFMPEG_SKILL_ROOTS` to the folders it may read and write. Without it, all folders are allowed."
+  - q: "Does ffmpeg-skill need Python?"
+    a: "Not since version 5.0.0 of 25 Dec 2026. It is one program now and needs FFmpeg 6.1 or newer. You need Node 18 or newer to install it with npx. Version 4 needed Python 3.10 or newer."
   - q: "Does ffmpeg-skill upload my video?"
-    a: "Its `SECURITY.md` says the scripts and the MCP server open no network connection themselves. The network is used by npx and setup to download the package and FFmpeg, and by three of the speech engines `--transcribe` can run, which download their model weights the first time they run."
+    a: "Its `SECURITY.md`, read 28 Dec 2026, says nothing you edit ever leaves your machine. The network is for installing: the package, FFmpeg when it is missing, and a speech model if you ask for one. Your agent still talks to its own model provider, so pictures and transcripts that it reads go there."
   - q: "Can the agent check its own edit?"
-    a: "Partly. The tools probe the written file for duration, frame size and audio, and the agent looks at a contact sheet when the picture changed. The README says the checks cannot tell you whether the result looks or sounds right, so watch the file before you post it."
+    a: "Partly. The program opens each file it wrote and measures size, length, frame rate and sound, and says what it could not measure. That does not tell you whether the result looks or sounds right, so watch the file before you post it."
 ---
 
-To edit video with Claude Code using an FFmpeg skill, install FFmpeg, run `npx ffmpeg-skill` (add `--codex` for Codex), then ask for the edit in plain words. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) gives the agent 41 tools that cut, caption, reframe and fix loudness on your own files, then check the result. Checked 1 Dec 2026.
+To edit video with Claude Code using an FFmpeg skill, run `npx ffmpeg-skill setup`, then ask for the edit in plain words. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) gives Claude Code, Codex or Cursor one command that cuts, captions, reframes and fixes loudness on your own files, then measures the result. Checked 28 Dec 2026, at version 5.5.2.
 
 ## What is an FFmpeg skill?
 
-An FFmpeg skill is a folder of instructions and scripts that teaches a coding agent to edit video through FFmpeg. The ffmpeg-skill README, read 1 Dec 2026, calls it an Agent Skill "for Claude Code, Cursor, Codex and any agent that reads `SKILL.md`". It gives the agent a fixed workflow: probe, edit losslessly where possible, check, verify.
+An FFmpeg skill is a page of instructions that teaches a coding agent to edit video through FFmpeg. With ffmpeg-skill 5, `setup` puts one program on your computer and that page into each agent's skills folder.
 
-Anthropic's [skills docs](https://code.claude.com/docs/en/skills) put personal skills in `~/.claude/skills/` and say they "are available across all your projects". OpenAI's [Codex docs](https://learn.chatgpt.com/docs/build-skills) list `$HOME/.agents/skills` for skills "that apply to any repository the user may work in". Our [Claude Code skills guide](/blog/claude-code-skills/) explains the format.
+Anthropic's [skills docs](https://code.claude.com/docs/en/skills) say personal skills in `~/.claude/skills/` "are available across all your projects" on that machine, but not in Cowork or cloud sessions. OpenAI's [Codex docs](https://learn.chatgpt.com/docs/build-skills) list `$HOME/.agents/skills` for skills "that apply to any repository the user may work in". Our [Claude Code skills guide](/blog/claude-code-skills/) explains the format.
 
-The [repository](https://github.com/kajisho5/ffmpeg-skill/releases) on 1 Dec 2026:
+The [repository](https://github.com/kajisho5/ffmpeg-skill/releases) on 28 Dec 2026:
 
-| ffmpeg-skill | 1 Dec 2026 |
+| ffmpeg-skill | 28 Dec 2026 |
 | --- | --- |
-| GitHub stars | 13,084 |
-| Licence | MIT, per its LICENSE file |
-| Tools | 41 in the README; the GitHub About line says 42 |
-| Clients named | Claude Code, Cursor, Codex, Gemini CLI and any MCP client |
-| Latest release | v4.38.0, published 1 Dec 2026 |
+| GitHub stars | 18,960 |
+| Licence | MIT |
+| Commands | `edit`, `make short`, `review`, and 41 tools for single jobs |
+| Agents `setup` looks for | Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Muse Code |
+| Latest release | v5.5.2, published 28 Dec 2026 |
+
+Version 5.6.1 followed on 30 Dec 2026. New since 5.6: help with building one video from [several takes](https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/takes.md).
 
 ## What do you need before you start?
 
-You need FFmpeg 6.1 or newer, Python 3.10 or newer, and Claude Code, Codex or Cursor. Node 16 or newer is only for the `npx` installer, per the README. Python 3.10 is deprecated since 4.38.0; 5.0.0 requires 3.11 or newer.
+You need one of those agents, FFmpeg 6.1 or newer, and Node 18 or newer for `npx`. Version 5, out since 25 Dec 2026, no longer needs Python.
 
-FFmpeg comes from [ffmpeg.org](https://ffmpeg.org/download.html) or a package manager. The README's install table:
+If FFmpeg is missing, `setup` runs your package manager. Its source code names these commands:
 
-| OS | Command |
+| System | What `setup` runs |
 | --- | --- |
-| macOS | `brew install ffmpeg-full`, then put it on `PATH` |
-| Ubuntu or Debian | `sudo apt install ffmpeg` |
-| Windows | `winget install Gyan.FFmpeg` |
+| macOS, with Homebrew | `brew install ffmpeg` |
+| Ubuntu or Debian | `sudo apt-get install -y ffmpeg` |
+| Windows | `winget install --id Gyan.FFmpeg -e`, accepting its agreements for you |
 
-On macOS, the README says the plain `ffmpeg` formula "lacks the subtitles, drawtext and zscale filters".
+An older Linux release may carry an older FFmpeg, so check with `ffmpeg -version`. On a Mac, the single tools `caption`, `graphics` and `overlay --text` still need the fuller build, `ffmpeg-full`.
 
 ## How do you install the FFmpeg skill in Claude Code or Codex?
 
-Run one `npx` command. The README's setup command installs the skill for every agent it finds, installs FFmpeg when `ffmpeg` does not run, and ends with a `doctor` check:
+Run one `npx` command in your terminal. It sets up every agent it finds:
 
 ```bash
 npx ffmpeg-skill setup
 ```
 
-`--no-ffmpeg` never runs a package manager. For one agent only, the README gives:
+Add `--dry-run` to see what it would do first, or `--no-ffmpeg` to leave the package manager out. For one agent only, run one of these lines. The first is for Claude Code (`~/.claude/skills/ffmpeg-skill`), the second for Codex (`~/.agents/skills/ffmpeg-skill`):
 
 ```bash
-npx ffmpeg-skill              # Claude Code   → ~/.claude/skills/ffmpeg-skill
-npx ffmpeg-skill --codex      # Codex         → ~/.agents/skills/ffmpeg-skill (Cursor reads this location too)
+npx ffmpeg-skill setup --claude
+npx ffmpeg-skill setup --codex
 ```
 
-Then `npx ffmpeg-skill doctor` checks the FFmpeg components the tools need. Prefer a plugin? In Claude Code 2.1.275 or later:
+Then `npx ffmpeg-skill doctor` says whether your machine is ready and what is missing. Captions from speech, and cutting ums, need a speech model, once. This fetches 250 MB from Hugging Face:
 
 ```bash
+npx ffmpeg-skill setup speech
+```
+
+Prefer a plugin? Type this inside Claude Code 2.1.275 or later:
+
+```text
 /plugin install ffmpeg-skill --marketplace kajisho5/ffmpeg-skill
 ```
 
-For Codex the plugin route is two commands:
+For Codex, run two commands in the terminal:
 
 ```bash
-codex plugin marketplace add kajisho5/ffmpeg-skill --sparse .claude-plugin
+codex plugin marketplace add kajisho5/ffmpeg-skill
 codex plugin add ffmpeg-skill@ffmpeg-skill
 ```
 
-For an MCP client without a shell, the README's command is `npx -y ffmpeg-skill mcp`. Its config example sets `FFMPEG_SKILL_ROOTS`, which it calls "optional and recommended over MCP": every tool then refuses files outside the folders you name.
+The plugin starts the program with `npx`, so it needs Node 18 too, and FFmpeg.
+
+For an app without a shell, the README gives this MCP block. Put your own folder in place of the Mac path:
 
 ```json
-{"mcpServers": {"ffmpeg-skill": {"command": "python3", "args": ["/Users/you/.claude/skills/ffmpeg-skill/mcp/server.py"],
-  "env": {"FFMPEG_SKILL_ROOTS": "/Users/you/Videos"}}}}
+{"mcpServers": {"ffmpeg-skill": {
+  "command": "npx", "args": ["-y", "ffmpeg-skill", "mcp"],
+  "env": {"FFMPEG_SKILL_ROOTS": "/Users/me/Movies"}}}}
 ```
 
-Over MCP it lists a core 12 tools by default; `FFMPEG_SKILL_MCP_FULL=1` lists all 41, and any tool can still be called by name. Our guide to [adding an MCP server to Claude Code](/blog/how-to-add-an-mcp-server-to-claude-code/) covers scopes.
+`FFMPEG_SKILL_ROOTS` names the folders it may read and write. Leave it out and all are allowed, so we would set it. Version 5 lists four tools: `edit`, `make_short`, `look` and `tool`, which runs any of the 41 by name. Our guide to [adding an MCP server to Claude Code](/blog/how-to-add-an-mcp-server-to-claude-code/) covers scopes.
 
 ## What can you ask it to do?
 
-Ask in plain words. Here are three requests from the README's [use case pages](https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/use-cases/README.md), word for word.
+Ask in plain words, with several wishes at once. The README's own example is "Cut the pauses, make it vertical, add captions."
 
-**Cut the dead air.** "This recording has long pauses and a few 'um's. Take the dead air out, keep a little room around the speech, and drop the fillers. Show me where you cut before you render." The README says the silence tool keeps 0.2 s of air on each side by default.
+**Take the dead air out.** For a talk, the agent can call `make short`. It takes out pauses and ums, keeps a face in the frame, lights the captions word by word and sets the loudness.
 
-<figure class="mg" data-scene="filmreel"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/filmreel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a mint film reel unspools a strip of soft white frames. A pair of blue scissors snips two quiet gaps out of the strip, the ends join, and a yellow tag on the shorter clip reads dead air out. Tapping the reel runs the cut again."><figcaption>The silence tool keeps 0.2 s of air on each side by default. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
+<figure class="mg" data-scene="filmreel"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/filmreel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a mint film reel unspools a strip of soft white frames. A pair of blue scissors snips two quiet gaps out of the strip, the ends join, and a yellow tag on the shorter clip reads dead air out. Tapping the reel runs the cut again."><figcaption>The single silence tool keeps 0.2 s on each side of speech by default. Its help text, version 5.5.2.</figcaption></figure>
 
-**A vertical short with captions.** "Here is `talk.mp4`, one camera on the speaker, and the two slides as PNGs. Make a Reels short: the slides on top, him below, the captions from `talk.srt` popping word by word."
+**Turn wide into tall.** `--frame 9:16` makes an upright picture from a 16:9 one and follows a face. If there are several, it takes the one that fills most of the picture. Add `--bars` to keep the whole picture.
 
-For the reframe from 16:9 to 9:16, the README's FAQ says a 1920×1080 source centre crops to 608×1080, and the Reels preset then scales it to 1080×1920.
+<figure class="mg" data-scene="projector"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/projector.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky projector throws a wide yellow screen, and a lilac tag under it reads 16:9. The screen narrows and stretches upward until it stands tall, and the tag changes to 9:16. Tapping the projector flips the screen between wide and tall."><figcaption>From 720p up, the 9:16 frame comes out at 1080×1920. ffmpeg-skill changelog, 5.0.0.</figcaption></figure>
 
-<figure class="mg" data-scene="projector"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/projector.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky projector throws a wide yellow screen, and a lilac tag under it reads 16:9. The screen narrows and stretches upward until it stands tall, and the tag changes to 9:16. Tapping the projector flips the screen between wide and tall."><figcaption>1920×1080 crops to 608×1080, then scales to 1080×1920 for Reels. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
+**Burn your own captions.** `edit --captions talk.srt` puts them on the picture. The single `caption` tool says "caption text unchanged" when it burned the cues exactly as given.
 
-Captions burn as you wrote them: the caption tool says "caption text unchanged" when it burned the cues exactly as given.
+<figure class="mg" data-scene="captioncard"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/captioncard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three soft white caption cards drop into place one at a time under a blue video frame, reading word, by and word. A mint stamp then lands beside them reading caption text unchanged. Tapping the frame drops the cards again."><figcaption>The caption tool says caption text unchanged when the cues burn exactly as given. Source code, version 5.5.2.</figcaption></figure>
 
-<figure class="mg" data-scene="captioncard"><img src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/captioncard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, three soft white caption cards drop into place one at a time under a blue video frame, reading word, by and word. A mint stamp then lands beside them reading caption text unchanged. Tapping the frame drops the cards again."><figcaption>The caption tool says caption text unchanged when the cues burn exactly as given. ffmpeg-skill README, 1 Dec 2026.</figcaption></figure>
+**Set the loudness.** Ask for the sound of `talk.mp4`, cleaned, without the silence at both ends, at -16 LUFS. The call behind it:
 
-**Podcast loudness.** "Take the sound of `talk.mp4` as a podcast episode at podcast loudness. Then make a YouTube video of it: the cover image behind a waveform, the title, and the captions from `talk.srt`." Per the audiogram page, the agent runs `python3 scripts/loudness.py episode.m4a -I -16 --tp -1.5 -o episode_podcast.m4a`, and the tool measures the written file again.
+```bash
+ffmpeg-skill edit talk.mp4 -o episode.mp3 --trim --clean --lufs -16
+```
 
 ## How does the agent check its own edit?
 
-It measures the file it wrote. The README says the tools "probe the source and the written file, so the agent can check the actual duration, frame size and audio before reporting success." When the picture changed, the agent inspects a PNG contact sheet from `look.py` with "the calling agent's own vision, not a feature of this skill", the README says.
+The program opens each file it wrote and measures it. The README lists size and shape, length, frame rate, and whether the sound is there and as loud as it should be. What it cannot measure "is reported as not measured".
 
-The README also states the limit: the checks cannot tell you whether the result looks or sounds right, and every writing tool lists what it did not measure under `unverified`. So the routine is: install the skill, ask in plain words, check the file.
+Numbers do not tell you whether a cut feels right. So the routine is: install the skill, ask in plain words, check the file. To fix it by hand, `npx ffmpeg-skill review talk.mp4` opens an editor in your browser.
 
 ## What stays on your computer?
 
-The editing does. FFmpeg runs on your machine, and [`SECURITY.md`](https://github.com/kajisho5/ffmpeg-skill/blob/main/SECURITY.md), read 1 Dec 2026, says "the scripts and the MCP server open no network connection themselves". The network is used elsewhere: `npx` and `setup` download the package and FFmpeg, and three of the speech engines `--transcribe` can run download their model weights the first time they run.
+The editing does. [`SECURITY.md`](https://github.com/kajisho5/ffmpeg-skill/blob/main/SECURITY.md), read 28 Dec 2026, says "Nothing you edit ever leaves your machine". The network is for installing.
 
-It also refuses a URL as input or output, a playlist, a pipe or device as input, and an existing output without `--overwrite`. Our view: your agent still talks to its model provider, so a contact sheet it opens goes into that conversation.
+It reads the files you name and writes the output, sometimes with a picture beside it. It also keeps what it heard and saw in a cache folder; `FFMPEG_SKILL_CACHE=off` keeps nothing. It refuses web addresses, playlists, pipes and devices as input, and does not replace a file without `--overwrite`.
+
+Our view: your agent still talks to its model provider, so a picture or transcript it reads goes into that conversation.
+
+## What if you installed version 4?
+
+Run setup again. It replaces the old skill folder, so first copy out anything you added there:
+
+```bash
+npx ffmpeg-skill@latest setup
+```
+
+The project's [change notes](https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/changes-5.0.md) list what else to change:
+
+- **MCP settings:** `python3` with `mcp/server.py` is gone. Use the block above.
+- **Scripts:** `python3 scripts/cut.py` is now `ffmpeg-skill cut`.
+- **Speech:** the program no longer uses your old speech engine by itself. Run `setup speech`, or name another listener in `FFMPEG_SKILL_LISTENER`.
+- **Saved plans:** a version 4 plan is refused, with the call that makes a new one.
 
 ## Is there another open source option?
 
-Yes, for picking clips. [AutoClip](https://github.com/zhouxiaoka/autoclip), MIT licensed with 19,565 GitHub stars on 1 Dec 2026, calls itself "local-first AI clipping for podcasts, interviews, and gaming streams" with MCP for AI agents. ffmpeg-skill's README says it "does not decide what to cut". For game footage, see our [GTA 6 clipping farm guide](/blog/gta-6-clipping-farm/).
+Yes, for picking clips. [AutoClip](https://github.com/zhouxiaoka/autoclip), MIT licensed with 25,433 GitHub stars on 28 Dec 2026, calls itself "local-first AI clipping for podcasts, interviews, and gaming streams". Not sure you need a terminal at all? See [can Claude edit videos](/blog/can-claude-edit-videos/). For game footage, there is our [GTA 6 clipping farm guide](/blog/gta-6-clipping-farm/).
 
 ## Can a team of agents run the whole edit?
 
-It can, if you split the job: one agent cuts, one captions and one checks the exports, each step on your own computer, and you approve what gets posted. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its [README](https://github.com/HarnessMD/munder-difflin), read 1 Dec 2026, says each agent "runs the real CLI you already use, signed in with your own plan", and under MCP servers and skills: "Add tools to an agent from the catalog or by hand." The [install guide](/blog/how-to-install-and-use-munder-difflin/) walks through setup.
+It can, if you split the job: one agent cuts, one captions, one checks the exports, and you approve what gets posted. [Munder Difflin](https://harnessmd.com/download?src=claude-code-ffmpeg-skill-video-editing&cta=end) is free and open source. It runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/), or browse more [guides](/blog/topics/guides/).
 
 <link rel="stylesheet" href="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.css"><script defer src="/blog/assets/media/claude-code-ffmpeg-skill-video-editing/motion.js"></script>

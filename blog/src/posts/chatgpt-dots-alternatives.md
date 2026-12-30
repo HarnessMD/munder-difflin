@@ -3,7 +3,7 @@ title: "ChatGPT Dots Alternatives: 7 Always On Agents, Local and Cloud"
 seoTitle: "7 ChatGPT Dots Alternatives in 2026: Free, Local and Cloud"
 description: "ChatGPT dots need a paid plan and give you one agent on OpenAI's cloud. Seven alternatives, sorted by where they run: your computer or a vendor's cloud."
 date: 2026-09-30
-updated: 2026-12-27
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -12,7 +12,7 @@ secondaryKeywords: ["chatgpt dots alternative", "open source chatgpt dots altern
 tags: ["Comparisons", "AI Agents", "Open Source", "Local-First"]
 faq:
   - q: "Is there a free alternative to ChatGPT dots?"
-    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. On Meta's pages read 26 Dec 2026, Meta Muse has a free hosted tier in the US, Canada, the UK, the EU, India and other markets. Tasks in Gemini is free in six countries, India included."
+    a: "Yes. OpenClaw, Munder Difflin and Hermes Agent are free and open source and run on hardware you control. You still pay for the AI model, or use one you already subscribe to. On Meta's pages read 26 Dec 2026, Meta Muse has a free hosted tier in the US, Canada, the UK, the EU, India and other markets. Tasks in Gemini is free, with limits, in 190+ countries, India included, says Google."
   - q: "Can I use ChatGPT dots in the UK or EU?"
     a: "Yes, since December 2026. OpenAI's announcement, updated 14 Dec, says dots are available globally on Plus, Pro and all Business plans, the EEA, UK and Switzerland included. Gemini's tasks still skip those countries."
   - q: "What is the best open source alternative to ChatGPT dots?"
@@ -57,7 +57,7 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 **4. Claude Cowork.** [Cowork](/blog/what-is-claude-cowork/) is Anthropic's agent for longer work, now cloud based. Its [help page](https://support.claude.com/en/articles/13345190-get-started-with-cowork) says "Claude's work runs on Anthropic's servers, in an isolated environment" and scheduled tasks don't need your computer awake. Claude Pro was $20 a month, billed monthly, on 30 Sep 2026. Best for: reports, files and research by task.
 
-**5. Gemini Spark.** [Spark](/blog/what-is-gemini-spark/) is Google's personal agent in the Gemini app. It works from your Connected Apps and chats and can drive your local Chrome. If your device goes off mid task, Google's [help page](https://support.google.com/gemini/answer/17094507) says it "might use a remote browser". Google now calls it Tasks in Gemini, and its release notes say it has been free in the US, India, Canada, Australia, Japan and Korea since 17 Nov 2026. It needs age 18+ and skips the EEA, Switzerland, the UK and Nigeria. Best for: Google app users outside Europe.
+**5. Gemini Spark.** [Spark](/blog/what-is-gemini-spark/) is Google's personal agent in the Gemini app. It works from your Connected Apps and chats and can drive your local Chrome. If your device goes off mid task, Google's [help page](https://support.google.com/gemini/answer/17094507) says it "might use a remote browser". Google now calls it Tasks in Gemini, and [counts 190+ countries](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) where everyday tasks are free (14 Dec 2026). It needs age 18+ and skips the EEA, Switzerland, the UK and Nigeria. Best for: Google app users outside Europe.
 
 **6. Grok Bot.** SpaceXSI's docs say Bots run on "a persistent cloud computer with a browser, filesystem, and terminal", and closing your laptop does not stop routines. New customers get it with [Premium](https://docs.grok.com/x-subscription/pricing.md), $30 a month, or higher; older paid Cursor plans keep it, and older accounts can link SuperGrok, though not SuperGrok Lite. See [Grok Bot pricing](/blog/grok-bot-pricing/). Best for: hosted work agents.
 
@@ -65,7 +65,7 @@ This settles who holds your files and whether a closed lid stops work. Three pic
 
 ## ChatGPT dots alternatives, compared
 
-Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 Dec 2026, Meta Muse and Grok Bot on 26 Dec.
+Checked 30 Sep 2026; the ChatGPT dots row was checked again on 24 Dec 2026, Meta Muse and Grok Bot on 26 Dec, Gemini on 28 Dec.
 
 | Agent | Runs on | Always on or tasks | Who gets it | Starting price |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 D
 | Munder Difflin | Your computer or its paid Cloud Office | Always on in its paid Cloud Office, plus schedules | Anyone on Mac, Windows, Linux | App free and open source. |
 | Hermes Agent | Your computer or server | Always on, cron jobs | Anyone | Free and open source. |
 | Claude Cowork | Anthropic's cloud | Tasks and schedules | Paid Claude plans | Claude Pro, $20/month. |
-| Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Not EEA, Switzerland, UK, Nigeria | Free in six countries. |
+| Gemini Spark | Google's cloud and your Chrome | Ongoing tasks and schedules | Not EEA, Switzerland, UK, Nigeria | Free, with limits. |
 | Grok Bot | SpaceXSI's cloud computer | Always on, routines | Premium, Super or Ultra | Premium, $30/month. |
 | Meta Muse | Meta's cloud VM | Tasks | US, Canada, UK, EU, India and more | Free tier. |
 
@@ -82,7 +82,7 @@ Checked 30 Sep 2026; the ChatGPT dots and Gemini rows were checked again on 24 D
 
 Yes: OpenClaw, Munder Difflin and Hermes Agent are free and open source. The model still costs money. OpenClaw and Hermes Agent take API keys, local models or a provider login. Munder Difflin drives the CLIs you already have, so the Claude or ChatGPT subscription you pay for today does the work.
 
-Two hosted picks have a free tier: Meta Muse in the markets above, and Gemini's tasks in the six countries above. Dots need at least ChatGPT Plus (24 Dec 2026).
+Two hosted picks have a free tier: Meta Muse in the markets above, and Gemini's tasks in 190+ countries, says Google. Dots need at least ChatGPT Plus (24 Dec 2026).
 
 ## What is the best open source alternative to ChatGPT dots?
 

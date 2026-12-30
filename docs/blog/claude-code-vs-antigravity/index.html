@@ -19,7 +19,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Claude Code vs Antigravity: Which One Fits Your Work? — Munder Difflin Blog</title>
-<meta name="description" content="Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
+<meta name="description" content="Claude Code vs Google Antigravity, checked 27 Dec 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
 <link rel="canonical" href="https://munderdiffl.in/blog/claude-code-vs-antigravity/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Claude Code vs Antigravity: Which One Fits Your Work? — Munder Difflin Blog" />
-<meta property="og:description" content="Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
+<meta property="og:description" content="Claude Code vs Google Antigravity, checked 27 Dec 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
 <meta property="og:url" content="https://munderdiffl.in/blog/claude-code-vs-antigravity/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/claude-code-vs-antigravity/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -50,7 +50,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Claude Code vs Antigravity: Which One Fits Your Work? — Munder Difflin Blog" />
-<meta name="twitter:description" content="Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
+<meta name="twitter:description" content="Claude Code vs Google Antigravity, checked 27 Dec 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/claude-code-vs-antigravity/hero.png" />
 <meta name="twitter:image:alt" content="Illustration: Claude Code vs Antigravity: Which One Fits Your Work?" />
 
@@ -66,10 +66,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Claude Code vs Antigravity: Which One Fits Your Work?",
-  "description": "Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict.",
+  "description": "Claude Code vs Google Antigravity, checked 27 Dec 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-code-vs-antigravity/hero.png"],
   "datePublished": "2026-09-14T00:00:00.000Z",
-  "dateModified": "2026-12-27T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -100,10 +100,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Google Antigravity free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google's pricing page lists an Individual plan at $0 a month with basic weekly rate limits, checked 14 Sep 2026, and Google's plans docs say every plan includes the CLI and scheduled tasks. Google AI Pro and Ultra raise the limits and refresh quota every five hours." } },
-    { "@type": "Question", "name": "Does Antigravity read CLAUDE.md?", "acceptedAnswer": { "@type": "Answer", "text": "Not by name in any Google doc we read on 14 Sep 2026. Antigravity takes global rules from `~/.gemini/GEMINI.md` and workspace rules from `.agents/rules`, and the IDE's changelog added `AGENTS.md` rules in March 2026. Google's rules docs let a rule file reference another file with an @ mention, so one workspace rule can point at the `CLAUDE.md` you already have." } },
-    { "@type": "Question", "name": "Can Antigravity use my Claude Code skills?", "acceptedAnswer": { "@type": "Answer", "text": "Mostly, because both follow the Agent Skills format: a folder holding a `SKILL.md` file. Claude Code looks in `.claude/skills/`, Antigravity in `.agents/skills/` or `~/.gemini/config/skills/`, so copy or link the folder across. Fields that only Claude Code understands, such as `context: fork`, are not part of the shared standard." } },
-    { "@type": "Question", "name": "Did Antigravity CLI replace Gemini CLI?", "acceptedAnswer": { "@type": "Answer", "text": "For most individual users, yes. Google's developer blog said on 19 May 2026 that Gemini CLI would stop serving Google AI Pro, Ultra and free Gemini Code Assist users on 18 Jun 2026. Enterprise licences and paid API keys can keep using Gemini CLI." } }
+    { "@type": "Question", "name": "Is Google Antigravity free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with limits. Google's pricing page, read 27 Dec 2026, lists an Individual plan at $0 a month with a \"Baseline agent quota refreshed weekly\", and Google's plans docs say all personal plans include the CLI and scheduled tasks. Google AI Pro ($19.99 a month) and Ultra (from $99.99) raise the limits and refresh quota every five hours, up to a weekly limit." } },
+    { "@type": "Question", "name": "Does Antigravity read CLAUDE.md?", "acceptedAnswer": { "@type": "Answer", "text": "Not under that name. Google's migration docs, read 27 Dec 2026, say Antigravity loads `AGENTS.md` and `GEMINI.md`, and tell you to rename a workspace `CLAUDE.md` to `AGENTS.md`. Claude Code 2.1.277 or later can read `AGENTS.md` too when the repository has no `CLAUDE.md`, so one file can serve both. For your personal `~/.claude/CLAUDE.md`, type `/migrate-agent-settings` in the Antigravity App to import it." } },
+    { "@type": "Question", "name": "Can Antigravity use my Claude Code skills?", "acceptedAnswer": { "@type": "Answer", "text": "Mostly, because both use a folder holding a `SKILL.md` file. Google's migration docs, read 27 Dec 2026, say `/migrate-agent-settings` in the Antigravity App copies the skills in `~/.claude/skills/`. Skills inside a project's `.claude/skills/` you move to `.agents/skills/` yourself. Claude Code adds features of its own to the shared Agent Skills standard, such as running a skill in a subagent, so check those skills after the move." } },
+    { "@type": "Question", "name": "Did Antigravity CLI replace Gemini CLI?", "acceptedAnswer": { "@type": "Answer", "text": "For most individual users, yes. Google's developer blog said on 19 May 2026 that Gemini CLI would stop serving Google AI Pro, Ultra and free Gemini Code Assist users on 18 Jun 2026. It said enterprise licences and paid API keys could keep using Gemini CLI." } }
     
   ]
 }
@@ -153,13 +153,16 @@
     <a class="brand-tag" href="/blog/">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
       <a href="/blog/topics/">Topics</a>
       <a href="/blog/about/">About</a>
       <a href="https://munderdiffl.in/">Product</a>
     </nav>
     <span class="nav-sp"></span>
     <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
-    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -180,14 +183,14 @@
       </ol>
     </nav>
     <h1 id="post-title">Claude Code vs Antigravity: Which One Fits Your Work?</h1>
-    <p class="dek">Claude Code vs Google Antigravity, checked 14 Sep 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict.</p>
+    <p class="dek">Claude Code vs Google Antigravity, checked 27 Dec 2026: terminal agent or desktop agent app, Claude inside Antigravity, plans, limits and a verdict.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-14">14 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-12-27">27 Dec 2026</time></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -242,23 +245,23 @@
           </figure>
         </div>
 
-        <p>Pick Google Antigravity if you want a free plan that includes its desktop agent app, plus Gemini models with Claude 4.6 on the side. Pick Claude Code if you work in a terminal, already pay for Claude, and want Anthropic’s newest models such as Opus 5.6. Everything below was checked on 14 Sep 2026 unless dated later.</p>
-<p>The Antigravity here is Google’s agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added the Antigravity 2.0 desktop app, a terminal CLI called <code>agy</code> and an SDK beside that IDE, and extensions for other IDEs followed on 20 Aug 2026. For what each part does and costs today, read <a href="/blog/what-is-google-antigravity/">what Google Antigravity is</a>.</p>
-<p>You can pick one and stop there. Or run both side by side in <a href="https://harnessmd.com/download">Munder Difflin</a>, a free and open source desktop app where every agent picks its own engine: a Claude Code agent at one desk, an Antigravity agent at the next, each a real CLI in its own terminal, signed in with accounts you already have. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through the free Antigravity route.</p>
+        <p>Pick Google Antigravity if you want to start free in a desktop agent app, with Google’s Gemini models. Pick Claude Code if you work in a terminal, already pay for Claude, or want Anthropic’s newest models, such as Opus 5.6: Antigravity lists Claude up to Opus 5.5, on paid plans. Checked 27 Dec 2026 unless dated otherwise.</p>
+<p>The Antigravity here is Google’s agent platform, not the 360 degree drone that shares its name and has yet to fix a flaky test. It launched as an IDE on 18 Nov 2025. Google I/O on 19 May 2026 added a desktop app, a terminal CLI called <code>agy</code> and an SDK, extensions for other IDEs followed on 20 Aug 2026, and <a href="https://antigravity.google/blog/antigravity-mobile/">phone apps</a> on 21 Dec 2026 (not in the EEA, the UK or Switzerland). For what each part does and costs today, read <a href="/blog/what-is-google-antigravity/">what Google Antigravity is</a>.</p>
+<p>You can pick one and stop there. Or run both side by side in <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. A Claude Code agent sits at one desk and an Antigravity agent at the next, each a real CLI in its own terminal. Our <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> walks through the free Antigravity route.</p>
 
         <section class="sec" aria-labelledby="what-is-the-difference-between-claude-code-and-antigravity">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-difference-between-claude-code-and-antigravity" tabindex="-1">What is the difference between Claude Code and Antigravity? <a class="anchor" href="#what-is-the-difference-between-claude-code-and-antigravity" aria-hidden="true">#</a></h2>
-<p>Antigravity grew out of a graphical IDE, and Claude Code grew out of the terminal. <a href="https://antigravity.google/blog/introducing-google-antigravity-2">Google’s 2.0 announcement</a> calls the new app “a new, standalone desktop application” and says “there is no IDE”: you make a Project, add folders, start agents in Local Mode or in their own git worktree, then review their plans, artifacts and changes. The Antigravity IDE stays for hands on editing with Tab completion, and the <code>agy</code> CLI shares the desktop app’s agent harness and settings.</p>
-<p>Claude Code starts from a prompt in your shell. <a href="https://code.claude.com/docs/en/overview">Anthropic’s overview</a> adds a VS Code extension, a JetBrains plugin that needs the CLI, the web, and a desktop app that runs sessions side by side and requires a paid plan, all on one engine, so <code>CLAUDE.md</code>, settings and MCP servers carry across. Both let you watch parallel agents from one screen. The real difference is the starting point: a window in Antigravity, a shell prompt in Claude Code.</p>
+<p>Antigravity grew out of a graphical IDE, and Claude Code grew out of the terminal. <a href="https://antigravity.google/blog/introducing-google-antigravity-2">Google’s announcement of the app</a> calls it “a new, standalone desktop application” and says “there is no IDE”: you make a Project, add folders, start agents there or in their own git worktree, then review their plans and changes. Remote Agents run in Google’s cloud instead. The Antigravity IDE stays for hands on editing with Tab completion, and the <code>agy</code> CLI runs on the same core agent engine as the app.</p>
+<p>Claude Code starts from a prompt in your shell. <a href="https://code.claude.com/docs/en/overview">Anthropic’s overview</a> adds a VS Code extension, a JetBrains plugin that needs the CLI, the web, and a desktop app that needs a paid plan if you sign in with a <a href="http://claude.ai">claude.ai</a> account, all on one engine, so <code>CLAUDE.md</code>, settings and MCP servers carry across. The real difference is the starting point: a window in Antigravity, a shell prompt in Claude Code.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/claude-code-vs-antigravity/note-1.png" alt="Hand-drawn sketch from “Claude Code vs Antigravity: Which One Fits Your Work?”" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="can-antigravity-use-claude-models">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="can-antigravity-use-claude-models" tabindex="-1">Can Antigravity use Claude models? <a class="anchor" href="#can-antigravity-use-claude-models" aria-hidden="true">#</a></h2>
-<p>Yes, but not the newest ones. <a href="https://antigravity.google/docs/models">Google’s models page</a> lists Claude Sonnet 4.6 (thinking), Claude Opus 4.6 (thinking) and GPT-OSS-120b beside Gemini 3.8, 3.7 and 3.6 Flash and Gemini 3.1 Pro, ticked for free, Pro and Ultra but not Enterprise, on a separate meter with its own weekly and five hour limits. The free plan card on Google’s pricing page also lists “Claude Sonnet &amp; Opus 4.6”. Only Google’s plans doc disagrees, listing third party models under Ultra, so check the picker on your own account.</p>
-<p>Officially, Claude Code runs Claude only: Anthropic’s gateway docs say Anthropic doesn’t support routing it to other models through any gateway, though Ollama documents a way. On Anthropic’s API, <code>opus</code> resolves to Opus 5.6, <code>sonnet</code> to Sonnet 5.6 and <code>fable</code> to Fable 5.2; Pro, Max and Ultra default to Opus 5.6 (27 Dec 2026).</p>
+<p>Yes, on paid plans, but not the newest ones. <a href="https://antigravity.google/docs/models">Google’s models page</a>, read 27 Dec 2026, lists Claude Sonnet 5.5 (thinking) and Claude Opus 5.5 (thinking) for paid Google AI Pro, Ultra and Enterprise, not for Free, Google AI Plus or Pro trials. On company plans they are pay as you go, once an admin switches them on. The free plan gets Gemini Helium and Gemini Hydrogen. Paid Pro and Ultra add Gemini Neon, Gemini Carbon and Orchestrator, where one model plans and a faster one does the work. The page shows Claude on its own weekly and five hour limits.</p>
+<p>Officially, Claude Code runs Claude only: Anthropic’s gateway docs say Anthropic doesn’t support routing it to other models through any gateway, though Ollama documents a way. On Anthropic’s API, <code>opus</code> resolves to Opus 5.6, <code>sonnet</code> to Sonnet 5.6 and <code>fable</code> to Fable 5.2. Pro, Max and Ultra default to Opus 5.6, and on Pro you pay for Fable with usage credits (27 Dec 2026).</p>
 
           <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -279,47 +282,48 @@
         <section class="sec" aria-labelledby="is-antigravity-cheaper-than-claude-code">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="is-antigravity-cheaper-than-claude-code" tabindex="-1">Is Antigravity cheaper than Claude Code? <a class="anchor" href="#is-antigravity-cheaper-than-claude-code" aria-hidden="true">#</a></h2>
-<p>At the bottom, yes: Antigravity has a $0 plan and Claude Code has none, as of 14 Sep 2026. The first paid step costs about the same.</p>
-<p>Antigravity’s pricing page labels the free Individual plan “Generally Available” with “Basic weekly rate limits”. <a href="https://antigravity.google/blog/changes-to-antigravity-plans">Google’s plans post of 19 May 2026</a> put Google AI Pro at $20 a month, split Ultra into $100 and $200 monthly tiers with 5x and 20x Pro’s tokens, and pooled Gemini Flash and Pro into one limit “drawn down as per API pricing”. The plans docs add that Pro quota refreshes every five hours until a weekly cap, free quota refreshes weekly, Pro and Ultra users can buy AI credits for overage, and limits “are subject to modification”.</p>
-<p>On <a href="https://claude.com/pricing">Claude’s pricing page</a> on 27 Dec 2026, Free has no Claude Code, Pro costs $20 billed monthly ($17 a month billed annually), Max is $100 a month for 5x Pro’s usage and Ultra is $200 for 10x a week. Paid plans add weekly caps, and the page says there’s no fixed message count. Our breakdown of <a href="/blog/how-much-does-claude-code-cost/">what Claude Code costs</a> goes further.</p>
+<p>At the bottom, yes: Antigravity has a $0 plan and Claude Code has none, as of 27 Dec 2026. The first paid step costs about the same.</p>
+<p><a href="https://antigravity.google/pricing">Google’s pricing page</a> gives the free Individual plan a “Baseline agent quota refreshed weekly”. On 27 Dec 2026 it lists Google AI Pro at $19.99 a month and Google AI Ultra from $99.99. Both refresh every five hours, up to a weekly limit, and trials may get less. The <a href="https://antigravity.google/docs/plans">plans docs</a> say limits depend mainly on “available capacity” and “are subject to modification”. Past the quota, paid Pro and Ultra accounts can use purchased AI credits.</p>
+<p>On <a href="https://claude.com/pricing">Claude’s pricing page</a> on 27 Dec 2026, Free has no Claude Code, Pro costs $20 billed monthly ($17 a month billed annually), Max is $100 a month for 5x Pro’s usage and Ultra is $200 for 10x Pro’s weekly usage, with no five hour limit for verified accounts. Every plan has usage limits. Our breakdown of <a href="/blog/how-much-does-claude-code-cost/">what Claude Code costs</a> goes further.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/claude-code-vs-antigravity/note-2.png" alt="Hand-drawn sketch from “Claude Code vs Antigravity: Which One Fits Your Work?”" loading="lazy" decoding="async" /></figure>
 
         </section>
         <section class="sec" aria-labelledby="is-antigravity-cli-a-real-alternative-to-claude-code">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="is-antigravity-cli-a-real-alternative-to-claude-code" tabindex="-1">Is Antigravity CLI a real alternative to Claude Code? <a class="anchor" href="#is-antigravity-cli-a-real-alternative-to-claude-code" aria-hidden="true">#</a></h2>
-<p>Yes, <code>agy</code> is Google’s answer to the <code>claude</code> command. Google’s CLI docs install it with <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> on macOS and Linux (PowerShell on Windows), and <code>agy --help</code> on version 1.2.2 lists a print mode (<code>-p</code>), plan and accept-edits modes, <code>--sandbox</code> and an <code>mcp</code> subcommand. For another terminal rival, read <a href="/blog/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</a>.</p>
+<p>Yes, <code>agy</code> is Google’s answer to the <code>claude</code> command. Google’s download page installs it with <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> on macOS and Linux (PowerShell on Windows). The <a href="https://antigravity.google/docs/cli/reference/">CLI reference</a>, read 27 Dec 2026, lists a print mode (<code>-p</code>), plan and accept-edits modes, <code>--sandbox</code> and an <code>mcp</code> command. For another terminal rival, read <a href="/blog/codex-cli-vs-claude-code/">Codex CLI vs Claude Code</a>.</p>
 
         </section>
         <section class="sec" aria-labelledby="how-does-munder-difflin-run-claude-code-and-antigravity">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-does-munder-difflin-run-claude-code-and-antigravity" tabindex="-1">How does Munder Difflin run Claude Code and Antigravity? <a class="anchor" href="#how-does-munder-difflin-run-claude-code-and-antigravity" aria-hidden="true">#</a></h2>
-<p>As two plain CLIs wired differently, per the 0.5.2 source (<code>src/shared/agentProvider.ts</code>, <code>src/main/hive.ts</code>) we read on 14 Sep 2026.</p>
-<p>A Claude Code agent launches <code>claude</code>. Auto mode, when switched on, adds <code>--permission-mode bypassPermissions</code>. Only Claude Code takes the office’s identity through <code>--append-system-prompt</code> and hooks through <code>--settings</code>, and if <code>claude</code> is missing the app installs it with npm or Anthropic’s native installer.</p>
-<p>An Antigravity agent launches <code>agy</code>, and auto mode adds <code>--dangerously-skip-permissions</code>, which <code>agy --help</code> describes as “Auto-approve all tool permission requests without prompting”. Its brief arrives as the first turn through <code>agy -i</code>, and a restart resumes with <code>--conversation</code>. For live status and message delivery the app writes a <code>munder-hive</code> hook group to both <code>~/.gemini/config/hooks.json</code> and <code>~/.gemini/antigravity-cli/hooks.json</code>, because <code>agy</code> loads hooks from one file and fires them from the other. The hook script does nothing without an agent ID, so your own <code>agy</code> sessions are left alone. Two limits: 0.5.2 has no bundled installer for <code>agy</code>, so a missing CLI gets a manual install message, and the app drives the CLI, not the Antigravity 2.0 app or the IDE.</p>
+<p>As two plain CLIs wired differently, per the app’s source (<code>src/shared/agentProvider.ts</code>, <code>src/main/hive.ts</code>), read 27 Dec 2026. If a CLI is missing, press Install and the app runs Google’s own script for <code>agy</code>, or usually npm for Claude Code.</p>
+<p>A Claude Code agent launches <code>claude</code>, and auto mode adds <code>--permission-mode bypassPermissions</code>. The office’s identity goes in through <code>--append-system-prompt</code> and hooks through <code>--settings</code>.</p>
+<p>An Antigravity agent launches <code>agy</code>, and auto mode adds <code>--dangerously-skip-permissions</code>, which Google’s CLI reference describes as “Auto-approve all tool permission requests without prompting”. Its brief arrives as the first turn through <code>agy -i</code>. For live status and messages the app adds a <code>munder-hive</code> group to two <code>agy</code> hook files under <code>~/.gemini/</code>. The hook does nothing without an agent ID, so your own <code>agy</code> sessions are left alone. One limit: the app drives the CLI, not the Antigravity App or the IDE.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-should-you-pick-claude-code-or-antigravity">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
           <h2 id="which-should-you-pick-claude-code-or-antigravity" tabindex="-1">Which should you pick, Claude Code or Antigravity? <a class="anchor" href="#which-should-you-pick-claude-code-or-antigravity" aria-hidden="true">#</a></h2>
-<p>Pick Antigravity for a free start and visual, browser heavy work; pick Claude Code for terminal and CI work on the newest Claude models. If you are leaving Antigravity for something else entirely, our <a href="/blog/antigravity-alternatives/">Antigravity alternatives</a> page sorts six options by why you would switch.</p>
+<p>Pick Antigravity for a free start in a visual app; pick Claude Code for terminal and CI work on the newest Claude models. Leaving Antigravity for something else? Our <a href="/blog/antigravity-alternatives/">Antigravity alternatives</a> page sorts six options by why you would switch.</p>
 <ul>
-<li><strong>No budget, or just curious about agents:</strong> Antigravity. Google’s plans docs include the CLI and scheduled tasks on every plan.</li>
-<li><strong>Frontend work you want to watch:</strong> Antigravity 2.0 or the IDE, where a built in browser subagent runs interactive browser tests. Claude Code has a Chrome integration too.</li>
-<li><strong>CI pipelines:</strong> Claude Code, with documented GitHub Actions and GitLab CI/CD setups. Antigravity’s <code>agy -p</code> also runs headless in CI.</li>
-<li><strong>The newest Claude models:</strong> Claude Code. Anthropic’s docs recommend the <code>opus</code> alias, now Opus 5.6, for complex work, while Antigravity lists Claude 4.6.</li>
-<li><strong>A company on Google Cloud:</strong> Antigravity 2.0 and the CLI, through Google Cloud. Google’s docs say the IDE is not supported for enterprise customers, and its models table shows no Claude models on Enterprise.</li>
-<li><strong>Already paying for Claude Pro or Max:</strong> Claude Code, since your plan includes it.</li>
+<li><strong>No budget, or just curious about agents:</strong> Antigravity. Google’s plans docs include the CLI and scheduled tasks on all personal plans.</li>
+<li><strong>Frontend work you want to watch:</strong> either. The Antigravity App has a browser agent, free plan included, and Claude Code’s desktop app has a Browser pane.</li>
+<li><strong>A small web app online:</strong> Antigravity, on a personal Google AI Pro or Ultra account. <a href="https://antigravity.google/docs/apps">Antigravity Apps</a> publishes from Remote Agents, not local sessions. Up to 10 live apps cost nothing if your account is eligible for Google Cloud’s Starter Tier; otherwise you need your own billed project.</li>
+<li><strong>CI pipelines:</strong> Claude Code, with documented GitHub Actions and GitLab CI/CD (beta) setups. Antigravity’s <code>agy -p</code> also runs in CI, once signed in.</li>
+<li><strong>The newest Claude models:</strong> Claude Code. Anthropic’s docs recommend the <code>opus</code> alias, now Opus 5.6, for complex work, while Antigravity lists Opus 5.5.</li>
+<li><strong>A company on Google Cloud:</strong> the Antigravity App, CLI and extensions, through Gemini Enterprise. Google’s FAQ says the standalone IDE is for personal accounts only.</li>
+<li><strong>Already paying for Claude Pro, Max or Ultra:</strong> Claude Code, since your plan includes it.</li>
 </ul>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is Google Antigravity free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Google&#39;s pricing page lists an Individual plan at $0 a month with basic weekly rate limits, checked 14 Sep 2026, and Google&#39;s plans docs say every plan includes the CLI and scheduled tasks. Google AI Pro and Ultra raise the limits and refresh quota every five hours.</p></details>
-          <details><summary>Does Antigravity read CLAUDE.md?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not by name in any Google doc we read on 14 Sep 2026. Antigravity takes global rules from `~/.gemini/GEMINI.md` and workspace rules from `.agents/rules`, and the IDE&#39;s changelog added `AGENTS.md` rules in March 2026. Google&#39;s rules docs let a rule file reference another file with an @ mention, so one workspace rule can point at the `CLAUDE.md` you already have.</p></details>
-          <details><summary>Can Antigravity use my Claude Code skills?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Mostly, because both follow the Agent Skills format: a folder holding a `SKILL.md` file. Claude Code looks in `.claude/skills/`, Antigravity in `.agents/skills/` or `~/.gemini/config/skills/`, so copy or link the folder across. Fields that only Claude Code understands, such as `context: fork`, are not part of the shared standard.</p></details>
-          <details><summary>Did Antigravity CLI replace Gemini CLI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>For most individual users, yes. Google&#39;s developer blog said on 19 May 2026 that Gemini CLI would stop serving Google AI Pro, Ultra and free Gemini Code Assist users on 18 Jun 2026. Enterprise licences and paid API keys can keep using Gemini CLI.</p></details>
+          <details open><summary>Is Google Antigravity free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with limits. Google&#39;s pricing page, read 27 Dec 2026, lists an Individual plan at $0 a month with a &quot;Baseline agent quota refreshed weekly&quot;, and Google&#39;s plans docs say all personal plans include the CLI and scheduled tasks. Google AI Pro ($19.99 a month) and Ultra (from $99.99) raise the limits and refresh quota every five hours, up to a weekly limit.</p></details>
+          <details><summary>Does Antigravity read CLAUDE.md?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not under that name. Google&#39;s migration docs, read 27 Dec 2026, say Antigravity loads `AGENTS.md` and `GEMINI.md`, and tell you to rename a workspace `CLAUDE.md` to `AGENTS.md`. Claude Code 2.1.277 or later can read `AGENTS.md` too when the repository has no `CLAUDE.md`, so one file can serve both. For your personal `~/.claude/CLAUDE.md`, type `/migrate-agent-settings` in the Antigravity App to import it.</p></details>
+          <details><summary>Can Antigravity use my Claude Code skills?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Mostly, because both use a folder holding a `SKILL.md` file. Google&#39;s migration docs, read 27 Dec 2026, say `/migrate-agent-settings` in the Antigravity App copies the skills in `~/.claude/skills/`. Skills inside a project&#39;s `.claude/skills/` you move to `.agents/skills/` yourself. Claude Code adds features of its own to the shared Agent Skills standard, such as running a skill in a subagent, so check those skills after the move.</p></details>
+          <details><summary>Did Antigravity CLI replace Gemini CLI?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>For most individual users, yes. Google&#39;s developer blog said on 19 May 2026 that Gemini CLI would stop serving Google AI Pro, Ultra and free Gemini Code Assist users on 18 Jun 2026. It said enterprise licences and paid API keys could keep using Gemini CLI.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/ide/">IDE</a><a class="chip c-plain" href="/blog/tags/cli-agents/">CLI Agents</a><a class="chip c-plain" href="/blog/tags/cost/">Cost</a><a class="chip c-plain" href="/blog/tags/engines/">Engines</a></p>
@@ -402,6 +406,7 @@
 <script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
 <aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
   <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">

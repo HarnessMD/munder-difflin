@@ -3,6 +3,7 @@ title: "Paradev Alternatives: 6 Tools for Running Coding Agents in Parallel (Nov
 seoTitle: "6 Paradev Alternatives (Nov 2026): Parallel Agents in Worktrees"
 description: "Paradev, formerly Superset, runs coding agents in parallel Git worktrees. Six alternatives, from Orca to Claude Code's worktree flag, checked 7 Nov 2026."
 date: 2026-11-07
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -75,7 +76,7 @@ Emdash Classic is the open source desktop app, and new features now go elsewhere
 
 ## 5. T3 Code: if you steer from your phone
 
-T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 7 Nov 2026, calls it an "agent harness control surface" with a mobile app, a web app and a desktop app. The [T3 Code site](https://t3.codes) says it "is free, open source and fast". The README is frank: "We are very very early in this project. Expect bugs."
+T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026.
 
 ## 6. Claude Code --worktree: if you add nothing
 

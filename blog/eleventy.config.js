@@ -262,6 +262,31 @@ export default function (eleventyConfig) {
     return items;
   });
 
+  // The blog search's data (src/search-index.njk): one line per post, newest
+  // first, then the pages by kind of work, with what assets/corkboard/search.js looks through and shows.
+  eleventyConfig.addFilter("searchIndex", (posts, audiences = []) => {
+    const plain = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
+    const text = (h) =>
+      h.replace(/<a class="anchor"[\s\S]*?<\/a>/gi, "").replace(/<[^>]+>/g, "")
+        .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => plain[e]).trim();
+    const line = (p) => {
+      const d = p.data;
+      const heads = [...String(p.content || "").matchAll(/<h2[^>]*\bid="[^"]+"[^>]*>(.*?)<\/h2>/gis)].map((m) => text(m[1]));
+      return JSON.stringify({
+        t: d.title,
+        u: p.url.replace(/^\/|\/$/g, ""),
+        d: d.description || "",
+        c: d.categoryLabel || d.category || "",
+        p: DateTime.fromJSDate(p.date, { zone: "utc" }).toFormat("d LLL yyyy"),
+        k: [...new Set([d.primaryKeyword, ...(d.secondaryKeywords || []), ...(d.tags || [])].filter(Boolean).map(String))],
+        h: [...new Set(heads.filter(Boolean))],
+      });
+    };
+    // The pages by kind of work (/blog/for/<slug>/) come after the posts.
+    const page = (a) => JSON.stringify({ t: a.title, u: `for/${a.slug}`, d: a.description, c: "For your work", p: "", k: [a.name, a.who], h: [] });
+    return `[\n${[...posts.map(line), ...audiences.map(page)].join(",\n")}\n]`;
+  });
+
   eleventyConfig.addFilter("byTag", (posts, tag) =>
     (posts || []).filter((p) => (p.data.tags || []).includes(tag))
   );

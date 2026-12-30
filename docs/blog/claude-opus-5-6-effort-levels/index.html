@@ -66,7 +66,7 @@
   "description": "Claude Opus 5.6 has five effort levels and defaults to medium. What each changes, Anthropic's medium effort results and example settings. Checked 22 Dec 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-opus-5-6-effort-levels/hero.png"],
   "datePublished": "2026-12-22T00:00:00.000Z",
-  "dateModified": "2026-12-22T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,8 +97,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What are the effort levels for Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Low, medium, high, xhigh and max, per Anthropic's migration guide read on 22 Dec 2026. You set them with output_config.effort." } },
-    { "@type": "Question", "name": "What is the default effort on Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Medium. Anthropic's model page lists the default effort as medium, the same as Sonnet 5.6. Fable 5.2 defaults to high." } },
+    { "@type": "Question", "name": "What are the effort levels for Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Low, medium, high, xhigh and max, per Anthropic's migration guide read on 22 Dec 2026. On the API you set them with output_config.effort, in Claude Code with /effort." } },
+    { "@type": "Question", "name": "What is the default effort on Claude Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "Medium, on the API and in Claude Code, the same as Sonnet 5.6. Fable 5.2 defaults to high on the API, but to medium in the Claude app and Claude Code. Anthropic's pages, read 28 Dec 2026." } },
     { "@type": "Question", "name": "Can I turn thinking off on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "No. Thinking is adaptive and always on. Anthropic's launch post of 21 Dec 2026 says requests that turn it off will return an error. Use a lower effort level to get less thinking." } },
     { "@type": "Question", "name": "Is medium effort good enough on Opus 5.6?", "acceptedAnswer": { "@type": "Answer", "text": "On Anthropic's figures, medium effort Opus 5.6 scored 56% on FrontierCode 2.0 against 31% for Opus 5.5 at medium, at a lower cost per rollout. Test it on your own tasks before you decide." } },
     { "@type": "Question", "name": "Do thinking tokens cost money?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anthropic's migration guide says thinking tokens count toward max_tokens and are billed as output tokens, even when their text is not returned. Opus 5.6 output costs $20 per million tokens as of 22 Dec 2026." } }
@@ -151,13 +151,16 @@
     <a class="brand-tag" href="/blog/">Blog</a>
     <nav class="nav-links" aria-label="Blog">
       <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
       <a href="/blog/topics/">Topics</a>
       <a href="/blog/about/">About</a>
       <a href="https://munderdiffl.in/">Product</a>
     </nav>
     <span class="nav-sp"></span>
     <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
-    <a class="nav-icon" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
     <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -184,6 +187,8 @@
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-12-22">22 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -237,7 +242,7 @@
           </figure>
         </div>
 
-        <p>Claude Opus 5.6 has five effort levels: low, medium, high, xhigh and max. Medium is the default. Thinking is always on, so effort is the one dial for how much the model thinks. Anthropic’s advice is to start at medium and test other levels on your own tasks. Checked 22 Dec 2026.</p>
+        <p>Claude Opus 5.6 has five effort levels: low, medium, high, xhigh and max. Medium is the default, on the API and in Claude Code. Thinking is always on, so effort is the one dial for how much the model thinks. Anthropic’s advice is to start at medium and test other levels on your own tasks. Checked 28 Dec 2026.</p>
 <p>This page is on the blog of <a href="https://harnessmd.com/download?src=claude-opus-5-6-effort-levels&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 <p>The facts below come from Anthropic’s <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview">model page</a>, <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">migration guide</a> and <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">launch post</a> of 21 Dec 2026. For the model itself, see our <a href="/blog/claude-opus-5-6/">Claude Opus 5.6 overview</a>.</p>
 <div class="table-scroll">
@@ -256,9 +261,14 @@
 <td>Migration guide</td>
 </tr>
 <tr>
-<td>Default effort</td>
+<td>Default effort on the API</td>
 <td>medium (Sonnet 5.6 also medium, Fable 5.2 high)</td>
 <td>Model page</td>
+</tr>
+<tr>
+<td>Default effort in Claude Code</td>
+<td>medium, for all three</td>
+<td><a href="https://code.claude.com/docs/en/model-config">Claude Code docs</a>, read 28 Dec 2026</td>
 </tr>
 <tr>
 <td>Thinking</td>
@@ -266,7 +276,7 @@
 <td>Model page</td>
 </tr>
 <tr>
-<td>Setting</td>
+<td>Setting on the API</td>
 <td><code>output_config.effort</code></td>
 <td>Migration guide</td>
 </tr>
@@ -362,7 +372,7 @@
 <td>revisit it; thinking counts toward it</td>
 </tr>
 <tr>
-<td>Code moving from Sonnet 5.5 that relied on its default</td>
+<td>API code moving from Sonnet 5.5 that relied on its default</td>
 <td>high</td>
 <td>revisit it; thinking counts toward it</td>
 </tr>
@@ -386,7 +396,7 @@
   <span class="token property">"output_config"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"effort"</span><span class="token operator">:</span> <span class="token string">"low"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
   <span class="token property">"messages"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token property">"role"</span><span class="token operator">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token property">"content"</span><span class="token operator">:</span> <span class="token string">"..."</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
 <span class="token punctuation">}</span></code></pre>
-<p>The high row comes from the guide’s note for Sonnet 5.5 code: the default “drops from <code>high</code> to <code>medium</code>”, so set <code>output_config.effort</code> to <code>high</code> to keep your current level. Moving code over? Our <a href="/blog/claude-opus-5-6-migration-guide/">Opus 5.6 migration guide</a> lists the other changes, and our guide to <a href="/blog/prompting-claude-opus-5-6/">prompting Claude Opus 5.6</a> pairs each common symptom with Anthropic’s prompt fix.</p>
+<p>The high row comes from the guide’s note for Sonnet 5.5 code: on the API, the default “drops from <code>high</code> to <code>medium</code>”, so set <code>output_config.effort</code> to <code>high</code> to keep your current level. Moving code over? Our <a href="/blog/claude-opus-5-6-migration-guide/">Opus 5.6 migration guide</a> lists the other changes, and our guide to <a href="/blog/prompting-claude-opus-5-6/">prompting Claude Opus 5.6</a> pairs each common symptom with Anthropic’s prompt fix.</p>
 <figure class="mg" data-scene="budget"><img src="/blog/assets/media/claude-opus-5-6-effort-levels/budget.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long bar reads max_tokens. As a slider steps from low to max, a lilac segment that reads thinking grows inside the bar and a green segment that reads answer sits after it. At xhigh and max, the bar stretches and a tag reads 128,000 for agentic coding. A line under the bar reads thinking is billed as output. Tapping the scene plays it again."><figcaption>Thinking counts toward max_tokens and is billed as output. Anthropic migration guide, read 22 Dec 2026.</figcaption></figure>
 
         </section>
@@ -399,8 +409,8 @@
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>What are the effort levels for Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Low, medium, high, xhigh and max, per Anthropic&#39;s migration guide read on 22 Dec 2026. You set them with output_config.effort.</p></details>
-          <details><summary>What is the default effort on Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Medium. Anthropic&#39;s model page lists the default effort as medium, the same as Sonnet 5.6. Fable 5.2 defaults to high.</p></details>
+          <details open><summary>What are the effort levels for Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Low, medium, high, xhigh and max, per Anthropic&#39;s migration guide read on 22 Dec 2026. On the API you set them with output_config.effort, in Claude Code with /effort.</p></details>
+          <details><summary>What is the default effort on Claude Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Medium, on the API and in Claude Code, the same as Sonnet 5.6. Fable 5.2 defaults to high on the API, but to medium in the Claude app and Claude Code. Anthropic&#39;s pages, read 28 Dec 2026.</p></details>
           <details><summary>Can I turn thinking off on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Thinking is adaptive and always on. Anthropic&#39;s launch post of 21 Dec 2026 says requests that turn it off will return an error. Use a lower effort level to get less thinking.</p></details>
           <details><summary>Is medium effort good enough on Opus 5.6?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On Anthropic&#39;s figures, medium effort Opus 5.6 scored 56% on FrontierCode 2.0 against 31% for Opus 5.5 at medium, at a lower cost per rollout. Test it on your own tasks before you decide.</p></details>
           <details><summary>Do thinking tokens cost money?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Anthropic&#39;s migration guide says thinking tokens count toward max_tokens and are billed as output tokens, even when their text is not returned. Opus 5.6 output costs $20 per million tokens as of 22 Dec 2026.</p></details>
@@ -413,7 +423,7 @@
 <li>Anthropic, <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Claude Opus 5.6 migration guide</a>, read 22 Dec 2026</li>
 <li>Anthropic, <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a>, 21 Dec 2026</li>
 <li>Anthropic, <a href="https://platform.claude.com/docs/en/models/overview">Models overview</a>, read 22 Dec 2026</li>
-<li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a>, read 22 Dec 2026</li>
+<li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a>, read 22 Dec 2026. For defaults by place, <a href="https://code.claude.com/docs/en/model-config">Claude Code docs</a> and <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable 5.2 announcement</a>, read 28 Dec 2026</li>
 </ul>
 <link rel="stylesheet" href="/blog/assets/media/claude-opus-5-6-effort-levels/motion.css"><script defer src="/blog/assets/media/claude-opus-5-6-effort-levels/motion.js"></script>
 
@@ -427,27 +437,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-payments/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-singularity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/agentic-payments/">Agentic Payments: What an AI Agent Can Buy, and What You Approve</a></h3>
-    <p>Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-singularity/">Is the AI Singularity Already Here? The Evidence, Chart by Chart</a></h3>
+    <p>What the AI singularity means, how AI helps build AI, and what the numbers on proteins, math, software holes and prices prove. Charts you can play with.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-opus-5-6-free/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cancel-claude-subscription/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/is-claude-opus-5-6-free/">Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</a></h3>
-    <p>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/cancel-claude-subscription/">How to Cancel a Claude Subscription, and Who Gets a Refund</a></h3>
+    <p>Cancel Claude Pro, Max or Ultra on the web, iPhone or Android. Who can get a refund, what happens to your chats and credits, and what to save first.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-jev/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/was-gemini-hacked/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-jev/">What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</a></h3>
-    <p>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/was-gemini-hacked/">Was Gemini Hacked? What Google Says Was Copied, and What to Do</a></h3>
+    <p>Google says an attacker copied code from two Gemini models in December 2026. What it says about your data, what it hasn&#39;t said, and a note for your team.</p>
   </div>
 </div>
 
@@ -499,6 +509,7 @@
 <script defer src="/blog/assets/track.js"></script>
 
 <script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
 <!-- the pop up: end of body, outside the article; minimise only -->
 <aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
   <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
