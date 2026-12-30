@@ -72,7 +72,7 @@ That last sentence is the pro move: telling the orchestrator what to do with *ad
 
 ## Let it staff
 
-Don't specify which agent does what unless you have a real reason. Michael assigns work across the roster, and each hire can run a different engine — Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, or GitHub Copilot CLI — so routing is part of the value. If you *do* care ("use the cheap local-model worker for the boilerplate"), say it as a constraint, not by micromanaging assignments.
+Don't specify which agent does what unless you have a real reason. Michael [assigns work across the roster](/blog/ai-agent-team-for-your-department/), and each hire can run a different engine — Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, or GitHub Copilot CLI — so routing is part of the value. If you *do* care ("use the cheap local-model worker for the boilerplate"), say it as a constraint, not by micromanaging assignments.
 
 {% img "note-2" %}
 

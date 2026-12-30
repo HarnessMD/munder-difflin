@@ -1,81 +1,129 @@
 ---
-title: "Run a Mixed-Engine Office: the Right CLI for Every Desk"
-description: "A practical guide to mixing agent engines on one Munder Difflin floor: Claude Code as orchestrator, Codex for coding bursts, Copilot for dispatched tasks, and OpenCode/Crush/pi.dev for BYOK keys and local models."
+title: "How Do You Run Several AI Engines in One Office?"
+seoTitle: "Several AI Engines in One Office: Set It Up"
+description: "Run several AI engines in one Munder Difflin office: pick an engine and model for each agent, change it later, and see where keys and limits sit."
 date: 2026-07-03
+updated: 2026-12-30
 category: guides
 categoryLabel: Guides
 type: Technical
-primaryKeyword: "mixed-engine ai agent office"
-secondaryKeywords: ["mix ai coding agents", "claude code orchestrator", "byok agent engines", "local llm coding agents", "per-agent engine picker", "multi-engine agent harness"]
-tags: ["Guides", "Multi-Agent", "Engines", "Local-First", "Cost"]
-author:
-  name: Chaitanya Giri
-  initials: CG
+primaryKeyword: "ai engines"
+secondaryKeywords: ["mixed engine ai agent office", "claude code and codex in one app", "multiple ai engines", "second ai engine as a checker"]
+tags: ["Guides", "Multi-Agent", "Engines"]
 faq:
-  - q: "Which agent engines can Munder Difflin run on one floor?"
-    a: "Seven CLI engines plus a local provider: Claude Code, Antigravity (Gemini), OpenAI Codex, OpenCode, Crush, pi.dev, and GitHub Copilot CLI, which joined in v0.3.3 as the first community-contributed engine. You pick the engine per hire from a visual picker in Add Agent, and they all participate in the same hive on the same office floor."
-  - q: "Can any engine be the GOD orchestrator?"
-    a: "Michael's engine is swappable from onboarding or a change-engine flow, and OpenCode, Crush, and pi.dev are god-eligible alongside Claude Code, Antigravity, and Codex. Claude Code is the strongest default because it has the native hook bridge and the deepest hive integration. Copilot CLI is a worker-only engine: its print mode exits per turn, so it can't run the floor."
-  - q: "Where do API keys and local model endpoints go?"
-    a: "Settings -> AI Engines. Per-provider keys (Anthropic, OpenAI, Google, OpenRouter, Groq) are stored write-only in the encrypted secret broker — they're never read back into the renderer and are materialized main-only at spawn. The same panel holds per-engine local base-URLs for Ollama, LM Studio, or vLLM, plus default-model fields that OpenCode, Crush, and pi.dev pick up when they spawn."
-  - q: "How do I run some desks on local or open-source models?"
-    a: "Hire a worker on a local-capable engine — OpenCode, Crush, or pi.dev — and the Add Agent modal surfaces curated OSS-model quick-picks: a Local bucket of Mac-runnable Ollama tags (gpt-oss, Qwen3, DeepSeek-R1, Mistral Small, Llama 3.3 70B) and a BYOK bucket via Groq or OpenRouter. Clicking one fills the engine-correct model slug and rebuilds the spawn command for you."
-  - q: "Why is GitHub Copilot CLI limited to dispatched tasks?"
-    a: "Copilot CLI runs in its documented non-interactive print mode (copilot -p), which exits after each turn and exposes no hook bridge. That means Copilot workers can't drain hive inbox mail — routed messages bounce to the GOD orchestrator instead of silently dropping. They're excellent for self-contained dispatched work, and they authenticate with your existing GitHub Copilot login, no new keys."
-  - q: "What happens if a chosen engine's CLI isn't installed?"
-    a: "The harness self-heals: it runs that engine's installer in the terminal, then automatically restarts and continues into the freshly installed binary in place. There's no dead-end and no manual step, and the flow is idempotent so the installer never fires twice."
+  - q: "Can I use Claude Code and Codex in the same office?"
+    a: "Yes. Add one agent on each. For Claude Code, use your paid Claude plan. If you live in the EEA, Switzerland or the UK, use Claude Team or Enterprise for work. Codex takes a ChatGPT plan or OpenAI API key. Each maker's terms and limits apply."
+  - q: "Do I need an API key for every engine?"
+    a: "No. Claude Code and Codex use their own sign in. Keys for OpenCode, Crush, Pi and Qwen go into the app under Integrations, Keys and secrets."
+  - q: "Does Munder Difflin sell access to AI models?"
+    a: "No. Our plans cover the app. Run a local model or use your provider account or API key. Pay any model charges directly to the provider."
+  - q: "Can I change an agent's engine later?"
+    a: "Yes. Open the agent, press Show details, pick another Provider or Model and press Restart now. A new provider starts a fresh conversation, so have the agent write down where it stands first."
+  - q: "Which engine should run the orchestrator?"
+    a: "Your choice: we don't rank them. You pick one during setup and can change it on the orchestrator's screen, under Configuration. Copilot and Kimi Code can't take that seat."
 ---
 
-<div class="callout tldr"><span class="ic">TL;DR</span><p>You don't have to pick one agent CLI. Munder Difflin runs <strong>seven engines on one floor</strong> — Claude Code, Antigravity, Codex, OpenCode, Crush, pi.dev, and GitHub Copilot CLI — chosen <strong>per hire</strong> from a visual picker. The winning layout: <strong>Claude Code as the GOD orchestrator</strong> and hive-aware senior workers, <strong>Codex for coding bursts</strong>, <strong>Copilot for dispatched, self-contained tasks</strong>, and <strong>OpenCode / Crush / pi.dev on BYOK keys or local models</strong> for the routine majority. Keys and local endpoints live in <strong>Settings → AI Engines</strong>; OSS-model quick-picks fill the right slug for you.</p></div>
+To run several AI engines in one office, add an agent in Munder Difflin, pick its **Provider** and **Model**, then add the next agent on another engine. Use a local model or your own provider plan or API key. Each provider's limits and terms still apply. Checked 30 Dec 2026.
 
-Most multi-agent setups are a clone army: five copies of the same CLI on the same model, paying the same rate for wildly different jobs. That's like staffing an office entirely with regional managers. A real office has a manager, a couple of closers, and a lot of people doing solid routine work at a sensible salary.
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=run-a-mixed-engine-office&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
-Munder Difflin is built for that second shape. Every hire — and Michael, the [GOD orchestrator](/blog/how-the-god-orchestrator-works/) himself — runs on a pluggable engine, picked from a visual provider picker at hire time. Here's how to lay out the floor.
+## Which AI engines can you run?
 
-## The engine roster, honestly
+Twelve, and six of them start on our Free plan. An engine is the program an agent runs on, such as Claude Code or Codex.
 
-Seven engines can sit on one floor today, and they're not interchangeable — that's the point:
+| Our plan | Engines that start |
+|---|---|
+| Free | Claude Code, Codex, Antigravity, Grok, Qwen, Crush |
+| Pro, Max or a Teams seat | Those six, plus Pi, OpenCode, Gemini CLI, Copilot, Kimi Code and Cursor's `cursor-agent` |
 
-- **Claude Code** — the deepest hive citizen. Native hooks drive lifecycle events, inbox draining, HITL gates, and mid-run steering. The natural orchestrator.
-- **Antigravity (Gemini)** — full hive participation via the native `agy-hook` bridge.
-- **OpenAI Codex** — receives the hive protocol as its initial prompt and participates through inbox/outbox routing. A strong pure-coding worker. New to it? Start with [how to install Codex CLI](/blog/how-to-install-codex-cli/).
-- **OpenCode, Crush, pi.dev** — the BYOK trio (shipped in v0.3.1), wired in via native-plugin, proxy, and hooks bridges respectively. Each works as a worker *and* as Michael, and each can point at your own keys or a local model.
-- **GitHub Copilot CLI** — new in [v0.3.3](/blog/launching-munder-difflin-v0-3-3/), the first community-contributed engine (PR #101). Runs in documented print mode (`copilot -p`) with a model picker and `--resume`, authenticated by your existing Copilot login.
+The app gives the reason: on Free, those other engines can't start yet "because the app cannot count its tokens".
 
-One honest caveat up front: Copilot's print mode exits per turn and has no hook bridge, so its workers can't drain hive inbox mail — routed mail bounces to the orchestrator instead of disappearing. That's by design, and it tells you exactly where Copilot desks belong.
+## Whose limits apply?
 
-{% img "note-1" %}
+Each provider's limits and terms apply. The app starts the maker's own program. On Free, your agents also share the app's monthly token allowance.
 
-## The layout that works
+* **Claude Code:** On Claude Pro, Max and Ultra, use in Claude and Claude Code [counts against the same limits](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan). Anthropic bills API key use separately. Anthropic says its advertised limits for Pro, Max and Ultra ["assume ordinary, individual usage"](https://code.claude.com/docs/en/legal-and-compliance). If you live in the [EEA, Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf) or the [UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf), use Team or Enterprise for work: the consumer terms there rule out business use.
+* **Codex:** your ChatGPT plan includes a usage allowance. A session with an API key is [billed separately](https://learn.chatgpt.com/docs/pricing), at API prices.
+* **Gemini CLI:** Google keeps it for Gemini Code Assist licenses and older paid API keys. Free and Google AI Pro or Ultra accounts [have moved to Antigravity](https://github.com/google-gemini/gemini-cli).
 
-**Michael's office: Claude Code.** The orchestrator reads every request, adjudicates traffic, scribes the blackboard, and escalates only critical items to you. That's sustained, stateful, judgment-heavy work — give it the engine with native hooks and the tightest harness integration. (Michael's engine is swappable from onboarding or the change-engine flow if you want to experiment; OpenCode, Crush, and pi.dev are all god-eligible, backstopped by a provider-agnostic idle fallback.)
+Agents on one account can share an allowance. Check the provider's billing settings. Paid credits may let work continue when that allowance runs out.
 
-**Senior desks: Claude Code or Antigravity, hive-aware.** Work that involves conversation — replying to routed messages, coordinating with other agents, long multi-step missions — needs engines that drain a mailbox. These are your closers.
+<figure class="mg" data-scene="feedbag"><img src="/blog/assets/media/run-a-mixed-engine-office/feedbag.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A goose, a goat and a big dog type at three office desks, each with its own bag of oats labelled Claude plan, ChatGPT plan or API key. The goat's bag runs empty, so it naps under a turning clock until a hand from outside fills that same bag again. Tapping the scene plays it again."><figcaption>Here the agents use a Claude plan, a ChatGPT plan and an API key.</figcaption></figure>
 
-**Coding bursts: Codex.** Scoped, well-defined implementation work — "build this component, tests included" — plays to Codex's strengths. It gets the protocol injected as its initial prompt and reports back through outbox routing.
+## How do you add an agent on the engine you want?
 
-**Dispatched tasks: Copilot CLI.** Self-contained jobs that arrive, execute, and finish — perfect for print mode. Hire a Copilot worker, pick its model (Claude Sonnet 4.5 by default, GPT-5.4, or auto), and dispatch. No new keys; your existing GitHub Copilot seat covers it.
+You pick the engine in the form where you name the agent.
 
-**The routine majority: OpenCode, Crush, or pi.dev on cheap or local models.** Formatting passes, doc updates, changelog grooming, triage — most fleet work doesn't need frontier reasoning, and this is where the money is. This is [capability routing](/blog/do-more-with-less-model-routing/) made physical: the desk itself is the routing decision.
+1. Open **Agents** and press **Add an agent**.
+2. Fill in **Name**, **Role: what this agent owns** and **Goal: what done looks like, in one line**. Pick a **Folder**.
+3. Under **Provider**, choose the engine. Under **Model**, pick a model or keep the selection shown.
+4. Read **Command**. The app writes this line from your picks, and it's the line that starts the agent.
+5. Press **Add agent**, then open the agent.
+6. For a missing engine, press **Install** if offered and watch in **Terminal**. Otherwise follow the manual steps and press **Check again** if shown. You must put `Node.js` on first if the install needs it.
+7. Follow the sign in prompt. Press **Open link** if offered. After signing in, press **Setup complete, start agent** if shown. For keys, see the troubleshooting table.
 
-## Wiring it: Settings → AI Engines
+<figure class="mg" data-scene="photobooth"><img src="/blog/assets/media/run-a-mixed-engine-office/photobooth.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person turns two dials on a mint photo booth, labelled Provider and Model. A flash, and a sheet of paper labelled Command slides out. The person reads it to the end, then opens the curtain, and a small agent walks to an empty desk and waits. Tapping the scene plays it again."><figcaption>You pick Provider and Model. The app writes the Command, and you read it.</figcaption></figure>
 
-All the credentials for the BYOK trio live in one panel. **Settings → AI Engines** collects per-provider API keys — Anthropic, OpenAI, Google, OpenRouter, Groq — stored **write-only** in the encrypted secret broker. They're never read back into the renderer; the main process materializes them into the environment only at spawn. The same panel takes per-engine **local base-URLs** (Ollama, LM Studio, vLLM) and default-model fields, which OpenCode, Crush, and pi.dev pick up automatically.
+It worked when the agent answers a small question. **Show details** on its screen lists the provider and model under **Engine**.
 
-Then hire. In Add Agent, choosing a local-capable engine surfaces **OSS-model quick-picks**: a *Local* bucket of Mac-runnable Ollama tags (gpt-oss 20B/120B, Qwen3, DeepSeek-R1, Mistral Small, Llama 3.3 70B) and a *third-party OSS provider* bucket via Groq or OpenRouter. Click one and it fills the engine-correct slug — `local/<tag>` for OpenCode, `ollama/<tag>` for Crush and pi — and rebuilds the spawn command. If the engine's CLI binary is missing, the harness runs its installer in the terminal and auto restart-and-continues into the fresh binary. No dead-ends.
+## Where do the keys live?
 
-The full local-model walkthrough is in [run Munder Difflin on open models](/blog/run-munder-difflin-on-open-models/).
+In the app, not in the chat. Claude Code and Codex use their own sign in. Keys for OpenCode, Crush, Pi and Qwen go into **Integrations**, under **Keys and secrets**. A model on your own computer needs an address too: for OpenCode, Crush and Qwen that's in **Settings**, under **Agents & Models**. Pi reads ~/.pi/agent/models.json. See the [open models guide](/blog/run-munder-difflin-on-open-models/) for examples.
 
-{% img "note-2" %}
+## How do you change an engine later?
 
-## Keeping the mixed floor affordable and sane
+Open the agent, press **Show details**, pick another **Provider** or **Model**, and press **Restart now**. With the same provider, the app tries to pick the conversation up again. A new provider starts a fresh one, so ask the agent for a short handover note first. For the orchestrator, use **Configuration** on its own screen.
 
-A mixed floor is a cost instrument, but only if you can see and cap what each desk spends. Munder Difflin gives every agent a **token budget** with live fleet monitoring, real token and cost telemetry per agent per session, and a **circuit breaker** that steers, constrains, then stops any agent that loops or blows its budget. The expensive Claude Code desks carry tight scopes; the local desks can grind all night for electricity. The routing logic — which work deserves which price — is the whole subject of [the multi-agent cost playbook](/blog/the-multi-agent-cost-playbook/).
+## When is a second engine worth it?
 
-Isolation keeps them from colliding: each hire gets its own pseudo-terminal and, with the git-isolation toggle, its own worktree — seven engines, zero branch fights.
+When it has a clear job of its own, such as checking the first one's work. Here's a layout to start with. It's an example, not a ranking.
 
-## Start with three desks
+| Seat | Engine, for example | Job |
+|---|---|---|
+| Orchestrator | The one you chose at setup | Splits the work and hands it out |
+| Builder or writer | Claude Code | Makes the first version |
+| Checker | Codex | Lists problems, changes nothing |
 
-Don't design the org chart up front. Hire Claude Code as Michael, add one Codex or Copilot desk for a real coding task, and one OpenCode desk on a Groq or Ollama model for something routine. Watch what each engine is actually good at on *your* work, then grow the floor around the evidence.
+Our view: a checker from another maker may notice something the builder missed. It can also miss the same mistake, so the last look and your yes stay with you.
 
-Munder Difflin is free, MIT-licensed, and local-first. OpenCode, pi.dev and Copilot need our Pro, Max or Teams plan. [Grab the latest release](https://github.com/chaitanyagiri/munder-difflin/releases/latest) and try a mixed floor — and if it earns a spot in your toolkit, a [GitHub star](https://github.com/chaitanyagiri/munder-difflin) helps more people find it.
+<figure class="mg" data-scene="hanger"><img src="/blog/assets/media/run-a-mixed-engine-office/hanger.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A small agent labelled builder admires its new jacket in a mirror. A second agent, labelled checker, walks behind it and sees the coat hanger still inside. It shows a drawing to a person at a desk labelled your yes, who gives a thumbs up, and the hanger comes out. Tapping the scene plays it again."><figcaption>The builder looks from the front, the checker from behind. Then it needs your yes.</figcaption></figure>
+
+Add one engine at a time. Check its account or local server and any charges.
+
+## What can you ask a mixed office?
+
+Send these to the orchestrator from **Home**:
+
+```text
+List every agent with its engine, its model and its open tasks. Change nothing.
+```
+
+```text
+Have the writer turn my notes into a one page draft. Then have the checker compare every figure with the notes and list what doesn't match. Show me both here. Send nothing outside this office.
+```
+
+## What if an engine doesn't start?
+
+Start with the message on the agent's screen.
+
+| What you see | Why | What to do |
+|---|---|---|
+| "On the free plan this engine cannot start yet" | It's one of the six that need Pro, Max or a Teams seat | Pick one of the Free six, or change your plan with us |
+| "is not installed on this computer" | Missing program | Use **Install** if offered. After manual setup, use **Check again** if shown |
+| "This engine needs an API key" | The engine requests a key | For OpenCode, Crush, Pi or Qwen, select the matching provider in the app, paste the key, press **Save key** and restart the agent. Otherwise follow the engine's instructions |
+| "This line starts" one engine, "but the provider is" another | You edited **Command** | Pick the matching provider, or change the line |
+| The engine reports a usage limit | A model or account limit may apply | Check the provider's reset times and extra charges |
+
+## What stays private?
+
+Your agents' memory and tasks are files on your computer. But each engine sends what it works on to its own provider, or to the model server you chose. Two engines can mean two companies that receive the same document. Use approved providers for sensitive files. A working folder alone cannot limit access. See [folder permissions for temporary agents](/blog/ai-agent-folder-permissions/).
+
+Next: [make agents ask first](/blog/human-in-the-loop-approving-ai-agents/), or browse [all guides](/blog/topics/guides/). [Munder Difflin](https://harnessmd.com/download?src=run-a-mixed-engine-office&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.
+
+## Sources
+
+* Anthropic: [Claude Code on a paid plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+* OpenAI: [Codex plans](https://learn.chatgpt.com/docs/pricing). Google: [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+* Our [desktop app](https://harnessmd.com/download) and the [source for Classic](https://github.com/HarnessMD/munder-difflin), read 30 Dec 2026
+
+<link rel="stylesheet" href="/blog/assets/media/run-a-mixed-engine-office/motion.css"><script defer src="/blog/assets/media/run-a-mixed-engine-office/motion.js"></script>

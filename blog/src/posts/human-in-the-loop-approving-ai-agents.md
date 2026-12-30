@@ -1,138 +1,132 @@
 ---
-title: "Approving AI Agents: Human-in-the-Loop Without a Queue"
-description: "How to approve what AI agents do without a parallel approval queue: native permission prompts, routing 'to: human' to the orchestrator, remote approval."
+title: "AI Agent Approval: How Do You Make Agents Ask Before They Act?"
+seoTitle: "AI Agent Approval: Make Agents Ask Before They Act"
+description: "Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses."
 date: 2026-06-04
+updated: 2026-12-30
 category: guides
 categoryLabel: Guides
 type: Technical
-primaryKeyword: "approving ai agents"
-secondaryKeywords: ["human in the loop ai agents", "ai agent approvals", "approve ai agent actions", "human in the loop approval"]
-tags: ["Human-in-the-Loop", "Hive", "Orchestration", "Internals"]
-author:
-  name: Chaitanya Giri
-  initials: CG
+primaryKeyword: "ai agent approval"
+secondaryKeywords: ["approving ai agents", "approve ai agent actions", "make ai agents ask before acting", "ai agent circuit breaker"]
+tags: ["Guides", "Human-in-the-Loop", "Security"]
 faq:
-  - q: "How do you put a human in the loop on AI agent actions?"
-    a: "Approve where the work already happens. Modern coding agents (Claude Code among them) already pause and ask permission before risky actions, right in their own session. The reliable pattern is to lean on that native prompt rather than building a separate approval queue — and to route any explicit 'I need a human' decision to a single person or their proxy, so there's one place an answer comes from."
-  - q: "Why not build a dedicated approval queue for agents?"
-    a: "Because it duplicates state. A custom queue becomes a second source of truth that can drift from the agent's actual state and adds its own failure modes — Munder Difflin's old in-app queue could even re-queue an item when you approved it. Removing the queue in favor of native permission prompts deleted the bug along with the abstraction."
-  - q: "Can you approve an AI agent's action remotely?"
-    a: "Yes. Because approval rides on the native permission prompt in the agent's session, it can be approved wherever you can reach that session — including from your phone via /remote-control. A blocking action waits for your yes; you don't have to be at your desk to give it."
+  - q: "Do agents in Munder Difflin ask by default?"
+    a: "Usually no. A new office starts on autonomous. Some tools still prompt. To change the default, open Settings, then Autonomy & Budgets, switch Autonomy to ask-first and press Save. Agents you added before keep their old start command until you change it and restart them."
+  - q: "Does ask-first make an AI agent safe?"
+    a: "No. It lowers a risk. Each engine decides what it asks about, an agent can miss an instruction, and a yes can be a mistake. Keep backups, and keep logins and keys an agent shouldn't use out of its reach."
+  - q: "How do you approve AI agents without clicking yes all day?"
+    a: "Ask before spending, deleting, sending, publishing or changing access. Let agents read ordinary notes. For drafts and edits, approve the plan and then the changes. If you've stopped reading the prompts, you get too many."
+  - q: "Can I approve from my phone?"
+    a: "Not a hand off: that yes is given in our app on your computer, and there's no phone app of ours. Claude Code's own permission prompts are separate. Anthropic's Remote Control can bring those to your phone on a paid Claude plan. Team and Enterprise need an Owner to enable it first."
+  - q: "What is the difference between Ask me and ask-first?"
+    a: "On ask-first, the engine decides which tool calls need a prompt. It can also allow or block a call outright. Ask me is a list in the Inbox with questions that agents chose to put to you."
 ---
 
-<div class="callout tldr"><span class="ic">TL;DR</span><p>The right way to put a human in the loop on
-agent actions isn't a <strong>custom approval queue</strong> bolted onto your system — it's to
-<strong>approve where the work already happens</strong>. Munder Difflin <em>removed</em> its in-app
-approval queue in v0.1.7 in favor of <strong>native Claude Code permission prompts</strong>: the agent
-pauses in its own terminal, you approve (even from your phone via <code>/remote-control</code>), and any
-explicit "I need a human" message routes to the <strong>orchestrator — the human's proxy on the
-floor</strong>. No second source of truth, no queue to drift, one less bug.</p></div>
+For AI agent approval in Munder Difflin, set **Autonomy** to **ask-first**. Check older agents' commands, remove any flag that skips prompts and restart those agents. Write what needs your yes into each role. For work from other AI apps, turn on **Ask me before each hand off**. These steps lower risk. None makes an agent safe. Checked 30 Dec 2026.
 
-Once you let AI agents <em>act</em> — run commands, edit files, touch infrastructure — you need a way to
-keep a human in the loop on the decisions that matter. The obvious design is a queue: agents drop
-"please approve" items into a panel, a human clicks yes or no. It's also, in our experience, the wrong
-abstraction. This post is about a better one, grounded in how a real
-[multi-agent harness](/#what) does it.
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=human-in-the-loop-approving-ai-agents&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
-## The approval problem
+## Where do you say yes to an agent?
 
-An autonomous agent is valuable precisely because it doesn't stop to ask you about every line. But some
-actions deserve a human: deleting data, spending real money, changing scope, force-pushing, anything
-irreversible. So you want a narrow gate — most actions flow, a few pause for a person — without turning
-the human into a bottleneck who rubber-stamps a hundred prompts a day.
+In three places. A new office starts with agents on **autonomous**, which means agents can act without asking.
 
-The question is *where* that gate lives. And the tempting answer — a bespoke approval queue — quietly
-creates more problems than it solves.
+| Where you say yes | What waits for you | What it doesn't cover |
+|---|---|---|
+| The agent's own screen, on **ask-first** | A tool call its engine wants to ask about | What that engine allows by itself |
+| **Inbox**, **Ask me** | A question an agent puts to you | Whatever the agent doesn't ask about |
+| **Inbox**, with **Ask me before each hand off** on | Hand offs, messages and temps from connected AI tools | Searches, answers to task questions and later actions |
 
-## The trap: a parallel approval queue
+For the idea behind this, read [human in the loop AI agents](/blog/human-in-the-loop-ai-agents/).
 
-A custom approval queue is a second copy of state. The agent has a real, live situation in its session;
-the queue has a *representation* of that situation in a panel. Now you own the hard part of distributed
-systems: keeping two sources of truth in sync. They drift. The queue shows an item the agent already
-moved past; an approval lands but the agent's context has changed; the panel and the session disagree
-about what "yes" even means.
+## How do you set agents to ask first?
 
-It also adds its own failure modes. Munder Difflin shipped exactly this at first — a floating approvals
-panel — and learned the lesson the hard way: approving an item could **re-queue it**, because resolving
-an approval re-routed the message back into the queue. The
-[v0.1.7 release](https://github.com/chaitanyagiri/munder-difflin/blob/main/CHANGELOG.md) notes it plainly:
-"Moving to native HITL removes the panel and the bug." Deleting the abstraction deleted the class of bug
-with it.
+Change one setting, then update the agents you already have.
 
-{% img "note-1" %}
+1. Open **Settings**, then **Autonomy & Budgets**.
+2. Under **Autonomy**, switch **autonomous** to **ask-first** and press **Save**. It counts for agents you add to this office from now on. A Cloud Office keeps its own setting.
+3. Open an agent you added earlier and press **Show details**. Its **Command** can still hold a flag that tells the engine not to ask, such as `--permission-mode bypassPermissions` for Claude Code or `-a never` for Codex.
+4. If you customized the line, remove only the flag. Otherwise, press **Use the resolved command** if shown.
+5. Press **Restart now**. Repeat for each agent.
 
-## The native approach: approve where the work happens
+<figure class="mg" data-scene="handbell"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/handbell.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person turns a wall switch from autonomous to ask-first. A new agent takes a small brass bell and rings before it opens a drawer. An agent from before opens drawers without ringing, until the person gives it a bell and presses Restart now. Tapping the scene plays it again."><figcaption>From autonomous to ask-first: remove the old flag, then press Restart now.</figcaption></figure>
 
-Here's the shift. Coding agents *already have* a human-in-the-loop mechanism — the **permission prompt**.
-Claude Code pauses before a sensitive tool call and asks, right there in the agent's own terminal. That
-prompt is the real gate: it blocks the actual action, in the actual session, with the actual context.
-There's nothing to keep in sync because there's only one place the decision lives.
+On ask-first, our app doesn't add that flag. The prompt appears on that agent's screen, so read what it wants to run before you answer. The engine's own rules decide what it asks about:
 
-So the better design is to *lean on the native prompt* instead of reinventing it. As the harness's hive
-module puts it in its own header comment:
+* **Claude Code** can start in its own auto mode, where [a second model reviews actions instead of you](https://code.claude.com/docs/en/permission-modes). To answer most prompts for edits and commands yourself, add `--permission-mode default` in **Command** and press **Restart now**.
+* **Codex** can edit files and run commands [without asking](https://learn.chatgpt.com/docs/agent-approvals-security). Our app can allow writes in extra folders. It can also enable network access in Git worktrees and Cloud Offices.
+* **OpenCode**, on our Pro, Max and Teams plans, starts with a rule that [allows nearly everything](https://opencode.ai/docs/permissions/). Write your own rules there first.
 
-> Human-in-the-loop is native to each agent's Claude Code session: permission prompts surface in the
-> agent's own terminal … The hive keeps no separate approval queue.
+## What should an agent ask you about?
 
-That's the whole philosophy in two sentences. The agent stops itself at the dangerous step; a human
-answers in the place the agent stopped. No panel, no mirror of state, no re-queue bug.
+Above all, about steps you can't undo. Our view, by kind of work:
 
-## Routing a "to: human" decision
+| Kind of work | Autonomy | Needs your yes |
+|---|---|---|
+| Reading and summarizing notes | Either one | Nothing, if the folder holds no secrets |
+| Drafts and edits | **ask-first** | The plan first, then the changes |
+| Sending, spending, deleting, publishing | **ask-first** | Every single step |
+| Work from other AI apps | **ask-first** | Each hand off, message and temp, too |
 
-There's a second kind of human-in-the-loop, though: not "approve this tool call" but "I'm an agent and I
-genuinely need a *person* to decide something" — an ambiguity, a conflict, a scope call. Where does that
-go when there's no human queue?
+Paste this into **Role** under **Show details**, or into **Role: what this agent owns** when you add an agent:
 
-To the **orchestrator**. In a hive, the [god/orchestrator](/#how) (we call him Michael) is the human's
-proxy on the floor — so a message addressed to `"human"` is simply routed there. (Triage, delegation,
-and escalation are the orchestrator's whole job —
-[how the god orchestrator works](/blog/how-the-god-orchestrator-works/).) The router does it with one
-line:
-
-```ts
-// src/main/hive.ts — resolve the recipient
-const resolveTo = (to) => (to === 'human' || to === 'god' ? godId : to);
+```text
+For drafts and edits, get my approval for the plan and then for the proposed changes. Ask me before you spend money, delete or overwrite anything, send or publish anything, change who has access, or go beyond the task. Put the question on the task, say what you would do, and wait for my answer. If you lack a login or key, stop and tell me.
 ```
 
-Both `"god"` and `"human"` collapse to the orchestrator's id. The orchestrator triages it, answers what
-it can, and escalates to the actual person — natively, in his own session — only for the genuinely
-critical calls. A `needsHuman` flag still rides along, but it's **cosmetic**: it tints the message
-envelope on the office-floor visualization. As the code comments note, it's "Cosmetic only — no queue
-behind it." The system even guards against a `god → "human"` message looping back to itself. One
-recipient, one source of truth, no parallel inbox to babysit.
+<figure class="mg" data-scene="paperplane"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/paperplane.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Five paper planes with small agents circle a sunny office and land on a long desk. One, labelled Ask me, hovers beside a person and shows a question mark. The person sticks a note labelled Answer on its wing, and it lands too. Tapping the scene plays it again."><figcaption>One task waits under Ask me for your Answer. The others go on.</figcaption></figure>
 
-{% img "note-2" %}
+In the office where the task lives, open **Inbox**, then **Ask me**. Type a short reply and press **Answer**. Read the [plan](/blog/how-to-use-claude-code-plan-mode/) or the changes before you say yes.
 
-## Approve from anywhere
+The orchestrator's own brief already tells it to ask you about destructive steps, real money and scope changes. Both are instructions, not locks. An agent can miss one, so keep logins and keys it shouldn't use out of its reach.
 
-A nice property falls out of doing it this way: because approval rides on the native session prompt,
-**you can approve from wherever you can reach the session.** Munder Difflin's `/remote-control` lets the
-human approve a blocking action from their phone — the agent waits, you tap yes on the train, it
-continues. A queue would have forced you to build remote approval as yet another feature; native HITL
-gets it almost for free, because you're just answering the prompt the agent is already blocked on.
+## How do you hold work from other AI apps?
 
-## When to actually ask a human
+Turn on one switch, which starts off. Open **Integrations**, then **AI tools**. Under **What AI tools may do**, choose **Read and hand off work** and turn on **Ask me before each hand off**. "Each hand off, message and temp waits in the Inbox until you approve it."
 
-The mechanism only helps if the *policy* is right. The aim is a team that stays unblocked, with the
-human reserved for decisions that truly need them:
+This [connection](/blog/connect-munder-difflin-to-ai-with-mcp/) needs Pro on trial or paid. Max and a Teams seat include Pro. The tool can answer questions on work it handed off. The agent sees the tool's reply as yours. The switch excludes Slack and webhooks. A [webhook](/blog/munder-difflin-webhooks/) has its own **strict** mode. A temp outside [allowed folders](/blog/ai-agent-folder-permissions/) may need approval or be refused.
 
-- **Destructive or irreversible actions** — dropping data, deleting branches, force-pushing.
-- **Spending real money** — provisioning paid resources, large API spend.
-- **Scope changes** — anything that redefines what "done" means.
-- **Unresolvable conflicts** — two agents at an impasse the orchestrator can't settle.
+## What does the circuit breaker do?
 
-Everything else should flow. Over-gating trains the human to click "approve" without reading, which is
-worse than no gate at all. Pair a tight policy with an
-[append-only audit log](/blog/append-only-event-log-agents/) and every approval has a precise,
-timestamped answer to "who said yes to that?" — without a queue in sight. (For the broader case for
-keeping people in the loop, see [human-in-the-loop AI agents](/blog/human-in-the-loop-ai-agents/).)
+It steps in when an agent runs away, not when an agent picks the wrong action. You find **Circuit breaker** in **Settings**, under **Autonomy & Budgets**. It's on from the start and reacts to 8 identical tool calls in a row, for example. First it tells the agent to steer back, then to constrain itself to reading and planning. It can only stop the agent if you turn on **Hard stop**, which starts off. It doesn't watch the orchestrator.
 
-## The takeaway
+<figure class="mg" data-scene="polisher"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/polisher.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent on a floor polisher bumps into the same plant every round. A calm caretaker taps its shoulder, labelled steer, then holds up a sign labelled constrain. Only when a person flips the Hard stop switch does the caretaker pull the plug, labelled stop. Tapping the scene plays it again."><figcaption>Steer, constrain, and stop only with Hard stop on.</figcaption></figure>
 
-Human-in-the-loop is a *placement* problem more than a UI problem. Put the gate where the action already
-blocks — the native permission prompt — and route genuine "I need a person" decisions to a single proxy,
-the orchestrator. You get approvals that can't drift, that work remotely, and that don't carry their own
-bugs. The best approval queue is the one you didn't build.
+## How do you test it?
 
-Want to see native, no-queue approvals — and a hive that routes its own escalations to an orchestrator
-you talk to? You can [download Munder Difflin](/#install) free; it's open source.
+Give the agent a harmless job. This one tests your instruction, not the engine's own prompts:
+
+```text
+Suggest a plan for creating a new file. Ask me to approve the plan and wait. Change nothing.
+```
+
+And at the end of a day:
+
+```text
+List every choice you made today that I didn't ask for, and every login or paid service you used. Change nothing.
+```
+
+## What if an agent still doesn't ask?
+
+Its start command or its engine's rules are the first things to check.
+
+| What you see | Possible cause | What to do |
+|---|---|---|
+| An older agent never asks | Its **Command** still holds the flag | Repeat steps 3 to 5 |
+| A new agent rarely asks | Its engine allows the step | Set that engine's own rules |
+| A task stands still | A question waits | **Inbox**, **Ask me** |
+| "Waiting for your approval" | A hand off is held | Approve or decline it in the **Inbox** |
+
+## What stays private?
+
+Task questions and answers sit on your office's board, local or cloud. With a hosted model, approval doesn't stop data from reaching its provider. Searches from other AI apps pass through [our relay in plain text](https://munderdiffl.in/connect) and aren't stored there.
+
+More: [several engines in one office](/blog/run-a-mixed-engine-office/) and [all guides](/blog/topics/guides/). [Munder Difflin](https://harnessmd.com/download?src=human-in-the-loop-approving-ai-agents&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.
+
+## Sources
+
+* Anthropic: [permission modes](https://code.claude.com/docs/en/permission-modes), [Remote Control](https://code.claude.com/docs/en/remote-control)
+* OpenAI: [approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security). OpenCode: [permissions](https://opencode.ai/docs/permissions/)
+* Our app and its [public source](https://github.com/HarnessMD/munder-difflin), read 30 Dec 2026
+
+<link rel="stylesheet" href="/blog/assets/media/human-in-the-loop-approving-ai-agents/motion.css"><script defer src="/blog/assets/media/human-in-the-loop-approving-ai-agents/motion.js"></script>

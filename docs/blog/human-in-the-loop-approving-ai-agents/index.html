@@ -18,8 +18,8 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Approving AI Agents: Human-in-the-Loop Without a Queue — Munder Difflin Blog</title>
-<meta name="description" content="How to approve what AI agents do without a parallel approval queue: native permission prompts, routing &#39;to: human&#39; to the orchestrator, remote approval." />
+<title>AI Agent Approval: Make Agents Ask Before They Act</title>
+<meta name="description" content="Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses." />
 <link rel="canonical" href="https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -29,28 +29,27 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="Approving AI Agents: Human-in-the-Loop Without a Queue — Munder Difflin Blog" />
-<meta property="og:description" content="How to approve what AI agents do without a parallel approval queue: native permission prompts, routing &#39;to: human&#39; to the orchestrator, remote approval." />
+<meta property="og:title" content="AI Agent Approval: Make Agents Ask Before They Act" />
+<meta property="og:description" content="Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses." />
 <meta property="og:url" content="https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/human-in-the-loop-approving-ai-agents/hero.png" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="Illustration: Approving AI Agents: Human-in-the-Loop Without a Queue" />
+<meta property="og:image:alt" content="Pixel art of a sunny concert hall in an office. Twenty small agents stand in a half circle with instruments far too large for them, every bow up in the air, and one agent on a ladder holds two huge cymbals wide apart. One person stands in front with a very small baton held low and still drinks tea. Title: Ask before you act" />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-06-04T00:00:00.000Z" />
 <meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
 <meta property="article:tag" content="Human-in-the-Loop" />
-<meta property="article:tag" content="Hive" />
-<meta property="article:tag" content="Orchestration" />
-<meta property="article:tag" content="Internals" />
+<meta property="article:tag" content="Security" />
 
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Approving AI Agents: Human-in-the-Loop Without a Queue — Munder Difflin Blog" />
-<meta name="twitter:description" content="How to approve what AI agents do without a parallel approval queue: native permission prompts, routing &#39;to: human&#39; to the orchestrator, remote approval." />
+<meta name="twitter:title" content="AI Agent Approval: Make Agents Ask Before They Act" />
+<meta name="twitter:description" content="Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/human-in-the-loop-approving-ai-agents/hero.png" />
-<meta name="twitter:image:alt" content="Illustration: Approving AI Agents: Human-in-the-Loop Without a Queue" />
+<meta name="twitter:image:alt" content="Pixel art of a sunny concert hall in an office. Twenty small agents stand in a half circle with instruments far too large for them, every bow up in the air, and one agent on a ladder holds two huge cymbals wide apart. One person stands in front with a very small baton held low and still drinks tea. Title: Ask before you act" />
 
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,11 +62,11 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Approving AI Agents: Human-in-the-Loop Without a Queue",
-  "description": "How to approve what AI agents do without a parallel approval queue: native permission prompts, routing 'to: human' to the orchestrator, remote approval.",
+  "headline": "AI Agent Approval: How Do You Make Agents Ask Before They Act?",
+  "description": "Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses.",
   "image": ["https://munderdiffl.in/blog/assets/media/human-in-the-loop-approving-ai-agents/hero.png"],
   "datePublished": "2026-06-04T00:00:00.000Z",
-  "dateModified": "2026-06-04T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -75,7 +74,7 @@
     "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/" },
-  "keywords": "approving ai agents, human in the loop ai agents, ai agent approvals, approve ai agent actions, human in the loop approval",
+  "keywords": "ai agent approval, approving ai agents, approve ai agent actions, make ai agents ask before acting, ai agent circuit breaker",
   "articleSection": "Guides",
   "inLanguage": "en-US",
   "url": "https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/"
@@ -88,7 +87,7 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
-    { "@type": "ListItem", "position": 3, "name": "Approving AI Agents: Human-in-the-Loop Without a Queue", "item": "https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/" }
+    { "@type": "ListItem", "position": 3, "name": "AI Agent Approval: How Do You Make Agents Ask Before They Act?", "item": "https://munderdiffl.in/blog/human-in-the-loop-approving-ai-agents/" }
   ]
 }
 </script>
@@ -98,9 +97,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "How do you put a human in the loop on AI agent actions?", "acceptedAnswer": { "@type": "Answer", "text": "Approve where the work already happens. Modern coding agents (Claude Code among them) already pause and ask permission before risky actions, right in their own session. The reliable pattern is to lean on that native prompt rather than building a separate approval queue — and to route any explicit 'I need a human' decision to a single person or their proxy, so there's one place an answer comes from." } },
-    { "@type": "Question", "name": "Why not build a dedicated approval queue for agents?", "acceptedAnswer": { "@type": "Answer", "text": "Because it duplicates state. A custom queue becomes a second source of truth that can drift from the agent's actual state and adds its own failure modes — Munder Difflin's old in-app queue could even re-queue an item when you approved it. Removing the queue in favor of native permission prompts deleted the bug along with the abstraction." } },
-    { "@type": "Question", "name": "Can you approve an AI agent's action remotely?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because approval rides on the native permission prompt in the agent's session, it can be approved wherever you can reach that session — including from your phone via /remote-control. A blocking action waits for your yes; you don't have to be at your desk to give it." } }
+    { "@type": "Question", "name": "Do agents in Munder Difflin ask by default?", "acceptedAnswer": { "@type": "Answer", "text": "Usually no. A new office starts on autonomous. Some tools still prompt. To change the default, open Settings, then Autonomy & Budgets, switch Autonomy to ask-first and press Save. Agents you added before keep their old start command until you change it and restart them." } },
+    { "@type": "Question", "name": "Does ask-first make an AI agent safe?", "acceptedAnswer": { "@type": "Answer", "text": "No. It lowers a risk. Each engine decides what it asks about, an agent can miss an instruction, and a yes can be a mistake. Keep backups, and keep logins and keys an agent shouldn't use out of its reach." } },
+    { "@type": "Question", "name": "How do you approve AI agents without clicking yes all day?", "acceptedAnswer": { "@type": "Answer", "text": "Ask before spending, deleting, sending, publishing or changing access. Let agents read ordinary notes. For drafts and edits, approve the plan and then the changes. If you've stopped reading the prompts, you get too many." } },
+    { "@type": "Question", "name": "Can I approve from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Not a hand off: that yes is given in our app on your computer, and there's no phone app of ours. Claude Code's own permission prompts are separate. Anthropic's Remote Control can bring those to your phone on a paid Claude plan. Team and Enterprise need an Owner to enable it first." } },
+    { "@type": "Question", "name": "What is the difference between Ask me and ask-first?", "acceptedAnswer": { "@type": "Answer", "text": "On ask-first, the engine decides which tool calls need a prompt. It can also allow or block a call outright. Ask me is a list in the Inbox with questions that agents chose to put to you." } }
     
   ]
 }
@@ -176,56 +177,43 @@
         <li><a href="https://munderdiffl.in/">Home</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/blog/topics/guides/">Guides</a></li>
-        <li aria-current="page">Approving AI Agents</li>
+        <li aria-current="page">AI Agent Approval</li>
       </ol>
     </nav>
-    <h1 id="post-title">Approving AI Agents: Human-in-the-Loop Without a Queue</h1>
-    <p class="dek">How to approve what AI agents do without a parallel approval queue: native permission prompts, routing &#39;to: human&#39; to the orchestrator, remote approval.</p>
+    <h1 id="post-title">AI Agent Approval: How Do You Make Agents Ask Before They Act?</h1>
+    <p class="dek">Set up AI agent approval in Munder Difflin: ask-first, the Ask me list and a yes for each hand off, with what each one covers and what it misses.</p>
     <div class="byline">
-      <span class="av" aria-hidden="true">CG</span>
+      <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-06-04">4 Jun 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
       <a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a>
-      <a class="chip c-plain" href="/blog/tags/hive/">Hive</a>
-      <a class="chip c-plain" href="/blog/tags/orchestration/">Orchestration</a>
-      <a class="chip c-plain" href="/blog/tags/internals/">Internals</a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security</a>
     </div>
   </header>
-  <section class="band-y answer-band" aria-label="The short answer">
-    <div class="band-in">
-      <div class="answer">
-        <p class="lbl">The short answer</p>
-        <div class="a long"><p>The right way to put a human in the loop on
-agent actions isn't a <strong>custom approval queue</strong> bolted onto your system — it's to
-<strong>approve where the work already happens</strong>. Munder Difflin <em>removed</em> its in-app
-approval queue in v0.1.7 in favor of <strong>native Claude Code permission prompts</strong>: the agent
-pauses in its own terminal, you approve (even from your phone via <code>/remote-control</code>), and any
-explicit "I need a human" message routes to the <strong>orchestrator — the human's proxy on the
-floor</strong>. No second source of truth, no queue to drift, one less bug.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-06-04">4 Jun 2026</time></p>
-      </div>
-    </div>
-  </section>
 
   <div class="layout">
     <div class="toc-wrap">
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#the-approval-problem">The approval problem</a></li>
-          <li><a href="#the-trap-a-parallel-approval-queue">The trap: a parallel approval queue</a></li>
-          <li><a href="#the-native-approach-approve-where-the-work-happens">The native approach: approve where the work happens</a></li>
-          <li><a href="#routing-a-to-human-decision">Routing a “to: human” decision</a></li>
-          <li><a href="#approve-from-anywhere">Approve from anywhere</a></li>
-          <li><a href="#when-to-actually-ask-a-human">When to actually ask a human</a></li>
-          <li><a href="#the-takeaway">The takeaway</a></li>
+          <li><a href="#where-do-you-say-yes-to-an-agent">Where do you say yes to an agent?</a></li>
+          <li><a href="#how-do-you-set-agents-to-ask-first">How do you set agents to ask first?</a></li>
+          <li><a href="#what-should-an-agent-ask-you-about">What should an agent ask you about?</a></li>
+          <li><a href="#how-do-you-hold-work-from-other-ai-apps">How do you hold work from other AI apps?</a></li>
+          <li><a href="#what-does-the-circuit-breaker-do">What does the circuit breaker do?</a></li>
+          <li><a href="#how-do-you-test-it">How do you test it?</a></li>
+          <li><a href="#what-if-an-agent-still-doesnt-ask">What if an agent still doesn’t ask?</a></li>
+          <li><a href="#what-stays-private">What stays private?</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
         </ol>
         <div class="walk" aria-hidden="true">
           <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
@@ -237,75 +225,127 @@ floor</strong>. No second source of truth, no queue to drift, one less bug.</p><
     <div class="cb-flow">
       <div class="sheet prose">
         <details class="toc-m">
-          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#the-approval-problem">The approval problem</a></li>
-            <li><a href="#the-trap-a-parallel-approval-queue">The trap: a parallel approval queue</a></li>
-            <li><a href="#the-native-approach-approve-where-the-work-happens">The native approach: approve where the work happens</a></li>
-            <li><a href="#routing-a-to-human-decision">Routing a “to: human” decision</a></li>
-            <li><a href="#approve-from-anywhere">Approve from anywhere</a></li>
-            <li><a href="#when-to-actually-ask-a-human">When to actually ask a human</a></li>
-            <li><a href="#the-takeaway">The takeaway</a></li>
+            <li><a href="#where-do-you-say-yes-to-an-agent">Where do you say yes to an agent?</a></li>
+            <li><a href="#how-do-you-set-agents-to-ask-first">How do you set agents to ask first?</a></li>
+            <li><a href="#what-should-an-agent-ask-you-about">What should an agent ask you about?</a></li>
+            <li><a href="#how-do-you-hold-work-from-other-ai-apps">How do you hold work from other AI apps?</a></li>
+            <li><a href="#what-does-the-circuit-breaker-do">What does the circuit breaker do?</a></li>
+            <li><a href="#how-do-you-test-it">How do you test it?</a></li>
+            <li><a href="#what-if-an-agent-still-doesnt-ask">What if an agent still doesn’t ask?</a></li>
+            <li><a href="#what-stays-private">What stays private?</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
           </ol>
         </details>
         <div class="hero-wrap">
           <figure class="hero">
             <span class="tape c t-pink"></span>
-            <img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: Approving AI Agents: Human-in-the-Loop Without a Queue">
+            <img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art of a sunny concert hall in an office. Twenty small agents stand in a half circle with instruments far too large for them, every bow up in the air, and one agent on a ladder holds two huge cymbals wide apart. One person stands in front with a very small baton held low and still drinks tea. Title: Ask before you act">
           </figure>
         </div>
 
-        
-<p>Once you let AI agents <em>act</em> — run commands, edit files, touch infrastructure — you need a way to
-keep a human in the loop on the decisions that matter. The obvious design is a queue: agents drop
-“please approve” items into a panel, a human clicks yes or no. It’s also, in our experience, the wrong
-abstraction. This post is about a better one, grounded in how a real
-<a href="/#what">multi-agent harness</a> does it.</p>
+        <p>For AI agent approval in Munder Difflin, set <strong>Autonomy</strong> to <strong>ask-first</strong>. Check older agents’ commands, remove any flag that skips prompts and restart those agents. Write what needs your yes into each role. For work from other AI apps, turn on <strong>Ask me before each hand off</strong>. These steps lower risk. None makes an agent safe. Checked 30 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=human-in-the-loop-approving-ai-agents&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 
-        <section class="sec" aria-labelledby="the-approval-problem">
+        <section class="sec" aria-labelledby="where-do-you-say-yes-to-an-agent">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="the-approval-problem" tabindex="-1">The approval problem <a class="anchor" href="#the-approval-problem" aria-hidden="true">#</a></h2>
-<p>An autonomous agent is valuable precisely because it doesn’t stop to ask you about every line. But some
-actions deserve a human: deleting data, spending real money, changing scope, force-pushing, anything
-irreversible. So you want a narrow gate — most actions flow, a few pause for a person — without turning
-the human into a bottleneck who rubber-stamps a hundred prompts a day.</p>
-<p>The question is <em>where</em> that gate lives. And the tempting answer — a bespoke approval queue — quietly
-creates more problems than it solves.</p>
+          <h2 id="where-do-you-say-yes-to-an-agent" tabindex="-1">Where do you say yes to an agent? <a class="anchor" href="#where-do-you-say-yes-to-an-agent" aria-hidden="true">#</a></h2>
+<p>In three places. A new office starts with agents on <strong>autonomous</strong>, which means agents can act without asking.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Where you say yes</th>
+<th>What waits for you</th>
+<th>What it doesn’t cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The agent’s own screen, on <strong>ask-first</strong></td>
+<td>A tool call its engine wants to ask about</td>
+<td>What that engine allows by itself</td>
+</tr>
+<tr>
+<td><strong>Inbox</strong>, <strong>Ask me</strong></td>
+<td>A question an agent puts to you</td>
+<td>Whatever the agent doesn’t ask about</td>
+</tr>
+<tr>
+<td><strong>Inbox</strong>, with <strong>Ask me before each hand off</strong> on</td>
+<td>Hand offs, messages and temps from connected AI tools</td>
+<td>Searches, answers to task questions and later actions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the idea behind this, read <a href="/blog/human-in-the-loop-ai-agents/">human in the loop AI agents</a>.</p>
 
         </section>
-        <section class="sec" aria-labelledby="the-trap-a-parallel-approval-queue">
+        <section class="sec" aria-labelledby="how-do-you-set-agents-to-ask-first">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
-          <h2 id="the-trap-a-parallel-approval-queue" tabindex="-1">The trap: a parallel approval queue <a class="anchor" href="#the-trap-a-parallel-approval-queue" aria-hidden="true">#</a></h2>
-<p>A custom approval queue is a second copy of state. The agent has a real, live situation in its session;
-the queue has a <em>representation</em> of that situation in a panel. Now you own the hard part of distributed
-systems: keeping two sources of truth in sync. They drift. The queue shows an item the agent already
-moved past; an approval lands but the agent’s context has changed; the panel and the session disagree
-about what “yes” even means.</p>
-<p>It also adds its own failure modes. Munder Difflin shipped exactly this at first — a floating approvals
-panel — and learned the lesson the hard way: approving an item could <strong>re-queue it</strong>, because resolving
-an approval re-routed the message back into the queue. The
-<a href="https://github.com/chaitanyagiri/munder-difflin/blob/main/CHANGELOG.md">v0.1.7 release</a> notes it plainly:
-“Moving to native HITL removes the panel and the bug.” Deleting the abstraction deleted the class of bug
-with it.</p>
-<figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/note-1.png" alt="Hand-drawn sketch from “Approving AI Agents: Human-in-the-Loop Without a Queue”" loading="lazy" decoding="async" /></figure>
+          <h2 id="how-do-you-set-agents-to-ask-first" tabindex="-1">How do you set agents to ask first? <a class="anchor" href="#how-do-you-set-agents-to-ask-first" aria-hidden="true">#</a></h2>
+<p>Change one setting, then update the agents you already have.</p>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>Autonomy &amp; Budgets</strong>.</li>
+<li>Under <strong>Autonomy</strong>, switch <strong>autonomous</strong> to <strong>ask-first</strong> and press <strong>Save</strong>. It counts for agents you add to this office from now on. A Cloud Office keeps its own setting.</li>
+<li>Open an agent you added earlier and press <strong>Show details</strong>. Its <strong>Command</strong> can still hold a flag that tells the engine not to ask, such as <code>--permission-mode bypassPermissions</code> for Claude Code or <code>-a never</code> for Codex.</li>
+<li>If you customized the line, remove only the flag. Otherwise, press <strong>Use the resolved command</strong> if shown.</li>
+<li>Press <strong>Restart now</strong>. Repeat for each agent.</li>
+</ol>
+<figure class="mg" data-scene="handbell"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/handbell.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person turns a wall switch from autonomous to ask-first. A new agent takes a small brass bell and rings before it opens a drawer. An agent from before opens drawers without ringing, until the person gives it a bell and presses Restart now. Tapping the scene plays it again."><figcaption>From autonomous to ask-first: remove the old flag, then press Restart now.</figcaption></figure>
+<p>On ask-first, our app doesn’t add that flag. The prompt appears on that agent’s screen, so read what it wants to run before you answer. The engine’s own rules decide what it asks about:</p>
+<ul>
+<li><strong>Claude Code</strong> can start in its own auto mode, where <a href="https://code.claude.com/docs/en/permission-modes">a second model reviews actions instead of you</a>. To answer most prompts for edits and commands yourself, add <code>--permission-mode default</code> in <strong>Command</strong> and press <strong>Restart now</strong>.</li>
+<li><strong>Codex</strong> can edit files and run commands <a href="https://learn.chatgpt.com/docs/agent-approvals-security">without asking</a>. Our app can allow writes in extra folders. It can also enable network access in Git worktrees and Cloud Offices.</li>
+<li><strong>OpenCode</strong>, on our Pro, Max and Teams plans, starts with a rule that <a href="https://opencode.ai/docs/permissions/">allows nearly everything</a>. Write your own rules there first.</li>
+</ul>
 
         </section>
-        <section class="sec" aria-labelledby="the-native-approach-approve-where-the-work-happens">
+        <section class="sec" aria-labelledby="what-should-an-agent-ask-you-about">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
-          <h2 id="the-native-approach-approve-where-the-work-happens" tabindex="-1">The native approach: approve where the work happens <a class="anchor" href="#the-native-approach-approve-where-the-work-happens" aria-hidden="true">#</a></h2>
-<p>Here’s the shift. Coding agents <em>already have</em> a human-in-the-loop mechanism — the <strong>permission prompt</strong>.
-Claude Code pauses before a sensitive tool call and asks, right there in the agent’s own terminal. That
-prompt is the real gate: it blocks the actual action, in the actual session, with the actual context.
-There’s nothing to keep in sync because there’s only one place the decision lives.</p>
-<p>So the better design is to <em>lean on the native prompt</em> instead of reinventing it. As the harness’s hive
-module puts it in its own header comment:</p>
-<blockquote>
-<p>Human-in-the-loop is native to each agent’s Claude Code session: permission prompts surface in the
-agent’s own terminal … The hive keeps no separate approval queue.</p>
-</blockquote>
-<p>That’s the whole philosophy in two sentences. The agent stops itself at the dangerous step; a human
-answers in the place the agent stopped. No panel, no mirror of state, no re-queue bug.</p>
+          <h2 id="what-should-an-agent-ask-you-about" tabindex="-1">What should an agent ask you about? <a class="anchor" href="#what-should-an-agent-ask-you-about" aria-hidden="true">#</a></h2>
+<p>Above all, about steps you can’t undo. Our view, by kind of work:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Kind of work</th>
+<th>Autonomy</th>
+<th>Needs your yes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading and summarizing notes</td>
+<td>Either one</td>
+<td>Nothing, if the folder holds no secrets</td>
+</tr>
+<tr>
+<td>Drafts and edits</td>
+<td><strong>ask-first</strong></td>
+<td>The plan first, then the changes</td>
+</tr>
+<tr>
+<td>Sending, spending, deleting, publishing</td>
+<td><strong>ask-first</strong></td>
+<td>Every single step</td>
+</tr>
+<tr>
+<td>Work from other AI apps</td>
+<td><strong>ask-first</strong></td>
+<td>Each hand off, message and temp, too</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Paste this into <strong>Role</strong> under <strong>Show details</strong>, or into <strong>Role: what this agent owns</strong> when you add an agent:</p>
+<pre class="language-text"><code class="language-text">For drafts and edits, get my approval for the plan and then for the proposed changes. Ask me before you spend money, delete or overwrite anything, send or publish anything, change who has access, or go beyond the task. Put the question on the task, say what you would do, and wait for my answer. If you lack a login or key, stop and tell me.</code></pre>
+<figure class="mg" data-scene="paperplane"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/paperplane.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Five paper planes with small agents circle a sunny office and land on a long desk. One, labelled Ask me, hovers beside a person and shows a question mark. The person sticks a note labelled Answer on its wing, and it lands too. Tapping the scene plays it again."><figcaption>One task waits under Ask me for your Answer. The others go on.</figcaption></figure>
+<p>In the office where the task lives, open <strong>Inbox</strong>, then <strong>Ask me</strong>. Type a short reply and press <strong>Answer</strong>. Read the <a href="/blog/how-to-use-claude-code-plan-mode/">plan</a> or the changes before you say yes.</p>
+<p>The orchestrator’s own brief already tells it to ask you about destructive steps, real money and scope changes. Both are instructions, not locks. An agent can miss one, so keep logins and keys it shouldn’t use out of its reach.</p>
 
           <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -323,76 +363,97 @@ answers in the place the agent stopped. No panel, no mirror of state, no re-queu
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="routing-a-to-human-decision">
+        <section class="sec" aria-labelledby="how-do-you-hold-work-from-other-ai-apps">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="routing-a-to-human-decision" tabindex="-1">Routing a “to: human” decision <a class="anchor" href="#routing-a-to-human-decision" aria-hidden="true">#</a></h2>
-<p>There’s a second kind of human-in-the-loop, though: not “approve this tool call” but “I’m an agent and I
-genuinely need a <em>person</em> to decide something” — an ambiguity, a conflict, a scope call. Where does that
-go when there’s no human queue?</p>
-<p>To the <strong>orchestrator</strong>. In a hive, the <a href="/#how">god/orchestrator</a> (we call him Michael) is the human’s
-proxy on the floor — so a message addressed to <code>&quot;human&quot;</code> is simply routed there. (Triage, delegation,
-and escalation are the orchestrator’s whole job —
-<a href="/blog/how-the-god-orchestrator-works/">how the god orchestrator works</a>.) The router does it with one
-line:</p>
-<pre class="language-ts"><code class="language-ts"><span class="token comment">// src/main/hive.ts — resolve the recipient</span>
-<span class="token keyword">const</span> <span class="token function-variable function">resolveTo</span> <span class="token operator">=</span> <span class="token punctuation">(</span>to<span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">(</span>to <span class="token operator">===</span> <span class="token string">'human'</span> <span class="token operator">||</span> to <span class="token operator">===</span> <span class="token string">'god'</span> <span class="token operator">?</span> godId <span class="token operator">:</span> to<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p>Both <code>&quot;god&quot;</code> and <code>&quot;human&quot;</code> collapse to the orchestrator’s id. The orchestrator triages it, answers what
-it can, and escalates to the actual person — natively, in his own session — only for the genuinely
-critical calls. A <code>needsHuman</code> flag still rides along, but it’s <strong>cosmetic</strong>: it tints the message
-envelope on the office-floor visualization. As the code comments note, it’s “Cosmetic only — no queue
-behind it.” The system even guards against a <code>god → &quot;human&quot;</code> message looping back to itself. One
-recipient, one source of truth, no parallel inbox to babysit.</p>
-<figure class="fig fig-inline"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/note-2.png" alt="Hand-drawn sketch from “Approving AI Agents: Human-in-the-Loop Without a Queue”" loading="lazy" decoding="async" /></figure>
+          <h2 id="how-do-you-hold-work-from-other-ai-apps" tabindex="-1">How do you hold work from other AI apps? <a class="anchor" href="#how-do-you-hold-work-from-other-ai-apps" aria-hidden="true">#</a></h2>
+<p>Turn on one switch, which starts off. Open <strong>Integrations</strong>, then <strong>AI tools</strong>. Under <strong>What AI tools may do</strong>, choose <strong>Read and hand off work</strong> and turn on <strong>Ask me before each hand off</strong>. “Each hand off, message and temp waits in the Inbox until you approve it.”</p>
+<p>This <a href="/blog/connect-munder-difflin-to-ai-with-mcp/">connection</a> needs Pro on trial or paid. Max and a Teams seat include Pro. The tool can answer questions on work it handed off. The agent sees the tool’s reply as yours. The switch excludes Slack and webhooks. A <a href="/blog/munder-difflin-webhooks/">webhook</a> has its own <strong>strict</strong> mode. A temp outside <a href="/blog/ai-agent-folder-permissions/">allowed folders</a> may need approval or be refused.</p>
 
         </section>
-        <section class="sec" aria-labelledby="approve-from-anywhere">
+        <section class="sec" aria-labelledby="what-does-the-circuit-breaker-do">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
-          <h2 id="approve-from-anywhere" tabindex="-1">Approve from anywhere <a class="anchor" href="#approve-from-anywhere" aria-hidden="true">#</a></h2>
-<p>A nice property falls out of doing it this way: because approval rides on the native session prompt,
-<strong>you can approve from wherever you can reach the session.</strong> Munder Difflin’s <code>/remote-control</code> lets the
-human approve a blocking action from their phone — the agent waits, you tap yes on the train, it
-continues. A queue would have forced you to build remote approval as yet another feature; native HITL
-gets it almost for free, because you’re just answering the prompt the agent is already blocked on.</p>
+          <h2 id="what-does-the-circuit-breaker-do" tabindex="-1">What does the circuit breaker do? <a class="anchor" href="#what-does-the-circuit-breaker-do" aria-hidden="true">#</a></h2>
+<p>It steps in when an agent runs away, not when an agent picks the wrong action. You find <strong>Circuit breaker</strong> in <strong>Settings</strong>, under <strong>Autonomy &amp; Budgets</strong>. It’s on from the start and reacts to 8 identical tool calls in a row, for example. First it tells the agent to steer back, then to constrain itself to reading and planning. It can only stop the agent if you turn on <strong>Hard stop</strong>, which starts off. It doesn’t watch the orchestrator.</p>
+<figure class="mg" data-scene="polisher"><img src="/blog/assets/media/human-in-the-loop-approving-ai-agents/polisher.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent on a floor polisher bumps into the same plant every round. A calm caretaker taps its shoulder, labelled steer, then holds up a sign labelled constrain. Only when a person flips the Hard stop switch does the caretaker pull the plug, labelled stop. Tapping the scene plays it again."><figcaption>Steer, constrain, and stop only with Hard stop on.</figcaption></figure>
 
         </section>
-        <section class="sec" aria-labelledby="when-to-actually-ask-a-human">
+        <section class="sec" aria-labelledby="how-do-you-test-it">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
-          <h2 id="when-to-actually-ask-a-human" tabindex="-1">When to actually ask a human <a class="anchor" href="#when-to-actually-ask-a-human" aria-hidden="true">#</a></h2>
-<p>The mechanism only helps if the <em>policy</em> is right. The aim is a team that stays unblocked, with the
-human reserved for decisions that truly need them:</p>
-<ul>
-<li><strong>Destructive or irreversible actions</strong> — dropping data, deleting branches, force-pushing.</li>
-<li><strong>Spending real money</strong> — provisioning paid resources, large API spend.</li>
-<li><strong>Scope changes</strong> — anything that redefines what “done” means.</li>
-<li><strong>Unresolvable conflicts</strong> — two agents at an impasse the orchestrator can’t settle.</li>
-</ul>
-<p>Everything else should flow. Over-gating trains the human to click “approve” without reading, which is
-worse than no gate at all. Pair a tight policy with an
-<a href="/blog/append-only-event-log-agents/">append-only audit log</a> and every approval has a precise,
-timestamped answer to “who said yes to that?” — without a queue in sight. (For the broader case for
-keeping people in the loop, see <a href="/blog/human-in-the-loop-ai-agents/">human-in-the-loop AI agents</a>.)</p>
+          <h2 id="how-do-you-test-it" tabindex="-1">How do you test it? <a class="anchor" href="#how-do-you-test-it" aria-hidden="true">#</a></h2>
+<p>Give the agent a harmless job. This one tests your instruction, not the engine’s own prompts:</p>
+<pre class="language-text"><code class="language-text">Suggest a plan for creating a new file. Ask me to approve the plan and wait. Change nothing.</code></pre>
+<p>And at the end of a day:</p>
+<pre class="language-text"><code class="language-text">List every choice you made today that I didn't ask for, and every login or paid service you used. Change nothing.</code></pre>
 
         </section>
-        <section class="sec" aria-labelledby="the-takeaway">
+        <section class="sec" aria-labelledby="what-if-an-agent-still-doesnt-ask">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
-          <h2 id="the-takeaway" tabindex="-1">The takeaway <a class="anchor" href="#the-takeaway" aria-hidden="true">#</a></h2>
-<p>Human-in-the-loop is a <em>placement</em> problem more than a UI problem. Put the gate where the action already
-blocks — the native permission prompt — and route genuine “I need a person” decisions to a single proxy,
-the orchestrator. You get approvals that can’t drift, that work remotely, and that don’t carry their own
-bugs. The best approval queue is the one you didn’t build.</p>
-<p>Want to see native, no-queue approvals — and a hive that routes its own escalations to an orchestrator
-you talk to? You can <a href="/#install">download Munder Difflin</a> free; it’s open source.</p>
+          <h2 id="what-if-an-agent-still-doesnt-ask" tabindex="-1">What if an agent still doesn’t ask? <a class="anchor" href="#what-if-an-agent-still-doesnt-ask" aria-hidden="true">#</a></h2>
+<p>Its start command or its engine’s rules are the first things to check.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Possible cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An older agent never asks</td>
+<td>Its <strong>Command</strong> still holds the flag</td>
+<td>Repeat steps 3 to 5</td>
+</tr>
+<tr>
+<td>A new agent rarely asks</td>
+<td>Its engine allows the step</td>
+<td>Set that engine’s own rules</td>
+</tr>
+<tr>
+<td>A task stands still</td>
+<td>A question waits</td>
+<td><strong>Inbox</strong>, <strong>Ask me</strong></td>
+</tr>
+<tr>
+<td>“Waiting for your approval”</td>
+<td>A hand off is held</td>
+<td>Approve or decline it in the <strong>Inbox</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+        </section>
+        <section class="sec" aria-labelledby="what-stays-private">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <h2 id="what-stays-private" tabindex="-1">What stays private? <a class="anchor" href="#what-stays-private" aria-hidden="true">#</a></h2>
+<p>Task questions and answers sit on your office’s board, local or cloud. With a hosted model, approval doesn’t stop data from reaching its provider. Searches from other AI apps pass through <a href="https://munderdiffl.in/connect">our relay in plain text</a> and aren’t stored there.</p>
+<p>More: <a href="/blog/run-a-mixed-engine-office/">several engines in one office</a> and <a href="/blog/topics/guides/">all guides</a>. <a href="https://harnessmd.com/download?src=human-in-the-loop-approving-ai-agents&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>How do you put a human in the loop on AI agent actions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Approve where the work already happens. Modern coding agents (Claude Code among them) already pause and ask permission before risky actions, right in their own session. The reliable pattern is to lean on that native prompt rather than building a separate approval queue — and to route any explicit &#39;I need a human&#39; decision to a single person or their proxy, so there&#39;s one place an answer comes from.</p></details>
-          <details><summary>Why not build a dedicated approval queue for agents?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Because it duplicates state. A custom queue becomes a second source of truth that can drift from the agent&#39;s actual state and adds its own failure modes — Munder Difflin&#39;s old in-app queue could even re-queue an item when you approved it. Removing the queue in favor of native permission prompts deleted the bug along with the abstraction.</p></details>
-          <details><summary>Can you approve an AI agent&#39;s action remotely?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Because approval rides on the native permission prompt in the agent&#39;s session, it can be approved wherever you can reach that session — including from your phone via /remote-control. A blocking action waits for your yes; you don&#39;t have to be at your desk to give it.</p></details>
+          <details open><summary>Do agents in Munder Difflin ask by default?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Usually no. A new office starts on autonomous. Some tools still prompt. To change the default, open Settings, then Autonomy &amp; Budgets, switch Autonomy to ask-first and press Save. Agents you added before keep their old start command until you change it and restart them.</p></details>
+          <details><summary>Does ask-first make an AI agent safe?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. It lowers a risk. Each engine decides what it asks about, an agent can miss an instruction, and a yes can be a mistake. Keep backups, and keep logins and keys an agent shouldn&#39;t use out of its reach.</p></details>
+          <details><summary>How do you approve AI agents without clicking yes all day?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Ask before spending, deleting, sending, publishing or changing access. Let agents read ordinary notes. For drafts and edits, approve the plan and then the changes. If you&#39;ve stopped reading the prompts, you get too many.</p></details>
+          <details><summary>Can I approve from my phone?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not a hand off: that yes is given in our app on your computer, and there&#39;s no phone app of ours. Claude Code&#39;s own permission prompts are separate. Anthropic&#39;s Remote Control can bring those to your phone on a paid Claude plan. Team and Enterprise need an Owner to enable it first.</p></details>
+          <details><summary>What is the difference between Ask me and ask-first?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>On ask-first, the engine decides which tool calls need a prompt. It can also allow or block a call outright. Ask me is a list in the Inbox with questions that agents chose to put to you.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>Anthropic: <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>, <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a></li>
+<li>OpenAI: <a href="https://learn.chatgpt.com/docs/agent-approvals-security">approvals and security</a>. OpenCode: <a href="https://opencode.ai/docs/permissions/">permissions</a></li>
+<li>Our app and its <a href="https://github.com/HarnessMD/munder-difflin">public source</a>, read 30 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/human-in-the-loop-approving-ai-agents/motion.css"><script defer src="/blog/assets/media/human-in-the-loop-approving-ai-agents/motion.js"></script>
+
         </section>
 
-        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="chip c-plain" href="/blog/tags/hive/">Hive</a><a class="chip c-plain" href="/blog/tags/orchestration/">Orchestration</a><a class="chip c-plain" href="/blog/tags/internals/">Internals</a></p>
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/human-in-the-loop/">Human-in-the-Loop</a><a class="chip c-plain" href="/blog/tags/security/">Security</a></p>
       </div>
     </div>
   </div>
@@ -408,19 +469,19 @@ you talk to? You can <a href="/#install">download Munder Difflin</a> free; it’
   </div>
 </div>
 <div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-team-for-your-department/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-agent-team-for-your-department/">How Do You Design an AI Agent Team for Your Department?</a></h3>
+    <p>Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-articles-to-read/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
     <h3><a href="/blog/ai-articles-to-read/">10 AI Articles to Read for 2027, With Reading Times</a></h3>
     <p>Ten free AI articles to read for 2027: who wrote each one, how many minutes it takes, where they disagree, and a prompt to test them.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-cyber-verification-program/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/claude-cyber-verification-program/">Claude Cyber Verification Program: Who Can Apply and Which Level You Need</a></h3>
-    <p>Claude&#39;s Cyber Verification Program: which level fits your security work, who can apply, what you give up and what stays blocked. Checked 27 Dec 2026.</p>
   </div>
 </div>
 

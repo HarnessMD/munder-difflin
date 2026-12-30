@@ -47,7 +47,7 @@ Pick the six that match work you already do every week, and start with one. We r
 | [Support Responder](https://github.com/msitarzewski/agency-agents/blob/main/support/support-support-responder.md) | Sort the request, solve it, follow up, turn repeat questions into help articles | Assumes chat staffed 24/7; never mentions refunds |
 | [Bookkeeper & Controller](https://github.com/msitarzewski/agency-agents/blob/main/finance/finance-bookkeeper-controller.md) | Run a monthly close checklist, reconcile every account, document each manual entry | US accounting rules (GAAP), and a second person to approve |
 
-That last rule can't work when you are the only person. Let the bookkeeper prepare, and have your accountant approve. Our [AI bookkeeper guide](/blog/ai-bookkeeper/) covers that job.
+That last rule can't work when you are [the only person in the company](/blog/one-person-company/). Let the bookkeeper prepare, and have your accountant approve. Our [AI bookkeeper guide](/blog/ai-bookkeeper/) covers that job.
 
 <figure class="mg" data-scene="six"><img src="/blog/assets/media/agency-agents/six.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A business owner stands at a board with six empty hooks. Name cards fly in one by one and hang up: Content Creator, Outbound Strategist, Proposal Strategist, Pricing Analyst, Support Responder, and Bookkeeper and Controller, each with a small prop. The owner then takes one card to the desk under the label start with one. Tapping the scene plays it again."><figcaption>Six role files for six weekly jobs. Start with one. Names from the Agency Agents repo, read 24 Dec 2026.</figcaption></figure>
 
