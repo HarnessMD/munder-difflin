@@ -24,12 +24,28 @@
     <summary>Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.</summary>
   </entry>
   <entry>
+    <title>AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?</title>
+    <link href="https://munderdiffl.in/blog/ai-agents-for-solopreneurs/" />
+    <id>https://munderdiffl.in/blog/ai-agents-for-solopreneurs/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Five AI agent roles for a one person business: first job, what each needs to read, what done looks like and who says yes. With a role card to copy.</summary>
+  </entry>
+  <entry>
     <title>10 AI Articles to Read for 2027, With Reading Times</title>
     <link href="https://munderdiffl.in/blog/ai-articles-to-read/" />
     <id>https://munderdiffl.in/blog/ai-articles-to-read/</id>
     <published>2026-12-30T00:00:00.000Z</published>
     <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
     <summary>Ten free AI articles to read for 2027: who wrote each one, how many minutes it takes, where they disagree, and a prompt to test them.</summary>
+  </entry>
+  <entry>
+    <title>AI Automation Ideas: What Can You Automate This Week Without Code?</title>
+    <link href="https://munderdiffl.in/blog/ai-automation-ideas/" />
+    <id>https://munderdiffl.in/blog/ai-automation-ideas/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>Five AI automation ideas without code: digest, inbox, meeting notes, customer research and posts. Each with an order to copy and a two minute check.</summary>
   </entry>
   <entry>
     <title>Is the AI Singularity Already Here? The Evidence, Chart by Chart</title>
@@ -166,6 +182,22 @@
     <published>2026-12-30T00:00:00.000Z</published>
     <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
     <summary>OpenAI EIM1 for teams that give AI agents real access: what happened, what OpenAI is still unsure of, and an AI agent permissions checklist to copy.</summary>
+  </entry>
+  <entry>
+    <title>Parallel Coding Agents: Worktrees, Subagents or Cloud Agents?</title>
+    <link href="https://munderdiffl.in/blog/parallel-coding-agents/" />
+    <id>https://munderdiffl.in/blog/parallel-coding-agents/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Parallel coding agents compared: what subagents, worktrees and cloud agents keep apart, the start command in four tools, the cost, and a safe first try.</summary>
+  </entry>
+  <entry>
+    <title>Startup Hiring in 2027: Which Roles Go to Agents, Which to People First?</title>
+    <link href="https://munderdiffl.in/blog/startup-hiring/" />
+    <id>https://munderdiffl.in/blog/startup-hiring/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Startup hiring in 2027: twelve early jobs split between AI agents and people, a one page test before you open a role, and what research says about juniors.</summary>
   </entry>
   <entry>
     <title>Was Gemini Hacked? What Google Says Was Copied, and What to Do</title>
@@ -454,37 +486,5 @@
     <published>2026-12-27T00:00:00.000Z</published>
     <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Meta&#39;s AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.</summary>
-  </entry>
-  <entry>
-    <title>What Happened to Gemini Gems? Where Yours Went and What to Do Now</title>
-    <link href="https://munderdiffl.in/blog/what-happened-to-gemini-gems/" />
-    <id>https://munderdiffl.in/blog/what-happened-to-gemini-gems/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Gemini Gems are turning into skills. Where to find yours, what the move left out, a check to paste in today, and the dates for work and school accounts.</summary>
-  </entry>
-  <entry>
-    <title>What Is Copilot Cowork? How It Differs From Claude Cowork</title>
-    <link href="https://munderdiffl.in/blog/what-is-copilot-cowork/" />
-    <id>https://munderdiffl.in/blog/what-is-copilot-cowork/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Copilot Cowork does whole tasks in Microsoft 365. What it can touch, how it is billed, how an admin switches it on, and how it differs from Claude Cowork.</summary>
-  </entry>
-  <entry>
-    <title>What Is Meta Muse? An AI Agent With Its Own Computer</title>
-    <link href="https://munderdiffl.in/blog/what-is-meta-muse/" />
-    <id>https://munderdiffl.in/blog/what-is-meta-muse/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What is Meta Muse? Meta&#39;s AI agent with its own cloud computer: how it differs from a chatbot, its price, where it works and three first tasks to type.</summary>
-  </entry>
-  <entry>
-    <title>Can Claude Edit Videos? What It Does Alone, What Needs a Connector, and What It Costs</title>
-    <link href="https://munderdiffl.in/blog/can-claude-edit-videos/" />
-    <id>https://munderdiffl.in/blog/can-claude-edit-videos/</id>
-    <published>2026-12-26T00:00:00.000Z</published>
-    <updated>2026-12-26T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Can Claude edit videos for marketing? Which plan Claude Motion, Descript and OpusClip need, what each uses up, and a prompt to paste. Checked 25 Dec 2026.</summary>
   </entry>
 </feed>
