@@ -94,7 +94,7 @@ Hermes for an always on assistant in your chat apps, Munder Difflin for a team o
 | --- | --- | --- | --- | --- |
 | Hermes Agent | MIT | Your computer, a VPS or Hermes Cloud | An always on agent that learns | v1.1.2, 28 Dec 2026 |
 | Munder Difflin | MIT, free and open source | Your desktop | A team of AI agents for all knowledge work | Free download |
-| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.12.23, 29 Dec 2026 |
+| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.12.21, 25 Dec 2026 |
 | Claude Code | Proprietary | Your terminal | Anthropic's coding agent | 2.1.358, 24 Dec 2026 |
 | Pi | MIT | Your terminal | A minimal coding agent you extend | 1.12.0, 25 Dec 2026 |
 

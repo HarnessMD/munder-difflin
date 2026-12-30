@@ -37,9 +37,9 @@ Both READMEs link an MIT licence. On 7 Oct 2026 the GitHub API showed 391,524 st
 
 ## What is the latest release of each?
 
-Hermes Agent's latest release is v1.1.2, published 28 Dec 2026, and OpenClaw's is 2026.12.23, published 29 Dec 2026. We read both from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest` and the same call for `openclaw/openclaw`) on 30 Dec 2026, dates in UTC. Hermes reached 1.0 on 8 Dec 2026.
+Hermes Agent's latest release is v1.1.2, published 28 Dec 2026, and OpenClaw's is 2026.12.21, published 25 Dec 2026. We read both from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest` and the same call for `openclaw/openclaw`) on 28 Dec 2026, dates in UTC. Hermes reached 1.0 on 8 Dec 2026.
 
-OpenClaw also had a prerelease, v2026.12.24-beta.3, from 28 Dec 2026. Hermes Agent publishes canary builds as prereleases.
+OpenClaw also had a prerelease, v2026.12.24-beta.1, from 25 Dec 2026. Hermes Agent publishes canary builds as prereleases.
 
 ## Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026
 
@@ -49,8 +49,8 @@ Our selection, from each project's README, docs and the GitHub API.
 | --- | --- | --- |
 | Maker | Nous Research | OpenClaw Foundation |
 | Licence | MIT | MIT |
-| Latest release | v1.1.2, 28 Dec 2026 (read 30 Dec) | 2026.12.23, 29 Dec 2026 (read 30 Dec) |
-| Prerelease | Canary builds | v2026.12.24-beta.3, 28 Dec 2026 |
+| Latest release | v1.1.2, 28 Dec 2026 (read that day) | 2026.12.21, 25 Dec 2026 |
+| Prerelease | Canary builds | v2026.12.24-beta.1, 25 Dec 2026 |
 | GitHub stars | 276,567 | 396,911 |
 | Needs | Git and curl (Linux, macOS) | Node 24.16+ or 26.1+ |
 | Native apps | Desktop and phone | Desktop and phone |
