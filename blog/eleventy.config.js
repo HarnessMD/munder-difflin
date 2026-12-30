@@ -265,10 +265,18 @@ export default function (eleventyConfig) {
   // The blog search's data (src/search-index.njk): one line per post, newest
   // first, then the pages by kind of work, with what assets/corkboard/search.js looks through and shows.
   eleventyConfig.addFilter("searchIndex", (posts, audiences = []) => {
-    const plain = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
-    const text = (h) =>
-      h.replace(/<a class="anchor"[\s\S]*?<\/a>/gi, "").replace(/<[^>]+>/g, "")
-        .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => plain[e]).trim();
+    const plain = { amp: "&", quot: '"', "#39": "'" };
+    // A heading as plain words. It keeps only what stands outside < and >, so no
+    // tag, whole or broken, can reach the file.
+    const text = (h) => {
+      let out = "", tag = false;
+      for (const ch of h.replace(/<a class="anchor"[\s\S]*?<\/a>/gi, "")) {
+        if (ch === "<") tag = true;
+        else if (ch === ">") tag = false;
+        else if (!tag) out += ch;
+      }
+      return out.replace(/&(amp|quot|#39|lt|gt|nbsp);/g, (_, e) => plain[e] || " ").replace(/\s+/g, " ").trim();
+    };
     const line = (p) => {
       const d = p.data;
       const heads = [...String(p.content || "").matchAll(/<h2[^>]*\bid="[^"]+"[^>]*>(.*?)<\/h2>/gis)].map((m) => text(m[1]));
