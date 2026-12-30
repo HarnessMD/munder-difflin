@@ -140,6 +140,7 @@
 <script defer src="{{ '/assets/track.js' | u }}"></script>
 {% if theme.corkboard %}
 <script defer src="{{ '/assets/corkboard/blog.js' | u }}"></script>
+<script defer src="{{ '/assets/corkboard/search.js' | u }}"></script>
 {%- if layout == "post.njk" or page.url == "/" %}
 {% include "corkboard/popup.njk" %}
 <script defer src="{{ '/assets/corkboard/popup.js' | u }}"></script>
