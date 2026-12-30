@@ -3287,12 +3287,12 @@
     "youtube": []
   },
   "t3-code-alternatives": {
-    "title": "T3 Code Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)",
+    "title": "T3 Code Alternatives: 6 Picks by Why You Are Leaving",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/t3-code-alternatives/hero.png",
-      "alt": "Title card on white. A pill reading Alternatives, the title T3 Code alternatives, the line 6 picks by why you are leaving and a Checked 3 Nov 2026 line. Six small tiles named Claude Code desktop, Munder Difflin, Codex app, Orca, Conductor and OpenCode desktop slide in under a grey tile labelled T3 Code.",
-      "prompt": "Title card: the hero scene in assets/media/t3-code-alternatives/motion.js, shot at 1600 by 900.",
+      "alt": "In a bright shop a cheerful snail without a shell, a striped towel round its middle, stands on a low stool. A small agent kneels beside it and measures it with a yellow tape. On the shelf above stand six new homes: a teapot with a cat in it, a tiny castle, a flowerpot, a straw hat, a mint camper and a croissant. The old lilac shell waits on a chair. Title: T3 Code Alternatives",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
     "inline": {}
@@ -9861,6 +9861,72 @@
     "hero": {
       "file": "assets/media/ai-automation-ideas/hero.png",
       "alt": "Pixel art of a huge, happy machine that runs through a whole sunny office: a ball over a gutter, a boot on a string, a desk fan, a toy crane, a seesaw with a potted plant and a wheel with three cups. At the far right end a teaspoon stirs one small cup of tea. Behind the cup sits a person, chin on their hands, completely delighted. Title: AI automation ideas",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "why-t3-code-sucks": {
+    "title": "Why T3 Code Sucks to Use in 2027: 8 Open Bugs, With Links",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/why-t3-code-sucks/hero.png",
+      "alt": "Pixel art. A person with hollow cheeks and wide eyes sucks on the long, thin straw of a huge glass of bubble tea, both feet against the table. One big pearl is stuck in the middle of the straw. Three small agents pull at the chair, a fourth pushes the pearl with a finger. The cat sits next to its own empty glass and smiles. Title: Why T3 Code Sucks to Use in 2027.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "t3-code-alternatives-for-founders": {
+    "title": "T3 Code Alternatives for Founders: 5 Picks for More Than Code",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/t3-code-alternatives-for-founders/hero.png",
+      "alt": "Pixel art. A mint green food truck stands in the sun. The founder in its window has six arms and does everything at once: hands out a bowl, stirs a pot, paints the menu board, holds a phone, a pan and a long receipt. A line of customers waits, and the cat is first. Small agents in chef's hats climb in through the back door, and the first one already takes the pan. Title: T3 Code Alternatives for Founders.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "t3-code-but-fun": {
+    "title": "T3 Code, but 10x More Fun: Pixel Agents and Other Tiny Offices",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/t3-code-but-fun/hero.png",
+      "alt": "Pixel art. The same office twice, split down the middle. On the left everything is pale gray, and three agents sit in a row with the same mugs. On the right, in full color, one agent rolls by on a chair with its arms up, one works in a bathtub full of paper, and one pours coffee into a smiling plant. The cat sits on the line, half gray and half yellow. Title: T3 Code, but 10x More Fun.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-t3-code": {
+    "title": "What Is T3 Code? What It Does, What It Costs and Who It's For",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-t3-code/hero.png",
+      "alt": "On a sunny road stands a big mint bus with its front lid wide open. Where the engine should be there is only a clean, empty space with a lilac cushion. A small yellow engine on two legs climbs in and waves, and three more engines in pink, lilac and blue wait in line with their lunch boxes. A person sits proudly at the wheel, and a gray cat looks down into the empty space from the lid. Title: What Is T3 Code?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "should-you-use-t3-code": {
+    "title": "Is T3 Code Good? Why You Should Use It, and Why You Shouldn't",
+    "category": "comparisons",
+    "hero": {
+      "file": "assets/media/should-you-use-t3-code/hero.png",
+      "alt": "Pixel art. A person on a stool holds a yellow ruler next to their small foot in a sock, one eye closed. Beside them stands a huge shiny mint boot with ten laces. Ten small agents of ten shapes look out over the rim and wave. A gray cat sleeps under the arch of the sole. Title: Is T3 Code Good for You?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "t3-code-alternative-for-knowledge-work": {
+    "title": "T3 Code Alternative for Knowledge Work: One Agentic Workspace",
+    "category": "use-cases",
+    "hero": {
+      "file": "assets/media/t3-code-alternative-for-knowledge-work/hero.png",
+      "alt": "Pixel art. A big doll's house stands with its front open. In six bright rooms one person and one small agent work side by side: at a blackboard, a microscope, a table full of receipts, a drawing table, a bookshelf and a map. Another agent carries a sheet of paper up the stairs. A gray cat fills the whole attic and sleeps. Title: One Workspace for Every Kind of Work.",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

@@ -156,7 +156,7 @@ Add a client subfolder with its `notes.md` and send the brief with its folder na
 4. **Message**: `In proposals, find client folders with notes.md but no proposal.md. For each, Proposal writer drafts proposal.md, then Proposal checker writes questions.md.`
 5. Turn the schedule's switch on and press **Save**. Each run lands in **Inbox**.
 
-[Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/) has more. More tasks for one person shops: the solopreneurs kit, [AI for small business](/blog/ai-for-small-business/).
+[Munder Difflin Automations: Run Your Agents on a Schedule](/blog/munder-difflin-automations/) has more. More tasks for one person shops: the solopreneurs kit, [AI for small business](/blog/ai-for-small-business/). Other jobs: [first tasks for ten kinds of knowledge work](/blog/t3-code-alternative-for-knowledge-work/).
 
 ## Where do you get Munder Difflin?
 

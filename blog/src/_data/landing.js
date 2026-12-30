@@ -29,7 +29,7 @@ const audiences = [
     answer: "Use agents for the work around a decision, not for the decision itself: a sourced market brief, account notes, the first draft of an investor update, the monthly questions for your accountant. One person owns the AI bill, somebody checks each result, and you sign what leaves the company.",
     cover: "ai-chief-of-staff",
     pair: ["how-much-do-startups-spend-on-ai", "startup-hiring"],
-    posts: ["founder-os", "ai-chief-of-staff", "ai-market-research", "ai-sdr", "ai-for-startups", "ai-bookkeeper", "ai-agent-articles-for-founders", "yc-application-spring-2027", "do-agent-swarms-work", "agent-swarm-vs-agent-team", "the-multi-agent-cost-playbook"],
+    posts: ["founder-os", "ai-chief-of-staff", "ai-market-research", "ai-sdr", "ai-for-startups", "ai-bookkeeper", "t3-code-alternatives-for-founders", "ai-agent-articles-for-founders", "yc-application-spring-2027", "do-agent-swarms-work", "agent-swarm-vs-agent-team", "the-multi-agent-cost-playbook"],
     guides: ["munder-difflin-orchestrator", "munder-difflin-office-memory", "munder-difflin-teams"],
   },
   {
@@ -41,7 +41,7 @@ const audiences = [
     answer: "For parallel edits, give each agent its own worktree and branch, one clear task and a check it has to pass. Let a second agent review what the first one built, and merge only what the tests and you accept. The guides below cover Claude Code, Codex and other tools, their limits and what each way costs.",
     cover: "claude-code-agent-teams",
     pair: ["parallel-coding-agents", "codex-and-claude-code-together"],
-    posts: ["claude-code-agent-teams", "claude-code-subagents-vs-multi-agent-harness", "claude-code-git-worktrees-vs-hive", "how-ai-agents-verify-their-own-work", "ai-agent-harness", "claude-opus-5-6-for-coding", "claude-code-best-practices", "codex-vs-claude-code-usage-limits", "how-to-build-an-agent-swarm", "best-claude-model-for-agents", "what-is-an-mcp-server", "small-team-ai-agents-playbook"],
+    posts: ["claude-code-agent-teams", "claude-code-subagents-vs-multi-agent-harness", "claude-code-git-worktrees-vs-hive", "how-ai-agents-verify-their-own-work", "ai-agent-harness", "should-you-use-t3-code", "claude-opus-5-6-for-coding", "claude-code-best-practices", "codex-vs-claude-code-usage-limits", "how-to-build-an-agent-swarm", "best-claude-model-for-agents", "what-is-an-mcp-server", "small-team-ai-agents-playbook"],
     guides: ["ai-agent-task-board-projects-and-due-dates", "munder-difflin-webhooks", "ai-agent-folder-permissions"],
   },
   {
@@ -53,7 +53,7 @@ const audiences = [
     answer: "Treat an agent like a new colleague with one job: say who owns the result, what done looks like and what it must ask about first. Share notes only with people who need them and have permission. Require human approval before contacting a customer or changing a record.",
     cover: "ai-for-hr",
     pair: ["ai-teammates", "ai-agent-team-for-your-department"],
-    posts: ["claude-opus-5-6-for-knowledge-work", "ai-for-hr", "ai-for-consultants", "claude-for-legal", "weekly-report-template", "human-in-the-loop-ai-agents", "small-team-ai-agents-playbook", "ai-agent-memory", "claude-for-excel", "what-is-the-anthropic-economic-index"],
+    posts: ["claude-opus-5-6-for-knowledge-work", "ai-for-hr", "ai-for-consultants", "t3-code-alternative-for-knowledge-work", "claude-for-legal", "weekly-report-template", "human-in-the-loop-ai-agents", "small-team-ai-agents-playbook", "ai-agent-memory", "claude-for-excel", "what-is-the-anthropic-economic-index"],
     guides: ["munder-difflin-teams", "munder-difflin-office-memory", "connect-slack-to-munder-difflin"],
   },
   {

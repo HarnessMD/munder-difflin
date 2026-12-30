@@ -156,7 +156,7 @@ The same pattern fits other founder jobs.
 
 ## Where do you start?
 
-Run the brief once on your real sheet before you schedule it.
+Run the brief once on your real sheet before you schedule it. Still choosing an app? See [T3 Code alternatives for founders](/blog/t3-code-alternatives-for-founders/).
 
 [Download Munder Difflin](https://harnessmd.com/download?src=ai-for-startups&cta=end)
 
