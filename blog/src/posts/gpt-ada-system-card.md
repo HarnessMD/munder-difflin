@@ -46,7 +46,7 @@ They are the two risk levels the card uses from OpenAI's Preparedness Framework,
 
 - **Cybersecurity: Critical.** A model hits this level, the card says, if it can build working zero day exploits in many hardened real critical systems with no human help, or plan and run new kinds of attack on hardened targets from only a broad goal.
 - **Biological and chemical: High.** OpenAI frames High as a "novice pursuing a known pathogen" and Critical as an "expert pursuing a novel pathogen". For Critical, a model must pass a majority of four design tests. GPT-Ada passed one, and barely: 0.6007 at maximum reasoning against a mark of 0.60, and 0.5996 in Persistent mode, just under. The card's results table shows 0.6010.
-- **AI self improvement: High.** This is about speeding up AI research, including research on models like itself. The card says GPT-Ada "does not meet the Critical threshold" here.
+- **AI self improvement: High.** This is about speeding up AI research, including research on models like itself. The card says GPT-Ada "does not meet the Critical threshold" here. For the bigger picture, see [is the AI singularity already here?](/blog/ai-singularity/)
 
 The ratings measure what the model can do with production safeguards off, not harm done. OpenAI says GPT-Ada ships with its "strongest safeguards yet".
 

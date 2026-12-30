@@ -3,6 +3,7 @@ title: "Maxxwell Alternatives: 5 Tools for Running Many Coding Agents at Once (N
 seoTitle: "5 Maxxwell Alternatives (Nov 2026): Many Agents in One Window"
 description: "Maxxwell, from YC startup Rindler, runs coding agents in one window under an orchestrator. Five alternatives, from Orca to Agent Deck, checked 11 Nov 2026."
 date: 2026-11-11
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -86,7 +87,7 @@ Agent Deck has no desktop app. Its [README](https://github.com/asheshgoplani/age
 
 ## What did we leave out?
 
-Vibe Kanban, Conductor and Claude Squad, which last shipped v1.0.20 on 20 Aug 2026; see [Claude Squad alternatives](/blog/claude-squad-alternative/). The [Vibe Kanban README](https://github.com/BloopAI/vibe-kanban), read 11 Nov 2026, says "Vibe Kanban is sunsetting." [Conductor's announcement](https://www.conductor.build/announcement), read the same day, says "New users can no longer sign up for Conductor or download the app." See [Conductor alternatives](/blog/conductor-alternatives/).
+Vibe Kanban, Conductor and Claude Squad, which last shipped v1.0.20 on 20 Aug 2026; see [Claude Squad alternatives](/blog/claude-squad-alternative/). The [Vibe Kanban README](https://github.com/BloopAI/vibe-kanban), read 11 Nov 2026, says "Vibe Kanban is sunsetting." [Conductor](https://www.conductor.build) took no new users then; read 28 Dec 2026, its home page offers the download again. See [Conductor alternatives](/blog/conductor-alternatives/).
 
 ## How to choose
 

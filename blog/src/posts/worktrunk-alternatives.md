@@ -3,6 +3,7 @@ title: "Worktrunk Alternatives: 6 Picks for Parallel AI Agents (Nov 2026)"
 seoTitle: "6 Worktrunk Alternatives (Nov 2026): Git Worktrees for Agents"
 description: "Worktrunk alternatives checked 4 Nov 2026: plain git worktree, Munder Difflin, Claude Squad, Orca, Emdash and Conductor, sorted by why you would leave."
 date: 2026-11-04
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -66,7 +67,7 @@ Six, sorted by why you would leave. Every page below was read on 4 Nov 2026.
 | Plain git worktree | Git's own command | Your terminal | Free and open source. |
 | Munder Difflin | A team of AI agents for knowledge work, coding included | Your computer | Free and open source. |
 | Claude Squad | Terminal UI on tmux | Terminal | AGPL 3.0. |
-| Orca | Desktop app, a worktree per agent | macOS, Windows, Linux, Android | MIT. |
+| Orca | Desktop app, a worktree per agent | macOS, Windows, Linux, iOS, Android | MIT. |
 | Emdash | Desktop app, a worktree per task | macOS, Windows, Linux | Apache 2.0. |
 | Conductor | Mac app plus cloud workspaces | Mac, cloud | Free. Pro $50 a month, 4 Nov 2026. |
 
@@ -86,7 +87,7 @@ Claude Squad is "a terminal app that manages multiple Claude Code, Codex, Gemini
 
 ## 4. Orca: if you want a desktop app and a phone
 
-Orca runs Codex, Claude Code, OpenCode or Pi "each in its own worktree, tracked in one place", per its [README](https://github.com/stablyai/orca). It can "Fan one prompt across five agents" and merge the winner. Builds cover macOS, Windows and Linux, with an Android APK. The README says it "is free and open source under the MIT License", and v1.4.248 shipped on 4 Nov 2026. More in [Orca vs Munder Difflin](/blog/orca-vs-munder-difflin/).
+Orca runs Codex, Claude Code, OpenCode or Pi "each in its own worktree, tracked in one place", per its [README](https://github.com/stablyai/orca). It can "Fan one prompt across five agents" and merge the winner. It runs on macOS, Windows and Linux, with apps for iPhone and Android. The README says it "is free and open source under the MIT License", and v1.4.248 shipped on 4 Nov 2026. More in [Orca vs Munder Difflin](/blog/orca-vs-munder-difflin/).
 
 ## 5. Emdash: if you want tickets in and pull requests out
 
@@ -94,7 +95,7 @@ Emdash is "a desktop app for running AI coding agents in parallel", and "Each ta
 
 ## 6. Conductor: if you want cloud workspaces and will pay
 
-Conductor "uses Git worktrees to give each workspace its own files, branch, commands, chats, and review flow", per its [docs](https://docs.conductor.build/concepts/git-worktrees). It runs Claude Code, Codex, Cursor and OpenCode. Its [pricing page](https://www.conductor.build/pricing), read 4 Nov 2026, lists Free at $0 with "Local workspaces on your Mac", Pro at $50 a month with cloud workspaces, its API and a mobile app, and Teams at $60 a month per user.
+Conductor "uses Git worktrees to give each workspace its own files, branch, commands, chats, and review flow", per its [docs](https://docs.conductor.build/concepts/git-worktrees). On 28 Dec 2026 its home page names Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity, and says "Building Conductor at Meta"; see [Conductor alternatives](/blog/conductor-alternatives/). On 4 Nov 2026 its pricing page, which is gone now, listed Free at $0 with "Local workspaces on your Mac", Pro at $50 a month with cloud workspaces, its API and a mobile app, and Teams at $60 a month per user.
 
 ## When should you stay on Worktrunk?
 

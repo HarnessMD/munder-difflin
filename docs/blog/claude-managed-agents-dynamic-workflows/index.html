@@ -66,7 +66,7 @@
   "description": "Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents. How to turn them on, beta limits and cost, checked 11 Oct 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-managed-agents-dynamic-workflows/hero.png"],
   "datePublished": "2026-10-11T00:00:00.000Z",
-  "dateModified": "2026-10-11T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -98,10 +98,10 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Are dynamic workflows in Claude Managed Agents generally available?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's platform release notes entry for October 9, 2026 says dynamic workflows are in beta with the managed-agents-2026-04-01 beta header. The Managed Agents overview says Claude Managed Agents itself is in beta, and that behaviors may be refined between releases." } },
-    { "@type": "Question", "name": "How many agents can one workflow run start?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run's whole life, and 64 threads working at once in one run. It says the API doesn't guarantee the 64, so it can change." } },
-    { "@type": "Question", "name": "Do dynamic workflows cost extra?", "acceptedAnswer": { "@type": "Answer", "text": "The workflow runs page says a run has no price of its own. The tokens its agents use are billed like the session's other tokens, at each model's rates. Anthropic's pricing page lists session runtime at $0.08 per session-hour, checked 11 Oct 2026." } },
+    { "@type": "Question", "name": "How many agents can one Managed Agents workflow run start?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run's whole life, and 64 threads working at once in one run. It says the API doesn't guarantee the 64, so it can change." } },
+    { "@type": "Question", "name": "Do dynamic workflows in Managed Agents cost extra?", "acceptedAnswer": { "@type": "Answer", "text": "The workflow runs page says a run has no price of its own. The tokens its agents use are billed like the session's other tokens, at each model's rates. Anthropic's pricing page lists session runtime at $0.08 per session-hour, checked 11 Oct 2026." } },
     { "@type": "Question", "name": "Can you start a workflow run with an API call?", "acceptedAnswer": { "@type": "Answer", "text": "No. The workflow runs page says only the agent starts a run. The multiagent page says you describe the work in a user.message, and the agent determines whether and when to start a run. You steer that choice in the message or in the agent's system prompt." } },
-    { "@type": "Question", "name": "Are dynamic workflows on by default?", "acceptedAnswer": { "@type": "Answer", "text": "With the multiagent_20261001 type, yes. Anthropic's multiagent page says subagents and workflows are both enabled by default with that type. To turn one off you set it to {\"type\": \"disabled\"}. The older coordinator type can't start workflow runs." } }
+    { "@type": "Question", "name": "Are dynamic workflows in Managed Agents on by default?", "acceptedAnswer": { "@type": "Answer", "text": "With the multiagent_20261001 type, yes. Anthropic's multiagent page says subagents and workflows are both enabled by default with that type. To turn one off you set it to {\"type\": \"disabled\"}. The older coordinator type can't start workflow runs." } }
     
   ]
 }
@@ -185,6 +185,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-11">11 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -239,7 +241,7 @@
           </figure>
         </div>
 
-        <p>Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents in the background and combines their results. They have been in beta since 9 October 2026. Our view: a good fit for work with many pieces, and a reason to set a budget first. Checked 11 Oct 2026.</p>
+        <p>Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents in the background and combines their results. In Managed Agents they have been in beta since 9 October 2026. Our view: a good fit for work with many pieces, and a reason to set a budget first. Checked 11 Oct 2026.</p>
 <p>This page reports what Anthropic’s documentation says. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It sits at the local end of this choice, and Managed Agents sits at the hosted end. The <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a> covers setup, and the <a href="/blog/topics/concepts/">Concepts hub</a> explains the terms.</p>
 
         <section class="sec" aria-labelledby="what-is-claude-managed-agents">
@@ -248,7 +250,7 @@
 <p>Claude Managed Agents is Anthropic’s hosted agent runner on the Claude API. The <a href="https://platform.claude.com/docs/en/managed-agents/overview">overview</a> calls it a pre-built, “configurable agent harness that runs in managed infrastructure”, best for long-running tasks and asynchronous work.</p>
 <p>The overview names four concepts: an agent, an environment, a session and events. The environment is an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your own infrastructure.</p>
 <p>It is in beta. The overview says all Managed Agents endpoints require the <code>managed-agents-2026-04-01</code> beta header, and that access is enabled by default for all API accounts. If you want the library instead of the hosted service, see <a href="/blog/what-is-claude-agent-sdk/">what the Claude Agent SDK is</a>.</p>
-<p>Since 1 Dec 2026 Claude Managed Agents is also in preview on Amazon Bedrock, per <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">AWS’s announcement</a>; see <a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock</a>.</p>
+<p>Since 1 Dec 2026 Claude Managed Agents is also in preview on Amazon Bedrock, per <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">AWS’s announcement</a>; see <a href="/blog/claude-managed-agents-amazon-bedrock/">Claude Managed Agents on Amazon Bedrock</a>. Dynamic workflows aren’t available there.</p>
 
         </section>
         <section class="sec" aria-labelledby="what-are-dynamic-workflows">
@@ -362,7 +364,7 @@
         <section class="sec" aria-labelledby="what-does-it-mean-if-you-run-coding-agents-on-your-own-computer">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="what-does-it-mean-if-you-run-coding-agents-on-your-own-computer" tabindex="-1">What does it mean if you run coding agents on your own computer? <a class="anchor" href="#what-does-it-mean-if-you-run-coding-agents-on-your-own-computer" aria-hidden="true">#</a></h2>
-<p>Nothing changes for you today, because this is an API feature for Managed Agents sessions. The overview says sessions store conversation history, sandbox state and outputs server-side, and that Managed Agents is “not currently eligible” for Zero Data Retention.</p>
+<p>This API feature changes nothing for your local agents. Claude Code has had dynamic workflows of its own since May 2026. The overview says Managed Agents sessions store conversation history, sandbox state and outputs server-side, and that Managed Agents is “not currently eligible” for Zero Data Retention, unless you host the whole service yourself (on request).</p>
 <p>Our view: pick hosted runs for large batch work, and local agents for daily work in your own repo. See <a href="/blog/local-first-vs-cloud-agent-sdks/">local-first and cloud agent SDKs</a>.</p>
 
         </section>
@@ -383,10 +385,10 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Are dynamic workflows in Claude Managed Agents generally available?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s platform release notes entry for October 9, 2026 says dynamic workflows are in beta with the managed-agents-2026-04-01 beta header. The Managed Agents overview says Claude Managed Agents itself is in beta, and that behaviors may be refined between releases.</p></details>
-          <details><summary>How many agents can one workflow run start?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run&#39;s whole life, and 64 threads working at once in one run. It says the API doesn&#39;t guarantee the 64, so it can change.</p></details>
-          <details><summary>Do dynamic workflows cost extra?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The workflow runs page says a run has no price of its own. The tokens its agents use are billed like the session&#39;s other tokens, at each model&#39;s rates. Anthropic&#39;s pricing page lists session runtime at $0.08 per session-hour, checked 11 Oct 2026.</p></details>
+          <details><summary>How many agents can one Managed Agents workflow run start?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run&#39;s whole life, and 64 threads working at once in one run. It says the API doesn&#39;t guarantee the 64, so it can change.</p></details>
+          <details><summary>Do dynamic workflows in Managed Agents cost extra?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The workflow runs page says a run has no price of its own. The tokens its agents use are billed like the session&#39;s other tokens, at each model&#39;s rates. Anthropic&#39;s pricing page lists session runtime at $0.08 per session-hour, checked 11 Oct 2026.</p></details>
           <details><summary>Can you start a workflow run with an API call?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The workflow runs page says only the agent starts a run. The multiagent page says you describe the work in a user.message, and the agent determines whether and when to start a run. You steer that choice in the message or in the agent&#39;s system prompt.</p></details>
-          <details><summary>Are dynamic workflows on by default?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>With the multiagent_20261001 type, yes. Anthropic&#39;s multiagent page says subagents and workflows are both enabled by default with that type. To turn one off you set it to {&quot;type&quot;: &quot;disabled&quot;}. The older coordinator type can&#39;t start workflow runs.</p></details>
+          <details><summary>Are dynamic workflows in Managed Agents on by default?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>With the multiagent_20261001 type, yes. Anthropic&#39;s multiagent page says subagents and workflows are both enabled by default with that type. To turn one off you set it to {&quot;type&quot;: &quot;disabled&quot;}. The older coordinator type can&#39;t start workflow runs.</p></details>
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/ai-agents/">AI Agents</a></p>
@@ -397,27 +399,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/agentic-payments/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-singularity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/agentic-payments/">Agentic Payments: What an AI Agent Can Buy, and What You Approve</a></h3>
-    <p>Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/ai-singularity/">Is the AI Singularity Already Here? The Evidence, Chart by Chart</a></h3>
+    <p>What the AI singularity means, how AI helps build AI, and what the numbers on proteins, math, software holes and prices prove. Charts you can play with.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/is-claude-opus-5-6-free/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cancel-claude-subscription/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-29">29 Dec 2026</time></p>
-    <h3><a href="/blog/is-claude-opus-5-6-free/">Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</a></h3>
-    <p>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/cancel-claude-subscription/">How to Cancel a Claude Subscription, and Who Gets a Refund</a></h3>
+    <p>Cancel Claude Pro, Max or Ultra on the web, iPhone or Android. Who can get a refund, what happens to your chats and credits, and what to save first.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-jev/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/was-gemini-hacked/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-28">28 Dec 2026</time></p>
-    <h3><a href="/blog/what-is-jev/">What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</a></h3>
-    <p>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
+    <h3><a href="/blog/was-gemini-hacked/">Was Gemini Hacked? What Google Says Was Copied, and What to Do</a></h3>
+    <p>Google says an attacker copied code from two Gemini models in December 2026. What it says about your data, what it hasn&#39;t said, and a note for your team.</p>
   </div>
 </div>
 

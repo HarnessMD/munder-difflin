@@ -82,6 +82,8 @@ Start with Premium, [$30 a month](https://docs.grok.com/x-subscription/pricing.m
 - **You want a Bot in your calls.** Super, Ultra, Team or Enterprise, says the [meetings page](https://docs.grok.com/grok-bot/meetings), read 27 Dec 2026.
 - **You are buying for a team.** Teams or Enterprise, the plans with Team Bots.
 
+Once you have it, [how to use Grok Bot](/blog/how-to-use-grok-bot/) has five jobs with a prompt for each.
+
 ## The free route for work agents
 
 If your Bots would do research, writing, ops or code, compare running the agents yourself.

@@ -60,7 +60,7 @@ Six, sorted by why you would leave. Pages were read on 4 Nov 2026 unless dated o
 
 ## 1. Claude Code: if you want Anthropic's newest models
 
-Our view: Claude Code is the pick if Claude was why you used Antigravity. Its [model docs](https://code.claude.com/docs/en/model-config), read 17 Nov 2026, map `opus` to Opus 5.5 on Anthropic's API and the `fable` alias to Fable 5.2 outside Claude apps gateway sessions, which Antigravity's list doesn't show. The [overview](https://code.claude.com/docs/en/overview) says it runs on "the terminal, IDE extensions, a desktop app, and the web".
+Our view: Claude Code is the pick if Claude was why you used Antigravity. Its [model docs](https://code.claude.com/docs/en/model-config), read 27 Dec 2026, map `opus` to Opus 5.6 on Anthropic's API and the `fable` alias to Fable 5.2 outside Claude apps gateway sessions, which Antigravity's list doesn't show. The [overview](https://code.claude.com/docs/en/overview) says it runs on "the terminal, IDE extensions, a desktop app, and the web".
 
 [Claude's pricing page](https://claude.com/pricing), read 4 Nov 2026, leaves Claude Code out of Free and includes it in Pro at $17 a month billed annually or $20 monthly, then Max at $100 and Ultra at $200. More in [what Claude Code costs](/blog/how-much-does-claude-code-cost/).
 

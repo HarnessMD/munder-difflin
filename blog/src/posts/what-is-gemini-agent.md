@@ -2,7 +2,7 @@
 title: "Gemini Agent: What Google's New Agent Does, Who Gets It and the Price"
 description: "Gemini agent is Google's free assistant in one ongoing chat that runs tasks in the background. Countries, rules, limits and how it compares (15 Dec 2026)."
 date: 2026-12-15
-updated: 2026-12-24
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -13,7 +13,7 @@ faq:
   - q: "Is the Gemini agent free?"
     a: "Yes. Google's overview page says the Gemini agent is available at no cost, and the 14 Dec 2026 release notes say it is rolling out free of charge. The overview page adds: 'Subscription may apply. Limits apply.' The help page says it shares the usage limits of tasks in Gemini, up to 15 running tasks, so heavy use can still run into plan limits."
   - q: "Is the Gemini agent available in the UK, India or Europe?"
-    a: "No. On 15 Dec 2026 the release notes listed only the US, Canada and Australia in English, French in Canada and Korean in South Korea. Tasks in Gemini, the background feature it builds on, is free in more places, including India and Japan, since 17 Nov 2026."
+    a: "No. On 15 Dec 2026 the release notes listed only the US, Canada and Australia in English, French in Canada and Korean in South Korea. Tasks in Gemini, the background feature it builds on, is free, with limits, in 190+ countries, as Google counted on 14 Dec 2026. India is one of them; the EEA, Switzerland, the UK and Nigeria are not."
   - q: "Can I use the Gemini agent with a work Google account?"
     a: "No. Google's help page says you must sign in with a personal Google Account, and that the feature is not available for now with a work, school or supervised account. You also need to be 18 or over."
   - q: "Which model does the Gemini agent use?"
@@ -68,7 +68,7 @@ Its limits, from the help page:
 * **You can take over.** A small browser preview sits at the top of the chat, and **Activity** shows live steps with a **Stop** button.
 * **Five commitments at a time.** It tracks up to 5 confirmed items, such as a flight or a delivery, and stops when they finish.
 
-Gemini Spark fans will recognise the parts: Google's [Gemini about page](https://gemini.google/us/about/?hl=en) now says "Gemini Spark is now Tasks in Gemini". Tasks in Gemini went [free on 17 Nov 2026](https://gemini.google/us/release-notes/?hl=en) in the US, India, Canada, Australia, Japan and Korea. The help page lists tasks in Gemini as a setting you must turn on before the agent works. Our post on [Gemini Spark, now Tasks in Gemini](/blog/what-is-gemini-spark/) covers its plans, US prices and limits, as checked on 24 Dec 2026.
+Gemini Spark fans will recognise the parts: Google's [Gemini about page](https://gemini.google/us/about/?hl=en) now says "Gemini Spark is now Tasks in Gemini". Tasks in Gemini went [free on 17 Nov 2026](https://gemini.google/us/release-notes/?hl=en) in six countries, and by 14 December in [190+](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/). The help page lists tasks in Gemini as a setting you must turn on before the agent works. Our post on [Gemini Spark, now Tasks in Gemini](/blog/what-is-gemini-spark/) covers its plans, US prices and limits, as checked on 28 Dec 2026.
 
 <figure class="mg" data-scene="approve"><img src="/blog/assets/media/what-is-gemini-agent/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, under the heading Permission first, a stack of three task cards, sky, lilac and blue, waits in a slot: sends an email, updates an event, acts on a website. Below the slot sit three buttons: Don't allow, Allow once, Always allow. For each card Allow once lights up yellow and the card moves to a mint tray, until all three are stacked there. Tap a button to choose for the last card."><figcaption>Every send, calendar edit or website action waits for your choice. Illustration, not Google's app.</figcaption></figure>
 
