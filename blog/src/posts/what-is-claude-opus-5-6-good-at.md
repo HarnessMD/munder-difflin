@@ -39,7 +39,7 @@ It is good at slow, careful work that has to be right. Anthropic's launch post s
 
 ### 1. Checking its own work
 
-Fewer made up claims. Klarna's Igor Slutskii replayed nine past production investigations and said: "At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims." That is the whole vibe of this model.
+Fewer made up claims. Klarna's Igor Slutskii replayed nine past production investigations and said: "At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims." That is the whole vibe of this model. For a professor's own test of it, see number 4 in our [AI articles to read](/blog/ai-articles-to-read/).
 
 ### 2. Reading a lot of sources
 

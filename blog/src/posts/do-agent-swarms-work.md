@@ -92,7 +92,7 @@ Use these four rules before you add a second agent.
 <li><strong>Start agents fresh on purpose.</strong> Give each job a clean context, and cap the spend before you scale.</li>
 </ol>
 
-For anything in between, the [orchestration patterns guide](/blog/multi-agent-orchestration-patterns/) shows which shape fits which job. If you have one personal agent and wonder whether a job needs a team at all, [these five questions](/blog/muse-or-office-of-agents/) help you decide.
+For anything in between, the [orchestration patterns guide](/blog/multi-agent-orchestration-patterns/) shows which shape fits which job. Running a small company? Here are [seven articles on AI agents for founders](/blog/ai-agent-articles-for-founders/). If you have one personal agent and wonder whether a job needs a team at all, [these five questions](/blog/muse-or-office-of-agents/) help you decide.
 
 ## How do we apply these rules in our own office?
 

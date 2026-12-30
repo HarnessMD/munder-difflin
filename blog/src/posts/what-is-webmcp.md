@@ -67,7 +67,7 @@ WebMCP lives in your web page, and an [MCP server](/blog/what-is-an-mcp-server/)
 | Whose login | The customer's current session | Its own credentials |
 | Best for | Actions on your site | Background tasks and data |
 
-Chrome says one does not replace the other.
+Chrome says one does not replace the other. For an agent that reads forums and video transcripts for you, see [Agent Reach](/blog/what-is-agent-reach/).
 
 <figure class="mg" data-scene="shutter"><img src="/blog/assets/media/what-is-webmcp/shutter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A corner shop has a front counter and a small side hatch. A customer and a robot are served at the front, under a sign that reads WebMCP: while the page is open. Another robot is served at the hatch, under a sign that reads MCP server: while the server is up. The customer leaves and the front shutter rolls down. The hatch stays lit and hands out one more parcel. Tapping the scene plays it again."><figcaption>WebMCP works while the page is open. An MCP server works while the server is up.</figcaption></figure>
 

@@ -25,7 +25,7 @@ faq:
 
 Gemini 4 Carbon is Google's frontier model for long, hard jobs, at $4.00 input and $20.00 output per million tokens on the paid tier of the Gemini API ([pricing page](https://ai.google.dev/gemini-api/docs/pricing)). Since 15 Dec 2026 it also answers calls to Gemini 4 Argon, which Google has retired from that API ([changelog](https://ai.google.dev/gemini-api/docs/changelog)). Checked 24 Dec 2026.
 
-On 12 Nov 2026 Google added [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/), which it called its daily driver for agentic workflows.
+On 12 Nov 2026 Google added [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/), which it called its daily driver for agentic workflows. On 29 Dec 2026 Google said that an attacker had copied code from versions of Hydrogen and Carbon: [was Gemini hacked?](/blog/was-gemini-hacked/)
 
 On 18 Nov 2026 Google added [Gemini 4 Neon](/blog/gemini-4-neon/), which its [developer guide](https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon) places between Hydrogen and Carbon.
 

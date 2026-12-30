@@ -108,6 +108,8 @@ Three more limits:
 * **It is about temps.** This page does not cover the lasting agents you hire.
 * **The Inbox line is for folders on this computer.**
 
+For limits beyond folders, use our [AI agent permissions checklist](/blog/openai-eim1/).
+
 New to the app? [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) gets you to a first office. If an engine keeps asking you the same question, [why Claude Code keeps asking for permission](/blog/why-does-claude-code-keep-asking-for-permission/) explains the engine's side. Temps are still the eager new hires of the office. They now have a badge that opens the right doors.
 
 <link rel="stylesheet" href="/blog/assets/media/ai-agent-folder-permissions/motion.css"><script defer src="/blog/assets/media/ai-agent-folder-permissions/motion.js"></script>

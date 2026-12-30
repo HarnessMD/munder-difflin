@@ -21,7 +21,7 @@ faq:
   - q: "Is there a hosted Hermes Agent alternative?"
     a: "Claude is the hosted pick. Anthropic's help page (updated 11 Dec 2026) says Cowork runs tasks in the cloud on Pro, Max, Ultra, and Team plans (in beta on Team) and that scheduled tasks do not need your computer to be awake. It needs a paid plan: Pro is $20 a month billed monthly."
   - q: "Can I move from OpenClaw to Hermes Agent?"
-    a: "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". The move goes from OpenClaw to Hermes Agent, not the other way."
+    a: "Yes. The Hermes Agent README, checked 14 Dec 2026, lists `hermes import-agent openclaw`, and says `hermes claw migrate` \"still works as the older spelling\". For the way back, OpenClaw's docs, read 27 Dec 2026, have `openclaw migrate hermes`."
 thumb: "/blog/assets/media/hermes-agent-alternatives/hero.png"
 ---
 
@@ -76,7 +76,7 @@ Licences come from each repo and the Claude price from [claude.com/pricing](http
 
 ## What is the best Hermes Agent alternative?
 
-OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with more channels and native phone apps. Hermes Agent still has the stronger learning story: skills it writes and improves from use, and a documented import from OpenClaw through `hermes import-agent openclaw`.
+OpenClaw, if you like what Hermes Agent does. It does the same job under the same licence, with the larger project behind it and ClawHub, its public skills registry. Both have phone apps, both can write their own skills, and each can import from the other (read 27 Dec 2026). Hermes Agent keeps its memory small and capped.
 
 <figure class="mg" data-scene="lift"><img src="/blog/assets/media/hermes-agent-alternatives/lift.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A lift panel with three buttons: your computer, a server and Anthropic's servers. Each press lights a button and a card slides out with the picks for that floor."><figcaption>Pick by whose computer does the work. Tap a button to change floors.</figcaption></figure>
 
@@ -94,7 +94,7 @@ Claude is the one pick here where the agent work starts on a paid plan: on 19 Oc
 
 Pick by the job first.
 
-- **OpenClaw** if you want Hermes Agent's job with more channels and native phone apps.
+- **OpenClaw** if you want Hermes Agent's job from the larger project, or skills from ClawHub.
 - **Munder Difflin** if you want several agents with different roles on one job.
 - **NanoClaw** if every agent should sit in its own container.
 - **ZeroClaw** if you want one Rust binary running as a service.

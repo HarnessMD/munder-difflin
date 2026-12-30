@@ -3,7 +3,7 @@ title: "Emdash Alternatives: 6 Tools for Parallel Coding Agents (Nov 2026)"
 seoTitle: "6 Emdash Alternatives (Nov 2026): Agents in Worktrees"
 description: "Emdash's desktop app is now Emdash Classic, and new development moved to Emdash 2.0. Six alternatives for parallel agents in worktrees, checked 24 Nov 2026."
 date: 2026-11-06
-updated: 2026-11-24
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -72,7 +72,7 @@ Orchestrator.inc puts one main agent in charge of the workers. Its [README](http
 
 ## 4. T3 Code: if you steer from a phone
 
-T3 Code is a front end for the agents already on your machine. Its [README](https://github.com/pingdotgg/t3code), read 6 Nov 2026, calls it an "agent harness control surface" with a mobile app, a web app and a desktop app. The [T3 Code site](https://t3.codes) says it is "free, open source and fast". The README warns: "We are very very early in this project. Expect bugs."
+T3 Code is a front end for the agents already on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026.
 
 ## 5. Worktrunk: if you only want the worktrees
 
@@ -86,7 +86,7 @@ You may not need a new tool at all. Anthropic's [worktrees docs](https://code.cl
 
 ## What did we leave out?
 
-Two tools that would otherwise fit. [Conductor's announcement](https://www.conductor.build/announcement), read 6 Nov 2026, says it is joining Meta, that from 4 Nov "New users can no longer sign up for Conductor or download the app", and that local Conductor "will start winding down in early 2027". Our [Conductor alternatives](/blog/conductor-alternatives/) page has the full timeline. [Claude Squad](https://github.com/smtg-ai/claude-squad) last released v1.0.20 on 20 Aug 2026, per its GitHub releases, so we kept to tools that shipped more recently.
+Two tools that would otherwise fit. Conductor, because its [announcement](https://www.conductor.build/announcement) closed sign ups on 4 Nov 2026. That has changed: read 28 Dec 2026, it says "We'll still be developing Conductor", and the [home page](https://www.conductor.build) offers the download again. Our [Conductor alternatives](/blog/conductor-alternatives/) page has the full timeline. [Claude Squad](https://github.com/smtg-ai/claude-squad) last released v1.0.20 on 20 Aug 2026, per its GitHub releases, so we kept to tools that shipped more recently.
 
 ## Which one should you pick?
 

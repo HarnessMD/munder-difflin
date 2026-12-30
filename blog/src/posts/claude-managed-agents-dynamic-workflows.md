@@ -3,6 +3,7 @@ title: "Claude Managed Agents dynamic workflows: limits and cost"
 seoTitle: "Claude Managed Agents: dynamic workflows explained"
 description: "Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents. How to turn them on, beta limits and cost, checked 11 Oct 2026."
 date: 2026-10-11
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -12,17 +13,17 @@ tags: ["Concepts", "Claude Code", "AI Agents"]
 faq:
   - q: "Are dynamic workflows in Claude Managed Agents generally available?"
     a: "No. Anthropic's platform release notes entry for October 9, 2026 says dynamic workflows are in beta with the managed-agents-2026-04-01 beta header. The Managed Agents overview says Claude Managed Agents itself is in beta, and that behaviors may be refined between releases."
-  - q: "How many agents can one workflow run start?"
+  - q: "How many agents can one Managed Agents workflow run start?"
     a: "Anthropic's workflow runs page, checked 11 Oct 2026, lists 1,000 agents that a workflow starts over the run's whole life, and 64 threads working at once in one run. It says the API doesn't guarantee the 64, so it can change."
-  - q: "Do dynamic workflows cost extra?"
+  - q: "Do dynamic workflows in Managed Agents cost extra?"
     a: "The workflow runs page says a run has no price of its own. The tokens its agents use are billed like the session's other tokens, at each model's rates. Anthropic's pricing page lists session runtime at $0.08 per session-hour, checked 11 Oct 2026."
   - q: "Can you start a workflow run with an API call?"
     a: "No. The workflow runs page says only the agent starts a run. The multiagent page says you describe the work in a user.message, and the agent determines whether and when to start a run. You steer that choice in the message or in the agent's system prompt."
-  - q: "Are dynamic workflows on by default?"
+  - q: "Are dynamic workflows in Managed Agents on by default?"
     a: "With the multiagent_20261001 type, yes. Anthropic's multiagent page says subagents and workflows are both enabled by default with that type. To turn one off you set it to {\"type\": \"disabled\"}. The older coordinator type can't start workflow runs."
 ---
 
-Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents in the background and combines their results. They have been in beta since 9 October 2026. Our view: a good fit for work with many pieces, and a reason to set a budget first. Checked 11 Oct 2026.
+Dynamic workflows let a Claude Managed Agents agent write a program that runs many agents in the background and combines their results. In Managed Agents they have been in beta since 9 October 2026. Our view: a good fit for work with many pieces, and a reason to set a budget first. Checked 11 Oct 2026.
 
 This page reports what Anthropic's documentation says. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It sits at the local end of this choice, and Managed Agents sits at the hosted end. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
@@ -34,7 +35,7 @@ The overview names four concepts: an agent, an environment, a session and events
 
 It is in beta. The overview says all Managed Agents endpoints require the `managed-agents-2026-04-01` beta header, and that access is enabled by default for all API accounts. If you want the library instead of the hosted service, see [what the Claude Agent SDK is](/blog/what-is-claude-agent-sdk/).
 
-Since 1 Dec 2026 Claude Managed Agents is also in preview on Amazon Bedrock, per [AWS's announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/); see [Claude Managed Agents on Amazon Bedrock](/blog/claude-managed-agents-amazon-bedrock/).
+Since 1 Dec 2026 Claude Managed Agents is also in preview on Amazon Bedrock, per [AWS's announcement](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/); see [Claude Managed Agents on Amazon Bedrock](/blog/claude-managed-agents-amazon-bedrock/). Dynamic workflows aren't available there.
 
 ## What are dynamic workflows?
 
@@ -110,7 +111,7 @@ Claude Code is a separate product. See [Claude Code agent teams](/blog/claude-co
 
 ## What does it mean if you run coding agents on your own computer?
 
-Nothing changes for you today, because this is an API feature for Managed Agents sessions. The overview says sessions store conversation history, sandbox state and outputs server-side, and that Managed Agents is "not currently eligible" for Zero Data Retention.
+This API feature changes nothing for your local agents. Claude Code has had dynamic workflows of its own since May 2026. The overview says Managed Agents sessions store conversation history, sandbox state and outputs server-side, and that Managed Agents is "not currently eligible" for Zero Data Retention, unless you host the whole service yourself (on request).
 
 Our view: pick hosted runs for large batch work, and local agents for daily work in your own repo. See [local-first and cloud agent SDKs](/blog/local-first-vs-cloud-agent-sdks/).
 

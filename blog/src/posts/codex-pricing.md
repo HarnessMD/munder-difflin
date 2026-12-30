@@ -48,7 +48,7 @@ Sources: OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), 
 
 All of them. OpenAI's [help centre](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) says "Codex is included across ChatGPT plans, including Free and Go". The plan decides where you can use it and how much.
 
-The Free and Go cards on the Codex pricing page list the desktop app only, "subject to rollout". Plus is the first card that lists the web, the CLI, the IDE extension and iOS. Codex Cloud, which runs tasks on OpenAI's machines, is for eligible Plus, Pro, Business, Enterprise, Healthcare and Education accounts, subject to rollout and workspace settings, and the help centre says it is not included with Free or Go. [What Codex is](/blog/what-is-codex/) explains each surface.
+The Free and Go cards on the Codex pricing page list the desktop app only, "subject to rollout". Plus is the first card that lists the web, the CLI, the IDE extension and iOS. Codex Cloud, which runs tasks on OpenAI's machines, is for eligible Plus, Pro, Business, Enterprise, Healthcare and Education accounts, subject to rollout and workspace settings, and the help centre says it is not included with Free or Go. [What Codex is](/blog/what-is-codex/) explains each surface. [What Codex Cloud is](/blog/what-is-codex-cloud/) covers the cloud part.
 
 {% img "note-1" %}
 

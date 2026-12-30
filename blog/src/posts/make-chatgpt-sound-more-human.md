@@ -99,7 +99,7 @@ It does not help when the problem is not the patterns.
 * **Thin content.** Wikipedia says the list is "descriptive, not prescriptive" and that the patterns are signs of a problem, "not the problem itself". A draft with nothing to say stays empty after the edit. For that problem, see [what AI slop is](/blog/what-is-ai-slop/) and how to put your own facts in first.
 * **Clean drafts.** As the run shows, a short draft from a newer model may have little to remove.
 
-If you want plainer sentences as well, our [ASD-STE100 prompting](/blog/asd-ste100-prompting/) page has a one line trick for that. If you write in ChatGPT all day, [ChatGPT Work](/blog/chatgpt-work/) explains its newer modes.
+If you want plainer sentences as well, our [ASD-STE100 prompting](/blog/asd-ste100-prompting/) page has a one line trick for that. If you write in ChatGPT all day, [ChatGPT Work](/blog/chatgpt-work/) explains its newer modes. For a longer rule set of 26 patterns, see [the humanizer skill](/blog/humanizer-skill/) and how to keep your facts when you use it.
 
 Keep the prompt in a note and paste it under your next draft. If you want a team of agents that drafts, checks and edits for you, get [Munder Difflin](https://harnessmd.com/download?src=make-chatgpt-sound-more-human&cta=end).
 

@@ -2,7 +2,7 @@
 title: "What Is Codex? OpenAI's Coding Agent, Its Free Plan and Models"
 description: "Codex is OpenAI's coding agent for your terminal, editor, desktop app and cloud. ChatGPT Free, Go, Plus and Pro include it. Plans and models, 27 Dec 2026."
 date: 2026-10-02
-updated: 2026-12-29
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -41,7 +41,7 @@ Codex runs on your machine through the CLI, your editor or the desktop app, and 
 | Codex CLI | Your terminal | Scripts, CI, keyboard people |
 | IDE extension | VS Code, Cursor, Windsurf; Xcode and JetBrains have their own integrations | Edits beside open files |
 | ChatGPT desktop app | Your computer, one workspace for chats and projects | Parallel projects, files, scheduled tasks |
-| Codex Cloud | OpenAI's machines, from a published environment | Long tasks while your laptop sleeps |
+| Codex Cloud | OpenAI's machines, from a default or published environment | Long tasks while your laptop sleeps |
 
 ### Codex CLI
 
@@ -53,7 +53,7 @@ OpenAI's [IDE page](https://developers.openai.com/codex/ide) says VS Code and co
 
 ### Codex Cloud
 
-Codex Cloud runs a task in its own workspace on OpenAI's machines. OpenAI's [cloud page](https://developers.openai.com/codex/cloud) says you choose GitHub repositories, Codex "inspects your repositories, installs dependencies and tools, and tests the workflow", and you publish that environment once. Each later task starts from it, "can keep working while your computer is asleep", and you review from the web, mobile or desktop app.
+Codex Cloud runs a task in its own workspace on OpenAI's machines. OpenAI's [cloud page](https://learn.chatgpt.com/docs/cloud) says you can start without choosing a repository if the default environment is available. To reuse a setup, you create an environment: you choose the repositories, Codex installs dependencies and tools and tests the workflow, and you publish it. Each task has its own workspace, "can keep working while your computer is asleep", and you review from the web, mobile or desktop app. Plans, setup and the iPhone app preview are in our [Codex Cloud guide](/blog/what-is-codex-cloud/).
 
 {% img "note-1" %}
 
@@ -71,7 +71,7 @@ Yes, with limits: OpenAI's pricing page lists Codex for ChatGPT Free, Go, Plus, 
 | Go | $8 a month | Same as Free, for lightweight coding tasks |
 | Plus | $20 a month | Web, CLI, IDE extension and iOS; automatic code review and Slack; models include GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna |
 | Pro | From $100 a month ($100, $200 or $500) | Everything in Plus; [Ultrafast mode](https://learn.chatgpt.com/docs/agent-configuration/speed) on Pro $200 (GPT-6.2 Sol only) and $500 |
-| Business | $20 per user a month, billed annually; $25 per user a month billed monthly | Desktop and mobile apps, larger virtual machines for cloud chats |
+| Business, [Standard seat](https://help.openai.com/en/articles/8792828) | $20 per user a month billed annually or $25 per user a month billed monthly | Desktop and mobile apps, larger virtual machines for cloud chats |
 | API key | API rates | CLI, SDK and IDE extension, no cloud features |
 
 So you can try Codex for nothing, and the cloud integrations start at Plus. Our [Codex pricing](/blog/codex-pricing/) page covers usage limits and API rates, and [Codex plan tips](/blog/codex-max-plan-tips/) cover stretching a Pro plan.

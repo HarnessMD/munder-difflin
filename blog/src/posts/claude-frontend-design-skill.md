@@ -109,7 +109,7 @@ A fifth, UI UX Pro Max, works from searchable lists of styles and palettes: [our
 
 <figure class="mg" data-scene="house"><img src="/blog/assets/media/claude-frontend-design-skill/house.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A web page shaped like a small house stands on a lawn as a dotted outline. An architect unrolls a drawing, labelled plan: frontend design, and the house fills in. An inspector sticks small flags at a door handle and a window, labelled review: Vercel guidelines. A repair cart swaps only the porch, labelled refine: Impeccable. Tapping the scene plays it again."><figcaption>Plan: frontend design. Review: Vercel guidelines. Refine: Impeccable.</figcaption></figure>
 
-Impeccable and Taste Skill can also run programs on your computer. Before you install any community skill, [check it first](/blog/check-agent-skill-before-install/).
+Impeccable and Taste Skill can also run programs on your computer. Before you install any community skill, [check it first](/blog/check-agent-skill-before-install/). To start from a finished, film style design, see [what MotionSites offers](/blog/what-is-motionsites/).
 
 ## For work bigger than one page
 

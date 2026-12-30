@@ -75,7 +75,7 @@ The same page gives `ollama launch claude --model qwen4` to use it from Claude C
 llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF
 ```
 
-Adding `--spec-type draft-mtp --spec-draft-n-max 3` turns on the optional MTP speculative decoding head. For the 1.0 release itself, see [llama.cpp 1.0](/blog/llama-cpp-1-0/).
+Adding `--spec-type draft-mtp --spec-draft-n-max 3` turns on the optional MTP speculative decoding head. For the 1.0 release itself, see [llama.cpp 1.0](/blog/llama-cpp-1-0/). If the model is bigger than your graphics card, see [what Strata does](/blog/what-is-strata/).
 
 **vLLM, SGLang or Transformers.** The card says the weights work with "Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc." and links a recipe for each serving engine rather than a command. Its client example then points the OpenAI library at your server:
 

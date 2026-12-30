@@ -92,7 +92,7 @@ By the makers' own rules, read 25 Dec 2026, importing a 60 minute webinar uses 6
 
 ## Should a marketer use Claude Code instead?
 
-Only if the files are on your computer and a terminal doesn't put you off. Claude Code is in every paid Claude plan and shares its limits. With the free [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), it can cut pauses, make a clip vertical and caption it on your own machine. Its README, read 25 Dec 2026, says captions from speech need a speech model, set up once. Our [guide to editing video with Claude Code](/blog/claude-code-ffmpeg-skill-video-editing/) covers the route; it predates version 5.0, so follow the README where commands differ.
+Only if the files are on your computer and a terminal doesn't put you off. Claude Code is in every paid Claude plan and shares its limits. With the free [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill), it can cut pauses, make a clip vertical and caption it on your own machine. Its README, read 25 Dec 2026, says captions from speech need a speech model, set up once. Our [guide to editing video with Claude Code](/blog/claude-code-ffmpeg-skill-video-editing/) covers the route step by step.
 
 ## When is Claude the wrong tool?
 
