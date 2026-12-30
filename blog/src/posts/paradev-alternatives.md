@@ -76,7 +76,7 @@ Emdash Classic is the open source desktop app, and new features now go elsewhere
 
 ## 5. T3 Code: if you steer from your phone
 
-T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026.
+T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026. Before you switch, read its [open bugs](/blog/why-t3-code-sucks/).
 
 ## 6. Claude Code --worktree: if you add nothing
 

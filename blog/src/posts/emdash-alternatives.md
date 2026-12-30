@@ -72,7 +72,7 @@ Orchestrator.inc puts one main agent in charge of the workers. Its [README](http
 
 ## 4. T3 Code: if you steer from a phone
 
-T3 Code is a front end for the agents already on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026.
+T3 Code is a front end for the agents already on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026. Not sure? Read [should you use T3 Code?](/blog/should-you-use-t3-code/)
 
 ## 5. Worktrunk: if you only want the worktrees
 

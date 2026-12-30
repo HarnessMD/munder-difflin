@@ -192,12 +192,44 @@
     <summary>Parallel coding agents compared: what subagents, worktrees and cloud agents keep apart, the start command in four tools, the cost, and a safe first try.</summary>
   </entry>
   <entry>
+    <title>Is T3 Code Good? Why You Should Use It, and Why You Shouldn&#39;t</title>
+    <link href="https://munderdiffl.in/blog/should-you-use-t3-code/" />
+    <id>https://munderdiffl.in/blog/should-you-use-t3-code/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>Is T3 Code good for you? Six reasons to use it, six reasons not to, and a one afternoon trial that settles it. From its docs and open issues.</summary>
+  </entry>
+  <entry>
     <title>Startup Hiring in 2027: Which Roles Go to Agents, Which to People First?</title>
     <link href="https://munderdiffl.in/blog/startup-hiring/" />
     <id>https://munderdiffl.in/blog/startup-hiring/</id>
     <published>2026-12-30T00:00:00.000Z</published>
     <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
     <summary>Startup hiring in 2027: twelve early jobs split between AI agents and people, a one page test before you open a role, and what research says about juniors.</summary>
+  </entry>
+  <entry>
+    <title>T3 Code Alternative for Knowledge Work: One Agentic Workspace</title>
+    <link href="https://munderdiffl.in/blog/t3-code-alternative-for-knowledge-work/" />
+    <id>https://munderdiffl.in/blog/t3-code-alternative-for-knowledge-work/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Use Cases" />
+    <summary>A T3 Code alternative for people who don&#39;t live in code: what an agentic workspace is, and a first job for ten kinds of knowledge work.</summary>
+  </entry>
+  <entry>
+    <title>T3 Code Alternatives for Founders: 5 Picks for More Than Code</title>
+    <link href="https://munderdiffl.in/blog/t3-code-alternatives-for-founders/" />
+    <id>https://munderdiffl.in/blog/t3-code-alternatives-for-founders/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>T3 Code alternatives for founders who also do sales, research and support: five apps compared by the job, the price and who has to say yes.</summary>
+  </entry>
+  <entry>
+    <title>T3 Code, but 10x More Fun: Pixel Agents and Other Tiny Offices</title>
+    <link href="https://munderdiffl.in/blog/t3-code-but-fun/" />
+    <id>https://munderdiffl.in/blog/t3-code-but-fun/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>Want T3 Code with more fun? Pixel Agents, Munder Difflin, pixtuoid and Claude Office show your AI agents as small characters at work.</summary>
   </entry>
   <entry>
     <title>Was Gemini Hacked? What Google Says Was Copied, and What to Do</title>
@@ -246,6 +278,22 @@
     <published>2026-12-30T00:00:00.000Z</published>
     <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler.</summary>
+  </entry>
+  <entry>
+    <title>What Is T3 Code? What It Does, What It Costs and Who It&#39;s For</title>
+    <link href="https://munderdiffl.in/blog/what-is-t3-code/" />
+    <id>https://munderdiffl.in/blog/what-is-t3-code/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>What is T3 Code? A free app that controls coding agents you already have, such as Claude Code and Codex. What you still pay, and how to try it safely.</summary>
+  </entry>
+  <entry>
+    <title>Why T3 Code Sucks to Use in 2027: 8 Open Bugs, With Links</title>
+    <link href="https://munderdiffl.in/blog/why-t3-code-sucks/" />
+    <id>https://munderdiffl.in/blog/why-t3-code-sucks/</id>
+    <published>2026-12-30T00:00:00.000Z</published>
+    <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
+    <summary>Why T3 Code sucks for some heavy users. Eight open reports on crashes, disk writes and stuck agents, plus who might want to stay.</summary>
   </entry>
   <entry>
     <title>AI Engineer Interview Questions: 7 to Ask, and 5 Practical Tests</title>
@@ -438,53 +486,5 @@
     <published>2026-12-27T00:00:00.000Z</published>
     <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
     <summary>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</summary>
-  </entry>
-  <entry>
-    <title>Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?</title>
-    <link href="https://munderdiffl.in/blog/claude-for-excel/" />
-    <id>https://munderdiffl.in/blog/claude-for-excel/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude for Excel, Word and PowerPoint: what the add in changes, what it costs, what data is kept, and when Microsoft Copilot is the better route.</summary>
-  </entry>
-  <entry>
-    <title>Codex Reset: When Your Limits Reset and How to Check</title>
-    <link href="https://munderdiffl.in/blog/codex-reset/" />
-    <id>https://munderdiffl.in/blog/codex-reset/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Codex reset rules, checked 27 Dec 2026: which limit comes back when on Go, Plus, Pro and Business, where to see the time, and when to spend a banked reset.</summary>
-  </entry>
-  <entry>
-    <title>How to Connect Meta Muse to Your Munder Difflin Office Over MCP</title>
-    <link href="https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/" />
-    <id>https://munderdiffl.in/blog/connect-munder-difflin-to-meta-muse/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Connect Munder Difflin to Meta Muse with a private custom connector: the address, what you need first, the steps, the 20 tools and how approvals work.</summary>
-  </entry>
-  <entry>
-    <title>Does Claude Train on Your Data? What Each Plan Does and Where the Switch Is</title>
-    <link href="https://munderdiffl.in/blog/does-claude-train-on-your-data/" />
-    <id>https://munderdiffl.in/blog/does-claude-train-on-your-data/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Does Claude train on your data? What Free, Pro, Max, Ultra, Team, Enterprise and the API do, where the switch is, and four checks before you paste.</summary>
-  </entry>
-  <entry>
-    <title>Does Claude Watermark Text? What It Marks and Who Can Check</title>
-    <link href="https://munderdiffl.in/blog/does-claude-watermark-text/" />
-    <id>https://munderdiffl.in/blog/does-claude-watermark-text/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Does Claude watermark text? Yes, in the word choice, with no name attached. Which models, who can use the detector, and one line to tell a client.</summary>
-  </entry>
-  <entry>
-    <title>Meta&#39;s Real AI Strategy: Personal Superintelligence, Not Another Chatbot</title>
-    <link href="https://munderdiffl.in/blog/meta-ai-strategy/" />
-    <id>https://munderdiffl.in/blog/meta-ai-strategy/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Meta&#39;s AI strategy in its own words, a dated list of what it shipped or only announced in 2026, and what to do if you have to choose AI tools this week.</summary>
   </entry>
 </feed>

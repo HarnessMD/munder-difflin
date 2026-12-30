@@ -73,7 +73,7 @@ Munder Difflin runs a team of AI agents for all kinds of knowledge work, coding 
 
 ## 3. T3 Code: steer agents from your phone
 
-T3 Code drives the agents already on your machine from one interface. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, says "Start a thread at your desk, then approve the next step from your phone." It works with Claude Code, Codex, Grok Build, OpenCode and more, with iOS and Android apps. It is free, and its source code is MIT licensed. [v0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) came out on 26 Dec 2026. We think it suits people who want threads more than boards; see [T3 Code alternatives](/blog/t3-code-alternatives/).
+T3 Code drives the agents already on your machine from one interface. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, says "Start a thread at your desk, then approve the next step from your phone." It works with Claude Code, Codex, Grok Build, OpenCode and more, with iOS and Android apps. It is free, and its source code is MIT licensed. [v0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) came out on 26 Dec 2026. We think it suits people who want threads more than boards; see [T3 Code alternatives](/blog/t3-code-alternatives/). New to it? Read [what T3 Code is](/blog/what-is-t3-code/).
 
 ## 4. Paradev: worktrees and Linear on a Mac
 

@@ -100,7 +100,7 @@ Pick by whether you want to write code and what work the team does.
 - **Munder Difflin** for a ready desktop office for any knowledge work, coding included.
 - **OpenHands** for an always on coding team on a server.
 - **CrewAI** or **AG2** to build your own in Python.
-- **Pixel Agents** or **AgentOffice** to watch agents as pixel art.
+- **Pixel Agents** or **AgentOffice** to watch agents as pixel art. More in [T3 Code, but fun](/blog/t3-code-but-fun/).
 - **Claude Squad** for parallel coding sessions in the terminal.
 
 For Claude Code in particular, see [the best Claude Code multi agent tools](/blog/best-claude-code-multi-agent-tools/).

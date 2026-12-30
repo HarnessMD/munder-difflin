@@ -231,7 +231,7 @@ h1{font:900 clamp(38px,5.4vw,66px)/1.02 var(--sans);letter-spacing:-.045em;margi
 
 /* ---------- the use case card: one feature, a small app mock ---------- */
 .usecase{position:relative;margin:56px 0 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 30px 30px;background:#FFFBF0;border:1px solid var(--acc-line);border-radius:18px;transform:rotate(-.6deg)}
-@media (min-width:900px){.usecase{grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:center;gap:36px;padding:36px 36px 36px 40px}}
+@media (min-width:900px){.usecase{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:36px;padding:36px 36px 36px 40px}}
 .uc-k{display:flex;align-items:center;gap:10px;margin:0 0 14px!important;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc-text)}
 .uc-k .chip{height:26px;font-size:11px}
 .uc-h{font:900 clamp(26px,2.6vw,34px)/1.08 var(--sans);letter-spacing:-.04em;margin:0 0 12px!important}
