@@ -3,7 +3,7 @@
  * Agent-provider registry tests. Self-contained, no test framework — run with
  * `node test/agent-provider.test.cjs` (mirrors test/kg-core.test.cjs). The
  * registry lives in TypeScript (src/shared/agentProvider.ts), so we transpile it
- * and its two dependency-free command-group siblings with the bundled `typescript`
+ * and its dependencies with the bundled `typescript`
  * compiler into a temp dir and require the result. Exercises the copilot preset
  * (GitHub Copilot CLI) end to end: registration, command inference, the interactive
  * flag shape, and the model/resume passthrough — alongside the pre-existing codex
@@ -18,7 +18,7 @@ const ts = require('typescript');
 
 const SHARED = path.join(__dirname, '..', 'src', 'shared');
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'agentprov-'));
-for (const name of ['claudeCommands', 'codexCommands', 'grokCommands', 'agentProvider']) {
+for (const name of ['claudeCommands', 'codexCommands', 'grokCommands', 'commandLine', 'agentProvider']) {
   const src = fs.readFileSync(path.join(SHARED, `${name}.ts`), 'utf8');
   const js = ts.transpileModule(src, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
@@ -43,6 +43,13 @@ test('copilot is a recognized, selectable provider', () => {
 test('inferAgentProvider maps the copilot binary (with path/flags) to copilot', () => {
   assert.strictEqual(ap.inferAgentProvider('copilot'), 'copilot');
   assert.strictEqual(ap.inferAgentProvider('/usr/local/bin/copilot --model gpt-5.4'), 'copilot');
+});
+
+test('provider inference uses the quoted executable, not its arguments', () => {
+  assert.strictEqual(ap.inferAgentProvider('"C:\\Program Files\\GitHub\\copilot.cmd" --model x'), 'copilot');
+  assert.strictEqual(ap.inferAgentProvider("'/opt/Agent Tools/cursor-agent' --model x"), 'cursor');
+  assert.strictEqual(ap.inferAgentProvider('"/opt/Agent Tools/wrapper" codex'), 'custom');
+  assert.strictEqual(ap.inferAgentProvider('"codex"', 'custom'), 'custom');
 });
 
 test('copilot preset builds the documented interactive shape', () => {
