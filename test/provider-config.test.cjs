@@ -113,6 +113,68 @@ test('provider commands use matching models and equivalent bypass modes', () => 
   );
 });
 
+test('a configured engine keeps its path and its own permission flags', () => {
+  const codex = 'C:\\x\\codex.exe --sandbox read-only';
+  assert.equal(buildSpawnCommand({ defaultCommand: codex, autoMode: true }), codex);
+  assert.equal(buildSpawnCommand({ defaultCommand: codex, autoMode: false }, undefined, 'codex'), codex);
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: '/opt/bin/gemini --approval-mode=plan', autoMode: true }, 'pro', 'gemini'),
+    '/opt/bin/gemini --approval-mode=plan --model pro'
+  );
+});
+
+test('auto mode does not add a second permission mode to a Claude command', () => {
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'claude --permission-mode plan', autoMode: true }, undefined, 'claude'),
+    'claude --permission-mode plan'
+  );
+});
+
+test('auto mode still applies when the configured command states no permission', () => {
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: '/opt/bin/codex --search', autoMode: true }, undefined, 'codex'),
+    '/opt/bin/codex --search -a never -s workspace-write'
+  );
+});
+
+test('picking a model replaces the model in the configured command', () => {
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'claude --model old --verbose', autoMode: false }, 'new', 'claude'),
+    'claude --model new --verbose'
+  );
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'codex -m old', autoMode: false }, 'new', 'codex'),
+    'codex --model new'
+  );
+});
+
+test('another engine is picked: its own command is used, without the configured flags', () => {
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'C:\\x\\codex.exe --sandbox read-only', autoMode: true }, undefined, 'claude'),
+    'claude --permission-mode bypassPermissions'
+  );
+  assert.equal(
+    buildSpawnCommand({ defaultCommand: 'claude --permission-mode plan', autoMode: true }, undefined, 'codex'),
+    'codex -a never -s workspace-write'
+  );
+});
+
+test('plain commands, wrappers and model names with spaces are built as before', () => {
+  assert.equal(buildSpawnCommand({ defaultCommand: 'codex', autoMode: true }), 'codex -a never -s workspace-write');
+  assert.equal(buildSpawnCommand({ defaultCommand: '', autoMode: true }), 'claude --permission-mode bypassPermissions');
+  const wrapper = { defaultCommand: 'my-claude.sh --team docs', autoMode: true };
+  assert.equal(buildSpawnCommand(wrapper), 'my-claude.sh --team docs');
+  assert.equal(buildSpawnCommand(wrapper, 'opus', 'custom'), 'my-claude.sh --team docs');
+  assert.equal(
+    buildSpawnCommand(wrapper, 'opus', 'claude'),
+    'my-claude.sh --team docs --model opus --permission-mode bypassPermissions'
+  );
+  assert.equal(
+    buildSpawnCommand(autoConfig, 'Gemini 3.1 Pro (High)', 'antigravity'),
+    'agy --model "Gemini 3.1 Pro (High)" --dangerously-skip-permissions'
+  );
+});
+
 test('model picker options stay provider-specific', () => {
   assert.equal(
     modelsForProvider('claude').find((model) => model.id === 'claude-opus-5')?.label,

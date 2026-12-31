@@ -5,7 +5,8 @@ import {
   providerPreset,
   inferAgentProvider,
   isClaudeProvider,
-  configuredCommandServes,
+  commandForExplicitProvider,
+  hasAutoModeStance,
   type AgentProvider,
   type AgentProviderPreset
 } from '@shared/agentProvider';
@@ -16,6 +17,8 @@ import type {
 } from '@shared/triggers';
 import type { TaskHygieneConfig } from '@shared/taskHygiene';
 import type { SlackMode, SlackTriage } from '@shared/slackMode';
+import { tokenizeCommand } from '@shared/commandLine';
+import { commandWithModel } from '@shared/liveModel';
 import { modelLabel } from '@shared/engine';
 import modelCatalog from '@shared/modelCatalog.json';
 import type { CatalogModel, ModelCatalog } from '@shared/modelCatalogPayload';
@@ -453,39 +456,17 @@ export function decodeProviderModel(value: string): {
   }
 }
 
-/** Build the command line to feed into spawnPty, honoring the provider's flags,
- *  autoMode, and an optional per-agent model override. An explicit provider
- *  selects its own binary (#551); Claude keeps the user's configured
- *  `defaultCommand` only while that command is Claude's or an unidentified
- *  wrapper; other providers use their preset binary so the app works without
- *  Claude installed. */
+/** Build a spawn command: the configured one if it serves `provider`, else the preset binary (#551). */
 export function buildSpawnCommand(
   config: Pick<HarnessConfig, 'defaultCommand' | 'autoMode'>,
   model?: string,
   provider: AgentProvider = inferAgentProvider(config.defaultCommand)
 ): string {
   const preset = providerPreset(provider);
-  // Claude keeps the user's configured defaultCommand when it serves Claude (the
-  // plain CLI, extra flags, or a wrapper); a Claude god with a Codex default
-  // used to launch codex. Custom falls back to it too; every other provider
-  // (codex, grok, kimi, agy) uses its preset binary so the app works even
-  // without Claude installed.
-  const base =
-    provider === 'claude'
-      ? (configuredCommandServes('claude', config.defaultCommand) ? (config.defaultCommand ?? '').trim() : preset.defaultCommand)
-      : provider === 'custom'
-        ? config.defaultCommand || ''
-        : preset.defaultCommand;
-  let cmd = base;
-  if (preset.supportsModel && model && preset.modelFlag) {
-    // Quote model values that contain whitespace (agy labels like
-    // "Gemini 3.1 Pro (High)") so the command tokenizer keeps them one arg.
-    const m = /\s/.test(model) ? `"${model}"` : model;
-    cmd = `${cmd} ${preset.modelFlag} ${m}`;
+  let cmd = commandWithModel(commandForExplicitProvider(provider, config.defaultCommand), model, provider);
+  // A permission the user already set wins over auto mode.
+  if (config.autoMode && preset.autoFlag && !hasAutoModeStance(tokenizeCommand(cmd), provider)) {
+    cmd = `${cmd} ${preset.autoFlag}`;
   }
-  // Auto (skip-permissions) mode appends each provider's own flag — Claude's
-  // bypassPermissions, Codex's dangerous bypass, Grok's always-approve, Kimi's
-  // auto, or agy's skip flag.
-  if (config.autoMode && preset.autoFlag) cmd = `${cmd} ${preset.autoFlag}`;
   return cmd;
 }
