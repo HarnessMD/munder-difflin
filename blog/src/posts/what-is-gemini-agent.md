@@ -30,7 +30,7 @@ This explainer is part of our [Concepts hub](/blog/topics/concepts/), which cove
 
 **The Gemini agent is one continuous Gemini chat that can also do work for you**. Google's [release notes](https://gemini.google/release-notes/) for 14 Dec 2026 introduce it as "personal, proactive, and powerful, now in one continuous conversation". Quick questions, ongoing plans and background tasks share the same thread, and the [help page](https://support.google.com/gemini?p=ongoing_chat) says that thread syncs across your signed in devices.
 
-It does three things a plain chat does not:
+The agent brings three features into one chat.
 
 * **Background tasks.** Ask it to compare products or draft an email and keep chatting while it works.
 * **Proactive updates.** A morning check in, plus alerts when a flight is delayed or a delivery is back ordered.
@@ -38,7 +38,7 @@ It does three things a plain chat does not:
 
 The agent chat has no model picker. It runs on Gemini 4 Hydrogen and takes extra time for multi step work, per the help page, read 24 Dec 2026.
 
-<figure class="mg" data-scene="thread"><img src="/blog/assets/media/what-is-gemini-agent/thread.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white paper strip unrolls from a soft white roll labelled one continuous conversation. Cards drop onto it in turn: a sky card reading morning brief, Gmail and Calendar; a lilac card reading Quick questions, the same thread; a mint card reading Background tasks, compare products, with a blue progress bar that fills; and a yellow card reading Schedules, Every Monday at 8 AM, which clips on last and swings. Tap the strip to switch the background task to draft an email."><figcaption>Questions, tasks, schedules and the morning brief share one chat. Illustration, not Google's app.</figcaption></figure>
+<figure class="mg" data-scene="thread"><img src="/blog/assets/media/what-is-gemini-agent/thread.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white paper strip unrolls from a soft white roll labelled one continuous conversation. Cards drop onto it in turn: a sky card reading morning brief, Gmail and Calendar; a lilac card reading Quick questions, the same thread; a mint card reading Background tasks, compare products, with a blue progress bar that fills; and a yellow card reading Schedules, Every Monday at 8 AM, which clips on last and swings. Tap the strip to switch the background task to draft an email."><figcaption>Questions, tasks and schedules share one chat. The morning brief can appear there or arrive by text if you use Text with Gemini in the US. Illustration, not Google's app.</figcaption></figure>
 
 ## Who can get the Gemini agent, and what does it cost?
 
@@ -60,17 +60,17 @@ The help page warns Google is "releasing this experience gradually", so it may n
 
 ## What can the Gemini agent do on its own?
 
-**It can work across Gmail, Calendar, Drive and the web, and it asks before it acts**. The overview page lists pulling details from emails onto your calendar, drafting Gmail replies and comparing prices. The overview page says it can call local businesses in the US, Canada and Australia, and check out with Google Pay in the US; the release notes mention both for the US only.
+**It can work across Gmail, Calendar, Drive and the web, and it is designed to ask before sensitive actions**. The overview page lists pulling details from emails onto your calendar, drafting Gmail replies and comparing prices. The overview page says it can call local businesses in the US, Canada and Australia, and check out with Google Pay in the US; the release notes mention both for the US only.
 
 Its limits, from the help page:
 
-* **Permission first.** Before it sends an email, updates an event or acts on a website, it asks: **Don't allow**, **Allow once** or **Always allow**. "Always allow" also applies to normal task threads.
+* **Permission first?** When Gemini acts on a website or in a connected app, [some steps are allowed by default](https://support.google.com/gemini/answer/18766567?hl=en). When it asks, you may see **Don't allow**, **Allow once** or **Always allow**. "Always allow" saves your choice for that action in this chat and future tasks. Gemini is still designed to ask before it sends an email or updates an event.
 * **You can take over.** A small browser preview sits at the top of the chat, and **Activity** shows live steps with a **Stop** button.
 * **Five commitments at a time.** It tracks up to 5 confirmed items, such as a flight or a delivery, and stops when they finish.
 
 Gemini Spark fans will recognise the parts: Google's [Gemini about page](https://gemini.google/us/about/?hl=en) now says "Gemini Spark is now Tasks in Gemini". Tasks in Gemini went [free on 17 Nov 2026](https://gemini.google/us/release-notes/?hl=en) in six countries, and by 14 December in [190+](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/). The help page lists tasks in Gemini as a setting you must turn on before the agent works. Our post on [Gemini Spark, now Tasks in Gemini](/blog/what-is-gemini-spark/) covers its plans, US prices and limits, as checked on 28 Dec 2026.
 
-<figure class="mg" data-scene="approve"><img src="/blog/assets/media/what-is-gemini-agent/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, under the heading Permission first, a stack of three task cards, sky, lilac and blue, waits in a slot: sends an email, updates an event, acts on a website. Below the slot sit three buttons: Don't allow, Allow once, Always allow. For each card Allow once lights up yellow and the card moves to a mint tray, until all three are stacked there. Tap a button to choose for the last card."><figcaption>Every send, calendar edit or website action waits for your choice. Illustration, not Google's app.</figcaption></figure>
+<figure class="mg" data-scene="approve"><img src="/blog/assets/media/what-is-gemini-agent/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, under the heading Permission first, a stack of three task cards, sky, lilac and blue, waits in a slot: sends an email, updates an event, acts on a website. Below the slot sit three buttons: Don't allow, Allow once, Always allow. For each card Allow once lights up yellow and the card moves to a mint tray, until all three are stacked there. Tap a button to choose for the last card."><figcaption>Your choice counts: Always allow can cover later steps too. Illustration, not Google's app.</figcaption></figure>
 
 ## How does the Gemini agent compare with agents you run yourself?
 

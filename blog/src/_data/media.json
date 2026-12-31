@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: What Was Taken From Google, 30 Dec 2026",
+    "title": "Agent Tools Today: A Free Design Tool, 31 Dec 2026",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 30 Dec 2026. A white card lists iPhone previews, Stem Fission and Kalino beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 31 Dec 2026. A white card lists Bleed, Hardwire and Flywheel beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -1161,29 +1161,15 @@
     "youtube": []
   },
   "give-claude-code-long-term-memory": {
-    "title": "How to Give Claude Code Long-Term Memory",
+    "title": "Claude Code Memory: What It Remembers by Itself, and How to Correct It",
     "category": "memory",
     "hero": {
       "file": "assets/media/give-claude-code-long-term-memory/hero.png",
-      "alt": "Illustration: How to Give Claude Code Long-Term Memory",
-      "prompt": "Hero image for a blog post titled \"How to Give Claude Code Long-Term Memory\". The post is about: Claude Code forgets between sessions. Here's how a markdown-first memory layer with semantic recall lets your agents remember across runs.",
+      "alt": "Pixel art. A small agent scratches its head over an empty page at a tiny desk. Behind it a huge, friendly light blue elephant fills the room and holds out a small yellow sticky note with its trunk. Title: Claude Code memory.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/give-claude-code-long-term-memory/note-1.png",
-        "alt": "Hand-drawn sketch from “How to Give Claude Code Long-Term Memory”",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/give-claude-code-long-term-memory/note-2.png",
-        "alt": "Hand-drawn sketch from “How to Give Claude Code Long-Term Memory”",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "grok-bot-alternatives": {
     "title": "Grok Bot Alternatives: Six Picks, Grouped by What You Want",
@@ -9927,6 +9913,116 @@
     "hero": {
       "file": "assets/media/t3-code-alternative-for-knowledge-work/hero.png",
       "alt": "Pixel art. A big doll's house stands with its front open. In six bright rooms one person and one small agent work side by side: at a blackboard, a microscope, a table full of receipts, a drawing table, a bookshelf and a map. Another agent carries a sheet of paper up the stairs. A gray cat fills the whole attic and sleeps. Title: One Workspace for Every Kind of Work.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-hindsight": {
+    "title": "What Is Hindsight? AI Memory for Agents, Privacy, and Hindsight vs Mem0",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-hindsight/hero.png",
+      "alt": "Pixel art. An agent rolls through the office on a desk chair, eyes ahead, scarf flying, with a huge car mirror fixed to its head. The mirror shows a person waving at a sunny desk with papers and a tall yellow flower, while the real desk behind the chair is empty. Title: What is Hindsight?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "forward-deployed-engineer": {
+    "title": "Forward Deployed Engineer: What It Is, and How to Do the Job Yourself",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/forward-deployed-engineer/hero.png",
+      "alt": "Pixel art. In a sunny packing hall a small desk with a lamp, a plant and a laptop rides on a conveyor belt between parcels. The cheerful person at it holds a notebook, a packer beside the belt shows them a parcel, and a small agent sits on the next parcel. Title: Forward deployed engineer: do the job yourself.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-an-agentic-os": {
+    "title": "What Is an Agentic OS? Five Questions Before You Pay for One",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-an-agentic-os/hero.png",
+      "alt": "Pixel art. A founder on a ladder lifts the lid of a gift box as tall as the room, with an enormous yellow bow. The cut open side shows a huge empty space and, at the bottom, one tiny desk where a small agent looks up and waves. Title: What is an agentic OS?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-usage-limits": {
+    "title": "Claude Usage Limits: Which One You Hit, When It Resets, and What to Do",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-usage-limits/hero.png",
+      "alt": "Pixel art. In a bright office a big, softly glowing robot sleeps in a hammock between two desks that lean in under its weight, a small round clock hanging from its toe. Two colleagues tiptoe past with a finger on their lips, and a person waits beside it with a half finished page and a pencil. Title: Claude usage limits: what to do now.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ollama-agent": {
+    "title": "Ollama Agent: Ask, Auto or Full, and What Each Mode Runs Without You",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ollama-agent/hero.png",
+      "alt": "Pixel art. In a bright classroom corner a small agent leans over a test paper as big as a bed sheet and draws an enormous mint tick across it with a giant pencil, glancing sideways. A person stands in the doorway with folded arms and looks doubtful. Title: Ollama's agent: ask, auto or full?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "cline-replit": {
+    "title": "Cline Is Joining Replit: What to Do Before 15 January",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/cline-replit/hero.png",
+      "alt": "Pixel art. A mint and vanilla ice cream cone as tall as the room stands in a big blue flowerpot in a sunny office, and the first drops run down its side. A developer with a very serious face stands on a ladder and holds up a tiny, clean spoon. A small agent pushes an empty bathtub on wheels towards the cone. A calendar page on the wall reads 15 January. Title: Cline joins Replit: your list before 15 January.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "karpathy-llm-wiki": {
+    "title": "Karpathy LLM Wiki: How to Set It Up, With the Prompt",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/karpathy-llm-wiki/hero.png",
+      "alt": "Pixel art. A big mint green tree grows out of an open cardboard box full of papers. Its leaves are small white pages joined by twigs into one web. A small agent on a ladder clips on one more page with a clothes peg, and a person leaning on the box looks up, delighted, with the next paper in one hand. Title: Karpathy LLM wiki.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "chatgpt-for-teachers": {
+    "title": "ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-for-teachers/hero.png",
+      "alt": "Pixel art. In a sunny classroom a small agent stands on its chair in the front row, stretches one arm up as high as it goes and holds it up with the other hand. The teacher sits on the edge of the big desk with a mug and a piece of chalk behind the ear and looks at it. The other chairs are still up on the desks and the board is clean. Title: ChatGPT for teachers.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "how-to-change-chatgpt-voice": {
+    "title": "How to Change ChatGPT Voice and Check for Old Read Aloud Voices",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-change-chatgpt-voice/hero.png",
+      "alt": "In a sunny pantry nine big jam jars with checked cloth lids stand on a long white shelf. In eight of them floats a speech bubble, each with its own shape and color. The ninth jar is open, and its bubble tickles the nose of a gray cat on the shelf. Below, a person with a slice of bread in one hand and a spoon in the other cannot decide. Title: Change ChatGPT's voice.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-ai-distillation": {
+    "title": "What Is AI Distillation? The Claude and Grok Report, Explained",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-ai-distillation/hero.png",
+      "alt": "Pixel art. A gray cat sits very upright on a stool and poses. A big blue agent paints it on a canvas almost as tall as the wall. Beside it a tiny green agent stands on three books, tongue out, looks at the big canvas and paints the same picture on a very small one. Title: What is AI distillation?",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

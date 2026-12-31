@@ -124,7 +124,7 @@ It's less compelling if you're building a system at a scale where you genuinely 
 store's throughput and you're willing to give up readability for it. For a hive of a handful to a few
 dozen agents, markdown-first is the durable, debuggable default. For the plain-English version of why
 agents forget and what shared memory changes, see
-[how to give Claude Code long-term memory](/blog/give-claude-code-long-term-memory/).
+[how to give Claude Code long-term memory](/blog/give-claude-code-long-term-memory/). For notes on a subject instead, see [the Karpathy LLM wiki](/blog/karpathy-llm-wiki/).
 
 ## FAQ
 

@@ -4,9 +4,89 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-30T00:00:00.000Z</updated>
+  <updated>2026-12-31T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-for-teachers/" />
+    <id>https://munderdiffl.in/blog/chatgpt-for-teachers/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</summary>
+  </entry>
+  <entry>
+    <title>Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</title>
+    <link href="https://munderdiffl.in/blog/claude-usage-limits/" />
+    <id>https://munderdiffl.in/blog/claude-usage-limits/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</summary>
+  </entry>
+  <entry>
+    <title>Cline Is Joining Replit: What to Do Before 15 January</title>
+    <link href="https://munderdiffl.in/blog/cline-replit/" />
+    <id>https://munderdiffl.in/blog/cline-replit/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer: What It Is, and How to Do the Job Yourself</title>
+    <link href="https://munderdiffl.in/blog/forward-deployed-engineer/" />
+    <id>https://munderdiffl.in/blog/forward-deployed-engineer/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>What a forward deployed engineer does, and a two week plan to do the same for one process in your own company, with an interview sheet to copy.</summary>
+  </entry>
+  <entry>
+    <title>How to Change ChatGPT Voice and Check for Old Read Aloud Voices</title>
+    <link href="https://munderdiffl.in/blog/how-to-change-chatgpt-voice/" />
+    <id>https://munderdiffl.in/blog/how-to-change-chatgpt-voice/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Pick a voice for ChatGPT chats. If you see Model under Read Aloud on the web, you can use the old Read Aloud voices until 5 January 2027.</summary>
+  </entry>
+  <entry>
+    <title>Karpathy LLM Wiki: How to Set It Up, With the Prompt</title>
+    <link href="https://munderdiffl.in/blog/karpathy-llm-wiki/" />
+    <id>https://munderdiffl.in/blog/karpathy-llm-wiki/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Karpathy LLM wiki is a folder of linked notes an AI agent keeps for you. A setup prompt to copy, which tools can run it, and a check.</summary>
+  </entry>
+  <entry>
+    <title>Ollama Agent: Ask, Auto or Full, and What Each Mode Runs Without You</title>
+    <link href="https://munderdiffl.in/blog/ollama-agent/" />
+    <id>https://munderdiffl.in/blog/ollama-agent/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud.</summary>
+  </entry>
+  <entry>
+    <title>What Is AI Distillation? The Claude and Grok Report, Explained</title>
+    <link href="https://munderdiffl.in/blog/what-is-ai-distillation/" />
+    <id>https://munderdiffl.in/blog/what-is-ai-distillation/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>AI distillation trains one model on another&#39;s answers. How it works, what was reported about Grok and Claude, and whose answers your company may train on.</summary>
+  </entry>
+  <entry>
+    <title>What Is an Agentic OS? Five Questions Before You Pay for One</title>
+    <link href="https://munderdiffl.in/blog/what-is-an-agentic-os/" />
+    <id>https://munderdiffl.in/blog/what-is-an-agentic-os/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>An agentic OS is a layer that runs several AI agents, not a new Windows. Five questions to test one, real examples, and how to build a small one yourself.</summary>
+  </entry>
+  <entry>
+    <title>What Is Hindsight? AI Memory for Agents, Privacy, and Hindsight vs Mem0</title>
+    <link href="https://munderdiffl.in/blog/what-is-hindsight/" />
+    <id>https://munderdiffl.in/blog/what-is-hindsight/</id>
+    <published>2026-12-31T00:00:00.000Z</published>
+    <updated>2026-12-31T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Hindsight gives Claude Code and Codex a memory between sessions. What it saves, where the text goes, what it costs, vs Mem0, and when a file is enough.</summary>
+  </entry>
   <entry>
     <title>AI Agents for Founders: 7 Articles on Running a Company</title>
     <link href="https://munderdiffl.in/blog/ai-agent-articles-for-founders/" />
@@ -406,85 +486,5 @@
     <published>2026-12-28T00:00:00.000Z</published>
     <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
     <summary>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</summary>
-  </entry>
-  <entry>
-    <title>Muse Network: Your AI Agent Can Now Talk to Your Friends&#39; AI Agents</title>
-    <link href="https://munderdiffl.in/blog/muse-network/" />
-    <id>https://munderdiffl.in/blog/muse-network/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Muse Network lets your Meta Muse work with a friend&#39;s Muse. How to connect step by step, what it may share, what it asks first, rules to paste and the risks.</summary>
-  </entry>
-  <entry>
-    <title>Muse vs ChatGPT vs Claude vs Grok Bot: Which AI Agent Should a Founder Actually Use?</title>
-    <link href="https://munderdiffl.in/blog/muse-vs-chatgpt-vs-claude/" />
-    <id>https://munderdiffl.in/blog/muse-vs-chatgpt-vs-claude/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Muse vs ChatGPT dots, Claude Duet and Grok Bot, compared by job: what each maker says, prices in dollars, country limits and one test to run this week.</summary>
-  </entry>
-  <entry>
-    <title>What Is AI Slop? How to Spot It in Your Own Draft</title>
-    <link href="https://munderdiffl.in/blog/what-is-ai-slop/" />
-    <id>https://munderdiffl.in/blog/what-is-ai-slop/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>What is AI slop? The meaning, how to spot it in your own reports, emails and slides, and two prompts that keep your facts and cut the filler.</summary>
-  </entry>
-  <entry>
-    <title>What Is Jev? TypeSafe AI&#39;s Model That Picks and Scores Instead of Writing</title>
-    <link href="https://munderdiffl.in/blog/what-is-jev/" />
-    <id>https://munderdiffl.in/blog/what-is-jev/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What is Jev? TypeSafe AI&#39;s model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits.</summary>
-  </entry>
-  <entry>
-    <title>What Is TinyASR? Telegram&#39;s Speech to Text Model That Runs on Your Device</title>
-    <link href="https://munderdiffl.in/blog/what-is-tinyasr/" />
-    <id>https://munderdiffl.in/blog/what-is-tinyasr/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>TinyASR is Telegram&#39;s free speech to text model: packs of about 34 MB, 75 languages, on your own device. How to try it, where it wins and where it loses.</summary>
-  </entry>
-  <entry>
-    <title>What Is WebMCP, and Should Your Shop Add It Now?</title>
-    <link href="https://munderdiffl.in/blog/what-is-webmcp/" />
-    <id>https://munderdiffl.in/blog/what-is-webmcp/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What is WebMCP? A proposed way for a website to give AI agents named tools. Its status in Chrome, what it means for a shop, and 3 questions for your developer.</summary>
-  </entry>
-  <entry>
-    <title>AI Sycophancy: Why AI Agrees With You, and What to Ask Instead</title>
-    <link href="https://munderdiffl.in/blog/why-ai-agrees-with-you/" />
-    <id>https://munderdiffl.in/blog/why-ai-agrees-with-you/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>AI sycophancy is when a chatbot says what you want to hear. Why it gives in when you push back, and three prompts to copy for a straighter answer.</summary>
-  </entry>
-  <entry>
-    <title>How to Automate Your Content With Muse + an Office of Agents</title>
-    <link href="https://munderdiffl.in/blog/automate-content-with-meta-muse/" />
-    <id>https://munderdiffl.in/blog/automate-content-with-meta-muse/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>How to automate your content each week: a seven step loop, what to give an agent and what to keep, prompts to paste into Meta Muse and a checklist.</summary>
-  </entry>
-  <entry>
-    <title>ChatGPT Voice Mode: How to Use It With Your Camera and Screen</title>
-    <link href="https://munderdiffl.in/blog/chatgpt-voice-mode-camera/" />
-    <id>https://munderdiffl.in/blog/chatgpt-voice-mode-camera/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>ChatGPT voice mode can see through your phone&#39;s camera or read its screen. How to start it, which plans have it, the limits, and five things to say at work.</summary>
-  </entry>
-  <entry>
-    <title>Claude Code Advisor Turns Off on 5 January: How to Keep a Second Opinion</title>
-    <link href="https://munderdiffl.in/blog/claude-code-advisor/" />
-    <id>https://munderdiffl.in/blog/claude-code-advisor/</id>
-    <published>2026-12-27T00:00:00.000Z</published>
-    <updated>2026-12-27T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The Claude Code advisor turns off from 5 January 2027. The date for your account, how to keep it a little longer, and a reviewer subagent file to copy.</summary>
   </entry>
 </feed>

@@ -88,13 +88,13 @@ Yes, the software is free and MIT licensed. What you pay for is the model. Since
 
 ## Hermes Agent vs Munder Difflin, OpenClaw, Claude Code and Pi: which should you use?
 
-Hermes for an always on assistant in your chat apps, Munder Difflin for a team of agents, OpenClaw for another assistant in your chats, Claude Code or Pi for one coding agent in a terminal. More picks: [OpenClaw alternatives](/blog/openclaw-alternatives/), [Hermes Agent alternatives](/blog/hermes-agent-alternatives/) and [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). Releases read through GitHub's API on 28 Dec 2026, dates in UTC:
+Hermes for an always on assistant in your chat apps, Munder Difflin for a team of agents, OpenClaw for another assistant in your chats, Claude Code or Pi for one coding agent in a terminal. More picks: [OpenClaw alternatives](/blog/openclaw-alternatives/), [Hermes Agent alternatives](/blog/hermes-agent-alternatives/) and [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). We checked releases through GitHub's API on 28 Dec 2026 and updated the OpenClaw row from npm on 30 Dec. Dates are in UTC.
 
 | | Licence | Where it runs | What it is for | Latest release |
 | --- | --- | --- | --- | --- |
 | Hermes Agent | MIT | Your computer, a VPS or Hermes Cloud | An always on agent that learns | v1.1.2, 28 Dec 2026 |
 | Munder Difflin | MIT, free and open source | Your desktop | A team of AI agents for all knowledge work | Free download |
-| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.12.21, 25 Dec 2026 |
+| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.12.24, 30 Dec 2026 (npm) |
 | Claude Code | Proprietary | Your terminal | Anthropic's coding agent | 2.1.358, 24 Dec 2026 |
 | Pi | MIT | Your terminal | A minimal coding agent you extend | 1.12.0, 25 Dec 2026 |
 

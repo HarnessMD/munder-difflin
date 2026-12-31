@@ -78,7 +78,7 @@ Duet reads the answer from the office. Every answer says whether Amara's compute
 
 ## Who approves what each app sends?
 
-You do, with one office setting that covers both apps. In Munder Difflin, open **Integrations**, then **AI tools**, then **What AI tools may do**. **Search only** is the default: "They cannot start work." Pick **Search and hand off work** so either app can send a task.
+You do, with one office setting that covers both apps. In Munder Difflin, open **Integrations**, then **AI tools**, then **What AI tools may do**. **Search and read** is the default: "They cannot start work." Pick **Read and hand off work** so either app can send a task.
 
 **Ask me before each hand off** starts off. Turn it on and each hand off waits in your Inbox until you approve it. Each app also has its own check. Grok Bot's [Auto-review](https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md) is on by default and covers connector calls, and members can turn it off. Members add their own rules under **Settings**, **General**, **Auto-review**. That check runs inside Grok Bot. The Inbox is yours, in the office.
 
@@ -88,7 +88,7 @@ You do, with one office setting that covers both apps. In Munder Difflin, open *
 
 The **Requests** list on the same AI tools tab shows it. It holds the questions and tasks AI tools sent in the last 7 days, and what went back. Each row names the AI tool that sent it and the agent it went to. Tasks are also cards on the board.
 
-If Amara's computer is off, searches still work from the cloud copy. Hand offs wait up to 7 days, then expire. On Max an AI tool can send them to the [Cloud Office](/blog/munder-difflin-cloud-office/) instead. The relay reads a search and its results in passing, so keep donor names out of the questions you send.
+If Amara's computer is off, searches still work from the cloud copy, if Amara turned it on. Hand offs wait up to 7 days, then expire. On Max an AI tool can send them to the [Cloud Office](/blog/munder-difflin-cloud-office/) instead. The relay reads a search and its results in passing, so keep donor names out of the questions you send.
 
 The office agents in [Munder Difflin](https://harnessmd.com/download?src=connect-claude-duet-with-grok-bot&cta=end) run engines such as Claude Code, Codex or Grok on your own sign ins and subscriptions, so each app you connect reaches a whole team. The [MCP guide](/blog/connect-munder-difflin-to-ai-with-mcp/) covers the office side, [installing Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) takes a few minutes, and [connecting all three apps](/blog/connect-claude-duet-grok-bot-and-meta-muse/) adds Meta Muse.
 

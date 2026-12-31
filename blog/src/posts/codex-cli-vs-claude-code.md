@@ -11,22 +11,22 @@ secondaryKeywords: ["claude code vs codex", "codex cli vs claude code", "codex v
 tags: ["Comparisons", "Claude Code", "Codex", "Multi-Agent", "Engines"]
 faq:
   - q: "Is Codex better than Claude Code?"
-    a: "Neither wins outright as of 27 Dec 2026. Codex is the better fit if you want to try it free in the desktop app, limits published per model, and a CLI with open source code. Claude Code is the better fit if you want Opus 5.6 as the default model and computer use from inside the CLI on a Mac."
+    a: "Neither wins outright as of 27 Dec 2026. Codex is the better fit if you want to try it free in the desktop app, limits published per model, and a CLI with open source code. Claude Code is the better fit if you want Opus 5.6 by default (5.5 on Enterprise) and computer use from inside the CLI on a Mac."
   - q: "Is Codex CLI free?"
     a: "Not by OpenAI's pricing cards. The Free ($0) and Go ($8 a month) cards list GPT-6 Luna in the desktop app, subject to rollout. Plus ($20 a month) is the first card that lists the CLI, or you can use an API key billed at API rates. Checked 27 Dec 2026. Claude Code is not on Claude's Free plan either; it starts at Pro."
   - q: "Which has higher usage limits, Codex or Claude Code?"
     a: "Only Codex can be compared on paper, because OpenAI publishes estimated messages per five hours for each model on Plus, while Anthropic's pricing page says there is no fixed message count. The heavy plans are built differently: OpenAI sells Pro at $100, $200 or $500 a month with no five hour limit for now, and Anthropic sells Max at $100, with five times Pro's usage, and Ultra at $200, with 10 times Pro's weekly usage (checked 27 Dec 2026)."
   - q: "Does Claude Code read AGENTS.md?"
-    a: "Yes, with a catch. Claude Code's memory docs, checked 27 Dec 2026, say it reads AGENTS.md by default only when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above it. If one exists, it reads the CLAUDE.md files only, unless that file imports AGENTS.md or you change the Project instructions setting. It needs Claude Code v2.1.277 or later."
+    a: "Yes, with a catch. Claude Code's memory docs, checked 30 Dec 2026, say it reads AGENTS.md by default only when there is no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in the working directory or above it. Your personal ~/.claude/CLAUDE.md does not count. If one of the three exists, it reads the CLAUDE.md files only, unless that file imports AGENTS.md or you change the Project instructions setting. Direct reading requires v2.1.277 or later. Some sessions need v2.1.281."
   - q: "Does Codex CLI have computer use?"
     a: "OpenAI documents it in the ChatGPT desktop app, on macOS and Windows in supported regions. Claude Code has it inside the CLI, but only on macOS, on Pro, Max and Ultra, and in public beta on Team and Enterprise (checked 27 Dec 2026)."
   - q: "Can I run Codex and Claude Code together?"
     a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You choose the engine per agent, so Codex and Claude Code agents can work side by side."
 ---
 
-In December 2026, plans that list the Codex CLI or Claude Code start at $20 a month, billed monthly, and both take an API key. Pick Codex for a free desktop tier, limits published per model and an open source CLI; pick Claude Code for Opus 5.6 by default and computer use inside the terminal on a Mac.
+In December 2026, plans that list the Codex CLI or Claude Code start at $20 a month, billed monthly, and both take an API key. Pick Codex for a free desktop tier, limits published per model and an open source CLI; pick Claude Code for Opus 5.6 by default (5.5 on Enterprise) and Mac computer use in the terminal.
 
-You can also skip the choice. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with Codex and Claude Code among its engines. Everything below was checked on 27 Dec 2026 against each vendor's own pricing pages and docs.
+You can also skip the choice. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer, with Codex and Claude Code among its engines. For business in the EEA, Switzerland or the UK, choose Claude Team or Enterprise.
 
 ## Codex vs Claude Code at a glance (checked 27 Dec 2026)
 
@@ -38,7 +38,7 @@ You can also skip the choice. [Munder Difflin](https://harnessmd.com/download) i
 | Heavy plans | Pro at $100, $200 or $500 a month; Ultrafast mode on Pro $200 (GPT-6.2 Sol only) and Pro $500 (more models) | Max at $100, Ultra at $200 |
 | Limits | Published ranges per model per five hours on Plus, weekly limits may apply, credits after | Five hour limit (not on verified Ultra accounts) plus a weekly limit; no fixed message count |
 | Computer use | ChatGPT desktop app on macOS and Windows, in supported regions; background on macOS | CLI on macOS, Claude Desktop on macOS and Windows: Pro, Max and Ultra; public beta on Team and Enterprise |
-| Project instructions | `AGENTS.md` | `CLAUDE.md`; reads `AGENTS.md` only when no `CLAUDE.md` exists, by default |
+| Project instructions | `AGENTS.md` | By default, `AGENTS.md` only if no project `CLAUDE.md` variant is in the working directory or above (see below) |
 
 Sources: OpenAI's [Codex pricing page](https://learn.chatgpt.com/docs/pricing), Anthropic's [Max plan article](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) and Claude Code's [model configuration docs](https://code.claude.com/docs/en/model-config), all read 27 Dec 2026.
 
@@ -74,7 +74,7 @@ If you want the agent that just wrote the Swift to launch the app and click ever
 
 ## Does Claude Code read `AGENTS.md`?
 
-Yes, but only when there is no `CLAUDE.md`, by default. Claude Code's [memory docs](https://code.claude.com/docs/en/memory), read 27 Dec 2026, say it reads `AGENTS.md` when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it. If one exists, it reads your `CLAUDE.md` files only. To share one file, import `AGENTS.md` from `CLAUDE.md`, or change the Project instructions setting. Direct reading needs Claude Code v2.1.277 or later. Codex reads `AGENTS.md` before doing any work, so a repo with only an `AGENTS.md` briefs both agents.
+Yes. Claude Code's [memory docs](https://code.claude.com/docs/en/memory), read 30 Dec 2026, say it reads `AGENTS.md` by default unless it finds `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. Your personal `~/.claude/CLAUDE.md` doesn't count. To share one file, import `AGENTS.md` from `CLAUDE.md`, or change the Project instructions setting. Direct reading requires v2.1.277 or later. Some sessions need v2.1.281. Codex reads `AGENTS.md` before doing any work, so one `AGENTS.md` can brief both agents.
 
 ## Is Codex CLI free?
 

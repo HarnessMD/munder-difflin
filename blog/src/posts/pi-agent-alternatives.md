@@ -34,7 +34,7 @@ Our view: people look past Pi when they want features in the box rather than fea
 - **No permission system.** In its words: "Pi does not include a built-in permission system for restricting filesystem, process, network, or credential access." It runs with your user's permissions and points to containers or a sandbox for limits.
 - **Terminal and code.** Pi works in the terminal, in print or JSON mode, over RPC and through a TypeScript SDK. Chat apps, schedules and work beyond code need something else.
 
-None of this is a flaw for people who like to build their own agent. Pi is MIT licensed, and release v1.4.0 shipped on 21 Oct 2026.
+None of this is a flaw for people who like to build their own agent. Pi is MIT licensed, and release v1.4.0 shipped on 21 Oct 2026. Since 21 Dec 2026 its maker also has Pi Roam, a public alpha that goes beyond code: see [what is an agentic OS](/blog/what-is-an-agentic-os/).
 
 <figure class="mg" data-scene="kit"><img src="/blog/assets/media/pi-agent-alternatives/kit.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small white kit box labelled Pi opens to show three empty dashed slots labelled Subagents, Plan mode and Permissions. A yellow tag drops beside them reading Add with extensions."><figcaption>Pi skips subagents and plan mode and has no built in permission system, per its README on 26 Oct 2026.</figcaption></figure>
 

@@ -45,7 +45,7 @@ The review lands on your office board. Grok Bot cannot take over an open Antigra
 
 ## How do I see the job before Iris starts?
 
-Turn on **Ask me before each hand off** in the office. You’ll find it under **Integrations**, **AI tools**, **What AI tools may do** once you change **Search only** to **Search and hand off work**. Search is the starting permission and the switch starts off. With it on, check the Inbox for the request.
+Turn on **Ask me before each hand off** in the office. You’ll find it under **Integrations**, **AI tools**, **What AI tools may do** once you change **Search and read** to **Read and hand off work**. Search is the starting permission and the switch starts off. With it on, check the Inbox for the request.
 
 Grok Bot’s [Auto-review](https://docs.x.ai/grok-bot/security/approvals-and-auto-review.md) checks risky calls by default. It can pass a request without asking. Set personal rules under **Settings**, **General**, **Auto-review**. If all you need is a local file listing, the Bot can request a command directly under **Settings**, **Computer**, with **Ask every time** selected.
 

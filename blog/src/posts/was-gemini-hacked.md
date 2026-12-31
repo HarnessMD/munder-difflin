@@ -13,16 +13,16 @@ faq:
   - q: "Do I need to change my Google password?"
     a: "Google's notice of 29 December 2026 doesn't ask users to, and it reports no signs of access to user data. Do change your password if you also use it on other sites, if you typed it in after clicking a link in an email, or if you see activity in your account that isn't yours."
   - q: "Should I delete my Gemini chats?"
-    a: "Google's notice of 29 December 2026 gives no instructions to delete chats. With a work or school account, you can't delete chats yourself. Your administrator controls Gemini History. With a personal account, you can delete saved history on a computer. Sign in at gemini.google.com, click Settings, then Gemini History, and choose what to delete."
+    a: "Google's notice of 29 December 2026 gives no instructions to delete chats. With a work or school account, your administrator controls Gemini History. Ask if you can delete chats at gemini.google.com. Your organization may still keep a copy under its Google Vault rules. With a personal account, you can delete saved history on a computer. Sign in at gemini.google.com, click Settings, then Gemini History, and choose what to delete."
   - q: "Who hacked Gemini?"
-    a: "Google hasn't named anyone. Its notice says there are no signs of insider involvement and that Google is working with law enforcement to identify the attacker."
+    a: "Google hasn't named anyone. Its notice says there are no signs of insider involvement and that Google is working with law enforcement to identify the attacker. The Financial Times reports that the FBI is investigating. The FBI would neither confirm nor deny it."
   - q: "Does Gemini still work normally?"
     a: "Google says so. Its notice of 29 December 2026 says its products and operations continue to operate normally, and that there are no signs of model tampering."
   - q: "What are Gemini 4 Hydrogen and Gemini 4 Carbon?"
     a: "Two of Google's AI models. Hydrogen is a fast model for everyday work, and Carbon is meant for long, hard jobs. Google's notice calls both widely available. In the Gemini API, Hydrogen has had a successor, Gemini Helium, since 18 December 2026."
 ---
 
-Was Gemini hacked? A Google test system was. On 24 and 25 December 2026, an attacker copied code from versions of two AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has found no signs of access to customer or user data, and that its products work normally. Checked 29 Dec 2026.
+Was Gemini hacked? A Google test system was. On 24 and 25 December 2026, an attacker copied code from versions of two AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has found no signs of access to customer or user data, and that its products work normally. Checked 30 Dec 2026.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=was-gemini-hacked&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -45,6 +45,8 @@ Code from versions of [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen/) and [Gemini 
 
 Alphabet, Google's parent company, also reported the theft to the US markets regulator, under the heading "Material Cybersecurity Incidents", [The Next Web](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach) reports.
 
+The FBI is investigating, the Financial Times reported on 29 December. The FBI itself would neither confirm nor deny that, [The Next Web](https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft) writes.
+
 ## Did the attacker see your Gemini chats or files?
 
 Google says there are no signs of that. Its notice names customer, user and training data, and reports no signs of unauthorized access to any of them.
@@ -60,7 +62,7 @@ That depends on something Google hasn't said. Two parts of an AI model matter he
 * **Code** describes how the model is built. Google's own [guide to AI development](https://saif.google/latest-insights/ai-development-primer) says model code "defines the model's architecture".
 * **Weights** are the numbers a model learns in training.
 
-With the weights and enough computing power, someone could run a copy of the model, The Next Web explains. The code alone is closer to a building plan.
+With the weights and enough computing power, someone could run a copy of the model, The Next Web explains. The code alone is closer to a building plan. Rebuilding either model from it would be "hard", a person familiar with the investigation told the Financial Times, as [quoted by The Next Web](https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft).
 
 Google's notice says "code" and doesn't mention weights. It also doesn't say how much was copied, or which versions of the two models it came from.
 

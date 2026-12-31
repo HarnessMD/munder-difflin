@@ -68,7 +68,7 @@ The file says each suits some briefs, and to follow yours exactly if it asks for
 
 ## How do you make it follow your brand?
 
-Write your rules down, because the skill says the brief's own words win. We wrote this block. Fill it in and put it in your project's `CLAUDE.md`, which Claude Code [reads at the start of every session](https://code.claude.com/docs/en/memory), or in `AGENTS.md` if there is no `CLAUDE.md` in the project or a folder above it (version 2.1.277 or later). If the site is only one part of the repository, use a path scoped rule instead. For an important page, paste it into your request too.
+Write your rules down, because the skill says the brief's own words win. We wrote this block. Fill it in and put it in your project's `CLAUDE.md`, which Claude Code [reads at the start of every session](https://code.claude.com/docs/en/memory), or in `AGENTS.md` if no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in your working folder or above it (version 2.1.277 or later, 2.1.281 for some sessions). Your personal `~/.claude/CLAUDE.md` does not count. If the site is only one part of the repository, use a path scoped rule instead. For an important page, paste it into your request too.
 
 ```text
 ## Design rules for this site

@@ -15,11 +15,11 @@ faq:
   - q: "Do I need a paid Munder Difflin plan?"
     a: "You need a Pro licence, on trial or paid, your own or your team's. The free monthly allowance does not cover connecting an AI app."
   - q: "Can Muse start work without asking me?"
-    a: "Only if you pick Search and hand off work in the app. A new install starts on Search only. Turn on Ask me before each hand off and each hand off waits for your yes in the Inbox."
+    a: "Yes. In Munder Difflin, \"Read and hand off work\" and \"Manage settings\" both allow hand offs. The default choice \"Search and read\" blocks new work. Turn on \"Ask me before each hand off\" to approve each one in the Inbox. It starts off."
   - q: "What happens if my computer is off?"
     a: "A hand off waits for your computer for up to 7 days, then expires. On Max it can go to your Cloud Office instead."
   - q: "Can Muse change my office settings?"
-    a: "It can ask to. Six of the 20 tools change the office, such as its schedules, and the connector's instructions say each change waits for your yes in the app's Inbox."
+    a: "Only if you choose \"Manage settings\" and approve the change. Six of the 20 tools change the office, such as its schedules, and the connector's instructions say each change waits for your yes in the app's Inbox."
   - q: "How do I disconnect Muse from my office?"
     a: "In Muse, open Settings, then Connectors. Meta's help page, read 26 Dec 2026, says disconnecting stops the exchange of data, but information Muse already used might remain in its memories and your conversation history."
 ---
@@ -48,7 +48,7 @@ Before you pay for more, ask your Muse if it can create one on your plan and dev
 
 You ask Muse to create it. [Meta's help page](https://www.meta.com/help/superintelligence/1687253048996149/), read 26 Dec 2026, says you can ask for a Custom Connector if a service isn't in its list, and Muse "will guide you through the process".
 
-1. In Munder Difflin, open **Integrations**, then **AI tools**. Under **AI tools may**, pick **Search and hand off work**. A new install starts on **Search only**, which can't start work.
+1. In Munder Difflin, open **Integrations**, then **AI tools**. Under **What AI tools may do**, pick **Read and hand off work**. It starts on **Search and read**, which can't start work.
 2. In Muse, paste this:
 
    ```text
@@ -63,13 +63,13 @@ Meta "doesn't review custom connectors or how they use your information", so dec
 
 ## What can Muse do in your office?
 
-Only what you allow under **AI tools may**: on **Search only** it can't start work. The connector has 20 tools, as a connected AI app listed them on 26 Dec 2026.
+Only what you allow in our app: on **Search and read** it can't start work. The connector has 20 tools, as a connected AI app listed them on 26 Dec 2026.
 
 | Group | Tools | What Muse can do |
 | --- | --- | --- |
 | Look things up | `office_status`, `list_agents`, `search_knowledge`, `read_board`, `read_card`, `get_result`, `list_schedules`, `list_webhooks`, `read_settings` | See your agents and the board, search what they know, read a result |
 | Start or steer work | `hand_off`, `message_agent`, `start_temp`, `answer_question`, `cancel_hand_off` | Give an agent a task or a note, start a short lived agent, pass on your answer, stop a job |
-| Change the office | `change_schedule`, `change_webhook`, `set_answering`, `hire_agent`, `set_sleep_timer`, `compact_agent` | Ask for a change, which waits for your yes in the app's Inbox |
+| Change the office | `change_schedule`, `change_webhook`, `set_answering`, `hire_agent`, `set_sleep_timer`, `compact_agent` | With **Manage settings**, request a change for you to approve in the Inbox |
 
 The connector's instructions say these tools never touch budgets or payments, never read or pass on keys or secrets, and never delete your data.
 
@@ -93,7 +93,7 @@ Leave alone: what not to touch.
 
 ## How do you approve each hand off?
 
-Turn on **Ask me before each hand off**, which appears once you pick **Search and hand off work**. It starts off. Once on, each hand off waits in the Inbox.
+Turn on **Ask me before each hand off**, which appears with **Read and hand off work** or **Manage settings**. It starts off. Once on, each hand off waits in the Inbox.
 
 <figure class="mg" data-scene="approve"><img src="/blog/assets/media/connect-munder-difflin-to-meta-muse/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A conveyor belt runs from a phone marked Muse to an agent's desk under a switch labelled Ask me before each hand off. With the label off: straight to the agent, an envelope rides past. The switch flips to on: waits for your yes. A tray labelled Inbox drops in, the next envelope stops until a person stamps it, and one more then waits in the tray. Tapping the scene plays it again."><figcaption>Off: straight to the agent. On: waits for your yes.</figcaption></figure>
 
@@ -119,7 +119,7 @@ Let Muse do it when the job is short and nobody must find it later: a look up, a
 
 Ask Muse "What is my Munder Difflin office status?" The answer covers whether your computer is online and what this connection may do. Then hand off one small task and look for its card.
 
-If Muse can search but not start work, the app may still be on **Search only**. If nothing answers, check that the app is open and signed in to the same account.
+If Muse can search but not start work, the app may still be on **Search and read**. If nothing answers, check that the app is open and signed in to the same account.
 
 [Munder Difflin](https://harnessmd.com/download?src=connect-munder-difflin-to-meta-muse&cta=end) runs engines such as Claude Code and Codex as a team on your own computer, on subscriptions you already pay for. See also [Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/) and [all guides](/blog/topics/guides/).
 

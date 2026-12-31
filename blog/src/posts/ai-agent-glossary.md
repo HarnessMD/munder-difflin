@@ -71,8 +71,8 @@ team.** It's the running "office" a harness manages.
 
 ### Agent (long-term) memory
 **Long-term memory is durable storage an agent reads on startup and writes to as it learns, so
-knowledge survives between sessions.** Without it, agents start cold every run — see [how to give
-Claude Code long-term memory](/blog/give-claude-code-long-term-memory/).
+knowledge survives between sessions.** Some agents keep notes by themselves: see
+[what Claude Code remembers](/blog/give-claude-code-long-term-memory/).
 
 ### Semantic memory
 **Semantic memory lets an agent recall notes by *meaning* rather than filename — embed the notes,

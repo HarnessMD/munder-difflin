@@ -18,8 +18,8 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>How to Give Claude Code Long-Term Memory — Munder Difflin Blog</title>
-<meta name="description" content="Claude Code forgets between sessions. Here&#39;s how a markdown-first memory layer with semantic recall lets your agents remember across runs." />
+<title>Claude Code Memory: What It Keeps and How to Correct It</title>
+<meta name="description" content="Claude Code memory is on by default in local sessions. Where the notes are, how to read, correct or turn them off, and what to write down yourself." />
 <link rel="canonical" href="https://munderdiffl.in/blog/give-claude-code-long-term-memory/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -29,27 +29,27 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="How to Give Claude Code Long-Term Memory — Munder Difflin Blog" />
-<meta property="og:description" content="Claude Code forgets between sessions. Here&#39;s how a markdown-first memory layer with semantic recall lets your agents remember across runs." />
+<meta property="og:title" content="Claude Code Memory: What It Keeps and How to Correct It" />
+<meta property="og:description" content="Claude Code memory is on by default in local sessions. Where the notes are, how to read, correct or turn them off, and what to write down yourself." />
 <meta property="og:url" content="https://munderdiffl.in/blog/give-claude-code-long-term-memory/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/give-claude-code-long-term-memory/hero.png" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="Illustration: How to Give Claude Code Long-Term Memory" />
+<meta property="og:image:alt" content="Pixel art. A small agent scratches its head over an empty page at a tiny desk. Behind it a huge, friendly light blue elephant fills the room and holds out a small yellow sticky note with its trunk. Title: Claude Code memory." />
 <meta property="og:locale" content="en_US" />
 <meta property="article:published_time" content="2026-05-27T00:00:00.000Z" />
 <meta property="article:author" content="Chaitanya Giri" />
 <meta property="article:tag" content="Memory" />
-<meta property="article:tag" content="MemPalace" />
 <meta property="article:tag" content="Claude Code" />
+<meta property="article:tag" content="Guides" />
 
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="How to Give Claude Code Long-Term Memory — Munder Difflin Blog" />
-<meta name="twitter:description" content="Claude Code forgets between sessions. Here&#39;s how a markdown-first memory layer with semantic recall lets your agents remember across runs." />
+<meta name="twitter:title" content="Claude Code Memory: What It Keeps and How to Correct It" />
+<meta name="twitter:description" content="Claude Code memory is on by default in local sessions. Where the notes are, how to read, correct or turn them off, and what to write down yourself." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/give-claude-code-long-term-memory/hero.png" />
-<meta name="twitter:image:alt" content="Illustration: How to Give Claude Code Long-Term Memory" />
+<meta name="twitter:image:alt" content="Pixel art. A small agent scratches its head over an empty page at a tiny desk. Behind it a huge, friendly light blue elephant fills the room and holds out a small yellow sticky note with its trunk. Title: Claude Code memory." />
 
 <link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,11 +62,11 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "How to Give Claude Code Long-Term Memory",
-  "description": "Claude Code forgets between sessions. Here's how a markdown-first memory layer with semantic recall lets your agents remember across runs.",
+  "headline": "Claude Code Memory: What It Remembers by Itself, and How to Correct It",
+  "description": "Claude Code memory is on by default in local sessions. Where the notes are, how to read, correct or turn them off, and what to write down yourself.",
   "image": ["https://munderdiffl.in/blog/assets/media/give-claude-code-long-term-memory/hero.png"],
   "datePublished": "2026-05-27T00:00:00.000Z",
-  "dateModified": "2026-05-27T00:00:00.000Z",
+  "dateModified": "2026-12-31T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -74,7 +74,7 @@
     "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/give-claude-code-long-term-memory/" },
-  "keywords": "how to give claude code long-term memory, ai agent long-term memory, claude code memory, semantic memory for ai agents",
+  "keywords": "claude code memory, claude code auto memory, claude code persistent memory, claude memory, claude code long term memory, claude.md vs auto memory",
   "articleSection": "Memory",
   "inLanguage": "en-US",
   "url": "https://munderdiffl.in/blog/give-claude-code-long-term-memory/"
@@ -87,7 +87,22 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
-    { "@type": "ListItem", "position": 3, "name": "How to Give Claude Code Long-Term Memory", "item": "https://munderdiffl.in/blog/give-claude-code-long-term-memory/" }
+    { "@type": "ListItem", "position": 3, "name": "Claude Code Memory: What It Remembers by Itself, and How to Correct It", "item": "https://munderdiffl.in/blog/give-claude-code-long-term-memory/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does Claude Code have persistent memory?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in local sessions, where auto memory is on by default. Claude saves notes to a folder on your computer and loads the start of its index, `MEMORY.md`, when the next session opens. Instructions you write yourself go in `CLAUDE.md`. Checked 27 Dec 2026." } },
+    { "@type": "Question", "name": "Where does Claude Code store its memory?", "acceptedAnswer": { "@type": "Answer", "text": "By default in a `memory` folder for each project under `~/.claude/projects/` on your computer. In a git repo, all worktrees and subfolders share one folder. The files are plain markdown, so you can open them in any editor." } },
+    { "@type": "Question", "name": "How do I turn off Claude Code auto memory?", "acceptedAnswer": { "@type": "Answer", "text": "Type `/memory` and use the auto memory toggle, which saves the choice to your user settings. For one project, set `autoMemoryEnabled` to `false` in its settings file. Or set the environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. To undo the toggle, run `claude` yourself in a terminal and use the toggle again. Undo a project setting or the variable where you set it." } },
+    { "@type": "Question", "name": "What is the difference between `CLAUDE.md` and auto memory?", "acceptedAnswer": { "@type": "Answer", "text": "You write `CLAUDE.md`; Claude writes auto memory. The project `CLAUDE.md` holds rules your team can share through git. Auto memory holds your preferences, your corrections and project context Claude can't derive from the code." } },
+    { "@type": "Question", "name": "Does Claude Code delete old memories?", "acceptedAnswer": { "@type": "Answer", "text": "Its cleanup of old session transcripts leaves the memory files alone, Anthropic's docs say. `MEMORY.md` and the topic files stay until you or Claude edits or deletes them. The command `claude purge` does delete a project's memory, along with its transcripts." } }
+    
   ]
 }
 </script>
@@ -162,49 +177,42 @@
         <li><a href="https://munderdiffl.in/">Home</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/blog/topics/memory/">Memory</a></li>
-        <li aria-current="page">How to Give Claude Code Long-Term Memory</li>
+        <li aria-current="page">Claude Code Memory</li>
       </ol>
     </nav>
-    <h1 id="post-title">How to Give Claude Code Long-Term Memory</h1>
-    <p class="dek">Claude Code forgets between sessions. Here&#39;s how a markdown-first memory layer with semantic recall lets your agents remember across runs.</p>
+    <h1 id="post-title">Claude Code Memory: What It Remembers by Itself, and How to Correct It</h1>
+    <p class="dek">Claude Code memory is on by default in local sessions. Where the notes are, how to read, correct or turn them off, and what to write down yourself.</p>
     <div class="byline">
-      <span class="av" aria-hidden="true">CG</span>
+      <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-05-27">27 May 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>3 min read</span>
+      <span>Updated <time datetime="2026-12-31">31 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-memory" href="/blog/topics/memory/">Memory</a>
-      <a class="chip c-plain" href="/blog/tags/mempalace/">MemPalace</a>
       <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/guides/">Guides</a>
     </div>
   </header>
-  <section class="band-y answer-band" aria-label="The short answer">
-    <div class="band-in">
-      <div class="answer">
-        <p class="lbl">The short answer</p>
-        <div class="a"><p>Claude Code starts every session with a
-blank slate. Give it <strong>long-term memory</strong> by writing durable facts to plain markdown
-files the agent reads on startup, then layering a <strong>semantic index</strong> on top so it can
-recall the relevant note instead of re-reading everything. Markdown-first keeps memory
-human-readable, diffable, and degradation-proof.</p></div>
-        <p class="checked"><span class="dot" aria-hidden="true"></span>Published <time datetime="2026-05-27">27 May 2026</time></p>
-      </div>
-    </div>
-  </section>
 
   <div class="layout">
     <div class="toc-wrap">
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#why-agents-forget">Why agents forget</a></li>
-          <li><a href="#step-1-write-durable-facts-to-markdown">Step 1: Write durable facts to markdown</a></li>
-          <li><a href="#step-2-add-semantic-recall-on-top">Step 2: Add semantic recall on top</a></li>
-          <li><a href="#step-3-make-reading-a-startup-ritual">Step 3: Make reading a startup ritual</a></li>
-          <li><a href="#where-to-go-next">Where to go next</a></li>
+          <li><a href="#what-does-claude-code-memory-keep-by-itself">What does Claude Code memory keep by itself?</a></li>
+          <li><a href="#where-are-the-notes-and-how-do-you-correct-them">Where are the notes, and how do you correct them?</a></li>
+          <li><a href="#what-does-claude-code-load-when-a-session-starts">What does Claude Code load when a session starts?</a></li>
+          <li><a href="#what-belongs-in-claudemd-instead">What belongs in CLAUDE.md instead?</a></li>
+          <li><a href="#where-does-auto-memory-not-work">Where does auto memory not work?</a></li>
+          <li><a href="#is-claude-memory-in-the-chat-app-the-same-thing">Is Claude memory in the chat app the same thing?</a></li>
+          <li><a href="#when-does-an-outside-memory-tool-make-sense">When does an outside memory tool make sense?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
         </ol>
         <div class="walk" aria-hidden="true">
           <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
@@ -216,54 +224,99 @@ human-readable, diffable, and degradation-proof.</p></div>
     <div class="cb-flow">
       <div class="sheet prose">
         <details class="toc-m">
-          <summary><span class="lblm">On this page</span><span>5 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#why-agents-forget">Why agents forget</a></li>
-            <li><a href="#step-1-write-durable-facts-to-markdown">Step 1: Write durable facts to markdown</a></li>
-            <li><a href="#step-2-add-semantic-recall-on-top">Step 2: Add semantic recall on top</a></li>
-            <li><a href="#step-3-make-reading-a-startup-ritual">Step 3: Make reading a startup ritual</a></li>
-            <li><a href="#where-to-go-next">Where to go next</a></li>
+            <li><a href="#what-does-claude-code-memory-keep-by-itself">What does Claude Code memory keep by itself?</a></li>
+            <li><a href="#where-are-the-notes-and-how-do-you-correct-them">Where are the notes, and how do you correct them?</a></li>
+            <li><a href="#what-does-claude-code-load-when-a-session-starts">What does Claude Code load when a session starts?</a></li>
+            <li><a href="#what-belongs-in-claudemd-instead">What belongs in CLAUDE.md instead?</a></li>
+            <li><a href="#where-does-auto-memory-not-work">Where does auto memory not work?</a></li>
+            <li><a href="#is-claude-memory-in-the-chat-app-the-same-thing">Is Claude memory in the chat app the same thing?</a></li>
+            <li><a href="#when-does-an-outside-memory-tool-make-sense">When does an outside memory tool make sense?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
           </ol>
         </details>
         <div class="hero-wrap">
           <figure class="hero">
             <span class="tape c t-pink"></span>
-            <img src="/blog/assets/media/give-claude-code-long-term-memory/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Illustration: How to Give Claude Code Long-Term Memory">
+            <img src="/blog/assets/media/give-claude-code-long-term-memory/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. A small agent scratches its head over an empty page at a tiny desk. Behind it a huge, friendly light blue elephant fills the room and holds out a small yellow sticky note with its trunk. Title: Claude Code memory.">
           </figure>
         </div>
 
-        
-<p>Claude Code is sharp within a session and amnesiac between them. Close the terminal and the next run
-starts cold: it re-learns your conventions, re-discovers the codebase, re-asks what it already
-asked. For a single throwaway task that’s fine. For a <strong>team of agents</strong> working over days, it’s the
-core problem. Here’s how to fix it.</p>
+        <p>Claude Code memory is on by default in local sessions. Claude writes its own notes about you and your project, keeps them as plain files on your computer, and loads the start of its index when a session opens. Your part is to correct them, or switch them off. Checked 27 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=give-claude-code-long-term-memory&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+<p>This guide is for people who already use Claude Code. Its facts come from Anthropic’s <a href="https://code.claude.com/docs/en/memory">memory docs</a>, read 27 Dec 2026, unless a line names another page.</p>
 
-        <section class="sec" aria-labelledby="why-agents-forget">
+        <section class="sec" aria-labelledby="what-does-claude-code-memory-keep-by-itself">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="why-agents-forget" tabindex="-1">Why agents forget <a class="anchor" href="#why-agents-forget" aria-hidden="true">#</a></h2>
-<p>An agent’s “memory” is its context window — and the context window is wiped at the end of a session.
-Nothing it learned persists unless you <strong>write it somewhere the next session will read.</strong> That’s the
-whole trick: long-term memory is just durable storage plus a habit of reading it on startup. This is
-the foundation of <a href="https://munderdiffl.in/#how">agent long-term memory</a> in general.</p>
-<figure class="fig fig-inline"><img src="/blog/assets/media/give-claude-code-long-term-memory/note-1.png" alt="Hand-drawn sketch from “How to Give Claude Code Long-Term Memory”" loading="lazy" decoding="async" /></figure>
+          <h2 id="what-does-claude-code-memory-keep-by-itself" tabindex="-1">What does Claude Code memory keep by itself? <a class="anchor" href="#what-does-claude-code-memory-keep-by-itself" aria-hidden="true">#</a></h2>
+<p>Four kinds of notes, saved while it works, without you writing anything. Anthropic calls this auto memory:</p>
+<ul>
+<li><strong>You:</strong> your role, expertise and working preferences.</li>
+<li><strong>Feedback:</strong> corrections you give Claude and approaches you confirm.</li>
+<li><strong>The project:</strong> ongoing work, deadlines and decisions it can’t derive from the code or git history.</li>
+<li><strong>References:</strong> where to look outside the project, such as an issue tracker or a dashboard.</li>
+</ul>
+<figure class="mg" data-scene="mug"><img src="/blog/assets/media/give-claude-code-long-term-memory/mug.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent brings an engineer tea in a big mint mug. The engineer points at the coffee pot, labelled you correct it. The agent writes a yellow tag and ties it to the mug, labelled it writes a note. The next morning the agent reads the tag, pours coffee into the same mug, and the engineer raises it, labelled next session. Tapping the scene plays it again."><figcaption>You correct it once, it writes a note, and the next session can start from there.</figcaption></figure>
+<p>It doesn’t save something in every session. Claude decides what could be useful later, and skips what it can derive from the codebase or what your <code>CLAUDE.md</code> already says. A message such as “Saved 2 memories” or “Recalled 2 memories” shows it at work. If something matters, ask: “Remember that the API tests need a local Redis.”</p>
 
         </section>
-        <section class="sec" aria-labelledby="step-1-write-durable-facts-to-markdown">
+        <section class="sec" aria-labelledby="where-are-the-notes-and-how-do-you-correct-them">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
-          <h2 id="step-1-write-durable-facts-to-markdown" tabindex="-1">Step 1: Write durable facts to markdown <a class="anchor" href="#step-1-write-durable-facts-to-markdown" aria-hidden="true">#</a></h2>
-<p>Give each agent a <code>memory.md</code> and a rule: when you learn something durable — a decision, a
-convention, a gotcha — append it. Keep entries small and atomic:</p>
-<pre class="language-markdown"><code class="language-markdown"><span class="token title important"><span class="token punctuation">##</span> 2026-05-27 — build</span>
-<span class="token list punctuation">-</span> The web bundle is built with electron-vite, NOT plain vite. Use <span class="token code-snippet code keyword">`npm run build`</span>.
-<span class="token list punctuation">-</span> node-pty needs an electron-rebuild after install (postinstall handles it).
-<span class="token list punctuation">-</span> Never edit docs/index.html by hand during a release — it's the REL fallback source.</code></pre>
-<p>Why markdown first? Because memory you can’t read is memory you can’t trust:</p>
+          <h2 id="where-are-the-notes-and-how-do-you-correct-them" tabindex="-1">Where are the notes, and how do you correct them? <a class="anchor" href="#where-are-the-notes-and-how-do-you-correct-them" aria-hidden="true">#</a></h2>
+<p>By default in one folder per project on your computer: <code>~/.claude/projects/&lt;project&gt;/memory/</code>. Inside are an index, <code>MEMORY.md</code>, and one topic file per memory, all plain markdown. In a git repo, all worktrees and subfolders share that folder.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the notes</td>
+<td>Type <code>/memory</code> in a session and open the auto memory folder</td>
+</tr>
+<tr>
+<td>Correct one</td>
+<td>Edit its file, or ask Claude to fix the note</td>
+</tr>
+<tr>
+<td>Delete one</td>
+<td>Delete its file, and its line in <code>MEMORY.md</code></td>
+</tr>
+<tr>
+<td>Store one project’s notes elsewhere</td>
+<td>Set <code>autoMemoryDirectory</code> in its <code>.claude/settings.local.json</code> to an absolute path, or one that starts with <code>~/</code>; it counts once you trust the workspace</td>
+</tr>
+<tr>
+<td>Turn it off</td>
+<td>Use the toggle in <code>/memory</code>, which saves to your user settings</td>
+</tr>
+<tr>
+<td>Turn it off for one project</td>
+<td>Put <code>&quot;autoMemoryEnabled&quot;: false</code> in that project’s settings file</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>While it is off, Claude neither reads nor writes the folder, says the <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a>. Two cautions:</p>
 <ul>
-<li><strong>Human-readable</strong> — you can open it and see exactly what the agent “knows.”</li>
-<li><strong>Diffable</strong> — it lives in git; you watch memory change over time.</li>
-<li><strong>Degrades gracefully</strong> — if the fancy index breaks, the files still work. A database that won’t
-open takes the memory with it.</li>
+<li><strong>Keep secrets out.</strong> The notes are plain files, so don’t ask Claude to remember a password or a key.</li>
+<li><strong><code>claude purge</code> takes the notes too.</strong> It deletes a project’s transcripts and its auto memory, says Anthropic’s page on the <a href="https://code.claude.com/docs/en/claude-directory"><code>.claude</code> directory</a>. It asks first; <code>--dry-run</code> only shows the plan.</li>
 </ul>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-claude-code-load-when-a-session-starts">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-does-claude-code-load-when-a-session-starts" tabindex="-1">What does Claude Code load when a session starts? <a class="anchor" href="#what-does-claude-code-load-when-a-session-starts" aria-hidden="true">#</a></h2>
+<p>Two kinds of memory: your <code>CLAUDE.md</code> files (or <code>AGENTS.md</code> if the project has none), except those in subfolders other than <code>.claude</code>, and the start of the index. Of <code>MEMORY.md</code>, the first 200 lines or 25KB load, whichever comes first. Anything past that is left out.</p>
+<p>Topic files don’t load at the start. Claude opens them when it needs them. As the index nears the limit, Claude Code reminds Claude to shorten it.</p>
+<figure class="mg" data-scene="sizer"><img src="/blog/assets/media/give-claude-code-long-term-memory/sizer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. At a small airport gate an agent lowers a tall paper roll, labelled MEMORY.md, into a bag sizer, labelled 200 lines or 25KB. The part that sticks out is cut off and stays on a counter. The agent walks through the gate with the rest, opens one of four lockers, labelled topic files, when needed, and takes out one folder. Tapping the scene plays it again."><figcaption>The first 200 lines or 25KB of the memory index come along. Topic files are read when needed.</figcaption></figure>
+<p>So look at <code>MEMORY.md</code> now and then: one short line per note, the important ones near the top, old ones gone.</p>
+<p>Loaded is not the same as obeyed. Claude treats both kinds as context, not enforced configuration. To block an action whatever Claude decides, use a <a href="/blog/claude-code-hooks-explained/">PreToolUse hook</a>.</p>
 
           <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -281,52 +334,68 @@ open takes the memory with it.</li>
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="step-2-add-semantic-recall-on-top">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
-          <h2 id="step-2-add-semantic-recall-on-top" tabindex="-1">Step 2: Add semantic recall on top <a class="anchor" href="#step-2-add-semantic-recall-on-top" aria-hidden="true">#</a></h2>
-<p>Markdown alone doesn’t scale — at 200 notes an agent can’t read them all every startup. So index the
-notes and let the agent <strong>recall by meaning</strong>, not by filename:</p>
-<ol>
-<li>Embed each note (or each heading-scoped chunk) into a vector.</li>
-<li>On a new task, embed the task description and fetch the few most similar notes.</li>
-<li>Inject only those into context.</li>
-</ol>
-<p>This is what <a href="https://munderdiffl.in/#how">semantic memory for AI agents</a> buys you: recall stays
-near-instant and the context window stays small, even as the knowledge base grows. In Munder Difflin
-this layer is <strong>MemPalace</strong> — a shared, searchable store the whole hive reads, mined automatically
-from each agent’s markdown notes.</p>
-<h3 id="keep-writes-single-owner" tabindex="-1">Keep writes single-owner <a class="anchor" href="#keep-writes-single-owner" aria-hidden="true">#</a></h3>
-<p>One trap: if several agents write the same memory file at once, you get torn writes. Give each agent
-its <strong>own</strong> memory file and let a shared index aggregate them read-only. Same principle that keeps
-multi-agent git safe — one writer per file.</p>
-<figure class="fig fig-inline"><img src="/blog/assets/media/give-claude-code-long-term-memory/note-2.png" alt="Hand-drawn sketch from “How to Give Claude Code Long-Term Memory”" loading="lazy" decoding="async" /></figure>
-
-        </section>
-        <section class="sec" aria-labelledby="step-3-make-reading-a-startup-ritual">
+        <section class="sec" aria-labelledby="what-belongs-in-claudemd-instead">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="step-3-make-reading-a-startup-ritual" tabindex="-1">Step 3: Make reading a startup ritual <a class="anchor" href="#step-3-make-reading-a-startup-ritual" aria-hidden="true">#</a></h2>
-<p>Memory only helps if it’s read. Bake it into the agent’s startup: “before starting a task, recall
-relevant notes; after finishing, append what you learned.” Once that loop is reliable, the briefs you
-write get shorter every week — the team stops needing context re-explained.</p>
-
-        </section>
-        <section class="sec" aria-labelledby="where-to-go-next">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
-          <h2 id="where-to-go-next" tabindex="-1">Where to go next <a class="anchor" href="#where-to-go-next" aria-hidden="true">#</a></h2>
+          <h2 id="what-belongs-in-claudemd-instead" tabindex="-1">What belongs in <code>CLAUDE.md</code> instead? <a class="anchor" href="#what-belongs-in-claudemd-instead" aria-hidden="true">#</a></h2>
+<p>Rules you want in every session, above all those your team needs too. The project’s <code>CLAUDE.md</code> can go into git; the default memory folder sits outside your repo.</p>
 <ul>
-<li>New to coordinating agents? Start with
-<a href="/blog/how-to-run-multiple-claude-code-agents/">how to run multiple Claude Code agents</a>.</li>
-<li>Want the bigger picture? <a href="/blog/what-is-a-multi-agent-harness/">What is a multi-agent harness?</a>
-explains where memory fits among messaging and orchestration.</li>
+<li><strong>Write in <code>CLAUDE.md</code>:</strong> build commands, conventions, project layout, “always do X” rules.</li>
+<li><strong>Leave to auto memory:</strong> your preferences, your corrections, decisions that aren’t in the code.</li>
+<li><strong>Move a note to <code>CLAUDE.md</code></strong> when Claude makes the same mistake a second time, or a new teammate would need it.</li>
 </ul>
-<hr>
-<p>Munder Difflin ships this memory model out of the box — markdown notes plus a shared semantic
-MemPalace, for a whole hive of agents. <a href="https://munderdiffl.in/#install">Download Munder Difflin</a>
-to try it; it’s free and open source.</p>
+<p>Your words decide where it lands: “remember this” goes to auto memory, “add this to <code>CLAUDE.md</code>” to the file. Aim for under 200 lines there; see our <a href="/blog/claude-md-best-practices/"><code>CLAUDE.md</code> best practices</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="where-does-auto-memory-not-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="where-does-auto-memory-not-work" tabindex="-1">Where does auto memory not work? <a class="anchor" href="#where-does-auto-memory-not-work" aria-hidden="true">#</a></h2>
+<p>In these four cases, don’t count on your local notes:</p>
+<ul>
+<li><strong>Cloud sessions.</strong> They start from a <a href="https://code.claude.com/docs/en/cloud-environments">fresh clone of your repo</a>, and your notes sit outside the repo by default. Put what a cloud session must know in the repo’s <code>CLAUDE.md</code>. Projects in Claude Code, in public beta, keep a <a href="https://code.claude.com/docs/en/claude-projects">project memory</a> of their own.</li>
+<li><strong>Self hosted environments.</strong> Auto memory is <a href="https://code.claude.com/docs/en/self-hosted-environments-configuration">off by default</a> there, outside Claude Tag sessions.</li>
+<li><strong>Another computer.</strong> The default folder is in your home folder, so each computer has its own.</li>
+<li><strong><code>--bare</code> and safe mode.</strong> Both turn it off for the session, says the settings reference.</li>
+</ul>
+<figure class="mg" data-scene="balloon"><img src="/blog/assets/media/give-claude-code-long-term-memory/balloon.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. On a roof terrace an agent stands in the basket of a mint hot air balloon, labelled cloud session, beside a box labelled CLAUDE.md, in the repo. It takes a yellow notebook from a desk, labelled auto memory, on your computer, but the notebook is tied to the desk. The balloon rises, the string pulls the notebook back, and the agent reads the sheet from the box. Tapping the scene plays it again."><figcaption>A cloud session takes the instructions in the repo. Auto memory stays on your computer.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="is-claude-memory-in-the-chat-app-the-same-thing">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="is-claude-memory-in-the-chat-app-the-same-thing" tabindex="-1">Is Claude memory in the chat app the same thing? <a class="anchor" href="#is-claude-memory-in-the-chat-app-the-same-thing" aria-hidden="true">#</a></h2>
+<p>No, it is a separate memory with its own settings. Claude on the web, desktop and mobile saves topics from your chats, and you read or edit them under Settings, Your Claude (Memory in the older layout). Anthropic’s <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">help page</a>, read 27 Dec 2026, says it is on by default on Free, Pro, Max and Ultra; on Team and Enterprise, owners control whether it is available. In organizations created before 31 October 2026, chat memory is off until a member turns it on. On 19 January 2027 it switches on for members who haven’t chosen, with exceptions.</p>
+<p>So fix a wrong fact where it lives: <code>/memory</code> for Claude Code, the app’s settings for chats.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="when-does-an-outside-memory-tool-make-sense">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="when-does-an-outside-memory-tool-make-sense" tabindex="-1">When does an outside memory tool make sense? <a class="anchor" href="#when-does-an-outside-memory-tool-make-sense" aria-hidden="true">#</a></h2>
+<p>When you have many repos, several agents, and decisions buried in months of old sessions. Before that, tidy the index and move firm rules to <code>CLAUDE.md</code>. More text in the window can also make answers worse; our page on <a href="/blog/context-rot/">context rot</a> explains why.</p>
+<p>If you do add one, first ask where your session text goes. <a href="/blog/what-is-hindsight/">What is Hindsight?</a> answers that for one open source tool and says when a plain file is enough.</p>
+<p><a href="https://harnessmd.com/download?src=give-claude-code-long-term-memory&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More in our <a href="/blog/topics/memory/">Memory hub</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Does Claude Code have persistent memory?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, in local sessions, where auto memory is on by default. Claude saves notes to a folder on your computer and loads the start of its index, `MEMORY.md`, when the next session opens. Instructions you write yourself go in `CLAUDE.md`. Checked 27 Dec 2026.</p></details>
+          <details><summary>Where does Claude Code store its memory?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>By default in a `memory` folder for each project under `~/.claude/projects/` on your computer. In a git repo, all worktrees and subfolders share one folder. The files are plain markdown, so you can open them in any editor.</p></details>
+          <details><summary>How do I turn off Claude Code auto memory?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Type `/memory` and use the auto memory toggle, which saves the choice to your user settings. For one project, set `autoMemoryEnabled` to `false` in its settings file. Or set the environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. To undo the toggle, run `claude` yourself in a terminal and use the toggle again. Undo a project setting or the variable where you set it.</p></details>
+          <details><summary>What is the difference between `CLAUDE.md` and auto memory?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>You write `CLAUDE.md`; Claude writes auto memory. The project `CLAUDE.md` holds rules your team can share through git. Auto memory holds your preferences, your corrections and project context Claude can&#39;t derive from the code.</p></details>
+          <details><summary>Does Claude Code delete old memories?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its cleanup of old session transcripts leaves the memory files alone, Anthropic&#39;s docs say. `MEMORY.md` and the topic files stay until you or Claude edits or deletes them. The command `claude purge` does delete a project&#39;s memory, along with its transcripts.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>Anthropic, <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>, read 27 Dec 2026</li>
+<li>Anthropic, <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a>, <a href="https://code.claude.com/docs/en/claude-directory">the <code>.claude</code> directory</a> and <a href="https://code.claude.com/docs/en/cloud-environments">cloud environments</a>, read 27 Dec 2026</li>
+<li>Anthropic, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">chat search and memory</a>, read 27 Dec 2026</li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/give-claude-code-long-term-memory/motion.css"><script defer src="/blog/assets/media/give-claude-code-long-term-memory/motion.js"></script>
 
         </section>
 
-        <p class="filed"><span>Filed under</span><a class="chip c-memory" href="/blog/topics/memory/">Memory</a><a class="chip c-plain" href="/blog/tags/mempalace/">MemPalace</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a></p>
+        <p class="filed"><span>Filed under</span><a class="chip c-memory" href="/blog/topics/memory/">Memory</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/guides/">Guides</a></p>
       </div>
     </div>
   </div>

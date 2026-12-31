@@ -27,7 +27,7 @@ thumb: "/blog/assets/media/cursor-vs-cline/hero.png"
 
 Cursor vs Cline comes down to how you want to pay. Pick Cline for a free, Apache 2.0 agent where you bring your own model key. Pick Cursor for one paid plan with its own editor and CLI, plus cloud agents from Premium up, now sold inside The X Subscription with Grok and X. Checked 19 Oct 2026.
 
-Cline is joining Replit (announced 16 Dec 2026). New account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed; the open source agent still works with your own key or a local model ([Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026).
+Cline is joining Replit (announced 16 Dec 2026). New account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed; the open source agent still works with your own key or a local model ([Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). See [what stops on 15 January](/blog/cline-replit/).
 
 <figure class="mg" data-scene="menu"><img src="/blog/assets/media/cursor-vs-cline/menu.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Side by side, Cursor lists Plus with Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5, then Premium and above with other labs at API list price; Cline lists inference at cost or BYOK, bring your own key."><figcaption>Which models each one lets you use, from Cursor's docs and Cline's pricing page on 19 Oct 2026. Cline's own inference ends 15 Jan 2027.</figcaption></figure>
 

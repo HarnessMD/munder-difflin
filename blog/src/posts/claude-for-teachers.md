@@ -64,7 +64,7 @@ choice, tell me which misconception it shows and what to teach next.
 
 Prompts 1 and 2 are adapted from Anthropic's own examples, on its [teachers page](https://claude.com/solutions/teachers) and in its [textbook page use case](https://academy.claude.com/use-cases/adapt-a-standard-textbook-page-to-every-reading-level), read 24 Dec 2026. Prompt 3 is ours. After each one, you check: look up the standard on your state's site, and answer every question yourself. The prompts won't help with grades or a decision about a child. Those stay with you.
 
-Want a full week from one unit outline, with sample files? That is our [AI for teachers guide](/blog/ai-for-teachers/).
+Want a full week from one unit outline, with sample files? That is our [AI for teachers guide](/blog/ai-for-teachers/). Does your school use ChatGPT? See [ChatGPT for Teachers](/blog/chatgpt-for-teachers/).
 
 ## How long is Claude for Teachers free?
 

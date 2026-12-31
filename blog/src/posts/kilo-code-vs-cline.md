@@ -27,7 +27,7 @@ thumb: "/blog/assets/media/kilo-code-vs-cline/hero.png"
 
 Kilo Code and Cline are free, open source coding agents that live in your editor and terminal. Pick Kilo Code for 500+ models through one account and $15 team seats (19 Oct 2026). Pick Cline for the Apache 2.0 licence, a desktop app and an SDK, with your own model key. Checked 19 Oct 2026.
 
-Cline is joining Replit, announced on 16 Dec 2026. New account sign ups are closed and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026.
+Cline is joining Replit, announced on 16 Dec 2026. New account sign ups are closed and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026. See [what stops on 15 January](/blog/cline-replit/).
 
 <figure class="mg" data-scene="belts"><img src="/blog/assets/media/kilo-code-vs-cline/belts.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two tool belts, one above the other. The Kilo Code belt fills its pouches with VS Code, JetBrains, CLI and cloud; the Cline belt fills VS Code, JetBrains, CLI, desktop app and SDK."><figcaption>Where each one runs, from each README on 19 Oct 2026.</figcaption></figure>
 

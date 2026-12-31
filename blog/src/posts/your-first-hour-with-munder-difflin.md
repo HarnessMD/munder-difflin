@@ -202,7 +202,7 @@ Add one MCP address as a custom connector in your AI app and sign in with your M
 
 <figure class="fig"><img src="/art/posters/remote.webp" width="2080" height="1300" loading="lazy" decoding="async" alt="Pixel drawing of a house where your laptop keeps working at a desk, its notes rising to a cloud memory above the roof that an AI chat can reach."><figcaption>Your private cloud memory, open to your AI chat.</figcaption></figure>
 
-Your AI can then search what your office knows: your computer answers while it is on, and your cloud copy answers once you turn it on under **Memory**, **Privacy and sync**. In **Integrations**, **AI tools**, **What AI tools may do** starts on **Search only**; pick **Search and hand off work** to let it hand tasks to your agents. The [MCP guide](/blog/connect-munder-difflin-to-ai-with-mcp/) has the address and the steps for each app.
+Your AI can then search what your office knows: your computer answers while it is on, and your cloud copy answers once you turn it on under **Memory**, **Privacy and sync**. In **Integrations**, **AI tools**, **What AI tools may do** starts on **Search and read**; pick **Read and hand off work** to let it hand tasks to your agents. The [MCP guide](/blog/connect-munder-difflin-to-ai-with-mcp/) has the address and the steps for each app.
 
 ## Minute 55: how does the Cloud Office keep work going while you sleep?
 

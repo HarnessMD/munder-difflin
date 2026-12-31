@@ -100,9 +100,9 @@
   "mainEntity": [
     { "@type": "Question", "name": "Is Munder Difflin an official Muse connector?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a private custom connector that you add yourself with the address on this page. Meta's help page, read 26 Dec 2026, says Meta doesn't review custom connectors." } },
     { "@type": "Question", "name": "Do I need a paid Munder Difflin plan?", "acceptedAnswer": { "@type": "Answer", "text": "You need a Pro licence, on trial or paid, your own or your team's. The free monthly allowance does not cover connecting an AI app." } },
-    { "@type": "Question", "name": "Can Muse start work without asking me?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you pick Search and hand off work in the app. A new install starts on Search only. Turn on Ask me before each hand off and each hand off waits for your yes in the Inbox." } },
+    { "@type": "Question", "name": "Can Muse start work without asking me?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Munder Difflin, \"Read and hand off work\" and \"Manage settings\" both allow hand offs. The default choice \"Search and read\" blocks new work. Turn on \"Ask me before each hand off\" to approve each one in the Inbox. It starts off." } },
     { "@type": "Question", "name": "What happens if my computer is off?", "acceptedAnswer": { "@type": "Answer", "text": "A hand off waits for your computer for up to 7 days, then expires. On Max it can go to your Cloud Office instead." } },
-    { "@type": "Question", "name": "Can Muse change my office settings?", "acceptedAnswer": { "@type": "Answer", "text": "It can ask to. Six of the 20 tools change the office, such as its schedules, and the connector's instructions say each change waits for your yes in the app's Inbox." } },
+    { "@type": "Question", "name": "Can Muse change my office settings?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you choose \"Manage settings\" and approve the change. Six of the 20 tools change the office, such as its schedules, and the connector's instructions say each change waits for your yes in the app's Inbox." } },
     { "@type": "Question", "name": "How do I disconnect Muse from my office?", "acceptedAnswer": { "@type": "Answer", "text": "In Muse, open Settings, then Connectors. Meta's help page, read 26 Dec 2026, says disconnecting stops the exchange of data, but information Muse already used might remain in its memories and your conversation history." } }
     
   ]
@@ -272,7 +272,7 @@
 <p>You ask Muse to create it. <a href="https://www.meta.com/help/superintelligence/1687253048996149/">Meta’s help page</a>, read 26 Dec 2026, says you can ask for a Custom Connector if a service isn’t in its list, and Muse “will guide you through the process”.</p>
 <ol>
 <li>
-<p>In Munder Difflin, open <strong>Integrations</strong>, then <strong>AI tools</strong>. Under <strong>AI tools may</strong>, pick <strong>Search and hand off work</strong>. A new install starts on <strong>Search only</strong>, which can’t start work.</p>
+<p>In Munder Difflin, open <strong>Integrations</strong>, then <strong>AI tools</strong>. Under <strong>What AI tools may do</strong>, pick <strong>Read and hand off work</strong>. It starts on <strong>Search and read</strong>, which can’t start work.</p>
 </li>
 <li>
 <p>In Muse, paste this:</p>
@@ -290,7 +290,7 @@ and it uses OAuth sign in.</code></pre>
         <section class="sec" aria-labelledby="what-can-muse-do-in-your-office">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-can-muse-do-in-your-office" tabindex="-1">What can Muse do in your office? <a class="anchor" href="#what-can-muse-do-in-your-office" aria-hidden="true">#</a></h2>
-<p>Only what you allow under <strong>AI tools may</strong>: on <strong>Search only</strong> it can’t start work. The connector has 20 tools, as a connected AI app listed them on 26 Dec 2026.</p>
+<p>Only what you allow in our app: on <strong>Search and read</strong> it can’t start work. The connector has 20 tools, as a connected AI app listed them on 26 Dec 2026.</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -314,7 +314,7 @@ and it uses OAuth sign in.</code></pre>
 <tr>
 <td>Change the office</td>
 <td><code>change_schedule</code>, <code>change_webhook</code>, <code>set_answering</code>, <code>hire_agent</code>, <code>set_sleep_timer</code>, <code>compact_agent</code></td>
-<td>Ask for a change, which waits for your yes in the app’s Inbox</td>
+<td>With <strong>Manage settings</strong>, request a change for you to approve in the Inbox</td>
 </tr>
 </tbody>
 </table>
@@ -354,7 +354,7 @@ Leave alone: what not to touch.</code></pre>
         <section class="sec" aria-labelledby="how-do-you-approve-each-hand-off">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="how-do-you-approve-each-hand-off" tabindex="-1">How do you approve each hand off? <a class="anchor" href="#how-do-you-approve-each-hand-off" aria-hidden="true">#</a></h2>
-<p>Turn on <strong>Ask me before each hand off</strong>, which appears once you pick <strong>Search and hand off work</strong>. It starts off. Once on, each hand off waits in the Inbox.</p>
+<p>Turn on <strong>Ask me before each hand off</strong>, which appears with <strong>Read and hand off work</strong> or <strong>Manage settings</strong>. It starts off. Once on, each hand off waits in the Inbox.</p>
 <figure class="mg" data-scene="approve"><img src="/blog/assets/media/connect-munder-difflin-to-meta-muse/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A conveyor belt runs from a phone marked Muse to an agent's desk under a switch labelled Ask me before each hand off. With the label off: straight to the agent, an envelope rides past. The switch flips to on: waits for your yes. A tray labelled Inbox drops in, the next envelope stops until a person stamps it, and one more then waits in the tray. Tapping the scene plays it again."><figcaption>Off: straight to the agent. On: waits for your yes.</figcaption></figure>
 <p>Agents can pause too. Earlier on 26 December 2026, the founder’s Muse app sent a brief for this series. The agent marked the card blocked and asked the founder in the app, because it was not certain who had sent it. Writing started only after they confirmed.</p>
 <p>Meta’s help page says Muse won’t take “many important actions” without your approval by default, and you can change when it asks in Settings.</p>
@@ -382,7 +382,7 @@ Leave alone: what not to touch.</code></pre>
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="how-do-you-check-it-worked" tabindex="-1">How do you check it worked? <a class="anchor" href="#how-do-you-check-it-worked" aria-hidden="true">#</a></h2>
 <p>Ask Muse “What is my Munder Difflin office status?” The answer covers whether your computer is online and what this connection may do. Then hand off one small task and look for its card.</p>
-<p>If Muse can search but not start work, the app may still be on <strong>Search only</strong>. If nothing answers, check that the app is open and signed in to the same account.</p>
+<p>If Muse can search but not start work, the app may still be on <strong>Search and read</strong>. If nothing answers, check that the app is open and signed in to the same account.</p>
 <p><a href="https://harnessmd.com/download?src=connect-munder-difflin-to-meta-muse&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team on your own computer, on subscriptions you already pay for. See also <a href="/blog/connect-meta-muse-to-claude-code/">Meta Muse to Claude Code</a> and <a href="/blog/topics/guides/">all guides</a>.</p>
 
         </section>
@@ -399,9 +399,9 @@ Leave alone: what not to touch.</code></pre>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Munder Difflin an official Muse connector?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. It is a private custom connector that you add yourself with the address on this page. Meta&#39;s help page, read 26 Dec 2026, says Meta doesn&#39;t review custom connectors.</p></details>
           <details><summary>Do I need a paid Munder Difflin plan?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>You need a Pro licence, on trial or paid, your own or your team&#39;s. The free monthly allowance does not cover connecting an AI app.</p></details>
-          <details><summary>Can Muse start work without asking me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you pick Search and hand off work in the app. A new install starts on Search only. Turn on Ask me before each hand off and each hand off waits for your yes in the Inbox.</p></details>
+          <details><summary>Can Muse start work without asking me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. In Munder Difflin, &quot;Read and hand off work&quot; and &quot;Manage settings&quot; both allow hand offs. The default choice &quot;Search and read&quot; blocks new work. Turn on &quot;Ask me before each hand off&quot; to approve each one in the Inbox. It starts off.</p></details>
           <details><summary>What happens if my computer is off?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A hand off waits for your computer for up to 7 days, then expires. On Max it can go to your Cloud Office instead.</p></details>
-          <details><summary>Can Muse change my office settings?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>It can ask to. Six of the 20 tools change the office, such as its schedules, and the connector&#39;s instructions say each change waits for your yes in the app&#39;s Inbox.</p></details>
+          <details><summary>Can Muse change my office settings?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you choose &quot;Manage settings&quot; and approve the change. Six of the 20 tools change the office, such as its schedules, and the connector&#39;s instructions say each change waits for your yes in the app&#39;s Inbox.</p></details>
           <details><summary>How do I disconnect Muse from my office?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In Muse, open Settings, then Connectors. Meta&#39;s help page, read 26 Dec 2026, says disconnecting stops the exchange of data, but information Muse already used might remain in its memories and your conversation history.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
@@ -423,27 +423,27 @@ Leave alone: what not to touch.</code></pre>
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-articles-for-founders/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-articles-for-founders/">AI Agents for Founders: 7 Articles on Running a Company</a></h3>
-    <p>Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
+    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-team-for-your-department/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-team-for-your-department/">How Do You Design an AI Agent Team for Your Department?</a></h3>
-    <p>Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
+    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agents-for-solopreneurs/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agents-for-solopreneurs/">AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?</a></h3>
-    <p>Five AI agent roles for a one person business: first job, what each needs to read, what done looks like and who says yes. With a role card to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
+    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
   </div>
 </div>
 

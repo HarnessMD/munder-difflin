@@ -51,7 +51,7 @@ It is in your Claude privacy settings, under the name Help Improve our AI models
 
 New users [pick a setting at sign up](https://www.anthropic.com/news/updates-to-our-consumer-terms), so look even if you do not remember choosing.
 
-This switch is separate from [the Umber Finch file in Claude Desktop](/blog/what-is-umber-finch/), a fraud check that Anthropic tested in December 2026 and has turned off.
+This switch is separate from [the Umber Finch file in Claude Desktop](/blog/what-is-umber-finch/), a fraud check that Anthropic tested in December 2026 and has turned off. It is also separate from [AI distillation](/blog/what-is-ai-distillation/), where another model is trained on Claude's answers.
 
 With the switch off, and apart from the exceptions in the table, new chats are not used for future training and old chats are left out of future training runs. What you cannot call back is data in training already started, or in models already trained. So look before the first paste, not after. That train does not reverse.
 

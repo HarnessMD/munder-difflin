@@ -28,7 +28,7 @@ This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=
 
 ## How do you start ChatGPT voice mode?
 
-Tap the Voice icon in the message bar and speak. The first time, the app may ask for your microphone, and you choose a voice. On the web, select Start Voice in the message box. These steps are from OpenAI's [ChatGPT Voice help page](https://help.openai.com/en/articles/20001274-chatgpt-voice), read 27 Dec 2026.
+Tap the Voice icon in the message bar and speak. The first time, the app may ask for your microphone, and you choose a voice. You can [change the voice later](/blog/how-to-change-chatgpt-voice/). On the web, select Start Voice in the message box. These steps are from OpenAI's [ChatGPT Voice help page](https://help.openai.com/en/articles/20001274-chatgpt-voice), read 27 Dec 2026.
 
 You can type or add a picture in the same chat while you talk. If you like to think aloud, begin with OpenAI's own line: "Wait until I ask you to respond." Long pauses can still set it off.
 

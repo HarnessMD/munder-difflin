@@ -42,7 +42,7 @@ The agent uses the Codex sign in on your office computer. Install the [Codex com
 
 In **Agents**, choose **Add an agent**. Name them **Kit**, set the role to test engineer and the goal to reproducing bugs. Choose a disposable copy of the project under **Folder**, select **Codex** as **Provider**, pick a model and press **Add agent**. Install the dependencies in that copy. Kit needs the same revision as the one that failed.
 
-Under **Integrations**, open **AI tools** and find **What AI tools may do**. New offices start on **Search only**. Pick **Search and hand off work** so Kit can receive a task.
+Under **Integrations**, open **AI tools** and find **What AI tools may do**. New offices start on **Search and read**. Pick **Read and hand off work** so Kit can receive a task.
 
 ## What should I send to reproduce a date bug?
 

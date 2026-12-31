@@ -25,7 +25,7 @@ faq:
 
 Pick Cline if you want one open source coding agent that follows you from VS Code to the terminal to a desktop app; pick Munder Difflin if you want several different agents working one job as a team. Checked 17 Oct 2026.
 
-Cline is joining Replit, announced on 16 Dec 2026: new account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026.
+Cline is joining Replit, announced on 16 Dec 2026: new account sign ups are closed, and Cline credits and ClinePass end on 15 Jan 2027. The project is in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md), so security fixes are no longer guaranteed. The open source agent still works with your own key or a local model, per [Cline's docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026. See [what stops on 15 January](/blog/cline-replit/).
 
 [Munder Difflin](https://harnessmd.com/download) is what we make. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Cline is a different kind of tool, and for plenty of people it is the right one.
 

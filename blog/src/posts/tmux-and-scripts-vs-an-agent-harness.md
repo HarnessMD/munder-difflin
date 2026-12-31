@@ -38,7 +38,7 @@ If you're running two agents on two branches and reviewing everything yourself, 
 
 **No routing.** tmux panes are strangers to each other. When agent A finishes the API change agent B is waiting on, nothing tells B. *You* notice, *you* copy the relevant output, *you* paste it into the other pane. You are the message bus, and the message bus goes to sleep at night. Community writeups on parallel sessions consistently land on the same ceiling — [two to three sessions is sustainable, five is cognitively expensive](https://www.codewithseb.com/blog/parallel-claude-code-sessions-git-worktrees-guide) — and the ceiling is you.
 
-**No shared memory.** Each session starts cold. The bug agent A root-caused on Tuesday is unknown to agent B on Wednesday; the knowledge lives in a scrollback buffer that will eventually be truncated. There's no place where "things this project has learned" accumulates. (This is exactly the gap a [semantic memory layer](/blog/semantic-memory-for-ai-agents/) exists to fill.)
+**No shared memory.** Each agent keeps its own notes, if it keeps any. The bug your Claude Code session root-caused on Tuesday can be unknown to your Codex session on Wednesday; the knowledge lives in a scrollback buffer that will eventually be truncated. There's no place where "things this project has learned" accumulates. (This is exactly the gap a [semantic memory layer](/blog/semantic-memory-for-ai-agents/) exists to fill.)
 
 **No budgets, no brakes.** A looping agent in pane 4 will happily burn tokens until you happen to switch to pane 4. There's no per-agent budget, no circuit breaker, no gate before a destructive command — the safety rail is *hope* plus however often you cycle through panes.
 
