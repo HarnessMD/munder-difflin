@@ -71,11 +71,11 @@ The script also looks for an existing Homebrew or npm copy, warns that "PATH ord
 
 {% img "note-1" %}
 
-Prefer a package manager? OpenAI's README lists both:
+Prefer a package manager? OpenAI's README lists Homebrew, the first line here, and npm, the second. Run one:
 
 ```bash
-brew install --cask codex      # Homebrew
-npm install -g @openai/codex   # npm
+brew install --cask codex
+npm install -g @openai/codex
 ```
 
 The npm package declares Node 16 or newer in its `engines` field (npm registry, checked 29 Sep 2026). Some guides ask for Node 18 or 22; that's stricter than the package itself. Mind the scope: `npm install -g codex` without `@openai/` installs somebody else's project entirely.
@@ -130,14 +130,16 @@ Run `codex --version`, which prints `codex-cli` followed by the version number. 
 
 ## How do I uninstall Codex CLI?
 
-Uninstall with the tool you installed with: `npm uninstall -g @openai/codex` or `brew uninstall --cask codex`. The standalone script has no uninstall option, so remove what it created (paths from the script, read on 29 Sep 2026):
+Uninstall with the tool you installed with: `npm uninstall -g @openai/codex` or `brew uninstall --cask codex`. The standalone script has no uninstall option, so remove what it created (paths from the script, read on 29 Sep 2026; the second file is on macOS only):
 
 ```bash
 rm ~/.local/bin/codex
-rm ~/.local/bin/codex-code-mode-host   # macOS only
+rm ~/.local/bin/codex-code-mode-host
 rm -rf ~/.codex/packages/standalone
 ```
 
 Then delete the `# >>> Codex installer >>>` block from your shell profile if the script added one. On Windows, delete `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin` and `%USERPROFILE%\.codex\packages\standalone`, and take the bin folder out of your user `Path`. Leave the rest of `~/.codex` alone unless you want a clean slate: it holds your config, your login and your saved sessions.
 
 Once it runs, [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) explains the sandbox and approval flags you'll meet on your first task, and [running a mixed engine office](/blog/run-a-mixed-engine-office/) shows where a Codex agent fits next to other CLIs.
+
+Once signed in, you can also [ask a Codex agent to check two exports from Meta Muse](/blog/connect-meta-muse-to-codex/).

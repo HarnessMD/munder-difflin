@@ -3,6 +3,7 @@ title: "Claude Cowork Alternatives: 6 AI Agents for Office Work, Free Picks Incl
 seoTitle: "6 Claude Cowork Alternatives, Free and Open Source Included (Oct 2026)"
 description: "Claude Cowork needs a paid plan and runs in Anthropic's cloud. Six alternatives for office work, from free local apps to ChatGPT Work, checked 27 Oct 2026."
 date: 2026-10-27
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -28,22 +29,24 @@ If you are comparing Marblism's named AI employees for your business, see our [M
 
 If you are also weighing AionUi, a free desktop app over many agent CLIs, see our [AionUi alternatives](/blog/aionui-alternatives/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to Cowork? Start with [What is Claude Cowork?](/blog/what-is-claude-cowork/). Every fact below comes from pages opened on 27 Oct 2026.
+If you are weighing AWS Quick, see our [AWS Quick alternatives](/blog/aws-quick-alternatives/).
+
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to Cowork? Start with [What is Claude Cowork?](/blog/what-is-claude-cowork/). Facts below come from pages opened on 27 Oct 2026 unless dated later.
 
 ## Why look for a Claude Cowork alternative?
 
-Cowork is good at office work: you describe an outcome and Claude hands back finished documents, organized files or research. Three things send people looking elsewhere. From Anthropic's [help page](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) and [pricing page](https://claude.com/pricing), read 27 Oct 2026:
+Cowork is good at office work: you describe an outcome and Claude hands back finished documents, organized files or research. Three things send people looking elsewhere. From Anthropic's [help page](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [pricing page](https://claude.com/pricing) and [Cowork docs](https://claude.com/docs/cowork/overview), read 27 Dec 2026:
 
-- **It needs a paid plan.** "Cowork is available to paid Claude plans (Pro, Max, Team, Enterprise) only." Pro is $20 a month billed monthly, or $17 a month billed annually.
+- **It needs a paid plan.** "Cowork is available to paid Claude plans (Pro, Max, Ultra, Team, Enterprise) only." Pro is $20 a month billed monthly, or $17 a month billed annually.
 - **The work runs in Anthropic's cloud.** "Claude's work runs on Anthropic's servers, in an isolated environment, and your sessions and files are saved to your Claude account." Local files and your browser need the Claude Desktop app open and connected.
-- **It is one Claude.** The pricing page says "Claude Cowork is now just Claude": chat and Cowork are becoming one experience, rolling out to Pro and Max first. Claude can split a task across sub-agents, all on Claude models.
+- **It is one Claude.** Chat and Cowork are becoming one conversation on Pro, Max and Ultra, and on Team and Enterprise where turned on. Claude can split a task across sub-agents, all on Claude models.
 
 ## What are the best Claude Cowork alternatives?
 
 Six agents that take a task and hand back finished work, five of them free and open source.
 
 1. **[Hob](https://github.com/FrigadeHQ/hob).** A free, MIT licensed desktop app for Mac, Windows and Linux. Its README calls it "A free, open-source alternative to Claude and ChatGPT". Its Show HN post says it picks an open weight model that fits your computer (Gemma 4 or gpt-oss today), reads and changes files in a folder, runs Python in a sandbox, looks at images, searches the web and takes MCP connectors. v0.2.1 shipped on 26 Oct, and its Show HN post had more than 120 points on 27 Oct.
-2. **[Munder Difflin](https://harnessmd.com/download).** A team of AI agents on your own computer, each with a role, for research, writing, email, analysis, ops and code. Agents run on engines such as Claude Code, Codex and Gemini CLI, take MCP servers, skills and plugins, and connect through Slack and webhooks. Work can run on schedules. The Cloud Office keeps agents working in the cloud, always on, with your computer off.
+2. **[Munder Difflin](https://harnessmd.com/download).** A team of AI agents on your own computer, each with a role, for research, writing, email, analysis, ops and code. Agents run on engines such as Claude Code and Codex, take MCP servers, skills and plugins, and connect through Slack and webhooks. Work can run on schedules. Its paid Cloud Office keeps agents working in the cloud, always on, with your computer off.
 3. **[ChatGPT Work](https://learn.chatgpt.com/docs/get-started-with-work).** OpenAI's answer to Cowork: "ChatGPT Work is a way to delegate real work to ChatGPT." It uses your files, plugins and approved tools to create finished files you review, and in the desktop app it can also use local files, apps and the browser.
 4. **[Goose](https://github.com/aaif-goose/goose).** "a general-purpose AI agent that runs on your machine," with a desktop app for macOS, Linux and Windows, a CLI and an API. Its README names research, writing, automation and data analysis, not just code. Apache 2.0, part of the Agentic AI Foundation at the Linux Foundation, v1.56.0 on 23 Oct.
 5. **[OpenClaw](https://github.com/openclaw/openclaw).** An open source assistant that runs on your own computer and answers in the chat apps you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp and 20 or more others. MIT, v2026.10.7 on 24 Oct. Its README says it has "no paid tier, hosted service, or token".

@@ -152,7 +152,7 @@
         R.setAttribute("transform", `translate(585 ${Y})`);
         run(lk, ll, t, 1.2, 64, 30, 0, -31);
         run(rk, rl, t, 3.9, 63, 42, 0, 0);
-        cap.textContent = t < 1.2 || t >= 10.6 ? "Cowork runs in the Claude app, Claude Code where you write code" : t < 3.9 ? "Cowork: “runs on Anthropic's servers, in an isolated environment”" : t < 6.6 ? "Claude Code in a terminal works on your machine" : "Pro and Max: “On October 6, 2026, new Cowork tasks run in the cloud”";
+        cap.textContent = t < 1.2 || t >= 10.6 ? "Cowork runs in the Claude app, Claude Code where you write code" : t < 3.9 ? "Cowork: “runs on Anthropic's servers, in an isolated environment”" : t < 6.6 ? "Claude Code in a terminal works on your machine" : "“Cowork runs your tasks in the cloud”";
       };
     },
   };

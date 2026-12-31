@@ -2056,7 +2056,9 @@
       "resetsOn": "Réinitialisation {{day}} à {{time}}",
       "resetPassed": "Réinitialisé à {{time}}. Aucun nouveau chiffre depuis.",
       "near": "Proche de la limite",
+      "nearIn": "Proche de la limite : {{groups}}",
       "reached": "Limite atteinte",
+      "reachedIn": "Limite atteinte : {{groups}}",
       "notUpdated": "Non mis à jour",
       "notAvailable": "Non disponible",
       "whyOpencode": "OpenCode ne fournit à l'application aucune limite à lire. Avec OpenCode Go, consultez-les dans sa console.",
@@ -2519,5 +2521,13 @@
       "notLoaded": "Les règles ne se sont pas chargées, donc rien n'est vérifié : {{error}}",
       "on": "Garde-fou activé. Règles données aux agents : {{rules}}. Contrôles vérifiés : {{backstops}} ({{live}} bloquent ou demandent)."
     }
+  },
+  "markdownImage": {
+    "untitled": "image",
+    "notImage": "type d’image non pris en charge",
+    "malformedEncoding": "le chemin contient un échappement % invalide",
+    "unsafeSegment": "le chemin encode un séparateur ou ..",
+    "loading": "chargement",
+    "decodeFailed": "décodage impossible"
   }
 }

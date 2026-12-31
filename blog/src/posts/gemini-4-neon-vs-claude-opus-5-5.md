@@ -21,6 +21,8 @@ faq:
 
 Gemini 4 Neon is the cheaper model, at $18.00 against $24.00 for 1M input plus 1M output tokens on 19 Nov 2026, while Claude Opus 5.5 has the larger default output limit and is what Claude Code runs by default. Both take a context of about 1M tokens.
 
+Update 22 Dec 2026: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 Dec 2026. Our pages cover [Opus 5.6 vs Opus 5.5](/blog/claude-opus-5-6-vs-opus-5-5/), [moving API code to Opus 5.6](/blog/claude-opus-5-6-migration-guide/) and [Opus 5.6 for coding agents](/blog/claude-opus-5-6-for-coding/).
+
 Our [Gemini 4 Neon page](/blog/gemini-4-neon/) covers the launch; [Gemini 4 Argon vs Claude Opus 5.5](/blog/gemini-4-argon-vs-claude-opus-5-5/) covers Argon.
 
 ## Gemini 4 Neon vs Claude Opus 5.5 at a glance (checked 19 Nov 2026)
@@ -69,7 +71,7 @@ Neon reads "Text, Image, Video, Audio, and PDF"; Anthropic says current Claude m
 Opus 5.5 is Claude Code's default; Google names no Gemini CLI route for Neon. Each page, read 19 Nov 2026:
 
 1. **Claude Code:** its [model configuration page](https://code.claude.com/docs/en/model-config) makes Opus 5.5 the default on Pro, Max, Ultra, Team, Enterprise and the Anthropic API; it "requires v2.1.280 or later".
-2. **[Munder Difflin](https://harnessmd.com/download):** free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It can run Claude Code and Gemini CLI as engines.
+2. **[Munder Difflin](https://harnessmd.com/download):** free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It can run Claude Code as an engine, and Gemini CLI on our Pro, Max and Teams plans.
 3. **Gemini CLI:** its [README](https://github.com/google-gemini/gemini-cli) says it is "Not tuned for the Gemini 4 series (for example, Gemini 4 Argon) or future releases in this or later generations" and names Antigravity CLI for Gemini 4 Argon and later. Its [release notes](https://github.com/google-gemini/gemini-cli/releases), up to v0.70.0-preview.0 of 19 Nov 2026, do not mention Neon.
 4. **Google Antigravity:** Google's launch post lists it for paid Google AI Pro and Ultra subscribers, with Neon "standalone or acting as a fast, high-judgment Orchestrator directing parallel Hydrogen subagents".
 
@@ -110,6 +112,6 @@ Our view: pick on price, output and your tools.
 
 ## Where does a team of agents fit?
 
-We think a team works best when each model gets the jobs it is cheapest or strongest at. Munder Difflin runs agents on engines such as Claude Code, Codex and Gemini CLI, takes work in from Slack and webhooks, and uses MCP servers, skills and plugins. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. Start with [the install guide](/blog/how-to-install-and-use-munder-difflin/); [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
+We think a team works best when each model gets the jobs it is cheapest or strongest at. Munder Difflin runs agents on engines such as Claude Code and Codex, takes work in from Slack and webhooks, and uses MCP servers, skills and plugins. Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. Start with [the install guide](/blog/how-to-install-and-use-munder-difflin/); [OmniAgent alternatives](/blog/omniagent-alternatives/) compares other tools that run several agents.
 
 <link rel="stylesheet" href="/blog/assets/media/gemini-4-neon-vs-claude-opus-5-5/motion.css"><script defer src="/blog/assets/media/gemini-4-neon-vs-claude-opus-5-5/motion.js"></script>

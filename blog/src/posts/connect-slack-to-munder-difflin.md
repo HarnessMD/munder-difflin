@@ -99,4 +99,4 @@ Check these first: a missing scope, a missing invite, or a sleeping laptop.
 * **A private channel stays silent.** The bot needs `groups:history` and has to be invited to that channel.
 * **Let Slack call the office stopped after a restart.** The Request URL changed. Paste the new one into Event Subscriptions.
 
-Once Slack works, point it at real work. [Your First Hour With Munder Difflin](/blog/your-first-hour-with-munder-difflin/) shows where a Slack agent fits beside scheduled automations, webhooks and the rest of a Pro office. [Get Munder Difflin](https://harnessmd.com/download).
+Your team on Claude Team or Enterprise can also add Anthropic's own Claude to Slack; [What is Claude Tag? Claude in Slack, explained](/blog/what-is-claude-tag/) covers how that differs. Once Slack works, point it at real work. [Your First Hour With Munder Difflin](/blog/your-first-hour-with-munder-difflin/) shows where a Slack agent fits beside scheduled automations, webhooks and the rest of a Pro office. [Get Munder Difflin](https://harnessmd.com/download).

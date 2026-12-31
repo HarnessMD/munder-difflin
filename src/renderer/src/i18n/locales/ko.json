@@ -2056,7 +2056,9 @@
       "resetsOn": "{{day}} {{time}} 초기화",
       "resetPassed": "{{time}}에 초기화되었습니다. 이후 새 수치가 없습니다.",
       "near": "한도 근접",
+      "nearIn": "한도 근접: {{groups}}",
       "reached": "한도 도달",
+      "reachedIn": "한도 도달: {{groups}}",
       "notUpdated": "업데이트 안 됨",
       "notAvailable": "사용할 수 없음",
       "whyOpencode": "OpenCode는 앱이 읽을 수 있는 한도 정보를 제공하지 않습니다. OpenCode Go를 사용한다면 콘솔에서 확인하세요.",
@@ -2519,5 +2521,13 @@
       "notLoaded": "규칙을 불러오지 못해 아무것도 검사하지 않습니다: {{error}}",
       "on": "가드레일 켜짐. 에이전트에게 준 규칙: {{rules}}. 검사 수: {{backstops}} (차단 또는 묻기: {{live}})."
     }
+  },
+  "markdownImage": {
+    "untitled": "이미지",
+    "notImage": "지원하지 않는 이미지 형식입니다",
+    "malformedEncoding": "경로에 잘못된 % 이스케이프가 있습니다",
+    "unsafeSegment": "경로에 구분자 또는 ..가 인코딩되어 있습니다",
+    "loading": "불러오는 중",
+    "decodeFailed": "디코딩할 수 없습니다"
   }
 }

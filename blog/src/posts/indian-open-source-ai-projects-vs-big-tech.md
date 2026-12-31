@@ -279,7 +279,7 @@ ChatGPT remembers you, but only inside ChatGPT. Amazon sells agent memory, but i
 
 Taranjeet Singh started out as an engineer at Paytm, and Deshraj Yadav led the AI platform for Tesla Autopilot. They built an open source ML platform, EvalAI, together before this. Mem0 has raised $24 million from Y Combinator, Peak XV and Basis Set, and it is the most starred project on this list.
 
-## 3. Munder Difflin vs Meta's Muse and SpaceXAI's Grok Bot
+## 3. Munder Difflin vs Meta's Muse and SpaceXSI's Grok Bot
 
 <p class="vs">An office of agents on your laptop vs a subscription in someone else's cloud</p>
 
@@ -314,7 +314,7 @@ Taranjeet Singh started out as an engineer at Paytm, and Deshraj Yadav led the A
 
 <ul class="chips"><li class="star">7.9k stars</li><li class="who"><a href="https://github.com/chaitanyagiri" target="_blank" rel="noopener noreferrer"><img src="https://github.com/chaitanyagiri.png?size=64" alt="" width="22" height="22" loading="lazy"/>Chaitanya Giri</a></li><li>Free and open source</li><li>macOS, Windows, Linux</li></ul>
 
-Meta launched Muse on 8 September with a free tier plus $20 and $100 monthly plans, and it launched for US users first. SpaceXAI's Grok Bot gives you always on agent teammates for $120 a month and passed 400,000 weekly users in its first month. People clearly want AI coworkers.
+Meta launched Muse on 8 September with a free tier plus $20 and $100 monthly plans, and it launched for US users first. SpaceXSI's Grok Bot gives you always on agent teammates for $120 a month and passed 400,000 weekly users in its first month. People clearly want AI coworkers.
 
 [Munder Difflin](https://harnessmd.com/download) gives you a whole office of them, running on your own computer. You bring the AI engine you already have, like a Claude Code or Codex subscription, and the agents get desks, an inbox, a shared task board and a memory that survives the weekend. It is free and open source.
 

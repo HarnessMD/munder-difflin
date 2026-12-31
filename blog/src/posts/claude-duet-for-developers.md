@@ -17,7 +17,7 @@ faq:
   - q: "Does Claude Duet use the same limits as Claude Code?"
     a: "It shares your plan's usage limits with the rest of Claude during the research preview, and its background checks count toward them. Anthropic does not say how that sits next to heavy Claude Code use, so check your usage page in the first week."
   - q: "What should a developer use for a proactive agent on code?"
-    a: "A scheduled agent on your own repository. Munder Difflin runs a team of AI agents for all kinds of knowledge work, coding included, on engines such as Claude Code, Codex and Gemini CLI, and can fire them on a schedule, for example a morning brief of pull requests, failing checks and new issues."
+    a: "A scheduled agent on your own repository. Munder Difflin runs a team of AI agents for all kinds of knowledge work, coding included, on engines such as Claude Code and Codex, and can fire them on a schedule, for example a morning brief of pull requests, failing checks and new issues."
 ---
 
 Claude Duet is not built for developers first. Anthropic made it for professionals and small business owners, and its examples are business apps. It can prototype and build web apps, but for work inside your repository, Claude Code is the better tool.

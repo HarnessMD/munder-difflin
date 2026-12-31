@@ -40,7 +40,7 @@ stapled gets refused by Gatekeeper, and the failure is quiet. So the published a
 under a microscope first:
 
 ```bash
-shasum -a 512 Munder-Difflin-0.3.6-mac-universal.zip   # matches latest-mac.yml exactly
+shasum -a 512 Munder-Difflin-0.3.6-mac-universal.zip
 codesign --verify --deep --strict --verbose=2 "Munder Difflin.app"
 xcrun stapler validate "Munder Difflin.app"
 spctl --assess -vv "Munder Difflin.app"

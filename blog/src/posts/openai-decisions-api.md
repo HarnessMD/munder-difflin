@@ -78,7 +78,7 @@ One model, up to 400 questions and typed answers. From OpenAI's [guide](https://
 * **No chained questions.** Up to 400 independent questions can share one request. A decision that depends on an earlier answer needs a separate request.
 * **Compliance.** Zero Data Retention and HIPAA use are supported "for eligible customers".
 
-The guide states no rate limit and no input size cap for the endpoint.
+On 28 Dec 2026 OpenAI's [model page](https://developers.openai.com/api/docs/models/gpt-6-luna) gives `gpt-6-luna` up to 922,000 input tokens and, on the lowest paid tier, 5,000 requests a minute.
 
 <figure class="mg" data-scene="turnstile"><img src="/blog/assets/media/openai-decisions-api/turnstile.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three picture cards arrive at a turnstile. The cards marked inline base64 data URL and hosted image URL pass through. The card marked file_id is stopped as the arm locks."><figcaption>Images can be inline base64 data URLs or publicly accessible HTTP or HTTPS URLs, not file_id inputs. OpenAI's guide, 12 Nov 2026.</figcaption></figure>
 

@@ -22,7 +22,7 @@ faq:
   - q: "Can AI agents do my work while I play GTA 6?"
     a: "They can draft the routine parts: status notes, changelogs, ticket triage and meeting summaries. A person reads and approves each one before it goes out. Agents should never pose as you or show you online when you are not."
   - q: "Does Munder Difflin keep working with my computer off?"
-    a: "Yes, in a Cloud Office: agents run in the cloud, always on. harnessmd.com says \"Close your laptop and a Cloud Office keeps going\". Set it up so the drafts still wait for a person to approve them."
+    a: "Yes, in a paid Cloud Office: agents run in the cloud, always on. harnessmd.com says \"Close your laptop and a Cloud Office keeps going\". Set it up so the drafts still wait for a person to approve them."
 ---
 
 GTA 6 productivity survives launch week if you run the week like a release: queue work early, freeze anything risky, move standups into writing, and let AI agents draft the routine updates for a person to approve. Checked 19 Nov 2026.
@@ -95,7 +95,7 @@ Four jobs repeat every launch week; each is a draft for a person.
 3. **Ticket triage:** labels, flagged duplicates, a suggested priority and owner; a person confirms anything urgent.
 4. **Meeting summaries:** decisions, owners and dates from notes or a transcript; the meeting owner checks them.
 
-Engines such as Claude Code, Codex or Gemini CLI can draft these; Munder Difflin gives each job its own agent, connected through Slack, webhooks, MCP servers and skills; harnessmd.com says "Schedules and webhooks start work on their own." The Cloud Office is live: agents in the cloud, always on, so the morning drafts are ready with your computer off.
+Engines such as Claude Code or Codex can draft these; Munder Difflin gives each job its own agent, connected through Slack, webhooks, MCP servers and skills; harnessmd.com says "Schedules and webhooks start work on their own." Its paid Cloud Office is live: agents in the cloud, always on, so the morning drafts are ready with your computer off.
 
 The line we hold: agents prepare, a person approves, nobody pretends. No auto replies posing as you, no fake online status, no invented sick notes. Set the work up so it moves while you play, then approve it in minutes. More: [every agent on our floor](/blog/ai-agent-use-cases-our-office/) and, if you are taking the day, [GTA 6 day off work](/blog/gta-6-day-off-work/). Next up, for freelancers: [make money while playing GTA 6](/blog/make-money-while-playing-gta-6/).
 

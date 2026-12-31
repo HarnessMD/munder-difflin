@@ -50,6 +50,10 @@ export interface AgentUsageSample {
   /** Claude-precomputed cost (live path) / transcript-fallback estimate (interim).
    *  Never recomputed by a consumer. */
   usd: number;
+  /** Set when the counter restarts from zero under the same session id (a Qwen
+   *  session resumed by a new process counts only its own requests): a new value
+   *  is a new count. Absent for providers whose count runs on across a resume. */
+  runStart?: number;
 }
 
 /** The seam both backends implement. */

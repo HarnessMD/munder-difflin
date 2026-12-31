@@ -1,7 +1,8 @@
 ---
 title: "Hermes Agent: what it is, how to install it and what it costs"
-description: "Hermes Agent is Nous Research's MIT licensed AI agent with memory, skills and chat channels. Install command, models, pricing and how it compares."
+description: "Hermes Agent 1.1 explained: Nous Research's MIT licensed agent with memory, skills and chat channels. What changed, how to install it and what it costs."
 date: 2026-10-03
+updated: 2026-12-30
 category: concepts
 categoryLabel: Concepts
 type: Technical
@@ -10,104 +11,91 @@ secondaryKeywords: ["what is hermes agent", "hermes agent nous research", "herme
 tags: ["Concepts", "Open Source", "CLI Agents"]
 faq:
   - q: "Is Hermes Agent free?"
-    a: "Yes. The code is MIT licensed and costs nothing to install. You pay for the model you connect: your own API key, a supported subscription, or a Nous Portal plan. Portal listed a Free tier limited to free models when we checked on 3 Oct 2026."
-  - q: "Who makes Hermes Agent?"
-    a: "Nous Research. The repo is NousResearch/hermes-agent on GitHub and the README ends with the line Built by Nous Research. Docs live at hermes-agent.nousresearch.com."
+    a: "Yes. The code is MIT licensed and costs nothing to install. You pay for the model you connect: your own API key, a supported subscription, or a Nous Portal plan. Since 1.0, setup offers a free model with no account and no API key."
+  - q: "What is new in Hermes Agent 1.1?"
+    a: "Version 1.1.0, \"The Marquee Release\", came out on 23 Dec 2026. One chat can work on your other computers over SSH, computer use plans several steps at a time, you can set allow, ask or deny per tool, and video is an optional extra. The newest stable release on 28 Dec 2026 was v1.1.2, a patch."
   - q: "Does Hermes Agent support MCP?"
-    a: "Yes. The docs describe a catalog of MCP servers that Nous staff has reviewed, all disabled by default. Run `hermes mcp catalog` to list them and `hermes mcp install deepwiki` to add one by name, or pick from the interactive list with `hermes mcp`."
+    a: "Yes. Since 1.0 (8 Dec 2026), typing `/mcp` or `hermes mcp` shows every MCP server, and the release notes say you can \"turn individual tools on and off live\". The [MCP docs](https://hermesagent.com/docs/user-guide/features/mcp) show `hermes mcp add deepwiki --url https://mcp.deepwiki.com/mcp` to add one."
   - q: "Can I move from OpenClaw to Hermes Agent?"
-    a: "Yes. `hermes claw migrate` imports your persona file, memories, skills, command allowlist, messaging settings and allowlisted API keys from `~/.openclaw`. Add `--dry-run` to preview the import first. The setup wizard also offers the migration when it finds that folder."
+    a: "Yes. The README, checked 27 Dec 2026, says to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`, with `--dry-run` to preview. It brings over your persona file, memories, skills and messaging settings, and API keys only with `--migrate-secrets`. `hermes claw migrate` \"still works as the older spelling\"."
   - q: "Does Hermes Agent run on Windows?"
-    a: "Yes. The README says native Windows is fully supported through a PowerShell installer, with no WSL needed. A desktop package exists for Windows and for macOS, and the platform docs say the macOS builds cover both Apple Silicon and Intel."
+    a: "Yes. The README says \"Native Windows is fully supported\" through a PowerShell installer, with no WSL needed. The v1.1.1 notes also list desktop installers for Windows and a Microsoft Store app; both need Windows 11 22H2 or later. On older Windows, use the PowerShell installer."
 ---
 
-Hermes Agent is a free, MIT licensed AI agent from Nous Research. It runs on your computer or a server, keeps memory between sessions, writes its own skills, and answers from a terminal or from Telegram, Slack and Discord. Verdict: pick it for an always on personal agent, not as a replacement for your coding CLI. Checked 3 Oct 2026.
+Hermes Agent is a free, MIT licensed AI agent from Nous Research. It runs on your computer or a server, remembers between sessions, writes its own skills and answers in your chat apps. Version 1.1 shipped on 23 Dec 2026 (checked 27 Dec 2026). Pick it for an always on personal agent, not as a coding CLI.
 
-Hermes is one agent that lives on a server. If you want a team of coding agents on your desk instead, that is [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop office for coding CLIs such as Claude Code and Codex. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. Our [open source AI agents](/blog/open-source-ai-agents/) list covers the wider field.
+Hermes is one agent you keep running: you sleep, it works. If you want a team of agents instead, that is [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and our [open source AI agents](/blog/open-source-ai-agents/) list the wider field.
 
 ## What is Hermes Agent?
 
-Hermes Agent is a general purpose agent with a learning loop built in. The [README](https://github.com/NousResearch/hermes-agent) says it "creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations". In practice that is three pieces: a memory it edits itself, a skills folder it writes to, and a search index over old sessions.
+Hermes Agent is a general purpose agent with a learning loop built in. Its [README](https://github.com/NousResearch/hermes-agent), read 27 Dec 2026, says it "remembers your preferences, searches past conversations, and turns complex tasks into reusable skills."
 
-It has two entry points. `hermes` opens a terminal UI. `hermes gateway` starts one background process that connects your chat apps, so you can message the agent from your phone while it works on a cloud VM. There is also a desktop app: the install docs list a signed MSIX bundle for Windows and a DMG for macOS. The DMG installer is Apple Silicon only; on an Intel Mac, install the CLI and run `hermes desktop`.
+`hermes` opens a terminal UI. `hermes gateway` starts one background process that connects your chat apps. There are also desktop apps for Windows, Linux and Macs with Apple silicon, and phone apps for iPhone and Android.
+
+## What's new in Hermes Agent 1.1?
+
+It can work on your other computers from one chat, and plan several clicks at a time. Nous Research published [v1.1.0, "The Marquee Release"](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0) on 23 Dec 2026. From its notes:
+
+* **Other machines.** `hermes machines add` saves an SSH machine by name, and one chat can then run commands and edit files on it. Machines added this way allow agent access unless you pass `--no-agent`.
+* **Computer use.** Once you enable it, Hermes "can plan a run of clicks and keystrokes" instead of going back to the model before every click.
+* **Rules per tool.** Set allow, ask or deny for any tool, down to one recipient.
+* **Video.** Off by default. It needs a paid Nous subscription or your own `FAL_KEY`.
+* **Skills.** Hermes no longer installs or updates skills from `skills.sh` and ClawHub.
+* **Defaults that can cost you.** Goals run up to 250 turns, not 20; `goals.max_turns` limits that. Suggested next prompts are on, at one extra model request each.
+
+The newest stable release on 28 Dec 2026 was [v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2), a patch. If a phone app can't sign in to a v1.1.0 gateway, update: v1.1.1 of 24 Dec fixed that. Since [version 1.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) of 8 Dec 2026, new installs run in the background at login unless you opt out in setup.
+
+## Does switching a machine off keep Hermes out?
+
+Not by itself. The command `hermes machines deny` promises to "Disable agent tool access on a saved SSH machine", which covers Hermes' own route in. The maker's [security policy](https://github.com/NousResearch/hermes-agent/blob/v1.1.1/SECURITY.md) says "The only security boundary against an adversarial LLM is the operating system."
+
+JP Caparas of Sulat [tested version 1.1](https://news.sulat.com/2026/12/24/hermes-agent-1-1/) on one setup with one model (24 Dec 2026). The question each time was about a log on a machine switched off for the agent. Hermes still logged in over SSH in six of nine runs. With SSH commands blocked, it switched the machine back on in two of seven. Blocking Hermes' own command as well kept the agent out in all six runs, though the tester warns that a script could dodge such a rule. A switch in the app is not a lock, the key is: run Hermes without an SSH key that opens a machine you care about.
 
 ## How do I install Hermes Agent?
 
-Run one line, reload your shell, then type `hermes`. These are the commands from the README, checked 3 Oct 2026:
+Run one line, reload your shell, then type `hermes`. From the README, checked 27 Dec 2026, with its new address, hermesagent.com:
 
 | Platform | Command |
 | --- | --- |
-| Linux, macOS, WSL2 | `curl -fsSL https://hermes-agent.nousresearch.com/install.sh \| bash` |
-| Windows (PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` |
+| Linux, macOS, WSL2 | `curl -fsSL https://hermesagent.com/install.sh \| bash` |
+| Windows (PowerShell) | `iex (irm https://hermesagent.com/install.ps1)` |
 
-After that, `hermes model` picks a provider, `hermes setup` runs the full wizard and `hermes doctor` diagnoses a broken install. If you installed the command line version and want the app later, the [install docs](https://hermes-agent.nousresearch.com/docs/getting-started/installation) say to run `hermes desktop`. Android has its own Termux package, so skip the script there.
+After that, `hermes setup` asks one question, how you want to power Hermes, and `hermes doctor` diagnoses a broken install. To add the app after a command line install, run `hermes desktop`, say the [install docs](https://hermesagent.com/docs/getting-started/installation).
 
 {% img "note-1" %}
 
 ## Which models does Hermes Agent support?
 
-Almost any, hosted or local. The [providers page](https://hermes-agent.nousresearch.com/docs/integrations/providers) lists Nous Portal, OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, GitHub Copilot, AWS Bedrock, Hugging Face, LM Studio, Ollama Cloud and a custom endpoint option for anything you host yourself, among many others. Switch with `hermes model` in the shell or `/model` inside a chat.
+Almost any, hosted or local. The [providers page](https://hermesagent.com/docs/integrations/providers) lists Nous Portal, OpenRouter, Anthropic, OpenAI, Google Gemini, xAI, DeepSeek, LM Studio, your own endpoint and more. Switch with `hermes model` in the shell or `/model` inside a chat.
 
-One trap, from the same page: signing in with a Claude subscription only works on a Max plan with extra usage credits bought on top, and Hermes spends those credits, not your included allowance. Claude Pro cannot use that path at all. Use an `ANTHROPIC_API_KEY` instead.
+One trap, from the same page on 27 Dec 2026: signing in with a Claude subscription only works on a Max plan with extra usage credits bought on top, and Hermes spends those credits, not your included allowance. Use an `ANTHROPIC_API_KEY` instead.
 
 ## What does Hermes Agent do that a coding CLI does not?
 
-It stays running and it remembers. A coding CLI starts when you open a terminal in a repo and stops when you close it. Going by the docs, Hermes adds:
+It stays running and it remembers. Going by the docs, Hermes adds:
 
-* **Memory.** Two files in `~/.hermes/memories/`: `MEMORY.md` for the agent's notes (2,200 characters) and `USER.md` for your profile (1,375 characters). Both load at the start of every session. Your whole profile gets less room than most conference bios.
+* **Memory.** Two files in `~/.hermes/memories/`: `MEMORY.md` for the agent's notes (2,200 characters) and `USER.md` for your profile (1,375 characters), less room than most conference bios.
 * **Skills.** The agent writes new skills to `~/.hermes/skills/` after complex tasks and patches them as it uses them.
-* **Channels.** The gateway docs list Telegram, Discord, Slack, WhatsApp, Signal, SMS, email, Matrix, Microsoft Teams and more.
-* **Schedules.** A cron scheduler runs jobs unattended and delivers the result to any connected platform.
-* **Places to run.** Seven terminal backends: local, Docker, SSH, Singularity, Modal, Daytona and Vercel Sandbox.
-* **MCP catalog.** `hermes mcp install <name>` adds a reviewed server by name.
+* **Channels.** Telegram, Discord, Slack, WhatsApp, Signal, SMS, email, Matrix, Microsoft Teams and more.
+* **Schedules.** A cron scheduler runs jobs unattended. Since 1.0, results of jobs you schedule from the desktop app or Webapp land in a new Inbox.
+* **Places to run.** The README lists six terminal backends (local, Docker, SSH, Modal, Daytona and Vercel Sandbox) plus plugin backends such as Singularity/Apptainer.
 
 {% img "note-2" %}
 
 ## Is Hermes Agent free?
 
-Yes, the software is free and MIT licensed. What you pay for is the model. Bring your own key and you pay that provider. Or use Nous Portal, which puts 300+ models and hosted tools (web search, image generation, speech, a cloud browser) under one login. [Portal](https://portal.nousresearch.com/) listed these plans on 3 Oct 2026:
+Yes, the software is free and MIT licensed. What you pay for is the model. Since 1.0, setup offers a free model: the notes say "you are chatting with no account and no API key". Bring your own key and you pay that provider. Or use Nous Portal: hundreds of models, plus hosted tools, under one login. On 27 Dec 2026, [Portal](https://portal.nousresearch.com/) listed a Free plan limited to free models, then Plus at $20, Super at $100 and Ultra at $200 per month. Paid plans include model and tool usage, within limits that reset daily, weekly and monthly, and one Cloud agent up to a set size.
 
-| Plan | Price | Monthly credits |
-| --- | --- | --- |
-| Free | $0 | $0, free models only |
-| Plus | $20 per month | $22 |
-| Super | $100 per month | $110 |
-| Ultra | $200 per month | $220 |
+## Hermes Agent vs Munder Difflin, OpenClaw, Claude Code and Pi: which should you use?
 
-The same page says tools and Hermes Cloud hosting are charged separately. None of it is required: `hermes setup --portal` is a shortcut, not a gate.
-
-## What is the latest Hermes Agent release?
-
-It is v0.21.5, tagged v2026.9.24 and published on 24 Sep 2026. We asked the GitHub API on 3 Oct 2026:
-
-```
-$ gh api repos/NousResearch/hermes-agent/releases/latest \
-    --jq '.tag_name + " | " + .name + " | " + .published_at + " | " + (.assets | length | tostring) + " assets"'
-v2026.9.24 | Hermes Agent v0.21.5 (v2026.9.24) | 2026-09-24T10:09:38Z | 0 assets
-
-$ gh api repos/NousResearch/hermes-agent \
-    --jq '.license.spdx_id + " " + (.stargazers_count | tostring) + " stars"'
-MIT 250874 stars
-```
-
-Zero assets is expected: the installer pulls from git, so the release is a tag and notes, with no binaries attached. Releases use a date tag and a version name, and the list shows five in September alone. The [v0.21.5 notes](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.9.24) call it a patch release rolling up about 460 merged pull requests since v0.21.4, and defer the full write up to v0.22.0.
-
-## Hermes Agent vs OpenClaw, Munder Difflin, Claude Code and Pi: which should you use?
-
-Hermes or OpenClaw if you want a personal assistant in your chat apps, the other three if the job is code. Our [OpenClaw alternatives](/blog/openclaw-alternatives/) and [Hermes Agent alternatives](/blog/hermes-agent-alternatives/) lists have more picks. Head to head: [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). Licences and releases read from each repo through `gh api` on 3 Oct 2026, dates in UTC:
+Hermes for an always on assistant in your chat apps, Munder Difflin for a team of agents, OpenClaw for another assistant in your chats, Claude Code or Pi for one coding agent in a terminal. More picks: [OpenClaw alternatives](/blog/openclaw-alternatives/), [Hermes Agent alternatives](/blog/hermes-agent-alternatives/) and [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). We checked releases through GitHub's API on 28 Dec 2026 and updated the OpenClaw row from npm on 30 Dec. Dates are in UTC.
 
 | | Licence | Where it runs | What it is for | Latest release |
 | --- | --- | --- | --- | --- |
-| Hermes Agent | MIT | Your computer, a VPS or serverless | An always on agent that learns | v0.21.5, 24 Sep 2026 |
-| Munder Difflin | MIT, free and open source | Your desktop | An office for a team of coding CLIs | 0.5.5, 1 Oct 2026 |
-| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.9.8, 3 Oct 2026 |
-| Claude Code | Proprietary | Your terminal | Anthropic's coding agent | 2.1.288, 2 Oct 2026 |
-| Pi | MIT | Your terminal | A minimal coding agent you extend | 1.0.0, 1 Oct 2026 |
+| Hermes Agent | MIT | Your computer, a VPS or Hermes Cloud | An always on agent that learns | v1.1.2, 28 Dec 2026 |
+| Munder Difflin | MIT, free and open source | Your desktop | A team of AI agents for all knowledge work | Free download |
+| OpenClaw | MIT | Your own devices | A personal assistant in your chats | 2026.12.24, 30 Dec 2026 (npm) |
+| Claude Code | Proprietary | Your terminal | Anthropic's coding agent | 2.1.358, 24 Dec 2026 |
+| Pi | MIT | Your terminal | A minimal coding agent you extend | 1.12.0, 25 Dec 2026 |
 
-**Pick Hermes Agent if** you want memory and skills that grow, and a server to keep it on.
-
-**Pick Munder Difflin if** the work is a codebase and you want several coding agents side by side on your own machine.
-
-**Pick OpenClaw if** you want the larger project. It had 391,210 stars at the same check, and its README lists native apps for macOS, iOS, Android, Windows and Linux. Switching later is cheap, since `hermes claw migrate` imports an OpenClaw setup.
-
-**Pick Claude Code or Pi if** you want one coding agent in one terminal. Our [what is Pi agent](/blog/what-is-pi-agent/) explainer covers the second.
+Pick Hermes if you have a machine to keep it on. Moving from OpenClaw later is cheap: `hermes import-agent openclaw` imports its setup. For Pi, see [what is Pi agent](/blog/what-is-pi-agent/).

@@ -23,7 +23,9 @@ faq:
 
 ZCode is Z.ai's open source coding workspace: a desktop app, a browser interface and a terminal agent in one Apache-2.0 repo, tuned for Z.ai's GLM models but shipped with templates for other providers. This page reports what its own pages say. Checked 8 Oct 2026.
 
-Other products are also called zcode. This page is about Z.ai's ZCode only. It is one vendor's workspace. If you want several agent CLIs working side by side, that is the layer [Munder Difflin](https://harnessmd.com/download) works at: free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and more explainers sit in the [concepts hub](/blog/topics/concepts/).
+Z.ai launched [GLM-5.4](/blog/glm-5-4/) on 23 Nov 2026, and ZCode is one of the places you can use it.
+
+Other products are also called zcode. This page is about Z.ai's ZCode only. It is one vendor's workspace. If you want several agents working side by side, that is the layer [Munder Difflin](https://harnessmd.com/download) works at. It is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and more explainers sit in the [concepts hub](/blog/topics/concepts/).
 
 ## What is ZCode and who makes it?
 
@@ -37,12 +39,12 @@ The GitHub API for [zai-org/ZCode](https://github.com/zai-org/ZCode) showed this
 
 Download the desktop installer from zcode.z.ai, or build from source. The [install docs](https://zcode.z.ai/en/docs/install) list macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (x64 and ARM64, as AppImage, DEB or RPM). The download page marks Linux as Beta.
 
-To build from source, the README asks for Git, Node 24.14.0 and pnpm 10.33.2, then:
+To build from source, the README asks for Git, Node 24.14.0 and pnpm 10.33.2. Then the first line installs the dependencies and prepares the desktop assets, the second runs the desktop app, and the third builds the command line distribution:
 
 ```bash
-pnpm bootstrap      # install dependencies, prepare desktop assets
-pnpm dev:desktop    # run the desktop app
-pnpm build:zcode    # build the command line distribution
+pnpm bootstrap
+pnpm dev:desktop
+pnpm build:zcode
 ```
 
 The command line build gives one `zcode` command. With no arguments it starts the terminal UI. `zcode --web` starts the browser interface. The README says both modes run locally without Electron, and that the distribution still requires Node.

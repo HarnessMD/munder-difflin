@@ -40,7 +40,7 @@
     dur: 9.5, still: 9.5,
     build(svg, api) {
       const ROWS = [118, 218, 318], CANS = [SKY, BLUE, MINT];
-      const NAMES = [["Hydrogen", "$1.50 in $7.50 out"], ["Argon", "$2.00 in $10.00 out"], ["Carbon", "$2.00 in $10.00 out"]];
+      const NAMES = [["Hydrogen", "$1.50 in $7.50 out"], ["Helium", "$1.50 in $7.50 out"], ["Carbon", "$4.00 in $20.00 out"]];
       el("rect", { x: 36, y: 36, width: 516, height: 528, rx: 30, fill: LIL, stroke: INK, "stroke-width": 4 }, svg);
       el("rect", { x: 62, y: 62, width: 200, height: 330, rx: 16, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
       const front = ROWS.map((cy, r) => {
@@ -66,11 +66,11 @@
         return { body, glow, lamp };
       });
       const card = el("g", {}, svg);
-      el("rect", { x: 572, y: 182, width: 206, height: 172, rx: 18, fill: YEL, stroke: INK, "stroke-width": 3 }, card);
-      fit(txt(card, 675, 226, "From 1 Dec 2026:", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 }), 178);
-      fit(txt(card, 675, 282, "$4.00 in", { "text-anchor": "middle", "font-size": 30, "font-weight": 700 }), 178);
-      fit(txt(card, 675, 324, "$20.00 out", { "text-anchor": "middle", "font-size": 30, "font-weight": 700 }), 178);
-      const links = el("path", { d: "M570 218 H538 M570 318 H538", stroke: INK, "stroke-width": 3, "stroke-dasharray": "2 8", "stroke-linecap": "round" }, svg);
+      el("rect", { x: 572, y: 82, width: 206, height: 172, rx: 18, fill: YEL, stroke: INK, "stroke-width": 3 }, card);
+      fit(txt(card, 675, 126, "Also on the", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 }), 178);
+      fit(txt(card, 675, 180, "Gemini API", { "text-anchor": "middle", "font-size": 30, "font-weight": 700 }), 178);
+      fit(txt(card, 675, 220, "free tier", { "text-anchor": "middle", "font-size": 30, "font-weight": 700 }), 178);
+      const links = el("path", { d: "M570 118 H538 M570 218 H538", stroke: INK, "stroke-width": 3, "stroke-dasharray": "2 8", "stroke-linecap": "round" }, svg);
       hint(svg, 778, 572, "Tap a button to drop a can", "end");
       const can0 = can(svg, SKY), canX = can(svg, SKY);
       const fall = (c, k, y0, x1, land) => tf(c.g, 162 + (x1 - 162) * k, y0 + (498 - y0) * k * k - Math.sin(land * Math.PI) * 12, 1, 90 * oc(k));
@@ -173,8 +173,8 @@
         const w = Math.max(fit(rich(g, x, 417, l1, { "text-anchor": "middle", "font-size": 21, "font-weight": 700 }), 230), fit(rich(g, x, 449, l2, { "text-anchor": "middle", "font-size": 19, "font-weight": 600 }), 230));
         r.setAttribute("x", x - w / 2 - 20); r.setAttribute("width", w + 40);
       };
-      sign(170, [["Planner:", SANS]], [["Carbon", MONO], [" or ", SANS], ["Argon", MONO]], LIL);
-      sign(630, [["Hydrogen", MONO], [":", SANS]], [["edits and tests", SANS]], MINT);
+      sign(170, [["Planner:", SANS]], [["Neon", MONO], [" by default", SANS]], LIL);
+      sign(630, [["Executor:", SANS]], [["Helium", MONO], [" by default", SANS]], MINT);
       const fail = el("g", {}, svg);
       const tail = el("path", { d: "M544 114 L556 134 L568 114", fill: YEL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, fail);
       const fb = el("rect", { y: 66, height: 50, rx: 16, fill: YEL, stroke: INK, "stroke-width": 3 }, fail);
@@ -218,15 +218,15 @@
     w: 960, h: 540, dur: 3, still: 3,
     build(svg) {
       const pill = el("rect", { x: 64, y: 62, height: 42, rx: 21, fill: MINT, stroke: INK, "stroke-width": 2.5 }, svg);
-      pill.setAttribute("width", tw(txt(svg, 86, 90, "New model", { "font-size": 20, "font-weight": 700 })) + 44);
+      pill.setAttribute("width", tw(txt(svg, 86, 90, "Concepts", { "font-size": 20, "font-weight": 700 })) + 44);
       const line = el("path", { stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       const w = fit(txt(svg, 62, 194, "Gemini 4 Hydrogen", { "font-size": 76, "font-weight": 700 }), 720);
       line.setAttribute("d", `M66 224 H${62 + w}`);
-      fit(txt(svg, 64, 278, "Price vs Argon, where to use it, when to pick it", { "font-size": 27, "font-weight": 500, fill: MUTE }), 832);
-      txt(svg, 64, 320, "Checked 13 Nov 2026", { "font-size": 20, "font-weight": 600, fill: CAP });
+      fit(txt(svg, 64, 278, "Price, where to use it, when to pick it", { "font-size": 27, "font-weight": 500, fill: MUTE }), 832);
+      txt(svg, 64, 320, "Checked 24 Dec 2026", { "font-size": 20, "font-weight": 600, fill: CAP });
       const c = can(svg, SKY); tf(c.g, 862, 108, 1.5, 14);
       [[796, 72, 8, YEL], [916, 172, 7, LIL], [918, 56, 6, MINT], [806, 168, 5, BLUE]].forEach(([cx, cy, r, fill]) => el("circle", { cx, cy, r, fill, stroke: INK, "stroke-width": 2 }, svg));
-      const T = [["Hydrogen", "$1.50 in", SKY], ["Argon", "$2.00 in", BLUE], ["Carbon", "$2.00 in", LIL]];
+      const T = [["Hydrogen", "$1.50 in", SKY], ["Helium", "$1.50 in", BLUE], ["Carbon", "$4.00 in", LIL]];
       const tiles = T.map(([n, p, col], i) => {
         const g = el("g", {}, svg), x = 64 + i * 284;
         el("rect", { x, y: 382, width: 260, height: 104, rx: 18, fill: col, stroke: INK, "stroke-width": 3 }, g);

@@ -70,9 +70,9 @@
       const UL = Math.round(l2.getComputedTextLength() * 0.62);
       const under = el("path", { d: `M66 300 H${66 + UL}`, stroke: YEL, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, svg);
       const subg = el("g", {}, svg);
-      const sub = txt(subg, 64, 356, "Proactive agents with no waitlist", { "font-size": 27, "font-weight": 500, fill: MUTE });
+      const sub = txt(subg, 64, 356, "For what Duet does not do", { "font-size": 27, "font-weight": 500, fill: MUTE });
       if (sub.getComputedTextLength() > 490) sub.setAttribute("font-size", (27 * 490) / sub.getComputedTextLength());
-      const chk = txt(svg, 64, 476, "Checked 22 Oct 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
+      const chk = txt(svg, 64, 476, "Checked 14 Dec 2026", { "font-size": 18, "font-weight": 500, fill: MUTE });
 
       /* the waitlist: a post, a sign and a short queue of paper tickets */
       const floorS = el("path", { d: "M606 216 H904", stroke: SOFT, "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, svg);
@@ -80,7 +80,7 @@
       const post = el("path", { d: "M640 214 V106", stroke: INK, "stroke-width": 5, "stroke-linecap": "round", fill: "none" }, svg);
       const sign = el("g", {}, svg);
       const sr = el("rect", { y: -48, height: 44, rx: 12, fill: LIL, stroke: INK, "stroke-width": 2.5 }, sign);
-      const st = txt(sign, 0, -19, "Waitlist", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
+      const st = txt(sign, 0, -19, "Your pick", { "text-anchor": "middle", "font-size": 21, "font-weight": 700 });
       const sw = Math.ceil(st.getComputedTextLength()) + 40;
       sr.setAttribute("x", -sw / 2); sr.setAttribute("width", sw);
       el("circle", { cx: 0, cy: -4, r: 4.5, fill: "#fff", stroke: INK, "stroke-width": 2.5 }, sign);
@@ -195,15 +195,18 @@
       const pt = txt(paused, 42, 6, "Paused until it wakes", { "font-size": 18, "font-weight": 700, fill: MUTE });
       pr.setAttribute("width", 42 + Math.ceil(pt.getComputedTextLength()) + 18);
 
-      const TOK = [["Claude Duet", YEL, 0, 262, 0], ["Claude Cowork", BLUE, 0, 262, 0], ["Munder Difflin", MINT, 0, 508, 1], ["OpenClaw", SKY, 0, 508, 1], ["Hermes Agent", LIL, 0, 508, 1]];
+      const TOK = [["Claude Duet", YEL, 0, 262, 0], ["Claude Cowork", BLUE, 0, 262, 0], ["Munder Difflin Cloud Office", MINT, 0, 262, 0], ["Munder Difflin", MINT, 0, 508, 1], ["OpenClaw", SKY, 0, 508, 1], ["Hermes Agent", LIL, 0, 508, 1]];
       const toks = TOK.map(([s, c, x, y, onDesk], i) => {
         const k = token(onDesk ? deskTok : svg, s, "#fff", c);
-        return Object.assign(k, { x, y, onDesk, s0: 1.05 + i * 0.5, drop: onDesk ? 40 : 30 });
+        return Object.assign(k, { s, c, x, y, onDesk, s0: 1.05 + i * 0.45, drop: onDesk ? 40 : 30 });
       });
-      /* rows: the cloud pair centred in the cloud, the desk trio spread left of the monitor */
+      /* the long cloud token shrinks its text until the cloud trio fits between x 84 and 716 with gaps of at least 18 */
+      { const k = toks[2], room = 632 - 36 - toks[0].w - toks[1].w;
+        if (k.w > room) { k.g.remove(); toks[2] = Object.assign(token(svg, k.s, "#fff", k.c, (18 * (room - 47)) / (k.w - 47)), { s: k.s, c: k.c, x: 0, y: k.y, onDesk: 0, s0: k.s0, drop: k.drop }); } }
+      /* rows: the cloud trio centred in the cloud, the desk trio spread left of the monitor */
       const row = (ks, a, b) => { const tot = ks.reduce((q, k) => q + k.w, 0), gap = (b - a - tot) / (ks.length + 1); let x = a + gap; ks.forEach((k) => { k.x = x + k.w / 2; x += k.w + gap; }); };
-      { const w = toks[0].w + toks[1].w + 40; row(toks.slice(0, 2), 400 - w / 2 - 40, 400 + w / 2 + 40); }
-      row(toks.slice(2), 56, 600);
+      { const cw = toks[0].w + toks[1].w + toks[2].w, g = Math.min(40, (632 - cw) / 2); row(toks.slice(0, 3), 400 - cw / 2 - 2 * g, 400 + cw / 2 + 2 * g); }
+      row(toks.slice(3), 56, 600);
 
       let user = null, from = 0, at = 0, lastT = 0, curV = 0;
       const flip = () => {
@@ -414,13 +417,17 @@
       const hop = el("g", {}, svg);
       el("path", { d: "M-34 -18 H34 L16 14 H-16 Z", fill: YEL_SOFT, stroke: INK, "stroke-width": 2.5, "stroke-linejoin": "round" }, hop);
       /* bins */
-      const NAMES = ["Claude Cowork", "Munder Difflin", "OpenClaw", "Hermes Agent"];
+      const NAMES = ["Claude Cowork/or Cloud Office", "Munder Difflin", "OpenClaw", "Hermes Agent"];
       const bins = NAMES.map((s, i) => {
         const g = el("g", {}, svg), x = X[i];
         const halo = el("path", { d: "M-86 -38 V40 Q-86 56 -70 56 H70 Q86 56 86 40 V-38", fill: "none", stroke: MINT, "stroke-width": 10, "stroke-linejoin": "round", "stroke-linecap": "round", opacity: 0 }, g);
         const cup = el("path", { d: "M-86 -38 V40 Q-86 56 -70 56 H70 Q86 56 86 40 V-38", fill: "#fff", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
-        const lb = txt(g, 0, 40, s, { "text-anchor": "middle", "font-size": 18, "font-weight": 700 });
-        const w = lb.getComputedTextLength(); if (w > 152) lb.setAttribute("font-size", (18 * 152) / w);
+        /* a label with a slash in NAMES sets on two lines */
+        const parts = s.split("/"), fs = parts.length > 1 ? 17 : 18;
+        parts.forEach((ln, j) => {
+          const lb = txt(g, 0, parts.length > 1 ? 28 + j * 19 : 40, ln, { "text-anchor": "middle", "font-size": fs, "font-weight": 700 });
+          const w = lb.getComputedTextLength(); if (w > 152) lb.setAttribute("font-size", (fs * 152) / w);
+        });
         return { g, cup, halo, x };
       });
       /* gates, question cards and exit labels */

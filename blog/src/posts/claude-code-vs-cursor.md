@@ -2,7 +2,7 @@
 title: "Claude Code vs Cursor: Which Is Better in 2026?"
 description: "Claude Code vs Cursor, checked 29 Sep 2026: a dated table of models, plans, background agents, MCP and licences, then when to pick each or run both."
 date: 2026-09-14
-updated: 2026-09-29
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -24,7 +24,7 @@ faq:
 
 Pick Cursor if you want an AI editor where you steer agents across models from several labs, and pick Claude Code if you want Anthropic's terminal agent to take whole tasks on the Claude plan you already pay for.
 
-There is a third answer: run both. [Munder Difflin](https://harnessmd.com/download), free and open source, runs a Claude Code agent and a Cursor Agent side by side in one desktop app, each in its own terminal on your machine. More on that below. If you already pay for Max, our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover how the limits behave.
+There is a third answer: run both. [Munder Difflin](https://harnessmd.com/download), free and open source, runs a Claude Code agent and a Cursor Agent side by side in one desktop app, each in its own terminal on your machine. In the app, Cursor Agent needs one of our paid plans. If you already pay for Claude Max, our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover how the limits behave.
 
 ## Claude Code vs Cursor at a glance
 
@@ -33,13 +33,13 @@ Every row was checked against the vendor's own pages on 29 Sep 2026. Prices come
 | | Claude Code | Cursor |
 |---|---|---|
 | What it is | Anthropic's coding agent, built in the terminal first | An AI code editor with an Agents Window, a CLI and cloud agents |
-| Models | Claude only: `opus` is Opus 5.5, `sonnet` is Sonnet 5.5, `fable` is Fable 5.1 on the Anthropic API | Claude Opus 5.5, Sonnet 5.5 and Fable 5.1, GPT-5.6 Sol, Terra and Luna, Gemini 3.1 Pro and 3.8 Flash, Muse Spark 1.3, plus Grok 4.7 and Composer 2.5 in Cursor's own pool |
+| Models | Claude only: `opus` is Opus 5.6, `sonnet` is Sonnet 5.6, `fable` is Fable 5.2 on the Anthropic API (27 Dec 2026) | Claude Opus 5.5, Sonnet 5.5 and Fable 5.1, GPT-5.6 Sol, Terra and Luna, Gemini 3.1 Pro and 3.8 Flash, Muse Spark 1.3, plus Grok 4.7 and Composer 2.5 in Cursor's own pool |
 | Free plan | Claude Free does not include Claude Code | Hobby: no credit card, limited Agent requests (checked 29 Sep 2026) |
-| Paid plans, checked 29 Sep 2026 | Pro $20 a month ($17 billed yearly), Max from $100 a month for 5x or 20x Pro's usage, Team seats from $25 a month billed monthly | Pro $20, Pro+ $60, Ultra $200 a month; Teams $40 per user a month, Premium seats $120 |
-| What a plan includes | A five hour session limit and a weekly limit on Claude models; Fable bills to usage credits on Pro | Two monthly pools: Cursor Models (Grok, Composer) and Other Models at API price; unlimited Tab on Pro and up |
+| Paid plans, checked 29 Sep 2026 | Pro $20 a month ($17 billed yearly), Max $100 for 5x Pro's usage, Ultra $200 for 10x a week (27 Dec 2026), Team seats from $25 a month billed monthly | Pro $20, Pro+ $60, Ultra $200 a month; Teams $40 per user a month, Premium seats $120 |
+| What a plan includes | A weekly limit on Claude models, plus a five hour session limit (not on verified Ultra accounts); Fable bills to usage credits on Pro | Two monthly pools: Cursor Models (Grok, Composer) and Other Models at API price; unlimited Tab on Pro and up |
 | When usage runs out | Wait for the reset or turn on usage credits | Pay on demand at API rates, or upgrade |
 | Agent mode | The default; plan mode, subagents, hooks, skills | Agent, Plan and Ask modes in the editor and the CLI |
-| Background agents | `claude agents` view on your machine (research preview), cloud sessions on the web, Projects (public beta, Pro and Max) | Cloud Agents in isolated VMs, as many as you want in parallel, started from the editor, web, phone, Slack or GitHub |
+| Background agents | `claude agents` view on your machine (research preview), cloud sessions on the web, Projects (public beta) | Cloud Agents in isolated VMs, as many as you want in parallel, started from the editor, web, phone, Slack or GitHub |
 | MCP | Yes | Yes, in the editor, the CLI (`agent mcp`) and cloud agents |
 | Where it runs | Terminal, VS Code and Cursor extension, JetBrains, desktop app, claude.ai/code | Desktop editor on macOS, Windows and Linux, the `agent` CLI, cloud VMs, iOS |
 | Open source | No: the GitHub repo's licence reads all rights reserved | No |
@@ -64,7 +64,7 @@ In Cursor you tend to stay on the code: the agent sits next to the file you have
 
 Both start at $20 a month (claude.com and cursor.com, checked 29 Sep 2026), so the real difference is what happens when usage runs out.
 
-A Claude plan caps Claude Code with a five hour session limit and a weekly limit. On 14 Sep 2026 the weekly limit settled at 125% of its pre-May baseline for Pro, Max, Team and seat based Enterprise, down from a temporary 150%. [Anthropic's ClaudeDevs account](https://x.com/ClaudeDevs/status/2093742321473065266) announced the permanent 25% raise, and Anthropic later called the change a 17% cut from the boosted level, as BleepingComputer reported on 29 Aug 2026. Hit it and you wait, or turn on usage credits.
+A Claude plan caps Claude Code with a weekly limit and, except on verified Ultra accounts, a five hour session limit. On 14 Sep 2026 the weekly limit settled at 125% of its pre-May baseline for Pro, Max, Team and seat based Enterprise, down from a temporary 150%. Anthropic's ClaudeDevs account announced the permanent 25% raise, and Anthropic later called the change a 17% cut from the boosted level, as BleepingComputer reported on 29 Aug 2026. Hit it and you wait, or turn on usage credits.
 
 Cursor's models and pricing docs, checked 29 Sep 2026, split each paid plan into two pools that reset monthly. The Cursor Models pool covers Grok 4.7, 4.6, 4.5 and Composer 2.5 with much more included usage. The Other Models pool covers everything else at that model's API price. The same page puts daily agent users at $60 to $100 a month in total usage (checked 29 Sep 2026), which is why Cursor's own FAQ recommends Pro+ for them. India gets a Start plan at ₹649 a month with the Cursor Models pool only (checked 29 Sep 2026).
 
@@ -72,7 +72,7 @@ So if Claude models are what you want all day, a Claude plan usually stretches f
 
 ## Which models can you use in Claude Code and Cursor?
 
-Cursor gives you a picker across labs; Claude Code gives you Claude. Claude Code's model configuration docs resolve `opus` to Opus 5.5 and `sonnet` to Sonnet 5.5 on the Anthropic API, and `fable` to Fable 5.1 where Fable is available to you. On Bedrock and other clouds the aliases can point at older models, so check the table on that page. Cursor's docs list "frontier models from OpenAI, Anthropic, Google, SpaceXAI, and more", with Grok and Composer in its own pool, and a Claude model picked there bills from the Other Models pool.
+Cursor gives you a picker across labs; Claude Code gives you Claude. Claude Code's model configuration docs (27 Dec 2026) resolve `opus` to Opus 5.6 and `sonnet` to Sonnet 5.6 on the Anthropic API, and `fable` to Fable 5.2 where Fable is available to you. On Bedrock and other clouds the aliases can point at older models, so check the table on that page. Cursor's docs list "frontier models from OpenAI, Anthropic, Google, SpaceXAI, and more", with Grok and Composer in its own pool, and a Claude model picked there bills from the Other Models pool.
 
 ## Does Cursor have a CLI like Claude Code?
 
@@ -80,7 +80,7 @@ Yes. Cursor's CLI docs install it with `curl https://cursor.com/install -fsS | b
 
 ## Do Claude Code and Cursor have background agents?
 
-Both do, and Cursor's run further from your machine. Cursor's Cloud Agents run in isolated VMs with your repo, dependencies and secrets; its docs say you can run as many as you want in parallel, and the Agents Window moves an agent between local and cloud. Claude Code's `claude agents` view (a research preview) dispatches and tracks background sessions on your machine, each in its own worktree before it edits files. Cloud sessions run on claude.ai/code, and Projects, in public beta on Pro and Max, let Claude start and track parallel cloud threads for you. Agent teams, a lead with teammates that message each other, stay off until you set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
+Both do, and Cursor's run further from your machine. Cursor's Cloud Agents run in isolated VMs with your repo, dependencies and secrets; its docs say you can run as many as you want in parallel, and the Agents Window moves an agent between local and cloud. Claude Code's `claude agents` view (a research preview) dispatches and tracks background sessions on your machine, each in its own worktree before it edits files. Cloud sessions run on claude.ai/code, and Projects, in public beta on Pro, Max and Ultra (rolling out gradually), Team and Enterprise, let Claude start and track parallel cloud threads for you. Agent teams, a lead with teammates that message each other, stay off until you set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
 
 {% img "note-2" %}
 
@@ -89,7 +89,7 @@ Both do, and Cursor's run further from your machine. Cursor's Cloud Agents run i
 Yes, and there are three sensible ways to do it.
 
 1. **Claude Code inside Cursor.** Anthropic's overview has an "Install for Cursor" link for the Claude Code extension. You keep Cursor's editor and bill the agent work to your Claude plan.
-2. **Munder Difflin, both CLIs from one app.** Every agent you hire picks its own engine and model, so a Claude Code agent and a Cursor Agent (say on `composer-2.5`) work side by side, each in a real terminal, optionally in its own git worktree, on subscriptions you already pay for. If Cursor's CLI is missing, the app installs it with Cursor's own script. Checked in the v0.5.3 release source (`src/shared/agentProvider.ts`, `src/shared/hire.ts`). One honest limit: there is no Cursor hook bridge yet, so a Cursor agent gets messages typed into its terminal when it goes quiet, while Claude Code reports live status through hooks. It drives Cursor's CLI, not its editor or cloud agents.
+2. **Munder Difflin, both CLIs from one app.** Every agent you hire picks its own engine and model, so a Claude Code agent and a Cursor Agent (say on `composer-2.5`) work side by side, each in a real terminal, optionally in its own git worktree, on subscriptions you already pay for. If Cursor's CLI is missing, the app installs it with Cursor's own script. Checked in the v0.5.3 release source (`src/shared/agentProvider.ts`, `src/shared/hire.ts`). Cursor Agent needs our Pro, Max or Teams plan, and there is no Cursor hook bridge yet, so a Cursor agent gets messages typed into its terminal when it goes quiet, while Claude Code reports live status through hooks. It drives Cursor's CLI, not its editor or cloud agents.
 3. **By hand.** Open two terminals and give each agent its own worktree, for example `claude -w auth` in one and `agent -w ui` in the other. Two agents in one checkout is how you get a merge conflict with yourself.
 
 Weighing Codex too? Read [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/), or see [the best AI coding agents](/blog/best-ai-coding-agents/) sorted by category.

@@ -15,13 +15,13 @@ author:
   initials: CG
 faq:
   - q: "Can a Mac mini run a Munder Difflin office offline?"
-    a: "Yes. The Mac mini serves an open model through Ollama or LM Studio, and OpenCode, Crush, Qwen and Pi agents point at that local server. Munder Difflin's routing, mailboxes, memory and schedules already run on your machine, so once the model is local, the agents' work loop does not need the internet."
+    a: "Yes. The Mac mini serves an open model through Ollama or LM Studio, and OpenCode, Crush, Qwen and Pi agents point at that local server. On our Free plan, Crush and Qwen start; OpenCode and Pi need our Pro, Max or Teams plan. Munder Difflin's routing, mailboxes, memory and schedules already run on your machine, so once the model is local, the agents' work loop does not need the internet."
   - q: "How much memory does a Mac mini need for local AI agents?"
     a: "It depends on the size of the model, not the number of agents, because every agent shares one model server. As a rule of thumb for 4 bit models: 16 GB runs about 8B comfortably, 24 GB up to about 14B, 32 GB up to about 32B, and 64 GB runs a 70B class model."
   - q: "Which Mac mini should I buy for local models?"
     a: "Buy for the biggest model you want to run, because the memory cannot be upgraded later. As of September 2026 the M6 Mac mini goes up to 32 GB and the M5 Pro model goes up to 64 GB. For 30B class models, 32 GB is the sweet spot. For 70B class models, get the M5 Pro with 64 GB."
   - q: "Ollama or LM Studio on a Mac mini?"
-    a: "Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama is a light background service that suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports."
+    a: "Either works. Both serve an OpenAI compatible endpoint the engines can use. Ollama can run as a light background service, which suits an always on box, and LM Studio is an app with a model browser and a one click local server. You can run both on different ports."
   - q: "How does Pi use a local model?"
     a: "Through Pi's own config. Add the local server to ~/.pi/agent/models.json, and Munder Difflin copies that file into every Pi agent it starts."
 ---
@@ -30,7 +30,7 @@ faq:
 a whole <strong>Munder Difflin</strong> office offline. Serve an open model with <strong>Ollama</strong> or
 <strong>LM Studio</strong>, size it to your <strong>unified memory</strong> (16 GB about 8B, 24 GB about 14B, 32 GB
 about 32B, 64 GB a 70B class model at 4 bit), then point <strong>OpenCode</strong>, <strong>Crush</strong> and
-<strong>Qwen</strong> at it in <strong>Settings → AI Engines</strong> and add it to <strong>Pi</strong>'s own models file.
+<strong>Qwen</strong> at it in <strong>Settings → AI Engines</strong> and add it to <strong>Pi</strong>'s own models file. On our Free plan, Crush and Qwen start; OpenCode and Pi need Pro, Max or Teams.
 The office's routing, mailboxes and schedules are <a href="/blog/local-first-ai-agent-orchestration/">already local
 first</a>.</p></div>
 
@@ -98,11 +98,13 @@ Ollama or LM Studio. Both serve an OpenAI compatible endpoint, which is what the
 
 ```bash
 brew install ollama
-ollama serve              # serves the API on http://localhost:11434
-ollama pull gpt-oss:20b   # swap in the tag for your memory size
+ollama serve
+ollama pull gpt-oss:20b
 ```
 
-Its OpenAI compatible API lives at **`http://localhost:11434/v1`**. It runs as a background service, which suits a box you leave on.
+`ollama serve` keeps its window busy, so run the last line in a second one, with the tag for your memory size. For a box you leave on, `brew services start ollama` runs it in the background instead.
+
+Its OpenAI compatible API lives at **`http://localhost:11434/v1`**.
 
 ### LM Studio: an app with a model browser
 

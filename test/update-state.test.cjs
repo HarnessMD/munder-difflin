@@ -1,21 +1,20 @@
 'use strict';
 
 /**
- * Auto-update state model.
+ * Update notice state model.
  *
- * These cover the two rules that actually broke in the field:
- *   1. a re-check must never wipe out a staged "restart to update" (the 6h tick
- *      and the manual check both emit `checking` → `not-available`);
- *   2. every state maps to a button that says what it does — the v0.3.4-0.3.6
- *      builds could only ever say "open the releases page", which is what the
- *      founder hit when 0.3.6 shipped.
+ * Releases are source only, so the app never downloads or installs: it names a
+ * newer release and opens its page. Two rules are covered here:
+ *   1. a re-check must never wipe out the notice of a newer release (the 6h tick
+ *      and the manual check both emit `checking` then `not-available`);
+ *   2. every state maps to a button that says what it does.
  */
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
-const { parseVersion, isNewer, clampPercent, reduceStatus, describeUpdate } =
+const { parseVersion, isNewer, reduceStatus, secondaryUpdateAction, describeUpdate } =
   loadTs('src/shared/updateState.ts');
 
 test('parseVersion accepts v-prefixed and bare semver, rejects junk', () => {
@@ -36,40 +35,34 @@ test('isNewer compares numerically, not lexically', () => {
   assert.equal(isNewer('garbage', '0.3.6'), false);
 });
 
-test('clampPercent keeps progress renderable', () => {
-  assert.equal(clampPercent(42.6), 43);
-  assert.equal(clampPercent(-3), 0);
-  assert.equal(clampPercent(104), 100);
-  assert.equal(clampPercent(NaN), 0);
-  assert.equal(clampPercent(undefined), 0);
+const available = (version) => ({
+  state: 'available', version, url: `https://github.com/HarnessMD/munder-difflin/releases/tag/v${version}`
 });
 
-test('a re-check never clobbers a staged update', () => {
-  const staged = { state: 'downloaded', version: '0.3.7' };
-  // The 6h tick: checking → not-available, both must lose to the staged update.
-  assert.deepEqual(reduceStatus(staged, { state: 'checking' }), staged);
-  assert.deepEqual(reduceStatus(staged, { state: 'not-available' }), staged);
-  // A transient network error mid-session must not drop the restart button.
-  assert.deepEqual(reduceStatus(staged, { state: 'error', message: 'ETIMEDOUT' }), staged);
+test('a re-check never clobbers the notice of a newer release', () => {
+  const found = available('0.3.7');
+  // The 6h tick: checking, then not-available. Both must lose to the notice.
+  assert.deepEqual(reduceStatus(found, { state: 'checking' }), found);
+  assert.deepEqual(reduceStatus(found, { state: 'not-available' }), found);
+  // A transient network error mid-session must not drop the button.
+  assert.deepEqual(reduceStatus(found, { state: 'error', message: 'ETIMEDOUT' }), found);
+  // "Check again" stays on offer beside it, and only there.
+  assert.equal(secondaryUpdateAction(found), 'check');
+  assert.equal(secondaryUpdateAction({ state: 'not-available' }), null);
 });
 
-test('the pipeline moves forward for the same version', () => {
+test('a check moves forward to the release it found', () => {
   let s = reduceStatus(null, { state: 'checking' });
-  s = reduceStatus(s, { state: 'available', version: '0.3.7' });
+  assert.equal(s.state, 'checking');
+  s = reduceStatus(s, available('0.3.7'));
   assert.equal(s.state, 'available');
-  s = reduceStatus(s, { state: 'downloading', version: '0.3.7', percent: 12 });
-  assert.equal(s.state, 'downloading');
-  s = reduceStatus(s, { state: 'downloaded', version: '0.3.7' });
-  assert.equal(s.state, 'downloaded');
-  // Late progress events must not walk it back off "downloaded".
-  s = reduceStatus(s, { state: 'downloading', version: '0.3.7', percent: 99 });
-  assert.equal(s.state, 'downloaded');
+  // The same release named again, now with its notes, replaces the first.
+  s = reduceStatus(s, { ...available('0.3.7'), notes: 'New.' });
+  assert.equal(s.notes, 'New.');
 });
 
-test('a genuinely newer release supersedes a staged one', () => {
-  const staged = { state: 'downloaded', version: '0.3.7' };
-  const next = reduceStatus(staged, { state: 'available', version: '0.3.8' });
-  assert.deepEqual(next, { state: 'available', version: '0.3.8' });
+test('a genuinely newer release supersedes the one already named', () => {
+  assert.deepEqual(reduceStatus(available('0.3.7'), available('0.3.8')), available('0.3.8'));
 });
 
 test('every actionable state offers the action its label promises', () => {
@@ -87,17 +80,10 @@ test('every actionable state offers the action its label promises', () => {
   check({ state: 'not-available' }, { action: 'check', label: 'latest' });
 
   check({ state: 'checking' }, { action: 'none', busy: true });
-  check({ state: 'available', version: '0.3.7' }, { action: 'download', busy: false });
-  check({ state: 'downloading', version: '0.3.7', percent: 42 }, { action: 'none', busy: true });
-  check({ state: 'downloaded', version: '0.3.7' }, { action: 'restart', busy: false });
-  check({ state: 'available-manual', version: '0.3.7', url: 'https://x' }, { action: 'manual' });
+  check(available('0.3.7'), { action: 'open-release', label: 'v0.3.7 available', busy: false });
+  // A release that is not newer than the running build asks for nothing.
+  check(available('0.3.6'), { action: 'check', label: null });
   check({ state: 'error', message: 'boom' }, { action: 'check' });
-});
-
-test('labels name the version so the badge is self-explanatory', () => {
-  assert.match(describeUpdate({ state: 'available', version: '0.3.7' }, '0.3.6').label, /0\.3\.7/);
-  assert.match(describeUpdate({ state: 'downloaded', version: '0.3.7' }, '0.3.6').label, /restart/i);
-  assert.match(describeUpdate({ state: 'downloading', version: '0.3.7', percent: 42.4 }, '0.3.6').label, /42%/);
 });
 
 test('the underlying failure reaches the tooltip instead of being swallowed', () => {
@@ -105,12 +91,6 @@ test('the underlying failure reaches the tooltip instead of being swallowed', ()
   // caught and dropped, leaving "open the releases page" with no explanation.
   const err = describeUpdate({ state: 'error', message: 'Cannot set properties of undefined' }, '0.3.6');
   assert.match(err.title, /Cannot set properties of undefined/);
-
-  const manual = describeUpdate(
-    { state: 'available-manual', version: '0.3.7', url: 'https://x', reason: 'ENOTFOUND github.com' },
-    '0.3.6'
-  );
-  assert.match(manual.title, /ENOTFOUND github\.com/);
 });
 
 // ---------------------------------------------------------------------------
@@ -130,10 +110,8 @@ test('every update state produces a headline and a sentence', () => {
     { state: 'idle' },
     { state: 'checking' },
     { state: 'not-available' },
-    { state: 'available', version: '0.4.0' },
-    { state: 'downloading', version: '0.4.0', percent: 12 },
-    { state: 'downloaded', version: '0.4.0' },
-    { state: 'available-manual', version: '0.4.0', url: 'https://x' },
+    available('0.4.0'),
+    { state: 'just-updated', version: '0.3.9' },
     { state: 'error', message: 'ENOTFOUND github.com' }
   ];
   for (const s of states) {
@@ -155,54 +133,26 @@ test('idle and up-to-date both offer a check, and say which version you are on',
   assert.match(latest.detail, /up to date/i);
 });
 
-test('a staged update offers the restart, and names the version it installs', () => {
-  const done = describeUpdateSettings({ state: 'downloaded', version: '0.4.0' }, '0.3.9');
-  assert.equal(done.action, 'restart');
-  assert.match(done.button, /restart to update/i);
-  assert.equal(done.tone, 'ready');
-  assert.match(done.headline, /0\.4\.0/);
+test('a newer release offers its page, and says it is built from source', () => {
+  const found = describeUpdateSettings(available('0.4.0'), '0.3.9');
+  assert.equal(found.action, 'open-release');
+  assert.match(found.button, /open release page/i);
+  assert.equal(found.tone, 'ready');
+  assert.match(found.headline, /0\.4\.0/);
+  assert.match(found.detail, /source/);
 });
 
-test('an available update offers the download, not the restart', () => {
-  const avail = describeUpdateSettings({ state: 'available', version: '0.4.0' }, '0.3.9');
-  assert.equal(avail.action, 'download');
-  assert.match(avail.button, /download v0\.4\.0/i);
-});
-
-test('the two mid-flight states have no button to press', () => {
-  assert.equal(describeUpdateSettings({ state: 'checking' }, '0.3.9').button, null);
-  assert.equal(describeUpdateSettings({ state: 'downloading', version: '0.4.0', percent: 42.4 }, '0.3.9').button, null);
-  assert.match(describeUpdateSettings({ state: 'downloading', version: '0.4.0', percent: 42.4 }, '0.3.9').detail, /42%/);
-  assert.equal(describeUpdateSettings({ state: 'checking' }, '0.3.9').busy, true);
+test('a check in flight has no button to press', () => {
+  const v = describeUpdateSettings({ state: 'checking' }, '0.3.9');
+  assert.equal(v.button, null);
+  assert.equal(v.action, 'none');
+  assert.equal(v.busy, true);
 });
 
 test('failures reach Settings verbatim, same as the tooltip', () => {
   const err = describeUpdateSettings({ state: 'error', message: 'ENOTFOUND github.com' }, '0.3.9');
   assert.match(err.detail, /ENOTFOUND github\.com/);
   assert.equal(err.action, 'check');
-
-  const manual = describeUpdateSettings(
-    { state: 'available-manual', version: '0.4.0', url: 'https://x', reason: 'win-portable' },
-    '0.3.9'
-  );
-  assert.match(manual.detail, /win-portable/);
-  assert.equal(manual.action, 'open-release');
-});
-
-test('manual update with a direct installer reads as a download, not a page to hunt on', () => {
-  const { manualInstallSteps } = loadTs('src/shared/updateState.ts');
-  const v = describeUpdate(
-    { state: 'available-manual', version: '0.4.5', url: 'https://x', downloadUrl: 'https://x/a.dmg' },
-    '0.4.4'
-  );
-  assert.match(v.label, /download/);
-  assert.equal(v.action, 'manual');
-  assert.equal(v.tone, 'ready');
-  for (const p of ['darwin', 'win32', 'linux']) {
-    const s = manualInstallSteps(p);
-    assert.equal(s.steps.length, 2);
-    assert.match(s.steps.join(' '), /same project/);
-  }
 });
 
 test('just-updated is quiet on the badge and loses to a newer available release', () => {
@@ -210,7 +160,7 @@ test('just-updated is quiet on the badge and loses to a newer available release'
   assert.equal(v.label, 'latest');
   const next = reduceStatus(
     { state: 'just-updated', version: '0.4.5' },
-    { state: 'available', version: '0.4.6' }
+    available('0.4.6')
   );
   assert.equal(next.state, 'available');
 });

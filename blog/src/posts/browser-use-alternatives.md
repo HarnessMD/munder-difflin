@@ -19,7 +19,7 @@ faq:
   - q: "Does Browser Use 1.0.6 cost more?"
     a: "Yes, if you pass no model. The 1.0.6 notes of 16 Nov 2026 say BU 4.0 tokens \"cost 15 times as much as `bu-fast`\", and \"A short test task cost $0.022 instead of $0.0014.\" To keep the old model and price, pass `llm='bu-fast'`."
   - q: "What is the closest Browser Use alternative?"
-    a: "Our view: Stagehand, an MIT licensed SDK for browser agents in TypeScript, Python and Go. Munder Difflin is the pick for a team rather than one browser agent: a desktop app that runs a team of AI agents for all kinds of knowledge work, plus a Cloud Office that keeps working with your computer off. Skyvern, Playwright MCP and agent-browser follow."
+    a: "Our view: Stagehand, an MIT licensed SDK for browser agents in TypeScript, Python and Go. Munder Difflin is the pick for a team rather than one browser agent: a desktop app that runs a team of AI agents for all kinds of knowledge work, plus a paid Cloud Office that keeps working with your computer off. Skyvern, Playwright MCP and agent-browser follow."
 ---
 
 Our view: Stagehand is the closest Browser Use alternative, because it is also an open source library where an AI model works in a real browser, local Chrome included. Checked 16 Nov 2026.
@@ -67,7 +67,7 @@ Stagehand is the nearest fit: an open source SDK in which a model acts in a real
 
 ## 2. Munder Difflin: a team of agents for bigger work
 
-Munder Difflin is the pick when you want a team of agents, not one browser agent. Its home page, [harnessmd.com](https://harnessmd.com), read 16 Nov 2026, says "Plug in a skill. Your agent knows it." Agents run on engines such as Claude Code, Codex and Gemini CLI, use MCP servers, skills and plugins, and take work from Slack or a webhook. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits a team for research, writing, ops and code side by side. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is the pick when you want a team of agents, not one browser agent. Its home page, [harnessmd.com](https://harnessmd.com), read 16 Nov 2026, says "Plug in a skill. Your agent knows it." Agents run on engines such as Claude Code and Codex, use MCP servers, skills and plugins, and take work from Slack or a webhook. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. We think it suits a team for research, writing, ops and code side by side. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Skyvern: browser workflows without code
 
@@ -86,13 +86,13 @@ agent-browser fits agents that work from a shell. Its [README](https://github.co
 Pick by who should drive the browser. Our view:
 
 - Your code, in TypeScript, Python or Go: Stagehand.
-- A team of agents for research, writing, ops and code, on your computer or in the Cloud Office: Munder Difflin.
+- A team of agents for research, writing, ops and code, on your computer or in its paid Cloud Office: Munder Difflin.
 - No code: Skyvern.
 - An MCP client that browses by itself: Playwright MCP.
 - A shell agent that wants a Rust CLI: agent-browser.
 - Hosted browsers, or the old price with `llm='bu-fast'`: Browser Use.
 
-For agents that drive the whole desktop, see [agent-desktop alternatives](/blog/agent-desktop-alternatives/).
+For agents that drive the whole desktop, see [agent-desktop alternatives](/blog/agent-desktop-alternatives/). To skip screen clicks, [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (HKUDS/CLI-Anything) gives agents a command line for software, per its README, read 26 Nov 2026; see [What is CLI-Anything?](/blog/what-is-cli-anything/). If your agent needs web data as clean text rather than a browser to drive, see [Firecrawl alternatives](/blog/firecrawl-alternatives/), checked 25 Nov 2026.
 
 <figure class="mg" data-scene="funnel"><img src="/blog/assets/media/browser-use-alternatives/funnel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a sky blue funnel sits under five lilac chips that read Your code, Team of agents, No code, MCP client and Shell. Tapping a chip drops it into the funnel, and a mint card slides out below with the matching pick: Stagehand, Munder Difflin, Skyvern, Playwright MCP or Rust CLI. Tapping the card sends it back up."><figcaption>Five Browser Use alternatives and who each one suits, from pages read 16 Nov 2026.</figcaption></figure>
 

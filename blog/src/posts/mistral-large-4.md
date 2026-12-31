@@ -26,6 +26,8 @@ Our view: Mistral Large 4, nicknamed Le Chonk, is now the open weight coding mod
 
 Open models can drive the agents you run. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our guide to [running Munder Difflin on open models](/blog/run-munder-difflin-on-open-models/) covers the wiring, the [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
+For a newer pair of models, compare [Mistral 5 Nano and Flash on support replies](/blog/mistral-5-nano-vs-flash/).
+
 ## What is Mistral Large 4?
 
 Mistral Large 4 is Mistral's largest model so far. The [launch post](https://mistral.ai/news/mistral-large-4/) says the model is "unofficially ML4, very officially: le Chonk". Yes, that is the vendor's wording, not ours.

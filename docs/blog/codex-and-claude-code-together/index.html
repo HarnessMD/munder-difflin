@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Use Codex and Claude Code Together, Step by Step</title>
+<meta name="description" content="Codex and Claude Code together: one builds, the other reviews. Three ways that work today, one shared rules file, and a hand off note you can copy." />
+<link rel="canonical" href="https://munderdiffl.in/blog/codex-and-claude-code-together/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to Use Codex and Claude Code Together, Step by Step" />
+<meta property="og:description" content="Codex and Claude Code together: one builds, the other reviews. Three ways that work today, one shared rules file, and a hand off note you can copy." />
+<meta property="og:url" content="https://munderdiffl.in/blog/codex-and-claude-code-together/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/codex-and-claude-code-together/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art of a sunny office. A tall pale blue camel and a short fluffy white sheep walk side by side in step, both very serious, and pull a small mint cart with a desk on it. A person sits on the cart, holds one pair of reins in one hand and a mug in the other. Two colleagues pull their chairs out of the way. Title: Codex and Claude Code together" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-30T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Codex" />
+<meta property="article:tag" content="Claude Code" />
+<meta property="article:tag" content="Multi-Agent" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Use Codex and Claude Code Together, Step by Step" />
+<meta name="twitter:description" content="Codex and Claude Code together: one builds, the other reviews. Three ways that work today, one shared rules file, and a hand off note you can copy." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/codex-and-claude-code-together/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art of a sunny office. A tall pale blue camel and a short fluffy white sheep walk side by side in step, both very serious, and pull a small mint cart with a desk on it. A person sits on the cart, holds one pair of reins in one hand and a mug in the other. Two colleagues pull their chairs out of the way. Title: Codex and Claude Code together" />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How Do You Use Codex and Claude Code Together Without Losing Control?",
+  "description": "Codex and Claude Code together: one builds, the other reviews. Three ways that work today, one shared rules file, and a hand off note you can copy.",
+  "image": ["https://munderdiffl.in/blog/assets/media/codex-and-claude-code-together/hero.png"],
+  "datePublished": "2026-12-30T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/codex-and-claude-code-together/" },
+  "keywords": "codex and claude code together, use codex in claude code, claude code and codex, codex plugin for claude code, codex mcp server",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/codex-and-claude-code-together/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "How Do You Use Codex and Claude Code Together Without Losing Control?", "item": "https://munderdiffl.in/blog/codex-and-claude-code-together/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Can I use Codex inside Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with OpenAI's Codex plugin for Claude Code. It adds commands such as /codex:review for a read only review and /codex:rescue to hand Codex a task. You need Node.js 18.18 or later and either ChatGPT access to the Codex command line or an OpenAI API key. Read on the plugin's GitHub page on 30 Dec 2026." } },
+    { "@type": "Question", "name": "Does codex mcp-server still work?", "acceptedAnswer": { "@type": "Answer", "text": "Not in current Codex releases. OpenAI's docs, read 30 Dec 2026, say the codex mcp-server command and the separate codex-mcp-server program have been removed, and that setups which start either one must migrate before they upgrade Codex. Codex can still connect to other MCP servers." } },
+    { "@type": "Question", "name": "Do Codex and Claude Code read the same rules file?", "acceptedAnswer": { "@type": "Answer", "text": "They can. Codex reads AGENTS.md. Claude Code supports it from 2.1.277, with some exceptions before 2.1.281. By default, it loads when no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md is in or above your working folder. Your personal ~/.claude/CLAUDE.md does not count. To share the file, put @AGENTS.md in a CLAUDE.md beside it." } },
+    { "@type": "Question", "name": "Does the Codex plugin use my Claude plan or my ChatGPT plan?", "acceptedAnswer": { "@type": "Answer", "text": "Each tool uses its own account. With subscriptions, the plugin's Codex work counts toward your Codex limits and Claude Code uses your Claude plan. After the included limit, eligible Codex requests on Plus and Pro can automatically use existing credits. If either uses an API key, that work is billed separately." } },
+    { "@type": "Question", "name": "Which one should build and which one should review?", "acceptedAnswer": { "@type": "Answer", "text": "Either can do either job. What matters is that the reviewer didn't write the code. Pick the builder you know best, give the other one read only work, and swap the roles on another task if you want to compare." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">How Do You Use Codex and Claude Code Together Without Losing Control?</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">How Do You Use Codex and Claude Code Together Without Losing Control?</h1>
+    <p class="dek">Codex and Claude Code together: one builds, the other reviews. Three ways that work today, one shared rules file, and a hand off note you can copy.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-30">30 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/codex/">Codex</a>
+      <a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a>
+      <a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#why-use-coding-agents-from-two-makers">Why use coding agents from two makers?</a></li>
+          <li><a href="#which-three-ways-work-today">Which three ways work today?</a></li>
+          <li><a href="#what-does-the-checker-get-to-see">What does the checker get to see?</a></li>
+          <li><a href="#how-do-both-tools-read-the-same-rules">How do both tools read the same rules?</a></li>
+          <li><a href="#how-do-you-keep-track-of-who-did-what">How do you keep track of who did what?</a></li>
+          <li><a href="#do-they-share-a-plan-or-a-limit">Do they share a plan or a limit?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>8 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#why-use-coding-agents-from-two-makers">Why use coding agents from two makers?</a></li>
+            <li><a href="#which-three-ways-work-today">Which three ways work today?</a></li>
+            <li><a href="#what-does-the-checker-get-to-see">What does the checker get to see?</a></li>
+            <li><a href="#how-do-both-tools-read-the-same-rules">How do both tools read the same rules?</a></li>
+            <li><a href="#how-do-you-keep-track-of-who-did-what">How do you keep track of who did what?</a></li>
+            <li><a href="#do-they-share-a-plan-or-a-limit">Do they share a plan or a limit?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/codex-and-claude-code-together/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art of a sunny office. A tall pale blue camel and a short fluffy white sheep walk side by side in step, both very serious, and pull a small mint cart with a desk on it. A person sits on the cart, holds one pair of reins in one hand and a mug in the other. Two colleagues pull their chairs out of the way. Title: Codex and Claude Code together">
+          </figure>
+        </div>
+
+        <p>Use Codex and Claude Code together by giving them different jobs: one builds, the other checks, and you decide what gets merged. Run them in two terminals, or call Codex from Claude Code with OpenAI’s plugin. Keep one shared rules file and pass the work on with a short written note. Checked 30 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=codex-and-claude-code-together&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="why-use-coding-agents-from-two-makers">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="why-use-coding-agents-from-two-makers" tabindex="-1">Why use coding agents from two makers? <a class="anchor" href="#why-use-coding-agents-from-two-makers" aria-hidden="true">#</a></h2>
+<p>For a second opinion from a different model. Anthropic’s <a href="https://code.claude.com/docs/en/best-practices">best practices</a> say a Claude Code subagent by default runs the same model or a smaller one, so you get “a fresh pair of eyes” but “not a smarter answer”. A model from another maker is a different reader, not a smarter one by default. It may question a choice the first one took for granted. It can also be wrong, so its findings are questions for you, not orders.</p>
+<p>If one tool with a fresh session already finds what you need, stay with one. Our post on <a href="/blog/the-clone-army-trap-mixed-swarm-vs-identical-agents/">mixed teams and identical agents</a> has more on when variety helps.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-three-ways-work-today">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="which-three-ways-work-today" tabindex="-1">Which three ways work today? <a class="anchor" href="#which-three-ways-work-today" aria-hidden="true">#</a></h2>
+<p>Two terminals, OpenAI’s plugin inside Claude Code, or an app that runs both.</p>
+<p><strong>1. Two terminals.</strong> Claude Code builds in the first. When it stops, open Codex in the same folder and type:</p>
+<pre><code>/review
+</code></pre>
+<p>Choose uncommitted changes or compare branches. <a href="https://learn.chatgpt.com/docs/code-review">Codex</a> reports findings without editing files. When Codex builds, stage approved new files before Claude Code’s <a href="https://code.claude.com/docs/en/code-review-local"><code>/code-review</code></a>. Some defaults skip pushed commits. Specify branches for committed changes, as in <code>/code-review main...my-feature</code>. Omit <code>--fix</code> to request a report only. Block edits in permissions before reviewing.</p>
+<figure class="mg" data-scene="wobble"><img src="/blog/assets/media/codex-and-claude-code-together/wobble.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A round agent, labelled builds, finishes a chair and quietly puts its foot under the short leg. A square agent, labelled checks, lifts the foot away and the chair tips over. The square agent only points, the round one repairs the leg, and a person sits down. Tapping the scene plays it again."><figcaption>The checker points at the short leg. The builder fixes it.</figcaption></figure>
+<p><strong>2. The plugin.</strong> OpenAI’s <a href="https://github.com/openai/codex-plugin-cc">Codex plugin</a> needs <code>Node.js</code> 18.18 or later and either ChatGPT access to the Codex command line or an OpenAI API key. <a href="https://code.claude.com/docs/en/plugins/security">Review it first</a>. It can run code with your permissions. Run each line in Claude Code. If Codex is installed but signed out, run <code>!codex login</code> afterward.</p>
+<pre><code>/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup
+</code></pre>
+<p><code>/codex:review</code> is read only and takes no extra instructions. <code>/codex:adversarial-review</code> is read only too, questions the design, and does take your own text. <code>/codex:rescue</code> hands Codex a task, so there it can change code.</p>
+<p>OpenAI warns the optional review gate can loop and drain usage limits quickly. It uses Claude’s response, so leave it off for an independent review. Monitor it whenever enabled. The plugin last changed on 8 July 2026. It uses the <a href="https://learn.chatgpt.com/docs/mcp-server">experimental Codex app server</a>, unsupported for production workloads.</p>
+<p>Older guides connect Codex as an MCP server (a standard way to plug tools into an agent) with <code>codex mcp-server</code>. OpenAI has removed that command.</p>
+<p><strong>3. An app that runs both.</strong> Each tool gets its own session, and the app can keep the messages and the task list. This helps once you run more than two sessions.</p>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="what-does-the-checker-get-to-see">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-does-the-checker-get-to-see" tabindex="-1">What does the checker get to see? <a class="anchor" href="#what-does-the-checker-get-to-see" aria-hidden="true">#</a></h2>
+<p>The task, the rules, the diff and the raw test output. The checker is never the builder, and it shouldn’t get the builder’s chat or its summary of how well things went. That story is what you want checked.</p>
+<p>Let the checker read, and run tests in isolation once you approve, but not edit. The builder makes the fixes. After two rounds without agreement, you decide. <a href="/blog/how-ai-agents-verify-their-own-work/">How AI agents verify their own work</a> has more on proof.</p>
+<p>Have the builder fill in this note. Remove secrets before sharing. In the Codex terminal, choose <strong>Custom review instructions</strong> under <code>/review</code>.</p>
+<pre><code>HAND OFF NOTE
+Task: [what was asked, word for word]
+Done means: [what must be true at the end]
+Branch and base: [branch] against [base]
+Files changed: [list]
+Test command and its full output: [paste]
+Not tested: [list, or &quot;I don't know&quot;]
+Open questions: [list]
+
+FOR THE CHECKER
+You didn't write this code. Compare the diff with the task and
+the rules file. Run tests in isolation only with my approval. List any skipped.
+Report each problem with file, line and how to reproduce it.
+Mark guesses as guesses.
+Skip style. Never edit, delete, install, send, commit, push, merge or deploy.
+If you find nothing, say what you checked.
+</code></pre>
+<p>A useful finding, as an invented example: “<code>src/refund.ts</code>, line 48, rounds each item before adding. Three items at 0.335 give 1.02. Rounding the total to cents with ties up gives the required 1.01.” You can check that in a minute. “Refund logic could be cleaner” you can’t.</p>
+<figure class="mg" data-scene="fishbowl"><img src="/blog/assets/media/codex-and-claude-code-together/fishbowl.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A round agent in a big glass bowl of water tells a long story, but only bubbles come out. Three dry sheets slide through a slot to a square agent outside, labelled task, diff and test output. It ticks two and holds the third against the glass. Tapping the scene plays it again."><figcaption>The checker gets the papers, not the speech.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-both-tools-read-the-same-rules">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="how-do-both-tools-read-the-same-rules" tabindex="-1">How do both tools read the same rules? <a class="anchor" href="#how-do-both-tools-read-the-same-rules" aria-hidden="true">#</a></h2>
+<p>Put the shared rules in <code>AGENTS.md</code> at the top of your repository. Codex <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">reads it</a> before it starts, along with any in the folders down to where you work. An <code>AGENTS.override.md</code> in a folder wins over the <code>AGENTS.md</code> there. By default Codex stops adding files at 32 KiB in total.</p>
+<p>Claude Code <a href="https://code.claude.com/docs/en/memory">supports <code>AGENTS.md</code></a> from 2.1.277. Use 2.1.281 or later to avoid early exceptions. By default, Claude loads it if no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> is in or above your working folder. <code>~/.claude/CLAUDE.md</code> does not count. To import <code>AGENTS.md</code>, put this in a <code>CLAUDE.md</code> beside it.</p>
+<pre><code>@AGENTS.md
+
+## Claude Code
+[rules for Claude Code only]
+</code></pre>
+<p>Start fresh sessions. Check <code>/context all</code> in Claude Code 2.1.281 or later. Ask Codex which instructions loaded. Rules guide both tools. Permissions restrict actions.</p>
+<figure class="mg" data-scene="scarf"><img src="/blog/assets/media/codex-and-claude-code-together/scarf.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two agents on a sofa knit one scarf from both ends, one with stripes and one with dots, and end in a knot. A person hangs up one card with the name of the shared rules file and a striped pattern. They knit again, the whole scarf has stripes, and a cat wears it. Tapping the scene plays it again."><figcaption>Two knitters, one pattern.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-keep-track-of-who-did-what">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="how-do-you-keep-track-of-who-did-what" tabindex="-1">How do you keep track of who did what? <a class="anchor" href="#how-do-you-keep-track-of-who-did-what" aria-hidden="true">#</a></h2>
+<p>Keep one board, even if it’s a text file, and let nothing pass without your yes. An invented example:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Builder</th>
+<th>Checker</th>
+<th>State</th>
+<th>Your yes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refund rounding</td>
+<td>Claude Code</td>
+<td>Codex</td>
+<td>In review</td>
+<td></td>
+</tr>
+<tr>
+<td>CSV export</td>
+<td>Codex</td>
+<td>Claude Code</td>
+<td>Merged</td>
+<td>3 Jan</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only one tool writes in a folder at a time. If both build, give each its own git worktree. Pushes, merges, deployments, deletions and new packages wait for your yes. If you need several Claude Code sessions rather than two makers, see <a href="/blog/claude-code-agent-teams/">agent teams</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="do-they-share-a-plan-or-a-limit">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="do-they-share-a-plan-or-a-limit" tabindex="-1">Do they share a plan or a limit? <a class="anchor" href="#do-they-share-a-plan-or-a-limit" aria-hidden="true">#</a></h2>
+<p>No. The plugin uses your local Codex account. Each tool has its own limits. With an API key, <a href="https://learn.chatgpt.com/docs/auth">OpenAI bills Codex usage at API rates</a>. After the included limit, eligible Codex requests on Plus and Pro can <a href="https://learn.chatgpt.com/docs/pricing">use existing credits automatically</a>. <a href="/blog/codex-vs-claude-code-usage-limits/">Check both tools’ limits</a>.</p>
+<p>If you live in the <a href="https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf">European Economic Area or Switzerland</a> or the <a href="https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf">United Kingdom</a>, use Claude Team or Enterprise for work. Anthropic’s consumer terms there rule out business use.</p>
+<p><a href="https://harnessmd.com/download?src=codex-and-claude-code-together&amp;cta=end">Munder Difflin</a> runs Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More: <a href="/blog/topics/guides/">Guides hub</a>.</p>
+<p>More on this: see our <a href="/blog/for/engineers/">AI agent guides for engineers</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Can I use Codex inside Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with OpenAI&#39;s Codex plugin for Claude Code. It adds commands such as /codex:review for a read only review and /codex:rescue to hand Codex a task. You need Node.js 18.18 or later and either ChatGPT access to the Codex command line or an OpenAI API key. Read on the plugin&#39;s GitHub page on 30 Dec 2026.</p></details>
+          <details><summary>Does codex mcp-server still work?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not in current Codex releases. OpenAI&#39;s docs, read 30 Dec 2026, say the codex mcp-server command and the separate codex-mcp-server program have been removed, and that setups which start either one must migrate before they upgrade Codex. Codex can still connect to other MCP servers.</p></details>
+          <details><summary>Do Codex and Claude Code read the same rules file?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>They can. Codex reads AGENTS.md. Claude Code supports it from 2.1.277, with some exceptions before 2.1.281. By default, it loads when no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md is in or above your working folder. Your personal ~/.claude/CLAUDE.md does not count. To share the file, put @AGENTS.md in a CLAUDE.md beside it.</p></details>
+          <details><summary>Does the Codex plugin use my Claude plan or my ChatGPT plan?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Each tool uses its own account. With subscriptions, the plugin&#39;s Codex work counts toward your Codex limits and Claude Code uses your Claude plan. After the included limit, eligible Codex requests on Plus and Pro can automatically use existing credits. If either uses an API key, that work is billed separately.</p></details>
+          <details><summary>Which one should build and which one should review?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Either can do either job. What matters is that the reviewer didn&#39;t write the code. Pick the builder you know best, give the other one read only work, and swap the roles on another task if you want to compare.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Read 30 Dec 2026:</p>
+<ul>
+<li>OpenAI: <a href="https://github.com/openai/codex-plugin-cc">Codex plugin for Claude Code</a>, <a href="https://learn.chatgpt.com/docs/mcp-server">Codex MCP server removal</a>, <a href="https://learn.chatgpt.com/docs/code-review">Code review</a>, <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Custom instructions</a></li>
+<li>Anthropic: <a href="https://code.claude.com/docs/en/memory">Memory and instruction files</a>, <a href="https://code.claude.com/docs/en/code-review-local">/code-review</a>, <a href="https://code.claude.com/docs/en/best-practices">Best practices</a>, <a href="https://code.claude.com/docs/en/plugins/security">Plugin security</a></li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/codex-and-claude-code-together/motion.css"><script defer src="/blog/assets/media/codex-and-claude-code-together/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/multi-agent/">Multi-Agent</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
+    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
+    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
+    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

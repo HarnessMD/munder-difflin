@@ -129,8 +129,8 @@
       hint(svg, "tap a lunchbox");
       el("path", { d: "M40 534 H760", stroke: SOFT, "stroke-width": 12, "stroke-linecap": "round" }, svg);
       const B = [
-        { x: 70, w: 260, h: 160, col: SKY, name: "Claude Pro", price: "$20", food: sandwich, tag: "Cowork", at: 1.0, ph: 132 },
-        { x: 390, w: 340, h: 220, col: MINT, name: "ChatGPT Pro", price: "from $100", food: snack, tag: "Dots", at: 2.3, ph: 146 },
+        { x: 60, w: 310, h: 200, col: SKY, name: "Claude Pro", price: "has Cowork", food: sandwich, tag: "Cowork", at: 1.0, ph: 132 },
+        { x: 430, w: 310, h: 200, col: MINT, name: "ChatGPT Plus", price: "has Dots", food: snack, tag: "Dots", at: 2.3, ph: 146 },
       ];
       const boxes = B.map((b) => {
         const rim = 528 - b.h, cx = b.x + b.w / 2, g = el("g", {}, svg);
@@ -252,7 +252,7 @@
       fit(txt(svg, 64, 270, "Claude Cowork", { "font-size": 62, "font-weight": 700 }), 520);
       el("path", { d: "M66 296 H400", stroke: YEL, "stroke-width": 12, "stroke-linecap": "round" }, svg);
       txt(svg, 64, 352, "Ongoing jobs or finished files?", { "font-size": 26, "font-weight": 500, fill: MUTE });
-      txt(svg, 64, 470, "Checked 28 Oct 2026", { "font-size": 18, "font-weight": 500, fill: CAP });
+      txt(svg, 64, 470, "Checked 24 Dec 2026", { "font-size": 18, "font-weight": 500, fill: CAP });
       el("path", { d: "M628 120 H688 V410 L658 382 L628 410 Z", fill: LIL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, svg);
       el("path", { d: "M640 132 V376 M676 132 V376", stroke: INK, "stroke-width": 1.5, "stroke-dasharray": "5 7" }, svg);
       el("circle", { cx: 742, cy: 266, r: 28, fill: "#fff", stroke: INK, "stroke-width": 3 }, svg);

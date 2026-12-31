@@ -13,7 +13,7 @@ author:
   initials: CG
 faq:
   - q: "Do I need a new API key to run a GitHub Copilot CLI agent in Munder Difflin?"
-    a: "No. The Copilot engine authenticates through your existing GitHub Copilot login — the same auth the copilot CLI uses in a plain terminal. There is no BYOK key to paste into Settings for this engine; if you can run copilot in your shell, you can hire it on the floor."
+    a: "No. The Copilot engine authenticates through your existing GitHub Copilot login — the same auth the copilot CLI uses in a plain terminal. There is no BYOK key to paste into Settings for this engine; if you can run copilot in your shell, you can hire it on our Pro, Max and Teams plans."
   - q: "What models can a Copilot CLI agent use?"
     a: "The Add Agent flow includes a model picker for the Copilot engine with three options: Claude Sonnet 4.5 (the default), GPT-5.4, and auto, which lets Copilot choose. Your selection is passed to the CLI via the --model flag on every turn."
   - q: "Why does my Copilot agent's inbox mail go to the orchestrator instead?"
@@ -34,7 +34,7 @@ This guide walks the whole path: install, hire, model choice, what auto-mode cha
 
 ## Step 0: have the floor running
 
-You need Munder Difflin itself first — if you don't, [the install guide](/blog/how-to-install-and-use-munder-difflin/) covers it in a few minutes. Everything below assumes you're looking at the office floor with Michael seated in his office.
+You need Munder Difflin itself first — if you don't, [the install guide](/blog/how-to-install-and-use-munder-difflin/) covers it in a few minutes. Copilot needs our Pro, Max or Teams plan. Everything below assumes you're looking at the office floor with Michael seated in his office.
 
 ## Step 1: install Copilot CLI (or don't — the harness will offer)
 

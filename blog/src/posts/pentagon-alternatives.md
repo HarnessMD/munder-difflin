@@ -19,7 +19,7 @@ faq:
   - q: "Does Pentagon work on Windows?"
     a: "Not yet, per its FAQ read 13 Nov 2026: \"Pentagon is a native macOS application (Apple Silicon only).\" Its home page also lists desktop and mobile Pentagon apps."
   - q: "What is the closest Pentagon alternative?"
-    a: "Our view: Rowboat, because its Spaces put agents and people in one group chat where agents hand off work. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office. Both are free and open source."
+    a: "Our view: Rowboat, because its Spaces put agents and people in one group chat where agents hand off work. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office. Both apps are free and open source."
 ---
 
 Our view: Rowboat is the closest alternative to Pentagon, because its Spaces put agents and your coworkers in one group chat where agents mention each other and hand off work. This page is about the AI agent product at [pentagon.run](https://pentagon.run), not the US Department of Defense. Checked 13 Nov 2026.
@@ -55,7 +55,7 @@ Five tools. As of 13 Nov 2026, each had a release, commit or release note in the
 | Alternative | What it is | How it runs | Open source, licence | Price, 13 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Rowboat | Group chat for agents and people | Web, iPhone, desktop; a server you can host | Yes, Apache 2.0 | Free (13 Nov 2026). |
-| Munder Difflin | A team of AI agents for knowledge work | Desktop app; Cloud Office | Yes, MIT | Free and open source. |
+| Munder Difflin | A team of AI agents for knowledge work | Desktop app; paid Cloud Office | Yes, MIT | App free and open source. |
 | Agent Relay | Messaging between your team's agents | Its cloud or your servers | Yes, Apache 2.0 | Hosted plan free to start (13 Nov 2026). |
 | Perplexity Teammates | Workplace agents for ongoing work | Inside Perplexity Computer | Not stated | Perplexity Max, $167 a month billed annually (13 Nov 2026). |
 | Claude Cowork | Claude doing longer tasks | Desktop, web, mobile; cloud | Not stated | Pro $20 billed monthly (13 Nov 2026). |
@@ -66,7 +66,7 @@ Rowboat Spaces put people and agents in one group chat; Pentagon's FAQ says "Gro
 
 ## 2. Munder Difflin: a team of AI agents for all kinds of knowledge work
 
-Munder Difflin's [README](https://github.com/HarnessMD/munder-difflin), read 13 Nov 2026, says "each agent gets long-term memory, a mailbox, and a desk on a 2D office floor", and "envelopes fly desk to desk when they message each other." Work arrives from Slack or a webhook, and agents gain tools through MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. A mobile app is coming soon. We think it suits anyone who wants several agents sharing research, writing, ops and code. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin's [README](https://github.com/HarnessMD/munder-difflin), read 13 Nov 2026, says "each agent gets long-term memory, a mailbox, and a desk on a 2D office floor", and "envelopes fly desk to desk when they message each other." Work arrives from Slack or a webhook, and agents gain tools through MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. A mobile app is coming soon. We think it suits anyone who wants several agents sharing research, writing, ops and code. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 <figure class="mg" data-scene="mailslot"><img src="/blog/assets/media/pentagon-alternatives/mailslot.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a row of desks sits on a pale floor, each with a yellow mail slot labelled Mailbox and a small card that reads Memory. A blue envelope slides out of one slot, glides to the next desk and drops in with a soft bounce. Tapping the floor sends another envelope on to the next desk."><figcaption>Each Munder Difflin agent gets memory, a mailbox and a desk, per its README, read 13 Nov 2026.</figcaption></figure>
 
@@ -87,7 +87,7 @@ Claude Cowork hands longer tasks to Claude and runs them in the cloud. Anthropic
 Pick by where agents live and what you pay for. Our view:
 
 - Rowboat for agents and people in one open source group chat.
-- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office.
 - Agent Relay if your team's agents live in different tools.
 - Perplexity Teammates if you pay for Perplexity Max.
 - Claude Cowork if you pay for Claude.

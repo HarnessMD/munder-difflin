@@ -65,10 +65,12 @@ The discipline is *reproducibility*: a check only counts if it passes in an envi
 recreate. In a fresh worktree, make the dependencies real *before* claiming green:
 
 ```bash
-ln -s ../main/node_modules ./node_modules   # link the main checkout's deps
-npm run typecheck   # now this is a claim you can stand behind
-npm run build       # paste the result — green that reproduces is green
+ln -s ../main/node_modules ./node_modules
+npm run typecheck
+npm run build
 ```
+
+The first line links the main checkout's packages. Once the typecheck passes, you have a claim you can stand behind. Paste the build's result too: green that reproduces is green.
 
 "It works on my branch" is worthless if your branch is a state no one else can reach.
 

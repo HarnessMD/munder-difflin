@@ -23,7 +23,9 @@ faq:
 
 Claude Haiku 5.5 is Anthropic's new small model: much cheaper than Haiku 4.5 on prompts up to 100,000 tokens, and behind Sonnet 5.5 on every row of Anthropic's own benchmark table. Anthropic released it on 7 October 2026. Checked 8 Oct 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. A cheaper small model matters when several agents run at once, which is why we cover it. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup and the [Concepts hub](/blog/topics/concepts/) explains the terms.
+Update 22 Dec 2026: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 Dec 2026. Our pages cover [Sonnet 5.6 vs Opus 5.6](/blog/claude-sonnet-5-6-vs-opus-5-6/), [Sonnet 5.6 on the Free plan](/blog/claude-sonnet-5-6-free-plan/) and [Opus 5.6 and Sonnet 5.6 pricing](/blog/claude-opus-5-6-pricing/).
+
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. A cheaper small model matters when several agents run at once, which is why we cover it. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
 ## What is Claude Haiku 5.5?
 
@@ -76,7 +78,7 @@ The coding gap is the one to notice. On Terminal-Bench 4.0, Haiku 5.5 is at 39.2
 
 Anthropic says it "is available now on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure". The [model page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) lists the Claude API, Amazon Bedrock, Google Cloud, Microsoft Foundry and Claude Platform on AWS. The ID is `claude-haiku-5-5`, except on Amazon Bedrock, where it is `anthropic.claude-haiku-5-5`.
 
-Neither page says which Claude app plans include it, so we leave that out.
+In the Claude app, Haiku 5.5 is on [every plan](https://www.anthropic.com/claude/haiku), Free included (read 28 Dec 2026).
 
 ## How do you use Claude Haiku 5.5 in Claude Code?
 

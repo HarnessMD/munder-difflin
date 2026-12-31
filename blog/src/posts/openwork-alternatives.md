@@ -19,7 +19,7 @@ faq:
   - q: "Which models does OpenWork support?"
     a: "Its home page, read 14 Nov 2026, says \"Any model OpenCode supports\" from OpenAI, Anthropic, Google and local models, across 50+ providers, on your own API keys. The cloud plans also offer a managed provider."
   - q: "What is the closest OpenWork alternative?"
-    a: "Our view: Eigent, a free, Apache 2.0 Cowork desktop app where a team of agents works on your tasks, locally if you like, with the model you choose. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office."
+    a: "Our view: Eigent, a free, Apache 2.0 Cowork desktop app where a team of agents works on your tasks, locally if you like, with the model you choose. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office."
 ---
 
 Our view: Eigent is the closest OpenWork alternative, because it is also a free, open source Cowork style desktop app where agents work on your own files with the model you choose. OpenWork itself stays a strong pick for teams that want to share skills and MCP servers. Checked 14 Nov 2026.
@@ -53,7 +53,7 @@ Five tools, as of 14 Nov 2026, each updated in the last 30 days. Three call them
 | Tool | What it is | How it runs | Open source, licence | Price, 14 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Eigent | Cowork desktop with a team of agents | Desktop app; local or cloud | Yes, Apache 2.0 | Free on your own keys; Plus $19.99 a month. |
-| Munder Difflin | A team of AI agents for knowledge work | Desktop app; Cloud Office | Yes, MIT | Desktop app free and open source. |
+| Munder Difflin | A team of AI agents for knowledge work | Desktop app; paid Cloud Office | Yes, MIT | Desktop app free and open source. |
 | AionUi | Cowork app over many agent CLIs | Desktop app for macOS, Windows, Linux | Yes, Apache 2.0 | Free; you pay your model provider. |
 | Claude Cowork | Anthropic's agent for office work | Anthropic's servers, through Claude apps | No; part of Claude | Pro $20 billed monthly (14 Nov 2026). |
 | goose | A general purpose agent | Desktop app, CLI and API | Yes, Apache 2.0 | Free; you bring a provider. |
@@ -64,7 +64,7 @@ Eigent is a free, open source Cowork desktop app with a team of agents. Its [REA
 
 ## 2. Munder Difflin: a team of agents for all kinds of work
 
-Munder Difflin runs a team of AI agents on your computer, or in the Cloud Office. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, says "Agents that message, route, and remember, coordinated by your clone (Michael)". Agents take work from Slack or webhooks and use MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. A mobile app is coming soon. We think it suits research, writing, ops and code in one team. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of AI agents on your computer, or in its paid Cloud Office. Its [README](https://github.com/HarnessMD/munder-difflin), read 14 Nov 2026, says "Agents that message, route, and remember, coordinated by your clone (Michael)". Agents take work from Slack or webhooks and use MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. A mobile app is coming soon. We think it suits research, writing, ops and code in one team. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. AionUi: one app over many agent CLIs
 
@@ -85,7 +85,7 @@ goose is a free, open source agent with a desktop app, CLI and API. Its [README]
 Pick by how many agents you want and where they run. Our view:
 
 - Eigent for OpenWork's model with a team of agents, run locally.
-- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office.
 - AionUi for one app over the agent CLIs you run.
 - Claude Cowork if you pay for Claude and want Anthropic to run it.
 - goose for one agent with the model you choose.

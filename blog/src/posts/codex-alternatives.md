@@ -3,6 +3,7 @@ title: "Codex Alternatives: 7 Picks Beyond OpenAI's Agent (Oct 2026)"
 seoTitle: "Codex Alternatives (Oct 2026): 7 AI Agents Compared"
 description: "Seven Codex alternatives checked 26 Oct 2026: Claude Code, Munder Difflin, Copilot CLI, OpenCode, Goose, Cline and Cursor, with licences and prices."
 date: 2026-10-26
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -17,7 +18,7 @@ faq:
   - q: "Is there a Codex alternative that runs local models?"
     a: "Yes. OpenCode's site says it connects to 75+ LLM providers, local models included, and Goose's README lists Ollama among the 15+ providers it works with. Both checked on 26 Oct 2026."
   - q: "Can I keep Codex and use another agent too?"
-    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Codex is one of its engines, next to Claude Code and Gemini CLI."
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Codex is one of its engines, next to Claude Code."
   - q: "Which Codex alternative works beyond coding?"
     a: "Goose and Munder Difflin. Goose's README calls it a general purpose agent for code, workflows and everything in between. Munder Difflin runs a team of agents for research, writing, ops and code. Codex's own README calls it a coding agent."
 ---
@@ -50,15 +51,15 @@ Seven tools pass, each checked on 26 Oct 2026.
 
 **1. Claude Code.** Anthropic's [docs](https://code.claude.com/docs/en/overview) call it "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools", in the terminal, IDE, desktop app and browser. GitHub lists no open source licence for it. [Anthropic's pricing page](https://claude.com/pricing) includes it in Pro, "$20 if billed monthly", and in Max, "From $100" a month, as of 26 Oct 2026. Best for: the closest swap from another lab. See [Codex vs Claude Code](/blog/codex-cli-vs-claude-code/).
 
-**2. Munder Difflin.** This is what we make, and it is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It does not replace Codex so much as hire it. Its [README](https://github.com/HarnessMD/munder-difflin) lists Codex as one engine next to Claude Code, Gemini CLI, OpenCode, Copilot and Cursor. The agents run on your computer, or in its Cloud Office, always on, with your computer off; a mobile app is coming soon. The [install guide](/blog/how-to-install-and-use-munder-difflin/) goes from download to a first agent. Best for: research, writing, ops and code split across several agents.
+**2. Munder Difflin.** This is what we make, and it is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It does not replace Codex so much as hire it. Its [README](https://github.com/HarnessMD/munder-difflin) lists Codex as one engine next to Claude Code, Antigravity and Grok. The agents run on your computer, or in its paid Cloud Office, always on, with your computer off; a mobile app is coming soon. The [install guide](/blog/how-to-install-and-use-munder-difflin/) goes from download to a first agent. Best for: research, writing, ops and code split across several agents.
 
 **3. GitHub Copilot CLI.** GitHub's [Copilot CLI page](https://github.com/features/copilot/cli) describes "a GitHub-native agent in your terminal that works directly with your issues and pull requests", with models from Anthropic, Google and OpenAI. Its licence is GitHub's own, not an open source one. The [Copilot plans page](https://github.com/features/copilot/plans) includes the CLI in Free at $0, Pro at $10 per month and Pro+ at $39 per month, as of 26 Oct 2026. Best for: work that starts from GitHub issues.
 
 **4. OpenCode.** [OpenCode](https://github.com/anomalyco/opencode) is "The open source AI coding agent", MIT licensed, in the terminal and as a desktop app in beta, with release v1.19.4 on 22 Oct 2026. Its [site](https://opencode.ai) says you can "connect any model from any provider, including Claude, GPT, Gemini and more", lists "75+ LLM providers", local models included, and says "OpenCode is 100% free to use" (26 Oct 2026). Best for: an open source terminal agent on any model.
 
-**5. Goose.** [Goose](https://github.com/aaif-goose/goose) is "a general-purpose AI agent that runs on your machine", as a desktop app and a CLI, "for code, workflows, and everything in between". It "works with 15+ providers", Ollama included, and is part of the Agentic AI Foundation at the Linux Foundation. Apache 2.0, release v1.56.0 on 23 Oct 2026. Best for: one agent for code and other work.
+**5. Goose.** [Goose](https://github.com/aaif-goose/goose) is "a general-purpose AI agent that runs on your machine", as a desktop app and a CLI, "for code, workflows, and everything in between". It "works with 15+ providers", Ollama included, and is part of the Agentic AI Foundation at the Linux Foundation. Apache 2.0, release v1.56.0 on 23 Oct 2026. Best for: one agent for code and other work. See also [goose alternatives](/blog/goose-alternatives/), checked 20 Nov 2026.
 
-**6. Cline.** [Cline](https://github.com/cline/cline) is "The open source coding agent in your IDE, terminal, & desktop", Apache 2.0. Its [pricing page](https://cline.bot/pricing) says "Cline is free for individual developers", with inference bought at cost or paid with your own key, as of 26 Oct 2026. Best for: an open source agent in your editor.
+**6. Cline.** [Cline](https://github.com/cline/cline) is "The open source coding agent in your IDE, terminal, & desktop", Apache 2.0. Bring your own key or local model: Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); credits and ClinePass end 15 Jan 2027 ([docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). Best for: an open source agent in your editor.
 
 **7. Cursor.** An editor with its own agent and cloud agents, sold through The X Subscription. [Cursor's pricing page](https://cursor.com/pricing) lists Plus at $8 a month, where "Only Grok models are available on this plan", and Premium at $30 a month with other labs' models at API list price, as of 26 Oct 2026. Best for: an editor first setup on one bill. See [Codex vs Cursor](/blog/codex-vs-cursor/).
 
@@ -74,10 +75,10 @@ Seven tools pass, each checked on 26 Oct 2026.
 | Copilot CLI | GitHub's own licence | Several labs, such as Anthropic, Google and OpenAI | Free $0; Pro $10 per month. |
 | OpenCode | MIT | 75+ LLM providers, local included | Free to use. |
 | Goose | Apache 2.0 | 15+ providers, Ollama included | Free and open source. |
-| Cline | Apache 2.0 | Your key, or inference at cost | Free for individual developers. |
+| Cline | Apache 2.0 | Your key, or local | Free; pay your model provider (27 Dec 2026). |
 | Cursor | None listed on GitHub | Grok on Plus, other labs on Premium | Plus $8, Premium $30 a month. |
 
-The rows are our selection. Licences come from GitHub and prices from each vendor's pricing page, all read on 26 Oct 2026.
+The rows are our selection. Licences come from GitHub and prices from each vendor's pages, read on 26 Oct 2026 unless dated.
 
 ## What about Gemini CLI?
 

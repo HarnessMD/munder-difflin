@@ -1,0 +1,33 @@
+{#- Part 2 of the blog home: the how to guides (src/_data/landing.js). -#}
+<section class="wrap ix-sec" id="how-to" aria-labelledby="how-to-h">
+  <div class="ix-sec-head">
+    <h2 id="how-to-h">How to guides</h2>
+    <p>What Munder Difflin can do, and the steps to set it up.</p>
+  </div>
+  {%- for g in landing.howto %}
+  <div class="ix-group" id="how-to-{{ g.id }}">
+    <h3>{{ g.name }}</h3>
+    <p class="line">{{ g.line }}</p>
+    <div class="topic-grid">
+      {%- for it in g.items %}
+      {%- set gp = (collections.posts | pickPosts([it.slug], landing.soon))[0] %}
+      {%- if gp %}
+      {% include "corkboard/howto-card.njk" %}
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endfor %}
+  <div class="ix-more">
+    {%- for m in landing.more %}
+    <div>
+      <h3>{{ m.name }}</h3>
+      <ul>
+        {%- for p in collections.posts | pickPosts(m.slugs, landing.soon) %}
+        <li><a href="{{ p.url | u }}">{{ p.data.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

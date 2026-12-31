@@ -1,0 +1,26 @@
+{#- A post card on the board. Expects `p` (a post) and `board` (index, topic, tag
+    or related); `tape` is optional. News posts are yellow notes without a
+    picture, as on the approved board; everything else shows its hero. -#}
+{%- set d = p.data -%}
+{%- set cs = (d.category | slug) if d.category else "notes" -%}
+{%- set isNote = cs == "news" and board != "related" -%}
+{%- set th = p.fileSlug | heroInfo -%}
+<div class="pcard{% if isNote %} note{% endif %}">
+  {%- if tape %}<span class="tape c {{ tape }}"></span>{% endif %}
+  {%- if not isNote and (th or d.thumb) %}
+  <div class="thumb" aria-hidden="true">
+    {%- if th %}<img src="{{ th.src }}" width="{{ th.width }}" height="{{ th.height }}" alt="" loading="lazy" decoding="async">
+    {%- else %}<img src="{{ d.thumb }}" alt="" loading="lazy" decoding="async">{% endif -%}
+  </div>
+  {%- endif %}
+  <div class="body">
+    <p class="meta"><span class="chip {{ corkboard.chipClass[cs] or 'c-plain' }}">{{ d.categoryLabel or d.category or "Notes" }}</span>
+      {%- if board == "index" and d.startHere %}<span class="chip c-plain">Start here</span>{% endif %}
+      {%- if board == "topic" and d.pinned %}<span class="chip c-plain">Pinned</span>{% endif -%}
+      <time datetime="{{ p.date | htmlDate }}">{{ p.date | cbDate }}</time></p>
+    <h3><a href="{{ p.url | u }}">{{ d.title }}</a></h3>
+    {%- if d.description %}
+    <p>{{ d.description }}</p>
+    {%- endif %}
+  </div>
+</div>

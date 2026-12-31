@@ -94,7 +94,9 @@ const MAX = {
   key: 40,
   version: 24,
   providers: 40,
-  models: 60
+  /** OpenCode alone lists 89 in the live catalog, and a row past the cap is
+   *  dropped without a word. */
+  models: 400
 };
 
 /** A single-line, trimmed, capped string — or null if there is nothing usable.

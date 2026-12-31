@@ -25,7 +25,7 @@ Claude Code agent teams let one lead session run several teammate sessions that 
 
 Our sources are Anthropic's [agent teams docs](https://code.claude.com/docs/en/agent-teams) and [costs page](https://code.claude.com/docs/en/costs), plus the Claude Code [GitHub releases](https://github.com/anthropics/claude-code/releases), all read on 8 Oct 2026. New here? See [how to use Claude Code](/blog/how-to-use-claude-code/) or the [concepts hub](/blog/topics/concepts/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It is not part of agent teams. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It is not part of agent teams. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it.
 
 ## What are Claude Code agent teams?
 
@@ -104,6 +104,8 @@ Fixes are still landing. The GitHub release notes for v2.1.251 (28 Aug 2026) fix
 ## When is a team worth it, and when is one session enough?
 
 Our view: a team is worth it when the work splits into independent pieces that gain from discussion, and one session is enough for the rest. The docs name research and review, new modules or features, debugging with competing hypotheses and cross-layer coordination as the strongest use cases. For sequential tasks, same-file edits or work with many dependencies, they say a single session or subagents are more effective.
+
+For examples beyond Claude Code, [compare how four frameworks split the work](/blog/how-to-build-an-agent-swarm/).
 
 On size, the docs say to start with 3 to 5 teammates for most workflows, and that "three focused teammates often outperform five scattered ones". We think a PR review is the right first run. A team of five to rename a variable is a meeting that should have been an email.
 

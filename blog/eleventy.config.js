@@ -3,6 +3,9 @@ import { DateTime } from "luxon";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import { readFileSync } from "node:fs";
+import theme from "./src/_data/theme.js";
+import { corkPost, useCaseAfter } from "./lib/corkboard.js";
+import corkData from "./src/_data/corkboard.js";
 
 // The blog is always served under this path on munderdiffl.in. We prefix links
 // explicitly (via the `u` filter) instead of Eleventy's pathPrefix, whose HTML
@@ -98,7 +101,8 @@ export default function (eleventyConfig) {
     api
       .getFilteredByGlob("src/posts/*.md")
       .filter((p) => !p.data.draft && p.data.featured)
-      .sort((a, b) => b.date - a.date)
+      // `featuredLead: true` keeps a post at the front of the board (the 0.6.0 launch post, founder 2 Dec 2026)
+      .sort((a, b) => (b.data.featuredLead ? 1 : 0) - (a.data.featuredLead ? 1 : 0) || b.date - a.date)
   );
 
   // Topic clusters (categories) — derived from each post's `category` field.
@@ -143,6 +147,61 @@ export default function (eleventyConfig) {
     const path = String(p).startsWith("/") ? p : "/" + p;
     return (BASE + path).replace(/([^:])\/{2,}/g, "$1/");
   });
+
+  // A post's markdown source as plain markdown for docs/llms-full.txt (see
+  // src/llms-full-blog.njk): pictures become their caption, page scripts and
+  // layout tags go, site links become absolute, and headings move down two
+  // levels so each guide sits under its own "###" title.
+  eleventyConfig.addFilter("llmsMarkdown", (raw, origin = "") => {
+    // Repeat each removal until nothing changes, so a nested or split tag
+    // cannot leave a new one behind. The output is a plain text file.
+    const dropAll = (s, re) => {
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(re, "");
+      } while (s !== prev);
+      return s;
+    };
+    const plain = (s) =>
+      dropAll(String(s), /<[^>]*>/g).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+    let t = String(raw || "");
+    t = dropAll(t, /<script\b[\s\S]*?<\/script\b[^>]*>/gi);
+    t = dropAll(t, /<style\b[\s\S]*?<\/style\b[^>]*>/gi);
+    t = dropAll(t, /<\/?(script|style)\b[^>]*>/gi);
+    t = t
+      .replace(/<link\b[^>]*>/gi, "")
+      .replace(/<figure\b[\s\S]*?<\/figure>/gi, (m) => {
+        const c = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(m);
+        return c ? `Figure: ${plain(c[1])}` : "";
+      })
+      .replace(/\{%-?\s*img\s+"[^"]*"(?:\s*,\s*"((?:[^"\\]|\\.)*)")?\s*-?%\}/g, (_, cap) =>
+        cap ? `Figure: ${cap}` : ""
+      )
+      .replace(/\{%-?\s*youtube\s+"([^"]*)"(?:\s*,\s*"([^"]*)")?\s*-?%\}/g, (_, id, title) =>
+        id ? `Video: ${title ? title + " " : ""}https://www.youtube.com/watch?v=${id}` : ""
+      )
+      .replace(/<span class="ic">([\s\S]*?)<\/span>/gi, "**$1.** ")
+      .replace(/<\/?(strong|b)\b[^>]*>/gi, "**")
+      .replace(/<\/?(em|i)\b[^>]*>/gi, "*")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/?(div|p|span)\b[^>]*>/gi, "")
+      .replace(/\]\(\/(?!\/)/g, `](${origin}/`);
+    let fenced = false;
+    t = t
+      .split("\n")
+      .map((line) => {
+        if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+        return !fenced && /^#{1,4} /.test(line) ? "##" + line : line;
+      })
+      .join("\n");
+    return t.replace(/\n{3,}/g, "\n\n").trim();
+  });
+
+  // "3 Dec 2026" from a Date or a YYYY-MM-DD string, for the llms files.
+  eleventyConfig.addFilter("llmsDate", (d) =>
+    DateTime.fromJSDate(new Date(d), { zone: "utc" }).toFormat("d LLL yyyy")
+  );
 
   eleventyConfig.addFilter("readableDate", (d, zone = "utc") =>
     DateTime.fromJSDate(d, { zone }).toFormat("LLL d, yyyy")
@@ -203,6 +262,39 @@ export default function (eleventyConfig) {
     return items;
   });
 
+  // The blog search's data (src/search-index.njk): one line per post, newest
+  // first, then the pages by kind of work, with what assets/corkboard/search.js looks through and shows.
+  eleventyConfig.addFilter("searchIndex", (posts, audiences = []) => {
+    const plain = { amp: "&", quot: '"', "#39": "'" };
+    // A heading as plain words. It keeps only what stands outside < and >, so no
+    // tag, whole or broken, can reach the file.
+    const text = (h) => {
+      let out = "", tag = false;
+      for (const ch of h.replace(/<a class="anchor"[\s\S]*?<\/a>/gi, "")) {
+        if (ch === "<") tag = true;
+        else if (ch === ">") tag = false;
+        else if (!tag) out += ch;
+      }
+      return out.replace(/&(amp|quot|#39|lt|gt|nbsp);/g, (_, e) => plain[e] || " ").replace(/\s+/g, " ").trim();
+    };
+    const line = (p) => {
+      const d = p.data;
+      const heads = [...String(p.content || "").matchAll(/<h2[^>]*\bid="[^"]+"[^>]*>(.*?)<\/h2>/gis)].map((m) => text(m[1]));
+      return JSON.stringify({
+        t: d.title,
+        u: p.url.replace(/^\/|\/$/g, ""),
+        d: d.description || "",
+        c: d.categoryLabel || d.category || "",
+        p: DateTime.fromJSDate(p.date, { zone: "utc" }).toFormat("d LLL yyyy"),
+        k: [...new Set([d.primaryKeyword, ...(d.secondaryKeywords || []), ...(d.tags || [])].filter(Boolean).map(String))],
+        h: [...new Set(heads.filter(Boolean))],
+      });
+    };
+    // The pages by kind of work (/blog/for/<slug>/) come after the posts.
+    const page = (a) => JSON.stringify({ t: a.title, u: `for/${a.slug}`, d: a.description, c: "For your work", p: "", k: [a.name, a.who], h: [] });
+    return `[\n${[...posts.map(line), ...audiences.map(page)].join(",\n")}\n]`;
+  });
+
   eleventyConfig.addFilter("byTag", (posts, tag) =>
     (posts || []).filter((p) => (p.data.tags || []).includes(tag))
   );
@@ -219,6 +311,8 @@ export default function (eleventyConfig) {
   // tinted by the post's topic — never a broken <img>.
   const renderFigure = (entry, category, extraClass = "", caption = "") => {
     if (!entry) return "";
+    // Corkboard ships no empty slots: a figure that is not ready is left out.
+    if (theme.corkboard && entry.status !== "ready") return "";
     const cat = slugify(category || "notes");
     const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
     if (entry.status === "ready") {
@@ -257,6 +351,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("youtube", (id, title = "Watch on YouTube") => {
     const safeTitle = String(title).replace(/"/g, "&quot;");
     if (!id || String(id).startsWith("TODO")) {
+      if (theme.corkboard) return "";
       return `<div class="yt yt-placeholder" role="img" aria-label="Video coming soon: ${safeTitle}">
   <div class="ph-art"><span class="yt-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ph-note">video on its way</span><span class="yt-ph-title">${safeTitle}</span></div>
 </div>`;
@@ -294,6 +389,93 @@ export default function (eleventyConfig) {
       width: isPng ? png.readUInt32BE(16) : 0,
       height: isPng ? png.readUInt32BE(20) : 0,
     };
+  });
+
+
+  // ---- corkboard theme helpers ----
+
+  // Split a rendered post body into the board's sections (see lib/corkboard.js).
+  // Pure function of the HTML, so the same post always lays out the same way.
+  eleventyConfig.addFilter("corkPost", (html) => corkPost(html));
+  eleventyConfig.addFilter("useCaseAfter", (n) => useCaseAfter(n));
+
+  // The hero as the board draws it: eager, with its real width and height.
+  // Cards ask for it thousands of times a build, so each slug is read once.
+  const heroCache = new Map();
+  eleventyConfig.addFilter("heroInfo", (slug) => {
+    if (!heroCache.has(slug)) heroCache.set(slug, readHero(slug));
+    return heroCache.get(slug);
+  });
+  const readHero = (slug) => {
+    const hero = media[slug]?.hero;
+    if (hero?.status !== "ready" || !hero.file) return false;
+    let width = 1600, height = 900;
+    try {
+      const png = readFileSync(`src/${hero.file}`);
+      if (png.toString("ascii", 12, 16) === "IHDR") {
+        width = png.readUInt32BE(16);
+        height = png.readUInt32BE(20);
+      }
+    } catch {}
+    return { src: `${BASE}/${hero.file}`, alt: hero.alt || "", width, height };
+  };
+
+  // "19 Nov 2026", the board's date style.
+  eleventyConfig.addFilter("cbDate", (d) =>
+    DateTime.fromJSDate(d instanceof Date ? d : new Date(d), { zone: "utc" }).toFormat("d LLL yyyy")
+  );
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+
+  // Section hosts: the post's `hosts: [oscar, pam]` when every name is in the
+  // cast, otherwise the whole cast in its rotation order.
+  eleventyConfig.addFilter("castHosts", (hosts) => {
+    const all = corkData.cast;
+    const list = (Array.isArray(hosts) ? hosts : hosts ? [hosts] : [])
+      .map((h) => all.find((c) => c.key === String(h).toLowerCase().trim()))
+      .filter(Boolean);
+    if (!list.length) return all;
+    return list.map((c, i) => ({ ...c, hc: corkData.tints[i % corkData.tints.length] }));
+  });
+
+  // A topic's display name: its posts' categoryLabel ("Use Cases", not "use-cases").
+  eleventyConfig.addFilter("catLabel", (c) =>
+    (c && c.posts && c.posts[0] && c.posts[0].data.categoryLabel) || (c && c.name) || ""
+  );
+
+  // Breadcrumb label: the part of a title before its colon, when there is one.
+  eleventyConfig.addFilter("shortTitle", (t) => {
+    const s = String(t || "").trim();
+    const i = s.indexOf(":");
+    return i >= 6 ? s.slice(0, i).trim() : s;
+  });
+
+  // Corkboard only shows each tag once: the category chip already covers a
+  // tag with the same name.
+  eleventyConfig.addFilter("tagsExcept", (tags, category) =>
+    (tags || []).filter((t) => slugify(t) !== slugify(category || ""))
+  );
+
+  // The index board: Start here guides first (in startOrder), then every other
+  // post newest first, minus the featured one shown above the board.
+  eleventyConfig.addFilter("boardPosts", (startHere, rest, featuredUrl) => [
+    ...(startHere || []).filter((p) => p.url !== featuredUrl),
+    ...(rest || []).filter((p) => p.url !== featuredUrl),
+  ]);
+
+  // The posts for a list of slugs, in that order (src/_data/landing.js). A slug
+  // in `soon` is skipped until its post exists; any other missing one stops the
+  // build, so a renamed post can't drop off the home page unseen.
+  eleventyConfig.addFilter("pickPosts", (posts, slugs, soon) => {
+    const by = new Map((posts || []).map((p) => [p.fileSlug, p]));
+    return (slugs || []).flatMap((s) => {
+      if (by.has(s)) return [by.get(s)];
+      if ((soon || []).includes(s)) return [];
+      throw new Error(`landing.js names a post that does not exist: ${s}`);
+    });
+  });
+  eleventyConfig.addFilter("withoutSlugs", (posts, slugs) => {
+    const out = new Set(slugs || []);
+    return (posts || []).filter((p) => !out.has(p.fileSlug));
   });
 
   // ---- config ----

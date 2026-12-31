@@ -7,6 +7,9 @@ noindex: true
 permalink: /404.html
 ---
 {% block content %}
+{% if theme.corkboard %}
+{% include "corkboard/notfound.njk" %}
+{% else %}
 <div class="center-stage wrap">
   <div>
     <p class="eyebrow">404</p>
@@ -15,4 +18,5 @@ permalink: /404.html
     <a class="btn primary" href="{{ '/' | u }}">← Back to the blog</a>
   </div>
 </div>
+{% endif %}
 {% endblock %}

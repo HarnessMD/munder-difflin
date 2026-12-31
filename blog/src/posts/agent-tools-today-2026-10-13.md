@@ -14,7 +14,7 @@ tags: ["Daily Brief", "Claude Code", "Codex", "Skills", "Open Source"]
 
 Agent tools today, 13 Oct 2026, in one line: Meta launched Muse Wonder and Muse Wonder Full, GLM-Legal arrived as a model for legal agents, and an issue about a background daemon in Codex CLI started the day's argument. Every number was checked on 13 Oct. The edition before this one on the site is [12 Oct](/blog/agent-tools-today-2026-10-12/).
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It shipped no release in the last 24 hours, so it is not in the lists below.
 
 <figure class="mg" data-scene="today"><img src="/blog/assets/media/agent-tools-today-2026-10-13/today.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A yellow kite rises on a white background, its line running down to a reel. A tag tied to the kite reads Muse Wonder. Three paper bows tie onto its tail one after another, and a label appears beside each bow: 1M context, $4.00 input, $20.00 output."><figcaption>Meta's model page on 13 Oct 2026 lists Muse Wonder with a 1M context window at $4.00 input and $20.00 output per Mtok. The drawing shows the listing as bows on a kite's tail. Tap the kite for a gust of wind.</figcaption></figure>
 

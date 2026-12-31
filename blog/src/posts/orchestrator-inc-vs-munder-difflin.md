@@ -19,7 +19,7 @@ faq:
   - q: "Does Orchestrator.inc have a mobile app?"
     a: "Yes. Its home page, read 6 Nov 2026, says to \"Pair the free iPhone, iPad and Android app with your desktop by QR code.\" The agents still run on your machine. The phone reaches it on the same network, or from anywhere through a managed tunnel on Starter and up, per its FAQ."
   - q: "How is Munder Difflin different from Orchestrator.inc?"
-    a: "Our view: Orchestrator.inc is about getting code merged, and Munder Difflin is a team of agents for all kinds of knowledge work, coding included. Munder Difflin is free and open source and runs on your own computer. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon."
+    a: "Our view: Orchestrator.inc is about getting code merged, and Munder Difflin is a team of agents for all kinds of knowledge work, coding included. Munder Difflin is free and open source and runs on your own computer. Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon."
 ---
 
 Our view: pick Orchestrator.inc if your day is pull requests and CI, and Munder Difflin if you want a team of agents for research, writing, ops and code on your own computer. Both are free and open source for local use. Checked 6 Nov 2026.
@@ -38,9 +38,9 @@ The repo description says "Supports Claude Code, Codex & 35+ coding agents" and 
 
 ## What is Munder Difflin?
 
-Munder Difflin is a desktop app where a team of AI agents takes research, writing, email, ops and code, on your own computer. Agents can also run in its Cloud Office, always on, with your computer off. Its [README](https://github.com/HarnessMD/munder-difflin), read 6 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human."
+Munder Difflin is a desktop app where a team of AI agents takes research, writing, email, ops and code, on your own computer. Agents can also run in its paid Cloud Office, always on, with your computer off. Its [README](https://github.com/HarnessMD/munder-difflin), read 6 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human."
 
-It runs on engines such as Claude Code, Codex and Gemini CLI. Work can come in from Slack and webhooks, and agents pick up tools through MCP servers, skills and plugins. The README offers downloads "for macOS, Windows or Linux". A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+It runs on engines such as Claude Code and Codex. Work can come in from Slack and webhooks, and agents pick up tools through MCP servers, skills and plugins. The README offers downloads "for macOS, Windows or Linux". A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## How do they compare side by side?
 
@@ -49,8 +49,8 @@ They share worktrees and differ in scope. Every row was read on 6 Nov 2026.
 | | Orchestrator.inc | Munder Difflin |
 | --- | --- | --- |
 | What it is | A fleet of coding agents, from task to merged PR | A team of AI agents for knowledge work, coding included |
-| Where it runs | Your machine, plus cloud agents on paid plans and iPhone and Android apps | Your computer, or the Cloud Office, always on. Mobile app coming soon |
-| Engines | Claude Code, Codex and 35+ more | Engines such as Claude Code, Codex and Gemini CLI |
+| Where it runs | Your machine, plus cloud agents on paid plans and iPhone and Android apps | Your computer, or its paid Cloud Office, always on. Mobile app coming soon |
+| Engines | Claude Code, Codex and 35+ more | 12, such as Claude Code and Codex |
 | Worktrees | One per worker | Optional, one per agent |
 | Licence | Apache 2.0 | Free and open source |
 | Price, 6 Nov 2026 | Free ($0) for local. Starter $20 and Pro $40 a month, cloud only (6 Nov 2026) | Free and open source |

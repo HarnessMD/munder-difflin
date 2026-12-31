@@ -3,6 +3,7 @@ title: "Roo Code Alternatives: 6 Picks Now That Roo Code Is Shut Down (Nov 2026)
 seoTitle: "6 Roo Code Alternatives (Nov 2026): Licences and Prices"
 description: "Roo Code was shut down on 15 May 2026. Six alternatives sorted by why you are leaving, with licences and prices checked 4 Nov 2026."
 date: 2026-11-04
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -19,7 +20,7 @@ faq:
   - q: "Is Roomote open source?"
     a: "Not in the Apache 2.0 sense. Roomote's LICENSE file, read 4 Nov 2026, is the Fair Core License, FCL-1.0-ALv2, and its homepage calls it source available. Self hosting is free for up to 10 users, per that page on the same day."
   - q: "What is the best free Roo Code alternative?"
-    a: "Our view: ZooCode if you want the same extension. Munder Difflin is free and open source too, if you want a team of agents on your computer. Cline or Kilo Code if you want an older, larger project. ZooCode's and Cline's pricing pages, read 4 Nov 2026, list a free option, and you pay your model provider."
+    a: "Our view: ZooCode if you want the same extension. Munder Difflin is free and open source too, if you want a team of agents on your computer. Kilo Code if you want a larger project. ZooCode's pricing page, read 4 Nov 2026, lists a free option. Cline is free, you pay your model provider, and it is in maintenance mode (27 Dec 2026)."
 ---
 
 Our view: ZooCode is the first Roo Code alternative to try, because it continues the same extension with the same modes and imports your Roo Code settings. Roo Code itself was shut down on 15 May 2026 and its repository is archived. Checked 4 Nov 2026.
@@ -42,13 +43,13 @@ No Roo Code Cloud pricing page is left to check: roocode.com redirects to [roomo
 
 ## What are the best Roo Code alternatives?
 
-Six, sorted by why you would leave. Every page below was read on 4 Nov 2026.
+Six, sorted by why you would leave. Pages were read on 4 Nov 2026 unless dated otherwise.
 
 | Alternative | What it is | Where it runs | Price or licence, 4 Nov 2026 |
 | --- | --- | --- | --- |
 | ZooCode | Community fork of Roo Code | VS Code, JetBrains beta | Apache 2.0. Free with your keys; Team $25 a seat a month (4 Nov). |
 | Munder Difflin | A team of AI agents for knowledge work, coding included | Your computer | Free and open source. |
-| Cline | The project Roo Code came from | VS Code, JetBrains, CLI, desktop | Apache 2.0. Free for individuals; you pay for inference. |
+| Cline | The project Roo Code came from | VS Code, JetBrains, CLI, desktop | Apache 2.0. Free with your own key (27 Dec). |
 | Kilo Code | Open source agent that began as a Roo fork | VS Code, JetBrains, CLI | MIT. Provider rates with zero markup. |
 | Roomote | The Roo team's cloud coding agent | Your own infrastructure, or hosted | FCL 1.0. Self hosted free up to 10 users. |
 | Claude Code | Anthropic's coding agent | Terminal, IDE, desktop, browser | All rights reserved. Pro from $17 a month (4 Nov). |
@@ -63,13 +64,13 @@ The [migration guide](https://docs.zoocode.dev/roo-to-zoo-migration) is two step
 
 ## 2. Munder Difflin: if you want a team, not one agent in one editor
 
-[Munder Difflin](https://harnessmd.com/download) is what we make, a team of AI agents on your own computer. It runs on engines such as Claude Code, Codex and Gemini CLI, and connects tools through MCP servers, skills and plugins. Agents run on your computer, or in its Cloud Office, always on, with your computer off. A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+[Munder Difflin](https://harnessmd.com/download) is what we make, a team of AI agents on your own computer. It runs on engines such as Claude Code and Codex, and connects tools through MCP servers, skills and plugins. Agents run on your computer, or in its paid Cloud Office, always on, with your computer off. A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Cline: if you want the project Roo Code came from
 
-Cline is where Roo Code started: Roo Code's README calls it the project "from where Roo Code originated". Cline's [README](https://github.com/cline/cline), read 4 Nov 2026, offers a VS Code extension, a JetBrains plugin, a CLI and a desktop app for macOS and Windows. It is Apache 2.0 and shipped v4.1.26 on 26 Oct 2026.
+Cline is where Roo Code started: Roo Code's README calls it the project "from where Roo Code originated". Cline's [README](https://github.com/cline/cline), read 4 Nov 2026, offers a VS Code extension, a JetBrains plugin, a CLI and a desktop app for macOS and Windows. It is Apache 2.0.
 
-Its [pricing page](https://cline.bot/pricing), read 4 Nov 2026, says "Cline is free for individual developers" and you pay only for inference. That page lists the JetBrains extension under Enterprise. More options are in [Cline alternatives](/blog/cline-alternatives/).
+Bring your own key or a local model: Cline is joining Replit and in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); its credits and ClinePass end on 15 Jan 2027 ([its docs](https://docs.cline.bot/joining-replit), read 27 Dec 2026). More options are in [Cline alternatives](/blog/cline-alternatives/).
 
 ## 4. Kilo Code: if you want more editors and a CLI
 
@@ -93,6 +94,6 @@ Claude Code is Anthropic's own agent, and its [overview](https://code.claude.com
 
 ## Which one should you pick?
 
-Our view: ZooCode if you want your modes and settings back today. Munder Difflin if you want several agents on research, writing, ops and coding at once. Cline or Kilo Code for a larger project with a CLI and JetBrains. Roomote if your team wants cloud agents and accepts its licence. Claude Code if you already pay Anthropic.
+Our view: ZooCode if you want your modes and settings back today. Munder Difflin if you want several agents on research, writing, ops and coding at once. Kilo Code for a larger project with a CLI and JetBrains. Roomote if your team wants cloud agents and accepts its licence. Claude Code if you already pay Anthropic.
 
 <link rel="stylesheet" href="/blog/assets/media/roo-code-alternatives/motion.css"><script defer src="/blog/assets/media/roo-code-alternatives/motion.js"></script>

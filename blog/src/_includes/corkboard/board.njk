@@ -1,0 +1,12 @@
+{#- The masonry of post cards. Expects `boardList` and `board`. A tape on every
+    seventh card, colours in turn; cards stay straight. -#}
+{%- set tapes = ["t-ink", "t-yellow", "t-teal", "t-pink", "t-blue"] -%}
+<div class="masonry">
+  {%- for p in boardList %}
+  {%- set tape = tapes[(loop.index0 // 7) % 5] if loop.index0 % 7 == 0 else "" %}
+  {% include "corkboard/card.njk" %}
+  {%- if board == "index" and loop.index == 11 %}
+  <div class="pcard note"><div class="body"><p class="meta">RSS</p><h3>New posts, straight to your reader</h3><p>Every post on this board, newest first.</p><a class="btn btn-ink btn-sm" style="margin-top:14px" href="{{ site.baseUrl }}feed.xml">Subscribe by RSS</a></div></div>
+  {%- endif %}
+  {%- endfor %}
+</div>

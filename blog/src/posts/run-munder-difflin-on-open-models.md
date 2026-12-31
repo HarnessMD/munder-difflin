@@ -14,7 +14,7 @@ author:
   initials: CG
 faq:
   - q: "Can Munder Difflin run entirely on open source models?"
-    a: "Yes. OpenCode, Crush, Qwen and Pi can all run open weight models, either on your own machine or through a provider with your own API key. You can put open models in every seat on the floor, including Michael's."
+    a: "Yes. OpenCode, Crush, Qwen and Pi can all run open weight models, either on your own machine or through a provider with your own API key. On our Free plan, Crush and Qwen start; OpenCode and Pi need our Pro, Max or Teams plan. You can put open models in every seat on the floor, including Michael's."
   - q: "What is the difference between running local and using a provider?"
     a: "Local means Ollama, LM Studio or vLLM runs the weights on your machine: private, no per token bill, and limited by your memory. A provider such as OpenRouter or Groq hosts the same open weights on its hardware and bills your own key per token, so you can reach models far too big for a laptop."
   - q: "Which open model should I give the orchestrator?"
@@ -30,7 +30,7 @@ end to end.</strong> Two routes: <strong>fully local</strong> with Ollama, LM St
 token bill, limited by your memory), or a <strong>provider</strong> such as OpenRouter or Groq (their hardware,
 your key, much bigger models). Four engines do the wiring: <strong>OpenCode</strong>, <strong>Crush</strong> and
 <strong>Qwen</strong> take a local base URL in <strong>Settings → AI Engines</strong>, and <strong>Pi</strong> reads
-your own <code>~/.pi/agent/models.json</code>. Keys go in the same panel and are stored write only.</p></div>
+your own <code>~/.pi/agent/models.json</code>. On our Free plan, Crush and Qwen start; OpenCode and Pi need Pro, Max or Teams. Keys go in the same panel and are stored write only.</p></div>
 
 Munder Difflin started out wrapping the closed frontier CLIs. Today it supports twelve, and several of them will
 point at any model you like. That means a whole office of agents can run on models whose weights anyone can download.
@@ -79,13 +79,13 @@ Pull a model, tell the engine where it lives, and pick it for an agent.
 
 Want a local model behind Claude Code itself? That route is covered in [how to connect Ollama to Claude Code](/blog/how-to-connect-ollama-to-claude-code/). Hosted models instead? See [Claude Code Router](/blog/claude-code-router/). A newer open weight model to watch is [Reflection AI's Beam](/blog/reflection-beam/); its weights were not out when we checked on 6 Oct 2026.
 
-**1. Pull a model.** With [Ollama](https://ollama.com) installed, grab one sized to your memory:
+**1. Pull a model.** With [Ollama](https://ollama.com) installed, grab one sized to your memory. `gpt-oss:20b`, about 14 GB, fits a 16 GB Mac. For 32 GB, `qwen3:30b-a3b`, about 19 GB, is a fast generalist, and `deepseek-r1:32b`, about 20 GB, is strong at reasoning. The last line serves the OpenAI compatible API on port 11434:
 
 ```bash
-ollama pull gpt-oss:20b        # about 14 GB, fits a 16 GB Mac
-ollama pull qwen3:30b-a3b      # about 19 GB, a fast generalist for 32 GB
-ollama pull deepseek-r1:32b    # about 20 GB, strong reasoning for 32 GB
-ollama serve                   # serves the OpenAI compatible API on port 11434
+ollama pull gpt-oss:20b
+ollama pull qwen3:30b-a3b
+ollama pull deepseek-r1:32b
+ollama serve
 ```
 
 LM Studio works the same way: load a model in the app and start its local server on port 1234.

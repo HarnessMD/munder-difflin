@@ -24,7 +24,7 @@ faq:
 
 A Claude Code skill is a folder holding a `SKILL.md` file of instructions, which Claude loads when your request matches its description or when you type `/skill-name`. Anthropic's [skills docs](https://code.claude.com/docs/en/skills) put personal skills in `~/.claude/skills/` and project skills in `.claude/skills/`. Checked 14 Oct 2026.
 
-Everything below applies to a plain Claude Code session. If you run several agents side by side, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. More walkthroughs sit in our [Guides hub](/blog/topics/guides/).
+Everything below applies to a plain Claude Code session. If you run several agents side by side, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More walkthroughs sit in our [Guides hub](/blog/topics/guides/).
 
 ## What is a Claude Code skill?
 
@@ -92,7 +92,7 @@ The docs' first fix for a skill that never triggers is a description with the ke
 
 ## How do you share skills across tools?
 
-Commit them to the repo, ship them in a plugin, or sync one copy to several agents. Anthropic's skills docs list three scopes: commit `.claude/skills/`, add a `skills/` directory to a plugin, or deploy through managed settings. The [last30days skill](https://github.com/mvanhorn/last30days-skill), a research skill, installs in Claude Code as a plugin, per its README on 14 Oct 2026: `/plugin marketplace add mvanhorn/last30days-skill`, then `/plugin install last30days`.
+Commit them to the repo, ship them in a plugin, or sync one copy to several agents. Anthropic's skills docs list three scopes: commit `.claude/skills/`, add a `skills/` directory to a plugin, or deploy through managed settings. The [last30days skill](https://github.com/mvanhorn/last30days-skill), a research skill, installs in Claude Code as a plugin, per its README on 14 Oct 2026: `/plugin marketplace add mvanhorn/last30days-skill`, then `/plugin install last30days`. Our [last30days explainer](/blog/what-is-last30days-skill/) covers what that research skill reads and what it needs. [Superpowers](/blog/what-is-superpowers/), a skills library, also installs in Claude Code as a plugin, from Anthropic's official marketplace or its own, per its [README](https://github.com/obra/superpowers) on 24 Nov 2026. [ffmpeg-skill](/blog/claude-code-ffmpeg-skill-video-editing/) also installs as a plugin and edits video with local FFmpeg ([README](https://github.com/kajisho5/ffmpeg-skill), 1 Dec 2026).
 
 For several tools at once, [Skills Hub](https://github.com/qufei1993/skills-hub) is a desktop app for macOS, Windows and Linux that installs a skill once and syncs it to the tools you choose. Its README said on 14 Oct 2026 that it supports 48 AI coding tools, including Claude Code, Codex, Cursor and OpenCode. GitHub showed v1.0.0, released 11 Oct 2026, under the MIT licence, with more than 1,800 stars.
 

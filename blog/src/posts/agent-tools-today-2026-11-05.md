@@ -3,6 +3,7 @@ title: "Agent Tools Today, 5 Nov 2026: Conductor Joins Meta, OpenAI to Buy Pierr
 seoTitle: "Agent Tools Today (5 Nov 2026): Launches, Skills, MCP Servers"
 description: "The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 4 to 5 Nov 2026, each with its source and date."
 date: 2026-11-05
+updated: 2026-12-29
 category: news
 categoryLabel: News
 type: Non-technical
@@ -46,7 +47,7 @@ Stars can rise for reasons other than use: names to watch, not picks.
 
 ## Top 4 things people are talking about
 
-1. **Does Gemini train on your saved chats?** Yes, when Keep Activity is on: Google's Gemini Apps privacy page says "Google uses your activity to provide, develop, and improve its services (including training generative AI models)". Data reviewed by service providers is "saved for 3 years". With it off, chats are "retained with your account for 72 hours". A Tell HN on the setting had 634 points and 164 comments on 5 Nov. [Source](https://support.google.com/gemini/answer/13594961?hl=en)
+1. **Does Gemini train on your saved chats?** Yes, when Keep Activity is on: Google's Gemini Apps privacy page says "Google uses your activity to provide, develop, and improve its services (including training generative AI models)". Data reviewed by service providers is "saved for 3 years". With it off, chats are now "retained with your account for around two months", says the page as updated 14 Dec 2026; on 5 Nov we quoted 72 hours. A Tell HN on the setting had 634 points and 164 comments on 5 Nov. [Source](https://support.google.com/gemini/answer/13594961?hl=en)
 2. **Did Codex wreck a server?** A GitHub issue opened 3 Nov, filed against Codex CLI 0.166.0 on a Business plan, is titled "Told to reboot a server, it destroyed systemd, destroyed containers, ran random scripts, cost me $10,000+". These are the reporter's claims. When we read the issue on 5 Nov it had 321 comments and no reply from OpenAI staff. 45 points on Hacker News on 5 Nov. [Source](https://github.com/openai/codex/issues/59060)
 3. **How far can agents go on the Linux kernel?** OpenAI says its prototype "identified and analyzed 2,308 candidate Linux kernel findings, dynamically reproduced 1,724 vulnerabilities, and produced 948 local privilege escalation (LPE) exploits". The pipeline runs on "an upcoming cyber model", and security researchers review each exploit and patch before reporting. 180 points on Hacker News on 5 Nov. [Source](https://openai.com/index/a-thousand-fewer-paths-to-root/)
 4. **What agent setup are people using?** An Ask HN on 4 Nov asks "What coding harnesses and interfaces are you using?" and which AI subscriptions people pay for. 154 points and 182 comments on 5 Nov. [Source](https://news.ycombinator.com/item?id=50366117)

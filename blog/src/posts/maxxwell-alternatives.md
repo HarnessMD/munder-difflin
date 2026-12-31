@@ -3,6 +3,7 @@ title: "Maxxwell Alternatives: 5 Tools for Running Many Coding Agents at Once (N
 seoTitle: "5 Maxxwell Alternatives (Nov 2026): Many Agents in One Window"
 description: "Maxxwell, from YC startup Rindler, runs coding agents in one window under an orchestrator. Five alternatives, from Orca to Agent Deck, checked 11 Nov 2026."
 date: 2026-11-11
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -70,7 +71,7 @@ Orca is the nearest swap: one desktop app, many agents, one agent directing the 
 
 ## 2. Munder Difflin: a team for all kinds of work
 
-Munder Difflin is ours, and it aims wider than code. Like Maxxwell, it puts one agent in charge. Its [README](https://github.com/HarnessMD/munder-difflin), read 11 Nov 2026, says "Michael is your clone and the only agent you brief. He assigns the work, routes the traffic, and escalates the few things that actually need you." Agents run on engines such as Claude Code, Codex and Gemini CLI, on your computer or in its Cloud Office. Work can arrive from Slack or a webhook, and agents add tools through MCP servers, skills and plugins. The README offers a download "for macOS, Windows or Linux". The Cloud Office is always on, so work goes on with your computer off; a mobile app is coming soon. It suits you if research, writing, ops and code share one desk. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is ours, and it aims wider than code. Like Maxxwell, it puts one agent in charge. Its [README](https://github.com/HarnessMD/munder-difflin), read 11 Nov 2026, says "Michael is your clone and the only agent you brief. He assigns the work, routes the traffic, and escalates the few things that actually need you." Agents run on engines such as Claude Code and Codex, on your computer or in its paid Cloud Office. Work can arrive from Slack or a webhook, and agents add tools through MCP servers, skills and plugins. The README offers a download "for macOS, Windows or Linux". The Cloud Office is always on, so work goes on with your computer off; a mobile app is coming soon. It suits you if research, writing, ops and code share one desk. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Paradev: if you work on a Mac
 
@@ -86,7 +87,7 @@ Agent Deck has no desktop app. Its [README](https://github.com/asheshgoplani/age
 
 ## What did we leave out?
 
-Vibe Kanban, Conductor and Claude Squad, which last shipped v1.0.20 on 20 Aug 2026; see [Claude Squad alternatives](/blog/claude-squad-alternative/). The [Vibe Kanban README](https://github.com/BloopAI/vibe-kanban), read 11 Nov 2026, says "Vibe Kanban is sunsetting." [Conductor's announcement](https://www.conductor.build/announcement), read the same day, says "New users can no longer sign up for Conductor or download the app." See [Conductor alternatives](/blog/conductor-alternatives/).
+Vibe Kanban, Conductor and Claude Squad, which last shipped v1.0.20 on 20 Aug 2026; see [Claude Squad alternatives](/blog/claude-squad-alternative/). The [Vibe Kanban README](https://github.com/BloopAI/vibe-kanban), read 11 Nov 2026, says "Vibe Kanban is sunsetting." [Conductor](https://www.conductor.build) took no new users then; read 28 Dec 2026, its home page offers the download again. See [Conductor alternatives](/blog/conductor-alternatives/).
 
 ## How to choose
 

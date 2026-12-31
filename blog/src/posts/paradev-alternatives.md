@@ -3,6 +3,7 @@ title: "Paradev Alternatives: 6 Tools for Running Coding Agents in Parallel (Nov
 seoTitle: "6 Paradev Alternatives (Nov 2026): Parallel Agents in Worktrees"
 description: "Paradev, formerly Superset, runs coding agents in parallel Git worktrees. Six alternatives, from Orca to Claude Code's worktree flag, checked 7 Nov 2026."
 date: 2026-11-07
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -63,7 +64,7 @@ Orca does what Paradev does and adds Windows. Its [README](https://github.com/st
 
 ## 2. Munder Difflin: a team for all kinds of work
 
-Munder Difflin is ours, and it aims wider than code. Agents run on your computer, or in its Cloud Office, always on, with your computer off. Its [README](https://github.com/HarnessMD/munder-difflin), read 7 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human." It runs engines such as Claude Code, Codex and Gemini CLI. Work can arrive from Slack or a webhook, and agents add tools through MCP servers, skills and plugins. The README also lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is ours, and it aims wider than code. Agents run on your computer, or in its paid Cloud Office, always on, with your computer off. Its [README](https://github.com/HarnessMD/munder-difflin), read 7 Nov 2026, describes "A GOD orchestrator you talk to. It routes tasks, adjudicates traffic, and escalates only what needs a human." It runs engines such as Claude Code and Codex. Work can arrive from Slack or a webhook, and agents add tools through MCP servers, skills and plugins. The README also lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." A mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Orchestrator.inc: if pull requests are the job
 
@@ -75,7 +76,7 @@ Emdash Classic is the open source desktop app, and new features now go elsewhere
 
 ## 5. T3 Code: if you steer from your phone
 
-T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 7 Nov 2026, calls it an "agent harness control surface" with a mobile app, a web app and a desktop app. The [T3 Code site](https://t3.codes) says it "is free, open source and fast". The README is frank: "We are very very early in this project. Expect bugs."
+T3 Code drives the agents already installed on your machine. Its [README](https://github.com/pingdotgg/t3code), read 28 Dec 2026, calls it "The open-source control plane for coding agents". It has desktop, web and phone apps, is free and MIT licensed, and version 0.1.18 shipped on 26 Dec 2026. Before you switch, read its [open bugs](/blog/why-t3-code-sucks/).
 
 ## 6. Claude Code --worktree: if you add nothing
 

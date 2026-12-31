@@ -32,9 +32,18 @@
  * separately, in src/main/restoreGateStore.ts, and `endedInLastSession` here is
  * that list.
  *
- * Structural and dependency-free, like respawnAgent.ts, so the rule is unit
- * testable without Electron, a store or a window.
+ * A temp is never restored, whatever either store says. Main forgets every
+ * temp when the app quits (its `liveWorkers` map lives in memory only), so a
+ * temp started again at launch is a card nothing will ever release: no job, no
+ * done signal, no teardown, no `hive:agentArchived`. It came back as a sleeping
+ * card at every launch and the cards piled up on the floor (owner, 8 Dec 2026:
+ * about twenty figures standing in the middle aisle with six agents live).
+ *
+ * Structural, like respawnAgent.ts, so the rule is unit testable without
+ * Electron, a store or a window.
  */
+
+import { isTempAgentId } from '@shared/tempAgent';
 
 /** The only field the gate needs from a roster entry. */
 export interface GateableAgent {
@@ -44,7 +53,8 @@ export interface GateableAgent {
 export interface RestoreSplit<T extends GateableAgent> {
   /** Agents both stores agree are live: restore these. */
   restore: T[];
-  /** Agents whose terminal ended in the previous session: do not start them,
+  /** Agents whose terminal ended in the previous session, and every temp: do
+   *  not start them,
    *  retire them from the restorable list so the two stores agree and the button
    *  stops offering them.
    *  "Reopen" on the archived row is the deliberate way back. */
@@ -52,7 +62,8 @@ export interface RestoreSplit<T extends GateableAgent> {
 }
 
 /**
- * Split a restorable list against the registry's archived ids.
+ * Split a restorable list against the registry's archived ids. A temp always
+ * retires: nothing in main would ever release it again.
  *
  * Order is preserved in both halves: the restorable list is the order the person
  * dragged their cards into, and it is persisted, so a restore must not reshuffle it.
@@ -64,7 +75,7 @@ export function splitRestorable<T extends GateableAgent>(
   const archived = new Set(endedInLastSession);
   const restore: T[] = [];
   const retire: T[] = [];
-  for (const a of restorable) (archived.has(a.id) ? retire : restore).push(a);
+  for (const a of restorable) (archived.has(a.id) || isTempAgentId(a.id) ? retire : restore).push(a);
   return { restore, retire };
 }
 

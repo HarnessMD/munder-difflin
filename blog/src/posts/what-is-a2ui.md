@@ -88,6 +88,6 @@ Bloomberg is named with no further detail.
 
 A2UI covers what an agent shows a person; running the agents behind those screens is a separate job. We think the next question after "can my agent answer with a form?" is how several agents split the work without stepping on each other.
 
-If you run several agents at once, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI and can use MCP servers and skills. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+If you run several agents at once, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex and can use MCP servers and skills. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-a2ui/motion.css"><script defer src="/blog/assets/media/what-is-a2ui/motion.js"></script>

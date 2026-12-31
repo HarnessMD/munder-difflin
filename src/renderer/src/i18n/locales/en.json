@@ -2056,7 +2056,9 @@
       "resetsOn": "Resets {{day}} {{time}}",
       "resetPassed": "Reset at {{time}}. No new figure since.",
       "near": "Near the limit",
+      "nearIn": "Near the limit: {{groups}}",
       "reached": "Limit reached",
+      "reachedIn": "Limit reached: {{groups}}",
       "notUpdated": "Not updated",
       "notAvailable": "Not available",
       "whyOpencode": "OpenCode gives the app no limits to read. On OpenCode Go, see them in its console.",
@@ -2519,5 +2521,13 @@
       "notLoaded": "The rules did not load, so nothing is checked: {{error}}",
       "on": "Guardrail on. Rules given to agents: {{rules}}. Backstops checked: {{backstops}} ({{live}} block or ask)."
     }
+  },
+  "markdownImage": {
+    "untitled": "image",
+    "notImage": "not a supported image type",
+    "malformedEncoding": "the path has an invalid % escape",
+    "unsafeSegment": "the path encodes a separator or ..",
+    "loading": "loading",
+    "decodeFailed": "could not decode"
   }
 }

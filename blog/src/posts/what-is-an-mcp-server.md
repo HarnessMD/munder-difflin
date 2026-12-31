@@ -29,6 +29,8 @@ Google's A2UI 1.0, released 11 Nov 2026, has web and Flutter renderers that work
 
 If you already use one AI coding CLI, this layer matters more once you run several agents at once in a [multi-agent harness](/blog/what-is-a-multi-agent-harness/), because each agent reaches its databases and issue trackers through the servers it has been given, and which agent gets which server becomes your call.
 
+To find the setting in your app, compare [MCP connectors in 12 apps](/blog/mcp-connectors/) and copy the command for your client.
+
 ## What is an MCP server?
 
 It's a program that exposes tools, data or prompt templates to an AI application over the Model Context Protocol. The protocol's own site describes it as an open standard for connecting AI applications to external systems (checked 11 Sep 2026, [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)). Anthropic open sourced MCP on 25 November 2024 (checked 11 Sep 2026, [Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)), and it's grown well past Anthropic's own tools since: the protocol's own site names ChatGPT, Visual Studio Code and Cursor among the applications that support it.
@@ -45,7 +47,7 @@ A client can ask a server which protocol versions and features it supports with 
 
 ## What does an MCP server actually give an agent?
 
-Three things, formally called primitives: tools, resources and prompts. **Tools** are functions the agent can call to do something, like running a query or filing a ticket. **Resources** are data the agent can read for context, like a file's contents or a database record. **Prompts** are ready made templates the user picks, often shown as slash commands ([MCP server concepts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)), so a server can ship its own few-shot examples alongside its tools (checked 11 Sep 2026, [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)).
+Three things, formally called primitives: tools, resources and prompts. **Tools** are functions the agent can call to do something, like running a query or filing a ticket. **Resources** are data the agent can read for context, like a file's contents or a database record. **Prompts** are ready made templates the user picks, often shown as slash commands ([MCP server concepts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)), so a server can ship its own few-shot examples alongside its tools (checked 11 Sep 2026, [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)). On 24 Nov 2026 [Anthropic](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more) put Skills over MCP in public beta and made Tasks generally available in Claude; see our [explainer](/blog/what-is-skills-over-mcp/).
 
 Claude Code is one MCP host among several, and not every host handles all three: client and server each declare what they support, so check your client's docs (checked 11 Sep 2026, [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)). Here's the Claude Code command that manages those servers from the client side, checked on 11 Sep 2026:
 
@@ -85,7 +87,7 @@ An API is a fixed contract you integrate against by reading its docs and writing
 
 ## Does an MCP server run locally, or does it need the internet?
 
-Either, and the choice belongs to the server, not the protocol. A local server using the stdio transport runs on your own machine, commonly one client at a time, with no network hop at all, which is how the filesystem or a local database server usually ships. A remote server using Streamable HTTP runs on someone else's infrastructure and can serve many clients at once, the way a hosted issue tracker or CRM server would (checked 11 Sep 2026, [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)).
+Either, and the choice belongs to the server, not the protocol. A local server using the stdio transport runs on your own machine, commonly one client at a time, with no network hop at all, which is how the filesystem or a local database server usually ships. A remote server using Streamable HTTP runs on someone else's infrastructure and can serve many clients at once, the way a hosted issue tracker or CRM server would (checked 11 Sep 2026, [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)). Google's [Workspace MCP servers](/blog/google-workspace-mcp-servers/), generally available since 24 Nov 2026, are remote servers of this kind, reached over Streamable HTTP.
 
 Whichever way a server runs, the spec says descriptions of tool behavior "should be considered untrusted, unless obtained from a trusted server" (checked 11 Sep 2026, [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)). That's exactly the opening [MCP's known attacks](/blog/mcp-security-tool-poisoning/) work through, so approve a server because you've read what it does, not on reflex.
 
