@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Munder Difflin MCP · Connect your AI apps and bots</title>
+<meta name="description" content="Connect Claude, ChatGPT, Grok Bot, Meta Muse, Claude Duet, and any MCP-compatible assistant to your Munder Difflin office at https://mcp.harnessmd.com/mcp." />
+<link rel="canonical" href="https://munderdiffl.in/mcp" />
+<link rel="icon" type="image/svg+xml" href="./logo.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="robots" content="index, follow" />
+<script>
+(function () {
+  var t;
+  try { t = localStorage.getItem('mdf_theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0A0D14; --surface: #121722; --surface-2: #182030;
+    --border: #232B3A; --border-strong: #303B52;
+    --ink: #E9EDF5; --muted: #A7B0C0; --faint: #717A8C;
+    --accent: #FFCA54; --accent-ink: #131722;
+    --accent-soft: rgba(255,202,84,0.10); --accent-line: rgba(255,202,84,0.38);
+    --ok-soft: rgba(92,169,122,0.14); --ok-line: rgba(92,169,122,0.40);
+    --warn-soft: rgba(255,138,76,0.12); --warn-line: rgba(255,138,76,0.42);
+    --radius: 14px; --radius-sm: 10px;
+    --font-display: "Space Grotesk", "Inter", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F6F8FA; --surface: #FFFFFF; --surface-2: #F1F4F8;
+    --border: #E3E8F0; --border-strong: #CDD6E3;
+    --ink: #131722; --muted: #4A5464; --faint: #6B7587;
+    --accent: #E5A00D; --accent-ink: #131722;
+    --accent-soft: rgba(229,160,13,0.12); --accent-line: rgba(212,148,16,0.45);
+    --ok-soft: rgba(46,133,85,0.10); --ok-line: rgba(46,133,85,0.36);
+    --warn-soft: rgba(214,90,20,0.10); --warn-line: rgba(214,90,20,0.38);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .top {
+    border-bottom: 1px solid var(--border); background: var(--surface);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .top-in {
+    max-width: 840px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .top-in .brand { display: inline-flex; align-items: center; gap: 10px; border: none; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .top-in img { width: 30px; height: 30px; border-radius: 7px; display: block; flex-shrink: 0; }
+  .top-in .name {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em;
+    font-size: 0.98rem; color: var(--ink); white-space: nowrap;
+  }
+  .top-in .nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .top-in .back { font-size: 0.88rem; color: var(--muted); border: none; white-space: nowrap; }
+  .top-in .back:hover { color: var(--accent); }
+  .theme-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--ink);
+    border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .theme-btn .theme-ico { display: none; width: 16px; height: 16px; }
+  @media (max-width: 520px) {
+    .top-in { padding: 10px 14px; gap: 8px; }
+    .top-in img { width: 26px; height: 26px; }
+    .top-in .name { font-size: 0.92rem; }
+    .top-in .nav-right { gap: 12px; }
+    .top-in .back { font-size: 0.82rem; }
+    .theme-btn { width: 36px; height: 36px; padding: 0; border-radius: 9px; }
+    .theme-btn .theme-label { display: none; }
+    .theme-btn .theme-ico { display: block; }
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  main { max-width: 840px; margin: 0 auto; padding: 52px 24px 80px; }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.65rem);
+    line-height: 1.12; letter-spacing: -0.02em; margin: 10px 0 14px; text-wrap: balance;
+  }
+  .lead { font-size: 1.05rem; color: var(--muted); margin-bottom: 24px; max-width: 68ch; }
+
+  .addr-card {
+    background: var(--surface); border: 1px solid var(--accent-line);
+    border-radius: var(--radius); padding: 18px 20px; margin: 24px 0 30px;
+    box-shadow: inset 0 0 0 1px var(--accent-soft);
+  }
+  .addr-label {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);
+    margin-bottom: 8px; display: block;
+  }
+  .addr-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+  }
+  .addr-row code {
+    flex: 1; min-width: 220px; font-family: var(--font-mono); font-size: 0.94rem;
+    background: none; border: none; padding: 0; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    border: 1px solid var(--accent-line); background: var(--accent); color: var(--accent-ink);
+    border-radius: 8px; padding: 7px 14px; font: inherit; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .copy-btn:hover { filter: brightness(0.95); }
+  .addr-sub { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px;
+  }
+  .toc a {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.84rem; font-weight: 500;
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+  h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.32rem;
+    letter-spacing: -0.01em; margin: 46px 0 12px; scroll-margin-top: 80px;
+  }
+  h2 .num { color: var(--faint); font-family: var(--font-mono); font-size: 0.85rem; margin-right: 9px; }
+  h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.04rem; margin: 0 0 8px; color: var(--ink); }
+  p { margin: 0 0 14px; color: var(--muted); }
+  p strong, li strong { color: var(--ink); font-weight: 600; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 7px; }
+  code {
+    font-family: var(--font-mono); font-size: 0.86em;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px 5px; color: var(--ink);
+  }
+
+  .facts {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 6px 22px; margin: 22px 0;
+  }
+  .facts dt {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-top: 14px;
+  }
+  .facts dd { color: var(--ink); margin: 2px 0 14px; font-size: 0.95rem; }
+
+  .app-grid {
+    display: flex; flex-direction: column; gap: 16px; margin: 18px 0 24px;
+  }
+  .app-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px; scroll-margin-top: 80px;
+  }
+  .app-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .app-tag {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+    color: var(--muted); background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 2px 9px;
+  }
+  .app-note { font-size: 0.88rem; color: var(--faint); margin: 10px 0 0; }
+
+  .note {
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm); padding: 14px 16px; margin: 18px 0;
+  }
+  .note.ok { background: var(--ok-soft); border-color: var(--ok-line); }
+  .note.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+  .note p { color: var(--ink); margin: 0 0 8px; font-size: 0.94rem; }
+  .note p:last-child { margin-bottom: 0; }
+  .note-h {
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+    display: block; margin-bottom: 6px; opacity: 0.8;
+  }
+
+  footer { border-top: 1px solid var(--border); background: var(--surface); }
+  .foot-in {
+    max-width: 840px; margin: 0 auto; padding: 26px 24px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    font-size: 0.85rem; color: var(--faint);
+  }
+  .foot-in .links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; }
+  .foot-in a { color: var(--muted); border: none; }
+  .foot-in a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    main { padding: 36px 18px 64px; }
+    .app-card { padding: 16px; }
+    .foot-in .links { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">
+      <img src="./logo.svg" alt="Munder Difflin" />
+      <span class="name">Munder Difflin</span>
+    </a>
+    <div class="nav-right">
+      <a class="back" href="/">Home</a>
+      <a class="back" href="/connect">Office Connect</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme"><svg class="theme-ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span class="theme-label" id="themeLabel">Theme</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <span class="eyebrow">Hosted MCP Server</span>
+  <h1>Munder Difflin MCP</h1>
+  <p class="lead">Connect Claude, ChatGPT, Grok Bot, Meta Muse, Claude Duet, and any assistant that speaks MCP to your Munder Difflin office. Every connected app shares the same office memory, task board, and permission settings.</p>
+
+  <div class="addr-card">
+    <span class="addr-label">Remote MCP Server Address</span>
+    <div class="addr-row">
+      <code id="mcpUrl">https://mcp.harnessmd.com/mcp</code>
+      <button type="button" class="copy-btn" id="copyBtn">Copy address</button>
+    </div>
+    <p class="addr-sub">Remote MCP over HTTP with OAuth sign in. Sign in once with your Munder Difflin account; no API key or token is ever pasted.</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#what">What it does</a>
+    <a href="#subscription">Subscription &amp; sign in</a>
+    <a href="#claude">Claude</a>
+    <a href="#chatgpt">ChatGPT</a>
+    <a href="#grok-bot">Grok Bot</a>
+    <a href="#muse">Meta Muse</a>
+    <a href="#claude-duet">Claude Duet</a>
+    <a href="#other-tools">Other apps</a>
+    <a href="#permissions">Permissions</a>
+  </nav>
+
+  <h2 id="what"><span class="num">01</span>What the Munder Difflin MCP is</h2>
+  <p><a href="https://munderdiffl.in/">Munder Difflin</a> is a free and open source desktop app that runs a team of AI agents for all kinds of knowledge work (research, writing, email, operations, analysis, support, and software) on your own computer, with an optional always-on Cloud Office. The Munder Difflin MCP server lets outside AI apps and bots work directly with that office over the open Model Context Protocol.</p>
+  <ul>
+    <li><strong>Search your office.</strong> Connected apps can search your agents' memory, notes, reports, task cards, and Knowledge Graph documents. Searches run on your computer when it is on, or on the cloud copy of your knowledge base when it is off (if you turned it on). Every answer states which one answered and when it was last synced.</li>
+    <li><strong>Check office status.</strong> See whether your computer and Cloud Office are online, when your cloud knowledge copy last synced, what AI tools are allowed to do, and which hand offs are open.</li>
+    <li><strong>Hand off work.</strong> Give a task to a named agent or to your office. Each hand off becomes a card on your board, and the result comes back to the app that sent it.</li>
+  </ul>
+
+  <dl class="facts">
+    <dt>Server address</dt>
+    <dd><code>https://mcp.harnessmd.com/mcp</code></dd>
+    <dt>Transport &amp; sign in</dt>
+    <dd>Remote HTTP MCP with OAuth sign in via your Munder Difflin account on <code>harnessmd.com</code>. No API key or token is pasted.</dd>
+    <dt>What you need</dt>
+    <dd>The Munder Difflin desktop app signed in to an account with a Pro licence (individual or team). Max adds hand offs to your always-on Cloud Office while your computer is off.</dd>
+  </dl>
+
+  <h2 id="subscription"><span class="num">02</span>How to get a subscription and sign in</h2>
+  <ol>
+    <li><strong>Install Munder Difflin.</strong> Download the desktop app at <a href="https://harnessmd.com/download">harnessmd.com/download</a> (macOS, Windows, or Linux), open it, and sign in with your Munder Difflin account.</li>
+    <li><strong>Get a Pro or Max subscription.</strong> Connecting external AI apps over MCP requires a Munder Difflin Pro licence (either your own Pro subscription or a Team seat). The free monthly allowance does not include MCP connections. To let connected apps hand off tasks while your computer is off, choose Max for a Cloud Office. View plans and subscribe at <a href="https://harnessmd.com/pricing">harnessmd.com/pricing</a> or by selecting <strong>Get PRO</strong> inside the app.</li>
+    <li><strong>Sign in from your AI app.</strong> Add <code>https://mcp.harnessmd.com/mcp</code> in the AI app you use (steps below). Stay signed in to that AI app with its own account; when the <code>harnessmd.com</code> sign in page opens, sign in with the same Munder Difflin account your desktop app uses. The two email addresses do not need to match.</li>
+  </ol>
+  <div class="note">
+    <span class="note-h">Before you sign in</span>
+    <p>Complete the setup in the same browser where you are signed in to your AI app. If <code>harnessmd.com</code> is already signed in to a different Munder Difflin account in that browser, sign out of it first so the connector links to the right office.</p>
+  </div>
+
+  <h2 id="apps"><span class="num">03</span>Add Munder Difflin MCP to your apps</h2>
+  <p>Add the same address (<code>https://mcp.harnessmd.com/mcp</code>) in any of the apps below. Once connected, you can verify it by asking the app: <strong>"What is my Munder Difflin office status?"</strong></p>
+
+  <div class="app-grid">
+    <section class="app-card" id="claude">
+      <div class="app-head">
+        <h3>Claude</h3>
+        <span class="app-tag">Web &amp; Desktop</span>
+      </div>
+      <ol>
+        <li>In a browser where you are signed in to Claude, open <strong>Customize</strong>, then <strong>Connectors</strong>.</li>
+        <li>Click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+        <li>Paste <code>https://mcp.harnessmd.com/mcp</code> and click <strong>Continue</strong>. Check the name, then click <strong>Add</strong>.</li>
+        <li>If Claude shows <strong>Connect</strong>, click it. Sign in with your Munder Difflin account on the <code>harnessmd.com</code> page that opens.</li>
+      </ol>
+      <p class="app-note">Per Anthropic's connectors documentation, custom connectors are available on Claude Free, Pro, Max, Ultra, Team, and Enterprise (Free accounts are limited to one custom connector). If you see an authentication error, make sure the sign in page opens in the browser where you are signed in to Claude.</p>
+    </section>
+
+    <section class="app-card" id="chatgpt">
+      <div class="app-head">
+        <h3>ChatGPT</h3>
+        <span class="app-tag">Web Plugins</span>
+      </div>
+      <ol>
+        <li>In a browser where you are signed in to ChatGPT, open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a>.</li>
+        <li>Select the <strong>+</strong> button, then select <strong>Add custom MCP server</strong>.</li>
+        <li>Enter <strong>Munder Difflin</strong> as the name, and paste <code>https://mcp.harnessmd.com/mcp</code> under <strong>Connection</strong>.</li>
+        <li>Keep OAuth authentication (no key or token is needed), confirm the checkbox, and select <strong>Create as a plugin</strong>.</li>
+        <li>Sign in with your Munder Difflin account when the <code>harnessmd.com</code> page opens, install the plugin, and mention it with <strong>@</strong> in a conversation.</li>
+      </ol>
+      <p class="app-note">Per OpenAI's MCP documentation, custom MCP servers connect on ChatGPT web: Business and Enterprise/Edu workspaces have full MCP support (admins and owners create plugins on Business), and ChatGPT Pro supports read/fetch permissions.</p>
+    </section>
+
+    <section class="app-card" id="grok-bot">
+      <div class="app-head">
+        <h3>Grok Bot</h3>
+        <span class="app-tag">Desktop App</span>
+      </div>
+      <ol>
+        <li>In the <strong>Grok Bot</strong> desktop app, open <strong>Connect apps</strong> and select <strong>Add a custom connector</strong> at the bottom.</li>
+        <li>Enter <strong>Munder Difflin</strong> as <strong>Name</strong>.</li>
+        <li>Select <strong>Remote HTTPS</strong> as <strong>Type</strong> and paste <code>https://mcp.harnessmd.com/mcp</code> as <strong>Server URL</strong>.</li>
+        <li>Select <strong>Add plugin</strong> and sign in with your Munder Difflin account.</li>
+      </ol>
+      <p class="app-note">On team plans, an admin's MCP policy can block adding custom connectors. If you are using Grok on the web instead of Grok Bot, go to <code>grok.com/connectors</code> and choose <strong>New Connector</strong>, then <strong>Custom</strong>.</p>
+    </section>
+
+    <section class="app-card" id="muse">
+      <div class="app-head">
+        <h3>Meta Muse</h3>
+        <span class="app-tag">Custom Connector</span>
+      </div>
+      <ol>
+        <li>In a Muse chat, ask: <em>"Create a custom connector called Munder Difflin for this remote MCP address: https://mcp.harnessmd.com/mcp"</em>.</li>
+        <li>If Muse accepts the address, follow its prompts and sign in with your Munder Difflin account.</li>
+        <li>To test the connection, ask Muse for your Munder Difflin office status.</li>
+      </ol>
+      <p class="app-note">Meta's connector help says you can ask Muse to create a custom connector, though it does not document a dedicated field for a remote MCP URL, so steps may vary by account. Meta notes it does not review custom connectors. You can remove a connector anytime in Muse under <strong>Settings &gt; Connectors</strong>.</p>
+    </section>
+
+    <section class="app-card" id="claude-duet">
+      <div class="app-head">
+        <h3>Claude Duet</h3>
+        <span class="app-tag">Shared with Claude</span>
+      </div>
+      <ol>
+        <li>Add Munder Difflin in Claude using the <a href="#claude">Claude steps</a> above.</li>
+        <li>Open Claude Duet. Per Anthropic's Claude Duet documentation, connectors you set up in Claude are available in Duet from your first message.</li>
+        <li>Ask Duet to check your Munder Difflin office status or search your office.</li>
+      </ol>
+      <p class="app-note">Per Anthropic's documentation, Claude Duet is available on Claude Pro, Max, Ultra, and Team in supported countries.</p>
+    </section>
+  </div>
+
+  <div class="note ok" id="other-tools">
+    <span class="note-h">Desktop tools &amp; any other MCP client</span>
+    <p>Inside the Munder Difflin app, open <strong>Integrations &gt; AI tools</strong> to add Munder Difflin in one click to Cursor, VS Code, Claude Code, Codex, and Gemini CLI, or copy a ready-made setup prompt for any other remote HTTP MCP client.</p>
+  </div>
+
+  <h2 id="permissions"><span class="num">04</span>Control what connected apps may do</h2>
+  <p>One setting in Munder Difflin covers every AI app you connect. Open <strong>Integrations</strong>, select the <strong>AI tools</strong> tab, and open <strong>What AI tools may do</strong> (the same setting also lives in <strong>Settings &gt; Connect AI tools</strong>):</p>
+  <ul>
+    <li><strong>Nothing:</strong> nothing reaches your office from any AI tool.</li>
+    <li><strong>Search and read (default):</strong> connected apps can search what your office knows and check its status, but cannot start work.</li>
+    <li><strong>Read and hand off work:</strong> connected apps can also hand a task to a named agent. Each hand off becomes a task card on your board.</li>
+    <li><strong>Manage settings:</strong> connected apps can do all of that and also ask for settings changes. You approve each settings change in the Inbox.</li>
+  </ul>
+  <p>Turn on <strong>Ask me before each hand off</strong> to approve every incoming task in your Inbox before an agent starts it. Open the <strong>Requests</strong> list in the same tab to see which AI app sent each search or task over the last 7 days.</p>
+
+  <h2 id="data"><span class="num">05</span>Data &amp; disconnecting</h2>
+  <ul>
+    <li><strong>Searches:</strong> <code>mcp.harnessmd.com</code> passes searches and results between your AI app and your computer (or your cloud knowledge copy while your computer is off) as plain text, and does not store them.</li>
+    <li><strong>Hand offs:</strong> each waiting task is sealed to your computer's key (or your Cloud Office's key) and deleted once delivered, or after 7 days if your computer stays off.</li>
+    <li><strong>Disconnect anytime:</strong> set <strong>What AI tools may do</strong> to <strong>Nothing</strong> in Munder Difflin to stop every connected app at once, or remove the Munder Difflin connector inside any individual AI app.</li>
+  </ul>
+  <p>Need help? Write to <a href="mailto:support@harnessmd.com">support@harnessmd.com</a>, or visit <a href="/support">Support</a> and <a href="/connect">Office Connect details</a>.</p>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Munder Difflin, made by HarnessMD Inc. Free and open source.</span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/connect">Office Connect</a>
+      <a href="/support">Support</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://harnessmd.com/privacy">Privacy</a>
+      <a href="https://github.com/HarnessMD/munder-difflin" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var copyBtn = document.getElementById('copyBtn');
+  var mcpUrl = document.getElementById('mcpUrl').textContent.trim();
+  function showCopied() {
+    copyBtn.textContent = 'Copied';
+    setTimeout(function () { copyBtn.textContent = 'Copy address'; }, 1600);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+    showCopied();
+  }
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mcpUrl).then(showCopied, function () { fallbackCopy(mcpUrl); });
+    } else {
+      fallbackCopy(mcpUrl);
+    }
+  });
+  var toggle = document.getElementById('themeToggle');
+  var themeLabel = document.getElementById('themeLabel');
+  var themeIco = document.getElementById('themeIco');
+  var SUN_SVG = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>';
+  var MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  function syncLabel() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var nextLabel = cur === 'dark' ? 'Light mode' : 'Dark mode';
+    themeLabel.textContent = nextLabel;
+    themeIco.innerHTML = cur === 'dark' ? SUN_SVG : MOON_SVG;
+    toggle.setAttribute('aria-label', 'Switch to ' + nextLabel.toLowerCase());
+  }
+  syncLabel();
+  toggle.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('mdf_theme', next); } catch (e) {}
+    syncLabel();
+  });
+})();
+</script>
+</body>
+</html>
