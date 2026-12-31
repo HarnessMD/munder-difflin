@@ -409,7 +409,7 @@
     },
   };
 
-  /* ---- scene 2: the office setting moves from Search only to Search and hand off work, the Inbox check slides on ---- */
+  /* ---- scene 2: the office setting moves from Search and read to Read and hand off work, the Inbox check slides on ---- */
   SC.toggle = {
     dur: 5.4, still: 5.1,
     build(svg, api) {
@@ -425,7 +425,7 @@
         pxDesk(K, 140, 96, 50, 128); pxTray(K, 146, 87, 32); pxStand(K, "pam", 178, 134);
         const [cx, cy] = cur(t), press = (t > 1.9 && t < 2.1) || (t > 3.1 && t < 3.3); pxCursor(K, Math.round(cx) + (press ? 1 : 0), Math.round(cy) + (press ? 1 : 0));
       }, (g) => {
-        txt(g, 108, 111, "Nothing", { "font-size": 19 }); const so = txt(g, 108, 179, "Search only", { "font-size": 19 }); txt(g, 108, 247, "Search and hand off work", { "font-size": 19 });
+        txt(g, 108, 111, "Nothing", { "font-size": 19 }); const so = txt(g, 108, 179, "Search and read", { "font-size": 19 }); txt(g, 108, 247, "Read and hand off work", { "font-size": 19 });
         pl(g, 108 + so.getComputedTextLength() + 14, 172, "Default", { size: 15, fill: "#E6E3EC", an: "s" });
         txt(g, 160, 352, "Ask me before each hand off", { "font-size": 19 });
         pl(g, 652, 548, "Inbox");

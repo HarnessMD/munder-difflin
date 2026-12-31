@@ -189,7 +189,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-09-15">15 Sep 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>5 min read</span>
+      <span>6 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
@@ -247,14 +247,14 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="can-ollama-write-code" tabindex="-1">Can Ollama write code? <a class="anchor" href="#can-ollama-write-code" aria-hidden="true">#</a></h2>
 <p>Not on its own: Ollama is a model runner, and the model you load writes the code. It downloads open weight models, serves them on <code>localhost:11434</code>, and gives coding tools an API to call.</p>
-<p>One recent change blurs that. Since 0.32.0 (11 July 2026), typing <code>ollama</code> opens an agent that helps you code, and the release notes show it on <code>glm-5.2:cloud</code>, a model on Ollama’s servers rather than yours. Any tag with cloud in it, such as <code>gpt-oss:120b-cloud</code>, sends your prompts off the machine.</p>
+<p>One thing blurs that: Ollama has tried an agent of its own. In 0.32.0 (11 July 2026), typing <code>ollama</code> opened an agent that helps you code. In 0.40.26, the newest on 27 Dec 2026, typing <code>ollama</code> opens a menu, and the <a href="/blog/ollama-agent/">experimental agent</a> starts with <code>ollama run -x</code>. Any tag with cloud in it, such as <code>gpt-oss:120b-cloud</code>, sends your prompts off the machine.</p>
 
         </section>
         <section class="sec" aria-labelledby="are-ollama-models-good-for-coding">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="are-ollama-models-good-for-coding" tabindex="-1">Are Ollama models good for coding? <a class="anchor" href="#are-ollama-models-good-for-coding" aria-hidden="true">#</a></h2>
 <p>The recent ones are, the old favourites are not, and the gap is wide. The independent <a href="https://www.swebench.com/">SWE-bench leaderboard</a> has a Bash Only view of SWE-bench Verified that runs every model in the same small agent, “so scores compare models rather than harnesses”, though the runs below used different versions of that agent. Checked on 15 Sep 2026 (its newest runs date from February 2026, so the latest models on both sides are missing), Qwen2.5 Coder 32B resolved 9% of the 500 GitHub issues in an August 2025 run. Devstral Small 2512, a 24B model Ollama ships as a 15GB download, resolved 56.4% in December 2025. The leaderboard did not test Ollama’s 4 bit build.</p>
-<p>Ollama draws the same line in code. Its launcher, <code>ollama launch</code>, warns before starting a tool on an old model; this is the list in <a href="https://github.com/ollama/ollama/blob/v0.34.0/cmd/launch/deprecated_models.go"><code>cmd/launch/deprecated_models.go</code></a> at v0.34.0, the current release:</p>
+<p>Ollama draws the same line in code. Its launcher, <code>ollama launch</code>, warns before starting a tool on an old model; this is the list in <a href="https://github.com/ollama/ollama/blob/v0.34.0/cmd/launch/deprecated_models.go"><code>cmd/launch/deprecated_models.go</code></a> at v0.34.0 (5 September 2026):</p>
 <pre class="language-go"><code class="language-go"><span class="token keyword">var</span> deprecatedLaunchModels <span class="token operator">=</span> <span class="token keyword">map</span><span class="token punctuation">[</span><span class="token builtin">string</span><span class="token punctuation">]</span><span class="token keyword">struct</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">{</span>
 	<span class="token string">"codellama"</span><span class="token punctuation">:</span>     <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
 	<span class="token string">"qwen2.5"</span><span class="token punctuation">:</span>       <span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
@@ -382,27 +382,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-singularity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-ai-distillation/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-singularity/">Is the AI Singularity Already Here? The Evidence, Chart by Chart</a></h3>
-    <p>What the AI singularity means, how AI helps build AI, and what the numbers on proteins, math, software holes and prices prove. Charts you can play with.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-ai-distillation/">What Is AI Distillation? The Claude and Grok Report, Explained</a></h3>
+    <p>AI distillation trains one model on another&#39;s answers. How it works, what was reported about Grok and Claude, and whose answers your company may train on.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-teammates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-an-agentic-os/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-teammates/">Are AI Teammates Better Than Tools? What the P&amp;G Study Found</a></h3>
-    <p>AI teammates in plain numbers: what the Procter &amp; Gamble field experiment found, what it doesn&#39;t show, and a two week trial sheet for your own team.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-an-agentic-os/">What Is an Agentic OS? Five Questions Before You Pay for One</a></h3>
+    <p>An agentic OS is a layer that runs several AI agents, not a new Windows. Five questions to test one, real examples, and how to build a small one yourself.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cancel-claude-subscription/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-hindsight/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/cancel-claude-subscription/">How to Cancel a Claude Subscription, and Who Gets a Refund</a></h3>
-    <p>Cancel Claude Pro, Max or Ultra on the web, iPhone or Android. Who can get a refund, what happens to your chats and credits, and what to save first.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-hindsight/">What Is Hindsight? AI Memory for Agents, Privacy, and Hindsight vs Mem0</a></h3>
+    <p>Hindsight gives Claude Code and Codex a memory between sessions. What it saves, where the text goes, what it costs, vs Mem0, and when a file is enough.</p>
   </div>
 </div>
 

@@ -19,7 +19,7 @@ faq:
   - q: "What if Muse can't create a connector for the office?"
     a: "Meta doesn't document a field for an MCP address. Let Claude Duet do both halves of the job, or read the card on the board in the office on your computer."
   - q: "Does the office need to stay on?"
-    a: "For searches, no: your cloud copy answers and says when it was synced. A hand off waits up to 7 days for your computer, or on Max can go to your Cloud Office."
+    a: "For searches, no, if you turned on the cloud copy: it answers and says when it was synced. A hand off waits up to 7 days for your computer, or on Max can go to your Cloud Office."
 ---
 
 Claude Duet and Meta Muse don't connect to each other. Add your Munder Difflin office address to Claude as a custom connector, which Duet carries, and ask Muse to create one for the same address. One app hands work to an office agent; the other finds the result there, if Muse accepts the address. Checked 22 Dec 2026.
@@ -66,7 +66,7 @@ Meta warns it "doesn't review custom connectors or how they use your information
 
 One setting, **What AI tools may do**, covers Claude Duet and Muse alike.
 
-Find it in Munder Difflin under **Integrations**, then the **AI tools** tab. It starts on **Search only**, which lets an app search and see status but not start work. Pick **Search and hand off work** so either app can hand a task to the agent it names.
+Find it in Munder Difflin under **Integrations**, then the **AI tools** tab. It starts on **Search and read**, which lets an app search and see status but not start work. Pick **Read and hand off work** so either app can hand a task to the agent it names.
 
 You can stack checks. Turn on **Ask me before each hand off** and each one waits in your Inbox. [Anthropic says](https://claude.com/resources/articles/claude-duet) Duet "checks with you before it acts on your behalf". Meta says that by default Muse won't take many important actions, such as sending an email, without your approval.
 
@@ -78,7 +78,7 @@ Tomás saves the client's last two annual reports and their own call notes in a 
 
 > Use Munder Difflin to hand this to Wren. Read the two annual reports and my call notes in the bakery folder. Write a one page brief: five changes since last year, three questions for Thursday, and the page number behind every figure. Mark anything you can't find as unknown. Don't email anyone.
 
-Duet may check with Tomás first, the task lands on the board, and Wren works on Tomás's Mac. On Thursday, waiting at the airport, Tomás asks Muse on their phone: "Search my Munder Difflin office for Wren's bakery brief and give me the three questions." If Muse accepted the address, the cloud copy answers with the Mac shut and says when it was synced.
+Duet may check with Tomás first, the task lands on the board, and Wren works on Tomás's Mac. On Thursday, waiting at the airport, Tomás asks Muse on their phone: "Search my Munder Difflin office for Wren's bakery brief and give me the three questions." If Muse accepted the address and Tomás turned on the cloud copy, that copy answers with the Mac shut and says when it was synced.
 
 If Muse accepts the address, it works in reverse too: start in Muse, read the result in Duet.
 

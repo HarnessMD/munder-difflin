@@ -45,7 +45,7 @@ Check the status bar, then press Shift+Tab to cycle. Manual (config value `defau
 
 ## How do you stop Claude Code asking for the same command?
 
-Add a narrow allow rule, from `/permissions` or in a settings file. Rules live in `~/.claude/settings.json` (you, every project), `.claude/settings.json` (committed, the whole team), `.claude/settings.local.json` (you, this project) or managed settings from your organization. This example from the docs runs lint and tests without asking and blocks reads of `.env` files ([Settings files and precedence](https://code.claude.com/docs/en/settings), checked 14 Sep 2026):
+Add a narrow allow rule, from `/permissions` or in a settings file. Rules live in `~/.claude/settings.json` (you, every project), `.claude/settings.json` (committed, the whole team), `.claude/settings.local.json` (you, this project) or managed settings from your organization. This docs example runs lint and tests unasked and blocks reads of the current folder's `.env` files ([Settings files and precedence](https://code.claude.com/docs/en/settings), checked 14 Sep 2026):
 
 ```json
 {

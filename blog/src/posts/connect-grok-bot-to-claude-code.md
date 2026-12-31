@@ -49,7 +49,7 @@ If you only need the output of a test you already know how to run, Grok Bot can 
 
 ## Why does office search work while Scout stays idle?
 
-That usually means the connector has permission to search alone. A new office gives connected apps **Search only**. In **Integrations**, open **AI tools**. Under **What AI tools may do**, choose **Search and hand off work**. Switch on **Ask me before each hand off** if you want to review each request in the Inbox. It starts off.
+That usually means the connector has permission to search alone. A new office gives connected apps **Search and read**. In **Integrations**, open **AI tools**. Under **What AI tools may do**, choose **Read and hand off work**. Switch on **Ask me before each hand off** if you want to review each request in the Inbox. It starts off.
 
 Grok Bot also checks risky connector calls by default. You can add rules under **Settings**, **General**, **Auto-review**, as [xAI explains](https://docs.x.ai/grok-bot/security/approvals-and-auto-review.md). That review can let a call through without asking you. Keep the Inbox switch on if you want the final say.
 

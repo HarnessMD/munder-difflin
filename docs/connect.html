@@ -143,7 +143,7 @@
 <main>
   <div class="eyebrow">Office Connect</div>
   <h1>Reach your office from Claude, ChatGPT and other AI tools</h1>
-  <p class="dates">Help page · Updated 1 December 2026</p>
+  <p class="dates">Help page · Updated 31 December 2026</p>
   <p>Office Connect lets an AI tool you choose search what your Munder Difflin office knows and, if you allow it, hand work to your agents. It works with Claude, ChatGPT, Cursor, VS Code, Claude Code, Codex, Gemini CLI and any other AI tool that can add a remote MCP server. MCP, the Model Context Protocol, is how AI tools connect to other services.</p>
   <dl class="facts">
     <dt>Address</dt>
@@ -166,13 +166,13 @@
 
   <h2 id="setup"><span class="num">02</span>Set it up</h2>
   <h3>From the app, in one click</h3>
-  <p>In Munder Difflin, open Integrations, then the AI tools tab. Under Set up, the app looks for Cursor, VS Code, Claude Code, Codex and Gemini CLI on your computer and adds Munder Difflin to each one you pick. For any other coding agent, copy the prompt it shows and paste it into the agent, which adds Munder Difflin itself. Then start the tool: it asks you to sign in the first time it uses Munder Difflin.</p>
+  <p>In Munder Difflin, open Integrations, then the AI tools tab. Under Coding tools on this computer, the app looks for Cursor, VS Code, Claude Code, Codex and Gemini CLI on your computer and adds Munder Difflin to each one you pick. For any other coding agent, copy the prompt it shows and paste it into the agent, which adds Munder Difflin itself. Then start the tool: it asks you to sign in the first time it uses Munder Difflin.</p>
   <h3>By hand</h3>
   <p>The app shows the address in Settings, Connect AI tools. It is:</p>
   <div class="addr"><code>https://mcp.harnessmd.com/mcp</code></div>
   <ul>
     <li><strong>Claude:</strong> in Claude's settings, open Connectors and add a custom connector. Paste the address, then Connect.</li>
-    <li><strong>ChatGPT:</strong> in ChatGPT's settings, open Connectors and create one. Paste the address as the server address.</li>
+    <li><strong>ChatGPT:</strong> For full access, use ChatGPT Business, Enterprise or Edu on the web. On Business, only admins and owners can add the server. On Enterprise or Edu, admins can also authorize members. On chatgpt.com, open Plugins, choose +, then Add custom MCP server. Name it Munder Difflin. Under Connection, paste the address and choose OAuth. Read the warning. If you agree, check <strong>I understand and want to continue</strong>, then select <strong>Create as a plugin</strong>.</li>
     <li><strong>Any other AI tool:</strong> add a remote MCP server over HTTP with the address.</li>
   </ul>
   <p>Then sign in with your Munder Difflin account. Once Munder Difflin is listed in the Claude and ChatGPT directories, you will be able to add it from there without pasting the address.</p>
@@ -181,8 +181,9 @@
   <p>You choose in the app, in Settings, Connect AI tools, under "AI tools may". The same choice is in Integrations, AI tools.</p>
   <ul>
     <li><strong>Nothing:</strong> nothing reaches your office from an AI tool.</li>
-    <li><strong>Search only:</strong> the default. AI tools can search what your office knows and see its status. They cannot start work.</li>
-    <li><strong>Search and hand off work:</strong> AI tools can also hand a task to the agent they name. Each hand off becomes a task on your board.</li>
+    <li><strong>Search and read:</strong> the default. AI tools can search what your office knows and see its status. They cannot start work.</li>
+    <li><strong>Read and hand off work:</strong> AI tools can also hand a task to the agent they name. Each hand off becomes a task on your board.</li>
+    <li><strong>Manage settings:</strong> AI tools can do all of that and also ask for settings changes. You approve each settings change in the Inbox.</li>
   </ul>
   <p>Turn on <strong>Ask me before each hand off</strong> and each one waits in the Inbox until you approve it. With Pro, hand offs go to your computer. With Max, an AI tool can send them to your Cloud Office instead.</p>
 

@@ -27,7 +27,7 @@ Start with the folder you want reviewed. Say your shop has a returns policy and 
 
 1. Sign in to Claude Code on that computer with your own Claude plan. On Pro, [Anthropic counts Claude and Claude Code usage together](https://support.claude.com/en/articles/11145838). A long review draws on the same allowance as your chats.
 2. In [your office](/blog/your-first-hour-with-munder-difflin/), open **Agents**, then **Add an agent**. Name the agent **Quinn**, give them the role of policy reviewer and set the goal to finding conflicting promises. Choose the folder, **Claude Code** under **Provider** and a model. Press **Add agent**.
-3. Open **Integrations**, then **AI tools**. Under **What AI tools may do**, change **Search only**, the initial setting, to **Search and hand off work**. Switch on **Ask me before each hand off** if you want to approve the brief in your Inbox. It starts off.
+3. Open **Integrations**, then **AI tools**. Under **What AI tools may do**, change **Search and read**, the initial setting, to **Read and hand off work**. Switch on **Ask me before each hand off** if you want to approve the brief in your Inbox. It starts off.
 
 In a terminal on the machine running OpenClaw, save the address under the name `office`. Use the same account that runs the Gateway.
 

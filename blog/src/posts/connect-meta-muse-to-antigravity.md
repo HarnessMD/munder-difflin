@@ -51,7 +51,7 @@ One limit matters for a shared project. Google says preferences and permissions 
 
 Try a short notice about a change in opening hours. Put the old notice and the approved hours in Kit’s folder. Give each file a clear name. A file called `final_final.txt` deserves a quiet retirement.
 
-In the office, go to **Integrations**, **AI tools**, then **What AI tools may do**. Move from the default **Search only** to **Search and hand off work**. Enable **Ask me before each hand off** if you want to approve the brief in your Inbox. It starts off.
+In the office, go to **Integrations**, **AI tools**, then **What AI tools may do**. Move from the default **Search and read** to **Read and hand off work**. Enable **Ask me before each hand off** if you want to approve the brief in your Inbox. It starts off.
 
 > Muse, send Kit a task through Munder Difflin. Rewrite notice.txt using hours.txt as the authority for dates and times. Keep the notice under 60 words. Quote the supporting lines separately. Flag any missing time zone. Return the draft here without saving or publishing it.
 
@@ -61,7 +61,7 @@ Read the lines beside the draft. If the old notice says “every Saturday” and
 
 ## What if Muse returns last month’s notice?
 
-Check whether you got an old search result or a new draft. A hand off puts a task on the board. A search can read the synced copy while your computer is off. The relay can read the search and its results in passing.
+Check whether you got an old search result or a new draft. A hand off puts a task on the board. A search can read the cloud copy, if you turned it on, while your computer is off. The relay can read the search and its results in passing.
 
 <figure class="mg" data-scene="proof"><img src="/blog/assets/media/connect-meta-muse-to-antigravity/proof.png" width="1600" height="800" loading="lazy" decoding="async" alt="A magnifying glass passes over matching dates in a sample source and draft."><figcaption>Compare the new wording with the source lines before you reuse the notice.</figcaption></figure>
 

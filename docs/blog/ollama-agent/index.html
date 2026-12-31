@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ollama Agent: Ask, Auto or Full Mode Explained</title>
+<meta name="description" content="The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud." />
+<link rel="canonical" href="https://munderdiffl.in/blog/ollama-agent/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Ollama Agent: Ask, Auto or Full Mode Explained" />
+<meta property="og:description" content="The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud." />
+<meta property="og:url" content="https://munderdiffl.in/blog/ollama-agent/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/ollama-agent/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art. In a bright classroom corner a small agent leans over a test paper as big as a bed sheet and draws an enormous mint tick across it with a giant pencil, glancing sideways. A person stands in the doorway with folded arms and looks doubtful. Title: Ollama&#39;s agent: ask, auto or full?" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-31T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Guides" />
+<meta property="article:tag" content="Ollama" />
+<meta property="article:tag" content="Local-First" />
+<meta property="article:tag" content="Security" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ollama Agent: Ask, Auto or Full Mode Explained" />
+<meta name="twitter:description" content="The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/ollama-agent/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art. In a bright classroom corner a small agent leans over a test paper as big as a bed sheet and draws an enormous mint tick across it with a giant pencil, glancing sideways. A person stands in the doorway with folded arms and looks doubtful. Title: Ollama&#39;s agent: ask, auto or full?" />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ollama Agent: Ask, Auto or Full, and What Each Mode Runs Without You",
+  "description": "The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud.",
+  "image": ["https://munderdiffl.in/blog/assets/media/ollama-agent/hero.png"],
+  "datePublished": "2026-12-31T00:00:00.000Z",
+  "dateModified": "2026-12-31T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/ollama-agent/" },
+  "keywords": "ollama agent, ollama coding agent, ollama run agent, ollama run -x, ollama agent mode",
+  "articleSection": "Guides",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/ollama-agent/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Ollama Agent: Ask, Auto or Full, and What Each Mode Runs Without You", "item": "https://munderdiffl.in/blog/ollama-agent/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does Ollama have its own agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, an experimental one. In version 0.40.26, the newest on 27 Dec 2026, ollama run -x opens a chat that can read and change files and run commands in the folder you start it in." } },
+    { "@type": "Question", "name": "What is the default approval mode of the Ollama agent?", "acceptedAnswer": { "@type": "Answer", "text": "Auto, in an interactive chat. With a local model running at less than 128K tokens of context, Auto has no reviewer by default and asks you, as in Ask mode. Read in Ollama's code at version 0.40.26." } },
+    { "@type": "Question", "name": "Which models work with the Ollama agent?", "acceptedAnswer": { "@type": "Answer", "text": "A chat model that can call tools. If you set an approval mode for a model that can't, Ollama stops with an error. Ollama's docs, read 27 Dec 2026, say to give agents a context of at least 64,000 tokens." } },
+    { "@type": "Question", "name": "Can I use the Ollama agent without the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a local model. To turn off Ollama's cloud models and web search, switch off Cloud in the settings of its Mac or Windows app. If Ollama runs as a Linux service, set OLLAMA_NO_CLOUD=1 for that service, as Ollama's FAQ shows, and restart it. A shell command that the agent runs can still use the internet." } },
+    { "@type": "Question", "name": "Is ollama launch the same as the Ollama agent?", "acceptedAnswer": { "@type": "Answer", "text": "No. ollama launch sets up another maker's tool, such as Claude Code or Codex, to use Ollama models. ollama run -x starts Ollama's own experimental agent." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-guides" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/guides/">Guides</a></li>
+        <li aria-current="page">Ollama Agent</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Ollama Agent: Ask, Auto or Full, and What Each Mode Runs Without You</h1>
+    <p class="dek">The Ollama agent behind ollama run -x is experimental and starts in Auto mode. What Ask, Auto and Full run without you, and what goes to the cloud.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-31">31 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
+      <a class="chip c-plain" href="/blog/tags/ollama/">Ollama</a>
+      <a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#does-ollama-have-an-agent">Does Ollama have an agent?</a></li>
+          <li><a href="#how-do-you-start-the-ollama-agent-safely">How do you start the Ollama agent safely?</a></li>
+          <li><a href="#which-approval-mode-should-you-pick">Which approval mode should you pick?</a></li>
+          <li><a href="#who-checks-the-agent-in-auto-mode">Who checks the agent in Auto mode?</a></li>
+          <li><a href="#is-auto-mode-safe">Is Auto mode safe?</a></li>
+          <li><a href="#what-goes-to-the-cloud">What goes to the cloud?</a></li>
+          <li><a href="#when-should-you-use-claude-code-or-codex-instead">When should you use Claude Code or Codex instead?</a></li>
+          <li><a href="#if-you-want-more-than-one-agent">If you want more than one agent</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#does-ollama-have-an-agent">Does Ollama have an agent?</a></li>
+            <li><a href="#how-do-you-start-the-ollama-agent-safely">How do you start the Ollama agent safely?</a></li>
+            <li><a href="#which-approval-mode-should-you-pick">Which approval mode should you pick?</a></li>
+            <li><a href="#who-checks-the-agent-in-auto-mode">Who checks the agent in Auto mode?</a></li>
+            <li><a href="#is-auto-mode-safe">Is Auto mode safe?</a></li>
+            <li><a href="#what-goes-to-the-cloud">What goes to the cloud?</a></li>
+            <li><a href="#when-should-you-use-claude-code-or-codex-instead">When should you use Claude Code or Codex instead?</a></li>
+            <li><a href="#if-you-want-more-than-one-agent">If you want more than one agent</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/ollama-agent/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. In a bright classroom corner a small agent leans over a test paper as big as a bed sheet and draws an enormous mint tick across it with a giant pencil, glancing sideways. A person stands in the doorway with folded arms and looks doubtful. Title: Ollama&#39;s agent: ask, auto or full?">
+          </figure>
+        </div>
+
+        <p>The Ollama agent is real, but still marked experimental: <code>ollama run -x</code> opens a chat that can read files, edit them and run commands in your folder. It starts in Auto mode. Our pick is Ask, and never Full on a computer with things you care about. For people who already run Ollama. Checked 27 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=ollama-agent&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+<p>The facts come from Ollama’s source code at <a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">version 0.40.26</a>, the newest release on 27 Dec 2026. Experiments change: run <code>ollama run -x --help</code> after an update.</p>
+
+        <section class="sec" aria-labelledby="does-ollama-have-an-agent">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="does-ollama-have-an-agent" tabindex="-1">Does Ollama have an agent? <a class="anchor" href="#does-ollama-have-an-agent" aria-hidden="true">#</a></h2>
+<p>Yes, behind the <code>-x</code> flag. Without it, <code>ollama run</code> is the ordinary chat. Don’t mix it up with:</p>
+<ul>
+<li><strong><code>ollama launch</code></strong>, which sets up another maker’s coding agent, such as Claude Code or Codex, on Ollama’s models.</li>
+<li><strong>Projects on GitHub</strong> with similar names, by other people.</li>
+</ul>
+
+        </section>
+        <section class="sec" aria-labelledby="how-do-you-start-the-ollama-agent-safely">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="how-do-you-start-the-ollama-agent-safely" tabindex="-1">How do you start the Ollama agent safely? <a class="anchor" href="#how-do-you-start-the-ollama-agent-safely" aria-hidden="true">#</a></h2>
+<p>Work in a copy, and set the mode yourself. <code>MODEL</code> is a model you have pulled that can call tools:</p>
+<pre class="language-bash"><code class="language-bash"><span class="token function">cp</span> <span class="token parameter variable">-R</span> my-app my-app-copy
+<span class="token builtin class-name">cd</span> my-app-copy
+ollama run <span class="token parameter variable">-x</span> MODEL --permission-mode ask</code></pre>
+<p>A first job that asks for a plan, not for changes:</p>
+<pre class="language-text"><code class="language-text">Read the files in this folder and tell me what this project does.
+Then list up to three small fixes. For each one, name the file,
+the change, and the command that would check it.
+Do not change, create, move or delete anything. Do not use the web.
+Stop after the list and wait for my answer.</code></pre>
+<p>The copy protects your project, not your computer. The edit tools stay inside the folder, but a shell command <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/tools/bash_unix.go">runs as you</a> and can reach what your account can. A virtual machine gives more distance.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-approval-mode-should-you-pick">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="which-approval-mode-should-you-pick" tabindex="-1">Which approval mode should you pick? <a class="anchor" href="#which-approval-mode-should-you-pick" aria-hidden="true">#</a></h2>
+<p>Ask, for anything you would miss. The three modes, from the <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/approval.go">approval code</a>:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Runs without asking you</th>
+<th>Asks you about</th>
+<th>Our advice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask</td>
+<td>Reading most files in the folder</td>
+<td>Commands, edits, new files, web tools, skills, files that look like secrets</td>
+<td>Most work</td>
+</tr>
+<tr>
+<td>Auto, the default</td>
+<td>The same, plus what a reviewer model allows</td>
+<td>What the reviewer denies, or when the review fails</td>
+<td>Small jobs you can undo, in a copy</td>
+</tr>
+<tr>
+<td>Full</td>
+<td>Everything except a few refused commands</td>
+<td>Nothing</td>
+<td>Only a throwaway machine</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="jar"><img src="/blog/assets/media/ollama-agent/jar.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Three glass cookie jars stand on a sunny counter, labelled Ask, Auto and Full. At the first, an agent shows a person each cookie and waits for a nod. At the second, another agent with glasses nods at two cookies and shakes its head at the third, which goes to the person. At the third, nobody is there and the agent dives in head first. Tapping the scene plays it again."><figcaption>Ask: you decide. Auto: a reviewer decides first. Full: nobody does.</figcaption></figure>
+<p>Good to know:</p>
+<ul>
+<li><strong>Critical means no.</strong> In Auto, an action the reviewer rates critical is refused without a question, and the turn ends.</li>
+<li><strong>“Always allow this command”</strong> covers that exact command in that folder, until you quit, clear the chat or switch models.</li>
+<li><strong>Some commands are refused in every mode,</strong> such as <code>rm -rf</code> on your home folder. The list is short, so don’t lean on it.</li>
+</ul>
+<p><strong>Mind Shift+Tab.</strong> It steps from Ask to Auto to Full, so from Auto, the default, one press means Full. When there is no reviewer, one press goes from Ask to Full too. If an approval question is open, switching to Full this way also approves that action. <code>/reviewer ask</code> takes you back.</p>
+
+          <aside class="usecase" id="usecase" data-feature="schedules" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Schedules</span></p>
+    <p class="uc-h" id="ucH">Works 24x7. Even while you sleep.</p>
+    <p class="uc-p" id="ucP">Schedules and webhooks start work on their own. Close your laptop and a Cloud Office keeps going, with agents that message the ones on your computer.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Automations</span></div><div class="mk-body"><p class="mk-ex">Example: Oscar writes a morning brief</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-task"><small>Task</small>Read the sources on your list and sum up anything new.</div><div class="mk-row"><span class="mk-chip y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.6"/></svg>Every morning, 08:00</span><span class="mk-chip ok"><span class="dot" aria-hidden="true"></span>Scheduled</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="who-checks-the-agent-in-auto-mode">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="who-checks-the-agent-in-auto-mode" tabindex="-1">Who checks the agent in Auto mode? <a class="anchor" href="#who-checks-the-agent-in-auto-mode" aria-hidden="true">#</a></h2>
+<p>A reviewer model reads your latest request and the planned action, then allows or denies it. Which model <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/model.go">depends on yours</a>:</p>
+<ul>
+<li><strong>Local model:</strong> the same model reviews itself, if it runs with a context of 128K tokens or more. Below that, Auto asks you.</li>
+<li><strong>Cloud model:</strong> <code>deepseek-v4.1-flash:cloud</code>, by default.</li>
+<li><strong>Your own choice:</strong> <code>/reviewer model NAME</code>. This also switches the chat to Auto, even if you started in Ask. A local model you pick here is used at any context size.</li>
+</ul>
+<p>So at Ollama’s <a href="https://docs.ollama.com/context-length">default context</a>, a local model on less than 48 GiB of graphics memory gets no reviewer unless you pick one: 4K tokens under 24 GiB, 32K up to 48. Ollama says to give agents at least 64,000 tokens, which takes more memory: use the slider in the app, or <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code>. At 64,000, Auto still asks you. Which model fits is in our <a href="/blog/best-local-llm-by-memory/">local models guide</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="is-auto-mode-safe">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="is-auto-mode-safe" tabindex="-1">Is Auto mode safe? <a class="anchor" href="#is-auto-mode-safe" aria-hidden="true">#</a></h2>
+<p>Not on its own: it is a model’s opinion, not a wall. The <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/auto_review.go">reviewer’s instructions</a> say to deny secrets leaving your computer, deletes you can’t undo, <code>sudo</code> and access outside the folder, and to deny when in doubt. They also say to allow what you explicitly asked for. So “clean up this folder” may allow a lot: ask for one exact thing.</p>
+<p>With a local model at 128K or more, the one that wrote the command also grades it, unless you pick another. Our view: a small model that gets a command wrong can get its risk wrong too.</p>
+<figure class="mg" data-scene="leash"><img src="/blog/assets/media/ollama-agent/leash.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person walks a big dog on a blue lead in a bright park. The dog pulls towards a squirrel and the person holds it back, labelled you check. Then the person sits down and the dog proudly carries its own lead in its mouth, labelled the same model checks. The squirrel comes back, the dog nods to itself and runs off. Tapping the scene plays it again."><figcaption>Ask: you check. Auto with a local model at 128K or more: by default, the same model checks.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-goes-to-the-cloud">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="what-goes-to-the-cloud" tabindex="-1">What goes to the cloud? <a class="anchor" href="#what-goes-to-the-cloud" aria-hidden="true">#</a></h2>
+<p>That depends on three switches. Type <code>/show privacy</code> to see yours:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>If this is on</th>
+<th>This goes to Ollama Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A cloud model</td>
+<td>The conversation, attachments and tool results, so also files it reads. Project instructions can go too</td>
+</tr>
+<tr>
+<td>A cloud reviewer</td>
+<td>Your request and the planned action, including the text of a file it wants to write</td>
+</tr>
+<tr>
+<td>Web tools, on by default once you sign in to Ollama</td>
+<td>Search queries and web addresses</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="basket"><img src="/blog/assets/media/ollama-agent/basket.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An agent at a desk lays two slips of paper in a basket on a rope, labelled your request and the planned action. The basket goes up through a roof window to a small cloud, labelled Ollama Cloud, where a reviewer with glasses reads both. A thumbs up comes back down and the agent goes to work. Tapping the scene plays it again."><figcaption>With a cloud reviewer, your request and the planned action go up to Ollama Cloud.</figcaption></figure>
+<p>Cloud models cost money from the first request, a cloud reviewer included: <a href="https://ollama.com/pricing">Ollama bills them per token</a>, from your plan’s credits or ones you buy. Its <a href="https://docs.ollama.com/cloud/faq">cloud FAQ</a> says it doesn’t store or log prompts and responses, and never trains on them. To keep the cloud out, use a local model and switch off <strong>Cloud</strong> in the settings of Ollama’s Mac or Windows app. The switch writes <code>&quot;disable_ollama_cloud&quot;: true</code> to <code>~/.ollama/server.json</code>. If Ollama runs as a Linux service, set <code>OLLAMA_NO_CLOUD=1</code> for that service, as <a href="https://docs.ollama.com/faq">its FAQ</a> shows, and restart it. That doesn’t stop a shell command from using the internet.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="when-should-you-use-claude-code-or-codex-instead">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="when-should-you-use-claude-code-or-codex-instead" tabindex="-1">When should you use Claude Code or Codex instead? <a class="anchor" href="#when-should-you-use-claude-code-or-codex-instead" aria-hidden="true">#</a></h2>
+<p>For long jobs, big projects and work you need to rely on, in our view: this agent is an experiment. <code>ollama launch claude</code> runs Claude Code on an Ollama model, with Claude Code’s own permission settings: see <a href="/blog/how-to-connect-ollama-to-claude-code/">how to connect them</a>. On local models, see <a href="/blog/is-ollama-good-for-coding/">is Ollama good for coding</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="if-you-want-more-than-one-agent">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <h2 id="if-you-want-more-than-one-agent" tabindex="-1">If you want more than one agent <a class="anchor" href="#if-you-want-more-than-one-agent" aria-hidden="true">#</a></h2>
+<p><a href="https://harnessmd.com/download?src=ollama-agent&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More in our <a href="/blog/topics/guides/">Guides hub</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Does Ollama have its own agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, an experimental one. In version 0.40.26, the newest on 27 Dec 2026, ollama run -x opens a chat that can read and change files and run commands in the folder you start it in.</p></details>
+          <details><summary>What is the default approval mode of the Ollama agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Auto, in an interactive chat. With a local model running at less than 128K tokens of context, Auto has no reviewer by default and asks you, as in Ask mode. Read in Ollama&#39;s code at version 0.40.26.</p></details>
+          <details><summary>Which models work with the Ollama agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>A chat model that can call tools. If you set an approval mode for a model that can&#39;t, Ollama stops with an error. Ollama&#39;s docs, read 27 Dec 2026, say to give agents a context of at least 64,000 tokens.</p></details>
+          <details><summary>Can I use the Ollama agent without the cloud?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with a local model. To turn off Ollama&#39;s cloud models and web search, switch off Cloud in the settings of its Mac or Windows app. If Ollama runs as a Linux service, set OLLAMA_NO_CLOUD=1 for that service, as Ollama&#39;s FAQ shows, and restart it. A shell command that the agent runs can still use the internet.</p></details>
+          <details><summary>Is ollama launch the same as the Ollama agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. ollama launch sets up another maker&#39;s tool, such as Claude Code or Codex, to use Ollama models. ollama run -x starts Ollama&#39;s own experimental agent.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Read 27 Dec 2026:</p>
+<ul>
+<li>Ollama’s code at 0.40.26: <a href="https://github.com/ollama/ollama/blob/v0.40.26/cmd/task_session.go">flags and privacy notes</a>, <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/tools/bash.go">shell checks</a>, <a href="https://github.com/ollama/ollama/blob/v0.40.26/agent/tools/file.go">file tools</a></li>
+<li>Ollama docs: <a href="https://docs.ollama.com/integrations">integrations</a>, <a href="https://docs.ollama.com/faq">local FAQ</a></li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/ollama-agent/motion.css"><script defer src="/blog/assets/media/ollama-agent/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-guides" href="/blog/topics/guides/">Guides</a><a class="chip c-plain" href="/blog/tags/ollama/">Ollama</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a><a class="chip c-plain" href="/blog/tags/security/">Security</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Guides</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
+    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
+    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
+    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

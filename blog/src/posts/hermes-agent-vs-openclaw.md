@@ -1,7 +1,7 @@
 ---
 title: "Hermes Agent vs OpenClaw: which self-hosted AI assistant to pick"
 seoTitle: "Hermes Agent vs OpenClaw: Memory, Channels, Install (Dec 2026)"
-description: "Hermes Agent vs OpenClaw, checked 27 Dec 2026: licence, latest release, install, channels, models, memory, skills, security notes and who should pick which."
+description: "Hermes Agent vs OpenClaw, including the latest releases, license, install, channels, models, memory, skills, security notes and who should pick which."
 date: 2026-10-07
 updated: 2026-12-30
 category: comparisons
@@ -37,11 +37,11 @@ Both READMEs link an MIT licence. On 7 Oct 2026 the GitHub API showed 391,524 st
 
 ## What is the latest release of each?
 
-Hermes Agent's latest release is v1.1.2, published 28 Dec 2026, and OpenClaw's is 2026.12.21, published 25 Dec 2026. We read both from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest` and the same call for `openclaw/openclaw`) on 28 Dec 2026, dates in UTC. Hermes reached 1.0 on 8 Dec 2026.
+Hermes Agent's latest release is v1.1.2, published 28 Dec 2026, and OpenClaw's is 2026.12.24, published on npm on 30 Dec 2026. We read both on 30 Dec 2026, dates in UTC: Hermes Agent from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest`), OpenClaw from npm (`npm view openclaw dist-tags time`). OpenClaw's GitHub releases page still named 2026.12.23 as the latest that day. Hermes reached 1.0 on 8 Dec 2026.
 
-OpenClaw also had a prerelease, v2026.12.24-beta.1, from 25 Dec 2026. Hermes Agent publishes canary builds as prereleases.
+Both projects also publish prereleases: OpenClaw calls them betas, Hermes Agent canary builds.
 
-## Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026
+## Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases updated 30 Dec
 
 Our selection, from each project's README, docs and the GitHub API.
 
@@ -49,8 +49,8 @@ Our selection, from each project's README, docs and the GitHub API.
 | --- | --- | --- |
 | Maker | Nous Research | OpenClaw Foundation |
 | Licence | MIT | MIT |
-| Latest release | v1.1.2, 28 Dec 2026 (read that day) | 2026.12.21, 25 Dec 2026 |
-| Prerelease | Canary builds | v2026.12.24-beta.1, 25 Dec 2026 |
+| Latest release | v1.1.2, 28 Dec 2026 (read 30 Dec) | 2026.12.24, 30 Dec 2026 (npm, read 30 Dec) |
+| Prereleases | Canary builds | Betas |
 | GitHub stars | 276,567 | 396,911 |
 | Needs | Git and curl (Linux, macOS) | Node 24.16+ or 26.1+ |
 | Native apps | Desktop and phone | Desktop and phone |

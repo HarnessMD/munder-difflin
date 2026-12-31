@@ -97,6 +97,8 @@ Here is how to set this up for one job.
 <li>Read a sample each week and add every miss to the rubric.</li>
 </ol>
 
+To find that one job in your own company, borrow the plan of a [forward deployed engineer](/blog/forward-deployed-engineer/): two weeks, beside the person who does the work.
+
 <a href="/blog/how-ai-agents-verify-their-own-work/">How AI agents verify their own work</a> goes deeper on the checker. Try it with one job this week: <a href="https://harnessmd.com/download?src=ai-agent-swarms-without-tests&amp;cta=end" data-event="download_clicked" data-placement="end">get Munder Difflin</a>.
 
 ## Sources

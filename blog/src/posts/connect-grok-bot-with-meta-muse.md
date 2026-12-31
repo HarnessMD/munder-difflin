@@ -13,7 +13,7 @@ faq:
   - q: "Can Grok Bot send a task straight to Meta Muse?"
     a: "No. The two apps don't talk to each other directly. Each one connects to the same Munder Difflin office, Muse only if it accepts the address, and the office board and memory carry the work from one to the other."
   - q: "Does Muse need permission to start work in the office?"
-    a: "Only if you want Muse to start tasks too. Finding a result is a search, and Search only allows that. The setting covers the whole office, so Search and hand off work lets every connected AI tool hand off."
+    a: "Yes, to start a task. To find a result, Search and read is enough. The setting covers the whole office, so Read and hand off work lets every connected AI tool hand off."
   - q: "What if Muse won't take the office address?"
     a: "Meta doesn't document a field for an MCP address. Use Grok Bot for both halves, or open the office on your computer and read the card on the board."
   - q: "Do I need a paid Munder Difflin plan?"
@@ -60,13 +60,13 @@ If Muse accepts the address, sign in and ask for office status. If not, let Grok
 
 ## Which office setting lets Grok Bot start work?
 
-**Search and hand off work** does, and it isn't the starting setting.
+**Read and hand off work** does, and it isn't the starting setting.
 
-In Munder Difflin, open **Integrations**, then the **AI tools** tab, then **What AI tools may do**. A new office sits on **Search only**: "They can search what your office knows and see its status. They cannot start work." That is enough for Muse to find a result. For Grok Bot to hand a task over, pick **Search and hand off work**. The setting belongs to the office, so it applies to every AI tool you connect, Muse included.
+In Munder Difflin, open **Integrations**, then the **AI tools** tab, then **What AI tools may do**. A new office sits on **Search and read**: "They can search what your office knows and see its status. They cannot start work." That is enough for Muse to find a result. For Grok Bot to hand a task over, pick **Read and hand off work**. The setting belongs to the office, so it applies to every AI tool you connect, Muse included.
 
 **Ask me before each hand off** starts off, so a hand off goes straight to the agent named. Turn it on to approve each one in the Inbox first. Grok Bot has its own check too: xAI says [Auto-review](https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md), which covers connector calls, "is on by default, and members can turn it off".
 
-<figure class="mg" data-scene="toggle"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/toggle.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three stacked options read Nothing, Search only with a Default tag, and Search and hand off work. A pointer moves from Search only down to Search and hand off work. A switch labelled Ask me before each hand off slides on, and an envelope drops into a tray labelled Inbox."><figcaption>One setting covers every AI tool you connect. The Inbox check is optional.</figcaption></figure>
+<figure class="mg" data-scene="toggle"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/toggle.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three stacked options read Nothing, Search and read with a Default tag, and Read and hand off work. A pointer moves from Search and read down to Read and hand off work. A switch labelled Ask me before each hand off slides on, and an envelope drops into a tray labelled Inbox."><figcaption>One setting covers every AI tool you connect. The Inbox check is optional.</figcaption></figure>
 
 ## What does a real hand off look like?
 
@@ -76,11 +76,11 @@ Priya saves three venue quotes in a folder called `offsite`. In Munder Difflin t
 
 > Hand this to Juno in my Munder Difflin office. Read the three venue quotes in the offsite folder. Make a shortlist table with price per person, room capacity, what is included and the cancellation terms. Quote the line from each file behind every number. Mark anything missing as unknown. Don't contact any venue.
 
-The task becomes a card on the board. That evening, on a phone, Priya asks Muse: "Search my Munder Difflin office for Juno's offsite venue shortlist." If Muse accepted the address, the office answers. If the computer is on, it answers from everything the agents know right now. If it is off, the cloud copy answers, and every answer says which one answered and when it was synced. If Muse didn't accept it, Priya reads the card on the board.
+The task becomes a card on the board. That evening, on a phone, Priya asks Muse: "Search my Munder Difflin office for Juno's offsite venue shortlist." If Muse accepted the address, it can search the office while Priya's computer is on. With the computer off, Muse can search only if Priya turned on the cloud copy. Every answer says which one answered and when it was synced. If Muse didn't accept it, Priya reads the card on the board.
 
 A hand off sent while the computer is off waits up to 7 days, then expires. On Max it can go to your [Cloud Office](/blog/munder-difflin-cloud-office/) instead, which the [pricing page](https://harnessmd.com/pricing), checked 22 Dec 2026, calls "a computer of your own that keeps your agents working while yours is off".
 
-<figure class="mg" data-scene="pickup"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/pickup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A desk computer labelled This computer holds a card reading Juno: venue shortlist. The screen dims. A cloud labelled Your cloud copy lights up, and a phone labelled Meta Muse, marked with a question mark, shows the same card with a stamp reading Synced."><figcaption>With the computer off, the cloud copy answers and says when it was synced.</figcaption></figure>
+<figure class="mg" data-scene="pickup"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/pickup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A desk computer labelled This computer holds a card reading Juno: venue shortlist. The screen dims. A cloud labelled Your cloud copy lights up, and a phone labelled Meta Muse, marked with a question mark, shows the same card with a stamp reading Synced."><figcaption>With the computer off, the cloud copy answers, if it is turned on, and says when it was synced.</figcaption></figure>
 
 ## How do you see which app sent what?
 

@@ -100,7 +100,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Can Grok Bot send a task straight to Meta Muse?", "acceptedAnswer": { "@type": "Answer", "text": "No. The two apps don't talk to each other directly. Each one connects to the same Munder Difflin office, Muse only if it accepts the address, and the office board and memory carry the work from one to the other." } },
-    { "@type": "Question", "name": "Does Muse need permission to start work in the office?", "acceptedAnswer": { "@type": "Answer", "text": "Only if you want Muse to start tasks too. Finding a result is a search, and Search only allows that. The setting covers the whole office, so Search and hand off work lets every connected AI tool hand off." } },
+    { "@type": "Question", "name": "Does Muse need permission to start work in the office?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, to start a task. To find a result, Search and read is enough. The setting covers the whole office, so Read and hand off work lets every connected AI tool hand off." } },
     { "@type": "Question", "name": "What if Muse won't take the office address?", "acceptedAnswer": { "@type": "Answer", "text": "Meta doesn't document a field for an MCP address. Use Grok Bot for both halves, or open the office on your computer and read the card on the board." } },
     { "@type": "Question", "name": "Do I need a paid Munder Difflin plan?", "acceptedAnswer": { "@type": "Answer", "text": "As of 22 Dec 2026, connecting an AI app needs a Pro licence, on trial or paid. The free monthly allowance doesn't cover it. Max adds a Cloud Office that keeps agents working while your computer is off." } },
     { "@type": "Question", "name": "Where can I see which app sent a task?", "acceptedAnswer": { "@type": "Answer", "text": "In Munder Difflin, open Integrations, then AI tools, then Requests. Each row shows which AI tool sent it to which agent. Rows stay on your computer for 7 days after a request ends." } }
@@ -295,10 +295,10 @@
         <section class="sec" aria-labelledby="which-office-setting-lets-grok-bot-start-work">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
           <h2 id="which-office-setting-lets-grok-bot-start-work" tabindex="-1">Which office setting lets Grok Bot start work? <a class="anchor" href="#which-office-setting-lets-grok-bot-start-work" aria-hidden="true">#</a></h2>
-<p><strong>Search and hand off work</strong> does, and it isn’t the starting setting.</p>
-<p>In Munder Difflin, open <strong>Integrations</strong>, then the <strong>AI tools</strong> tab, then <strong>What AI tools may do</strong>. A new office sits on <strong>Search only</strong>: “They can search what your office knows and see its status. They cannot start work.” That is enough for Muse to find a result. For Grok Bot to hand a task over, pick <strong>Search and hand off work</strong>. The setting belongs to the office, so it applies to every AI tool you connect, Muse included.</p>
+<p><strong>Read and hand off work</strong> does, and it isn’t the starting setting.</p>
+<p>In Munder Difflin, open <strong>Integrations</strong>, then the <strong>AI tools</strong> tab, then <strong>What AI tools may do</strong>. A new office sits on <strong>Search and read</strong>: “They can search what your office knows and see its status. They cannot start work.” That is enough for Muse to find a result. For Grok Bot to hand a task over, pick <strong>Read and hand off work</strong>. The setting belongs to the office, so it applies to every AI tool you connect, Muse included.</p>
 <p><strong>Ask me before each hand off</strong> starts off, so a hand off goes straight to the agent named. Turn it on to approve each one in the Inbox first. Grok Bot has its own check too: xAI says <a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md">Auto-review</a>, which covers connector calls, “is on by default, and members can turn it off”.</p>
-<figure class="mg" data-scene="toggle"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/toggle.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three stacked options read Nothing, Search only with a Default tag, and Search and hand off work. A pointer moves from Search only down to Search and hand off work. A switch labelled Ask me before each hand off slides on, and an envelope drops into a tray labelled Inbox."><figcaption>One setting covers every AI tool you connect. The Inbox check is optional.</figcaption></figure>
+<figure class="mg" data-scene="toggle"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/toggle.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three stacked options read Nothing, Search and read with a Default tag, and Read and hand off work. A pointer moves from Search and read down to Read and hand off work. A switch labelled Ask me before each hand off slides on, and an envelope drops into a tray labelled Inbox."><figcaption>One setting covers every AI tool you connect. The Inbox check is optional.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="what-does-a-real-hand-off-look-like">
@@ -309,9 +309,9 @@
 <blockquote>
 <p>Hand this to Juno in my Munder Difflin office. Read the three venue quotes in the offsite folder. Make a shortlist table with price per person, room capacity, what is included and the cancellation terms. Quote the line from each file behind every number. Mark anything missing as unknown. Don’t contact any venue.</p>
 </blockquote>
-<p>The task becomes a card on the board. That evening, on a phone, Priya asks Muse: “Search my Munder Difflin office for Juno’s offsite venue shortlist.” If Muse accepted the address, the office answers. If the computer is on, it answers from everything the agents know right now. If it is off, the cloud copy answers, and every answer says which one answered and when it was synced. If Muse didn’t accept it, Priya reads the card on the board.</p>
+<p>The task becomes a card on the board. That evening, on a phone, Priya asks Muse: “Search my Munder Difflin office for Juno’s offsite venue shortlist.” If Muse accepted the address, it can search the office while Priya’s computer is on. With the computer off, Muse can search only if Priya turned on the cloud copy. Every answer says which one answered and when it was synced. If Muse didn’t accept it, Priya reads the card on the board.</p>
 <p>A hand off sent while the computer is off waits up to 7 days, then expires. On Max it can go to your <a href="/blog/munder-difflin-cloud-office/">Cloud Office</a> instead, which the <a href="https://harnessmd.com/pricing">pricing page</a>, checked 22 Dec 2026, calls “a computer of your own that keeps your agents working while yours is off”.</p>
-<figure class="mg" data-scene="pickup"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/pickup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A desk computer labelled This computer holds a card reading Juno: venue shortlist. The screen dims. A cloud labelled Your cloud copy lights up, and a phone labelled Meta Muse, marked with a question mark, shows the same card with a stamp reading Synced."><figcaption>With the computer off, the cloud copy answers and says when it was synced.</figcaption></figure>
+<figure class="mg" data-scene="pickup"><img src="/blog/assets/media/connect-grok-bot-with-meta-muse/pickup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A desk computer labelled This computer holds a card reading Juno: venue shortlist. The screen dims. A cloud labelled Your cloud copy lights up, and a phone labelled Meta Muse, marked with a question mark, shows the same card with a stamp reading Synced."><figcaption>With the computer off, the cloud copy answers, if it is turned on, and says when it was synced.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-see-which-app-sent-what">
@@ -328,7 +328,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>Can Grok Bot send a task straight to Meta Muse?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. The two apps don&#39;t talk to each other directly. Each one connects to the same Munder Difflin office, Muse only if it accepts the address, and the office board and memory carry the work from one to the other.</p></details>
-          <details><summary>Does Muse need permission to start work in the office?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Only if you want Muse to start tasks too. Finding a result is a search, and Search only allows that. The setting covers the whole office, so Search and hand off work lets every connected AI tool hand off.</p></details>
+          <details><summary>Does Muse need permission to start work in the office?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, to start a task. To find a result, Search and read is enough. The setting covers the whole office, so Read and hand off work lets every connected AI tool hand off.</p></details>
           <details><summary>What if Muse won&#39;t take the office address?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Meta doesn&#39;t document a field for an MCP address. Use Grok Bot for both halves, or open the office on your computer and read the card on the board.</p></details>
           <details><summary>Do I need a paid Munder Difflin plan?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>As of 22 Dec 2026, connecting an AI app needs a Pro licence, on trial or paid. The free monthly allowance doesn&#39;t cover it. Max adds a Cloud Office that keeps agents working while your computer is off.</p></details>
           <details><summary>Where can I see which app sent a task?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>In Munder Difflin, open Integrations, then AI tools, then Requests. Each row shows which AI tool sent it to which agent. Rows stay on your computer for 7 days after a request ends.</p></details>
@@ -354,27 +354,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-articles-for-founders/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-articles-for-founders/">AI Agents for Founders: 7 Articles on Running a Company</a></h3>
-    <p>Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
+    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-team-for-your-department/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-team-for-your-department/">How Do You Design an AI Agent Team for Your Department?</a></h3>
-    <p>Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
+    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agents-for-solopreneurs/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agents-for-solopreneurs/">AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?</a></h3>
-    <p>Five AI agent roles for a one person business: first job, what each needs to read, what done looks like and who says yes. With a role card to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
+    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
   </div>
 </div>
 

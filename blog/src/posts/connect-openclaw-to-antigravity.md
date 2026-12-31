@@ -27,7 +27,7 @@ Sign in on the computer that holds the files. For an event list, start with a co
 
 1. Install [Google Antigravity](/blog/what-is-google-antigravity/) and sign in to its [command line interface](https://antigravity.google/docs/install/?tab=cli) with your own Google account. Check that you can select a model on your plan.
 2. In [Munder Difflin](/blog/your-first-hour-with-munder-difflin/), open **Agents** and press **Add an agent**. Call the agent **Rowan**. Set the role to event coordinator and the goal to finding registration mistakes. Select the export folder, set **Provider** to **Antigravity**, choose a model and press **Add agent**.
-3. Go to **Integrations**, then **AI tools**. In **What AI tools may do**, switch from the default **Search only** to **Search and hand off work**. For a guest list, turn on **Ask me before each hand off**. It starts off. With it on, you review each job in your Inbox.
+3. Go to **Integrations**, then **AI tools**. In **What AI tools may do**, switch from the default **Search and read** to **Read and hand off work**. For a guest list, turn on **Ask me before each hand off**. It starts off. With it on, you review each job in your Inbox.
 
 <figure class="mg" data-scene="setup"><img src="/blog/assets/media/connect-openclaw-to-antigravity/setup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="A Google account supplies Antigravity to an agent in the office."><figcaption>Sign in to Google where the agent works. OpenClaw signs in to the office separately.</figcaption></figure>
 

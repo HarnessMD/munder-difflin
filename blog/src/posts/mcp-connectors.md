@@ -100,7 +100,7 @@ Your office can use another server or act as a server itself. Here’s how to pi
 
 **Your chat needs the office.** Add `https://mcp.harnessmd.com/mcp` to [Claude](/blog/connect-munder-difflin-to-claude/), [ChatGPT](/blog/connect-munder-difflin-to-chatgpt/), [Grok](/blog/connect-munder-difflin-to-grok/) or [Gemini](/blog/connect-munder-difflin-to-gemini/). Sign in with your office account. On 19 Dec 2026 we checked the [public server record](https://mcp.harnessmd.com/.well-known/oauth-protected-resource/mcp). It names `clerk.harnessmd.com` as the sign in server.
 
-A new office starts on **Search only**. The relay can read a search and its results in passing. To send work, open **Integrations → AI tools → What AI tools may do**. Choose **Search and hand off work**. Turn on **Ask me before each hand off** for Inbox approval. It starts off.
+A new office starts on **Search and read**. The relay can read a search and its results in passing. To send work, open **Integrations → AI tools → What AI tools may do**. Choose **Read and hand off work**. Turn on **Ask me before each hand off** for Inbox approval. It starts off.
 
 The task goes to the agent you name. It won’t join a session you already have open. Keep your computer on for hand offs. If it’s off, they wait up to seven days. If you use Cloud Office, your agents can work while your computer is off.
 

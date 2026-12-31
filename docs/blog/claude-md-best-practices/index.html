@@ -99,7 +99,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "How long should a `CLAUDE.md` file be?", "acceptedAnswer": { "@type": "Answer", "text": "Under 200 lines per file. Anthropic's memory docs say longer files use more context and reduce adherence, and that imports help you organise a long file but do not cut its context cost. Checked 26 Oct 2026." } },
-    { "@type": "Question", "name": "Does Claude Code read `AGENTS.md`?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, from Claude Code v2.1.277. By default it reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it. The Project instructions setting in /config can make it read both." } },
+    { "@type": "Question", "name": "Does Claude Code read `AGENTS.md`?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, from Claude Code v2.1.277, and some sessions need v2.1.281. By default it reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in your working directory or above it. Your personal `~/.claude/CLAUDE.md` does not count. The Project instructions setting in /config can make it read both." } },
     { "@type": "Question", "name": "Should `CLAUDE.md` be committed to git?", "acceptedAnswer": { "@type": "Answer", "text": "The project `CLAUDE.md`, yes: Anthropic's best practices page says to check it into git so your team can contribute. Keep personal notes in `CLAUDE.local.md` and add that file to `.gitignore`." } },
     { "@type": "Question", "name": "Why does Claude ignore my `CLAUDE.md`?", "acceptedAnswer": { "@type": "Answer", "text": "Usually the file is too long or two lines disagree. Anthropic's docs say a rule gets lost in a long file and that Claude may pick one of two conflicting instructions arbitrarily. For a rule with no exceptions, use a hook." } }
     
@@ -188,7 +188,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-26">26 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>4 min read</span>
+      <span>5 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-guides" href="/blog/topics/guides/">Guides</a>
@@ -247,7 +247,7 @@
         <section class="sec" aria-labelledby="what-is-a-claudemd-file">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-a-claudemd-file" tabindex="-1">What is a <code>CLAUDE.md</code> file? <a class="anchor" href="#what-is-a-claudemd-file" aria-hidden="true">#</a></h2>
-<p>A plain markdown file of instructions that Claude Code loads at the start of every session. The memory docs say each session “begins with a fresh context window”, and <code>CLAUDE.md</code> is how your build commands, conventions and rules carry over. Claude writes a second kind of memory itself, auto memory, from your corrections.</p>
+<p>A plain markdown file of instructions that Claude Code loads at the start of every session. The memory docs say each session “begins with a fresh context window”, and <code>CLAUDE.md</code> is how your build commands, conventions and rules carry over. Claude writes a second kind of memory itself, auto memory, from your corrections. If files stop being enough, see <a href="/blog/what-is-hindsight/">what Hindsight saves and where the text goes</a>.</p>
 <p>One line matters more than the rest: Claude treats <code>CLAUDE.md</code> “as context, not enforced configuration”. It is advice Claude reads, not a lock.</p>
 
         </section>
@@ -348,9 +348,9 @@
         <section class="sec" aria-labelledby="does-claude-code-read-agentsmd">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
           <h2 id="does-claude-code-read-agentsmd" tabindex="-1">Does Claude Code read <code>AGENTS.md</code>? <a class="anchor" href="#does-claude-code-read-agentsmd" aria-hidden="true">#</a></h2>
-<p>Yes, from v2.1.277, but not next to a <code>CLAUDE.md</code> by default. The memory docs say Claude reads <code>AGENTS.md</code> when you have no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> in your working folder or above it. Add any one of those and <code>AGENTS.md</code> stops loading.</p>
+<p>Yes, from v2.1.277 (v2.1.281 for some sessions), but not next to a <code>CLAUDE.md</code> by default. The memory docs say Claude reads <code>AGENTS.md</code> when you have no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> in your working folder or above it. Your personal <code>~/.claude/CLAUDE.md</code> and managed instructions can load alongside <code>AGENTS.md</code>.</p>
 <p>To keep one file for every agent, import <code>AGENTS.md</code> from <code>CLAUDE.md</code>, or set <strong>Project instructions</strong> in <code>/config</code> to <code>claude-md-and-agents-md</code> so Claude reads both. Codex, OpenCode and Pi all read <code>AGENTS.md</code>, so one shared file keeps a mixed team in step. Our <a href="/blog/agents-md-best-practices/"><code>AGENTS.md</code> best practices</a> guide covers what to write in that shared file.</p>
-<figure class="mg" data-scene="junction"><img src="/blog/assets/media/claude-md-best-practices/junction.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small blue cart rolls along a white rail toward a junction with two tracks, one to a card labelled Claude file and one to a card labelled Agents file. A yellow switch flips the cart toward the Agents file when the Claude file card fades out, then a third track appears labelled Both."><figcaption>By default Claude Code reads the shared agents file only when it finds no Claude file of its own, per Anthropic's memory docs on 26 Oct 2026.</figcaption></figure>
+<figure class="mg" data-scene="junction"><img src="/blog/assets/media/claude-md-best-practices/junction.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small blue cart rolls along a white rail toward a junction with two tracks, one to a card labelled Claude file and one to a card labelled Agents file. A yellow switch flips the cart toward the Agents file when the Claude file card fades out, then a third track appears labelled Both."><figcaption>By default, Claude Code reads the shared agents file when there is no project or local Claude file in the working folder or above it. Personal and managed files can load alongside it.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-do-you-keep-claudemd-up-to-date">
@@ -414,7 +414,7 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
           <details open><summary>How long should a `CLAUDE.md` file be?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Under 200 lines per file. Anthropic&#39;s memory docs say longer files use more context and reduce adherence, and that imports help you organise a long file but do not cut its context cost. Checked 26 Oct 2026.</p></details>
-          <details><summary>Does Claude Code read `AGENTS.md`?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, from Claude Code v2.1.277. By default it reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it. The Project instructions setting in /config can make it read both.</p></details>
+          <details><summary>Does Claude Code read `AGENTS.md`?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, from Claude Code v2.1.277, and some sessions need v2.1.281. By default it reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in your working directory or above it. Your personal `~/.claude/CLAUDE.md` does not count. The Project instructions setting in /config can make it read both.</p></details>
           <details><summary>Should `CLAUDE.md` be committed to git?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The project `CLAUDE.md`, yes: Anthropic&#39;s best practices page says to check it into git so your team can contribute. Keep personal notes in `CLAUDE.local.md` and add that file to `.gitignore`.</p></details>
           <details><summary>Why does Claude ignore my `CLAUDE.md`?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Usually the file is too long or two lines disagree. Anthropic&#39;s docs say a rule gets lost in a long file and that Claude may pick one of two conflicting instructions arbitrarily. For a rule with no exceptions, use a hook.</p></details>
         </section>
@@ -427,27 +427,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-articles-for-founders/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-articles-for-founders/">AI Agents for Founders: 7 Articles on Running a Company</a></h3>
-    <p>Seven free articles on AI agents for founders: who wrote each one, what most authors sell, reading time, where they disagree, and a prompt to hand over a job.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
+    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agent-team-for-your-department/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agent-team-for-your-department/">How Do You Design an AI Agent Team for Your Department?</a></h3>
-    <p>Design an AI agent team for your department: an orchestrator, specialists and a checker, three role cards to copy, one worked example, and how to start.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
+    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-agents-for-solopreneurs/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-agents-for-solopreneurs/">AI Agents for Solopreneurs: Can Your First Five Hires Be Agents?</a></h3>
-    <p>Five AI agent roles for a one person business: first job, what each needs to read, what done looks like and who says yes. With a role card to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
+    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
   </div>
 </div>
 

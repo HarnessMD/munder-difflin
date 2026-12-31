@@ -190,7 +190,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>4 min read</span>
+      <span>5 min read</span>
     </div>
     <div class="head-chips">
       <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
@@ -243,14 +243,14 @@
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
           <h2 id="what-is-the-gemini-agent" tabindex="-1">What is the Gemini agent? <a class="anchor" href="#what-is-the-gemini-agent" aria-hidden="true">#</a></h2>
 <p><strong>The Gemini agent is one continuous Gemini chat that can also do work for you</strong>. Google’s <a href="https://gemini.google/release-notes/">release notes</a> for 14 Dec 2026 introduce it as “personal, proactive, and powerful, now in one continuous conversation”. Quick questions, ongoing plans and background tasks share the same thread, and the <a href="https://support.google.com/gemini?p=ongoing_chat">help page</a> says that thread syncs across your signed in devices.</p>
-<p>It does three things a plain chat does not:</p>
+<p>The agent brings three features into one chat.</p>
 <ul>
 <li><strong>Background tasks.</strong> Ask it to compare products or draft an email and keep chatting while it works.</li>
 <li><strong>Proactive updates.</strong> A morning check in, plus alerts when a flight is delayed or a delivery is back ordered.</li>
 <li><strong>Schedules.</strong> “Every Monday at 8 AM” style requests, with results posted back into the chat.</li>
 </ul>
 <p>The agent chat has no model picker. It runs on Gemini 4 Hydrogen and takes extra time for multi step work, per the help page, read 24 Dec 2026.</p>
-<figure class="mg" data-scene="thread"><img src="/blog/assets/media/what-is-gemini-agent/thread.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white paper strip unrolls from a soft white roll labelled one continuous conversation. Cards drop onto it in turn: a sky card reading morning brief, Gmail and Calendar; a lilac card reading Quick questions, the same thread; a mint card reading Background tasks, compare products, with a blue progress bar that fills; and a yellow card reading Schedules, Every Monday at 8 AM, which clips on last and swings. Tap the strip to switch the background task to draft an email."><figcaption>Questions, tasks, schedules and the morning brief share one chat. Illustration, not Google's app.</figcaption></figure>
+<figure class="mg" data-scene="thread"><img src="/blog/assets/media/what-is-gemini-agent/thread.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a soft white paper strip unrolls from a soft white roll labelled one continuous conversation. Cards drop onto it in turn: a sky card reading morning brief, Gmail and Calendar; a lilac card reading Quick questions, the same thread; a mint card reading Background tasks, compare products, with a blue progress bar that fills; and a yellow card reading Schedules, Every Monday at 8 AM, which clips on last and swings. Tap the strip to switch the background task to draft an email."><figcaption>Questions, tasks and schedules share one chat. The morning brief can appear there or arrive by text if you use Text with Gemini in the US. Illustration, not Google's app.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="who-can-get-the-gemini-agent-and-what-does-it-cost">
@@ -319,15 +319,15 @@
         <section class="sec" aria-labelledby="what-can-the-gemini-agent-do-on-its-own">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
           <h2 id="what-can-the-gemini-agent-do-on-its-own" tabindex="-1">What can the Gemini agent do on its own? <a class="anchor" href="#what-can-the-gemini-agent-do-on-its-own" aria-hidden="true">#</a></h2>
-<p><strong>It can work across Gmail, Calendar, Drive and the web, and it asks before it acts</strong>. The overview page lists pulling details from emails onto your calendar, drafting Gmail replies and comparing prices. The overview page says it can call local businesses in the US, Canada and Australia, and check out with Google Pay in the US; the release notes mention both for the US only.</p>
+<p><strong>It can work across Gmail, Calendar, Drive and the web, and it is designed to ask before sensitive actions</strong>. The overview page lists pulling details from emails onto your calendar, drafting Gmail replies and comparing prices. The overview page says it can call local businesses in the US, Canada and Australia, and check out with Google Pay in the US; the release notes mention both for the US only.</p>
 <p>Its limits, from the help page:</p>
 <ul>
-<li><strong>Permission first.</strong> Before it sends an email, updates an event or acts on a website, it asks: <strong>Don’t allow</strong>, <strong>Allow once</strong> or <strong>Always allow</strong>. “Always allow” also applies to normal task threads.</li>
+<li><strong>Permission first?</strong> When Gemini acts on a website or in a connected app, <a href="https://support.google.com/gemini/answer/18766567?hl=en">some steps are allowed by default</a>. When it asks, you may see <strong>Don’t allow</strong>, <strong>Allow once</strong> or <strong>Always allow</strong>. “Always allow” saves your choice for that action in this chat and future tasks. Gemini is still designed to ask before it sends an email or updates an event.</li>
 <li><strong>You can take over.</strong> A small browser preview sits at the top of the chat, and <strong>Activity</strong> shows live steps with a <strong>Stop</strong> button.</li>
 <li><strong>Five commitments at a time.</strong> It tracks up to 5 confirmed items, such as a flight or a delivery, and stops when they finish.</li>
 </ul>
 <p>Gemini Spark fans will recognise the parts: Google’s <a href="https://gemini.google/us/about/?hl=en">Gemini about page</a> now says “Gemini Spark is now Tasks in Gemini”. Tasks in Gemini went <a href="https://gemini.google/us/release-notes/?hl=en">free on 17 Nov 2026</a> in six countries, and by 14 December in <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">190+</a>. The help page lists tasks in Gemini as a setting you must turn on before the agent works. Our post on <a href="/blog/what-is-gemini-spark/">Gemini Spark, now Tasks in Gemini</a> covers its plans, US prices and limits, as checked on 28 Dec 2026.</p>
-<figure class="mg" data-scene="approve"><img src="/blog/assets/media/what-is-gemini-agent/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, under the heading Permission first, a stack of three task cards, sky, lilac and blue, waits in a slot: sends an email, updates an event, acts on a website. Below the slot sit three buttons: Don't allow, Allow once, Always allow. For each card Allow once lights up yellow and the card moves to a mint tray, until all three are stacked there. Tap a button to choose for the last card."><figcaption>Every send, calendar edit or website action waits for your choice. Illustration, not Google's app.</figcaption></figure>
+<figure class="mg" data-scene="approve"><img src="/blog/assets/media/what-is-gemini-agent/approve.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, under the heading Permission first, a stack of three task cards, sky, lilac and blue, waits in a slot: sends an email, updates an event, acts on a website. Below the slot sit three buttons: Don't allow, Allow once, Always allow. For each card Allow once lights up yellow and the card moves to a mint tray, until all three are stacked there. Tap a button to choose for the last card."><figcaption>Your choice counts: Always allow can cover later steps too. Illustration, not Google's app.</figcaption></figure>
 
         </section>
         <section class="sec" aria-labelledby="how-does-the-gemini-agent-compare-with-agents-you-run-yourself">
@@ -361,27 +361,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-singularity/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-ai-distillation/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-singularity/">Is the AI Singularity Already Here? The Evidence, Chart by Chart</a></h3>
-    <p>What the AI singularity means, how AI helps build AI, and what the numbers on proteins, math, software holes and prices prove. Charts you can play with.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-ai-distillation/">What Is AI Distillation? The Claude and Grok Report, Explained</a></h3>
+    <p>AI distillation trains one model on another&#39;s answers. How it works, what was reported about Grok and Claude, and whose answers your company may train on.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/ai-teammates/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-an-agentic-os/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/ai-teammates/">Are AI Teammates Better Than Tools? What the P&amp;G Study Found</a></h3>
-    <p>AI teammates in plain numbers: what the Procter &amp; Gamble field experiment found, what it doesn&#39;t show, and a two week trial sheet for your own team.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-an-agentic-os/">What Is an Agentic OS? Five Questions Before You Pay for One</a></h3>
+    <p>An agentic OS is a layer that runs several AI agents, not a new Windows. Five questions to test one, real examples, and how to build a small one yourself.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cancel-claude-subscription/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-hindsight/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-30">30 Dec 2026</time></p>
-    <h3><a href="/blog/cancel-claude-subscription/">How to Cancel a Claude Subscription, and Who Gets a Refund</a></h3>
-    <p>Cancel Claude Pro, Max or Ultra on the web, iPhone or Android. Who can get a refund, what happens to your chats and credits, and what to save first.</p>
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-hindsight/">What Is Hindsight? AI Memory for Agents, Privacy, and Hindsight vs Mem0</a></h3>
+    <p>Hindsight gives Claude Code and Codex a memory between sessions. What it saves, where the text goes, what it costs, vs Mem0, and when a file is enough.</p>
   </div>
 </div>
 

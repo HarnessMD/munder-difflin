@@ -1,8 +1,9 @@
 ---
-title: "Claude Code Privacy: Your Email Address, Saved Rules and Secrets"
-seoTitle: "Claude Code Privacy: Your Email Address and Saved Secrets"
-description: "Two Claude Code privacy stories hit Hacker News in Nov 2026. What 2.1.317 changed, where Don't Ask Again saves rules, and how to deny .env reads."
+title: "Claude Code Privacy: Saved Rules, .env Files and Leaked Logins"
+seoTitle: "Claude Code Privacy: Saved Rules, .env and Leaked Logins"
+description: "Claude Code privacy in four checks: update, clean out saved rules, deny .env reads and know your permission mode. Plus what to do if a login leaked."
 date: 2026-11-09
+updated: 2026-12-31
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -11,78 +12,47 @@ secondaryKeywords: ["claude code secrets", "claude code don't ask again", "claud
 tags: ["Guides", "Claude Code", "Security", "Privacy", "Guardrails"]
 faq:
   - q: "Does Claude Code send my email address to websites?"
-    a: "A user reported in issue 107757, on 5 Nov 2026, that Claude Code sent their email address in the User-Agent header during web searches. Claude Code 2.1.317, released 3 Nov 2026, added a check that asks before a web or shell tool call sends your account email address to the network. Update to 2.1.317 or later; the report itself lists 2.1.318."
+    a: "A user reported in issue 107757, on 5 Nov 2026, that it did so in the User-Agent header during web searches. Claude Code 2.1.317 added a check, and since 2.1.321 that check refuses such a call without asking. Anthropic's own readme calls it a courtesy, not a boundary, so some calls can still pass. Checked 28 Dec 2026."
   - q: "Where does Claude Code save Don't Ask Again approvals?"
-    a: "In .claude/settings.local.json at the root of the git repository, as an allow rule. Approvals for Bash commands and WebFetch domains are saved for future sessions. A file edit approval is not saved and lasts until the session ends."
+    a: "Usually in .claude/settings.local.json at the root of the git repository, as an allow rule. That covers Bash commands and web fetch domains. A file edit approval lasts until the session ends. Since 2.1.323, a rule that looks like it holds a secret isn't saved either."
   - q: "How do I remove a saved Claude Code permission rule?"
-    a: "Run /permissions. The dialog lists every permission rule and the settings file it came from, and you can remove a rule there, even while Claude is working."
+    a: "Run /permissions. It lists every permission rule and the settings file each one comes from, and you can remove a rule there, even while Claude is working."
   - q: "How do I stop Claude Code reading my .env file?"
-    a: "Add Read deny rules such as Read(./.env) and Read(./.env.*) under permissions.deny in a settings file. They cover Claude's file tools and commands like cat, but not a script that opens files itself, so turn on the sandbox for a block that every process obeys."
-  - q: "Is .claude/settings.local.json committed to git?"
-    a: "Not by default. The first time Claude Code writes the file, it adds **/.claude/settings.local.json to your global git excludes. If you created the file by hand, add it to .gitignore yourself."
+    a: "Under permissions.deny in ~/.claude/settings.json, add Read(./.env) and Read(./.env.*) for the folder you start in, and Read(~/**/.env) and Read(~/**/.env.*) for every project in your home folder. They cover Claude's file tools and commands it recognizes, such as cat, but can miss a script that opens the file itself. The Bash sandbox narrows that gap, though Anthropic says it isn't a security boundary."
+  - q: "What should I do if my Claude login leaked?"
+    a: "Revoke it first. On claude.ai, open Settings, then Account, and choose Log out of all devices, which also ends Claude Code sign ins and setup-token tokens. API keys are separate: delete them on the API keys page in the Claude Console. Checked 28 Dec 2026."
 ---
 
-Two Claude Code stories ran on Hacker News: one says Claude Code sent a user's email address to websites, the other says "Don't Ask Again" exposes passwords in public GitHub files. The one thing to do: update to Claude Code 2.1.317 or later, then open `/permissions` and remove any saved rule with a secret in it. Checked 9 Nov 2026.
+For Claude Code privacy, do four things today: update Claude Code, clean out the rules saved under `/permissions`, deny reads of your `.env` files, and check which permission mode your sessions start in. If a login or key has already leaked, revoke it first. Checked 28 Dec 2026.
 
-Below is what each says and what Anthropic's own release notes and docs say to change. If constant prompts are your real problem, start with [why Claude Code keeps asking for permission](/blog/why-does-claude-code-keep-asking-for-permission/).
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-code-privacy-and-secrets&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
-We make [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.
+This guide is for developers who run Claude Code next to passwords, keys or tokens. Too many prompts? Read [why Claude Code keeps asking for permission](/blog/why-does-claude-code-keep-asking-for-permission/).
 
-## What happened with Claude Code and email addresses?
+## The four checks, in order
 
-A user reported that Claude Code put their email address in a request header sent to websites during web searches. The Hacker News post [Claude Code sends your email address to websites](https://news.ycombinator.com/item?id=50385272), from 5 Nov 2026, had 1,603 points and 533 comments on 9 Nov. It links [issue 107757](https://github.com/anthropics/claude-code/issues/107757) on Anthropic's Claude Code repository.
-
-The reporter's claim, in their words: Claude Code "divulged my email to arbitrary 3rd parties in the `User-Agent` request header while conducting web searches without my permission." The report lists version 2.1.318 on macOS. On 9 Nov the issue was still open, with more than 100 comments.
-
-## Which Claude Code version has the email check?
-
-Version 2.1.317 or later. Anthropic's [v2.1.317 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.317), published 3 Nov 2026, list this line word for word: "Added a check that asks before a web or shell tool call sends your account email address to the network". The newest release on 9 Nov was [v2.1.319](https://github.com/anthropics/claude-code/releases/tag/v2.1.319), from 6 Nov.
-
-<figure class="mg" data-scene="postcard"><img src="/blog/assets/media/claude-code-privacy-and-secrets/postcard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A postcard slides across a desk toward a slot and stops when a card pops up reading Send your email address? with two buttons, Allow and Deny. Tap Deny and the postcard slides back to the desk."><figcaption>Claude Code 2.1.317 added a check that asks before a web or shell tool call sends your account email address. Release notes, 3 Nov 2026.</figcaption></figure>
-
-One reply on the issue, posted on 5 Nov, speaks as "we": "We introduced a built-in mod called `cc-plugin-privacy` to deterministically block this behavior in v2.1.317 and later". It adds that the mod "is enabled by default, you can turn it off via `/plugins`". GitHub marks the author as a contributor to the repository, and the page doesn't say they work at Anthropic. Note that the report lists 2.1.318, a later release than 2.1.317.
-
-Our view: update and leave that mod on.
-
-## What is the "Don't Ask Again" story?
-
-It is a Hacker News post titled [Claude Code's "Don't Ask Again" exposes passwords in 1,122 public GitHub files](https://news.ycombinator.com/item?id=50407882), posted 7 Nov 2026 and on 596 points on 9 Nov. It links a write up by Apiiro, on apiiro.com. We cover only its title here.
-
-By the fortieth prompt of the day, "don't ask again" is the most tempting button on the screen, so it helps to know what it writes down.
+1. **Update.** `claude --version` shows yours. The newest release on 28 Dec 2026 is 2.1.358 ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
+2. **Clean out saved rules.** In each repository, open `/permissions`, remove any allow rule with a password, token or key in it, and change that secret.
+3. **Deny `.env` reads** with the rules below.
+4. **Check your mode.** New terminal sessions now start in auto mode by default.
 
 ## Where does "Don't ask again" save your approvals?
 
-In `.claude/settings.local.json` at the root of the git repository. The [permissions docs](https://code.claude.com/docs/en/permissions) say: "When you choose "Yes, and don't ask again" and the approval saves permanently, such as for a Bash command or a WebFetch domain, Claude Code saves the rule to `.claude/settings.local.json` at the root of the git repository". The rule then applies to future sessions anywhere in that repository, worktrees included. A file edit approval is not saved; it lasts until the session ends.
+Usually in `.claude/settings.local.json` at the root of the git repository. Approvals such as a Bash command or a web fetch domain stay there for future sessions in that repository. A file edit approval lasts until the session ends ([permissions docs](https://code.claude.com/docs/en/permissions)).
 
-Approving a compound command saves "a separate rule for each subcommand that requires approval", up to 5 rules. Our view: a saved Bash rule is built from the command text, so a command with a password typed into it can leave that password in the file.
+Since 2.1.323, from 12 Nov 2026, a rule that "looks like it holds a secret" lasts for the session only and isn't saved. The same goes for any rule if git tracks the file. That's about new approvals, so read the older rules yourself.
 
-<figure class="mg" data-scene="typewriter"><img src="/blog/assets/media/claude-code-privacy-and-secrets/typewriter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A typewriter types the line Bash(npm test *) onto a sheet headed settings.local.json, and the sheet rolls up to show the typed line. Tap the sheet and it rolls back down and the line types again."><figcaption>Yes, and don't ask again saves a Bash rule to .claude/settings.local.json at the repository root. Claude Code docs, checked 9 Nov 2026.</figcaption></figure>
+<figure class="mg" data-scene="typewriter"><img src="/blog/assets/media/claude-code-privacy-and-secrets/typewriter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A typewriter types the line Bash(npm test *) onto a sheet headed settings.local.json, and the sheet rolls up to show the typed line. Tap the sheet and it rolls back down and the line types again."><figcaption>Yes, and don't ask again saves a Bash rule to .claude/settings.local.json. Claude Code docs, checked 28 Dec 2026.</figcaption></figure>
 
-The file is meant to stay out of git. The [settings docs](https://code.claude.com/docs/en/settings) say that the first time Claude Code writes it, "it adds `**/.claude/settings.local.json` to your global git excludes file". But: "If you created the file by hand and Claude Code hasn't written to it yet, add it to `.gitignore` yourself." And the [permissions docs](https://code.claude.com/docs/en/permissions) say that when the file is tracked in git, Claude Code "treats it as repository-supplied instead and holds its rules until you trust the folder."
-
-## How do you review and remove saved rules?
-
-Run `/permissions`. The docs say: "The dialog lists all permission rules and the `settings.json` file each rule comes from." You can add or remove a rule there, even while Claude is working. Rules are checked deny first, then ask, then allow, so a matching deny always wins.
-
-A short routine we think is worth five minutes:
-
-* Open `/permissions` and read every allow rule.
-* Remove any rule with a password, token or key inside it.
-* Change that secret, since it sat in a file on your disk.
-* Make sure `.claude/settings.local.json` is not tracked in your repository.
+When Claude Code first writes the file in a git repository, it adds it to your global git excludes if needed ([settings docs](https://code.claude.com/docs/en/settings)). If you made it by hand, add it to `.gitignore`. Run `git ls-files .claude/settings.local.json` at the root: a printed path means git tracks it.
 
 ## How do you keep .env files out of reach?
 
-Add `Read` deny rules. This is the docs' own example for `~/.claude/settings.json`, which lets your lint and test commands run without asking "and stop it reading `.env` files" ([Settings](https://code.claude.com/docs/en/settings)):
+Add `Read` deny rules. This is the deny part of the example in Anthropic's settings docs. Add it to `~/.claude/settings.json`, and keep what is already there:
 
 ```json
 {
-  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "allow": [
-      "Bash(npm run lint)",
-      "Bash(npm run test *)"
-    ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)"
@@ -91,25 +61,49 @@ Add `Read` deny rules. This is the docs' own example for `~/.claude/settings.jso
 }
 ```
 
-A `Read` deny rule also blocks the Edit and Write tools on that path, and it covers file commands Claude Code recognizes in Bash, "such as `cat`, `head`, `tail`, `sed`, and `tee`" ([Read and Edit rules](https://code.claude.com/docs/en/permissions#read-and-edit)). It has limits, in the docs' words: the rules "don't apply to a command that reads files without naming them, such as `grep -r pattern .` run from the directory that holds the file", or to "a Python or Node script that opens files itself". For a block every process obeys, the docs point you to the sandbox. And a `.claudeignore` file "has no effect, so move its entries into `Read` deny rules."
+These two cover the folder you start in. By default, auto mode also reads files outside it without asking. To cover subfolders and every other project in your home folder, add `Read(~/**/.env)` and `Read(~/**/.env.*)`. The rules cover Claude's file tools, edits included, and file commands it recognizes in Bash, such as `cat`. They can miss `grep -r pattern .`, which never names the file, or a Python or Node script that opens it. A `.claudeignore` file "has no effect", so move its entries into `Read` deny rules.
 
-<figure class="mg" data-scene="strainer"><img src="/blog/assets/media/claude-code-privacy-and-secrets/strainer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Small file cards pour into a kitchen strainer; cards named notes and README pass through, while the card named .env stays in the mesh under the words Read(./.env) denied. Tap the strainer and it shakes, and the .env card still stays."><figcaption>A Read deny rule such as Read(./.env) blocks Claude's file tools and recognized commands like cat. Claude Code docs, checked 9 Nov 2026.</figcaption></figure>
+<figure class="mg" data-scene="strainer"><img src="/blog/assets/media/claude-code-privacy-and-secrets/strainer.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Small file cards pour into a kitchen strainer; cards named notes and README pass through, while the card named .env stays in the mesh under the words Read(./.env) denied. Tap the strainer and it shakes, and the .env card still stays."><figcaption>A Read deny rule such as Read(./.env) blocks Claude's file tools and recognized commands like cat. Claude Code docs, checked 28 Dec 2026.</figcaption></figure>
 
-## Which permission mode should you use?
+For those gaps, turn on the Bash sandbox, off by default, with `/sandbox` in each project (macOS, Linux and WSL2). It can apply your `Read` deny rules to Claude's shell commands and the programs they start. Pick strict sandbox mode too, or Claude can ask to rerun a command outside it, and auto mode can approve that. The [sandbox docs](https://code.claude.com/docs/en/sandboxing) say it "isn't a security boundary". Local MCP servers run outside it, and `Read` rules don't cover files they open. For a harder limit, use a container or VM.
 
-For a repository with secrets nearby, Manual mode, which the docs call `default`: it "Prompts for permission on first use of each tool". The [modes table](https://code.claude.com/docs/en/permissions#permission-modes) lists six modes:
+## Which permission mode do new sessions start in?
 
-* `default`: prompts on first use of each tool.
-* `acceptEdits`: accepts file edits and common file commands in the working directory.
-* `plan`: explores first, and its edit tools usually wait, but shell commands can change files.
-* `auto`: a background classifier checks actions such as shell commands and network requests.
-* `dontAsk`: denies every call that would otherwise prompt.
-* `bypassPermissions`: skips prompts, except for the actions no mode auto approves.
+Auto mode, for terminal and VS Code sessions on Claude Code 2.1.283 or later, unless a flag or setting says otherwise. If auto mode isn't available to the session, it starts in Manual, and so does `claude -p` ([permission modes docs](https://code.claude.com/docs/en/permission-modes)). The six modes:
 
-To change the mode new sessions start in, set `defaultMode` in a settings file. Our view: pick the mode for the task, but write the deny rules before you need them.
+* `default` (Manual): asks before most edits, shell commands and network requests.
+* `acceptEdits`: accepts file edits and common file commands in your working directories.
+* `plan`: explores first, but shell commands can change files.
+* `auto`: a classifier model reviews actions instead of you.
+* `dontAsk`: denies almost everything that would prompt.
+* `bypassPermissions`: skips nearly all prompts; only for isolated containers and VMs.
+
+By default, auto mode allows "Reading `.env` and sending credentials to their matching API". Manual doesn't ask before reads inside your working directories either. Deny rules block in every mode. For a repository with secrets nearby, our view is Manual: set `permissions.defaultMode` to `default` in `~/.claude/settings.json`, which a project's own settings can outrank, or press Shift+Tab.
+
+## Does GitHub catch a leaked Claude login?
+
+Sometimes. Since 26 Dec 2026, its secret scanning also finds Anthropic OAuth access tokens, refresh tokens and client secrets ([changelog](https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/)). That's free for public repositories; private and internal ones owned by an organization need GitHub Secret Protection. Where push protection is on, it blocks a push with one of them. On GitHub.com that's the default for your own pushes to public repositories, but you can bypass it ([docs](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)).
+
+**If a login got out, revoke it first.** An alert or a deleted commit doesn't replace that. On claude.ai, "Log out of all devices" under Settings > Account signs you out everywhere and ends `setup-token` tokens ([Anthropic](https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions)). Delete API keys separately, [in the Claude Console](https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised).
+
+[Lacuna](https://github.com/leverage-computer/lacuna), an Apache 2.0 tool by the team at Leverage, has a plugin for Claude Code 2.1.336 or later that, its readme says, checks prompts, file reads and shell output on your computer before they reach the AI provider. Its first release is from 23 Dec 2026, so read its code first.
+
+## Does Claude Code still send your email address to websites?
+
+It can. There is now a check against it, but not a complete one. In [issue 107757](https://github.com/anthropics/claude-code/issues/107757), opened 5 Nov 2026 and still open on 28 Dec, a user said Claude Code put their address in the `User-Agent` header during web searches. The check came in 2.1.317 and asked first. Since 2.1.321 it refuses without asking, at first only shell commands that hold the address and name a `User-Agent`. Later releases added scripts, web fetches, MCP calls and your git email.
+
+<figure class="mg" data-scene="postcard"><img src="/blog/assets/media/claude-code-privacy-and-secrets/postcard.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A postcard slides across a desk toward a slot and stops when a card pops up reading Send your email address? with two buttons, Allow and Deny. Tap Deny and the postcard slides back to the desk."><figcaption>The check as it began in 2.1.317, 3 Nov 2026: it asked first. Since 2.1.321 it refuses without asking. Changelog, checked 28 Dec 2026.</figcaption></figure>
+
+It's a built-in mod, `cc-plugin-privacy`. On 6 Nov, someone who says they work on Claude Code [wrote on Hacker News](https://news.ycombinator.com/item?id=50388176) that the next release would stop giving Claude the address. The mod's [readme](https://github.com/anthropics/claude-code/tree/main/mods/privacy) still says the context hands it over, and calls the mod "a courtesy against a well-meaning model, not a boundary". Our view: leave it on.
 
 ## Where to read next
 
-For the wider picture, read [security for AI coding agents](/blog/security-for-ai-coding-agents/), [agent security and sandboxing](/blog/agent-security-and-sandboxing/) and the [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/). Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers the desktop app. For what each plan does with your chats, see [does Claude train on your data](/blog/does-claude-train-on-your-data/).
+See [does Claude train on your data](/blog/does-claude-train-on-your-data/), [security for AI coding agents](/blog/security-for-ai-coding-agents/), [agent security and sandboxing](/blog/agent-security-and-sandboxing/) and our [guides](/blog/topics/guides/).
+
+[Munder Difflin](https://harnessmd.com/download?src=claude-code-privacy-and-secrets&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. By default it starts Claude Code agents in `bypassPermissions`. Before you add agents near secrets, switch Autonomy to ask-first under Settings, Autonomy & Budgets. They then use Claude Code's own starting mode, which can be auto, so set Manual as above too.
+
+## Sources
+
+The pages of Anthropic, GitHub and Lacuna linked above, read 28 Dec 2026.
 
 <link rel="stylesheet" href="/blog/assets/media/claude-code-privacy-and-secrets/motion.css"><script defer src="/blog/assets/media/claude-code-privacy-and-secrets/motion.js"></script>

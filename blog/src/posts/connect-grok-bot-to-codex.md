@@ -45,7 +45,7 @@ The connector puts a new task for Tally on your office board. It cannot join the
 
 ## Can I approve each comparison?
 
-Yes. In the office, go to **Integrations**, **AI tools**, **What AI tools may do**. Change the default **Search only** to **Search and hand off work**. Turn on **Ask me before each hand off**, which starts off. Review Tally’s name and the file names in the Inbox before approving.
+Yes. In the office, go to **Integrations**, **AI tools**, **What AI tools may do**. Change the default **Search and read** to **Read and hand off work**. Turn on **Ask me before each hand off**, which starts off. Review Tally’s name and the file names in the Inbox before approving.
 
 Grok Bot has its own [review settings](https://docs.x.ai/grok-bot/security/approvals-and-auto-review.md). Under **Settings**, **General**, **Auto-review**, you can add rules for risky calls. Automatic review starts on and can approve a call itself. An empty Inbox after you send a request is a reason to look back in chat for a pending approval.
 

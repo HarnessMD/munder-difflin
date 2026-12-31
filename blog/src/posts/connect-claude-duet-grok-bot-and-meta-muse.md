@@ -79,10 +79,11 @@ On Thursday night, on their phone, Lena asks Muse: "Search my Munder Difflin off
 Yes, the office has one permission setting, and it covers every connected AI tool. Open **Integrations**, then the **AI tools** tab, then **What AI tools may do**:
 
 - **Nothing**: "Nothing reaches this office from an AI tool."
-- **Search only**, the default: "They cannot start work."
-- **Search and hand off work**: "Each hand off becomes a task on your board."
+- **Search and read**, the default: "They cannot start work."
+- **Read and hand off work**: "Each hand off becomes a task on your board."
+- **Manage settings**: settings changes too. "You approve each settings change in the Inbox."
 
-Lena needs the third. **Ask me before each hand off** starts off. Turn it on and each hand off waits in the Inbox until Lena approves it, whichever app sent it.
+The third choice is enough for Lena. **Ask me before each hand off** starts off. Turn it on and each hand off waits in the Inbox until Lena approves it, whichever app sent it.
 
 Each app keeps its own checks too. Grok Bot's [Auto-review](https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md) is on by default and covers connector calls. Meta says Muse won't take many important actions without your approval by default, and you can change that in its Settings.
 
@@ -96,7 +97,7 @@ Read the **Requests** list on the same AI tools tab. It shows the questions and 
 
 It sees searches and their results as they pass. The app says: "The relay reads a search and its results in passing, because the AI tool needs them as plain text. A hand off is sealed to this computer's key while it waits." So Lena keeps names of ticket buyers out of their Muse question.
 
-If Lena's computer is off, the cloud copy answers searches and says when it was synced. Hand offs wait up to 7 days, then expire. On Max an AI tool can send them to the [Cloud Office](/blog/munder-difflin-cloud-office/) instead.
+If Lena's computer is off, the cloud copy answers searches, if Lena turned it on, and says when it was synced. Hand offs wait up to 7 days, then expire. On Max an AI tool can send them to the [Cloud Office](/blog/munder-difflin-cloud-office/) instead.
 
 The office agents in [Munder Difflin](https://harnessmd.com/download?src=connect-claude-duet-grok-bot-and-meta-muse&cta=end) run engines such as Claude Code, Codex or Grok on your own sign ins and subscriptions, so each app you connect reaches a whole team. For two apps at a time, see [Claude Duet with Grok Bot](/blog/connect-claude-duet-with-grok-bot/), [Grok Bot with Meta Muse](/blog/connect-grok-bot-with-meta-muse/) and [Claude Duet with Meta Muse](/blog/connect-claude-duet-with-meta-muse/). The [MCP guide](/blog/connect-munder-difflin-to-ai-with-mcp/) covers the office, and [installing Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) comes first.
 

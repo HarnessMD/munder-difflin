@@ -29,13 +29,13 @@ You can pick, size and wire local models by hand, or use [Munder Difflin](https:
 
 Not on its own: Ollama is a model runner, and the model you load writes the code. It downloads open weight models, serves them on `localhost:11434`, and gives coding tools an API to call.
 
-One recent change blurs that. Since 0.32.0 (11 July 2026), typing `ollama` opens an agent that helps you code, and the release notes show it on `glm-5.2:cloud`, a model on Ollama's servers rather than yours. Any tag with cloud in it, such as `gpt-oss:120b-cloud`, sends your prompts off the machine.
+One thing blurs that: Ollama has tried an agent of its own. In 0.32.0 (11 July 2026), typing `ollama` opened an agent that helps you code. In 0.40.26, the newest on 27 Dec 2026, typing `ollama` opens a menu, and the [experimental agent](/blog/ollama-agent/) starts with `ollama run -x`. Any tag with cloud in it, such as `gpt-oss:120b-cloud`, sends your prompts off the machine.
 
 ## Are Ollama models good for coding?
 
 The recent ones are, the old favourites are not, and the gap is wide. The independent [SWE-bench leaderboard](https://www.swebench.com/) has a Bash Only view of SWE-bench Verified that runs every model in the same small agent, "so scores compare models rather than harnesses", though the runs below used different versions of that agent. Checked on 15 Sep 2026 (its newest runs date from February 2026, so the latest models on both sides are missing), Qwen2.5 Coder 32B resolved 9% of the 500 GitHub issues in an August 2025 run. Devstral Small 2512, a 24B model Ollama ships as a 15GB download, resolved 56.4% in December 2025. The leaderboard did not test Ollama's 4 bit build.
 
-Ollama draws the same line in code. Its launcher, `ollama launch`, warns before starting a tool on an old model; this is the list in [`cmd/launch/deprecated_models.go`](https://github.com/ollama/ollama/blob/v0.34.0/cmd/launch/deprecated_models.go) at v0.34.0, the current release:
+Ollama draws the same line in code. Its launcher, `ollama launch`, warns before starting a tool on an old model; this is the list in [`cmd/launch/deprecated_models.go`](https://github.com/ollama/ollama/blob/v0.34.0/cmd/launch/deprecated_models.go) at v0.34.0 (5 September 2026):
 
 ```go
 var deprecatedLaunchModels = map[string]struct{}{

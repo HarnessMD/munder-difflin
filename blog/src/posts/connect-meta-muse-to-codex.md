@@ -13,7 +13,7 @@ faq:
     a: "They can differ. Use the account from your desktop office when the connector asks you to sign in to Munder Difflin."
   - q: "Should I paste my OpenAI key into Muse?"
     a: "Keep it out of chat. Sign in to Codex on your computer and give Muse only the public office address."
-  - q: "Can I check a local spreadsheet with Search only?"
+  - q: "Can I check a local spreadsheet with Search and read?"
     a: "Search can find an existing office report. Reading a new export in your project folder requires an agent task."
 ---
 
@@ -52,7 +52,7 @@ The office route gives Lee a separate task on your board. Muse doesn’t attach 
 
 Give Lee the column that identifies each order and a rule for handling duplicates. Put sample copies of the two files in Lee’s folder. Leave out customer names and addresses.
 
-In **Integrations**, open **AI tools** and find **What AI tools may do**. A new office starts on **Search only**. Choose **Search and hand off work**. Switch on **Ask me before each hand off**, which starts off, to check the filenames in your Inbox before Lee starts.
+In **Integrations**, open **AI tools** and find **What AI tools may do**. A new office starts on **Search and read**. Choose **Read and hand off work**. Switch on **Ask me before each hand off**, which starts off, to check the filenames in your Inbox before Lee starts.
 
 > Muse, hand this to Lee through Munder Difflin. Compare orders.csv with shipments.csv using order_id as text. Count distinct orders with no shipment. Report duplicate IDs in each file separately and flag blank IDs. Return the counts here. Leave both files untouched.
 

@@ -14,7 +14,7 @@ faq:
   - q: "Will Claude Pro cover the Muse connection?"
     a: "Claude Pro covers Claude Code access. Connecting an AI app to the office also requires a Munder Difflin Pro licence, on trial or paid."
   - q: "Where can I stop Muse from sending a second review?"
-    a: "Switch the office to Search only under AI tools. To remove the connection in Muse, open Settings and then Connectors."
+    a: "Switch the office to Search and read under AI tools. To remove the connection in Muse, open Settings and then Connectors."
 ---
 
 To connect Meta Muse to Claude Code, ask Muse to create a custom connector for your office’s Model Context Protocol (MCP) address. If Muse accepts the address and completes sign in, you can send a task to a Claude Code agent on your computer. Meta doesn’t confirm this particular connection.
@@ -55,7 +55,7 @@ Ask for a specific failure case the reviewer can trace through the files. Suppos
 
 > Use Munder Difflin to hand this to Rowan. Read the checkout changes in the current branch. If a buyer clicks Pay twice before the first reply comes back, can both requests create orders? Cite the file and line where the second request stops, or explain what’s missing. Don’t edit files or submit a payment. Bring the answer back here.
 
-Before you send it, open **Integrations**, then **AI tools**. Under **What AI tools may do**, change **Search only**, the starting setting, to **Search and hand off work**. Turn on **Ask me before each hand off**. It starts off. With it on, read the request in your Inbox before you approve it.
+Before you send it, open **Integrations**, then **AI tools**. Under **What AI tools may do**, change **Search and read**, the starting setting, to **Read and hand off work**. Turn on **Ask me before each hand off**. It starts off. With it on, read the request in your Inbox before you approve it.
 
 <figure class="mg" data-scene="clicks"><img src="/blog/assets/media/connect-meta-muse-to-claude-code/clicks.png" width="1600" height="800" loading="lazy" decoding="async" alt="Two payment attempts approach a check for the same order ID."><figcaption>Ask Rowan to follow both clicks all the way to the order record. A second request can arrive before the first reply.</figcaption></figure>
 
