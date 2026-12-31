@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
@@ -29,7 +30,7 @@ const MIN = 60 * 1000;
 
 function tmpDir(t) {
   const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-')));
-  t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(d));
   return d;
 }
 
@@ -313,7 +314,7 @@ const PUSH_RULE = { id: 'push', principle: 'Pushing is my call.', agents: 'all',
 
 async function floor(t, rules = [PUSH_RULE]) {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-approvals-hook-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'god', name: 'God', provider: 'claude', cwd: home, isGod: true });
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
