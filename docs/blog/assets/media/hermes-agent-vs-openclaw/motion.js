@@ -184,7 +184,7 @@
       txt(svg, 420, 474, "daily notes", { "font-size": 20, "font-weight": 500 });
       const BX = 648, BY = 196;
       const path = el("path", { d: `M${FX(2) + 13} 318 Q${FX(2) + 20} 250 ${BX - 96} ${BY + 22}`, fill: "none", stroke: INK, "stroke-width": 2.5, "stroke-dasharray": "3 8", "stroke-linecap": "round" }, svg);
-      const dream = txt(svg, 544, 292, "dreaming", { "font-size": 20, "font-weight": 500, fill: MUTE, "font-style": "italic" });
+      const dream = txt(svg, 544, 292, "you ask", { "font-size": 20, "font-weight": 500, fill: MUTE, "font-style": "italic" });
       const binder = el("g", {}, svg);
       el("rect", { x: -92, y: -46, width: 196, height: 92, rx: 14, fill: MINT, stroke: INK, "stroke-width": 3 }, binder);
       el("path", { d: "M-70 -46 V46", stroke: INK, "stroke-width": 3 }, binder);
@@ -223,7 +223,7 @@
         const pk = seg(t, 5.2, 5.7) * (1 - out);
         path.setAttribute("opacity", pk); dream.setAttribute("opacity", pk);
         tf(binder, BX, BY, 1 + 0.07 * Math.sin(seg(t, 7.2, 7.6) * Math.PI));
-        cap.textContent = w >= 0 && w < 4 ? (extra ? "One more day, one more dated note. The two files stay capped." : "Shelf cleared. The two files are still capped.") : t < 2.2 || t > 11 ? "Hermes Agent caps two files" : t < 5.2 ? "OpenClaw adds dated notes" : t < 7.6 ? "Dreaming promotes qualified items into MEMORY.md" : "Hermes Agent caps two files. OpenClaw adds dated notes.";
+        cap.textContent = w >= 0 && w < 4 ? (extra ? "One more day, one more dated note. The two files stay capped." : "Shelf cleared. The two files are still capped.") : t < 2.2 || t > 11 ? "Hermes Agent caps two files" : t < 5.2 ? "OpenClaw adds dated notes" : t < 7.6 ? "Now you ask the agent to move what should last" : "Hermes Agent caps two files. OpenClaw adds dated notes.";
       };
     },
   };
@@ -256,10 +256,10 @@
         };
       };
       const A = mk(50, false, "Hermes Agent", LIL, ["capped memory", "serverless backends"], 0.8);
-      const B = mk(460, true, "OpenClaw", BLUE, ["the larger project", "native apps", "ClawHub"], 3.4);
+      const B = mk(460, true, "OpenClaw", BLUE, ["the larger project", "ClawHub"], 3.4);
       const X0 = 610, X1 = 190, PY = 462;
       const trail = el("path", { stroke: INK, "stroke-width": 2.5, "stroke-dasharray": "3 9", "stroke-linecap": "round", fill: "none" }, svg);
-      const label = txt(svg, 400, 511, "hermes claw migrate", { "text-anchor": "middle", "font-family": MONO, "font-size": 20, "font-weight": 700 });
+      const label = txt(svg, 400, 511, "hermes import-agent openclaw", { "text-anchor": "middle", "font-family": MONO, "font-size": 20, "font-weight": 700 });
       const plane = el("g", {}, svg);
       el("path", { d: "M-30 2 L26 -18 L12 2 L22 16 Z", fill: YEL, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, plane);
       el("path", { d: "M-30 2 L12 2", stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, plane);
@@ -271,7 +271,7 @@
         plane.setAttribute("opacity", seg(t, 6.4, 6.7) * (1 - out));
         trail.setAttribute("d", `M${X0 + 34} ${PY} H${Math.min(X0 + 34, x + 38)}`); trail.setAttribute("opacity", (p > 0.02 ? 1 : 0) * (1 - out));
         label.setAttribute("opacity", seg(t, 7.2, 7.7) * (1 - out));
-        cap.textContent = t < 3.4 || t > 10.9 ? "Hermes Agent: a tight, capped memory or serverless backends" : t < 6.4 ? "OpenClaw: the larger project, native apps, or ClawHub" : "The Hermes docs describe an import from OpenClaw";
+        cap.textContent = t < 3.4 || t > 10.9 ? "Hermes Agent: a tight, capped memory or serverless backends" : t < 6.4 ? "OpenClaw: the larger project, or skills from ClawHub" : "The Hermes docs describe an import from OpenClaw";
       };
     },
   };
@@ -284,7 +284,7 @@
       txt(svg, 64, 176, "Hermes Agent", { "font-size": 76, "font-weight": 700 });
       txt(svg, 64, 262, "vs OpenClaw", { "font-size": 76, "font-weight": 700 });
       el("path", { d: "M66 290 H520", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
-      txt(svg, 64, 346, "Checked 7 Oct 2026", { "font-size": 25, "font-weight": 500, fill: MUTE });
+      txt(svg, 64, 346, "Checked 27 Dec 2026", { "font-size": 25, "font-weight": 500, fill: MUTE });
       /* two tin cans on a string */
       el("path", { d: "M222 430 Q480 540 738 430", fill: "none", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       const can = (x, col, flip) => {

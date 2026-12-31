@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 const { NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
@@ -29,7 +30,7 @@ const { statusLine, describeBackstop, fromDraft, toDraft, emptyDraft, RULES_VIEW
 /** A hive, a hook server and the editor, with the app config held in memory. */
 async function floor(t, cfg = {}) {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-guardrail-editor-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'god', name: 'God', provider: 'claude', cwd: home, isGod: true });
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
@@ -212,7 +213,7 @@ test('rulesView: a draft round-trips and keeps what the form does not show', () 
 test('a reload that finds a file the operator did not approve takes the principles back', (t) => {
   const { PolicyEngine } = loadTs('src/main/policy.ts');
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-guardrail-unapproved-')));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeHive(root));
   const file = path.join(root, 'policy', 'guardrail.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(STARTER));
@@ -281,7 +282,7 @@ test('nothing follows a link an agent planted in the policy folder', { skip: NO_
   // The whole policy folder a link.
   const h = await floor(t);
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'md-guardrail-outside-'));
-  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  t.after(() => removeHive(outside));
   fs.symlinkSync(outside, path.dirname(h.file));
   assert.match(h.editor.read().error, /policy folder is a symbolic link/);
   assert.equal(h.editor.turnOn(null).ok, false);
@@ -294,7 +295,7 @@ test('nothing follows a link an agent planted in the policy folder', { skip: NO_
 
 test('the file writer: never through a planted link, at the temp name or the folder', { skip: NO_SYMLINKS }, (t) => {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-guardrail-write-')));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  t.after(() => removeHive(dir));
   const victim = path.join(dir, 'victim.txt');
   fs.writeFileSync(victim, 'keep me');
   const policy = path.join(dir, 'policy');

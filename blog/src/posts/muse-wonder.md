@@ -23,7 +23,7 @@ faq:
 
 Our view: Muse Wonder is a real contender for coding agents, not a clear winner. Meta announced Muse Wonder and Muse Wonder Full on 12 October 2026. In Meta's own coding table, Muse Wonder Full tops two of four rows and Claude Opus 5.5 tops the other two. Checked 13 Oct 2026.
 
-New coding models drive coding agents. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
+New coding models drive coding agents. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup, and the [Concepts hub](/blog/topics/concepts/) explains the terms.
 
 ## What is Muse Wonder?
 
@@ -46,7 +46,7 @@ Muse Wonder Full is the more capable of the two by Meta's description, and it co
 
 Meta's launch post says you can use Muse Wonder today through the Meta Model API and Muse Code, and Muse Wonder Full as a Muse Code subscriber. Meta's model page narrows Muse Wonder Full to "Access on the Power Usage and Maximum Usage plans".
 
-Muse itself comes later. Meta's launch post says Muse Wonder "will soon power experiences in Muse, and will roll out first to subscribers", with no date. Our [Meta Muse alternatives](/blog/meta-muse-alternatives/) list covers the Muse app.
+Muse itself comes later. Meta's launch post says Muse Wonder "will soon power experiences in Muse, and will roll out first to subscribers", with no date. Our [Meta Muse alternatives](/blog/meta-muse-alternatives/) list covers the Muse app. New to the app? Start with [what Meta Muse is](/blog/what-is-meta-muse/).
 
 <figure class="mg" data-scene="hooks"><img src="/blog/assets/media/muse-wonder/hooks.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A row of coat hooks on a wall is labelled Meta Model API, Muse Code and Muse. A jacket tagged Muse Wonder drops onto the Meta Model API hook and another onto the Muse Code hook. A jacket tagged Muse Wonder Full drops onto the Muse Code hook. The Muse hook stays empty, with only a dashed outline of a jacket, while a tag reading soon swings on it."><figcaption>Availability in Meta's launch post of 12 October 2026. The drawing shows hooks and jackets.</figcaption></figure>
 

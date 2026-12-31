@@ -67,7 +67,8 @@ test('the app HTML no longer reaches for Google, and its CSP forbids it', () => 
   assert.doesNotMatch(withoutComments, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   const csp = withoutComments.match(/Content-Security-Policy"\s+content="([^"]+)"/);
   assert.ok(csp, 'no CSP meta tag');
-  assert.match(csp[1], /font-src 'self';/);
+  // `data:` is an inlined font, never a request.
+  assert.match(csp[1], /font-src 'self'( data:)?;/);
   assert.doesNotMatch(csp[1], /googleapis|gstatic/);
 });
 

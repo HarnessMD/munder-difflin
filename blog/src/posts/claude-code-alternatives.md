@@ -1,101 +1,117 @@
 ---
-title: "Claude Code Alternatives: 7 Coding Agents to Switch To"
-seoTitle: "7 Claude Code Alternatives in 2026: Free, Open Source, Editor"
-description: "Seven Claude Code alternatives checked on 5 Oct 2026: Codex CLI, OpenCode, Cursor, Gemini CLI, Cline, Pi and Aider, by licence, starting price and models."
+title: "Claude Code Alternatives: 6 to Switch To, and 3 to Think Twice About"
+description: "Claude Code alternatives checked 27 Dec 2026: six agents by reason to leave, free and open source picks, how to move your setup, and what a cost study found."
 date: 2026-10-05
+updated: 2026-12-28
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
 primaryKeyword: "claude code alternatives"
 secondaryKeywords: ["claude code alternative", "open source claude code alternative", "free claude code alternative", "cheaper alternative to claude code", "tools like claude code"]
 tags: ["Comparisons", "Claude Code", "CLI Agents", "Open Source", "Cost"]
-ogImage: "https://munderdiffl.in/blog/assets/media/claude-code-alternatives/hero.png"
 faq:
-  - q: "What is the best Claude Code alternative?"
-    a: "We think Codex CLI is the closest swap: a terminal coding agent from a model lab, with its code under Apache 2.0. On 5 Oct 2026 OpenAI's pricing page listed the CLI from ChatGPT Plus, which costs $20 a month, the same as Claude Pro billed monthly. If you want to choose the model yourself, pick OpenCode."
-  - q: "Is there a free Claude Code alternative?"
-    a: "Yes. OpenCode says free models are included, and its Zen price list marked several models as Free on 5 Oct 2026. Cline, Pi and Aider are free software too, but you pay a model provider for the tokens. Cursor has a free Hobby plan with limited Agent requests, and ChatGPT Free includes limited Codex access, though OpenAI's Codex pricing page lists only the desktop app on that plan."
-  - q: "Is there an open source alternative to Claude Code?"
-    a: "Six of the seven. On 5 Oct 2026 GitHub listed Codex CLI, Gemini CLI, Cline and Aider under Apache 2.0, and OpenCode and Pi under MIT. Cursor is proprietary, and so is Claude Code: its repo is public but its licence file says all rights reserved."
+  - q: "What is the closest alternative to Claude Code?"
+    a: "Codex CLI, we think. It is a terminal agent from a model lab, it starts at the same $20 a month (with ChatGPT Plus), and its `/import` command can copy your Claude Code setup. The main differences: it runs OpenAI's models and its code is open source under Apache 2.0. Checked 27 Dec 2026."
+  - q: "Can I use my Claude subscription in another coding tool?"
+    a: "Mostly not. Anthropic's docs, read 27 Dec 2026, say the plan sign in is meant for Claude Code and Anthropic's own apps, and that other developers may not offer it in theirs. Tools that start your own copy of Claude Code are a different case: OpenCode documents one such option, Claude Agent. That is OpenCode's offer, not Anthropic's, so read Anthropic's sign in rules first. Otherwise use an API key, billed by the token."
   - q: "Can I use Claude models without Claude Code?"
-    a: "Yes. OpenCode, Cline, Pi and Aider all take an Anthropic API key, per their own sites on 5 Oct 2026. Cursor's model list on the same day included Claude Opus 5.5 and Claude Sonnet 5.5. You are then billed by the token, or through your Cursor plan."
-  - q: "Can I run Claude Code and another coding agent together?"
-    a: "Yes. Nothing stops you installing two agents on one computer. Munder Difflin is a free and open source desktop app built for this: it runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer, so you can mix them or switch."
-thumb: "/blog/assets/media/claude-code-alternatives/hero.png"
+    a: "Yes. OpenCode and Pi take an Anthropic API key. GitHub Copilot has Claude models on its paid plans. Among the personal ones, Opus 5.6 starts with Pro+ at $39 a month. Grok Build, the former Cursor, has them from Premium at $30, billed on top. Checked 27 Dec 2026."
+  - q: "Is Gemini CLI still free?"
+    a: "No. Its README, read 27 Dec 2026, says there is no free tier and no access through Google AI plans: both moved to Antigravity CLI on 18 June 2026. Gemini CLI is now meant for companies with a Gemini Code Assist licence. It also lists older paid API keys."
+  - q: "Do I have to uninstall Claude Code to try another agent?"
+    a: "No. You can keep both on one computer. OpenAI's import, for example, leaves your Claude Code setup as it is. Don't let two agents edit the same folder at the same time: give each its own git worktree."
 ---
 
-Our picks for a Claude Code alternative are Codex CLI if you want the closest swap, OpenCode or Pi if you want open source with any model, and Cursor or Cline if you want the agent inside an editor. Checked 5 Oct 2026.
+The best Claude Code alternatives depend on why you want to leave. We think Codex CLI is the closest swap. OpenCode and Pi are open source and take almost any model. Antigravity CLI and OpenCode let you start free. Cursor suits you if you want an editor, and Copilot CLI if you live on GitHub. Checked 27 Dec 2026.
 
-This list is for people who use Claude Code, or nearly did, and want something else. Our [Comparisons hub](/blog/topics/comparisons/) has the head to head posts, and [best AI coding agents](/blog/best-ai-coding-agents/) ranks the whole field.
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-code-alternatives&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
-## Why look for a Claude Code alternative?
+It is for people who use Claude Code and want to leave, or want a second tool.
 
-We see four reasons people look elsewhere: price, licence, model choice, or wanting an editor. On 5 Oct 2026, [Anthropic's pricing page](https://claude.com/pricing) put Claude Code in Claude Pro ($20 if billed monthly) and Max (from $100 a month), and not in the Free plan.
+## Why do people look for a Claude Code alternative?
 
-<figure class="mg" data-scene="tipping"><img src="/blog/assets/media/claude-code-alternatives/tipping.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A balance starts tipped towards a block marked stay. Four weights drop on the other pan one by one, for price, licence, model choice and wanting an editor, and the balance tips the other way."><figcaption>Four reasons, one balance. Prices from Anthropic's pricing page, 5 Oct 2026.</figcaption></figure>
+We see four reasons. Find yours first:
 
-The Claude Code repo is public, but its licence file says "All rights reserved", so it is not open source; [is Claude Code open source](/blog/is-claude-code-open-source/) explains why that matters. It is also built around Claude models. If none of that bothers you, stay: it is a good tool.
+* **Cost.** Claude Code isn't in Claude's Free plan. It starts with Pro, $20 a month or $17 billed yearly, on [Anthropic's pricing page](https://claude.com/pricing), read 27 Dec 2026.
+* **Limits.** Pro and Max have a five hour limit and a weekly one, and your chats in the Claude app count too.
+* **Licence.** The repository is public, but [the code is not open source](/blog/is-claude-code-open-source/).
+* **Models.** Anthropic doesn't support Claude Code with other makers' models.
 
-## Seven alternatives, plus a different kind of tool
+<figure class="mg" data-scene="checkup"><img src="/blog/assets/media/claude-code-alternatives/checkup.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person sits on a high couch while a small agent in a white coat taps their things with a soft hammer. The purse makes one leg jump, labelled cost. The wristwatch moves the other leg, labelled limits. The padlock on the laptop, labelled licence, and a radio with one button, labelled models, follow. The agent hands over a slip and the person walks out. Tapping the scene plays it again."><figcaption>Cost, limits, licence or models: find out where it hurts. If nothing does, stay.</figcaption></figure>
 
-**1. Codex CLI.** [Codex CLI](https://github.com/openai/codex) is OpenAI's "coding agent from OpenAI that runs locally on your computer". The code is Apache 2.0. OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing) lists the CLI from ChatGPT Plus, which was $20 a month on 5 Oct 2026, or you can use an API key. Its help centre says Codex is included in Free and Go too, but those cards on the pricing page list the desktop app only. Best for: the same way of working, on OpenAI models. More in [Codex vs Claude Code](/blog/codex-cli-vs-claude-code/).
+## Claude Code alternatives at a glance
 
-**2. Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make, and it is not a replacement for Claude Code. It is a different kind of tool: a free and open source desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It fits you if you want to mix or switch agents without choosing one. You still install each CLI and sign in with your own plan or key. Start with [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+US prices before tax, from the makers' own pages, read 27 Dec 2026:
 
-**3. OpenCode.** [OpenCode](https://opencode.ai/) is an MIT licensed agent for your terminal, IDE or desktop. Its site says "free models included or connect any model from any provider", with 75+ providers and local models. OpenCode Go was $10 a month on 5 Oct 2026. Best for: model freedom. See [what is OpenCode](/blog/what-is-opencode/).
+| Tool | Source code | Price to start | Models |
+| --- | --- | --- | --- |
+| Codex CLI | Open, Apache 2.0 | ChatGPT Plus, $20 a month, or an API key | OpenAI; others through a provider you set up. |
+| Munder Difflin (runs several agents) | Open, MIT; our Pro app is not | Free to start; you bring your agents' plans | Whatever your agents run. |
+| OpenCode | Open, MIT | Free models; OpenCode Go, $10 a month | 200+ providers, local models too. |
+| Cursor, now Grok Build | Closed app | Free, limited; Plus $8, Premium $30 | Grok and Composer; Claude, GPT and Gemini from Premium, billed on top. |
+| Copilot CLI | Closed | Free, limited; Pro $10 | OpenAI, Anthropic, Google and more, by plan. |
+| Antigravity CLI | Closed | Free, weekly quota; Google AI Pro $19.99 | Gemini; Claude up to Opus 5.5 on paid Pro and Ultra. |
+| Pi | Open, MIT | Free; you bring a key or a supported plan, such as ChatGPT | 40+ providers. |
 
-**4. Cursor.** [Cursor](https://cursor.com/pricing) is a proprietary editor with an agent built in, plus a CLI. Hobby is free with limited Agent requests, and Individual was $20 a month on 5 Oct 2026. Its docs list models from OpenAI, Anthropic, Google and SpaceXAI. Best for: people who think in an editor. See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/). Leaving Cursor? See [Cursor alternatives](/blog/cursor-alternatives/).
+## Which Claude Code alternative should you pick?
 
-**5. Gemini CLI.** [Gemini CLI](https://github.com/google-gemini/gemini-cli) is Google's Apache 2.0 terminal agent for Gemini models. Read the fine print: Google's [transition notice](https://github.com/google-gemini/gemini-cli/discussions/27274) set 18 Jun 2026 as the day it stops serving free, Google AI Pro and Ultra users, while paid Gemini API keys keep working. Those tiers are now supported through Antigravity CLI. The repo README still advertises a free tier, which the notice overrides. Best for: teams already paying Google.
+Pick by your reason for leaving:
 
-**6. Cline.** [Cline](https://cline.bot/pricing) is an Apache 2.0 agent that ships as a VS Code extension and a CLI. Its pricing page says it "is free for individual developers" and you pay only for inference, with your own keys or through Cline. Roo Code originated from Cline, and the Roo Code repo was archived in May 2026; see [what happened to Roo Code](/blog/what-is-roo-code/). Best for: an open agent inside stock VS Code.
+1. **The same way of working, another lab: Codex CLI.** See [Codex vs Claude Code](/blog/codex-cli-vs-claude-code/).
+2. **Keep Claude Code and add others: Munder Difflin.** This is ours, and it doesn't replace Claude Code: it runs Claude Code, Codex and others as a team. Our Free plan starts those two, Antigravity and Grok Build's `grok`, but not OpenCode, Pi or Copilot.
+3. **Any model, or a local one: OpenCode.** See [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/).
+4. **An editor where you see each change: Cursor.** See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/).
+5. **Issues and pull requests on GitHub: Copilot CLI.** On personal plans, Opus 5.6 starts at $39. See [Claude Code vs GitHub Copilot](/blog/github-copilot-cli-vs-claude-code-for-hive-work/).
+6. **Google's models, or no budget: Antigravity CLI.** By default Google may use your sessions to improve the product; you can opt out in the settings. See [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/).
+7. **Your own build: Pi.** You add what you need. It doesn't ask before every action, so run it in a container. See [Pi vs Claude Code](/blog/pi-vs-claude-code/).
 
-**7. Pi.** [Pi](https://pi.dev/) is an MIT licensed "minimal agent harness". It supports 15+ providers and skips sub-agents and plan mode on purpose: you add them as extensions. Version 1.0.3 came out on 5 Oct 2026. Best for: people who want to build their own setup. See [what is Pi agent](/blog/what-is-pi-agent/).
+## Is there a free or open source Claude Code alternative?
 
-**8. Aider.** [Aider](https://aider.chat/) is Apache 2.0 "AI pair programming in your terminal", and it commits every edit to git. It is free with your own API keys. One flag: PyPI's newest version on 5 Oct 2026 was 0.86.2, uploaded 12 Feb 2026. Best for: git first work, if the slow release pace is fine with you.
+Yes, and OpenCode is both. It comes with free models and needs no account for them. Its docs list them as free for a limited time, and several makers use that time to improve the model, so keep private code away. Codex CLI and Pi are open source too, but the model usually costs money: a plan or an API key. Antigravity CLI is a free Claude Code alternative with a weekly quota, but not an open source one. Cursor and Copilot CLI have limited free plans too.
 
-## Claude Code alternatives compared, checked 5 Oct 2026
+## Which ones should you think twice about?
 
-Every row was checked on 5 Oct 2026 against the tool's own site, pricing page or GitHub repo.
+Gemini CLI, Cline and Aider, all from older lists, ours included:
 
-| Tool | Type | Licence | Price to start | Models |
-| --- | --- | --- | --- | --- |
-| Claude Code | Terminal, IDE, desktop, web | Proprietary. | Claude Pro, $20 a month. | Claude. |
-| Codex CLI | Terminal | Apache 2.0. | Plus, $20 a month, is the first plan that lists the CLI. | OpenAI. |
-| Munder Difflin | Desktop app for a team of agents | MIT. | Free and open source; you bring your agents' plans. | Whatever your agents run. |
-| OpenCode | Terminal, IDE, desktop | MIT. | Free models; Go, $10 a month. | 75+ providers. |
-| Cursor | Editor and CLI | Proprietary. | Hobby, free; Individual, $20 a month. | OpenAI, Anthropic, Google, SpaceXAI. |
-| Gemini CLI | Terminal | Apache 2.0. | A paid Gemini API key or an enterprise licence. | Gemini. |
-| Cline | VS Code extension and CLI | Apache 2.0. | Free; pay for inference. | Many providers, or your keys. |
-| Pi | Terminal | MIT. | Free; a subscription or API key. | 15+ providers. |
-| Aider | Terminal | Apache 2.0. | Free; your own API keys. | Almost any LLM. |
+* **Gemini CLI.** Its [README](https://github.com/google-gemini/gemini-cli) says there is no free tier and no access with Google AI plans. It is for companies with a Gemini Code Assist licence.
+* **Cline.** It [is joining Replit](https://cline.bot/). New sign ups closed on 16 Dec 2026, and existing credits work until 15 Jan 2027. The code stays on GitHub under Apache 2.0, but in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md): security fixes are no longer guaranteed.
+* **Aider.** Open source, but its newest release on PyPI is from 12 Feb 2026.
 
-## What is the closest alternative to Claude Code?
+## What does it take to move over?
 
-Codex CLI is the closest, in our view. Both are terminal agents made by a model lab, and the first plan that lists each CLI costs $20 a month (5 Oct 2026). The licence is the real difference.
+Often one command: instruction files, skills and MCP servers can mostly come along. By the makers' docs, read 27 Dec 2026:
 
-<figure class="mg" data-scene="twins"><img src="/blog/assets/media/claude-code-alternatives/twins.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two cards, Claude Code and Codex CLI, slide on top of each other. Terminal and 20 dollars a month match and get a tick, but the two padlocks do not fit and pop out: a closed one marked Proprietary and an open one marked Apache 2.0."><figcaption>Same shape, same $20 plan, different licence. Licences from each repo's licence file, 5 Oct 2026.</figcaption></figure>
+* **Codex CLI:** type `/import` and choose Claude Code. It [copies](https://learn.chatgpt.com/docs/import) instructions, skills, MCP servers, hooks and recent chats, and leaves the old setup alone.
+* **Grok Build's `grok`:** reads `CLAUDE.md`, Claude Code skills and MCP servers without setup.
+* **OpenCode and Copilot CLI:** both read `CLAUDE.md` (OpenCode only where there is no `AGENTS.md`) and a project's `.claude/skills`. Add MCP servers with `opencode mcp add` or `copilot mcp add`.
+* **Antigravity:** `/migrate-agent-settings` in the desktop app imports your personal setup. In a project, rename `CLAUDE.md` to `AGENTS.md` and move skills to `.agents/skills` yourself. Hooks and permissions stay behind.
+* **Pi:** reads `CLAUDE.md`. Move skills to `.agents/skills` and add MCP servers with `pi mcp add`.
 
-## Is there a free Claude Code alternative?
+<figure class="mg" data-scene="crab"><img src="/blog/assets/media/claude-code-alternatives/crab.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A small blue hermit crab leaves its old shell for a bigger mint one and carries its things across, labelled instructions, skills and MCP servers. Its old key does not fit the new door, so it writes its name on a card and the door opens, labelled sign in again. The old shell stays where it was. Tapping the scene plays it again."><figcaption>Instructions, skills and MCP servers can move. For some servers you sign in again.</figcaption></figure>
 
-Yes: OpenCode includes free models, and Cline, Pi and Aider are free software that bill you only through your model provider. Cursor's Hobby plan is free too, with limited Agent requests. ChatGPT Free includes limited Codex access, though the Codex pricing page lists only the desktop app on that plan.
+Check permissions and hooks by hand first: they may behave differently. Some MCP servers may ask you to sign in again.
 
-<figure class="mg" data-scene="coins"><img src="/blog/assets/media/claude-code-alternatives/coins.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Coins drop into six stacks, from OpenCode free models and OpenCode Go at 10 dollars up to Claude Max from 100 dollars. A plank lands flat across Claude Pro, ChatGPT Plus and Cursor Individual, because all three cost 20 dollars a month."><figcaption>Monthly prices from each vendor's pricing page, 5 Oct 2026.</figcaption></figure>
+## Do the alternatives cost less for the same work?
 
-Free software is not a free model: with an API key you pay by the token. Read [Claude Code pricing](/blog/how-much-does-claude-code-cost/) before you leave for the money alone.
+Sometimes, and it depends on the model and the task. [HarnessTax](https://arxiv.org/abs/2612.05657), a preprint of 3 Dec 2026 by researchers at UC Berkeley and Arena, ran eight models, five of them Claude, in Claude Code, Codex and Pi. These are average token costs per task, over 63 long terminal tasks from Terminal-Bench 4.0, at maximum effort:
 
-## Who should pick what?
+| Model | Claude Code | Codex | Pi |
+| --- | --- | --- | --- |
+| Claude Fable 5 | $26.26 | $23.32 | $12.24 |
+| Claude Opus 5.5 | $11.97 | $15.53 | $12.02 |
+| Claude Sonnet 4.6 | $7.36 | $11.76 | $13.98 |
 
-Pick by the reason you are leaving. The coin stacks above are level for a reason: three of them cost exactly $20, Claude Pro included (5 Oct 2026), so price alone rarely settles it.
+<figure class="mg" data-scene="tug"><img src="/blog/assets/media/claude-code-alternatives/tug.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two small agents pull on one rope, with the signs Claude Code and Pi. A round weight named Fable 5 steps on and the ribbon slides right, labelled Pi costs less. Sonnet 4.6 steps on and it slides left, labelled Claude Code costs less. With Opus 5.5 both pull hard and nothing moves, labelled about the same. Tapping the scene plays it again."><figcaption>Fable 5: Pi costs less. Sonnet 4.6: Claude Code costs less. Opus 5.5: about the same. HarnessTax, Terminal-Bench 4.0.</figcaption></figure>
 
-<figure class="mg" data-scene="pegs"><img src="/blog/assets/media/claude-code-alternatives/pegs.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A shape sorter with seven tiles, one for each tool. Seven pegs pop up in turn, each standing for a reason to leave, and each one drops into the only tile it fits."><figcaption>Seven reasons, seven tools: each peg fits one hole.</figcaption></figure>
+With these three models, no gap in success between the tools was statistically detectable, but Sonnet 4.6 solved at most 3.2% of the tasks in any of them. On the study's two shorter tests, Claude Code cost more than Pi with nearly every model. Costs are tokens at list prices, and Opus 5.6 is not in the study. On a plan, compare limits instead: [Codex and Claude Code limits](/blog/codex-vs-claude-code-usage-limits/).
 
-- **You want the same workflow, different lab:** Codex CLI.
-- **You want to keep Claude Code and add others:** Munder Difflin.
-- **You want any model, local ones included:** OpenCode.
-- **You want an editor:** Cursor, or Cline if you are staying in VS Code.
-- **You already pay for Gemini API access:** Gemini CLI.
-- **You want to build your own harness:** Pi.
-- **You want every change in git:** Aider.
+Can't decide? [Munder Difflin](https://harnessmd.com/download?src=claude-code-alternatives&cta=end) runs Claude Code and Codex side by side, on subscriptions you already pay for. More in the [Comparisons hub](/blog/topics/comparisons/).
+
+## Sources
+
+Read 27 Dec 2026:
+
+* [OpenAI](https://learn.chatgpt.com/docs/pricing), [OpenCode](https://opencode.ai/docs/instructions/), [Grok Build](https://docs.grok.com/build/features/skills-plugins-marketplaces), [GitHub](https://docs.github.com/en/copilot/get-started/plans), [Google](https://antigravity.google/docs/migration/claude-code/), [Pi](https://github.com/earendil-works/pi)
+* Anthropic: [sign in rules](https://code.claude.com/docs/en/legal-and-compliance), [gateways and other models](https://code.claude.com/docs/en/llm-gateway)
 
 <link rel="stylesheet" href="/blog/assets/media/claude-code-alternatives/motion.css"><script defer src="/blog/assets/media/claude-code-alternatives/motion.js"></script>

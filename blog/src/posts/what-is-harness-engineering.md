@@ -23,7 +23,7 @@ faq:
   - q: "Is harness engineering the same as prompt engineering?"
     a: "No, but it absorbs it. Prompt engineering shapes a single model call; context engineering shapes what the model sees across a task; harness engineering shapes the entire system the model operates inside — including what happens when a call fails, a process dies, a budget is exceeded, or two agents need to hand off work. Prompts are one component of the harness, not a substitute for it."
   - q: "Is Munder Difflin a harness?"
-    a: "Yes — that's the category. Munder Difflin is a free, MIT-licensed, local-first multi-agent harness: it wraps the agent CLIs you already run (Claude Code, Codex, Antigravity, OpenCode, Crush, pi.dev, GitHub Copilot CLI) in node-pty pseudo-terminals, wires them into a hive with mailboxes, shared memory, budgets, a circuit breaker, human approval gates, and observability, and puts a GOD orchestrator in charge."
+    a: "Yes — that's the category. Munder Difflin is a free, MIT-licensed, local-first multi-agent harness: it wraps the agent CLIs you already run (Claude Code, Codex, Antigravity, Grok, Qwen, Crush) in node-pty pseudo-terminals, wires them into a hive with mailboxes, shared memory, budgets, a circuit breaker, human approval gates, and observability, and puts a GOD orchestrator in charge."
 ---
 
 <div class="callout tldr"><span class="ic">TL;DR</span><p><strong>Harness engineering is the discipline of building everything around the model</strong> — the PTY plumbing, lifecycle hooks, mailboxes, memory, budgets, human gates, observability, and session resume that turn a capable model into a <strong>reliable agent</strong>. The 2026 consensus, popularized by Mitchell Hashimoto: <strong>the model is a commodity; the harness is where reliability comes from</strong>. Every time an agent fails, you engineer the harness so that failure becomes structurally impossible. Munder Difflin is this discipline shipped as a product — and its hook shim, node-pty layer, MemPalace, and circuit breaker are worked examples.</p></div>
@@ -74,6 +74,8 @@ Munder Difflin is this discipline shipped as a product, so its internals make go
 ## Why this is a discipline, not a feature list
 
 The pattern across all four: **reliability was engineered into the environment, not prompted into the model.** Each subsystem exists because a specific failure mode exists, and each closes that failure mode for every model, every provider, permanently. Swap Claude for Codex or a local model tomorrow — the breaker still breaks, the mail still routes, the memory still recalls. That's what "the model is a commodity" means in practice: the harness is the part that compounds.
+
+For one reliable agent set up end to end with a checker, read [AI Agent Harness: Build One Reliable Agent With a Checker](/blog/ai-agent-harness/).
 
 If you want to see a harness rather than read about one, [download Munder Difflin](https://github.com/chaitanyagiri/munder-difflin/releases/latest) — free, MIT-licensed, local-first — and if the idea resonates, [a GitHub star](https://github.com/chaitanyagiri/munder-difflin) helps more people find it.
 

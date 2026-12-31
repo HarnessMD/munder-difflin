@@ -2069,7 +2069,9 @@
       "resetsOn": "Sıfırlanma: {{day}} {{time}}",
       "resetPassed": "Sıfırlanma: {{time}}. O zamandan beri yeni değer yok.",
       "near": "Sınıra yakın",
+      "nearIn": "Sınıra yakın: {{groups}}",
       "reached": "Sınıra ulaşıldı",
+      "reachedIn": "Sınıra ulaşıldı: {{groups}}",
       "notUpdated": "Güncellenmedi",
       "notAvailable": "Kullanılamıyor",
       "whyOpencode": "OpenCode uygulamaya okunacak sınır bilgisi vermez. OpenCode Go kullanıyorsanız sınırları onun konsolunda görün.",
@@ -2533,5 +2535,13 @@
       "notLoaded": "Kurallar yüklenmedi, bu yüzden hiçbir şey denetlenmez: {{error}}",
       "on": "Korkuluk açık. Ajanlara verilen kurallar: {{rules}}. Denetlenen denetimler: {{backstops}} ({{live}} engeller ya da sorar)."
     }
+  },
+  "markdownImage": {
+    "untitled": "görsel",
+    "notImage": "desteklenen bir görsel türü değil",
+    "malformedEncoding": "yolda geçersiz bir % kaçış dizisi var",
+    "unsafeSegment": "yol bir ayırıcı veya .. kodluyor",
+    "loading": "yükleniyor",
+    "decodeFailed": "çözülemedi"
   }
 }

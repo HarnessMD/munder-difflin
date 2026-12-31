@@ -13,7 +13,7 @@ faq:
   - q: "How long should a `CLAUDE.md` file be?"
     a: "Under 200 lines per file. Anthropic's memory docs say longer files use more context and reduce adherence, and that imports help you organise a long file but do not cut its context cost. Checked 26 Oct 2026."
   - q: "Does Claude Code read `AGENTS.md`?"
-    a: "Yes, from Claude Code v2.1.277. By default it reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it. The Project instructions setting in /config can make it read both."
+    a: "Yes, from Claude Code v2.1.277, and some sessions need v2.1.281. By default it reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in your working directory or above it. Your personal `~/.claude/CLAUDE.md` does not count. The Project instructions setting in /config can make it read both."
   - q: "Should `CLAUDE.md` be committed to git?"
     a: "The project `CLAUDE.md`, yes: Anthropic's best practices page says to check it into git so your team can contribute. Keep personal notes in `CLAUDE.local.md` and add that file to `.gitignore`."
   - q: "Why does Claude ignore my `CLAUDE.md`?"
@@ -26,7 +26,7 @@ Running several Claude Code agents? [Munder Difflin](https://harnessmd.com/downl
 
 ## What is a `CLAUDE.md` file?
 
-A plain markdown file of instructions that Claude Code loads at the start of every session. The memory docs say each session "begins with a fresh context window", and `CLAUDE.md` is how your build commands, conventions and rules carry over. Claude writes a second kind of memory itself, auto memory, from your corrections.
+A plain markdown file of instructions that Claude Code loads at the start of every session. The memory docs say each session "begins with a fresh context window", and `CLAUDE.md` is how your build commands, conventions and rules carry over. Claude writes a second kind of memory itself, auto memory, from your corrections. If files stop being enough, see [what Hindsight saves and where the text goes](/blog/what-is-hindsight/).
 
 One line matters more than the rest: Claude treats `CLAUDE.md` "as context, not enforced configuration". It is advice Claude reads, not a lock.
 
@@ -69,7 +69,9 @@ Write lines you could check. The docs give examples: "Use 2-space indentation" i
 - Never edit files in `generated/`.
 ```
 
-A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule.
+A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule. For web pages, write your colours and typefaces down and let the [Claude frontend design skill](/blog/claude-frontend-design-skill/) plan the look.
+
+For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes.
 
 ## How long should `CLAUDE.md` be?
 
@@ -85,17 +87,17 @@ The best practices page asks of every line: "Would removing this cause Claude to
 
 ## Does Claude Code read `AGENTS.md`?
 
-Yes, from v2.1.277, but not next to a `CLAUDE.md` by default. The memory docs say Claude reads `AGENTS.md` when you have no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it. Add any one of those and `AGENTS.md` stops loading.
+Yes, from v2.1.277 (v2.1.281 for some sessions), but not next to a `CLAUDE.md` by default. The memory docs say Claude reads `AGENTS.md` when you have no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it. Your personal `~/.claude/CLAUDE.md` and managed instructions can load alongside `AGENTS.md`.
 
-To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **Project instructions** in `/config` to `claude-md-and-agents-md` so Claude reads both. Codex, OpenCode and Pi all read `AGENTS.md`, so one shared file keeps a mixed team in step.
+To keep one file for every agent, import `AGENTS.md` from `CLAUDE.md`, or set **Project instructions** in `/config` to `claude-md-and-agents-md` so Claude reads both. Codex, OpenCode and Pi all read `AGENTS.md`, so one shared file keeps a mixed team in step. Our [`AGENTS.md` best practices](/blog/agents-md-best-practices/) guide covers what to write in that shared file.
 
-<figure class="mg" data-scene="junction"><img src="/blog/assets/media/claude-md-best-practices/junction.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small blue cart rolls along a white rail toward a junction with two tracks, one to a card labelled Claude file and one to a card labelled Agents file. A yellow switch flips the cart toward the Agents file when the Claude file card fades out, then a third track appears labelled Both."><figcaption>By default Claude Code reads the shared agents file only when it finds no Claude file of its own, per Anthropic's memory docs on 26 Oct 2026.</figcaption></figure>
+<figure class="mg" data-scene="junction"><img src="/blog/assets/media/claude-md-best-practices/junction.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small blue cart rolls along a white rail toward a junction with two tracks, one to a card labelled Claude file and one to a card labelled Agents file. A yellow switch flips the cart toward the Agents file when the Claude file card fades out, then a third track appears labelled Both."><figcaption>By default, Claude Code reads the shared agents file when there is no project or local Claude file in the working folder or above it. Personal and managed files can load alongside it.</figcaption></figure>
 
 ## How do you keep `CLAUDE.md` up to date?
 
 Treat it like code. The best practices page says to check it into git and review it when things go wrong. Run `/init` for a starter file, `/context` to confirm it loaded and `/memory` to list and open your memory files. From v2.1.283, `/doctor prompt-audit` looks for stale instructions, missing files and contradictions, and changes nothing until you say so.
 
-If one rule keeps slipping, the page suggests adding "IMPORTANT" to that line alone. If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
+If one rule keeps slipping, the best practices page once suggested adding "IMPORTANT" to it. Anthropic's December playbook says newer models apply all caps too widely, so write the rule as a plain sentence with its reason ([Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/)). If a rule must hold every time, the memory docs point to a PreToolUse hook instead; see [Claude Code hooks explained](/blog/claude-code-hooks-explained/).
 
 ## `CLAUDE.md` best practices at a glance, checked 26 Oct 2026
 

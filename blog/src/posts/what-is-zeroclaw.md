@@ -78,6 +78,6 @@ Tools include a shell, a browser, HTTP calls, hardware and custom MCP servers. O
 
 The [v0.8.5 release](https://github.com/zeroclaw-labs/zeroclaw/releases/tag/v0.8.5), published 5 Sep 2026, spans "454 commits from 73 contributors". It introduces ZeroRelay and ZeroRouter, lets the dashboard keep several conversations open per agent, and adds Grok Build ACP and Atlas Cloud as providers. It also removes or narrows several deprecated features, so the notes ask you to read the breaking changes before upgrading plugins, skills and other integrations.
 
-Our view: ZeroClaw suits someone who wants an always on assistant, likes one config file and may want to wire in hardware. For the container based alternative, see [what is NanoClaw](/blog/what-is-nanoclaw/), and for the bigger picture, [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/).
+Our view: ZeroClaw suits someone who wants an always on assistant, likes one config file and may want to wire in hardware. For the container based alternative, see [what is NanoClaw](/blog/what-is-nanoclaw/), and for the bigger picture, [Hermes Agent vs OpenClaw](/blog/hermes-agent-vs-openclaw/). For proving properties of Rust code in Lean, see [What Is Google Anneal? Rust Formal Verification in Lean 4](/blog/google-anneal/).
 
 <link rel="stylesheet" href="/blog/assets/media/what-is-zeroclaw/motion.css"><script defer src="/blog/assets/media/what-is-zeroclaw/motion.js"></script>

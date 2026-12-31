@@ -80,7 +80,7 @@ The headline accuracy is one column; the ones that catch unattended failures are
 
 ## Build an eval harness on your own work
 
-You don't need a research lab — you need a small, repeatable harness over tasks that look like yours.
+You don't need a research lab — you need a small, repeatable harness over [tasks that look like yours](/blog/ai-teammates/).
 A practical recipe, drawn from current
 [agent-evaluation practice](https://www.adaline.ai/blog/complete-guide-llm-ai-agent-evaluation-2026):
 

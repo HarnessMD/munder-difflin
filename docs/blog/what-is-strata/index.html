@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Is Strata LLM? GPU Fit and Strata vs Ollama</title>
+<meta name="description" content="Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler." />
+<link rel="canonical" href="https://munderdiffl.in/blog/what-is-strata/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What Is Strata LLM? GPU Fit and Strata vs Ollama" />
+<meta property="og:description" content="Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler." />
+<meta property="og:url" content="https://munderdiffl.in/blog/what-is-strata/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/what-is-strata/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art. A very tall robot is folded into an open computer case on a desk, head between the fans, knees up and both legs sticking out, one shoe off. A person with a screwdriver stands beside it, mouth open. Title: What is Strata?" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-30T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="Models" />
+<meta property="article:tag" content="Local-First" />
+<meta property="article:tag" content="Open Source" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What Is Strata LLM? GPU Fit and Strata vs Ollama" />
+<meta name="twitter:description" content="Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/what-is-strata/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art. A very tall robot is folded into an open computer case on a desk, head between the fans, knees up and both legs sticking out, one shoe off. A person with a screwdriver stands beside it, mouth open. Title: What is Strata?" />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What Is Strata LLM? What Fits Your Graphics Card, and Strata vs Ollama",
+  "description": "Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler.",
+  "image": ["https://munderdiffl.in/blog/assets/media/what-is-strata/hero.png"],
+  "datePublished": "2026-12-30T00:00:00.000Z",
+  "dateModified": "2026-12-30T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/what-is-strata/" },
+  "keywords": "strata llm, what is strata, strata qwen, strata vs ollama, strata vs llama.cpp",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/what-is-strata/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "What Is Strata LLM? What Fits Your Graphics Card, and Strata vs Ollama", "item": "https://munderdiffl.in/blog/what-is-strata/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Strata free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Strata's code is open source under the MIT licence and needs no account, by its README, read 27 Dec 2026. Each model it downloads has its own licence." } },
+    { "@type": "Question", "name": "Can Strata run Qwen on an 8 GB graphics card?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, by the maker's own page: each of its three Qwen4-35B-A3B packs starts on a card with 6 GB. On 8 GB the rest sits in RAM or on the drive, and answers come slower." } },
+    { "@type": "Question", "name": "Does Strata send my chats anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "Its safety page, read 27 Dec 2026, says there is no telemetry and that chats stay on your PC unless you add an outside model service, share the server, or let the agent search the web or open a page." } },
+    { "@type": "Question", "name": "Is Strata better than Ollama?", "acceptedAnswer": { "@type": "Answer", "text": "Our pick is Ollama when the model fits on your card, and Strata when a mixture of experts model is bigger than your card. That is our view from the makers' pages, not a speed test." } },
+    { "@type": "Question", "name": "Does Strata work with Claude Code and Codex?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The README lists Claude Code, Codex CLI, OpenCode and others, and strata connect prints the setup for each. The model that answers is then the local one." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">What Is Strata LLM? What Fits Your Graphics Card, and Strata vs Ollama</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">What Is Strata LLM? What Fits Your Graphics Card, and Strata vs Ollama</h1>
+    <p class="dek">Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2026-12-30">30 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/models/">Models</a>
+      <a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a>
+      <a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-is-strata-llm-and-how-does-it-work">What is Strata LLM, and how does it work?</a></li>
+          <li><a href="#what-fits-on-your-graphics-card">What fits on your graphics card?</a></li>
+          <li><a href="#what-do-you-give-up">What do you give up?</a></li>
+          <li><a href="#strata-vs-ollama-and-llamacpp-which-one-should-you-use">Strata vs Ollama and llama.cpp: which one should you use?</a></li>
+          <li><a href="#is-strata-safe-to-install">Is Strata safe to install?</a></li>
+          <li><a href="#which-licence-does-each-model-have">Which licence does each model have?</a></li>
+          <li><a href="#who-should-wait">Who should wait?</a></li>
+          <li><a href="#if-you-run-several-agents">If you run several agents</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-is-strata-llm-and-how-does-it-work">What is Strata LLM, and how does it work?</a></li>
+            <li><a href="#what-fits-on-your-graphics-card">What fits on your graphics card?</a></li>
+            <li><a href="#what-do-you-give-up">What do you give up?</a></li>
+            <li><a href="#strata-vs-ollama-and-llamacpp-which-one-should-you-use">Strata vs Ollama and llama.cpp: which one should you use?</a></li>
+            <li><a href="#is-strata-safe-to-install">Is Strata safe to install?</a></li>
+            <li><a href="#which-licence-does-each-model-have">Which licence does each model have?</a></li>
+            <li><a href="#who-should-wait">Who should wait?</a></li>
+            <li><a href="#if-you-run-several-agents">If you run several agents</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/what-is-strata/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. A very tall robot is folded into an open computer case on a desk, head between the fans, knees up and both legs sticking out, one shoe off. A person with a screwdriver stands beside it, mouth open. Title: What is Strata?">
+          </figure>
+        </div>
+
+        <p>Strata is a free app and engine that runs large AI models on a home PC by sharing the work between graphics card, RAM, processor and SSD. This Strata LLM guide covers Niko1221/Strata on GitHub, not other products with that name. For owners of an 8 to 32 GB card. Checked 27 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=what-is-strata&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="what-is-strata-llm-and-how-does-it-work">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-is-strata-llm-and-how-does-it-work" tabindex="-1">What is Strata LLM, and how does it work? <a class="anchor" href="#what-is-strata-llm-and-how-does-it-work" aria-hidden="true">#</a></h2>
+<p>It keeps the busiest parts of a model on your graphics card and the rest elsewhere in your PC. That suits mixture of experts models: many small parts, called experts, of which each word needs only a few. For Qwen3.8-Flash-Next, the project’s <a href="https://github.com/Niko1221/Strata/blob/main/docs/HOW_IT_WORKS.md">How it works</a> page, read 27 Dec 2026, describes this split:</p>
+<ul>
+<li><strong>Graphics card:</strong> the work each word needs, plus the experts asked for most.</li>
+<li><strong>RAM:</strong> all the experts. The processor computes the ones the card doesn’t hold.</li>
+<li><strong>SSD:</strong> a big lookup table, read a few rows at a time.</li>
+</ul>
+<figure class="mg" data-scene="stage"><img src="/blog/assets/media/what-is-strata/stage.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A small theatre is cut open from the side. Five tiny actors stand on the stage, labelled graphics card, many more wait in a room under it, labelled RAM, and a huge open book lies in the cellar, labelled SSD. A conductor taps: two actors sing on the stage, one sings from the waiting room, a mouse holds up a slip from the book, and the pieces join in one speech bubble. Tapping the scene plays it again."><figcaption>Graphics card, RAM and SSD each hold a part. In Qwen3.8-Flash-Next, the processor computes the experts not on the card.</figcaption></figure>
+<p>There is a desktop app and a terminal version, with a local address that tools such as Claude Code and Codex can use. The README lists NVIDIA RTX 20 to 50 cards, many AMD Radeon cards, Intel Arc and Apple Silicon Macs. For Arc it names Windows too, while the install guide says Linux only.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-fits-on-your-graphics-card">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="what-fits-on-your-graphics-card" tabindex="-1">What fits on your graphics card? <a class="anchor" href="#what-fits-on-your-graphics-card" aria-hidden="true">#</a></h2>
+<p>An 8 GB card can run the small packs, partly from RAM. The maker names a card size for each pack of <a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata">Qwen4</a> and <a href="https://huggingface.co/strata-engine/Inkling-2-Mini-Strata">Inkling 2 Mini</a>, and says smaller cards work too. Read 27 Dec 2026, with download sizes. Cells without a size, and Inkling at 32 GB, are our reading:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>PC graphics card</th>
+<th>Qwen4-35B-A3B</th>
+<th>Inkling 2 Mini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 GB</td>
+<td>Compact, partly in RAM</td>
+<td>SQ-10, partly in RAM</td>
+</tr>
+<tr>
+<td>12 GB</td>
+<td>Compact, 15.3 GB, partly in RAM</td>
+<td>SQ-10, 10.47 GB</td>
+</tr>
+<tr>
+<td>16 GB</td>
+<td>Compact or Balanced, partly in RAM</td>
+<td>SQ-15, 14.35 GB</td>
+</tr>
+<tr>
+<td>24 GB</td>
+<td>Balanced, 24.9 GB, partly in RAM</td>
+<td>SQ-20, 19.37 GB</td>
+</tr>
+<tr>
+<td>32 GB</td>
+<td>Ultra, 28.08 GB</td>
+<td>SQ-20, 19.37 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each Qwen4 pack needs a lookup table: 11.52 GB, or 21.76 GB on a PC with plenty of RAM. SQ-20’s size is the README’s; Compact’s and Balanced’s are from the <a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.30">notes of version 0.2.30</a>, 12 Dec 2026. The pack pages list older, smaller files.</p>
+<p>Models bigger than your card, by the maker’s <a href="https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md">model guide</a>:</p>
+<ul>
+<li><strong>Qwen3.8-Flash-Next:</strong> the two smallest standard sizes fit with 48 GB of RAM. The three smaller ones download 66 to 76 GB. On a 12 GB RTX 5070 with 64 GB of RAM, the smallest wrote 94 tokens a second in a short chat, the maker’s own figure from an older engine.</li>
+<li><strong>Hy4.1-Flash:</strong> runs on graphics cards from 12 GB, with RAM and the SSD taking the rest, say the <a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.43">notes of version 0.2.43</a>, 25 Dec 2026. Its engine replaces the one for Hy4-Flash, which the guide still lists.</li>
+</ul>
+<p>With less RAM, Strata can read experts from the SSD, which the guide calls “much slower”.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-do-you-give-up">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-do-you-give-up" tabindex="-1">What do you give up? <a class="anchor" href="#what-do-you-give-up" aria-hidden="true">#</a></h2>
+<p>Some speed when a model spills off the card, some quality in the small packs. The maker’s own figures:</p>
+<ul>
+<li><strong>Speed:</strong> on an RTX 5070 Ti with 16 GB, Inkling 2 Mini wrote 88.0 tokens a second with SQ-15, which fits, and 54.2 with SQ-20, partly in RAM. That was with a speed helper since replaced.</li>
+<li><strong>Quality:</strong> on 36 test prompts, Qwen4 Compact picked the same next word as the original about 94.6% of the time, Balanced 97.2 to 97.6% and Ultra 97.6 to 97.8%, say the <a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.34">notes of version 0.2.34</a>, 18 Dec 2026. The first Compact pack, of 4 Dec, had 89.3%.</li>
+</ul>
+<figure class="mg" data-scene="parrots"><img src="/blog/assets/media/what-is-strata/parrots.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A big parrot, labelled the original, and a tiny one, labelled the Compact pack, show the same pictures in their speech bubbles: a fish, a sun, a cup. A person ticks each one. Then the big parrot shows a cake and the tiny one a boot, and that line stays empty. A label reads same next word 89.3% of the time. Tapping the scene plays it again."><figcaption>The first Compact pack, by the maker's own figure of 4 Dec 2026: now and then, a boot. The newer one is closer.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="strata-vs-ollama-and-llamacpp-which-one-should-you-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="strata-vs-ollama-and-llamacpp-which-one-should-you-use" tabindex="-1">Strata vs Ollama and llama.cpp: which one should you use? <a class="anchor" href="#strata-vs-ollama-and-llamacpp-which-one-should-you-use" aria-hidden="true">#</a></h2>
+<p>We’d pick Ollama if the model fits on your card, Strata if a mixture of experts model doesn’t, and llama.cpp if you like setting things yourself.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Strata</th>
+<th>Ollama</th>
+<th>llama.cpp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bigger than the card</td>
+<td>Its main job</td>
+<td><a href="https://docs.ollama.com/faq">Can split</a> a model between card and RAM</td>
+<td><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">Options</a> keep experts in RAM and cache some on the card</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Its own list of supported families</td>
+<td>Its library, or <a href="https://docs.ollama.com/import">imported</a> GGUF files</td>
+<td>“more than 150 architecture variants”</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>MIT</td>
+<td>MIT</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="sofa"><img src="/blog/assets/media/what-is-strata/sofa.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two small flats side by side. On the left an agent carries an armchair straight into the living room and sits down, labelled fits your card. On the right an agent takes a very long sofa apart and puts one piece in the living room, one in the hall and one in the cellar, labelled bigger than your card. A cat walks along all three. Tapping the scene plays it again."><figcaption>Fits your card: take the simple tool. Bigger than your card: that is the case for Strata.</figcaption></figure>
+<p>So Strata isn’t alone in splitting a model. Its case is ready packs made for card sizes. More: <a href="/blog/best-local-llm-by-memory/">local models by memory</a>, <a href="/blog/is-ollama-good-for-coding/">Ollama for coding</a> and <a href="/blog/llama-cpp-1-0/">llama.cpp 1.0</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="is-strata-safe-to-install">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="is-strata-safe-to-install" tabindex="-1">Is Strata safe to install? <a class="anchor" href="#is-strata-safe-to-install" aria-hidden="true">#</a></h2>
+<p>It has no telemetry by its own <a href="https://github.com/Niko1221/Strata/blob/main/docs/SAFETY.md">safety page</a>, which says there has been no outside security audit yet. From that page, read 27 Dec 2026:</p>
+<ul>
+<li><strong>What it downloads:</strong> the engine for your card, and models from Hugging Face or ModelScope.</li>
+<li><strong>Windows will warn you:</strong> the installer isn’t code signed yet. Get it only from the project’s <a href="https://github.com/Niko1221/Strata/releases/latest">release page</a>.</li>
+<li><strong>The terminal version installs with a script:</strong> save it and read it first.</li>
+<li><strong>It can update an engine by itself:</strong> the terminal’s <code>strata launch</code> does so for some models, such as Qwen4 and Inkling 2 Mini. <code>STRATA_NO_AUTO_UPDATE=1</code> turns that off.</li>
+<li><strong>The app has a coding agent:</strong> keep it in Manual, the default, where it asks before it changes anything. It reads files without asking, and what you approve can reach any file your account can.</li>
+</ul>
+<p>After the terminal install, print the plan first. The guide says the plan downloads and changes nothing:</p>
+<pre class="language-bash"><code class="language-bash">strata launch <span class="token parameter variable">--plan</span> <span class="token parameter variable">--family</span> inkling-2-mini <span class="token parameter variable">--model</span> SQ-15</code></pre>
+
+        </section>
+        <section class="sec" aria-labelledby="which-licence-does-each-model-have">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="which-licence-does-each-model-have" tabindex="-1">Which licence does each model have? <a class="anchor" href="#which-licence-does-each-model-have" aria-hidden="true">#</a></h2>
+<p>Each has its own; only the engine is Strata’s MIT. The ten in the README, by their Hugging Face pages, read 27 Dec 2026:</p>
+<ul>
+<li><strong>Apache 2.0:</strong> Qwen4-35B-A3B, Qwen3.6-35B-A3B, Inkling 2 Mini and Muse Glimmer 1.5. The last two add a usage policy.</li>
+<li><strong>MIT:</strong> DeepSeek-V4.1-Flash, Ling 3.2 Air, Ornith 1.5.</li>
+<li><strong>Their own licence:</strong> Qwen3.8-Flash-Next (Qwen Community License 1.0), Hy4.1-Flash (Tencent Hy License) and Mistral’s NemoChonk Nano Preview (Mistral 5 Ecosystem licence). All three ask some businesses that offer the model as a service to get a separate licence. Qwen’s asks makers of AI work assistants too. Mistral’s asks any company with over $1 billion in yearly revenue, short internal tests aside.</li>
+</ul>
+<p>Variants can differ, so check the page of the exact file.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="who-should-wait">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="who-should-wait" tabindex="-1">Who should wait? <a class="anchor" href="#who-should-wait" aria-hidden="true">#</a></h2>
+<p>Anyone who needs a settled tool: Strata published six versions from 23 to 25 Dec 2026. Ask first if the PC belongs to your employer. The ready made PC engines need a processor with AVX2, FMA and F16C, says the install guide.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="if-you-run-several-agents">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
+          <h2 id="if-you-run-several-agents" tabindex="-1">If you run several agents <a class="anchor" href="#if-you-run-several-agents" aria-hidden="true">#</a></h2>
+<p><a href="https://harnessmd.com/download?src=what-is-strata&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More in our <a href="/blog/topics/concepts/">Concepts hub</a>.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is Strata free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Strata&#39;s code is open source under the MIT licence and needs no account, by its README, read 27 Dec 2026. Each model it downloads has its own licence.</p></details>
+          <details><summary>Can Strata run Qwen on an 8 GB graphics card?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, by the maker&#39;s own page: each of its three Qwen4-35B-A3B packs starts on a card with 6 GB. On 8 GB the rest sits in RAM or on the drive, and answers come slower.</p></details>
+          <details><summary>Does Strata send my chats anywhere?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Its safety page, read 27 Dec 2026, says there is no telemetry and that chats stay on your PC unless you add an outside model service, share the server, or let the agent search the web or open a page.</p></details>
+          <details><summary>Is Strata better than Ollama?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Our pick is Ollama when the model fits on your card, and Strata when a mixture of experts model is bigger than your card. That is our view from the makers&#39; pages, not a speed test.</p></details>
+          <details><summary>Does Strata work with Claude Code and Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The README lists Claude Code, Codex CLI, OpenCode and others, and strata connect prints the setup for each. The model that answers is then the local one.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>Read 27 Dec 2026:</p>
+<ul>
+<li>Strata: <a href="https://github.com/Niko1221/Strata">README</a>, <a href="https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md">install guide</a></li>
+<li>llama.cpp: <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">1.0 announcement</a></li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/what-is-strata/motion.css"><script defer src="/blog/assets/media/what-is-strata/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/models/">Models</a><a class="chip c-plain" href="/blog/tags/local-first/">Local-First</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-ai-distillation/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-ai-distillation/">What Is AI Distillation? The Claude and Grok Report, Explained</a></h3>
+    <p>AI distillation trains one model on another&#39;s answers. How it works, what was reported about Grok and Claude, and whose answers your company may train on.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-an-agentic-os/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-an-agentic-os/">What Is an Agentic OS? Five Questions Before You Pay for One</a></h3>
+    <p>An agentic OS is a layer that runs several AI agents, not a new Windows. Five questions to test one, real examples, and how to build a small one yourself.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/what-is-hindsight/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2026-12-31">31 Dec 2026</time></p>
+    <h3><a href="/blog/what-is-hindsight/">What Is Hindsight? AI Memory for Agents, Privacy, and Hindsight vs Mem0</a></h3>
+    <p>Hindsight gives Claude Code and Codex a memory between sessions. What it saves, where the text goes, what it costs, vs Mem0, and when a file is enough.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

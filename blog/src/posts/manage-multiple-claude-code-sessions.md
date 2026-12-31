@@ -98,7 +98,7 @@ add sessions.
 
 Two to four sessions are manageable with the habits above. Past that, the overhead curve bends the
 wrong way — you spend more time being the message bus and the traffic cop than you save running the
-sessions in parallel. That's the signal to move from "managing sessions" to running a **team**.
+[sessions in parallel](/blog/parallel-coding-agents/). That's the signal to move from "managing sessions" to running a **team**.
 
 A harness automates all four habits at once:
 
@@ -127,6 +127,8 @@ the same progression with the orchestration layer in view.
 - [ ] When you can't say what every session is doing, you have too many — consolidate or coordinate.
 
 ---
+
+To read every agent in one place instead of checking each app, see [AI Agent Manager: Run Every Agent From One Office](/blog/ai-agent-manager/).
 
 When the checklist starts feeling like a second job, that's what a [multi-agent harness](https://munderdiffl.in/#what) like Munder Difflin automates: roles,
 isolated agents, shared memory, and a single committer, all on your own machine.

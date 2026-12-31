@@ -15,7 +15,7 @@ faq:
   - q: "Is there a Pi alternative with permissions built in?"
     a: "Yes. Claude Code has permission modes, from Manual, which asks before edits and commands, to auto, which runs actions with background safety checks. Codex CLI runs in a sandbox and asks before it leaves the workspace or uses the network. Pi's README says it does not include a built in permission system and points to containers or a sandbox instead, as of 26 Oct 2026."
   - q: "Can I keep Pi and use other agents too?"
-    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of the CLIs it runs, next to Claude Code, Codex and OpenCode."
+    a: "Yes. Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Pi is one of the CLIs it runs, next to Claude Code, Codex and OpenCode. There, Pi and OpenCode need our Pro, Max or Teams plan."
   - q: "Which Pi alternative works outside the terminal?"
     a: "Hermes Agent, Munder Difflin and Goose. Munder Difflin is a desktop app. Hermes Agent's README says it runs in Telegram, Discord, Slack, WhatsApp, Signal and the CLI from one gateway. Goose ships a desktop app and a CLI. Both checked 26 Oct 2026."
 ---
@@ -34,7 +34,7 @@ Our view: people look past Pi when they want features in the box rather than fea
 - **No permission system.** In its words: "Pi does not include a built-in permission system for restricting filesystem, process, network, or credential access." It runs with your user's permissions and points to containers or a sandbox for limits.
 - **Terminal and code.** Pi works in the terminal, in print or JSON mode, over RPC and through a TypeScript SDK. Chat apps, schedules and work beyond code need something else.
 
-None of this is a flaw for people who like to build their own agent. Pi is MIT licensed, and release v1.4.0 shipped on 21 Oct 2026.
+None of this is a flaw for people who like to build their own agent. Pi is MIT licensed, and release v1.4.0 shipped on 21 Oct 2026. Since 21 Dec 2026 its maker also has Pi Roam, a public alpha that goes beyond code: see [what is an agentic OS](/blog/what-is-an-agentic-os/).
 
 <figure class="mg" data-scene="kit"><img src="/blog/assets/media/pi-agent-alternatives/kit.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A small white kit box labelled Pi opens to show three empty dashed slots labelled Subagents, Plan mode and Permissions. A yellow tag drops beside them reading Add with extensions."><figcaption>Pi skips subagents and plan mode and has no built in permission system, per its README on 26 Oct 2026.</figcaption></figure>
 
@@ -60,16 +60,16 @@ Seven tools pass, each live with a release in October 2026.
 
 | Tool | Licence | Models | Price as of 26 Oct 2026 |
 | --- | --- | --- | --- |
-| Pi | MIT | 15+ providers, Ollama included | Free; you pay your model provider. |
+| Pi | MIT | 40+ providers (27 Dec 2026), Ollama too | Free; you pay your model provider. |
 | OpenCode | MIT | 75+ LLM providers, local included | Free to use. |
-| Munder Difflin | MIT | The CLIs you run, Pi included | Free and open source. |
+| Munder Difflin | MIT | The CLIs you run, Pi included | Free and open source; Pi needs our Pro, Max or Teams plan. |
 | Claude Code | None listed on GitHub | Claude | In Pro, $20 if billed monthly (26 Oct 2026). |
 | Codex CLI | Apache 2.0 | OpenAI | CLI from Plus, $20 a month (26 Oct 2026), or an API key. |
 | Hermes Agent | MIT | Any model, Nous Portal and OpenRouter among them | Free; you pay your model provider. |
 | Goose | Apache 2.0 | 15+ providers, Ollama included | Free and open source. |
 | Crush | FSL 1.1, MIT future licence | OpenAI or Anthropic compatible APIs | Free; you pay your model provider. |
 
-The rows are our selection. Licences come from GitHub and prices from each vendor's page, all read on 26 Oct 2026. Pi's provider count is from our [Pi explainer](/blog/what-is-pi-agent/), checked 2 Oct 2026.
+The rows are our selection. Licences come from GitHub and prices from each vendor's page, all read on 26 Oct 2026. Pi's provider count is from our [Pi explainer](/blog/what-is-pi-agent/), checked 27 Dec 2026.
 
 <figure class="mg" data-scene="dial"><img src="/blog/assets/media/pi-agent-alternatives/dial.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A big round selector dial on a white card has seven stops labelled OpenCode, Munder Difflin, Claude Code, Codex CLI, Hermes Agent, Goose and Crush. The pointer turns from stop to stop, and a small blue card under the dial shows each tool's Best for line."><figcaption>Pick by who you already pay and what the work is.</figcaption></figure>
 

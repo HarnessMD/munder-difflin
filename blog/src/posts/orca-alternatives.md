@@ -2,6 +2,7 @@
 title: "Orca Alternatives: 6 Picks for Parallel Coding Agents (Nov 2026)"
 description: "Orca runs coding agents in parallel worktrees, free under MIT. Six Orca alternatives with platforms, licence and price, checked 19 Nov 2026."
 date: 2026-11-19
+updated: 2026-12-30
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -14,9 +15,9 @@ faq:
   - q: "Is Orca free?"
     a: "Yes. Orca's FAQ, read 19 Nov 2026, says \"Orca is completely free and open source under the MIT license.\" You bring your own agent subscriptions, and its docs say \"Orca does not sell managed VPS hosting.\""
   - q: "What is the closest Orca alternative?"
-    a: "Our view: T3 Code, because it is also free, MIT licensed, and drives the agents on your machine from a desktop, the web or a phone. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a Cloud Office that keeps working with your computer off."
+    a: "Our view: T3 Code, because it is also free, MIT licensed, and drives the agents on your machine from a desktop, the web or a phone. Munder Difflin comes second, for a team of agents across all kinds of knowledge work, coding included, with a paid Cloud Office that keeps working with your computer off."
   - q: "Orca vs Conductor: which should I pick?"
-    a: "Our view: Orca if you need Windows or Linux, or would rather not wait to see what Conductor's move to Meta brings. Conductor's site, read 19 Nov 2026, says \"Conductor is joining Meta\", and its announcement says Conductor Cloud \"will shut down over the next few weeks\". Orca's migration guide says Conductor workspaces are ordinary git worktrees that Orca opens in place."
+    a: "Our view: Orca if you need Windows or Linux, or would rather not wait to see what Conductor's move to Meta brings. Conductor is now at Meta. Its announcement, read 28 Dec 2026, has crossed out the shutdown of Conductor Cloud and says \"We'll still be developing Conductor.\" Orca's migration guide says Conductor workspaces are ordinary git worktrees that Orca opens in place."
   - q: "Is there an open source Orca alternative?"
     a: "Yes. On 19 Nov 2026, per their own pages, T3 Code was MIT licensed, Munder Difflin was free and open source, Paradev was MIT licensed, and Emdash Classic and Herdr were Apache 2.0."
 ---
@@ -50,20 +51,20 @@ Six, each opened on 19 Nov 2026.
 | Tool | Where it runs | Licence and price, 19 Nov 2026 |
 | --- | --- | --- |
 | T3 Code | macOS, Windows, Linux, web, iOS, Android | MIT, free |
-| Munder Difflin | Your computer, or the Cloud Office | Free and open source |
+| Munder Difflin | Your computer, or its paid Cloud Office | App free and open source |
 | Emdash | Classic on macOS, Windows, Linux; 2.0 in early access | Classic is Apache 2.0, open source |
 | Paradev | macOS; Linux experimental | MIT; free tier and paid plans |
 | Herdr | macOS, Linux, Windows, iPhone, iPad, Android | Apache 2.0, free |
-| Conductor | macOS, iOS; joining Meta | No price on its site |
+| Conductor | macOS, iOS, cloud; now at Meta | No price on its site |
 | Orca, for comparison | macOS, Windows, Linux, iOS, Android | MIT, free |
 
 ## 1. T3 Code: the closest match to Orca
 
-T3 Code is the nearest fit: free, MIT licensed, with desktop, web and phone apps. Its [README](https://github.com/pingdotgg/t3code), read 19 Nov 2026, says "T3 Code runs the coding agents on your machine and gives them one fast interface." Each thread "can work in its own worktree", and asked "Wait, what are you selling me?", it answers "Nothing." [v0.1.10](https://github.com/pingdotgg/t3code/releases/tag/v0.1.10) came out on 17 Nov 2026. We think it suits people who want to "Let Claude hand a task to Codex."
+T3 Code is the nearest fit: free, MIT licensed, with desktop, web and phone apps. Its [README](https://github.com/pingdotgg/t3code), read 19 Nov 2026, says "T3 Code runs the coding agents on your machine and gives them one fast interface." Each thread "can work in its own worktree", and asked "Wait, what are you selling me?", it answers "Nothing." [v0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) came out on 26 Dec 2026. We think it suits people who want to "Let Claude hand a task to Codex."
 
 ## 2. Munder Difflin: a team of agents for more than code
 
-Munder Difflin is the pick when the work is wider than code. [harnessmd.com](https://harnessmd.com), read 19 Nov 2026, says agents "take on any knowledge work you can describe: research, writing, design, planning, support and operations, and code too." Its [README](https://github.com/HarnessMD/munder-difflin), read the same day, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin is the pick when the work is wider than code. [harnessmd.com](https://harnessmd.com), read 19 Nov 2026, says agents "take on any knowledge work you can describe: research, writing, design, planning, support and operations, and code too." Its [README](https://github.com/HarnessMD/munder-difflin), read the same day, says it "Wraps Claude Code, Antigravity (Gemini), OpenAI Codex" and lists "Per-agent git worktrees. Optional isolation so parallel agents never collide on branches." Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off. Setup: [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Emdash: if your work starts in an issue tracker
 
@@ -77,9 +78,9 @@ Paradev, formerly Superset, sells the hosted cloud workspaces Orca does not. Its
 
 Herdr began as a terminal tool and is now a desktop and phone app. The [Herdr site](https://herdr.dev), read 19 Nov 2026, says "Herdr is an app for running coding agents that you shape by asking." Agents "run in herdr-core, so they keep going when you close the window". It lists macOS on Apple silicon, Linux and Windows, plus iPhone, iPad and Android. It says "The app, herdr-core and Herdr TUI are open source under Apache 2.0." More in our [herdr alternatives](/blog/herdr-alternatives/) guide.
 
-## 6. Conductor: a Mac app that is joining Meta
+## 6. Conductor: a Mac app, now at Meta
 
-Conductor's [home page](https://www.conductor.build), read 19 Nov 2026, says it plainly: "Conductor is joining Meta." It also says "Conductor runs the first-party Claude Code, Codex, Cursor, and OpenCode agents under the hood", shows version 0.96.0 on 18 Nov 2026, and lists macOS, iOS and an API. Its [announcement](https://www.conductor.build/announcement), read the same day, says Conductor Cloud "will shut down over the next few weeks" and "We'll still be developing Conductor." More in [Conductor alternatives](/blog/conductor-alternatives/).
+Conductor's [home page](https://www.conductor.build), read 28 Dec 2026, says "Building Conductor at Meta". The app runs "Claude Code, Codex, Cursor, OpenCode, Muse Code, and Antigravity agents under the hood", shows version 0.107.1 of 21 Dec 2026, and lists macOS, iOS and an API. Its [announcement](https://www.conductor.build/announcement) has crossed out the shutdown of Conductor Cloud and says "We'll still be developing Conductor." More in [Conductor alternatives](/blog/conductor-alternatives/).
 
 ## Orca vs Conductor: which should you pick?
 

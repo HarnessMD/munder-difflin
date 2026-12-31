@@ -122,6 +122,6 @@ For another match up, see [Gemini 4 Argon vs Claude Opus 5.5](/blog/gemini-4-arg
 
 ## Where does a team of agents fit?
 
-We think a team works best with an expensive model on review and a cheaper one on volume. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code, Codex and Gemini CLI, take work in from Slack and webhooks, and use MCP servers, skills and plugins. Its Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. Start with [the install guide](/blog/how-to-install-and-use-munder-difflin/).
+We think a team works best with an expensive model on review and a cheaper one on volume. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its agents run on engines such as Claude Code and Codex, take work in from Slack and webhooks, and use MCP servers, skills and plugins. Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off. Start with [the install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 <link rel="stylesheet" href="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/motion.css"><script defer src="/blog/assets/media/qwen4-max-vs-claude-opus-5-5/motion.js"></script>

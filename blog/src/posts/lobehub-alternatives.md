@@ -17,7 +17,7 @@ faq:
   - q: "Is LobeChat the same as LobeHub?"
     a: "The licence file in the lobehub/lobehub repo still names the project LobeChat, and on 16 Nov 2026 the old lobehub/lobe-chat repo address led to lobehub/lobehub. The README's text calls it LobeHub."
   - q: "What is the closest LobeHub alternative?"
-    a: "Our view: LibreChat. Its README, read 16 Nov 2026, lists agents, an agent marketplace, MCP servers and skills over many model providers, and the repo is MIT. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office."
+    a: "Our view: LibreChat. Its README, read 16 Nov 2026, lists agents, an agent marketplace, MCP servers and skills over many model providers, and the repo is MIT. Munder Difflin is the pick for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office."
   - q: "Which LobeHub alternative works offline?"
     a: "Jan's repo, read 16 Nov 2026, describes it as \"an open source alternative to ChatGPT that runs 100% offline on your computer\". Open WebUI's README calls it a platform \"built to run entirely offline\"."
 ---
@@ -57,7 +57,7 @@ Five tools, as of 16 Nov 2026, each with a release or commit in the previous 30 
 | Tool | What it is | Runs | Licence | Last release or commit |
 | --- | --- | --- | --- | --- |
 | LibreChat | Self hosted chat with agents | Your server | MIT | [Commit, 16 Nov 2026](https://github.com/LibreChat-AI/LibreChat/commits/main) |
-| Munder Difflin | A team of AI agents for knowledge work | Desktop app; Cloud Office | MIT | Commit, 16 Nov 2026 |
+| Munder Difflin | A team of AI agents for knowledge work | Desktop app; paid Cloud Office | MIT | Commit, 16 Nov 2026 |
 | Open WebUI | Self hosted AI platform | Server or desktop app | Open WebUI License | [v0.13.3, 8 Nov 2026](https://github.com/open-webui/open-webui/releases/tag/v0.13.3) |
 | Cherry Studio | Desktop AI workstation | Desktop; mobile | AGPL-3.0 | [v2.2.2, 13 Nov 2026](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.2) |
 | Jan | Offline chat app | Desktop | Apache 2.0 | [v0.8.8, 28 Oct 2026](https://github.com/janhq/jan/releases/tag/v0.8.8) |
@@ -70,7 +70,7 @@ LibreChat is a self hosted chat platform with agents, and we think the nearest m
 
 ## 2. Munder Difflin: a team of agents on your computer or in the cloud
 
-Munder Difflin runs a team of AI agents for you, on your computer or in the Cloud Office. Its [README](https://github.com/HarnessMD/munder-difflin), read 16 Nov 2026, describes "a self-coordinating team: each agent gets long-term memory, a mailbox, and a desk on a 2D office floor". Agents run on engines such as Claude Code, Codex and Gemini CLI, with MCP servers, skills and plugins, and take work from Slack or a webhook. The Cloud Office keeps your agents in the cloud, always on, so work goes on with your computer off. The README adds: "The source code is licensed under the MIT License." We think it suits research, writing, ops and code side by side. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of AI agents for you, on your computer or in its paid Cloud Office. Its [README](https://github.com/HarnessMD/munder-difflin), read 16 Nov 2026, describes "a self-coordinating team: each agent gets long-term memory, a mailbox, and a desk on a 2D office floor". Agents run on engines such as Claude Code and Codex, with MCP servers, skills and plugins, and take work from Slack or a webhook. Its paid Cloud Office keeps your agents in the cloud, always on, so work goes on with your computer off. The README adds: "The source code is licensed under the MIT License." We think it suits research, writing, ops and code side by side. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Open WebUI: self hosted and built to run offline
 
@@ -89,7 +89,7 @@ Jan is a desktop chat app that runs models on your own computer. Its [repo](http
 Pick one by where the work runs and who shares it. Our view:
 
 - LibreChat for one self hosted team chat with agents.
-- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for all kinds of knowledge work, on your computer or in its paid Cloud Office.
 - Open WebUI for local models on your own server.
 - Cherry Studio for a desktop app with agents and no server.
 - Jan for offline chat on one computer.

@@ -1,0 +1,40 @@
+{#- One page per kind of work, /blog/for/<slug>/. Expects `aud` from audience.njk. -#}
+{%- set pair = collections.posts | pickPosts(aud.pair, landing.soon) -%}
+{%- set rest = collections.posts | pickPosts(aud.posts, landing.soon) -%}
+<header class="wrap ix-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li><a href="{{ '/' | u }}">Blog</a></li><li><a href="{{ '/#for-you' | u }}">For your work</a></li><li aria-current="page">{{ aud.name }}</li></ol></nav>
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{ aud.who }}</p>
+  <h1 class="ix-title sm">{{ aud.title }}</h1>
+  <p class="ix-lead">{{ aud.answer }}</p>
+</header>
+{%- if pair.length %}
+<section class="wrap ix-sec first" aria-labelledby="aud-pair">
+  <div class="ix-sec-head"><h2 id="aud-pair">Read {{ "these two" if pair.length == 2 else "this" }} first</h2></div>
+  <div class="pair-grid">
+    {%- for p in pair %}{% set board = "aud" %}{% include "corkboard/card.njk" %}{% endfor %}
+  </div>
+</section>
+{%- endif %}
+<section class="wrap ix-sec" aria-labelledby="aud-more">
+  <div class="ix-sec-head"><h2 id="aud-more">{{ "More guides" if pair.length else "Guides" }}</h2></div>
+  <div class="topic-grid full">
+    {%- for p in rest %}{% set board = "aud" %}{% include "corkboard/card.njk" %}{% endfor %}
+  </div>
+</section>
+<section class="wrap ix-sec" aria-labelledby="aud-setup">
+  <div class="ix-sec-head">
+    <h2 id="aud-setup">Set it up in Munder Difflin</h2>
+    <p>Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer.</p>
+  </div>
+  <div class="topic-grid full">
+    {%- for p in collections.posts | pickPosts(aud.guides, landing.soon) %}{% set board = "aud" %}{% include "corkboard/card.njk" %}{% endfor %}
+  </div>
+</section>
+<nav class="wrap ix-sec" aria-labelledby="aud-other">
+  <div class="ix-sec-head"><h2 id="aud-other">Other kinds of work</h2></div>
+  <div class="ix-chips wrapall">
+    {%- for a in landing.audiences %}{% if a.slug != aud.slug %}
+    <a class="chip c-plain" href="{{ ('/for/' + a.slug + '/') | u }}">{{ a.name }}</a>
+    {%- endif %}{% endfor %}
+  </div>
+</nav>

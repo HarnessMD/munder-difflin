@@ -24,7 +24,7 @@ faq:
 
 Install Ollama 0.15.0 or newer and run `ollama launch claude`: it asks for a model, configures Claude Code and starts it. By hand, on Ollama 0.14.0 or newer, set `ANTHROPIC_BASE_URL=http://localhost:11434`, `ANTHROPIC_AUTH_TOKEN=ollama` and an empty `ANTHROPIC_API_KEY`, then run `claude --model qwen3-coder` or another Ollama tag.
 
-That gives you one Claude Code session on a local model. If you want local models working next to Claude Code rather than instead of it, you can wire each agent by hand, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs a floor of CLI agents on your machine. As of 0.5.2, its Add agent screen lists eight local Ollama models for OpenCode, Crush and Pi agents, alongside Claude Code agents on your normal Claude login. Picking one sets the model name only: you still pull the weights (the tooltip shows the `ollama pull` command), OpenCode and Crush need your Ollama address in Settings, AI Engines, and Pi agents read your `~/.pi/agent/models.json`. Claude Code agents get no Ollama setting, so for those, use the steps below.
+That gives you one Claude Code session on a local model. If you want local models working next to Claude Code rather than instead of it, you can wire each agent by hand, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs a floor of CLI agents on your machine. As of 0.5.2, its Add agent screen lists eight local Ollama models for OpenCode, Crush and Pi agents (only Crush starts on Free), alongside Claude Code agents on your normal Claude login. Picking one sets the model name only: you pull the weights (the tooltip shows the `ollama pull` command), OpenCode and Crush need your Ollama address in Settings, AI Engines, and Pi agents read your `~/.pi/agent/models.json`. Claude Code agents get no Ollama setting, so use the steps below.
 
 If you are here because a Pro or Max plan keeps running dry rather than for privacy, [getting more out of a Claude Code Max plan](/blog/claude-code-max-plan-tips/) may fix it without changing models.
 
@@ -36,11 +36,11 @@ Anthropic does not back it: its [LLM gateway docs](https://code.claude.com/docs/
 
 ## What does ollama launch claude do?
 
-It does the wiring for you. Added in Ollama 0.15.0, it lets you pick a model, configures Claude Code and starts a session. Per Ollama's release notes, 0.15.6 made it download missing models and 0.30.11 made it install Claude Code when absent.
+It does the wiring for you. Added in Ollama 0.15.0, it lets you pick a model, configures Claude Code and starts a session. Per Ollama's release notes, 0.15.6 made it download missing models and 0.30.11 made it install Claude Code when absent. Run one: the first lets you choose a model, the second names it.
 
 ```bash
-ollama launch claude                       # choose a model, then start
-ollama launch claude --model qwen3-coder   # name the model up front
+ollama launch claude
+ollama launch claude --model qwen3-coder
 ```
 
 For scripts and CI, Ollama 0.18.0 added `--yes`, which skips every prompt and requires `--model`.

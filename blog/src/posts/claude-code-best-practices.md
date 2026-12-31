@@ -14,18 +14,20 @@ faq:
   - q: "How long should `CLAUDE.md` be?"
     a: "Short. Anthropic's memory docs say to target under 200 lines per `CLAUDE.md` file, because longer files consume more context and reduce adherence. The best practices page suggests asking of each line whether removing it would cause Claude to make mistakes, and cutting it if not."
   - q: "When should I use plan mode in Claude Code?"
-    a: "Anthropic's best practices page says planning is most useful when you are uncertain about the approach, when the change touches multiple files, or when you are unfamiliar with the code. For small, clear fixes it says to ask Claude directly. Its rule of thumb: if you could describe the diff in one sentence, skip the plan."
+    a: "Use it when you are unsure about the approach, when the change touches several files, or when the code is new to you. For small, clear fixes, ask Claude directly. A rule of thumb: if you could describe the diff in one sentence, skip the plan."
   - q: "How do I get fewer permission prompts in Claude Code?"
     a: "Anthropic's best practices page says to pre-approve the tools you trust with /permissions and let sandboxed commands run without asking with /sandbox. With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions, per the permission modes docs."
   - q: "Can I run more than one Claude Code session at once?"
-    a: "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer."
+    a: "Yes. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (a research preview) and agent teams (experimental and disabled by default). Munder Difflin is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer."
 ---
 
 The core Claude Code best practices, from Anthropic's own docs, are to give Claude a check it can run, plan before coding, keep `CLAUDE.md` short and clear context between unrelated tasks. Checked 15 Oct 2026.
 
-To run several sessions at once, you can also use [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it. New to the tool itself? Read [how to use Claude Code](/blog/how-to-use-claude-code/) first, or browse the [Guides hub](/blog/topics/guides/).
+To run several sessions at once, you can also use [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Our [install guide](/blog/how-to-install-and-use-munder-difflin/) covers it. New to the tool itself? Read [how to use Claude Code](/blog/how-to-use-claude-code/) first, or browse the [Guides hub](/blog/topics/guides/).
 
-Every tip below comes from [Anthropic's best practices page](https://code.claude.com/docs/en/best-practices) unless it names another Anthropic page or says "Our view".
+Anthropic's December playbook moves many of these habits into your setup: [Rethinking Claude Code best practices, explained](/blog/rethinking-claude-code-best-practices/).
+
+Every tip below comes from [Anthropic's best practices page](https://code.claude.com/docs/en/best-practices) as it stood on 15 Oct 2026, unless it names another Anthropic page or says "Our view". Anthropic has since rewritten that page, so the quotes may no longer be on it.
 
 ## Why does the context window shape every tip?
 
@@ -45,13 +47,13 @@ For harder gates, the same page lists a `/goal` condition, a Stop hook that bloc
 
 ## 2. Explore first, then plan, then code
 
-Separate research and planning from implementation, so Claude does not solve the wrong problem. Anthropic's best practices page gives four phases: explore, plan, implement, commit. Enter plan mode by pressing `Shift+Tab` until the status bar shows plan mode on, or start with:
+Separate research and planning from implementation, so Claude does not solve the wrong problem. Anthropic's best practices page gives four phases: explore, plan, implement, commit. Start a session in plan mode with:
 
 ```bash
 claude --permission-mode plan
 ```
 
-Press `Ctrl+G` to edit the plan in your text editor before Claude proceeds. The page also says "If you could describe the diff in one sentence, skip the plan." More in our [plan mode guide](/blog/how-to-use-claude-code-plan-mode/).
+Press `Ctrl+G` to edit the plan in your text editor before Claude proceeds. Skip the plan if you could describe the diff in one sentence. More in our [plan mode guide](/blog/how-to-use-claude-code-plan-mode/).
 
 <figure class="mg" data-scene="map"><img src="/blog/assets/media/claude-code-best-practices/map.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A paper treasure map unrolls. A dotted route draws itself from a start mark to a cross, and only then does a solid line follow the dots, step by step."><figcaption>Draw the route, then walk it: explore, plan, implement, commit, from Anthropic's best practices page.</figcaption></figure>
 
@@ -93,14 +95,14 @@ Run `/clear` between unrelated tasks. Anthropic's best practices page says that 
 
 ## 9. Run several sessions side by side
 
-Run several sessions in parallel. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because "a fresh context improves code review". Our [multiple sessions guide](/blog/manage-multiple-claude-code-sessions/) covers the setups.
+Run several sessions in parallel. Anthropic's best practices page lists worktrees, the desktop app, cloud sessions, agent view (research preview) and agent teams (experimental and disabled by default). It also suggests a Writer and Reviewer pair, because "a fresh context improves code review". If you used the built in advisor for that, it turns off from 5 January 2027: here is [how to keep a second opinion](/blog/claude-code-advisor/). Our [multiple sessions guide](/blog/manage-multiple-claude-code-sessions/) covers the setups. On GitHub, [Claude Ship](/blog/what-is-claude-ship/) (Anthropic, 23 Nov 2026) reviews pull requests.
 
 ## Claude Code best practices at a glance, from Anthropic's docs, checked 15 Oct 2026
 
 | Practice | What to do | Where in the docs |
 | --- | --- | --- |
 | Verify | Give a test, build or screenshot check | Give Claude a way to verify its work |
-| Plan | `Shift+Tab` to plan mode, then implement | Explore first, then plan, then code |
+| Plan | `claude --permission-mode plan`, then implement | Explore first, then plan, then code |
 | Be specific | Name files, constraints, patterns; use `@` | Provide specific context in your prompts |
 | `CLAUDE.md` | `/init`, then prune; under 200 lines | Write an effective `CLAUDE.md`; memory docs |
 | Permissions | `/permissions` and `/sandbox` | Configure permissions |

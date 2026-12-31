@@ -1,0 +1,7 @@
+{#- Topic chips for the board headers. `current` is a topic slug, or "all". -#}
+<nav class="ix-chips" aria-label="Topics">
+  <a class="chip" href="{{ '/' | u }}"{% if current == "all" %} aria-current="page"{% endif %}>All <span class="n">{{ collections.posts.length }}</span></a>
+  {%- for c in collections.categories %}
+  <a class="chip {{ corkboard.chipClass[c.slug] or 'c-plain' }}" href="{{ ('/topics/' + c.slug + '/') | u }}"{% if current == c.slug %} aria-current="page"{% endif %}>{{ c | catLabel }} <span class="n">{{ c.posts.length }}</span></a>
+  {%- endfor %}
+</nav>

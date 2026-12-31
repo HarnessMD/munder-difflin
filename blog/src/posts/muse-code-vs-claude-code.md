@@ -3,6 +3,7 @@ title: "Muse Code vs Claude Code: Plans, Prices, Models and Where They Run"
 seoTitle: "Muse Code vs Claude Code (Oct 2026): Plans, Models, Platforms"
 description: "Muse Code vs Claude Code, checked 14 Oct 2026: the main plans and monthly prices, the models each runs, where each installs, and which one to pick."
 date: 2026-10-14
+updated: 2026-12-27
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -44,15 +45,16 @@ Muse Code starts lower, at $5.00 a month on 14 Oct 2026; Claude Code needs a pai
 | Muse Code Maximum Usage | $200.00/month | 80x more usage than the Everyday Usage plan |
 | Claude Free | $0 | No Claude Code |
 | Claude Pro | $17 per month with annual subscription discount ($200 billed up front); $20 if billed monthly | Claude Code |
-| Claude Max | From $100 per month | 5x or 20x more usage than Pro |
+| Claude Max (27 Dec 2026) | $100 per month | 5x Pro's usage |
+| Claude Ultra (27 Dec 2026) | $200 per month | 10x Pro's usage each week |
 
 <figure class="mg" data-scene="bells"><img src="/blog/assets/media/muse-code-vs-claude-code/bells.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four bells hang on a string, growing in size from left to right, tagged Everyday Usage, High Usage, Power Usage and Maximum Usage. Each rings in turn as a price tag reading $5.00, $15.00, $50.00 and $200.00 swings beneath it."><figcaption>Muse Code's four plans, from $5.00 to $200.00 a month. Meta's Muse Code page, read 14 Oct 2026.</figcaption></figure>
 
-Both sell usage in 5 hour windows. Anthropic's pricing page says every plan's limits reset on a rolling five-hour session window, paid plans add weekly limits, and Claude Code "shares the same usage limits as the rest of your plan". Meta's page gives no weekly limit for Muse Code. Our [Claude Code pricing guide](/blog/how-much-does-claude-code-cost/) covers the API route too.
+Both sell usage in 5 hour windows, except on verified Ultra accounts. Anthropic's pricing page, read 27 Dec 2026, says most accounts have a rolling five-hour limit, paid plans add weekly limits, and Claude Code "shares the same usage limits as the rest of your plan". Meta's page gives no weekly limit for Muse Code. Our [Claude Code pricing guide](/blog/how-much-does-claude-code-cost/) covers the API route too.
 
 ## Which models do they use?
 
-Muse Code uses Meta's Muse models, and Claude Code uses Claude models. Every Muse Code plan lists Muse Spark, Muse Wonder and Muse Image, and Power Usage adds "the most powerful Muse models, including Muse Wonder Full". Meta's page also claims Muse Code is "Co-trained" with those models for "Better tool use, fewer retries and higher-quality output than a generic wrapper."
+Muse Code uses Meta's Muse models, and Claude Code uses Claude models. Every Muse Code plan lists Muse Spark, Muse Wonder and Muse Image, and Power Usage adds "the most powerful Muse models, including Muse Wonder Full". Meta's page also claims Muse Code is "Co-trained" with those models for "Better tool use, fewer retries and higher-quality output than a generic wrapper. Where Muse Code sits in Meta's wider plan is in [Meta's AI strategy, with dates](/blog/meta-ai-strategy/)."
 
 <figure class="mg" data-scene="umbrellas"><img src="/blog/assets/media/muse-code-vs-claude-code/umbrellas.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two umbrella stands stand side by side. Umbrellas tagged Muse Spark, Muse Wonder and Muse Image drop into the stand marked Muse Code, and umbrellas tagged Claude models drop into the stand marked Claude Code."><figcaption>Muse models in Muse Code, Claude models in Claude Code. Meta's Muse Code page and Anthropic's pricing page, 14 Oct 2026.</figcaption></figure>
 
@@ -62,13 +64,10 @@ The model table on Meta's Muse Code page listed muse-spark-1.3 with a 1M context
 
 Claude Code runs on more surfaces, by each vendor's own list. Claude Code's overview names the terminal, IDE extensions for VS Code and JetBrains, a desktop app and the web at claude.ai/code. Meta's page offers "Muse Code in your CLI" and says "Available for MacOS and Windows."
 
-The terminal installs are near twins, down to the pipe into bash:
+The terminal installs are near twins, down to the pipe into bash. The first line is Muse Code's, from Meta's Muse Code page. The second is Claude Code's on macOS, Linux and WSL, from Anthropic's overview:
 
 ```bash
-# Muse Code, from Meta's Muse Code page
 curl -fsSL https://dev.meta.ai/install.sh | bash
-
-# Claude Code on macOS, Linux and WSL, from Anthropic's overview
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
@@ -89,6 +88,6 @@ We think the models matter more than the agents here, so try both on a real task
 
 ## Can you use both?
 
-Yes. They are separate installs with separate sign-ins, and both vendors list MacOS and Windows. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. Muse Code is not on its list of supported agents, so run Muse Code in its own terminal. Start with [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Yes. They are separate installs with separate sign-ins, and both vendors list MacOS and Windows. [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. Its engines include Claude Code but not Muse Code, so run Muse Code in its own terminal. Start with [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 <link rel="stylesheet" href="/blog/assets/media/muse-code-vs-claude-code/motion.css"><script defer src="/blog/assets/media/muse-code-vs-claude-code/motion.js"></script>

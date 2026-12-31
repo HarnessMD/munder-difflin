@@ -124,7 +124,7 @@ It's less compelling if you're building a system at a scale where you genuinely 
 store's throughput and you're willing to give up readability for it. For a hive of a handful to a few
 dozen agents, markdown-first is the durable, debuggable default. For the plain-English version of why
 agents forget and what shared memory changes, see
-[how to give Claude Code long-term memory](/blog/give-claude-code-long-term-memory/).
+[how to give Claude Code long-term memory](/blog/give-claude-code-long-term-memory/). For notes on a subject instead, see [the Karpathy LLM wiki](/blog/karpathy-llm-wiki/).
 
 ## FAQ
 
@@ -136,6 +136,8 @@ rather than reading them all. The markdown scales as storage; the index scales a
 and the next mining pass picks up the change. Try that with a vector store.
 
 ---
+
+To teach an agent a client's style rules once and see them followed the next week, read [AI Agent Memory: Teach an Agent a Client's Style Once](/blog/ai-agent-memory/).
 
 Munder Difflin gives every agent a plain `memory.md` plus
 [a shared semantic palace mined from it](https://munderdiffl.in/#how) — readable, diffable, and

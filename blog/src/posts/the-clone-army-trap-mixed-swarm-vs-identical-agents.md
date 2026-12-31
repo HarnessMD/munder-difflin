@@ -87,7 +87,8 @@ for a result that a smaller, better-organized team would have produced with less
 ## What a mixed swarm does differently
 
 A mixed-capability swarm isn't "the same idea, but cheaper agents." It's a different *structure*, and the
-structure is where the wins come from.
+structure is where the wins come from. We now call this structure a team rather than a swarm, and
+[agent swarm or agent team?](/blog/agent-swarm-vs-agent-team/) explains why.
 
 - **An orchestrator that routes by tier.** Instead of ten peers, you have one lead that sees the whole job,
   decomposes it, and sends each subtask to the [right capability tier](/blog/do-more-with-less-model-routing/):

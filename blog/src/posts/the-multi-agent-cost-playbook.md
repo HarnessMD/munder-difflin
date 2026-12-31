@@ -83,7 +83,7 @@ For what each Claude plan and model costs as of September 2026, see [how much Cl
 
 ## Lever 4 — Context discipline: don't pay to re-read everything, N times
 
-The multiplier nobody budgets for: every agent's context window is a **recurring per-turn cost**, and in
+The multiplier [nobody budgets for](/blog/how-much-do-startups-spend-on-ai/): every agent's context window is a **recurring per-turn cost**, and in
 a fleet you pay it N times over. Keeping each agent's context **scoped** to only what its task needs,
 summarizing or compacting long histories, and not broadcasting full shared state into every agent's
 window are direct cost levers — not just hygiene. Cheaper recall is another reason a hive leans on

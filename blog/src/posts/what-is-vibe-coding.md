@@ -23,7 +23,7 @@ Vibe coding is building software by describing what you want to an AI model and 
 
 If you have ever asked an AI to build something and just run what came back, you have already vibe coded. The line that matters is not which tool you use but whether anyone checks what it produced, and that line matters more when several agents write code at once, which is the job of a [multi-agent harness](/blog/what-is-a-multi-agent-harness/), an app that runs several AI agents together.
 
-You can do that checking yourself, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs several AI coding agents as a team on your computer. Each agent gets its own job and can run a different AI, such as Anthropic's Claude Code or OpenAI's Codex, so one builds a feature while another reviews it. Michael, the lead agent, hands out the work, and anything that needs your decision waits on an ASK ME board until you answer.
+You can do that checking yourself, or use [Munder Difflin](https://harnessmd.com/download), a free and open source desktop app that runs several AI agents as a team on your computer. Each agent gets its own job and can run a different AI, such as Anthropic's Claude Code or OpenAI's Codex, so one builds a feature while another reviews it. Michael, the lead agent, hands out the work, and anything that needs your decision waits on an ASK ME board until you answer.
 
 ## What does vibe coding mean?
 
@@ -41,7 +41,7 @@ Collins noticed. It named vibe coding its [Word of the Year 2025](https://blog.c
 
 ## Is vibe coding bad?
 
-No, not for the jobs it fits. Karpathy himself said it was not too bad for throwaway weekend projects, and that is still the honest range: a prototype to show an idea, a personal script that renames your photos, a one page internal tool or a demo you will delete on Friday. If it breaks, you lose an afternoon.
+No, not for the jobs it fits. Karpathy himself said it was not too bad for throwaway weekend projects, and that is still the honest range: a prototype to show an idea, a personal script that renames your photos, a one page internal tool or a demo you will delete on Friday. If it breaks, you lose an afternoon. For vibe coding at full volume, see [how to vibe code like xQc](/blog/how-to-vibe-code-like-xqc/), the streamer who builds games live by giving orders to swarms of AI agents.
 
 It bites in three places.
 
@@ -53,7 +53,7 @@ It bites in three places.
 
 Keep the speed of prompting and add a check wherever a mistake gets expensive. Three habits cover most of it.
 
-**Plan before editing.** Ask the agent for a plan and approve it before any file changes. In Claude Code that is [plan mode](/blog/how-to-use-claude-code-plan-mode/), where it reads files and proposes a plan but makes no edits until you approve ([Claude Code common workflows](https://code.claude.com/docs/en/common-workflows)). We tried it on 14 Sep 2026 with Claude Code 2.1.270 in an empty folder (output trimmed):
+**Plan before editing.** Ask the agent for a plan and approve it before any file changes. In Claude Code that is [plan mode](/blog/how-to-use-claude-code-plan-mode/), where it reads files and proposes a plan before starting the work ([Claude Code common workflows](https://code.claude.com/docs/en/common-workflows)). We tried it on 14 Sep 2026 with Claude Code 2.1.270 in an empty folder (output trimmed):
 
 ```
 $ claude -p --permission-mode plan --model sonnet "Create a file called hello.txt containing the word hi."
@@ -62,7 +62,7 @@ $ ls
 $
 ```
 
-It wrote the plan and stopped. The folder stayed empty, because nobody had said yes. In a normal session, pressing `Shift+Tab` cycles to plan mode.
+It wrote the plan and stopped. The folder stayed empty, because nobody had said yes. For a normal session, start with `claude --permission-mode plan`. Shell commands can still change files while it plans.
 
 **Make a test the finish line.** Tell the agent the task is done when a named test command passes, and have it paste the output. A green run you can see beats "all tests pass" in a summary. [How AI agents verify their own work](/blog/how-ai-agents-verify-their-own-work/) covers how to make agents prove what they claim.
 

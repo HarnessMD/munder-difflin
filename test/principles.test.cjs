@@ -20,6 +20,7 @@ const approvedNow = (file) => {
   try { return require('node:crypto').createHash('sha256').update(fs.readFileSync(file, 'utf8')).digest('hex'); } catch { return undefined; }
 };
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 
 const electron = require.resolve('electron');
 require.cache[electron] = { id: electron, filename: electron, loaded: true,
@@ -39,7 +40,7 @@ const RULES = [
 
 async function floor(t, rules = RULES) {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-principles-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'god', name: 'God', provider: 'claude', cwd: home, isGod: true });
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
@@ -159,7 +160,7 @@ test('a reload that changes them gives them on the next prompt; removing every p
 
 test('rides along with the standing goal in one block', async (t) => {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-principles-goal-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
   fs.mkdirSync(path.join(hive.root(), 'policy'), { recursive: true });
@@ -203,7 +204,7 @@ test('a guardrail.json written after start is not given to anyone', async (t) =>
 
 test('the engine gives principles only from the file it loaded, with its backstops', (t) => {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-principles-engine-')));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeHive(root));
   const file = path.join(root, 'policy', 'guardrail.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const e = new PolicyEngine(root, () => {}, () => [], () => true);

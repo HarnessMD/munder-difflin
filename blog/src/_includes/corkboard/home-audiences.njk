@@ -1,0 +1,28 @@
+{#- Part 1 of the blog home: one card per kind of work (src/_data/landing.js). -#}
+<section class="wrap ix-sec" id="for-you" aria-labelledby="for-you-h">
+  <div class="ix-sec-head">
+    <h2 id="for-you-h">For your work</h2>
+    <p>Pick what you do. Each page collects the guides for that kind of work.</p>
+  </div>
+  <div class="aud-grid">
+    {%- for a in landing.audiences %}
+    {%- set picks = collections.posts | pickPosts(a.pair.concat(a.posts), landing.soon) %}
+    {%- set ch = a.cover | heroInfo %}
+    <div class="aud">
+      {%- if ch %}
+      <a class="thumb" href="{{ ('/for/' + a.slug + '/') | u }}" tabindex="-1" aria-hidden="true"><img src="{{ ch.src }}" width="{{ ch.width }}" height="{{ ch.height }}" alt=""{% if loop.index > 4 %} loading="lazy"{% endif %} decoding="async"></a>
+      {%- endif %}
+      <div class="body">
+        <h3><a href="{{ ('/for/' + a.slug + '/') | u }}">{{ a.name }}</a></h3>
+        <p class="who">{{ a.who }}</p>
+        <ul>
+          {%- for p in picks | limit(2) %}
+          <li><a href="{{ p.url | u }}">{{ p.data.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        <a class="all" href="{{ ('/for/' + a.slug + '/') | u }}">All {{ picks.length }} guides<span class="sr"> for {{ a.name | lower }}</span></a>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

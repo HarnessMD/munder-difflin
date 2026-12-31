@@ -1,0 +1,57 @@
+/* Dark evidence panels for "Is the AI singularity already here?". Pairs with motion.js. */
+.prose figure.mg.sx { margin: 36px 0; }
+.prose figure.mg.sx > img { display: block; width: 100%; height: auto; border: 1px solid #0F0B17; border-radius: 18px; }
+.sx figcaption { font: 500 14.5px/1.55 var(--sans, Inter, system-ui, sans-serif); color: #44423C; padding-top: 11px; }
+.sx-stage { container-type: inline-size; position: relative; overflow: hidden; box-sizing: border-box; background: #0F0B17; color: #F7F3EA; border: 1px solid #0F0B17; border-radius: 18px; padding: clamp(18px, 4cqi, 30px); font: 500 16px/1.5 var(--sans, Inter, system-ui, sans-serif); }
+.sx-stage * { box-sizing: border-box; }
+.prose .sx-stage p { max-width: none; }
+.sx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 6px; }
+.sx-k { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid #FFCA54; border-radius: 999px; color: #FFCA54; font: 700 11.5px/1 var(--mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; }
+.sx-t { font: 800 clamp(20px, 4.2cqi, 29px)/1.18 var(--sans, Inter, system-ui, sans-serif); letter-spacing: -.025em; margin: 10px 0 14px; text-wrap: balance; }
+.sx-n { font-size: 14.5px; line-height: 1.5; color: #BFB5CE; }
+.sx-src { margin-top: 14px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .15); font: 500 12.5px/1.5 var(--mono, "JetBrains Mono", ui-monospace, monospace); color: #BFB5CE; }
+.sx-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sx-stage svg text { font-family: var(--sans, Inter, system-ui, sans-serif); }
+.sx-stage svg .mut { fill: #BFB5CE; }
+.sx-b { appearance: none; min-height: 40px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .38); border-radius: 10px; background: transparent; color: #F7F3EA; font: 650 14.5px/1.2 var(--sans, Inter, system-ui, sans-serif); cursor: pointer; }
+.sx-b:hover { border-color: #FFCA54; }
+.sx-b[aria-pressed="true"] { background: #F7F3EA; border-color: #F7F3EA; color: #0F0B17; }
+.sx-b.y { background: #FFCA54; border-color: #FFCA54; color: #0F0B17; }
+.sx-b:focus-visible, .sx-stage [tabindex]:focus-visible, .sx-r:focus-visible { outline: 3px solid #9AD8FF; outline-offset: 2px; }
+.sx-again { min-height: 32px; padding: 5px 11px; font-size: 13px; border-color: rgba(255, 255, 255, .25); color: #BFB5CE; }
+.sx-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 14px; }
+.sx-r { flex: 1 1 200px; width: 100%; height: 32px; margin: 0; accent-color: #FFCA54; cursor: grab; }
+.sx-say { min-height: 3em; margin-top: 12px; font-size: 16px; }
+.sx-say b { color: #FFCA54; }
+.sx-meters { display: grid; gap: 9px; margin-top: 16px; }
+.sx-meter { display: grid; grid-template-columns: minmax(0, 15em) 1fr 5.8em; align-items: center; gap: 4px 12px; font-size: 15px; }
+.sx-meter b { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sx-track { height: 14px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.sx-fill { display: block; height: 100%; width: calc(var(--w) * var(--m, 1)); border-radius: 4px; }
+@container (max-width: 520px) { .sx-meter { grid-template-columns: 1fr 5.8em; } .sx-meter span:first-child { grid-column: 1 / -1; } }
+.sx-big { font: 800 clamp(32px, 9cqi, 64px)/1 var(--sans, Inter, system-ui, sans-serif); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.sx-two { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@container (min-width: 600px) { .sx-two { grid-template-columns: 1fr 1fr; } }
+.sx-card { border: 1px solid rgba(255, 255, 255, .2); border-radius: 14px; background: #1A1426; padding: 15px 16px; }
+.sx-card.off { opacity: .45; }
+.sx-q { font: 700 clamp(17px, 3cqi, 20px)/1.36 var(--sans, Inter, system-ui, sans-serif); margin: 0 0 10px; }
+.sx-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font: 700 11.5px/1 var(--mono, "JetBrains Mono", ui-monospace, monospace); color: #0F0B17; background: #7FD8AE; white-space: nowrap; }
+.sx-chip.l { background: #B69CFF; } .sx-chip.s { background: #9AD8FF; } .sx-chip.y { background: #FFCA54; } .sx-chip.g { background: #D9D2E3; }
+.sx-list { display: grid; gap: 9px; }
+.sx-msg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 13px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 11px; background: #1A1426; font-size: 15px; }
+.sx-tl { position: relative; display: grid; gap: 12px; padding-left: 26px; }
+.sx-tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: rgba(255, 255, 255, .3); transform: scaleY(var(--k, 1)); transform-origin: top; }
+.sx-tl > div { position: relative; }
+.sx-tl > div::before { content: ""; position: absolute; left: -24px; top: 20px; width: 11px; height: 11px; border-radius: 50%; background: #FFCA54; border: 1px solid #0F0B17; }
+/* the exhibits stick and stack on tall, wide screens; motion.js sets the class only where every card fits */
+@media (min-width: 1100px) {
+  .sx-stack > section { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 24px; align-items: start; margin-bottom: 40px; }
+  .prose .sx-stack > section > h3 { grid-column: 1 / -1; margin: 10px 0 12px; }
+  .prose .sx-stack > section > figure.mg.sx { margin: 0; }
+  .prose .sx-stack > section > ul { margin: 0; }
+  .prose .sx-stack > section > ul > li { font-size: 16.5px; line-height: 1.55; }
+}
+.sx-stack.on > section { position: sticky; top: 70px; background: var(--panel, #fff); padding-bottom: 14px; border-top: 1px solid #E3DFD3; }
+.sx-does { display: grid; gap: 10px; margin-top: 12px; }
+.sx-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { .sx-again, .sx-row { display: none; } }

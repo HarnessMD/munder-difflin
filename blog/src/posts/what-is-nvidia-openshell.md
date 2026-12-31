@@ -87,15 +87,17 @@ Four other ways to box an agent in, each read on 11 Nov 2026:
 | Claude Code sandbox | Shell commands only | Your machine, enforced by the OS |
 | E2B | The whole agent session | A cloud microVM |
 
-**Plain Docker.** Docker's [overview](https://docs.docker.com/get-started/docker-overview/) calls a container "a loosely isolated environment" and says it is "relatively well isolated from other containers and its host machine" by default.
+**Plain Docker.** Docker's [Engine security docs](https://docs.docker.com/engine/security/), read 28 Nov 2026, say processes in a container "cannot see, and even less affect, processes running in another container, or in the host system." They also warn that "the default set of capabilities and mounts given to a container may provide incomplete isolation".
 
 **Gondolin for Pi.** Pi's [containerization guide](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/containerization.md) describes [Gondolin](https://github.com/earendil-works/gondolin) as "a local Linux micro-VM": Pi stays on the host and its built in tools run in the VM. It warns that commands there "inherit the host process environment", so it is no credential boundary by default. Gondolin's GitHub repo calls it experimental, and the GitHub API lists its last release as v0.14.0 on 22 Oct 2026.
 
-**Claude Code's sandbox.** Anthropic's [sandboxing docs](https://code.claude.com/docs/en/sandboxing) describe "a boundary that the operating system enforces around the shell commands Claude runs on your machine". The docs say it is off by default, runs on macOS, Linux and WSL2, and leaves file tools, MCP servers and hooks outside it.
+**Claude Code's sandbox.** Anthropic's [sandboxing docs](https://code.claude.com/docs/en/sandboxing) say your operating system limits the shell commands Claude runs, but that this "isn't a security boundary" (read 28 Dec 2026). It is off by default, runs on macOS, Linux and WSL2, and leaves file tools, local MCP servers and command hooks outside it.
 
 **E2B.** The [E2B](https://e2b.dev/) site promises "An isolated machine for every AI agent", one microVM per session, in its cloud or your own AWS, GCP or Azure account.
 
-Our view: OpenShell if you need per host rules and keys the agent never sees, Docker if a plain fence will do, Claude Code's sandbox if Claude Code is your only agent.
+Our view: OpenShell if you need per host rules and keys the agent never sees, Docker if a plain fence will do, Claude Code's sandbox to catch mistakes if Claude Code is your only agent.
+
+[Shirudo](/blog/what-is-shirudo/), from OpenAI and Cisco on 23 Nov 2026, is another open source security runtime, one that protects running Linux systems while patches roll out.
 
 If you run several agents side by side, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 

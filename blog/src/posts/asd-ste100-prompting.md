@@ -26,9 +26,9 @@ Add "explain this in ASD-STE100, about 80% of the way" to a prompt and the answe
 
 <figure class="mg" data-scene="ladder"><img src="/blog/assets/media/asd-ste100-prompting/ladder.png" width="1360" height="765" loading="lazy" decoding="async" alt="Animation. Five grey lines of messy text shrink into five short clean lines, turn into the boxes of a diagram, then into a web page with a bar chart and a slider, then into a video player."><figcaption>The four tricks in order: clean writing, a diagram, a web page, a video.</figcaption></figure>
 
-The trick comes from [a post by Andrej Karpathy](https://x.com/karpathy/status/2105819303471976479) on 2 Oct 2026. Karpathy helped start OpenAI and [joined Anthropic's pretraining team](https://www.searchenginejournal.com/karpathy-llm-aircraft-manual-writing/591813/) in May 2026. His post had more than 6.7 million views when we checked.
+The trick comes from a post Andrej Karpathy wrote on 2 Oct 2026. Karpathy helped start OpenAI and [joined Anthropic's pretraining team](https://www.searchenginejournal.com/karpathy-llm-aircraft-manual-writing/591813/) in May 2026. His post had more than 6.7 million views when we checked.
 
-If your AI work is code, [Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. More how to posts sit in our [Guides hub](/blog/topics/guides/).
+[Munder Difflin](https://harnessmd.com/download?src=asd-ste100-prompting&cta=intro) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup. More how to posts sit in our [Guides hub](/blog/topics/guides/).
 
 ## What is ASD-STE100?
 
@@ -136,6 +136,8 @@ His advice is to push the boundaries and be surprised.
 
 The same holds when agents write code for you: the limit is how fast you can check their work. [Plan mode in Claude Code](/blog/how-to-use-claude-code-plan-mode/) helps before the work starts, and [context engineering](/blog/context-engineering-for-ai-agents/) decides what the agent reads. These four tricks help at the other end, when the answer comes back.
 
-Start with the 80% line today. It costs seven words.
+Karpathy's notes on coding agents also led to a rules file that he did not write himself: see [the Karpathy CLAUDE.md](/blog/karpathy-claude-md/). For drafts that read like a chatbot wrote them, see [how to make ChatGPT sound more human](/blog/make-chatgpt-sound-more-human/).
+
+Start with the 80% line today. It costs seven words. To have ChatGPT apply a line like this in every chat, put it in your [custom instructions](/blog/chatgpt-custom-instructions/).
 
 <link rel="stylesheet" href="/blog/assets/media/asd-ste100-prompting/motion.css"><script defer src="/blog/assets/media/asd-ste100-prompting/motion.js"></script>

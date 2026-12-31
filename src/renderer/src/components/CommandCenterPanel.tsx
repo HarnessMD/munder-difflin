@@ -681,9 +681,9 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
           dir={rtl ? 'auto' : undefined}
           value={dispatchText}
           onChange={(e) => setDispatchText(e.target.value)}
-          rows={2}
+          rows={3}
           placeholder={t('commandCenter.dispatchPlaceholder', { godName })}
-          style={textareaStyle}
+          style={{ ...textareaStyle, resize: 'vertical', minHeight: 58 }}
         />
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
           <PixelButton variant="primary" size="sm" onClick={dispatch} disabled={!dispatchText.trim()}>

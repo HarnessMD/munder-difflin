@@ -5,7 +5,8 @@
  *
  *   The chip     sits in the title bar, before the theme button. One
  *                cell per engine the person picked: its mark and its fullest
- *                window, percent used, above that figure's own bar.
+ *                window, percent used, above that figure's own bar. An engine
+ *                with several model groups has one cell per group, by name.
  *                Fixed order, so a mark never moves. Only the closest engine,
  *                and only from 80 percent, adds its reset time. Amber from 80,
  *                never red. All engines, Closest only or Icon only, and it
@@ -33,13 +34,14 @@ import { ClaudeCodeLogo, LimitsMark } from './LimitsLogo';
 import { Icon } from '../Icon';
 import { PixelButton } from '../PixelButton';
 import {
-  AGE_TAG_MINUTES, CODEX_BLOCKS, blocksUsed, closestEngine, fillWidth, freshness, fullestWindow, groupsOf, isHot, keepOrder, leftPercent, minutesBetween, pctText,
-  planName, readLimitsPrefs, readWhileRunning, statusOf, timeAtEnd, wholePct, writeLimitsPrefs,
+  AGE_TAG_MINUTES, CODEX_BLOCKS, blocksUsed, chipMeters, closestEngine, fillWidth, freshness, groupShortName, groupsOf, isHot, keepOrder, leftPercent, minutesBetween, pctText,
+  planName, readLimitsPrefs, readWhileRunning, statusGroups, statusOf, timeAtEnd, wholePct, writeLimitsPrefs,
   type LimitsLook, type LimitsPrefs, type WindowMeter
 } from './limitsView';
 
-/** The chip reads what is kept every minute (no engine is asked); its first read, and opening the panel, ask again. */
+/** The chip reads what is kept every minute and asks engines fresh every 15 minutes; its first read, and opening the panel, ask sooner (capped by main's 5-min cooldown). */
 const POLL_MS = 60_000;
+const FRESH_EVERY_MS = 15 * 60_000;
 /** Check now turns at least this long: inside the 5 minute cooldown the answer is instant, and the click must still show. */
 const MIN_TURN_MS = 500;
 const PANEL_WIDTH = 430;
@@ -59,20 +61,26 @@ function useLimits() {
   const [checking, setChecking] = useState(false);
   // The fresh reads still out: the minute's read of what is kept must not end a check that is running.
   const fresh = useRef(0);
+  const lastFresh = useRef(0);
 
   /** `start`: the first read asks the engines too, quietly (no "Checking"), so the panel's first open has them. */
   const read = useCallback(async (isFresh: boolean, start = false) => {
+    const ask = isFresh || start;
+    if (ask) lastFresh.current = Date.now();
     if (isFresh) { fresh.current += 1; setChecking(true); }
     // A failed read keeps the figures already here; with none, it says so.
-    await window.cth.usageLimits({ fresh: isFresh || start }).then((s) => setOwn(s), () => setOwn((was) => was ?? 'not-read'));
+    await window.cth.usageLimits({ fresh: ask }).then((s) => setOwn(s), () => setOwn((was) => was ?? 'not-read'));
     if (isFresh) { fresh.current -= 1; if (fresh.current === 0) setChecking(false); }
   }, []);
 
   // At app start the chip shows what is kept at once, then asks its engines once (main asks each engine at most
-  // once in 5 minutes, however many windows ask). After that the minute reads only what is kept.
+  // once in 5 minutes, however many windows ask). After that the minute poll asks fresh quietly every FRESH_EVERY_MS.
   useEffect(() => {
     void read(false).then(() => read(false, true));
-    const id = window.setInterval(() => { void read(false); }, POLL_MS);
+    const id = window.setInterval(() => {
+      const due = Date.now() - lastFresh.current >= FRESH_EVERY_MS;
+      void read(false, due);
+    }, POLL_MS);
     return () => window.clearInterval(id);
   }, [read]);
 
@@ -145,18 +153,18 @@ function whyNone(t: TFunction, e: EngineLimits): string {
 
 /* ---- Pieces --------------------------------------------------------------------------------- */
 
-/** An engine on the chip: its mark and figure above the figure's own bar. */
-function Cell({ e, w, withTime, now }: { e: EngineLimits; w: LimitWindow; withTime?: boolean; now: number }) {
+/** One meter on the chip: an engine's mark, the model group's name if it has several, and the figure above its bar. */
+function Cell({ e, group, w, withTime, now }: { e: EngineLimits; group: string | null; w: LimitWindow; withTime?: boolean; now: number }) {
   const { t, i18n } = useTranslation();
   const hot = isHot(w.usedPercent);
   const tip = t('pro.limits.cellTip', {
-    engine: engineName(e.engine), window: windowWord(t, w),
+    engine: meterOwner(e, group), window: windowWord(t, w),
     pct: wholePct(w.usedPercent), reset: resetFull(t, i18n.language, w.resetsAt, now)
   });
   return (
     <>
-      <span className={`cth-lim-cell${hot && !e.failed ? ' hot' : ''}${e.failed ? ' stale' : ''}`} title={tip}>
-        <span className="cth-lim-top"><LimitsMark engine={e.engine} size={13} /><span className="cth-lim-num"><bdi dir="ltr">{pctText(w.usedPercent)}%</bdi></span></span>
+      <span className={`cth-lim-cell${group ? ' grouped' : ''}${hot && !e.failed ? ' hot' : ''}${e.failed ? ' stale' : ''}`} title={tip}>
+        <span className="cth-lim-top"><LimitsMark engine={e.engine} size={13} />{group && <span className="cth-lim-grn" dir="auto">{groupShortName(group)}</span>}<span className="cth-lim-num"><bdi dir="ltr">{pctText(w.usedPercent)}%</bdi></span></span>
         <span className="cth-lim-bar"><b style={{ '--p': fillWidth(w.usedPercent) } as CSSProperties} /></span>
       </span>
       {withTime && <ResetTime w={w} hot={hot} now={now} />}
@@ -184,6 +192,11 @@ function ResetTime({ w, hot, now }: { w: LimitWindow; hot: boolean; now: number 
 /** A window's name on the screen: the two the app words itself, any other as the vendor calls it. */
 function windowWord(t: TFunction, w: { kind: LimitWindow['kind']; name?: string | null }): string {
   return w.kind === '5h' ? t('pro.limits.h5') : w.kind === 'weekly' ? t('pro.limits.weekly') : w.name ?? t('pro.limits.notAvailable');
+}
+
+/** Whose figure a chip cell is, for its tooltip and the chip's label. */
+function meterOwner(e: EngineLimits, group: string | null): string {
+  return group ? `${engineName(e.engine)} · ${group}` : engineName(e.engine);
 }
 
 /** What a window is called in this vendor's row: Codex and Grok Build have their own words. */
@@ -269,7 +282,13 @@ function StatusTag({ e, now }: { e: EngineLimits; now: number }) {
   const { t } = useTranslation();
   if (e.failed) return <span className="cth-lim-tag warn">{t('pro.limits.notUpdated')}</span>;
   const st = statusOf(e, now);
-  if (st) return <span className="cth-lim-tag warn">{st === 'reached' ? t('pro.limits.reached') : t('pro.limits.near')}</span>;
+  if (st) {
+    const groups = statusGroups(e, now).join(', ');
+    const word = st === 'reached'
+      ? (groups ? t('pro.limits.reachedIn', { groups }) : t('pro.limits.reached'))
+      : (groups ? t('pro.limits.nearIn', { groups }) : t('pro.limits.near'));
+    return <span className="cth-lim-tag warn">{word}</span>;
+  }
   if (e.asOf !== null && (readWhileRunning(e) || minutesBetween(e.asOf, now) > AGE_TAG_MINUTES)) {
     return <span className="cth-lim-tag muted">{t('pro.limits.ageTag', { time: span(t, minutesBetween(e.asOf, now)) })}</span>;
   }
@@ -536,13 +555,16 @@ export function LimitsChip() {
   /* The chip. */
   const shown = listOf(own).filter((e) => prefs.engines.includes(e.engine));
   const closest = closestEngine(shown, now);
+  const closestMeters = closest ? chipMeters(closest.e, now) : [];
+  // The closest figure's own meter: of an engine with several groups, that group's.
+  const top = closestMeters.find((m) => m.w === closest?.w) ?? null;
   const chipLoading = (own === null || (checking && !closest)) && prefs.engines.length > 0;
   const gauge = (hot = false) => <span className={`cth-lim-gauge${hot ? ' hot' : ''}`}><Icon name="clock" /></span>;
 
   const chipBody = (look: LimitsLook): ReactNode => {
     if (look === 'icon') {
       const hot = !!closest && isHot(closest.w.usedPercent);
-      return <>{gauge(hot)}{hot && closest && <Cell e={closest.e} w={closest.w} now={now} />}</>;
+      return <>{gauge(hot)}{hot && closest && <Cell e={closest.e} group={top?.group ?? null} w={closest.w} now={now} />}</>;
     }
     if (chipLoading) {
       return (look === 'all' ? prefs.engines : prefs.engines.slice(0, 1)).map((e) => (
@@ -553,19 +575,26 @@ export function LimitsChip() {
       ));
     }
     if (!closest) return <>{gauge()}<span className="cth-lim-word">{t('pro.limits.chipNone')}</span></>;
-    if (look === 'closest') return <Cell e={closest.e} w={closest.w} withTime now={now} />;
+    if (look === 'closest') {
+      const atEnd = timeAtEnd(closestMeters.length);
+      return (
+        <>
+          {closestMeters.map((m) => <Cell key={m.group ?? ''} e={closest.e} group={m.group} w={m.w} withTime={m === top && !atEnd} now={now} />)}
+          {atEnd && <ResetTime w={closest.w} hot={isHot(closest.w.usedPercent)} now={now} />}
+        </>
+      );
+    }
     // Fixed order, so a mark never moves. Only the closest engine, and only when hot, adds its reset time:
-    // beside it, or after the last engine once the row holds TIME_AT_END_FROM of them.
+    // beside it, or after the last cell once the row holds TIME_AT_END_FROM of them.
     const cells = prefs.engines.flatMap((n) => {
       const e = shown.find((x) => x.engine === n);
-      const w = e && fullestWindow(e, now);
-      return e && w ? [{ n, e, w }] : [];
+      return e ? chipMeters(e, now).map((m) => ({ key: `${n} ${m.group ?? ''}`, e, ...m })) : [];
     });
-    const timed = cells.find((c) => c.e === closest.e && isHot(c.w.usedPercent)) ?? null;
+    const timed = cells.find((c) => c.w === closest.w && isHot(c.w.usedPercent)) ?? null;
     const atEnd = timeAtEnd(cells.length);
     return (
       <>
-        {cells.map((c) => <Cell key={c.n} e={c.e} w={c.w} withTime={c === timed && !atEnd} now={now} />)}
+        {cells.map((c) => <Cell key={c.key} e={c.e} group={c.group} w={c.w} withTime={c === timed && !atEnd} now={now} />)}
         {timed && atEnd && <ResetTime w={timed.w} hot now={now} />}
       </>
     );
@@ -577,7 +606,7 @@ export function LimitsChip() {
   );
   const chipLabel = closest
     ? t('pro.limits.chipAria', {
-      engine: engineName(closest.e.engine), window: windowWord(t, closest.w),
+      engine: meterOwner(closest.e, top?.group ?? null), window: windowWord(t, closest.w),
       pct: wholePct(closest.w.usedPercent), reset: resetFull(t, i18n.language, closest.w.resetsAt, now)
     })
     : t('pro.limits.title');
@@ -666,6 +695,8 @@ const LIMITS_CSS = `
 .cth-lim-measure{position:absolute;top:0;inset-inline-end:0;visibility:hidden;pointer-events:none}
 .cth-lim-cell{display:inline-grid;row-gap:2px;width:44px;flex:none}
 .cth-lim-top{display:inline-flex;align-items:center;gap:3px;min-width:0;height:13px}
+.cth-lim-cell.grouped{width:auto;min-width:44px}
+.cth-lim-grn{font-size:9.5px;line-height:13px;color:var(--cth-ink-500);white-space:nowrap}
 .cth-lim-cell.stale{opacity:.6}
 .cth-lim-num{font:600 10.5px/1 var(--cth-font-mono);font-variant-numeric:tabular-nums;color:var(--cth-ink-900);white-space:nowrap}
 .cth-lim-cell.hot .cth-lim-num{color:var(--cth-ink-900);font-weight:700}

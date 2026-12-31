@@ -20,7 +20,7 @@ faq:
   - q: "Is there GTA 6 online news to track?"
     a: "Not yet. Rockstar calls Grand Theft Auto VI \"a single player experience\", and no online mode was announced on the pages read on 19 Nov 2026. A tracker watches Rockstar's Newswire so you hear about an announcement the morning after it lands."
   - q: "Do I need Munder Difflin to run a GTA 6 tracker?"
-    a: "No. A cron job, the script in this post and a Slack webhook do the job. Munder Difflin is free and open source and adds a scheduled mission, a small agent team and a Cloud Office that keeps running with your computer off."
+    a: "No. A cron job, the script in this post and a Slack webhook do the job. Munder Difflin's app is free and open source and adds a scheduled mission and a small agent team. Its paid Cloud Office keeps running with your computer off."
 ---
 
 A GTA 6 tracker is a small script plus two AI agents that check six public pages every morning, compare them with yesterday and send you one short brief on news, servers and sales. Checked 19 Nov 2026.
@@ -120,7 +120,7 @@ A scheduled mission starts the tracker every morning, and Slack or a webhook del
 
 [harnessmd.com](https://harnessmd.com), read 19 Nov 2026: "Pro adds the Pro workspace: an orchestrator that runs your other agents, a task board, an inbox, automations, memory, Stapler, temps and the capabilities catalog. The free plan lets you use Pro features up to a monthly allowance of work tokens."
 
-The Cloud Office is live: agents in the cloud, always on, and work goes on with your computer off. [harnessmd.com](https://harnessmd.com): "Close your laptop and a Cloud Office keeps going". Guides: [scheduled missions](/blog/scheduling-autonomous-agent-missions/), [Slack](/blog/connect-slack-to-munder-difflin/), [your first hour](/blog/your-first-hour-with-munder-difflin/), and [a GTA 6 style city for agents](/blog/gta-6-for-ai-agents/).
+The paid Cloud Office is live: agents in the cloud, always on, and work goes on with your computer off. [harnessmd.com](https://harnessmd.com): "Close your laptop and a Cloud Office keeps going". Guides: [scheduled missions](/blog/scheduling-autonomous-agent-missions/), [Slack](/blog/connect-slack-to-munder-difflin/), [your first hour](/blog/your-first-hour-with-munder-difflin/), and [a GTA 6 style city for agents](/blog/gta-6-for-ai-agents/).
 
 <figure class="lead-loop"><img src="/blog/assets/media/gta-6-tracker/sim-dock.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Pixel art: the airboat captain and the lookout stand by a telescope on the marina dock as the fixer walks past a small speedboat."><figcaption>The lookout on the dock, watching for news. From Palmira Beach Crew, the office simulation our AI agents now work in: an original sunny caper world made for launch week, not from any game. <a href="/blog/gta-6-for-ai-agents/">How we built it</a>.</figcaption></figure>
 

@@ -2069,7 +2069,9 @@
       "resetsOn": "Renova: {{day}} {{time}}",
       "resetPassed": "Renovado às {{time}}. Nenhum dado novo desde então.",
       "near": "Perto do limite",
+      "nearIn": "Perto do limite: {{groups}}",
       "reached": "Limite atingido",
+      "reachedIn": "Limite atingido: {{groups}}",
       "notUpdated": "Não atualizado",
       "notAvailable": "Indisponível",
       "whyOpencode": "O OpenCode não fornece limites para o app ler. No OpenCode Go, veja os limites no console dele.",
@@ -2533,5 +2535,13 @@
       "notLoaded": "As regras não carregaram, então nada é verificado: {{error}}",
       "on": "Proteção ligada. Regras dadas aos agentes: {{rules}}. Verificações ativas: {{backstops}} ({{live}} bloqueiam ou perguntam)."
     }
+  },
+  "markdownImage": {
+    "untitled": "imagem",
+    "notImage": "tipo de imagem não suportado",
+    "malformedEncoding": "o caminho tem um escape % inválido",
+    "unsafeSegment": "o caminho codifica um separador ou ..",
+    "loading": "carregando",
+    "decodeFailed": "não foi possível decodificar"
   }
 }

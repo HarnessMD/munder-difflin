@@ -167,14 +167,14 @@ test('does not remove a worktree node_modules link to another directory', async 
 });
 
 test('wires dependency linking into successful isolated worktree creation', () => {
-  const indexSource = fs.readFileSync(path.join(__dirname, '..', 'src/main/index.ts'), 'utf8');
-  const activeSource = indexSource
+  const spawnSource = fs.readFileSync(path.join(__dirname, '..', 'src/core/spawnAgent.ts'), 'utf8');
+  const activeSource = spawnSource
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .split('\n')
     .filter((line) => !line.trimStart().startsWith('//'))
     .join('\n');
 
-  assert.match(activeSource, /from ['"]\.\/worktreeDeps['"]/);
+  assert.match(activeSource, /from ['"]\.\.\/main\/worktreeDeps['"]/);
   const successBranch = activeSource.slice(
     activeSource.indexOf('if (wt.ok)'),
     activeSource.indexOf('} else {', activeSource.indexOf('if (wt.ok)'))

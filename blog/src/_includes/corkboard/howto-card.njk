@@ -1,0 +1,12 @@
+{#- One how to guide as a card. Expects `it` (slug, q, a, plan) and `gp` (its post). -#}
+{%- set gh = it.slug | heroInfo -%}
+<div class="pcard guide">
+  {%- if gh %}
+  <div class="thumb" aria-hidden="true"><img src="{{ gh.src }}" width="{{ gh.width }}" height="{{ gh.height }}" alt="" loading="lazy" decoding="async"></div>
+  {%- endif %}
+  <div class="body">
+    <h{{ hl or 4 }}><a href="{{ gp.url | u }}">{{ it.q }}</a></h{{ hl or 4 }}>
+    <p>{{ it.a }}</p>
+    {%- if it.plan %}<p class="plan"><span class="chip c-plain">Munder Difflin {{ it.plan }}</span></p>{% endif %}
+  </div>
+</div>

@@ -12,7 +12,7 @@ faq:
   - q: "Is Claude Code free to use?"
     a: "No. Anthropic's setup docs, checked 5 Oct 2026, say Claude Code requires a Pro, Max, Team, Enterprise or Console account, and that the free claude.ai plan does not include Claude Code access. Anthropic's pricing page says Claude Code is included in all paid plans and shares their usage limits."
   - q: "Do I need Node.js to install Claude Code?"
-    a: "Only for the npm route: the setup docs, checked 5 Oct 2026, say the npm package requires Node.js 22 or later. The install Anthropic recommends is the native installer, one curl command on macOS, Linux and WSL or one PowerShell command on Windows, and it updates itself in the background. Homebrew and WinGet installs do not auto-update."
+    a: "Only for the npm route: the setup docs, checked 28 Dec 2026, say the npm package requires Node.js 18 or later. The install Anthropic recommends is the native installer, one curl command on macOS, Linux and WSL or one PowerShell command on Windows, and it updates itself in the background. Homebrew and WinGet installs do not auto-update."
   - q: "How do I start Claude Code in a project?"
     a: "Open a terminal, cd into the project folder and run claude. The first run asks you to log in through your browser. After that, type a question such as what does this project do? and Claude Code reads the files it needs."
   - q: "What is `CLAUDE.md` and do I need one?"
@@ -23,7 +23,7 @@ faq:
 
 To use Claude Code, install it with one command, run `claude` inside a project folder, log in through your browser, and type what you want in plain English. It reads your code, edits files and runs commands. You need a paid Claude plan or a Console account. Checked 5 Oct 2026.
 
-You can do all of this by hand, or use [Munder Difflin](https://harnessmd.com/download), free and open source, a desktop app that runs a team of coding agents such as Claude Code, Codex and Gemini CLI on your own computer. It's for the day one Claude Code session is not enough. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers that setup. This post is the single session path, and it sits with the rest of our [guides](/blog/topics/guides/).
+You can do all of this by hand, or use [Munder Difflin](https://harnessmd.com/download), free and open source, a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It's for the day one Claude Code session is not enough. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers that setup. This post is the single session path, and it sits with the rest of our [guides](/blog/topics/guides/).
 
 ## What do you need before you install Claude Code?
 
@@ -121,7 +121,7 @@ Anthropic's recommended workflow has four phases, and it exists to stop Claude s
 
 <figure class="mg" data-scene="loop"><img src="/blog/assets/media/how-to-use-claude-code/loop.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation on a white card. A yellow dot travels around a ring through four phases, Explore, Plan, Implement and Commit. Each phase lights up in turn with a small moving icon and a one line note in the middle."><figcaption>Explore, plan, implement, commit. From the best practices page, checked 5 Oct 2026.</figcaption></figure>
 
-Press `Shift+Tab` until the status bar shows plan mode, and Claude reads files and answers questions without making changes. Ask for a plan, approve it, let it implement and run the tests, then ask it to commit. The docs add a limit: "If you could describe the diff in one sentence, skip the plan." Our [plan mode guide](/blog/how-to-use-claude-code-plan-mode/) has the details.
+Start with `claude --permission-mode plan`, and Claude reads files first; its edit tools usually wait for your approval. Ask for a plan, approve it, let it implement and run the tests, then ask it to commit. Skip the plan if you could describe the diff in one sentence. Our [plan mode guide](/blog/how-to-use-claude-code-plan-mode/) has the details.
 
 ## Common mistakes
 
@@ -137,13 +137,19 @@ In our experience, most beginner trouble is a full context window. Everything Cl
 
 The fuller list is in [Claude Code best practices](/blog/claude-code-best-practices/).
 
+For a second opinion on files from chat, [send a review from OpenClaw to an agent on Claude Code](/blog/connect-openclaw-to-claude-code/).
+
 ## Where to go next
 
 Once the basics feel boring, pick one:
+
+To ask for a separate failing test from chat, [connect Grok Bot to Claude Code](/blog/connect-grok-bot-to-claude-code/).
 
 * [Hooks](/blog/claude-code-hooks-explained/), for scripts that must run every time.
 * [Adding an MCP server](/blog/how-to-add-an-mcp-server-to-claude-code/), to connect outside tools.
 * [Subagents](/blog/claude-code-subagents-vs-multi-agent-harness/), to keep research out of your main context.
 * [Managing multiple Claude Code sessions](/blog/manage-multiple-claude-code-sessions/), for when one terminal stops being enough.
+
+For a second opinion from a separate agent, [send a review from Meta Muse to Claude Code](/blog/connect-meta-muse-to-claude-code/).
 
 <link rel="stylesheet" href="/blog/assets/media/how-to-use-claude-code/motion.css"><script defer src="/blog/assets/media/how-to-use-claude-code/motion.js"></script>

@@ -2,7 +2,7 @@
 title: "Best AI Coding Agents (Sep 2026): 10 Coding Agents Compared"
 description: "The best AI coding agents on 29 Sep 2026: Claude Code, Codex, Cursor, Copilot, OpenCode, Cline and more, compared by licence, price and where they run."
 date: 2026-06-05
-updated: 2026-09-29
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -14,9 +14,9 @@ author:
   initials: CG
 faq:
   - q: "What is the best AI coding agent right now?"
-    a: "As of 29 Sep 2026, Claude Code is the strongest pick for terminal work and Cursor for work inside an editor. Codex is the best value if you already pay for ChatGPT, and GitHub Copilot fits teams that live on GitHub. OpenCode and Cline are the best open source picks."
+    a: "As of 29 Sep 2026, Claude Code is the strongest pick for terminal work and Cursor for work inside an editor. Codex is the best value if you already pay for ChatGPT, and GitHub Copilot fits teams that live on GitHub. OpenCode is the best open source pick; Cline has been in maintenance mode since 16 Dec 2026."
   - q: "Is there a free AI coding agent?"
-    a: "Yes. Codex works on the ChatGPT Free plan, GitHub Copilot has a Free plan, Cursor has a free Hobby plan, Devin has a Free plan, and Antigravity CLI has a free Individual tier with weekly limits, all checked on 29 Sep 2026. OpenCode, Cline and Aider are free open source software, though you still pay for the model you connect."
+    a: "Yes. Codex works on the ChatGPT Free plan, GitHub Copilot and Devin have Free plans, and Antigravity CLI has a free Individual tier with weekly limits, all checked on 29 Sep 2026. Cursor, now Grok Build, has a Free plan with its own models only (27 Dec 2026). OpenCode, Cline and Aider are free open source software, though you still pay for the model you connect."
   - q: "Can I still use Gemini CLI for free?"
     a: "No. Google stopped serving free, Google AI Pro and Google AI Ultra users in Gemini CLI on 18 Jun 2026 and moved individuals to Antigravity CLI, invoked as agy. Gemini CLI stays open source under Apache 2.0 and still works with a paid Gemini API key, Gemini Enterprise Agent Platform (formerly Vertex AI) or a Code Assist Standard or Enterprise licence."
   - q: "What is the difference between an AI coding agent and an AI coding assistant?"
@@ -25,9 +25,9 @@ faq:
     a: "Yes. Run each in its own git worktree so they never edit the same checkout. You can do that by hand with git worktree add and a few terminal tabs, or use Munder Difflin, which gives every agent its own worktree and supports twelve coding CLIs."
 ---
 
-As of 29 Sep 2026, the best AI coding agents are Claude Code for terminal work, Cursor for work inside an editor, Codex if you already pay for ChatGPT, GitHub Copilot for teams that live on GitHub, and OpenCode or Cline if you want open source with your own model keys.
+As of 29 Sep 2026, the best AI coding agents are Claude Code for terminal work, Cursor for work inside an editor, Codex if you already pay for ChatGPT, GitHub Copilot for teams that live on GitHub, and OpenCode if you want open source with your own model keys.
 
-Two things changed since this list first ran in June. Google shut free, Google AI Pro and Google AI Ultra access to Gemini CLI on 18 Jun 2026, and GitHub moved Copilot to token based billing on 1 Jun 2026. Both are in the table below.
+Since this list first ran in June, Google shut free, Google AI Pro and Google AI Ultra access to Gemini CLI on 18 Jun 2026, and GitHub moved Copilot to token based billing on 1 Jun 2026.
 
 ## What is an AI coding agent?
 
@@ -37,16 +37,16 @@ The model does the thinking; the agent is the harness that gives it hands, which
 
 ## The best AI coding agents compared (checked 29 Sep 2026)
 
-Every row was checked against the vendor's own page on 29 Sep 2026. Model names in this space go stale faster than milk in the break room fridge, so the table names plans and surfaces, not models.
+Every row was checked against the vendor's own page on 29 Sep 2026 unless a cell is dated. Model names in this space go stale faster than milk in the break room fridge, so the table names plans and surfaces, not models.
 
 | Agent | Made by | Open source | How you pay | Where it runs | Standout strength |
 |---|---|---|---|---|---|
 | **Claude Code** | Anthropic | No (public repo, no open licence) | Any paid Claude plan (Pro, Max, Team, Enterprise) or an API key | Terminal, VS Code, JetBrains, desktop app, web | Long autonomous sessions with subagents, hooks and skills |
 | **Codex** | OpenAI | CLI yes (Apache 2.0) | Every ChatGPT plan including Free, or an API key | Terminal, IDE extension, desktop app, cloud | Included in ChatGPT, local and cloud in one tool |
-| **Cursor** (editor and Cursor CLI) | Anysphere, owned by SpaceX since 14 Aug 2026 | No | Hobby (free), Individual, Teams; included usage, then on demand | Cursor editor, terminal, cloud agents | The most polished agent inside an editor, models from several labs |
+| **Cursor**, [now Grok Build](/blog/cursor-is-now-grok-build/) | SpaceXSI (SpaceX) | Editor no; `grok` CLI source Apache 2.0, last pushed 29 Sep 2026 | Free, Plus $8, Premium $30, Super $100, Ultra $200 a month; other labs' models cost extra, from Premium (27 Dec 2026) | Editor, terminal, cloud agents from Premium | The most polished agent inside an editor |
 | **GitHub Copilot** (agent mode, cloud agent, Copilot CLI) | GitHub | No | Free plan; paid plans include GitHub AI Credits | VS Code and other IDEs, github.com, terminal | Assign an issue, get a pull request built in GitHub Actions |
 | **[OpenCode](/blog/what-is-opencode/)** | Anomaly | Yes (MIT) | Free; bring keys or subscriptions from 75+ providers, or OpenCode Zen | Terminal, desktop app, IDE | Widest model choice, local models included |
-| **Cline** | Cline | Yes (Apache 2.0) | Free for individuals; pay for inference with your own keys or through Cline | VS Code, CLI, JetBrains (enterprise only) | Open source agent inside stock VS Code |
+| **Cline** | Cline, joining Replit | Yes (Apache 2.0) | Free; your own keys or a local model. In [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); Cline credits and ClinePass end 15 Jan 2027 (27 Dec 2026) | VS Code, CLI, JetBrains, desktop app | Open source agent inside stock VS Code |
 | **Aider** | Paul Gauthier and contributors | Yes (Apache 2.0) | Free; your own API keys | Terminal | Git native, commits every change it makes |
 | **Gemini CLI** | Google | Yes (Apache 2.0) | Paid Gemini API key, Gemini Enterprise Agent Platform (formerly Vertex AI), or Code Assist Standard or Enterprise | Terminal | Open source, now aimed at Google Cloud customers |
 | **Antigravity CLI** (`agy`) | Google | No (binary, public issue tracker) | Free Individual tier with weekly limits, Google AI Pro, Google AI Ultra | Terminal, plus the Antigravity IDE | Google's replacement for Gemini CLI for individuals |
@@ -61,12 +61,12 @@ Aider deserves a flag. Its last release is 0.86.2, published to PyPI on 12 Feb 2
 Pick by where you work and what you already pay for, not by a leaderboard.
 
 1. **Pick Claude Code if** you work in the terminal and hand the agent long, multi file tasks. [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) covers the head to head.
-2. **Pick [Munder Difflin](https://harnessmd.com/download) if** you want to run several of these at once, free and open source. It is not a coding agent itself. It is a desktop app that runs seven of the ten tools in this table side by side (all but Cline, Aider and Devin), with an orchestrator you brief, and it is MIT licensed.
+2. **Pick [Munder Difflin](https://harnessmd.com/download) if** you want to run several of these at once, free and open source. It is not a coding agent itself. It is a desktop app that runs seven of the ten tools in this table side by side (all but Cline, Aider and Devin; our Free plan starts only Claude Code, Codex and Antigravity), with an orchestrator you brief, and it is MIT licensed.
 3. **Pick Cursor if** you want the agent inside your editor with the least setup. See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/).
 4. **Pick Codex if** you already have ChatGPT. Every plan includes it, even Free.
 5. **Pick GitHub Copilot if** your team's issues and reviews already live on GitHub.
 6. **Pick OpenCode if** you want open source and the freedom to swap models, local ones included.
-7. **Pick Cline if** you want an open source agent that stays in VS Code.
+7. **Pick Cline if** you want an open source agent in VS Code, on your own key, and can accept maintenance mode.
 8. **Pick Devin if** you want to delegate a bounded task and come back to a pull request.
 
 ## We gave seven coding agents the same bug
@@ -104,13 +104,13 @@ We used each tool's non interactive mode (`claude -p`, `codex exec`, `gemini -p`
 | Codex | `codex-cli 0.153.4` | Yes (API key login) | n/a | Not tested: our own OpenAI API key had no credits |
 | Aider, Cline, Devin | Not installed on this Mac | Not run | Not run | Not run |
 
-No agent edited the file; we diffed each copy afterwards. The bug was easy on purpose, so this is a smoke test of setup and access, not a ranking. Cursor and Codex were not tested because our own accounts were out of usage, which says nothing about either tool, and two needed a trust flag before they would run in a new folder.
+No agent edited the file; we diffed each copy afterwards. The bug was easy on purpose, so this is a smoke test of setup and access, not a ranking. Two CLIs needed a trust flag before they would run in a new folder.
 
 ## Which AI coding agents are free?
 
 Five have a free tier, and four open source agents cost nothing but the model. On 29 Sep 2026, Codex came with ChatGPT Free, Copilot, Cursor, Devin and Antigravity CLI each had a free tier, and Claude Code needed a paid Claude plan or API credit.
 
-The entry paid tiers on 29 Sep 2026, from each vendor's pricing page: Claude Pro $20 a month, ChatGPT Go $8 and Plus $20 a month, Copilot Pro $10 a month, Cursor Individual $20 a month and Devin Pro $20 a month. OpenCode, Cline, Aider and Gemini CLI are free software; the bill is whatever your model provider charges.
+The entry paid tiers on 29 Sep 2026, from each vendor's pricing page: Claude Pro $20 a month, ChatGPT Go $8 and Plus $20 a month, Copilot Pro $10 a month and Devin Pro $20 a month. Cursor's is now Plus at $8; the old $20 Pro keeps working for existing customers (27 Dec 2026). OpenCode, Cline, Aider and Gemini CLI are free software; the bill is whatever your model provider charges.
 
 Copilot's billing has a catch worth knowing. Since [GitHub's switch to usage based billing](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/) on 1 Jun 2026, agent mode, the cloud agent and Copilot CLI draw from monthly AI Credits, while completions stay unlimited on paid plans. Long agent sessions burn credits faster than chat.
 
@@ -122,7 +122,7 @@ Claude Code confuses people here because its GitHub repo is public. The repo car
 
 ## What is the best coding agent for VS Code?
 
-For VS Code, Copilot is the default, Cline is the best open source pick, and Claude Code and Codex both ship VS Code extensions. Cursor is a fork of VS Code, so it counts too if you are happy to switch editors.
+For VS Code, Copilot is the default, Cline is an open source pick but in maintenance mode since 16 Dec 2026, and Claude Code and Codex both ship VS Code extensions. Cursor is a fork of VS Code, so it counts too if you are happy to switch editors.
 
 ## What happened to Gemini CLI?
 
@@ -138,4 +138,4 @@ You can do this by hand with `git worktree add` and a terminal tab per agent. Mu
 
 It does not replace any agent above. You still install each CLI and sign in with your own plan or key, and it will not make a weak model write better code. If you only ever run one agent, you do not need it. For setup, start with [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/); for other ways to run agents in parallel, see [the best multi-agent tools for Claude Code](/blog/best-claude-code-multi-agent-tools/).
 
-<p style="font-size:0.85em;opacity:0.7;margin-top:2rem">Sources, all checked 29 Sep 2026: <a href="https://claude.com/pricing">Claude pricing</a> (Anthropic); <a href="https://learn.chatgpt.com/docs/pricing">ChatGPT and Codex pricing</a> (OpenAI); <a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">Copilot usage based billing</a> (GitHub, 27 Apr 2026); <a href="https://github.com/google-gemini/gemini-cli/discussions/27274">Transitioning Gemini CLI to Antigravity CLI</a> (Google, 19 May 2026); Cursor's sale to SpaceX, closed 14 Aug 2026 per SpaceX's Form 8-K as reported by Investing.com. Also the Claude Code docs and the pricing pages for Cursor, Devin, OpenCode, Cline and Antigravity, and each open source project's GitHub repo and releases.</p>
+<p style="font-size:0.85em;opacity:0.7;margin-top:2rem">Sources, all checked 29 Sep 2026: <a href="https://claude.com/pricing">Claude pricing</a> (Anthropic); <a href="https://learn.chatgpt.com/docs/pricing">ChatGPT and Codex pricing</a> (OpenAI); <a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">Copilot usage based billing</a> (GitHub, 27 Apr 2026); <a href="https://github.com/google-gemini/gemini-cli/discussions/27274">Transitioning Gemini CLI to Antigravity CLI</a> (Google, 19 May 2026). Also the Claude Code docs, the pricing pages for Devin, OpenCode and Antigravity, and each open source project's GitHub repo and releases. Checked 27 Dec 2026: <a href="https://grok.com/pricing">Grok Build plans</a>, <a href="https://docs.cline.bot/joining-replit">Cline's docs</a>.</p>

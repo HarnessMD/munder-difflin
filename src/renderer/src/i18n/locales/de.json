@@ -2069,7 +2069,9 @@
       "resetsOn": "Wird am {{day}} um {{time}} zurückgesetzt",
       "resetPassed": "Um {{time}} zurückgesetzt. Seitdem kein neuer Wert.",
       "near": "Nah am Limit",
+      "nearIn": "Nah am Limit: {{groups}}",
       "reached": "Limit erreicht",
+      "reachedIn": "Limit erreicht: {{groups}}",
       "notUpdated": "Nicht aktualisiert",
       "notAvailable": "Nicht verfügbar",
       "whyOpencode": "OpenCode stellt der App keine Limits zum Auslesen bereit. Bei OpenCode Go findest du sie in dessen Konsole.",
@@ -2533,5 +2535,13 @@
       "notLoaded": "Die Regeln wurden nicht geladen, also wird nichts geprüft: {{error}}",
       "on": "Leitplanke an. Regeln für Agenten: {{rules}}. Geprüfte Absicherungen: {{backstops}} ({{live}} blockieren oder fragen)."
     }
+  },
+  "markdownImage": {
+    "untitled": "Bild",
+    "notImage": "kein unterstütztes Bildformat",
+    "malformedEncoding": "der Pfad enthält eine ungültige %-Kodierung",
+    "unsafeSegment": "der Pfad kodiert ein Trennzeichen oder ..",
+    "loading": "wird geladen",
+    "decodeFailed": "konnte nicht dekodiert werden"
   }
 }

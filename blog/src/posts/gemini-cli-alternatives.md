@@ -3,6 +3,7 @@ title: "Gemini CLI Alternatives: 6 Picks Now the Free Tier Has Moved (Nov 2026)"
 seoTitle: "6 Gemini CLI Alternatives (Nov 2026): Models and Prices"
 description: "Gemini CLI lost its free tier on 18 Jun 2026. Six alternatives by reason for leaving, with models and prices checked 4 Nov 2026."
 date: 2026-11-04
+updated: 2026-12-24
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -24,11 +25,11 @@ faq:
 
 Our view: Antigravity CLI is the first Gemini CLI alternative to try, because Google moved free users and Google AI Pro and Ultra subscribers to it on 18 Jun 2026. If you would rather leave Google, Claude Code, Codex CLI, OpenCode and Qwen Code are the main options. Checked 4 Nov 2026.
 
-[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More pages like this sit in our [Comparisons hub](/blog/topics/comparisons/).
+[Munder Difflin](https://harnessmd.com/download) is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. More in our [Comparisons hub](/blog/topics/comparisons/).
 
 ## What is Gemini CLI, and what does it cost now?
 
-Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys".
+Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 2.0, and for individuals it is now paid only. Its [README](https://github.com/google-gemini/gemini-cli), read 4 Nov 2026, opens with a notice: "No free tier or Google AI plans". Free individual access and Google AI Pro and Ultra "moved to Antigravity CLI on June 18, 2026". What remains is Gemini Code Assist Standard or Enterprise, Code Assist for GitHub on Google Cloud, and "legacy paid API / Vertex keys". Our [Gemini CLI explainer](/blog/what-is-gemini-cli/) covers what it does day to day.
 
 [Google's announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) of 19 May 2026 set that date and said Gemini CLI "will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys." Stable [v0.67.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0) shipped on 4 Nov 2026.
 
@@ -36,7 +37,7 @@ Gemini CLI (`gemini`) is Google's open source AI agent for the terminal, Apache 
 
 ## Which models and quotas does Gemini CLI have?
 
-Gemini 3 and Gemini 2.5 models, not Gemini 4. Its [model docs](https://geminicli.com/docs/cli/model/), read 4 Nov 2026, offer Auto (Gemini 3) with `gemini-3-pro-preview` and `gemini-3-flash-preview`, Auto (Gemini 2.5), or Manual. The README says it is "Not tuned for the Gemini 4 series" and sends Gemini 4 Argon users to Antigravity CLI.
+Gemini 3 and Gemini 2.5 models, not Gemini 4. Its [model docs](https://geminicli.com/docs/cli/model/), read 4 Nov 2026, offer Auto (Gemini 3) with `gemini-3-pro-preview` and `gemini-3-flash-preview`, Auto (Gemini 2.5), or Manual. The README, read 24 Dec 2026, says it is "Not tuned for the Gemini 4 series" and sends Gemini 4 users to Antigravity CLI.
 
 The [quota page](https://geminicli.com/docs/resources/quota-and-pricing/), read 4 Nov 2026, gives 1,500 model requests per user per day on Code Assist Standard and 2,000 on Enterprise. Its table still shows 1,000 free requests a day for a personal sign in, but the banner above it says Gemini CLI "was replaced by Antigravity CLI on June 18th, 2026" for unpaid and Google One users. Trust the banner. Our guide to [installing Gemini CLI](/blog/how-to-install-gemini-cli/) covers the sign ins that still work.
 
@@ -44,7 +45,7 @@ The [quota page](https://geminicli.com/docs/resources/quota-and-pricing/), read 
 
 ## What are the best Gemini CLI alternatives?
 
-Six, sorted by why you would leave. Every page below was read on 4 Nov 2026.
+Six, sorted by why you would leave. Pages below were read on 4 Nov 2026 unless dated otherwise.
 
 | Alternative | What it is | Where it runs | Price or licence, 4 Nov 2026 |
 | --- | --- | --- | --- |
@@ -61,17 +62,17 @@ Six, sorted by why you would leave. Every page below was read on 4 Nov 2026.
 
 Our view: this is the default move, since Google built it as the successor. [Antigravity's CLI page](https://antigravity.google/product/antigravity-cli) calls it "the terminal-first surface to interact with Antigravity agents". The [pricing page](https://antigravity.google/pricing), read 4 Nov 2026, has an individual plan at $0 a month with "Basic weekly rate limits", then Google AI Pro and Ultra with more.
 
-The [models page](https://antigravity.google/docs/models/) lists Gemini 4 Argon, Gemini 3.8 Flash and Claude models, though Argon is not on the free plan and three older models "Will be removed on November 18, 2026." The [migration guide](https://antigravity.google/docs/cli/gcli-migration) says `agy plugin import gemini` converts extensions, and workspace skills move from `.gemini/skills/` to `.agents/skills/`. More in [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/).
+The [models page](https://antigravity.google/docs/models/), read 24 Dec 2026, gives every plan Gemini Helium and Gemini 4 Hydrogen. Gemini 4 Neon, Carbon and Claude models need a paid Google AI Pro plan or higher. Gemini 4 Argon is retired from the Gemini API and listed here for Enterprise only. The [migration guide](https://antigravity.google/docs/cli/gcli-migration) says `agy plugin import gemini` converts extensions, and workspace skills move from `.gemini/skills/` to `.agents/skills/`. More in [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/).
 
 ## 2. Munder Difflin: if one agent at a time is the bottleneck
 
-[Munder Difflin](https://harnessmd.com/download) is ours, for several agents on research, writing, ops and code side by side. Engines such as Claude Code, Codex and Gemini CLI do the work, so Gemini CLI can stay as one engine. Slack and webhooks bring jobs in; MCP servers, skills and plugins add tools. Agents run on your computer, or in its Cloud Office, always on, with your computer off. A mobile app is coming soon. See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+[Munder Difflin](https://harnessmd.com/download) is ours, for several agents on research, writing, ops and code. Engines such as Claude Code and Codex do the work, and Gemini CLI can stay as one of them on our Pro, Max and Teams plans. Slack and webhooks bring jobs in; MCP servers, skills and plugins add tools. Agents run on your computer, or in its paid Cloud Office, always on, with your computer off. A mobile app is coming soon. See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Claude Code: if you want Anthropic's models
 
 Our view: Claude Code is the swap if model quality matters more to you than open source. Its [overview](https://code.claude.com/docs/en/overview), read 4 Nov 2026, says it is "Available in your terminal, IDE, desktop app, and browser".
 
-[Anthropic's pricing page](https://claude.com/pricing), read 4 Nov 2026, leaves Claude Code out of Free and includes it in Pro at $17 a month billed annually or $20 monthly, with Max at $100 and Ultra at $200. Our [Gemini CLI vs Claude Code](/blog/gemini-cli-vs-claude-code/) page goes feature by feature.
+[Anthropic's pricing page](https://claude.com/pricing), read 4 Nov 2026, leaves Claude Code out of Free and includes it in Pro at $17 a month billed annually or $20 monthly, with Max at $100 and Ultra at $200. See [Gemini CLI vs Claude Code](/blog/gemini-cli-vs-claude-code/).
 
 ## 4. Codex CLI: if you already pay for ChatGPT
 
@@ -89,6 +90,6 @@ If you came for a free tier, keep walking. The [auth docs](https://qwenlm.github
 
 ## When should you stay on Gemini CLI?
 
-Stay if your company already pays for Gemini Code Assist Standard or Enterprise. Google's announcement tells those customers "your access remains unchanged" and promises "access to the latest Gemini models and other updates." Scripts built on `gemini -p --output-format json` are another reason not to rush. If you are weighing GitHub's terminal agent instead, our [GitHub Copilot CLI alternatives](/blog/github-copilot-cli-alternatives/) page compares five options, checked 19 Nov 2026.
+Stay if your company already pays for Gemini Code Assist Standard or Enterprise. Google's announcement tells those customers "your access remains unchanged" and promises "access to the latest Gemini models and other updates." Scripts built on `gemini -p --output-format json` are another reason not to rush. For GitHub's terminal agent, see our [GitHub Copilot CLI alternatives](/blog/github-copilot-cli-alternatives/), checked 19 Nov 2026.
 
 <link rel="stylesheet" href="/blog/assets/media/gemini-cli-alternatives/motion.css"><script defer src="/blog/assets/media/gemini-cli-alternatives/motion.js"></script>

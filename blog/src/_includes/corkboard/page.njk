@@ -1,0 +1,15 @@
+{#- A plain page (About) on the board: header, then one white sheet. -#}
+<article class="post page" aria-labelledby="page-title">
+  <header class="wrap post-head page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ site.origin }}/">Home</a></li><li><a href="{{ '/' | u }}">Blog</a></li><li aria-current="page">{{ eyebrow or title }}</li></ol></nav>
+    <h1 id="page-title">{{ heading or title }}</h1>
+    {% if lead %}<p class="dek">{{ lead | safe }}</p>{% endif %}
+  </header>
+  <div class="layout no-rail">
+    <div class="cb-flow">
+      <div class="sheet prose">
+        {{ content | safe }}
+      </div>
+    </div>
+  </div>
+</article>

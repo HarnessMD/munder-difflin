@@ -23,6 +23,8 @@ export interface AgentUsageSample {
   cacheCreation: number;
   model: string;
   usd: number;
+  /** When the engine's count began (Qwen: its session's started_at); a new one is a new count. */
+  runStart?: number;
 }
 
 export interface ToolSpan {
@@ -60,15 +62,45 @@ export function cacheFraction(s: AgentUsageSample): number {
 }
 
 /** Per-agent rolling token deltas (for the sparkline) plus a simple tokens/min. */
-interface Rate {
+export interface Rate {
   deltas: number[]; // most recent first-N token deltas between pushes
   firstTs: number;
   firstTotal: number;
   lastTs: number;
   lastTotal: number;
+  /** The runStart of the count this rate follows (none for Claude). */
+  runStart?: number;
 }
 
 const SPARK_LEN = 14;
+
+/** An agent's rate state after one more push. An engine's sample (Codex,
+ *  Antigravity, Qwen) is per session, so after /clear or /resume its total
+ *  starts again from zero: a new count starts the rate afresh from this push,
+ *  so the new session's rate shows at once, and this push's tokens are all the
+ *  new count's. A new count is a total below the last one, or a new runStart
+ *  (a resumed Qwen session counts from its new start, and its first total can
+ *  be above the old run's). Claude's total only grows and has no runStart, so
+ *  its rate is unchanged. */
+export function foldRate(r: Rate | undefined, total: number, ts: number, runStart?: number): Rate {
+  if (!r) return { deltas: [], firstTs: ts, firstTotal: total, lastTs: ts, lastTotal: total, runStart };
+  const restarted = total < r.lastTotal || runStart !== r.runStart;
+  const delta = restarted ? total : total - r.lastTotal;
+  return {
+    deltas: [...r.deltas, delta].slice(-SPARK_LEN),
+    firstTs: restarted ? ts : r.firstTs,
+    firstTotal: restarted ? total : r.firstTotal,
+    lastTs: ts,
+    lastTotal: total,
+    runStart
+  };
+}
+
+/** An agent's tokens/min since its rate began. Never below 0. */
+export function tokensPerMinute(r: Pick<Rate, 'firstTs' | 'firstTotal' | 'lastTs' | 'lastTotal'>): number {
+  const minutes = Math.max(1 / 60, (r.lastTs - r.firstTs) / 60000);
+  return Math.max(0, (r.lastTotal - r.firstTotal) / minutes);
+}
 
 export interface FleetTelemetry {
   samples: Record<string, AgentUsageSample>;
@@ -99,17 +131,11 @@ export function useFleetTelemetry(): FleetTelemetry {
 
     const foldUsage = (s: AgentUsageSample): void => {
       setSamples((prev) => ({ ...prev, [s.agentId]: s }));
-      const total = totalTokens(s);
-      const r = rates.current[s.agentId];
-      if (!r) {
-        rates.current[s.agentId] = { deltas: [], firstTs: s.ts, firstTotal: total, lastTs: s.ts, lastTotal: total };
-      } else {
-        const delta = Math.max(0, total - r.lastTotal);
-        r.deltas = [...r.deltas, delta].slice(-SPARK_LEN);
-        r.lastTs = s.ts;
-        r.lastTotal = total;
-        const minutes = Math.max(1 / 60, (r.lastTs - r.firstTs) / 60000);
-        const perMin = (r.lastTotal - r.firstTotal) / minutes;
+      const before = rates.current[s.agentId];
+      const r = foldRate(before, totalTokens(s), s.ts, s.runStart);
+      rates.current[s.agentId] = r;
+      if (before) {
+        const perMin = tokensPerMinute(r);
         setSpark((prev) => ({ ...prev, [s.agentId]: r.deltas }));
         setRate((prev) => ({ ...prev, [s.agentId]: perMin }));
       }

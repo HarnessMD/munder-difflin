@@ -93,8 +93,8 @@ With notes mined, an agent recalls in two ways — both plain CLI calls it runs 
 
 ```bash
 mempalace search "how do we build the web bundle?" --results 5
-mempalace search "build quirks" --wing dwight-abc123   # scope to one agent's wing
-mempalace wake-up                                       # session-start digest
+mempalace search "build quirks" --wing dwight-abc123
+mempalace wake-up
 ```
 
 - **`search`** returns the most relevant notes *by meaning* — so "how do we build the web bundle?"

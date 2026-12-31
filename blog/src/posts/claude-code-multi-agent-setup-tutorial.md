@@ -2,6 +2,7 @@
 title: "Set Up a Claude Code Multi-Agent Workflow in 10 Minutes"
 description: "A from-zero Claude Code multi-agent setup: install Munder Difflin, onboard, spawn a few agents, and watch the GOD orchestrator route your first task."
 date: 2026-05-24
+updated: 2026-12-29
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -53,7 +54,13 @@ On first launch the app runs a short onboarding wizard. Two choices matter:
   harness checks that it exists before spawning anything, so point it at a real project.
 - **Auto mode.** When auto mode is on, new agents are launched with
   `--permission-mode bypassPermissions` so they don't stop to ask you to approve every file write.
-  It's the right default for a watch-it-work demo; turn it off if you want to confirm each action.
+  Anthropic's [permission modes page](https://code.claude.com/docs/en/permission-modes), read 27 Dec
+  2026, says to use `bypassPermissions` only in an isolated container or virtual machine without
+  internet access. On a computer with things you care about, turn our auto mode off. Claude Code can
+  then still start in its own auto mode, where a classifier model blocks the actions it judges risky.
+  To approve most edits and commands yourself, put `--permission-mode default` in the Command field
+  when you add an agent. More:
+  [is the skip permissions flag safe?](/blog/is-claude-dangerously-skip-permissions-safe/)
   (You can read the exact spawn command the wizard will use right in the dialog.)
 
 Onboarding also sets a **harness home** — a folder where the harness keeps its own state: the hive

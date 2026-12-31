@@ -1,7 +1,8 @@
 ---
 title: "Claude Code Automation: Let Agents Build While You Sleep"
-description: "Claude Code automation that runs overnight: an autonomous Stop-hook loop, safe permission bypass, and guardrails so you wake up to progress, not chaos."
+description: "Claude Code automation that runs overnight: a Stop hook loop, the right permission mode, and guardrails so you wake up to progress, not chaos."
 date: 2026-06-04
+updated: 2026-12-29
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -13,9 +14,9 @@ author:
   initials: CG
 faq:
   - q: "How do I make Claude Code keep working without me approving every step?"
-    a: "Run it with a permission mode that bypasses approval prompts for routine actions, and pair that with an autonomous loop so the agent picks up the next task on its own. The safety comes from scoping what it can do and escalating the genuinely risky calls, not from approving each keystroke."
+    a: "Start it in auto mode, where a classifier model reviews actions and blocks the ones it judges risky, and pair that with a loop so the agent picks up the next task on its own. Bypass mode turns off most prompts and safety checks. Anthropic's docs, read 27 Dec 2026, say to use it only in an isolated container or virtual machine without internet access."
   - q: "Is it safe to run AI coding agents unattended overnight?"
-    a: "It's safe in proportion to your guardrails. Autonomy without guardrails is how you wake up to a mess. With a clear escalation policy (destructive ops, spend, scope changes go to a human queue), bounded scope, and a full audit log, unattended runs become low-risk and productive."
+    a: "Only as safe as the place they run in and the limits you set. Use an isolated container or virtual machine without your secrets, or Claude Code's auto mode, which Anthropic says does not guarantee safety. Keep the task small, send deletes, spending and scope changes to a person, and read the log in the morning."
   - q: "What does an agent do when it runs out of work overnight?"
     a: "In a well-built loop it simply stops. The autonomous loop only continues an agent while it has unread tasks in its inbox; when the queue is empty, the Stop hook lets it finish instead of spinning."
 ---
@@ -37,7 +38,7 @@ leave running.
 
 For an agent to work unattended, it has to clear two hurdles that normally require you:
 
-1. **It can't stop to ask permission for every action.** By default an agent pauses for approval before
+1. **It can't stop to ask permission for every action.** In Claude Code's Manual mode an agent pauses for approval before
    many operations. Multiply that by a night of work and it'll be stalled on the first prompt while you
    sleep.
 2. **It can't stop when a task ends.** Finishing one task and going idle is the opposite of overnight
@@ -48,17 +49,26 @@ them with the brakes already installed.
 
 ## Ingredient 1 — Skip routine approvals (deliberately)
 
-Claude Code can run in a permission mode that bypasses the approval prompt for routine actions —
-effectively "don't ask me before each edit or command." For an unattended run that's not optional;
-it's the difference between an agent that works and one that waits.
+Two of Claude Code's permission modes run almost everything without asking, and they are not equal. From Anthropic's
+[permission modes page](https://code.claude.com/docs/en/permission-modes), read 27 Dec 2026:
 
-In Munder Difflin this is the **auto mode** toggle: when it's on, agents are launched with
-`--permission-mode bypassPermissions` so they proceed without pausing on every step. You'll see the
-exact command in the spawn dialog, so there's no mystery about what's being run.
+* **Auto mode** (`--permission-mode auto`). A classifier model reviews actions before they run and
+  blocks the ones it judges risky. It needs no container, though one adds protection. After 3 blocks
+  in a row, or 20 in total, it can stop and wait for you. Anthropic says it "does not guarantee
+  safety".
+* **Bypass mode** (`--permission-mode bypassPermissions`). Almost everything runs with no such check.
+  Anthropic says to use it only in an isolated container or virtual machine without internet access.
+
+Munder Difflin has its own **Auto Mode** toggle, on by default, and it uses the second one: Claude
+Code agents start with `--permission-mode bypassPermissions`. For an overnight run, put the app and
+the work in a virtual machine without your secrets and with a limited network, or
+[give each agent you add Claude Code's auto mode](/blog/rethinking-claude-code-best-practices/). See
+[is the skip permissions flag safe?](/blog/is-claude-dangerously-skip-permissions-safe/)
 
 The important word is **deliberately.** Bypassing approvals is a real grant of authority, so you pair
-it with the boundaries below. Turn it off when you want to confirm each action; turn it on when you've
-scoped the work and you trust the guardrails.
+it with the boundaries below. Use bypass mode only when you've scoped the work and a mistake can't
+reach anything you need. To approve most edits and commands yourself, start the agent with
+`--permission-mode default`. With our toggle off, Claude Code can still start in its own auto mode.
 
 {% img "note-1" %}
 
@@ -132,7 +142,7 @@ duration. Trust is earned by observation, not assumed.
 Putting it together, a sane overnight automation looks like this:
 
 1. **Scope a finishable goal** and break it into tasks.
-2. **Turn on auto mode** so agents don't stall on approvals.
+2. **Pick the permission mode:** Claude Code's auto mode, or bypass mode inside an isolated virtual machine.
 3. **Let the orchestrator route** the tasks into agents' inboxes; the autonomous loop keeps them
    working through the queue.
 4. **Keep the escalation policy tight** so anything risky lands in the approvals queue instead of
@@ -156,7 +166,7 @@ goals concrete and the guardrails tight, and the overnight shift earns its keep.
 
 ---
 
-Munder Difflin gives you [everything an overnight hive needs](https://munderdiffl.in/#why): an autonomous Stop-hook loop, an auto mode that skips routine
+Munder Difflin gives you [everything an overnight hive needs](https://munderdiffl.in/#why): an autonomous Stop-hook loop, an Auto Mode toggle that skips most
 approvals, an orchestrator that escalates only the critical few, and a git audit log of the night.
 [Download Munder Difflin](https://munderdiffl.in/#install) to let a hive of Claude Code agents build
 while you sleep; it's free and open source.

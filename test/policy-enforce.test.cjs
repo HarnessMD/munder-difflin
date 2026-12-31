@@ -20,6 +20,7 @@ const approvedNow = (file) => {
   try { return require('node:crypto').createHash('sha256').update(fs.readFileSync(file, 'utf8')).digest('hex'); } catch { return undefined; }
 };
 const loadTs = require('./load-ts.cjs');
+const { removeHive } = require('./hive-cleanup.cjs');
 const { SYMLINKS, NO_SYMLINKS } = require('./symlink-probe.cjs');
 
 const electron = require.resolve('electron');
@@ -425,7 +426,7 @@ test('20d. find is a reader until it is given a mutating action', () => {
 
 async function floor(t, rules) {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-enforce-hook-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'god', name: 'God', provider: 'claude', cwd: home, isGod: true });
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
@@ -674,7 +675,7 @@ test('hook: a subagent\'s hooks still reach the facts observer (switchClear coun
 
 test('hook: a steer given to an engine that put its own id in agent_id is still tracked (proof, and return on hang-up)', async (t) => {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-enforce-steer-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
   const control = new ControlRegistry();
@@ -691,7 +692,7 @@ test('hook: a steer given to an engine that put its own id in agent_id is still 
 
 test('hook: pausing or halting an agent stops its subagents too', async (t) => {
   const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'md-enforce-ctl-')));
-  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => removeHive(home));
   const hive = new HiveManager(() => home);
   await hive.ensureAgent({ id: 'jim-1', name: 'Jim', provider: 'claude', cwd: home });
   const control = new ControlRegistry();
@@ -761,7 +762,7 @@ test('stats do not count calls evaluated with record: false', () => {
 
 function aliased(t) {
   const { e, root } = engine([]);
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  t.after(() => removeHive(root));
   fs.mkdirSync(path.join(root, 'bin'), { recursive: true });
   const ALIAS = '/alias-hive';
   const base = e.pathForms;

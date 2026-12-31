@@ -61,7 +61,7 @@ Five tools, as of 14 Nov 2026. Each posted an update in the 30 days before.
 | Tool | What it is | How it runs | Open source | Price, 14 Nov 2026 |
 | --- | --- | --- | --- | --- |
 | Marblism | 7 named AI employees | Web and mobile apps | Not stated | $24 a month yearly; $44 monthly (14 Nov 2026). |
-| Munder Difflin | A team of AI agents for knowledge work, coding included | Desktop app; Cloud Office | Yes, MIT | Desktop app free and open source. |
+| Munder Difflin | A team of AI agents for knowledge work, coding included | Desktop app; paid Cloud Office | Yes, MIT | Desktop app free and open source. |
 | Lindy | One AI employee across your tools | Slack, email, text, phone | Not stated | Team from $29.99 or $49.99 per user a month (14 Nov 2026). |
 | Claude Cowork | Claude doing longer tasks | Desktop, web, mobile | Not stated | Claude Pro $20 billed monthly (14 Nov 2026). |
 | Relevance AI | Agent teams for large companies | Web platform | Not stated | Enterprise only, no listed price. |
@@ -72,7 +72,7 @@ Marblism sells seven named AI employees on one plan. Its [pricing page](https://
 
 ## 2. Munder Difflin: a team of agents on your computer or in the cloud
 
-Munder Difflin runs a team of AI agents for research, writing, ops and code. [harnessmd.com](https://harnessmd.com), read 14 Nov 2026, says "Use subscriptions you already pay for to run agents in your personal simulation." Its [README](https://github.com/HarnessMD/munder-difflin) that day says "each agent gets long-term memory, a mailbox, and a desk on a 2D office floor". Work comes in from Slack or a webhook, and agents gain tools through MCP servers, skills and plugins. The Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
+Munder Difflin runs a team of AI agents for research, writing, ops and code. [harnessmd.com](https://harnessmd.com), read 14 Nov 2026, says "Use subscriptions you already pay for to run agents in your personal simulation." Its [README](https://github.com/HarnessMD/munder-difflin) that day says "each agent gets long-term memory, a mailbox, and a desk on a 2D office floor". Work comes in from Slack or a webhook, and agents gain tools through MCP servers, skills and plugins. Its paid Cloud Office runs your agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. Setup is in [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
 ## 3. Lindy: one assistant with a model per task
 
@@ -91,7 +91,7 @@ Relevance AI builds agent teams for larger companies, the case Sintra rules out.
 Match the tool to how your business works. Our view:
 
 - Marblism for a named cast with a phone receptionist.
-- Munder Difflin for a team of AI agents for research, writing, ops and code, on your computer or in the Cloud Office.
+- Munder Difflin for a team of AI agents for research, writing, ops and code, on your computer or in its paid Cloud Office.
 - Lindy for one assistant across Slack, email and calls, with a model per task.
 - Claude Cowork if you already pay for Claude.
 - Relevance AI for an enterprise rollout with model controls.

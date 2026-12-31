@@ -3,6 +3,7 @@ title: "Best Open Source AI Agents: 10 Picks by Job, Checked 1 Oct 2026"
 seoTitle: "Best Open Source AI Agents in 2026: 10 Self Hosted Picks"
 description: "The best open source AI agents in 2026, sorted by job: personal assistants, coding agents, agent teams and a framework. Licences checked 1 Oct 2026."
 date: 2026-10-01
+updated: 2026-12-29
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -11,7 +12,7 @@ secondaryKeywords: ["best open source ai agents", "open source ai agent", "self 
 tags: ["Comparisons", "AI Agents", "Open Source", "CLI Agents"]
 faq:
   - q: "What is the best open source AI agent?"
-    a: "It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal or Cline in your editor."
+    a: "It depends on the job. OpenClaw is the strongest personal assistant, Munder Difflin runs a team of named agents on your computer, and Hermes Agent is best on memory that grows. For coding alone, OpenCode in the terminal."
   - q: "Are open source AI agents free?"
     a: "The software is. All ten picks here are MIT or Apache 2.0 licensed, checked on 1 Oct 2026. You still pay for the model behind them, unless you run a local one or the agent reuses a subscription you already have."
   - q: "What is a self hosted AI agent?"
@@ -22,7 +23,7 @@ faq:
     a: "Yes, OpenDevin was renamed OpenHands. As of 1 Oct 2026 its README leads with Agent Canvas, a self hosted control center that runs the OpenHands agent or other agents such as Claude Code and Codex."
 ---
 
-The best open source AI agents right now are OpenClaw for a personal assistant, [Munder Difflin](https://harnessmd.com/download) for a team of agents on your computer, Hermes Agent for memory that learns, and OpenCode or Cline for coding. All ten picks below are MIT or Apache 2.0, checked on their repos on 1 Oct 2026.
+The best open source AI agents right now are OpenClaw for a personal assistant, [Munder Difflin](https://harnessmd.com/download) for a team of agents on your computer, Hermes Agent for memory that learns, and OpenCode for coding. All ten picks below are MIT or Apache 2.0, checked on their repos on 1 Oct 2026.
 
 Eigent's agent workforce is compared in [Eigent alternatives](/blog/eigent-alternatives/).
 
@@ -36,7 +37,7 @@ It is a program that calls a language model in a loop and uses tools to finish a
 
 **1. OpenClaw.** [OpenClaw](https://github.com/openclaw/openclaw) is a personal assistant that runs on your own computer and answers in Discord, iMessage, Slack, Teams, Telegram, WhatsApp and 20+ more channels. Its README says state, memory and credentials live on your hardware, and that it has no paid tier, hosted service or token. Best for: one assistant for your personal life.
 
-**2. Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make: a free and open source desktop app (MIT) that runs a team of named AI agents on your own computer. Each agent runs on a CLI engine you already use, such as Claude Code, Codex, Gemini CLI, OpenCode or Cursor, and keeps its own `memory.md`, inbox and outbox. You can put missions on schedules, and a Slack trigger feeds requests to Michael, the orchestrator who hands work out. The limits: you install and sign in to each CLI yourself, and anonymous usage telemetry is on by default (you can turn it off in Settings). Best for: project work spread over several engines. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
+**2. Munder Difflin.** [Munder Difflin](https://harnessmd.com/download) is what we make: a free and open source desktop app (MIT) that runs a team of named AI agents on your own computer. Each agent runs on a CLI engine you already use, such as Claude Code or Codex, and keeps its own `memory.md`, inbox and outbox. You can put missions on schedules, and a Slack trigger feeds requests to Michael, the orchestrator who hands work out. The limits: you install and sign in to each CLI yourself, and anonymous usage telemetry is on by default (you can turn it off in Settings). Best for: project work spread over several engines. The [install guide](/blog/how-to-install-and-use-munder-difflin/) covers setup.
 
 **3. Hermes Agent.** [Hermes Agent](https://github.com/NousResearch/hermes-agent) from Nous Research is built around a learning loop: it curates its own memory, writes skills after complex tasks and searches its past sessions. It has a built in cron scheduler, talks over Telegram, Slack, Signal and more, and runs on a laptop, a VPS or serverless backends. Best for: a server agent that improves with use. Our [Hermes Agent explainer](/blog/what-is-hermes-agent/) covers the install command, the models it takes and what it costs.
 
@@ -46,7 +47,7 @@ It is a program that calls a language model in a loop and uses tools to finish a
 
 **5. OpenCode.** OpenCode is an MIT terminal coding agent that works with many model providers, local models included. Our [what is OpenCode](/blog/what-is-opencode/) explainer walks through it. Leaving it? See our [OpenCode alternatives](/blog/opencode-alternatives/). Best for: a Claude Code style agent you can fork.
 
-**6. Cline.** Cline (Apache 2.0) calls itself the open source coding agent in your IDE, terminal and desktop. Best for: working inside your editor.
+**6. Cline.** Cline (Apache 2.0) is an open source coding agent, in [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md) since 16 Dec 2026. Best for: working inside your editor.
 
 **7. Aider.** [Aider](https://github.com/Aider-AI/aider) (Apache 2.0) is AI pair programming in your terminal, with git built into the loop. Its latest release is from August 2025. Best for: a small, proven tool, if slow updates are fine.
 
@@ -102,6 +103,6 @@ Match the agent to the job. For agent teams, see [agent office apps on GitHub](/
 * Pick **Munder Difflin** if you want several named agents with roles, each on the CLI you already use.
 * Pick **Hermes Agent** if you want a server agent whose memory and skills grow.
 * Pick **NanoClaw** if container isolation matters more than features.
-* Pick **OpenCode** or **Cline** if you want one coding agent, in the terminal or the editor.
+* Pick **OpenCode** if you want one coding agent in the terminal.
 * Pick **OpenHands** if your team wants a shared, self hosted agent server.
 * Pick **CrewAI** if you are writing your own agent product in Python.
