@@ -148,6 +148,7 @@ import { IdeDirtyLedger, ideQuitWarning } from '../shared/ideBuffers';
 import { integrationHandlers } from './integrationIpc';
 import { keyCheckHandlers } from './keyCheck';
 import { sampleProvesConversation } from '../shared/resumeKey';
+import { sessionIdFits } from '../shared/resumeStore';
 import { inboxNudgeText, wakesReceiver } from '../shared/hiveNudge';
 import { compactionCommandForProvider, isCompactionCommand, switchClearCommand, wakeOptionsFor } from '../shared/providerAutomation';
 import { WakeFiling } from './wakeFiling';
@@ -2709,7 +2710,14 @@ function runBreakerBeat(progressWindowMs: number): void {
     // live session" under an agent's id is also any child process that inherited
     // its telemetry environment, and one of those, zero tokens and no transcript
     // on disk, sat in a live registry as the resume key for two days.
-    if (sample?.sessionId && sampleProvesConversation(sample)) hive.recordSession(id, sample.sessionId);
+    // #651: and only into a BLANK key. The sample's tokens are the sum over all of the agent's sessions, so a child's
+    // sample proves a conversation as soon as the agent has had one, and it replaced the key the hooks had recorded.
+    // A saved key the engine refuses on sight, or its CLI already refused, counts as blank. Qwen sends no hook with its
+    // own id, so there the sample is the only source and still follows a new session.
+    const hasKey = !!a.sessionId && sessionIdFits(a.provider, a.sessionId) && !a.refusedSessions?.includes(a.sessionId);
+    if (sample?.sessionId && (!hasKey || a.provider === 'qwen') && sampleProvesConversation(sample)) {
+      hive.recordSession(id, sample.sessionId);
+    }
     // USAGE DATA IS REQUIRED (0.5.8, liveCount.ts): a Claude agent whose live count never arrives after its first turn
     // is stopped.
     if (isClaudeProvider(a.provider)) {
