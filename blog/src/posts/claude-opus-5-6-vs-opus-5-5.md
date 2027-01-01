@@ -80,7 +80,7 @@ The migration guide lists the changes to plan for:
 
 * **Shorter answers, more reading.** It "writes more concisely and can read more on research tasks", and can start calling tools before it states a plan.
 * **Mixed tool calls.** It calls server and client tools together more often than Opus 5.5. Reply to those turns with only `tool_result` blocks, or the request returns a 400 error.
-* **More refusals in some areas.** "In LLM development and in cryptography and math research, Claude Opus 5.6 can decline more requests than Claude Opus 5.5." It might also decline some biology requests that Opus 5.5 answers.
+* **More refusals in some areas.** "In LLM development and in cryptography and math research, Claude Opus 5.6 can decline more requests than Claude Opus 5.5." It might also decline some biology requests that Opus 5.5 answers. For how Claude is meant to weigh a request, see the [Claude constitution in plain words](/blog/claude-constitution/).
 
 In the apps, a classifier "will redirect a potentially harmful query to a less capable model". For some cryptography queries that model is Opus 5.5 itself. Our [safeguards page](/blog/claude-opus-5-6-safeguards/) has Anthropic's exact wording.
 

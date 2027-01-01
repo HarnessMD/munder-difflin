@@ -55,7 +55,7 @@ Each Qwen4 pack needs a lookup table: 11.52 GB, or 21.76 GB on a PC with plenty 
 Models bigger than your card, by the maker's [model guide](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md):
 
 * **Qwen3.8-Flash-Next:** the two smallest standard sizes fit with 48 GB of RAM. The three smaller ones download 66 to 76 GB. On a 12 GB RTX 5070 with 64 GB of RAM, the smallest wrote 94 tokens a second in a short chat, the maker's own figure from an older engine.
-* **Hy4.1-Flash:** runs on graphics cards from 12 GB, with RAM and the SSD taking the rest, say the [notes of version 0.2.43](https://github.com/Niko1221/Strata/releases/tag/v0.2.43), 25 Dec 2026. Its engine replaces the one for Hy4-Flash, which the guide still lists.
+* **Hy4.1-Flash:** runs on graphics cards from 12 GB, with RAM and the SSD taking the rest, say the [notes of version 0.2.43](https://github.com/Niko1221/Strata/releases/tag/v0.2.43), 25 Dec 2026. Its engine replaces the one for Hy4-Flash, which the guide still lists. See [Hy4.1 Flash](/blog/hy4-1-flash/).
 
 With less RAM, Strata can read experts from the SSD, which the guide calls "much slower".
 

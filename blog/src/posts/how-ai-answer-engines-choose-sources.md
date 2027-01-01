@@ -15,7 +15,7 @@ faq:
   - q: "How do AI answer engines decide what to cite?"
     a: "They favor content that's semantically deep, clearly attributed to a recognizable entity, marked up with structured data, and authoritative — and increasingly, content that's already mentioned across the web. It's less about backlinks and page speed than classic Google ranking."
   - q: "Do ChatGPT, Claude, and Perplexity cite the same sources?"
-    a: "Mostly no. Reported analyses find very low overlap — for the same query, a large majority of cited sources appear on only one engine. ChatGPT leans on Wikipedia and Bing's results, Perplexity on Reddit and expert-authored pages, Claude on technical blogs, and Google AI Overviews on YouTube and schema-rich pages."
+    a: "Mostly no. Reported analyses find very low overlap — for the same query, a large majority of cited sources appear on only one engine. ChatGPT leans on Wikipedia and Bing's results, Perplexity on Reddit and expert-authored pages, Claude on established newspapers and magazines, and Google AI Overviews on YouTube and schema-rich pages."
   - q: "What's the single most effective thing to do for AI citations?"
     a: "Add verifiable specifics. Academic GEO research found that adding statistics, citing sources, and including quotable lines produced the biggest visibility gains in AI answers — on the order of up to ~40%."
   - q: "Is optimizing for AI citation different from SEO?"
@@ -26,7 +26,7 @@ faq:
 engines <strong>don't pick them the way Google ranks pages</strong>. They cite <em>statements</em>,
 favoring semantic depth, clear entity identity, structured data, and authority. And they
 <strong>disagree</strong>: ChatGPT leans Wikipedia + Bing, Perplexity leans Reddit + expert authors,
-Claude leans technical blogs, Google AI Overviews lean YouTube + schema. There's no single "rank" to
+Claude leans established newspapers and magazines, Google AI Overviews lean YouTube + schema. There's no single "rank" to
 win — you optimize per engine. Here's how each one actually chooses, grounded in 2026 research.</p></div>
 
 When ChatGPT or Perplexity answers a question, it footnotes a handful of sources. Land in that handful
@@ -65,8 +65,9 @@ and [Discovered Labs](https://discoveredlabs.com/blog/ai-citation-patterns-how-c
   *talked about* matters as much as being linked.
 - **Perplexity → Reddit + expert authority.** It favors Reddit and weights domain authority, **recency**,
   factual density, and the presence of **named, verifiable expert authors**.
-- **Claude → technical blogs.** Its Constitutional-AI bias tilts toward trustworthy, technically precise
-  sources — it rewards an authoritative tone, explicit citations, and accuracy over marketing copy.
+- **Claude → established newspapers and magazines.** The 5W index names The New York Times, The Atlantic,
+  The New Yorker and The Economist. Discovered Labs says Claude wants a formal, authoritative tone, explicit
+  citations and technical precision.
 - **Google AI Overviews → YouTube + schema.** They lean on video and **weight structured-data markup
   heavily** while moderating the influence of backlinks.
 

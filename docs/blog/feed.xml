@@ -4,9 +4,73 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2026-12-31T00:00:00.000Z</updated>
+  <updated>2027-01-01T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Best Claude Code Plugins by Job, and What Each One Runs by Itself</title>
+    <link href="https://munderdiffl.in/blog/best-claude-code-plugins/" />
+    <id>https://munderdiffl.in/blog/best-claude-code-plugins/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>The best Claude Code plugins by job: six from the official marketplace, who makes each, what it adds, what runs by itself, and how to see its token cost.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT for Marketing: What It Is, Setup and a Brief to Copy</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-for-marketing/" />
+    <id>https://munderdiffl.in/blog/chatgpt-for-marketing/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>ChatGPT for Marketing is now an OpenAI plugin too. Who gets it, what it costs, how to set it up, what waits for your yes, and a campaign brief to copy.</summary>
+  </entry>
+  <entry>
+    <title>The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line</title>
+    <link href="https://munderdiffl.in/blog/claude-constitution/" />
+    <id>https://munderdiffl.in/blog/claude-constitution/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>The Claude constitution for people who give Claude work: whose words count, why a line in a file is not an order, when Claude asks, and a request to copy.</summary>
+  </entry>
+  <entry>
+    <title>Higgsfield MCP: What It Costs, and How to Use It in Claude or ChatGPT</title>
+    <link href="https://munderdiffl.in/blog/higgsfield-mcp/" />
+    <id>https://munderdiffl.in/blog/higgsfield-mcp/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Higgsfield MCP makes pictures and short videos from Claude or ChatGPT, paid with Higgsfield credits. Cost per clip, setup, ad rights and a request to copy.</summary>
+  </entry>
+  <entry>
+    <title>How to Use Claude Projects: Stop Explaining the Same Job Twice</title>
+    <link href="https://munderdiffl.in/blog/how-to-use-claude-projects/" />
+    <id>https://munderdiffl.in/blog/how-to-use-claude-projects/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>How to use Claude projects for a job you repeat: a prompt that interviews you and writes the instructions, what goes in the files, and a five minute check.</summary>
+  </entry>
+  <entry>
+    <title>Hy4.1 Flash: Can You Run It, and May You Use It at Work?</title>
+    <link href="https://munderdiffl.in/blog/hy4-1-flash/" />
+    <id>https://munderdiffl.in/blog/hy4-1-flash/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Tencent&#39;s Hy4.1 flash in plain words: how it differs from Hy4 and Hy4 flash, the file size of each version, what the licence asks at work, and the API price.</summary>
+  </entry>
+  <entry>
+    <title>Ideal Customer Profile Template: Let AI Fill It From Your Own Records</title>
+    <link href="https://munderdiffl.in/blog/ideal-customer-profile-with-ai/" />
+    <id>https://munderdiffl.in/blog/ideal-customer-profile-with-ai/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>An ideal customer profile template and a prompt that fills it from your own customer list, with the rows behind every line and not known as an answer.</summary>
+  </entry>
+  <entry>
+    <title>Is ChatGPT Bad for the Environment? Power and Water, With Sources</title>
+    <link href="https://munderdiffl.in/blog/is-chatgpt-bad-for-the-environment/" />
+    <id>https://munderdiffl.in/blog/is-chatgpt-bad-for-the-environment/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Is ChatGPT bad for the environment? What one question uses in power and water, what all data centers use, and who measured each figure and what it leaves out.</summary>
+  </entry>
   <entry>
     <title>ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</title>
     <link href="https://munderdiffl.in/blog/chatgpt-for-teachers/" />
@@ -422,69 +486,5 @@
     <published>2026-12-29T00:00:00.000Z</published>
     <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
     <summary>A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.</summary>
-  </entry>
-  <entry>
-    <title>Is Claude Opus 5.6 Free? No, and Here Is What Each Way In Costs</title>
-    <link href="https://munderdiffl.in/blog/is-claude-opus-5-6-free/" />
-    <id>https://munderdiffl.in/blog/is-claude-opus-5-6-free/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Is Claude Opus 5.6 free? Not on Claude&#39;s Free plan. The real free routes, what Pro, the API and other apps charge, and three questions to choose.</summary>
-  </entry>
-  <entry>
-    <title>Is NVIDIA PersonaPlex Free for Business Calls? Licence, Hardware, Limits</title>
-    <link href="https://munderdiffl.in/blog/is-nvidia-personaplex-free/" />
-    <id>https://munderdiffl.in/blog/is-nvidia-personaplex-free/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Is NVIDIA PersonaPlex free for business calls? What the licence allows, the graphics cards NVIDIA names, what it can&#39;t do, and a first test with staff.</summary>
-  </entry>
-  <entry>
-    <title>One AI Agent or Many? Build It in Muse or Hand It to the Office</title>
-    <link href="https://munderdiffl.in/blog/muse-or-office-of-agents/" />
-    <id>https://munderdiffl.in/blog/muse-or-office-of-agents/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>One AI agent or many? Five questions tell you when Meta Muse should do a job itself and when a team of agents should, with a handoff brief to copy.</summary>
-  </entry>
-  <entry>
-    <title>What Is Umber Finch? The Claude Desktop File, Explained</title>
-    <link href="https://munderdiffl.in/blog/what-is-umber-finch/" />
-    <id>https://munderdiffl.in/blog/what-is-umber-finch/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-31T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Umber Finch was a hidden fraud check in Claude Desktop, tested December 15 to 27, 2026. What it collected, how to remove it, and which check stays in the app.</summary>
-  </entry>
-  <entry>
-    <title>WhatsApp AI Agent Rules: What Your Business May Run Now</title>
-    <link href="https://munderdiffl.in/blog/whatsapp-ai-agent-rules/" />
-    <id>https://munderdiffl.in/blog/whatsapp-ai-agent-rules/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>WhatsApp AI agent rules for small businesses: which bots Meta allows today, where general assistants are barred, a checklist and bot instructions to copy.</summary>
-  </entry>
-  <entry>
-    <title>Claude for Legal: How to Set It Up, What to Ask and What a Lawyer Must Check</title>
-    <link href="https://munderdiffl.in/blog/claude-for-legal/" />
-    <id>https://munderdiffl.in/blog/claude-for-legal/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Claude for Legal, for small firms and in house teams: which plugin to add, which plan suits client files, three requests to copy, and what a lawyer must check.</summary>
-  </entry>
-  <entry>
-    <title>Claude Frontend Design Skill: What It Does and How to Steer It</title>
-    <link href="https://munderdiffl.in/blog/claude-frontend-design-skill/" />
-    <id>https://munderdiffl.in/blog/claude-frontend-design-skill/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The Claude frontend design skill: how to install it today, what its instructions tell Claude to do, a brand rules block to copy, and how others differ.</summary>
-  </entry>
-  <entry>
-    <title>Muse Glimmer 1.5: Will It Run on Your Computer, and for What?</title>
-    <link href="https://munderdiffl.in/blog/muse-glimmer-1-5/" />
-    <id>https://munderdiffl.in/blog/muse-glimmer-1-5/</id>
-    <published>2026-12-28T00:00:00.000Z</published>
-    <updated>2026-12-28T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Muse Glimmer 1.5 on your own computer: the memory it needs, which build to pick, Meta&#39;s install steps, the licence, and which jobs to give it.</summary>
   </entry>
 </feed>

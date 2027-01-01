@@ -66,7 +66,7 @@
   "description": "Claude for Excel, Word and PowerPoint: what the add in changes, what it costs, what data is kept, and when Microsoft Copilot is the better route.",
   "image": ["https://munderdiffl.in/blog/assets/media/claude-for-excel/hero.png"],
   "datePublished": "2026-12-27T00:00:00.000Z",
-  "dateModified": "2026-12-27T00:00:00.000Z",
+  "dateModified": "2027-01-01T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,10 +97,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Claude for Excel free?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax." } },
+    { "@type": "Question", "name": "Is Claude for Excel free?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax. In the UK, the EEA and Switzerland, Anthropic's consumer terms rule out business use of plans for individuals, such as Pro." } },
     { "@type": "Question", "name": "Do Claude in Word and Claude in PowerPoint need separate installs?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's docs point Excel, Word and PowerPoint to the same Microsoft listing, called Claude for Microsoft 365. Outlook has its own install button. One conversation can work across open files: that setting is on by default on Pro and Max, and off by default on Team and Enterprise." } },
     { "@type": "Question", "name": "Can Claude for Excel run or edit macros?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anthropic's docs, read 27 Dec 2026, list macros and VBA operations, and data tables, as unsupported." } },
-    { "@type": "Question", "name": "What does Microsoft Copilot cost for a small business?", "acceptedAnswer": { "@type": "Answer", "text": "Microsoft's US business page, read 27 Dec 2026, shows Microsoft 365 Copilot Business from $18 a user a month, paid yearly, down from $21. The offer runs to 31 Dec 2026, covers the first year only, and does not include the Microsoft 365 apps." } },
+    { "@type": "Question", "name": "What does Microsoft Copilot cost for a small business?", "acceptedAnswer": { "@type": "Answer", "text": "Microsoft's US business page, read 27 Dec 2026, gives a regular price from $21 a user a month, paid yearly, for Microsoft 365 Copilot Business, without the Microsoft 365 apps. A lower first year price on that page was dated 1 July to 31 December 2026." } },
     { "@type": "Question", "name": "Why is my Claude chat history missing in Excel?", "acceptedAnswer": { "@type": "Answer", "text": "Anthropic's docs say some people on Windows lost sight of their chat history and uploaded skills in the add in after the September and October 2026 Microsoft 365 updates. The docs say Anthropic is working on it with Microsoft, and list steps to take meanwhile." } }
     
   ]
@@ -187,6 +187,8 @@
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-12-27">27 Dec 2026</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2027-01-01">1 Jan 2027</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -277,8 +279,8 @@
 <tbody>
 <tr>
 <td>You need</td>
-<td>A paid Claude plan, or a company setup through <a href="https://claude.com/docs/office-agents/third-party-platforms">your own cloud or gateway</a></td>
-<td>To pick Claude in Excel: a commercial Copilot subscription, with Claude allowed by an admin, or Microsoft 365 Premium</td>
+<td>A paid Claude plan (for work in the UK, the EEA or Switzerland: Team or Enterprise), or a company setup through <a href="https://claude.com/docs/office-agents/third-party-platforms">your own cloud or gateway</a></td>
+<td>To pick Claude in Excel: a commercial Copilot subscription, with Claude on, the default for most, or Microsoft 365 Premium</td>
 </tr>
 <tr>
 <td>US price</td>
@@ -340,7 +342,7 @@
           <h2 id="what-data-is-kept-and-by-whom" tabindex="-1">What data is kept, and by whom? <a class="anchor" href="#what-data-is-kept-and-by-whom" aria-hidden="true">#</a></h2>
 <p>It depends on the route and, in Copilot, on the model. The Copilot lines cover work accounts; Microsoft 365 Premium has <a href="https://support.microsoft.com/en-us/privacy/copilot-in-microsoft-365-apps-for-home-your-data-and-privacy">its own page</a>.</p>
 <ul>
-<li><strong>Add in, with a Claude account:</strong> Anthropic’s docs say inputs and outputs are deleted from its backend within 30 days, with exceptions for <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">work plans</a> and for <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">Pro and Max</a>. Your organization’s custom retention setting does not carry over.</li>
+<li><strong>Add in, with a Claude account:</strong> Anthropic’s docs say inputs and outputs are deleted from its backend within 30 days, with exceptions for <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">work plans</a> and for <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">Pro and Max</a>. Files you attach expire 28 days after upload, says its <a href="https://claude.com/docs/office-agents/data-storage">storage page</a>, read 28 Dec 2026, but not in every organization, and not if attached before 15 Sep 2026. Your organization’s custom retention setting does not carry over.</li>
 <li><strong>Copilot, Sonnet 5.6:</strong> nothing is kept by Anthropic, and Microsoft’s own terms apply, says the 22 Dec post.</li>
 <li><strong>Copilot, Opus 5.6:</strong> the same for organizations that are eligible. Any other must opt in first. Then Anthropic, not Microsoft, stores most inputs and outputs for up to 30 days, and longer if they are flagged, says <a href="https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor">Microsoft’s Learn page</a>, updated 23 Dec 2026. The setting is off by default.</li>
 </ul>
@@ -384,10 +386,10 @@
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is Claude for Excel free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax.</p></details>
+          <details open><summary>Is Claude for Excel free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax. In the UK, the EEA and Switzerland, Anthropic&#39;s consumer terms rule out business use of plans for individuals, such as Pro.</p></details>
           <details><summary>Do Claude in Word and Claude in PowerPoint need separate installs?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s docs point Excel, Word and PowerPoint to the same Microsoft listing, called Claude for Microsoft 365. Outlook has its own install button. One conversation can work across open files: that setting is on by default on Pro and Max, and off by default on Team and Enterprise.</p></details>
           <details><summary>Can Claude for Excel run or edit macros?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>No. Anthropic&#39;s docs, read 27 Dec 2026, list macros and VBA operations, and data tables, as unsupported.</p></details>
-          <details><summary>What does Microsoft Copilot cost for a small business?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Microsoft&#39;s US business page, read 27 Dec 2026, shows Microsoft 365 Copilot Business from $18 a user a month, paid yearly, down from $21. The offer runs to 31 Dec 2026, covers the first year only, and does not include the Microsoft 365 apps.</p></details>
+          <details><summary>What does Microsoft Copilot cost for a small business?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Microsoft&#39;s US business page, read 27 Dec 2026, gives a regular price from $21 a user a month, paid yearly, for Microsoft 365 Copilot Business, without the Microsoft 365 apps. A lower first year price on that page was dated 1 July to 31 December 2026.</p></details>
           <details><summary>Why is my Claude chat history missing in Excel?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Anthropic&#39;s docs say some people on Windows lost sight of their chat history and uploaded skills in the add in after the September and October 2026 Microsoft 365 updates. The docs say Anthropic is working on it with Microsoft, and list steps to take meanwhile.</p></details>
         </section>
         <section class="sec sources" aria-labelledby="sources">
@@ -410,27 +412,27 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Guides</h2>
   <div class="rel-grid"><div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-teachers/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/best-claude-code-plugins/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
-    <h3><a href="/blog/chatgpt-for-teachers/">ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</a></h3>
-    <p>ChatGPT for Teachers is free through June 2028 for verified US K-12 educators. Who qualifies, how to sign up, what stays out, four first jobs and a prompt.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/best-claude-code-plugins/">Best Claude Code Plugins by Job, and What Each One Runs by Itself</a></h3>
+    <p>The best Claude Code plugins by job: six from the official marketplace, who makes each, what it adds, what runs by itself, and how to see its token cost.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-usage-limits/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-for-marketing/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
-    <h3><a href="/blog/claude-usage-limits/">Claude Usage Limits: Which One You Hit, When It Resets, and What to Do</a></h3>
-    <p>Claude usage limits in plain words: what each limit message means, when the five hour and weekly limits reset, and what to do now, with or without paying.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/chatgpt-for-marketing/">ChatGPT for Marketing: What It Is, Setup and a Brief to Copy</a></h3>
+    <p>ChatGPT for Marketing is now an OpenAI plugin too. Who gets it, what it costs, how to set it up, what waits for your yes, and a campaign brief to copy.</p>
   </div>
 </div>
 <div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/cline-replit/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/higgsfield-mcp/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
-    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2026-12-31">31 Dec 2026</time></p>
-    <h3><a href="/blog/cline-replit/">Cline Is Joining Replit: What to Do Before 15 January</a></h3>
-    <p>Cline credits and ClinePass end on 15 January 2027. The open source agent stays, in maintenance mode. What stops, what keeps working, and a list to copy.</p>
+    <p class="meta"><span class="chip c-guides">Guides</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/higgsfield-mcp/">Higgsfield MCP: What It Costs, and How to Use It in Claude or ChatGPT</a></h3>
+    <p>Higgsfield MCP makes pictures and short videos from Claude or ChatGPT, paid with Higgsfield credits. Cost per clip, setup, ad rights and a request to copy.</p>
   </div>
 </div>
 
@@ -450,7 +452,7 @@
     <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
     <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
   </div>
-  <p class="foot-meta">&copy; 2026 Munder Difflin</p>
+  <p class="foot-meta">&copy; 2027 Munder Difflin</p>
 </footer>
 
 <script>

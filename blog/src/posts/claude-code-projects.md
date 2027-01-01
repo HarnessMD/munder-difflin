@@ -54,7 +54,7 @@ The Projects docs name organizations that can't use Projects, among them those w
 
 ## Where do Projects run?
 
-You use them at claude.ai/code, in the Code tab of the desktop app, and in the Claude mobile app. On Enterprise Standard and Chat seats, open **Projects** in the sidebar at claude.ai. The Projects docs say they aren't available in the terminal CLI, the VS Code extension or the JetBrains plugin.
+You use them at claude.ai/code, in the Code tab of the desktop app, and in the Claude mobile app. They are also rolling out in beta in chat and Cowork, says Anthropic's [help page](https://support.claude.com/en/articles/9517075-what-are-projects), read 27 Dec 2026. On Enterprise Standard and Chat seats, open **Projects** in the sidebar at claude.ai. The Projects docs say they aren't available in the terminal CLI, the VS Code extension or the JetBrains plugin.
 
 If the project will work on code, the Projects docs ask for three things: your code is on github.com rather than GitHub Enterprise Server, GitLab or Bitbucket, your connected GitHub account has push access to the repository, and the Claude GitHub App is installed on it.
 

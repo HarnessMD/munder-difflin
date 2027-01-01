@@ -3,6 +3,7 @@ title: "Claude for Excel, Word and PowerPoint: Add In or Microsoft Copilot?"
 seoTitle: "Claude for Excel: Add In or Copilot? Price, Data, Checks"
 description: "Claude for Excel, Word and PowerPoint: what the add in changes, what it costs, what data is kept, and when Microsoft Copilot is the better route."
 date: 2026-12-27
+updated: 2027-01-01
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -11,13 +12,13 @@ secondaryKeywords: ["claude in excel", "claude in powerpoint", "claude in word",
 tags: ["Guides", "Claude", "AI Agents"]
 faq:
   - q: "Is Claude for Excel free?"
-    a: "No. Anthropic's product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax."
+    a: "No. Anthropic's product page, read 27 Dec 2026, says the Excel, PowerPoint, Word and Outlook add ins are available on all paid Claude plans. Pro is the lowest priced one on its pricing page, at $20 if billed monthly, or $17 a month with the annual subscription, before tax. In the UK, the EEA and Switzerland, Anthropic's consumer terms rule out business use of plans for individuals, such as Pro."
   - q: "Do Claude in Word and Claude in PowerPoint need separate installs?"
     a: "Anthropic's docs point Excel, Word and PowerPoint to the same Microsoft listing, called Claude for Microsoft 365. Outlook has its own install button. One conversation can work across open files: that setting is on by default on Pro and Max, and off by default on Team and Enterprise."
   - q: "Can Claude for Excel run or edit macros?"
     a: "No. Anthropic's docs, read 27 Dec 2026, list macros and VBA operations, and data tables, as unsupported."
   - q: "What does Microsoft Copilot cost for a small business?"
-    a: "Microsoft's US business page, read 27 Dec 2026, shows Microsoft 365 Copilot Business from $18 a user a month, paid yearly, down from $21. The offer runs to 31 Dec 2026, covers the first year only, and does not include the Microsoft 365 apps."
+    a: "Microsoft's US business page, read 27 Dec 2026, gives a regular price from $21 a user a month, paid yearly, for Microsoft 365 Copilot Business, without the Microsoft 365 apps. A lower first year price on that page was dated 1 July to 31 December 2026."
   - q: "Why is my Claude chat history missing in Excel?"
     a: "Anthropic's docs say some people on Windows lost sight of their chat history and uploaded skills in the add in after the September and October 2026 Microsoft 365 updates. The docs say Anthropic is working on it with Microsoft, and list steps to take meanwhile."
 ---
@@ -42,7 +43,7 @@ By default the add in asks before it edits a workbook. Copilot in Excel opens in
 
 | Read 27 Dec 2026 | Claude add in | Claude in Microsoft Copilot |
 | --- | --- | --- |
-| You need | A paid Claude plan, or a company setup through [your own cloud or gateway](https://claude.com/docs/office-agents/third-party-platforms) | To pick Claude in Excel: a commercial Copilot subscription, with Claude allowed by an admin, or Microsoft 365 Premium |
+| You need | A paid Claude plan (for work in the UK, the EEA or Switzerland: Team or Enterprise), or a company setup through [your own cloud or gateway](https://claude.com/docs/office-agents/third-party-platforms) | To pick Claude in Excel: a commercial Copilot subscription, with Claude on, the default for most, or Microsoft 365 Premium |
 | US price | [Pro](https://claude.com/pricing): $20 a month, or $17 with annual billing, before tax | [Microsoft 365 Copilot](https://www.microsoft.com/en-us/copilot/pricing/enterprise) for enterprise: $30 a user a month, paid yearly, Microsoft 365 apps not included |
 | Model | You pick from a short list | Auto, unless you pick one |
 | iPad | No | [Chat and plan modes](https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel); editing is rolling out |
@@ -68,7 +69,7 @@ You choose it, from a list your company can limit. The add in lists the ones Ant
 
 It depends on the route and, in Copilot, on the model. The Copilot lines cover work accounts; Microsoft 365 Premium has [its own page](https://support.microsoft.com/en-us/privacy/copilot-in-microsoft-365-apps-for-home-your-data-and-privacy).
 
-* **Add in, with a Claude account:** Anthropic's docs say inputs and outputs are deleted from its backend within 30 days, with exceptions for [work plans](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and for [Pro and Max](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data). Your organization's custom retention setting does not carry over.
+* **Add in, with a Claude account:** Anthropic's docs say inputs and outputs are deleted from its backend within 30 days, with exceptions for [work plans](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and for [Pro and Max](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data). Files you attach expire 28 days after upload, says its [storage page](https://claude.com/docs/office-agents/data-storage), read 28 Dec 2026, but not in every organization, and not if attached before 15 Sep 2026. Your organization's custom retention setting does not carry over.
 * **Copilot, Sonnet 5.6:** nothing is kept by Anthropic, and Microsoft's own terms apply, says the 22 Dec post.
 * **Copilot, Opus 5.6:** the same for organizations that are eligible. Any other must opt in first. Then Anthropic, not Microsoft, stores most inputs and outputs for up to 30 days, and longer if they are flagged, says [Microsoft's Learn page](https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor), updated 23 Dec 2026. The setting is off by default.
 
