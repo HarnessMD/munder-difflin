@@ -393,13 +393,13 @@
 </tr>
 <tr>
 <td><code>auto-approve</code></td>
-<td>Every tool, shell commands included</td>
+<td>Enabled tools, including permitted shell commands</td>
 <td>Nothing</td>
 </tr>
 </tbody>
 </table>
 </div>
-<figure class="mg" data-scene="painter"><img src="/blog/assets/media/mistral-vibe/painter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A small computer terminal on two legs paints a wall mint without looking round, labelled file edits: goes ahead. Then it walks to a big wall switch, stops one finger away and looks at a person with a coffee, labelled shell commands: asks first. The person nods, it presses the switch and the fan turns. Tapping the scene plays it again."><figcaption>The CLI's default. File edits: goes ahead. Shell commands: asks first.</figcaption></figure>
+<figure class="mg" data-scene="painter"><img src="/blog/assets/media/mistral-vibe/painter.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A small computer terminal on two legs paints a wall mint without looking round, labelled file edits: goes ahead. Then it walks to a big wall switch, stops one finger away and looks at a person with a coffee, labelled shell commands: asks first. The person nods, it presses the switch and the fan turns. Tapping the scene plays it again."><figcaption>By default, most file edits go ahead. Most shell commands need approval.</figcaption></figure>
 <p>By default it also asks before it leaves the working folder or touches a <code>.env</code> file, unless you allowed that path. It doesn’t ask before a web search, and it sends anonymous usage and error data to Mistral; the <a href="https://docs.mistral.ai/vibe/code/cli/configuration-reference">configuration reference</a> has a setting for each. For code you don’t know, start with <code>vibe --approval-policy ask</code>, and commit your work first. Mistral says to keep <code>auto-approve</code> for throwaway environments, never a machine that holds SSH keys, cloud credentials or production access. <code>smart-approve</code> is a classifier, not a sandbox.</p>
 
         </section>

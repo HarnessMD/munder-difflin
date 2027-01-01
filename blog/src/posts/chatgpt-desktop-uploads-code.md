@@ -17,9 +17,9 @@ faq:
   - q: "Will OpenAI tell me what it received from me?"
     a: "OpenAI said it would delete the data it received by mistake and keep no record of it, so it would be unable to tell you."
   - q: "Was the Codex command line tool affected?"
-    a: "Mooth, a security company that tested the desktop app, lists the standalone Codex command line tool as not affected. The Codex extension for VS Code is different: one tester reports that it sent uncommitted code too. If you use an OpenAI cloud model, the tool can still send OpenAI code for the task."
+    a: "Mooth, a security company that tested the desktop app, lists the standalone Codex command line tool as not affected. One tester says the Codex extension for VS Code sent uncommitted code to a mock server with analytics off. With an OpenAI cloud model, the command line tool can still send OpenAI code for the task."
   - q: "I don't write code. Does this concern me?"
-    a: "The reports cover folders tracked with Git, which mostly programmers use. None of them shows this upload for a folder without Git, for the ChatGPT website or for the phone app. If you keep notes or documents in a Git folder and opened it in the desktop app, read on."
+    a: "The reports cover folders tracked with Git, which mostly programmers use. None of them shows this upload for a folder without Git, for the ChatGPT website or for the phone app. Read on if you opened a Git folder with notes or documents in the desktop app or the Codex extension for VS Code."
 ---
 
 Did ChatGPT Desktop upload your code? If you opened a folder tracked with Git in it, possibly. On 31 December 2026, OpenAI said a bug since June had sent local code changes to its servers even with analytics off. It says the feature is now disabled and the data went unused. Checked 1 January 2027.
