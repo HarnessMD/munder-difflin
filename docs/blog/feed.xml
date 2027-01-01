@@ -32,6 +32,14 @@
     <summary>The Claude constitution for people who give Claude work: whose words count, why a line in a file is not an order, when Claude asks, and a request to copy.</summary>
   </entry>
   <entry>
+    <title>What Is Grok 5? Who Can Use It, What It Costs, How It Compares</title>
+    <link href="https://munderdiffl.in/blog/grok-5/" />
+    <id>https://munderdiffl.in/blog/grok-5/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Grok 5 launched as a closed beta on 31 December 2026. Who gets in, what it costs, how it scores next to Claude, GPT and Gemini, and whether to wait for it.</summary>
+  </entry>
+  <entry>
     <title>Higgsfield MCP: What It Costs, and How to Use It in Claude or ChatGPT</title>
     <link href="https://munderdiffl.in/blog/higgsfield-mcp/" />
     <id>https://munderdiffl.in/blog/higgsfield-mcp/</id>
@@ -478,13 +486,5 @@
     <published>2026-12-29T00:00:00.000Z</published>
     <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
     <summary>Best local LLM for 8, 16, 24, 32, 48 and 64 GB of memory: which open weights models fit, which to try first for which job, and the licence of each.</summary>
-  </entry>
-  <entry>
-    <title>The Founder OS: One Personal Agent Outside, an Office of Agents Inside</title>
-    <link href="https://munderdiffl.in/blog/founder-os/" />
-    <id>https://munderdiffl.in/blog/founder-os/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>A founder OS for one person companies: the org chart, a week with your own hours in it, a weekly review to copy, and a prompt for each AI agent role.</summary>
   </entry>
 </feed>
