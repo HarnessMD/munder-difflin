@@ -2,7 +2,7 @@
 title: "Codex Pricing: Every Plan, Usage Limit and API Rate (Dec 2026)"
 description: "Codex pricing, updated 27 Dec 2026: which ChatGPT plans include Codex, US prices from $0 to $500, the allowance it shares with ChatGPT, credits and API rates."
 date: 2026-10-05
-updated: 2026-12-27
+updated: 2027-01-01
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -71,7 +71,7 @@ Three more rules:
 
 * **Weekly limits may also apply.** On Plus accounts with shared usage and on Business Standard seats, you need room in both the five hour and the weekly limit. OpenAI says the percentage left on your usage page does not translate to a fixed number of messages.
 * **Pro and Business Premium have a weekly limit only.** OpenAI's [usage limits article](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) lists a weekly limit for them, and the Codex pricing page says Pro currently has no five hour limit.
-* **Speed costs extra.** Fast mode uses included usage at 2x the Standard rate on GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol, and 2.5x on the GPT-6.1 and GPT-6 models. On ChatGPT Business, Fast uses the Standard rate through 31 Dec 2026.
+* **Speed costs extra.** Fast mode uses included usage at 2x the Standard rate on GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol, and 2.5x on the GPT-6.1 and GPT-6 models. On ChatGPT Business, the usual Fast rates apply after 31 Dec 2026.
 
 To see where you stand, type `/status` in a Codex CLI session or open the usage dashboard. See our [Codex plan tips](/blog/codex-max-plan-tips/) and [limits compared](/blog/codex-vs-claude-code-usage-limits/).
 

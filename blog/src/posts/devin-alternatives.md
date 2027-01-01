@@ -1,8 +1,8 @@
 ---
 title: "Devin Alternatives: 6 Picks for Autonomous Coding (Dec 2026)"
-description: "Devin costs $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, now that Google Jules is closing."
+description: "Devin costs $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, with Google Jules off the list."
 date: 2026-11-21
-updated: 2026-12-25
+updated: 2027-01-01
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -40,7 +40,7 @@ Devin has a free plan, three priced plans and Enterprise. On 21 Nov 2026 the [pr
 
 ## What are the best Devin alternatives?
 
-Six tools that take a task and work on their own: OpenHands, Munder Difflin, OpenAI Codex, GitHub Copilot, Google Antigravity and OpenComputer. On this list, Antigravity replaces Google Jules, which closes on 31 Dec 2026.
+Six tools that take a task and work on their own: OpenHands, Munder Difflin, OpenAI Codex, GitHub Copilot, Google Antigravity and OpenComputer. On this list, Antigravity replaces Google Jules.
 
 ## 1. OpenHands: the strongest open source pick
 
@@ -62,7 +62,7 @@ GitHub Copilot takes work from a chat or an issue and runs it in a cloud sandbox
 
 Antigravity Remote Agents work on a task in Google's cloud, not on your computer. [Google's docs](https://antigravity.google/docs/remote-agents/), read 25 Dec 2026, say they keep working when you close the browser or put your laptop to sleep. You attach a GitHub repository, then review and commit the changes. Personal Google accounts have them on every plan: Free, AI Plus, AI Pro and AI Ultra. On a personal account, scheduled cloud automations need AI Pro or AI Ultra. By default the agent runs commands in that cloud environment without asking you first.
 
-Google's earlier coding agent, Jules, closes on 31 Dec 2026. If you used it, see [how to export your Google Jules data](/blog/google-jules-shutdown/) first.
+Google set 31 Dec 2026 as the last day for Jules. If you used Jules, see [what you keep from Google Jules](/blog/google-jules-shutdown/) first.
 
 ## 6. OpenComputer: new, and built as a Devin alternative
 

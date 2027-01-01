@@ -1,8 +1,9 @@
 ---
 title: "What Is Jev? TypeSafe AI's Model That Picks and Scores Instead of Writing"
 seoTitle: "What Is Jev? TypeSafe AI's Model: API, Price, Limits"
-description: "What is Jev? TypeSafe AI's model returns a choice, a score or a probability, not text. The API call, the price before and after 31 Dec 2026, and the limits."
+description: "What is Jev? TypeSafe AI's model returns a choice, a score or a probability, not text. The API call, the price since 1 Jan 2027, and the limits."
 date: 2026-12-28
+updated: 2027-01-01
 category: concepts
 categoryLabel: Concepts
 type: Technical
@@ -13,7 +14,7 @@ faq:
   - q: "Is Jev an LLM?"
     a: "TypeSafe calls it a System One model. Its docs, read 27 Dec 2026, say it understands natural language like an LLM, but returns typed decisions and probabilities instead of generated text."
   - q: "Is Jev free?"
-    a: "Output tokens are free, input tokens are not. TypeSafe's pricing page, read 27 Dec 2026, lists $0.042 per million input tokens. Jev 1.16 is half price through 31 Dec 2026 (UTC)."
+    a: "Output tokens are free, input tokens are not. TypeSafe's pricing page, read 1 Jan 2027, lists $0.042 per million input tokens. Jev 1.16 was half price until the end of 2026."
   - q: "Can I use Jev as the model in Claude Code or Cursor?"
     a: "No. TypeSafe's docs say Jev is not a drop in replacement for the LLM behind tools such as Claude Code and Cursor. TypeSafe has a skill that helps your coding agent write code that calls Jev."
   - q: "Does TypeSafe train Jev on my data?"
@@ -80,12 +81,12 @@ For the full ticket, the docs show a reply from `jev-1.14.0`. The team is `techn
 
 <figure class="mg" data-scene="vane"><img src="/blog/assets/media/what-is-jev/vane.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two weather vanes stand on two desks. The left one turns to a sign that reads technical, with the number 1.0 under it, and stays still, and a worker walks off with the ticket, labelled act. The right one keeps swinging between calm, 0.41, and frustrated, 0.59. A mime agent rings a bell and a person takes that ticket, labelled ask a person. Tapping the scene plays it again."><figcaption>A steady answer, and a split one. The numbers are from the example in TypeSafe's quick start.</figcaption></figure>
 
-## What does Jev cost, and until when?
+## What does Jev cost in 2027?
 
-Jev costs $0.042 per million input tokens and output is free, says TypeSafe's [pricing page](https://typesafe.ai/pricing), read 27 Dec 2026. Three details change your bill:
+Jev costs $0.042 per million input tokens and output is free, says TypeSafe's [pricing page](https://typesafe.ai/pricing), read 1 Jan 2027. Three details to know:
 
-* **The offer ends on 31 Dec 2026 (UTC).** Until then `jev-1.16.0`, and only that version, costs $0.021. The standard $0.042 applies from 1 Jan 2027.
-* **`jev-latest` misses it.** On 27 Dec 2026 that alias, the default in TypeSafe's SDKs, [pointed to](https://docs.typesafe.ai/models) `jev-1.14.0`.
+* **The half price offer is over.** It covered only `jev-1.16.0` and ended on 31 Dec 2026 (UTC), by TypeSafe's [models page](https://docs.typesafe.ai/models). As of 1 Jan 2027, Jev 1.16 costs $0.042 per million input tokens.
+* **`jev-latest` is not the newest model.** On 1 Jan 2027 that alias, the default in TypeSafe's SDKs, [pointed to](https://docs.typesafe.ai/models) `jev-1.14.0`. Write `jev-1.16.0` in your request to get the newer one.
 * **US only processing costs 1.1 times the rate.** Its address is `api.us.typesafe.ai`. The default address does not guarantee a region, and TypeSafe plans to add the EU and APAC to it in mid January 2027.
 
 For production, pin `jev-1.16.0`. TypeSafe guarantees it through at least 16 Dec 2028. Its [changelog](https://docs.typesafe.ai/changelog) says 1.13 and 1.14 remain available and are not being deprecated with the 1.16 release. Its [launch post](https://typesafe.ai/blog/jev-1-16) of 16 Dec 2026 expects to give deprecation notices for both in the next month, barring serious surprises.

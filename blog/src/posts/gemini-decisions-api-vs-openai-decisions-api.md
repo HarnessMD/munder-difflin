@@ -3,7 +3,7 @@ title: "Gemini Decisions API vs OpenAI Decisions API: Price, Inputs and Limits"
 seoTitle: "Gemini Decisions API vs OpenAI Decisions API (Dec 2026)"
 description: "Gemini Decisions API vs OpenAI Decisions API: both list $0.10 per 1M input tokens. Inputs, models, status, limits and which to pick, checked 28 Dec 2026."
 date: 2026-11-12
-updated: 2026-12-29
+updated: 2027-01-01
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -14,7 +14,7 @@ faq:
   - q: "What is the difference between the Gemini Decisions API and the OpenAI Decisions API?"
     a: "Mostly inputs, caps and status. Google's docs say the Gemini Decisions API reads text, JSON, images, audio, video and PDFs and takes up to 1,000 questions a request. It is on the Gemini Developer API (v1beta), and in Preview on Google Cloud. OpenAI's guide says its Decisions API reads text, images and JSON, takes up to 400 questions and is generally available. Checked 28 Dec 2026."
   - q: "How much does the Gemini Decisions API cost?"
-    a: "On 28 Dec 2026 Google's pricing page lists Gemini Decision 2, and the older Gemini Decision 1, at $0.10 per 1M input tokens on the paid tier and free of charge on the free tier. Google may use free tier content to improve its products. Output is listed as not applicable, because the models generate 0 output tokens. Context caching is not available."
+    a: "On 28 Dec 2026 Google's pricing page lists Gemini Decision 2, and the older Gemini Decision 1, at $0.10 per 1M input tokens on the paid tier and free of charge on the free tier. Google uses free tier content to improve products unless you're in the European Economic Area, Switzerland or the UK. Output is listed as not applicable, because the models generate 0 output tokens. Context caching is not available."
   - q: "Is the OpenAI Decisions API still in beta?"
     a: "No. OpenAI's changelog entry for Oct 22 says the Decisions API is now generally available with gpt-6-luna. The same entry raised the cap to 400 questions per request, up from 200 in public beta. Checked 28 Dec 2026."
   - q: "Is the Gemini Decisions API on Vertex AI?"
@@ -71,7 +71,7 @@ The question types are `predicate`, which returns a probability from 0 to 1, `ch
 
 They list the same price: $0.10 per 1M input tokens on 28 Dec 2026, and nothing for output. The difference is in what you pay for repeated input.
 
-Google's [pricing page](https://aistudio.google.com/docs/pricing) lists Gemini Decision 2, like Decision 1, at that price on the paid tier and free of charge on the free tier, where Google may use your content to improve its products. Each request "bills shared input tokens once, regardless of question count."
+Google's [pricing page](https://aistudio.google.com/docs/pricing) lists Gemini Decision 2 and Decision 1 at that price, or free on the free tier. Google uses free tier content to improve products unless you're in the European Economic Area, Switzerland or the UK. Each request "bills shared input tokens once, regardless of question count."
 
 On 28 Dec 2026 OpenAI's guide says "uncached input costs $0.10 per 1M tokens", with cache hits discounted and cache writes charged, and its [pricing page](https://developers.openai.com/api/docs/pricing) lists `gpt-6-luna` cached input at $0.01 per 1M. The cached prefix needs at least 1,024 tokens. Regional processing premiums and long context multipliers apply.
 
