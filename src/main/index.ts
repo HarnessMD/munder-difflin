@@ -1378,7 +1378,7 @@ interface WorkerRec {
   baseBranch: string;     // the branch its worktree was cut from (for ahead-of-base)
   spawnedAt: number;      // epoch ms
   releasing?: boolean;    // kill issued; awaiting teardownPty (skip re-processing)
-  /** Per-worker TOTAL-token cap from the spawn-request (overrides the config
+  /** Per-worker WORK-token cap (no cache reads) from the spawn-request (overrides the config
    *  default). 0/undefined = no per-request cap. P4 plumbing — unlimited today. */
   tokenCap?: number;
   /** The objective as dispatched, kept for the ledger row teardownPty writes. */
@@ -6594,7 +6594,8 @@ function sanitizeContextRule(patch: Partial<ContextRule> | undefined, current: C
     ...(force ? { force: true } : {})
   };
 }
-import { TokenUsage } from './tokenUsage';
+import { TokenUsage, workTokens } from './tokenUsage';
+import { workerCapVerdict } from './workerCap';
 import { LiveCountGuard } from './liveCount';
 import { overLimits, periodStart } from '../shared/tokenLimits';
 // 0.5.6: the last minute of token use, which the beat writes at most once a minute.
@@ -7562,11 +7563,18 @@ async function processSpawnRequest(filePath: string, from: string): Promise<void
 }
 
 /** Total tokens (input+output+cache) a worker has burned so far, from the usage
- *  provider — 0 when unknown. Mirrors the breaker's `tokensOf`. Used only by the
- *  (default-off) per-worker token cap. */
+ *  provider — 0 when unknown. The display and cost figure; the per-worker token
+ *  cap tests work tokens instead (`workerCapVerdict`). */
 function workerTokensUsed(workerId: string): number {
   const s = usageProvider.getAgentUsage(workerId);
   return s ? s.input + s.output + s.cacheRead + s.cacheCreation : 0;
+}
+
+/** A worker's work tokens so far (no cache reads), the figure its cap is tested
+ *  against — 0 when unknown. */
+function workerWorkTokensUsed(workerId: string): number {
+  const s = usageProvider.getAgentUsage(workerId);
+  return s ? workTokens(s) : 0;
 }
 
 /** Throttle for the GC sweep — git checks are cheap but pointless every 1.5s tick. */
@@ -7706,21 +7714,22 @@ async function ephemeralWorkerTick(): Promise<void> {
         continue;
       }
       // Token-cap reap (default-off plumbing). An effective cap > 0 → reap when the
-      // worker's cumulative token use exceeds it; its committed work is preserved.
+      // worker's cumulative WORK tokens (cache reads left out, as in the breaker's
+      // per-agent cap) exceed it; its committed work is preserved.
       const tokenCap = (rec.tokenCap && rec.tokenCap > 0) ? rec.tokenCap : defaultTokenCap;
       if (tokenCap > 0) {
-        const used = workerTokensUsed(workerId);
-        if (used > tokenCap) {
+        const { reap, work } = workerCapVerdict(usageProvider.getAgentUsage(workerId), tokenCap);
+        if (reap) {
           rec.releasing = true;
           rec.result = 'token-cap';
-          console.warn(`[worker] reaping ${workerId} — token cap (${used.toLocaleString()} > ${tokenCap.toLocaleString()})`);
+          console.warn(`[worker] reaping ${workerId} — token cap (${work.toLocaleString()} work tokens > ${tokenCap.toLocaleString()})`);
           informTempAsker(
             rec.from,
             `[worker reaped — token cap] ${workerId}`,
-            `Worker ${workerId} used ${used.toLocaleString()} tokens (> its cap of ${tokenCap.toLocaleString()}) and was reaped. Any committed work on its branch is preserved for you.`,
+            `Worker ${workerId} used ${work.toLocaleString()} work tokens (> its cap of ${tokenCap.toLocaleString()}; ${workerTokensUsed(workerId).toLocaleString()} total incl. cache reads) and was reaped. Any committed work on its branch is preserved for you.`,
             rec.slack
           );
-          try { onTempFinished(workerId, { ok: false, reason: `over its token cap of ${tokenCap.toLocaleString()}` }, { hive }); } catch { /* card only */ }
+          try { onTempFinished(workerId, { ok: false, reason: `over its cap of ${tokenCap.toLocaleString()} work tokens` }, { hive }); } catch { /* card only */ }
           ptyManager.kill(workerId);
           teardownPty(workerId, 'worker');
           continue;
@@ -7830,7 +7839,8 @@ interface WorkerSnapshot {
   spawnedAt: number;
   ageMs: number;
   idleMs: number | null;        // null = PTY already gone
-  tokensUsed: number;
+  tokensUsed: number;           // all kinds, cache reads included
+  workTokensUsed: number;       // no cache reads: the figure tokenCap is tested against
   tokenCap: number | null;      // effective cap (per-request or config default); null = unlimited
   hasSlack: boolean;
   releasing: boolean;
@@ -7865,6 +7875,7 @@ ipcMain.handle('workers:list', (): { live: WorkerSnapshot[]; preserved: Preserve
       ageMs: Math.max(0, now - rec.spawnedAt),
       idleMs: idle === undefined ? null : idle,
       tokensUsed: workerTokensUsed(rec.workerId),
+      workTokensUsed: workerWorkTokensUsed(rec.workerId),
       tokenCap: effCap > 0 ? effCap : null,
       hasSlack: !!rec.slack,
       releasing: !!rec.releasing,

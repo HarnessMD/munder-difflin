@@ -640,7 +640,8 @@ export interface WorkerSnapshot {
   spawnedAt: number;
   ageMs: number;
   idleMs: number | null;        // null = PTY already gone
-  tokensUsed: number;
+  tokensUsed: number;           // all kinds, cache reads included
+  workTokensUsed: number;       // no cache reads: the figure tokenCap is tested against
   tokenCap: number | null;      // effective cap; null = unlimited (the default)
   hasSlack: boolean;
   releasing: boolean;

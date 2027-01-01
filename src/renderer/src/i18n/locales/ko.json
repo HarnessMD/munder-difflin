@@ -1557,6 +1557,8 @@
     "idle": "유휴 {{age}}",
     "tokensTitle": "누적 토큰 (입력+출력+캐시)",
     "tokens": "토큰 {{value}}",
+    "workTokensTitle": "한도 대비 작업 토큰 (입력+출력+캐시 쓰기, 캐시 읽기 제외)",
+    "workTokens": "작업 토큰 {{value}} / {{cap}}",
     "uncapped": "한도 없음",
     "preserved": "보존된 워크트리 ({{count}})",
     "preservedIntro": "통합되지 않은 작업이 워크트리에 남은 채 끝난 임시 에이전트입니다. 자동으로 버리지 않고 보관하며, 작업이 기준 브랜치에 반영되면 정리합니다.",

@@ -1557,6 +1557,8 @@
     "idle": "空闲 {{age}}",
     "tokensTitle": "累计令牌（输入+输出+缓存）",
     "tokens": "令牌 {{value}}",
+    "workTokensTitle": "与上限比较的工作令牌（输入+输出+缓存写入，不含缓存读取）",
+    "workTokens": "工作令牌 {{value}} / {{cap}}",
     "uncapped": "无上限",
     "preserved": "保留的工作树（{{count}}）",
     "preservedIntro": "已结束但工作树中仍有未合并工作的临时工。会被保留，不会自动丢弃，工作合入基础分支后自动回收。",

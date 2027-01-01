@@ -1557,6 +1557,8 @@
     "idle": "boşta {{age}}",
     "tokensTitle": "toplam token (girdi+çıktı+önbellek)",
     "tokens": "token {{value}}",
+    "workTokensTitle": "sınıra karşı iş tokenleri (girdi+çıktı+önbellek yazmaları, önbellek okumaları hariç)",
+    "workTokens": "iş tokeni {{value}} / {{cap}}",
     "uncapped": "sınırsız",
     "preserved": "Korunan çalışma ağaçları ({{count}})",
     "preservedIntro": "Çalışma ağacında birleştirilmemiş iş kalan, işi bitmiş geçici ajanlar. Saklanır, hiçbir zaman otomatik olarak atılmaz ve iş temel dala ulaştığında geri alınır.",
