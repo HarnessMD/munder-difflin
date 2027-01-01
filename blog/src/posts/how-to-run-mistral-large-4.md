@@ -94,7 +94,7 @@ Self hosting earns its cost when the model must run under your own control, or w
 
 ## Can you use it with coding agents?
 
-Yes, through any agent that accepts an OpenAI compatible base URL; both servers above expose one. Mistral points to its own coding agent, Mistral Vibe.
+Yes, through any agent that accepts an OpenAI compatible base URL; both servers above expose one. Mistral points to its own coding agent, Mistral Vibe. Vibe is also the new name of Le Chat: see [what Mistral Vibe costs and what its CLI does unasked](/blog/mistral-vibe/).
 
 Munder Difflin runs a team of agents for research, writing, ops and coding on engines such as Claude Code and Codex, takes work in from Slack and webhooks, and connects tools through MCP servers, skills and plugins. Some of its engines accept a local base URL; [running Munder Difflin on open models](/blog/run-munder-difflin-on-open-models/) has the wiring. Its paid Cloud Office runs agents in the cloud, always on, so work goes on with your computer off; a mobile app is coming soon. [How to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/) covers setup. For a lighter local setup, see [how to connect Ollama to Claude Code](/blog/how-to-connect-ollama-to-claude-code/).
 

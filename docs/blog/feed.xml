@@ -16,12 +16,28 @@
     <summary>The best Claude Code plugins by job: six from the official marketplace, who makes each, what it adds, what runs by itself, and how to see its token cost.</summary>
   </entry>
   <entry>
+    <title>Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug</title>
+    <link href="https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/" />
+    <id>https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do.</summary>
+  </entry>
+  <entry>
     <title>ChatGPT for Marketing: What It Is, Setup and a Brief to Copy</title>
     <link href="https://munderdiffl.in/blog/chatgpt-for-marketing/" />
     <id>https://munderdiffl.in/blog/chatgpt-for-marketing/</id>
     <published>2027-01-01T00:00:00.000Z</published>
     <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
     <summary>ChatGPT for Marketing is now an OpenAI plugin too. Who gets it, what it costs, how to set it up, what waits for your yes, and a campaign brief to copy.</summary>
+  </entry>
+  <entry>
+    <title>Did Claude Share Your Chat Titles? What Anthropic Says</title>
+    <link href="https://munderdiffl.in/blog/claude-chat-titles/" />
+    <id>https://munderdiffl.in/blog/claude-chat-titles/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Anthropic says it sent Claude chat titles to Sift, a fraud check company, by mistake. Which products and months are affected, what stayed out, and what to do.</summary>
   </entry>
   <entry>
     <title>The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line</title>
@@ -78,6 +94,22 @@
     <published>2027-01-01T00:00:00.000Z</published>
     <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
     <summary>Is ChatGPT bad for the environment? What one question uses in power and water, what all data centers use, and who measured each figure and what it leaves out.</summary>
+  </entry>
+  <entry>
+    <title>Mistral Vibe: What Le Chat Became, What It Costs, and When You Need the CLI</title>
+    <link href="https://munderdiffl.in/blog/mistral-vibe/" />
+    <id>https://munderdiffl.in/blog/mistral-vibe/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Mistral Vibe is the new name of Le Chat and also a coding agent. What is free, what Pro, Max and Team cost, the two allowances, and what the CLI does unasked.</summary>
+  </entry>
+  <entry>
+    <title>Was Claude Hacked? What Anthropic Says and What to Check</title>
+    <link href="https://munderdiffl.in/blog/was-claude-hacked/" />
+    <id>https://munderdiffl.in/blog/was-claude-hacked/</id>
+    <published>2027-01-01T00:00:00.000Z</published>
+    <updated>2027-01-01T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>A security firm got into some of Anthropic&#39;s business systems in October 2026. What may have been seen, what the CEO says of December, and what to check.</summary>
   </entry>
   <entry>
     <title>ChatGPT for Teachers: The Free Plan, Who Gets It and Safe First Uses</title>
@@ -454,37 +486,5 @@
     <published>2026-12-29T00:00:00.000Z</published>
     <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
     <summary>AI engineer interview questions for people who build and run AI agents: 7 to ask, what a good answer sounds like, and 5 short practical tests to copy.</summary>
-  </entry>
-  <entry>
-    <title>Agentic Payments: What an AI Agent Can Buy, and What You Approve</title>
-    <link href="https://munderdiffl.in/blog/agentic-payments/" />
-    <id>https://munderdiffl.in/blog/agentic-payments/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Agentic payments for small businesses: what Claude Duet, Google and Razorpay let an agent buy today, ChatGPT Wallet&#39;s status, who approves, and a safe setup.</summary>
-  </entry>
-  <entry>
-    <title>AI Employee or AI Assistant? A Five Question Test and a Role Card</title>
-    <link href="https://munderdiffl.in/blog/ai-employee-or-ai-assistant/" />
-    <id>https://munderdiffl.in/blog/ai-employee-or-ai-assistant/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Do you need an AI employee, an AI assistant or an AI team? A five question test for founders, a role card to copy, and what three makers ask you to approve.</summary>
-  </entry>
-  <entry>
-    <title>Best Claude Skills by Job, and a 15 Minute Test for Each</title>
-    <link href="https://munderdiffl.in/blog/best-claude-skills/" />
-    <id>https://munderdiffl.in/blog/best-claude-skills/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>The best Claude skills by job: Word, slides, spreadsheets, web pages, video and research, with maker and licence, plus a blind test and a prompt to copy.</summary>
-  </entry>
-  <entry>
-    <title>Best Local LLM for Your Computer, by Memory: 8 GB to 64 GB and Up</title>
-    <link href="https://munderdiffl.in/blog/best-local-llm-by-memory/" />
-    <id>https://munderdiffl.in/blog/best-local-llm-by-memory/</id>
-    <published>2026-12-29T00:00:00.000Z</published>
-    <updated>2026-12-29T00:00:00.000Z</updated><category term="Guides" />
-    <summary>Best local LLM for 8, 16, 24, 32, 48 and 64 GB of memory: which open weights models fit, which to try first for which job, and the licence of each.</summary>
   </entry>
 </feed>

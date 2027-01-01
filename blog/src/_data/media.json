@@ -10126,5 +10126,49 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "claude-chat-titles": {
+    "title": "Did Claude Share Your Chat Titles? What Anthropic Says",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-chat-titles/hero.png",
+      "alt": "Pixel art. A small agent walks cheerfully out of a sunny office with a long strip of white labels stuck to the sole of its shoe. The strip trails across the floor to a tall wall of closed lockers. A person at a desk points at the shoe. A gray cat walks along the strip with a label on its tail. Title: Did Claude share your chat titles?.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "was-claude-hacked": {
+    "title": "Was Claude Hacked? What Anthropic Says and What to Check",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/was-claude-hacked/hero.png",
+      "alt": "Pixel art. A huge blue door with many different locks, bolts and chains stands in a sunny office, and a heap of keys that did not fit lies in front of it: one huge, one bent, one shaped like a fish. Right beside it a tiny yellow side door stands open a crack. A gray cat sits between the two doors and looks at the viewer with one raised eyebrow. A person with a coffee and an agent with a mug look away. Title: Was Claude hacked?.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "chatgpt-desktop-uploads-code": {
+    "title": "Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/chatgpt-desktop-uploads-code/hero.png",
+      "alt": "Pixel art. A person at a sunny desk drops a small card with the word hi into a mail slot in the wall. A chain of twenty bright pages is clipped to the card. It runs under the desk, up over a floor lamp and down to an open drawer. A gray cat sits on the last page with its eyes closed. The person looks back along the chain, surprised. Title: Did ChatGPT Desktop upload your code?.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "mistral-vibe": {
+    "title": "Mistral Vibe: What Le Chat Became, What It Costs, and When You Need the CLI",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/mistral-vibe/hero.png",
+      "alt": "Pixel art. A big grey and white cat and a small computer terminal on two legs stand on a sunny reception desk. Both wear the same blue lanyard and a badge that says Vibe. Between them a receptionist holds up a third badge. Title: Mistral Vibe: one name, two tools.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }
