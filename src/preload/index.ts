@@ -755,11 +755,11 @@ const api = {
   /** Main asks about one terminal while it submits: its screen (only when the
    *  terminal's grid equals the process grid `cols` by `rows`) and whether a
    *  person's draft or menu holds it. The answer goes back with the same id. */
-  onTerminalProbe: (cb: (req: { ptyId: string; cols: number; rows: number }) => { lines: string[] | null; safe: boolean; pooled: boolean }): (() => void) => {
+  onTerminalProbe: (cb: (req: { ptyId: string; cols: number; rows: number }) => { lines: string[] | null; safe: boolean; pooled: boolean; opened: boolean }): (() => void) => {
     const listener = (_e: IpcRendererEvent, req: { id: number; ptyId: string; cols: number; rows: number }) => {
-      let out: { lines: string[] | null; safe: boolean; pooled: boolean } | null = null;
+      let out: { lines: string[] | null; safe: boolean; pooled: boolean; opened: boolean } | null = null;
       try { out = cb(req); } catch { out = null; }
-      ipcRenderer.send('terminal:probe:reply', { id: req.id, ...(out ?? { lines: null, safe: false, pooled: true }) });
+      ipcRenderer.send('terminal:probe:reply', { id: req.id, ...(out ?? { lines: null, safe: false, pooled: true, opened: true }) });
     };
     ipcRenderer.on('terminal:probe', listener);
     return () => ipcRenderer.removeListener('terminal:probe', listener);

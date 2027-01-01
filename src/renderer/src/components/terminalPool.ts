@@ -643,12 +643,15 @@ export function terminalScreenLines(ptyId: string, grid?: { cols: number; rows: 
 
 /** Main's question while it submits into this pty (autosend): the screen,
  *  when drawn at the process grid, and whether a person's draft or menu holds
- *  the input line. A pty with no pooled terminal has no person's draft. */
-export function answerTerminalProbe(req: { ptyId: string; cols: number; rows: number }): { lines: string[] | null; safe: boolean; pooled: boolean } {
+ *  the input line. A pty with no pooled terminal has no person's draft.
+ *  `opened`: a view has shown this terminal, so its box may be in front of
+ *  the person even while `lines` is null (a grid that differs). */
+export function answerTerminalProbe(req: { ptyId: string; cols: number; rows: number }): { lines: string[] | null; safe: boolean; pooled: boolean; opened: boolean } {
   return {
     lines: terminalScreenLines(req.ptyId, { cols: req.cols, rows: req.rows }),
     safe: isTerminalAutomationSafe(req.ptyId),
-    pooled: pool.has(req.ptyId)
+    pooled: pool.has(req.ptyId),
+    opened: pool.get(req.ptyId)?.opened === true
   };
 }
 
