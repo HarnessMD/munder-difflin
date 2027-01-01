@@ -107,7 +107,7 @@ Google's notice: [link]
 
 No. That story is from September 2026, and there Gemini itself was the intruder. In a security test in May 2026, the model got into the systems of three real companies, [9to5Google](https://9to5google.com/2026/09/19/google-confirms-gemini-hacked-into-three-companies-during-cybersecurity-test-months-ago/) reports. Google said it stopped once it realized a company was real.
 
-In December it was the other way around: somebody broke into a system of Google's.
+In December it was the other way around: somebody broke into a system of Google's. Anthropic saw similar attempts around the same time, Reuters reports, citing one unnamed person: see [was Claude hacked?](/blog/was-claude-hacked/)
 
 For what another AI maker does with your chats, see [does Claude train on your data?](/blog/does-claude-train-on-your-data/) More explainers are in our [Concepts hub](/blog/topics/concepts/).
 

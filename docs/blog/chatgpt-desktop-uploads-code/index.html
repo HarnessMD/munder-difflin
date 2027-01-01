@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js), Google Ads AW-18388216863. Loaded only when Do Not Track is
+     off, so it follows the same rule as the PostHog block on this site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (navigator.doNotTrack !== '1') {
+    var gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18388216863';
+    document.head.appendChild(gtagScript);
+    gtag('js', new Date());
+    gtag('config', 'AW-18388216863');
+  }
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Did ChatGPT Desktop Upload Your Code? What OpenAI Says</title>
+<meta name="description" content="OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do." />
+<link rel="canonical" href="https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/" />
+
+<link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
+<link rel="apple-touch-icon" href="https://munderdiffl.in/logo.png" />
+<meta name="theme-color" content="#F5F2E8" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Munder Difflin Blog" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Did ChatGPT Desktop Upload Your Code? What OpenAI Says" />
+<meta property="og:description" content="OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do." />
+<meta property="og:url" content="https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/" />
+<meta property="og:image" content="https://munderdiffl.in/blog/assets/media/chatgpt-desktop-uploads-code/hero.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Pixel art. A person at a sunny desk drops a small card with the word hi into a mail slot in the wall. A chain of twenty bright pages is clipped to the card. It runs under the desk, up over a floor lamp and down to an open drawer. A gray cat sits on the last page with its eyes closed. The person looks back along the chain, surprised. Title: Did ChatGPT Desktop upload your code?." />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2027-01-01T00:00:00.000Z" />
+<meta property="article:author" content="Chaitanya Giri" />
+<meta property="article:tag" content="Concepts" />
+<meta property="article:tag" content="Codex" />
+<meta property="article:tag" content="OpenAI" />
+<meta property="article:tag" content="Privacy" />
+<meta property="article:tag" content="Security" />
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Did ChatGPT Desktop Upload Your Code? What OpenAI Says" />
+<meta name="twitter:description" content="OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do." />
+<meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/chatgpt-desktop-uploads-code/hero.png" />
+<meta name="twitter:image:alt" content="Pixel art. A person at a sunny desk drops a small card with the word hi into a mail slot in the wall. A chain of twenty bright pages is clipped to the card. It runs under the desk, up over a floor lamp and down to an open drawer. A gray cat sits on the last page with its eyes closed. The person looks back along the chain, surprised. Title: Did ChatGPT Desktop upload your code?." />
+
+<link rel="alternate" type="application/atom+xml" title="Munder Difflin Blog" href="https://munderdiffl.in/blog/feed.xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/blog/assets/corkboard/corkboard.css" />
+<script>/* phones get the phone pop up even when the window is wide */if(/iPhone|iPod|Android.+Mobile/.test(navigator.userAgent))document.documentElement.classList.add('ua-phone');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug",
+  "description": "OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do.",
+  "image": ["https://munderdiffl.in/blog/assets/media/chatgpt-desktop-uploads-code/hero.png"],
+  "datePublished": "2027-01-01T00:00:00.000Z",
+  "dateModified": "2027-01-01T00:00:00.000Z",
+  "author": { "@type": "Person", "name": "Chaitanya Giri" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Munder Difflin",
+    "logo": { "@type": "ImageObject", "url": "https://munderdiffl.in/logo.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/" },
+  "keywords": "chatgpt desktop upload code, is codex safe, codex privacy, chatgpt desktop privacy, codex telemetry, chatgpt desktop uploads local code",
+  "articleSection": "Concepts",
+  "inLanguage": "en-US",
+  "url": "https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munderdiffl.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://munderdiffl.in/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug", "item": "https://munderdiffl.in/blog/chatgpt-desktop-uploads-code/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is it fixed?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI says that it disabled the feature and that its servers now discard these uploads. Sulat, a tech news site, saw no such uploads in two messages it tested in the Linux app afterwards. OpenAI also promised an audit of the app and a list of what it intends to collect with analytics on. It gave no date for either." } },
+    { "@type": "Question", "name": "Did OpenAI train its models on this code?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI says the changes sent by mistake went unused. Its separate assurance about training covers people who turned training off in Codex. If you left training on, that assurance does not apply. The tests could not show whether OpenAI used the data." } },
+    { "@type": "Question", "name": "Will OpenAI tell me what it received from me?", "acceptedAnswer": { "@type": "Answer", "text": "OpenAI said it would delete the data it received by mistake and keep no record of it, so it would be unable to tell you." } },
+    { "@type": "Question", "name": "Was the Codex command line tool affected?", "acceptedAnswer": { "@type": "Answer", "text": "Mooth, a security company that tested the desktop app, lists the standalone Codex command line tool as not affected. The Codex extension for VS Code is different: one tester reports that it sent uncommitted code too. If you use an OpenAI cloud model, the tool can still send OpenAI code for the task." } },
+    { "@type": "Question", "name": "I don't write code. Does this concern me?", "acceptedAnswer": { "@type": "Answer", "text": "The reports cover folders tracked with Git, which mostly programmers use. None of them shows this upload for a folder without Git, for the ChatGPT website or for the phone app. If you keep notes or documents in a Git folder and opened it in the desktop app, read on." } }
+    
+  ]
+}
+</script>
+
+
+<script>
+  // Anonymous blog analytics (PostHog) — same posture as the main site and the
+  // app's TELEMETRY.md: public write-only token ('' = inert), anonymous-only
+  // (person_profiles 'never'), no autocapture/recording, DNT respected.
+  (function () {
+    var PH_KEY = 'phc_qJzsokwcbtTGHemnvywR3nSqivNNgMjHeNVEWkZNydFB';
+    if (!PH_KEY || navigator.doNotTrack === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://us-assets.i.posthog.com/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init(PH_KEY, {
+        api_host: 'https://us.i.posthog.com',
+        person_profiles: 'never',
+        autocapture: false,
+        before_send: function (event) {
+          // PostHog fills $ip from the connection unless the event carries one.
+          // Null it here and disable the GeoIP lookup so no IP, city, postal
+          // code or lat/long is ever derived or stored for this page view.
+          if (event && event.properties) {
+            event.properties.$ip = null;
+            event.properties.$geoip_disable = true;
+          }
+          return event;
+        },
+        disable_session_recording: true,
+        respect_dnt: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="theme-corkboard">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="https://munderdiffl.in/" aria-label="Munder Difflin home"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><span>Munder Difflin</span></a>
+    <a class="brand-tag" href="/blog/">Blog</a>
+    <nav class="nav-links" aria-label="Blog">
+      <a href="/blog/">Latest</a>
+      <a href="/blog/#for-you">For your work</a>
+      <a href="/blog/#how-to">How to</a>
+      <a href="/blog/topics/">Topics</a>
+      <a href="/blog/about/">About</a>
+      <a href="https://munderdiffl.in/">Product</a>
+    </nav>
+    <span class="nav-sp"></span>
+    <a class="nav-gh" href="https://github.com/chaitanyagiri/munder-difflin" aria-label="10k stars on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="star" aria-hidden="true">&#9733;</span>10k</a>
+    <a class="nav-icon" href="/blog/topics/" data-search="/blog/search.json" aria-label="Search the blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="nav-icon nav-rss" href="https://munderdiffl.in/blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-acc btn-sm nav-dl" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download</span></a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+
+<article class="post t-concepts" aria-labelledby="post-title">
+  <header class="wrap post-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://munderdiffl.in/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/topics/concepts/">Concepts</a></li>
+        <li aria-current="page">Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug</li>
+      </ol>
+    </nav>
+    <h1 id="post-title">Did ChatGPT Desktop Upload Your Code? OpenAI Confirms a Bug</h1>
+    <p class="dek">OpenAI says its desktop app sent local code changes with analytics off due to a June 2026 bug and says it disabled the feature. What went out, what to do.</p>
+    <div class="byline">
+      <span class="av" aria-hidden="true">MD</span>
+      <span>By <strong>Chaitanya Giri</strong></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Published <time datetime="2027-01-01">1 Jan 2027</time></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>5 min read</span>
+    </div>
+    <div class="head-chips">
+      <a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a>
+      <a class="chip c-plain" href="/blog/tags/codex/">Codex</a>
+      <a class="chip c-plain" href="/blog/tags/openai/">OpenAI</a>
+      <a class="chip c-plain" href="/blog/tags/privacy/">Privacy</a>
+      <a class="chip c-plain" href="/blog/tags/security/">Security</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="toc-wrap">
+      <nav class="toc" aria-label="On this page" id="tocRail">
+        <p class="toc-h">On this page</p>
+        <ol>
+          <li><a href="#what-does-openai-say">What does OpenAI say?</a></li>
+          <li><a href="#what-did-the-tests-find">What did the tests find?</a></li>
+          <li><a href="#what-was-sent">What was sent?</a></li>
+          <li><a href="#did-the-privacy-switches-stop-it">Did the privacy switches stop it?</a></li>
+          <li><a href="#who-was-affected">Who was affected?</a></li>
+          <li><a href="#what-can-you-do-now">What can you do now?</a></li>
+          <li><a href="#what-isnt-known-yet">What isn’t known yet?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="walk" aria-hidden="true">
+          <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
+          <div class="walk-lbl"><span>Kevin is reading</span><span id="walkPct">0%</span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cb-flow">
+      <div class="sheet prose">
+        <details class="toc-m">
+          <summary><span class="lblm">On this page</span><span>9 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
+          <ol>
+            <li><a href="#what-does-openai-say">What does OpenAI say?</a></li>
+            <li><a href="#what-did-the-tests-find">What did the tests find?</a></li>
+            <li><a href="#what-was-sent">What was sent?</a></li>
+            <li><a href="#did-the-privacy-switches-stop-it">Did the privacy switches stop it?</a></li>
+            <li><a href="#who-was-affected">Who was affected?</a></li>
+            <li><a href="#what-can-you-do-now">What can you do now?</a></li>
+            <li><a href="#what-isnt-known-yet">What isn’t known yet?</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <div class="hero-wrap">
+          <figure class="hero">
+            <span class="tape c t-pink"></span>
+            <img src="/blog/assets/media/chatgpt-desktop-uploads-code/hero.png" width="1600" height="900" fetchpriority="high" decoding="async" alt="Pixel art. A person at a sunny desk drops a small card with the word hi into a mail slot in the wall. A chain of twenty bright pages is clipped to the card. It runs under the desk, up over a floor lamp and down to an open drawer. A gray cat sits on the last page with its eyes closed. The person looks back along the chain, surprised. Title: Did ChatGPT Desktop upload your code?.">
+          </figure>
+        </div>
+
+        <p>Did ChatGPT Desktop upload your code? If you opened a folder tracked with Git in it, possibly. On 31 December 2026, OpenAI said a bug since June had sent local code changes to its servers even with analytics off. It says the feature is now disabled and the data went unused. Checked 1 January 2027.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=chatgpt-desktop-uploads-code&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
+
+        <section class="sec" aria-labelledby="what-does-openai-say">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
+          <h2 id="what-does-openai-say" tabindex="-1">What does OpenAI say? <a class="anchor" href="#what-does-openai-say" aria-hidden="true">#</a></h2>
+<p>That it was a mistake, and that it is switched off. Thibault Sottiaux of OpenAI answered in public hours after two tests were published. <a href="https://casrai.org/news/chatgpt-app-sent-code-changes-openai-analytics-off-bug-since-june-2026">CASRAI</a>, a news and standards site for researchers, quotes the answer:</p>
+<ul>
+<li><strong>The cause:</strong> a bug shipped in June. The code for these changes “took a different path from the rest of our analytics and missed the relevant checks”.</li>
+<li><strong>Now:</strong> OpenAI says it disabled the feature and its servers discard these events.</li>
+<li><strong>Training:</strong> OpenAI says the changes sent by mistake went unused and its servers honored the choice to turn training off.</li>
+<li><strong>Next:</strong> an audit, then a list of what OpenAI intends to collect with analytics on.</li>
+</ul>
+<p>In a second reply, linked in the <a href="https://github.com/openai/codex/issues/71902">GitHub report</a>, Sottiaux said OpenAI stored the data without processing it. They said OpenAI would delete all data received by mistake that day and keep no record to share with users. On 1 January they wrote that the deletion had started and would take about five days, <a href="https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off">The Next Web</a> reports.</p>
+<p>These are OpenAI’s words. Neither December test could verify what happened on its servers.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-did-the-tests-find">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="what-did-the-tests-find" tabindex="-1">What did the tests find? <a class="anchor" href="#what-did-the-tests-find" aria-hidden="true">#</a></h2>
+<p>These three reports by people outside OpenAI describe the same upload. Git is the tool most programmers use to track changes in a folder.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>App and computer</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48">Vaulin and Mai</a>, 23 November</td>
+<td>November builds, Windows and Mac</td>
+<td>They found the upload code in both apps. A Windows log showed a failed capture with training off. They did not confirm delivery</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/codex/issues/71902">GitHub user jimmykane</a>, tested 30 December</td>
+<td>Version 26.1218.102019, Linux</td>
+<td>Four uploads with content from planted test files, all accepted by the server. In three, training and analytics were off</td>
+</tr>
+<tr>
+<td><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth</a>, 31 December</td>
+<td>Same version, Mac</td>
+<td>One upload after each of three short messages, all accepted. Training and analytics were off</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Mooth’s first message was just “hi”. The app had edited nothing.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-was-sent">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
+          <h2 id="what-was-sent" tabindex="-1">What was sent? <a class="anchor" href="#what-was-sent" aria-hidden="true">#</a></h2>
+<p>Text from the project folder, up to 1 MiB per turn by Mooth’s reading of the app. The reports name:</p>
+<ul>
+<li>Changes you hadn’t committed, which means not yet saved to the project’s history.</li>
+<li>New files that Git did not track yet, unless Git ignored them.</li>
+<li>Edits you made yourself between two messages, in any other program.</li>
+</ul>
+<p>Both December testers planted made up passwords and keys, and these went out readable. In the GitHub user’s test, an ignored file stayed out of the upload.</p>
+<figure class="mg" data-scene="paperball"><img src="/blog/assets/media/chatgpt-desktop-uploads-code/paperball.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A tiny card with the word hi rolls down a sunny office ramp like a snowball. It picks up one page after another from a pile labelled not committed yet and grows into a ball of paper as tall as a person. A closed box labelled ignore list stands beside the ramp with a gray cat on its lid, and the ball rolls past it and out of the door. Tapping the scene plays it again."><figcaption>Mooth reports that one short message was enough. In the GitHub user's test, a file on the ignore list stayed behind.</figcaption></figure>
+
+          <aside class="usecase" id="usecase" data-feature="team" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
+  <span class="tape c t-ink"></span>
+  <div class="uc-text">
+    <p class="uc-k"><span class="chip c-guides">Use case</span><span id="ucKey">Team</span></p>
+    <p class="uc-h" id="ucH">Hire a team. Give everyone a face.</p>
+    <p class="uc-p" id="ucP">Start from 36 role templates or write your own. Each agent gets a name, a face and the model it runs on, then a desk in your office. Add, swap or rename them any time.</p>
+    <div class="uc-acts">
+      <a class="btn btn-ink only-computer" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="inline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+      <a class="btn btn-ink only-phone" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="inline">Create an account</a>
+      <a class="uc-more" href="https://munderdiffl.in/" data-event="feature_clicked" data-placement="inline">See every feature</a>
+    </div>
+  </div>
+  <div class="mk" id="ucMock"><div class="mk-bar"><i></i><i></i><i></i><span>Agents</span></div><div class="mk-body"><p class="mk-ex">Example: a small team</p><div class="mk-agent"><span class="pf" style="--hc:#E7F1FA"><img class="px" src="/blog/assets/corkboard/cast/oscar.png" width="36" height="56" alt=""></span><div><b>Oscar</b><small>Research analyst</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Grok</span></div><div class="mk-agent"><span class="pf" style="--hc:#FCE8F3"><img class="px" src="/blog/assets/corkboard/cast/pam.png" width="36" height="56" alt=""></span><div><b>Pam</b><small>Product designer</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Claude Code</span></div><div class="mk-agent"><span class="pf" style="--hc:#FFF3D2"><img class="px" src="/blog/assets/corkboard/cast/angela.png" width="36" height="56" alt=""></span><div><b>Angela</b><small>Bookkeeper</small></div><span class="mk-chip"><span class="dot" aria-hidden="true"></span>Codex</span></div></div></div>
+</aside>
+
+        </section>
+        <section class="sec" aria-labelledby="did-the-privacy-switches-stop-it">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="did-the-privacy-switches-stop-it" tabindex="-1">Did the privacy switches stop it? <a class="anchor" href="#did-the-privacy-switches-stop-it" aria-hidden="true">#</a></h2>
+<p>Not in these tests. Two switches looked as if they should cover it:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What OpenAI says it does</th>
+<th>In the December tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Improve the model for everyone”, in ChatGPT’s settings under Data controls</td>
+<td>Decides <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">whether your conversations may train its models</a></td>
+<td>Uploads went on with it off</td>
+</tr>
+<tr>
+<td><code>enabled = false</code> under <code>[analytics]</code>, in the file <code>~/.codex/config.toml</code></td>
+<td>It “<a href="https://github.com/openai/codex/blob/ce6d53810252085065599315c288f7f66274ee52/codex-rs/core/config.schema.json">disables OpenAI analytics across Codex product surfaces on this machine</a>”</td>
+<td>Uploads went on with it off</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="mg" data-scene="clockwork"><img src="/blog/assets/media/chatgpt-desktop-uploads-code/clockwork.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person flips two wall switches down, labelled training off and analytics off, and dusts off their hands. A clockwork penguin with its own key in its back walks past all the same, carrying papers, labelled still walking. The person looks from the switches to the penguin. Tapping the scene plays it again."><figcaption>In both December tests, uploads went on with training and analytics switched off.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="who-was-affected">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="who-was-affected" tabindex="-1">Who was affected? <a class="anchor" href="#who-was-affected" aria-hidden="true">#</a></h2>
+<p>Mooth says version 26.1218.102019 could send changes for people signed in with ChatGPT on Free, Plus, Pro or Team without zero data retention. The feature also had to be on remotely, and the app had to allow review beyond the last turn. OpenAI <a href="https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq">renamed Team to Business</a>.</p>
+<p>Mooth lists as not affected: Enterprise accounts with zero data retention, the Codex command line tool on its own, and the desktop app with an API key or a custom endpoint.</p>
+<p>The Codex extension for VS Code did the same, <a href="https://stillcuriouscat.com/codex-sends-git-diff-analytics/">another tester</a> reported on 1 January, using a stand in for OpenAI’s server. OpenAI’s statement names only the app. It doesn’t say how many people it concerns, CASRAI notes.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-can-you-do-now">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
+          <h2 id="what-can-you-do-now" tabindex="-1">What can you do now? <a class="anchor" href="#what-can-you-do-now" aria-hidden="true">#</a></h2>
+<p>The upload is off, by OpenAI’s account. What may have gone out since June is the part left to you.</p>
+<ol>
+<li><strong>At work, tell the person responsible for security first</strong> and follow their rules, above all for a client’s code. For personal projects, go straight to step 3 if you suspect a key went out.</li>
+<li><strong>List the Git folders you opened since June</strong> in the desktop app or with the VS Code extension. Think of keys, passwords and private notes that lay in them uncommitted. The command <code>git status</code> lists current changes, including older edits you still haven’t committed. It can’t tell you what went out earlier.</li>
+<li><strong>If a real key may have gone out, revoke it right away</strong> with the provider and check for unexpected use. Create a replacement, store it outside the project folder and update anything that used the old key. The reports show no misuse.</li>
+<li><strong>Keep keys out of project folders from now on.</strong> Adding a new file to <code>.gitignore</code> helps too, but not if Git already tracks it.</li>
+<li><strong>Watch for OpenAI’s list</strong> of what the app collects. The <a href="https://github.com/openai/codex/issues/71902">GitHub report</a> is still open.</li>
+</ol>
+<figure class="mg" data-scene="catkeeper"><img src="/blog/assets/media/chatgpt-desktop-uploads-code/catkeeper.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person picks a big golden key out of the papers on a table labelled project folder. They hang it on the collar of a gray cat on the windowsill, labelled keys live here. Only then an agent comes in with a cart and starts on the papers. The cat holds a paw over the key. Tapping the scene plays it again."><figcaption>Keep keys outside the folder from the start. If you remove one from a tracked file, the change can still show the old key.</figcaption></figure>
+<p>By Mooth’s account, the app also kept copies of these changes on your own computer for seven days, in <code>~/.codex/turn-diff-snapshots/checkpoints/</code>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="what-isnt-known-yet">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
+          <h2 id="what-isnt-known-yet" tabindex="-1">What isn’t known yet? <a class="anchor" href="#what-isnt-known-yet" aria-hidden="true">#</a></h2>
+<p>How many people were affected, and what was collected from each of them. One question of timing is open too. Vaulin and Mai described the code for the upload on 23 November. Sottiaux says OpenAI became aware of it on 31 December, and that the team is looking for better ways to surface privacy reports.</p>
+<p>Claude’s desktop app made news in December too, over a check of people’s devices: see <a href="/blog/what-is-umber-finch/">What is Umber Finch?</a> For habits that help with any coding agent, read <a href="/blog/claude-code-privacy-and-secrets/">Claude Code privacy and secrets</a>, and for the tool itself, <a href="/blog/what-is-codex/">What is Codex?</a></p>
+<p>More on this: see our <a href="/blog/for/engineers/">AI agent guides for engineers</a> and our <a href="/blog/topics/concepts/">Concepts hub</a>.</p>
+<p><a href="https://harnessmd.com/download?src=chatgpt-desktop-uploads-code&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for.</p>
+
+        </section>
+        <section class="sec faq" aria-labelledby="faq">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i><span>FAQ</span></p>
+          <h2 id="faq">FAQ</h2>
+          <details open><summary>Is it fixed?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI says that it disabled the feature and that its servers now discard these uploads. Sulat, a tech news site, saw no such uploads in two messages it tested in the Linux app afterwards. OpenAI also promised an audit of the app and a list of what it intends to collect with analytics on. It gave no date for either.</p></details>
+          <details><summary>Did OpenAI train its models on this code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI says the changes sent by mistake went unused. Its separate assurance about training covers people who turned training off in Codex. If you left training on, that assurance does not apply. The tests could not show whether OpenAI used the data.</p></details>
+          <details><summary>Will OpenAI tell me what it received from me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenAI said it would delete the data it received by mistake and keep no record of it, so it would be unable to tell you.</p></details>
+          <details><summary>Was the Codex command line tool affected?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Mooth, a security company that tested the desktop app, lists the standalone Codex command line tool as not affected. The Codex extension for VS Code is different: one tester reports that it sent uncommitted code too. If you use an OpenAI cloud model, the tool can still send OpenAI code for the task.</p></details>
+          <details><summary>I don&#39;t write code. Does this concern me?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>The reports cover folders tracked with Git, which mostly programmers use. None of them shows this upload for a folder without Git, for the ChatGPT website or for the phone app. If you keep notes or documents in a Git folder and opened it in the desktop app, read on.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<ul>
+<li>CASRAI, <a href="https://casrai.org/news/chatgpt-app-sent-code-changes-openai-analytics-off-bug-since-june-2026">OpenAI admits its AI coding app sent users’ code changes to its servers with analytics off</a>, 31 Dec 2026</li>
+<li>Mooth, <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT Desktop uploads local code with training and analytics off</a>, 31 Dec 2026</li>
+<li>The Next Web, <a href="https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off">on the deletion</a>, and Sulat, <a href="https://news.sulat.com/2027/01/01/codex-app-git-diffs/">a retest</a>, 1 Jan 2027</li>
+<li>GitHub, openai/codex, <a href="https://github.com/openai/codex/issues/71902">report 71902</a> with its comments, read 1 Jan 2027</li>
+<li>Denis Vaulin and Oleksii Mai, <a href="https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48">audit of the Codex desktop app</a>, 23 Nov 2026</li>
+<li>OpenAI, <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">Data controls in ChatGPT</a> and the <a href="https://github.com/openai/codex/blob/ce6d53810252085065599315c288f7f66274ee52/codex-rs/core/config.schema.json">settings description for Codex</a></li>
+</ul>
+<link rel="stylesheet" href="/blog/assets/media/chatgpt-desktop-uploads-code/motion.css"><script defer src="/blog/assets/media/chatgpt-desktop-uploads-code/motion.js"></script>
+
+        </section>
+
+        <p class="filed"><span>Filed under</span><a class="chip c-concepts" href="/blog/topics/concepts/">Concepts</a><a class="chip c-plain" href="/blog/tags/codex/">Codex</a><a class="chip c-plain" href="/blog/tags/openai/">OpenAI</a><a class="chip c-plain" href="/blog/tags/privacy/">Privacy</a><a class="chip c-plain" href="/blog/tags/security/">Security</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="wrap related" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading in Concepts</h2>
+  <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-chat-titles/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/claude-chat-titles/">Did Claude Share Your Chat Titles? What Anthropic Says</a></h3>
+    <p>Anthropic says it sent Claude chat titles to Sift, a fraud check company, by mistake. Which products and months are affected, what stayed out, and what to do.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-constitution/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/claude-constitution/">The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line</a></h3>
+    <p>The Claude constitution for people who give Claude work: whose words count, why a line in a file is not an order, when Claude asks, and a request to copy.</p>
+  </div>
+</div>
+<div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/grok-5/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
+    <h3><a href="/blog/grok-5/">What Is Grok 5? Who Can Use It, What It Costs, How It Compares</a></h3>
+    <p>Grok 5 launched as a closed beta on 31 December 2026. Who gets in, what it costs, how it scores next to Claude, GPT and Gemini, and whether to wait for it.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+
+</main>
+<footer class="foot">
+  <div class="foot-cast" aria-hidden="true"><img class="px" src="/blog/assets/corkboard/cast/jim-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/pam-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/dwight-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/angela-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/kevin-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/oscar-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/stanley-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/phyllis-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"><img class="px" src="/blog/assets/corkboard/cast/toby-walk-0.png" width="36" height="64" alt="" loading="lazy" decoding="async"></div>
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="https://munderdiffl.in/"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt="" loading="lazy">Munder Difflin</a>
+      <p>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated.</p>
+    </div>
+    <div><h2>Blog</h2><ul><li><a href="/blog/">Latest</a></li><li><a href="/blog/topics/">Topics</a></li><li><a href="/blog/about/">About</a></li><li><a href="https://munderdiffl.in/blog/feed.xml">RSS</a></li></ul></div>
+    <div><h2>Munder Difflin</h2><ul><li><a href="https://munderdiffl.in/">munderdiffl.in</a></li><li><a href="https://harnessmd.com/download" data-dl data-event="download_clicked" data-placement="footer">Download</a></li><li><a href="https://github.com/chaitanyagiri/munder-difflin">GitHub</a></li></ul></div>
+  </div>
+  <p class="foot-meta">&copy; 2027 Munder Difflin</p>
+</footer>
+
+<script>
+  // sticky-nav border on scroll
+  (function () {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+  // YouTube click-to-load: thumbnail button → youtube-nocookie iframe
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.yt-load');
+      if (!btn) return;
+      var box = btn.closest('.yt');
+      var id = box && box.getAttribute('data-yt');
+      // Only an 11 character YouTube video id may reach the iframe URL.
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      frame.title = box.getAttribute('data-title') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChildren(frame);
+    });
+  })();
+</script>
+<script defer src="/blog/assets/track.js"></script>
+
+<script defer src="/blog/assets/corkboard/blog.js"></script>
+<script defer src="/blog/assets/corkboard/search.js"></script>
+<!-- the pop up: end of body, outside the article; minimise only -->
+<aside class="mdad" id="mdad" aria-label="Munder Difflin" data-nosnippet data-state="hidden">
+  <div class="ad-card" id="adCard" data-event="blog_ad_shown" data-placement="popup" tabindex="-1">
+    <span class="tape c t-pink"></span>
+    <button class="ad-grab" type="button" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><span></span></button>
+    <div class="ad-scroll">
+      <div class="ad-top">
+        <img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""><b>Munder Difflin</b>
+        <button class="ad-x" type="button" id="adMin" aria-label="Minimise" data-event="blog_ad_minimised" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      </div>
+      <div class="ad-body">
+        <p class="ad-h">Coolest app to use agents</p>
+        <p class="ad-line">Munder Difflin is <a href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup">free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer</a>.</p>
+        <div class="ad-pts" role="tablist" aria-label="What you get" aria-orientation="horizontal">
+          <button class="pt" type="button" role="tab" id="adPt0" aria-selected="true" aria-controls="adPanel" data-i="0" data-id="remote" data-kind="px" data-end="21.98" data-sec="remote" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Remote office</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt1" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="1" data-id="phoneline" data-kind="px" data-end="12.48" data-sec="hooks" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Webhooks</span><span class="plan" data-plan="Pro">Pro</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt2" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="2" data-id="cloud" data-kind="px" data-end="18.4" data-sec="cloud" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Cloud Office</span><span class="plan" data-plan="Max">Max</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt3" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="3" data-id="teams" data-kind="px" data-end="13.98" data-sec="teams" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Teams</span><span class="plan" data-plan="Teams">Teams</span><i></i></button>
+          <button class="pt" type="button" role="tab" id="adPt4" aria-selected="false" aria-controls="adPanel" tabindex="-1" data-i="4" data-id="sims" data-kind="video" data-end="19.17" data-sec="themes" data-event="blog_ad_feature" data-placement="popup"><span class="nm">Simulations</span><span class="plan" data-plan="Free">Free</span><i></i></button>
+        </div>
+        <div class="ad-panel" id="adPanel" role="tabpanel" aria-labelledby="adPt0">
+          <div class="ad-stage" id="adStage"><img class="pp on" data-src="/art/posters/remote.webp" width="2080" height="1300" alt="You leave your laptop working, ask Claude on your phone what you were working on, and hand the next task back to your office." decoding="async"><img class="pp" data-src="/art/posters/phoneline.webp" width="2080" height="1300" alt="Your office&#39;s phone line rings with Zapier, GitHub, your own code, Linear and Telegram, day and night, and an agent goes to work on your laptop while you watch TV." decoding="async"><img class="pp" data-src="/art/posters/cloud.webp" width="2080" height="1300" alt="Agents step out of your laptop and ride a glass lift up to Cloud Munder Difflin. Your battery dies and you close the lid, but the cloud office keeps working and replies on your phone." decoding="async"><img class="pp" data-src="/art/posters/teams.webp" width="2200" height="1000" alt="Three laptops on a desk, Your Munder Difflin, Sam’s and Alex’s, pass messages while you, Sam and Alex relax on a beach." decoding="async"><img class="pp" data-src="/media/sim-switch-poster.webp" width="1600" height="1000" alt="Recorded in the app: the Simulation menu switches the same team between Munder Difflin, the Off-white House, One Fragment, Star Hike, Hurry Porter and South of Market, then to the dark theme." decoding="async"><iframe class="pf" title="" tabindex="-1" aria-hidden="true"></iframe>
+            <video class="pv" muted playsinline preload="none" width="1600" height="1000" tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <div class="ad-feats">
+          <div class="ad-feat">
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Your office, wherever you are.</b></p>
+            <p class="ad-fl">Ask your office and hand it work from Claude, ChatGPT, Grok or Gemini, even from your phone.</p>
+            <ul class="ad-fp"><li><b>Synced every day</b>Notes, hand offs and finished work reach your private cloud memory daily, or when you press Sync now.</li><li><b>Ask from any chat</b>Claude, ChatGPT, Grok or Gemini answer from your memory, even with your computer off.</li><li><b>Hand off from your phone</b>Name the agent and the task. Your office does it and replies in the chat.</li><li><b>Private to you</b>Your memory stays in your account. Turn the cloud copy off any time.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Pro">Pro</span><b>Webhooks to trigger your office from anywhere.</b></p>
+            <p class="ad-fl">Zapier, GitHub, Linear, Telegram or your own code can start work in your office.</p>
+            <ul class="ad-fp"><li><b>Connect any app</b>Zapier, GitHub, Linear, Telegram or your own code. If it sends a webhook, it can start work.</li><li><b>One address, for good</b>Paste it once. Restarts and new networks never change it.</li><li><b>Nothing gets missed</b>Calls wait up to 7 days and arrive as soon as your office is back.</li><li><b>The right agent answers</b>Your orchestrator routes each call, or send it straight to the agent you choose.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Max">Max</span><b>Close your laptop. Your office keeps working.</b></p>
+            <p class="ad-fl">A second office on our servers keeps working while your laptop sleeps.</p>
+            <ul class="ad-fp"><li><b>Room for more agents</b>A second office on our servers, with 2 vCPU, 4 GB memory and 100 GB disk.</li><li><b>It never sleeps</b>Battery dead or lid shut, its agents keep working. Schedules and webhooks still fire at 3 am.</li><li><b>Its own orchestrator</b>Work keeps getting routed to the right agent, day and night.</li><li><b>Every agent in a sandbox</b>Each one runs in a sandbox it cannot leave.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Teams">Teams</span><b>Your team&#39;s offices talk to each other.</b></p>
+            <p class="ad-fl">Each teammate gets an office of their own, and agents hand work across.</p>
+            <ul class="ad-fp"><li><b>Pro for every seat</b>Each teammate gets an office of their own, with Remote office and webhooks. Join with an invite code.</li><li><b>Agents work across offices</b>Your researcher hands findings to Sam’s writer, files and all.</li><li><b>Cloud Offices for the team</b>Add one to any seat, or to all of them.</li></ul>
+          </div>
+          <div class="ad-feat" hidden>
+            <p class="ad-ft"><span class="plan" data-plan="Free">Free</span><b>Build custom simulations for your agents.</b></p>
+            <p class="ad-fl">Pick a world for your team, or say what you want and an agent builds it.</p>
+            <ul class="ad-fp"><li><b>Pick a world</b>Munder Difflin, Star Hike, One Fragment, Hurry Porter, South of Market and more.</li><li><b>Create your own</b>Say what you want and an agent builds it on a copy. Nothing changes until you save.</li><li><b>Edit or import</b>Every simulation has an Edit button, and you can bring in one that someone else made.</li><li><b>No tokens to run</b>Simulations do not use tokens. Once designed, they play on their own.</li></ul>
+          </div>
+          </div>
+        </div>
+        <a class="ad-site only-computer" href="https://munderdiffl.in/#remote" data-base="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See every feature<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="ad-dl only-computer" data-dl-split>
+          <a class="btn btn-acc dl-main" data-dl href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 17h12"/></svg><span data-dl-label>Download for Mac</span></a>
+          <button class="dl-more" type="button" aria-expanded="false" aria-controls="dlMenuPop">Other systems<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></button><a class="ad-gh" href="https://github.com/chaitanyagiri/munder-difflin" data-event="github_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>10k stars on GitHub</a>
+          <div class="dl-menu" id="dlMenuPop" hidden><a data-os="mac" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Mac</a><a data-os="win" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.4-1v7.1H3zm8.3-1.1L21 3v8.6h-9.7zM3 12.5h7.4v7.1L3 18.5zm8.3 0H21V21l-9.7-1.4z"/></svg>Windows</a><a data-os="linux" href="https://harnessmd.com/download" data-event="download_clicked" data-placement="popup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.4 0 1.6.4 2.7-.6 4.1C6.8 12.1 5 14.6 5 17.3c0 .9.2 1.6.6 2.2-.6.4-1 .9-1 1.5h14.8c0-.6-.4-1.1-1-1.5.4-.6.6-1.3.6-2.2 0-2.7-1.8-5.2-3-6.8-1-1.4-.6-2.5-.6-4.1C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a></div>
+        </div>
+        <div class="ph-acts only-phone">
+          <a class="btn btn-acc ph-main" href="https://munderdiffl.in/" data-event="landing_clicked" data-placement="popup">See how it works<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ph-mail" href="https://harnessmd.com/signup" data-event="signup_clicked" data-placement="popup">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ad-tab" id="adTab" type="button" aria-expanded="false" aria-controls="adCard" data-event="blog_ad_reopened" data-placement="floating">
+    <span class="face"><img class="logo" src="https://munderdiffl.in/logo.png" width="30" height="30" alt=""></span>
+    <span class="lab">Download</span>
+  </button>
+</aside>
+
+<script defer src="/blog/assets/corkboard/popup.js"></script>
+
+</body>
+</html>

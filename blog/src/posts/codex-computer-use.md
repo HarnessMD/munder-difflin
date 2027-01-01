@@ -65,7 +65,7 @@ The [Codex pricing](/blog/codex-pricing/) guide has the full plan table.
 
 ## Is Codex computer use safe?
 
-It acts only in apps you allow, and it asks first. The docs say it requests permission before it uses an app, and **Always allow** saves that choice; you can remove apps later in **Settings > Computer Use**. It may also ask before "sensitive or disruptive actions". File edits and shell commands still follow the task's sandbox and approval settings.
+It acts only in apps you allow, and it asks first. The docs say it requests permission before it uses an app, and **Always allow** saves that choice; you can remove apps later in **Settings > Computer Use**. It may also ask before "sensitive or disruptive actions". File edits and shell commands still follow the task's sandbox and approval settings. OpenAI says a bug sent local code changes even with analytics off. See [did ChatGPT Desktop upload your code?](/blog/chatgpt-desktop-uploads-code/)
 
 Admins can restrict which apps it reaches, block saved approvals, or switch it off with `[features].computer_use = false` in `requirements.toml`. On Windows, saved app choices live in `$CODEX_HOME/config.toml`.
 
