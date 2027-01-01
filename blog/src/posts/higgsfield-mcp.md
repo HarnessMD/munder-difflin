@@ -11,18 +11,18 @@ secondaryKeywords: ["higgsfield claude", "claude higgsfield", "higgsfield mcp cl
 tags: ["Guides", "MCP", "Claude", "solopreneurs"]
 faq:
   - q: "Is Higgsfield MCP free?"
-    a: "No, not for regular use. Higgsfield's setup page, updated 26 Dec 2026, asks for an active Higgsfield subscription, and generations deduct credits. Its blog guide, updated 9 Dec 2026, mentions a 3 day trial in Claude for eligible new users: a card is required, and it renews into a paid plan unless you cancel."
+    a: "No, not for regular use. Higgsfield's setup page, updated 26 Dec 2026, asks for an active Higgsfield subscription. Some generations cost no credits. Its blog guide, updated 9 Dec 2026, mentions a 3 day trial in Claude for eligible new users: a card is required, and it renews into a paid plan unless you cancel."
   - q: "Does ChatGPT have Higgsfield MCP?"
     a: "Yes, as a plugin. Higgsfield's setup page says to search for Higgsfield at chatgpt.com/plugins, click Add and sign in. OpenAI's help page, read 27 Dec 2026, says using a plugin depends on your plan, workspace, role and region."
   - q: "Do Higgsfield's unlimited models work through MCP?"
-    a: "In Claude, Cowork and ChatGPT, yes, say its help page updated 26 Dec 2026 and its price list of 1 Jan 2027, on the same terms as on the website. A free generation is used only when you ask for one. In Claude Code, generations deduct credits. Two of its blog posts (one updated 9 Dec 2026, one of 24 Dec 2026) say unlimited and free generations don't work in Claude, so ask for the cost first."
+    a: "Yes, in Claude, Cowork and ChatGPT, according to Higgsfield's help page of 26 Dec 2026 and price list of 1 Jan 2027. Unlimited is for individual use. Higgsfield bans automated use and may pause Unlimited access. A free generation is used only when you ask for one. In Claude Code, generations deduct credits. Two of its blog posts (one updated 9 Dec 2026, one of 24 Dec 2026) say unlimited and free generations don't work in Claude, so ask for the cost first."
   - q: "Can I set a spending limit for Higgsfield in Claude?"
     a: "Not a fixed one. Higgsfield's setup page, updated 26 Dec 2026, says agents have no built in credit cap. You can write a limit into the chat, and the agent follows it as an instruction."
   - q: "Do I get credits back when a generation fails?"
     a: "For most models, yes: Higgsfield's credits page of 3 Dec 2026 says they are returned automatically. A clip that finished but that you don't like is not a failed one."
 ---
 
-Higgsfield MCP lets you order pictures and short videos from a Claude or ChatGPT chat. The chat app only sends the order. Higgsfield makes the file, and your Higgsfield credits pay for it, on top of your Claude or ChatGPT plan. For solopreneurs and small marketing teams. Checked 1 Jan 2027.
+Higgsfield MCP lets you order pictures and short videos from a Claude or ChatGPT chat. The chat app only sends the order. Higgsfield makes the file and usually charges credits separately from your Claude or ChatGPT plan. For solopreneurs and small marketing teams. Checked 1 Jan 2027.
 
 This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=higgsfield-mcp&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
@@ -34,7 +34,7 @@ It's a remote control for a paid picture and video generator. MCP is an open sta
 
 ## What does Higgsfield MCP cost?
 
-You need a Higgsfield plan, and each picture or clip takes credits from it, at the website's rates. The exception, in Claude and ChatGPT: a model that is unlimited on your plan, or a free generation if you ask for one. US prices from Higgsfield's [price list](https://higgsfield.ai/pricing.md) of 1 Jan 2027, before tax:
+You need a Higgsfield plan. Higgsfield charges website rates in credits. In Claude, Cowork and ChatGPT, you can request a free generation or use [Unlimited](https://higgsfield.ai/creator-hub/help-center/credits/what-are-unlimited-models-and-which-plans-include-them) when your plan covers the model and settings. Higgsfield permits individual chat requests but bans automated use of Unlimited and may pause access. US prices from Higgsfield's [price list](https://higgsfield.ai/pricing.md) of 1 Jan 2027, before tax:
 
 | Plan | Credits a month | Billed monthly | Billed yearly |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ You need a Higgsfield plan, and each picture or clip takes credits from it, at t
 | Ultra, smallest size | 3,000 | $129 | $1,080 |
 | Team, per seat (2 to 9 seats) | 1,000 | $69 first month, then $79 | $780.01 |
 
-Prices elsewhere can differ, and they change often: several went up between 28 December and 1 January. Look again before you buy. Plans renew automatically, and unused monthly credits expire.
+Prices elsewhere can differ. Higgsfield listed higher US annual prices for Plus, Ultra and Team on January 1 than on December 28. Look again before you buy. Plans renew automatically, and unused monthly credits expire.
 
 What one take costs, from [Higgsfield's own guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP):
 
@@ -84,11 +84,11 @@ This is an instruction, not a lock: Higgsfield says agents have no built in cred
 
 In Claude it's a custom connector, in ChatGPT a plugin, says Higgsfield's [setup page](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent), updated 26 Dec 2026. For Claude:
 
-1. **Check your plan.** [Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) lists custom connectors for Free (one only), Pro, Max, Ultra, Team and Enterprise. On Team an owner adds it first; on Enterprise an owner or somebody whose custom role allows it.
+1. **Check your plan.** [Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) lists custom connectors for Free (one only), Pro, Max, Ultra, Team and Enterprise. For business use in the [European Economic Area or Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf) or the [UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf), use Claude Team or Enterprise. An owner adds the connector first on either plan. On Enterprise, someone with the right custom role can too. If Higgsfield is listed, skip to step 4.
 2. Open [your connectors](https://claude.ai/customize/connectors) and choose Add custom connector.
 3. Name it Higgsfield, paste `https://mcp.higgsfield.ai/mcp` and add it.
 4. Click Connect and sign in to Higgsfield.
-5. In a new chat, ask for your Higgsfield credit balance.
+5. In a new chat, ask for your Higgsfield credit balance. If the connection fails, update Claude and sign in to Higgsfield again.
 
 In ChatGPT, find Higgsfield under [Plugins](https://chatgpt.com/plugins), click Add, sign in and write @Higgsfield in a chat. Claude Code uses Higgsfield's command line tool instead, and there every generation deducts credits.
 
