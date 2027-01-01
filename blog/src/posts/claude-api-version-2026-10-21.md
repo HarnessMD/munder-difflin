@@ -1,6 +1,6 @@
 ---
 title: "Claude API Version 2026-10-21: What Breaks and How to Upgrade"
-seoTitle: "Claude API 2026-10-21: temperature Removed, SDK 2.0 Changes (Oct 2026)"
+seoTitle: "Claude API 2026-10-21: temperature Removed, SDK 2.0 Changes"
 description: "Claude API version 2026-10-21 removes temperature, top_p and top_k and ships new SDK majors. What returns a 400 now, what breaks proxies, and how to upgrade."
 date: 2026-10-22
 category: guides

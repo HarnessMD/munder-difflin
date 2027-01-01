@@ -1,5 +1,5 @@
 ---
-title: "Gemini 4 Live: Price, API and Where to Use It (Dec 2026)"
+title: "Gemini 4 Live: Price, API and Where to Use It"
 seoTitle: "Gemini 4 Live: Price, API and Where to Use It"
 description: "Gemini 4 Live is Google's real time voice model, announced 2 Dec 2026 with Gemini 4 Live Translate. Prices per 1M tokens, model codes and where to use it."
 date: 2026-12-03

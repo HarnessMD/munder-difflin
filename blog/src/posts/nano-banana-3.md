@@ -1,5 +1,5 @@
 ---
-title: "Nano Banana 3: Price, API and Where to Use It (Dec 2026)"
+title: "Nano Banana 3: Price, API and Where to Use It"
 description: "Nano Banana 3 is Google's new image model, launched 8 Dec 2026. Price per image, the API model ID, where to use it and its SynthID watermark."
 date: 2026-12-10
 category: concepts

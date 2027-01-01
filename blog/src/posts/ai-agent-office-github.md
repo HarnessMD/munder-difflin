@@ -1,5 +1,5 @@
 ---
-title: "Open Source AI Agent Office Apps on GitHub (Oct 2026)"
+title: "Open Source AI Agent Office Apps on GitHub"
 description: "Open source AI agent office apps on GitHub, checked 23 Oct 2026: ChatDev, Munder Difflin, OpenHands, CrewAI, AG2 and three more, with licences."
 date: 2026-10-23
 category: comparisons

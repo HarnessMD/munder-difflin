@@ -1,6 +1,6 @@
 ---
 title: "Gemini Decisions API vs OpenAI Decisions API: Price, Inputs and Limits"
-seoTitle: "Gemini Decisions API vs OpenAI Decisions API (Dec 2026)"
+seoTitle: "Gemini Decisions API vs OpenAI Decisions API"
 description: "Gemini Decisions API vs OpenAI Decisions API: both list $0.10 per 1M input tokens. Inputs, models, status, limits and which to pick, checked 28 Dec 2026."
 date: 2026-11-12
 updated: 2027-01-01

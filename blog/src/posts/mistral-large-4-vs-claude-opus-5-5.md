@@ -1,6 +1,6 @@
 ---
-title: "Mistral Large 4 vs Claude Opus 5.5: Price, Coding Scores and Open Weights (Oct 2026)"
-seoTitle: "Mistral Large 4 vs Claude Opus 5.5 (2026): Price and Coding"
+title: "Mistral Large 4 vs Claude Opus 5.5: Price, Coding Scores and Open Weights"
+seoTitle: "Mistral Large 4 vs Claude Opus 5.5: Price and Coding"
 description: "Claude Opus 5.5 leads on coding scores; Mistral Large 4 costs about a tenth per output token and you can download it. Prices and scores, checked 29 Oct 2026."
 date: 2026-10-29
 category: comparisons

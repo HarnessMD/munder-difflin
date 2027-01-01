@@ -1,5 +1,5 @@
 ---
-title: "Gemini 4 Neon: Price, API and How It Compares (Dec 2026)"
+title: "Gemini 4 Neon: Price, API and How It Compares"
 description: "Gemini 4 Neon came out on 18 Nov 2026: $3 input and $15 output per 1M tokens, the gemini-4-neon model code, where to use it and how it compares."
 date: 2026-11-19
 updated: 2026-12-24

@@ -1,6 +1,6 @@
 ---
-title: "Pi vs Claude Code: Price, Models and Permissions Compared (Dec 2026)"
-seoTitle: "Pi vs Claude Code (Dec 2026): Free Harness or Built In Features?"
+title: "Pi vs Claude Code: Price, Models and Permissions Compared"
+seoTitle: "Pi vs Claude Code: Free Harness or Built In Features?"
 description: "Pi vs Claude Code, checked 27 Dec 2026: Pi is free, MIT and works with 40+ providers; Claude Code is from $20 a month billed monthly, plan mode built in."
 date: 2026-10-27
 updated: 2026-12-28

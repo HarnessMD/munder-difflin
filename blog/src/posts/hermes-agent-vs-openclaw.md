@@ -1,6 +1,6 @@
 ---
 title: "Hermes Agent vs OpenClaw: which self-hosted AI assistant to pick"
-seoTitle: "Hermes Agent vs OpenClaw: Memory, Channels, Install (Dec 2026)"
+seoTitle: "Hermes Agent vs OpenClaw: Memory, Channels, Install"
 description: "Hermes Agent vs OpenClaw, including the latest releases, license, install, channels, models, memory, skills, security notes and who should pick which."
 date: 2026-10-07
 updated: 2026-12-30

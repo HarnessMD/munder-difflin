@@ -1,5 +1,5 @@
 ---
-title: "What Can GPT-Ada Do? 7 Things From OpenAI's Own Demos (Dec 2026)"
+title: "What Can GPT-Ada and Other Voyager Models Do? 7 Things From OpenAI's Own Demos"
 seoTitle: "What Can GPT-Ada Do? 7 Demos, One Best Number Each"
 description: "Seven demos from OpenAI's Voyager page: a CPU core, faster GPU code, a game, a piano robot, a laptop, forecasts and a JavaScript engine. Checked 22 Dec 2026."
 date: 2026-12-22

@@ -1,5 +1,5 @@
 ---
-title: "The Best Tools to Run Multiple Claude Code Agents (2026)"
+title: "The Best Tools to Run Multiple Claude Code Agents"
 description: "An honest September 2026 roundup of tools for running several Claude Code agents: Claude Code agent teams, Claude Squad, Conductor, Nimbalyst, Emdash, Vibe Kanban and Munder Difflin, and how to pick one."
 date: 2026-06-04
 updated: 2026-09-10

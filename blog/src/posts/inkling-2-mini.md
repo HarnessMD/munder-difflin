@@ -1,5 +1,5 @@
 ---
-title: "Inkling 2 Mini: Size, Benchmarks and How to Run It (Nov 2026)"
+title: "Inkling 2 Mini: Size, Benchmarks and How to Run It"
 description: "Inkling 2 Mini is Thinking Machines' open weights looped model: 26.4B parameters, about 20GB, its benchmarks, Hugging Face, Tinker and coding agents."
 date: 2026-11-21
 category: concepts

@@ -1,6 +1,6 @@
 ---
-title: "Qwen4-Max: Price, Specs and How to Use It in Claude Code (Nov 2026)"
-seoTitle: "Qwen4-Max (Nov 2026): Price, 1M Context, Claude Code Setup"
+title: "Qwen4-Max: Price, Specs and How to Use It in Claude Code"
+seoTitle: "Qwen4-Max: Price, 1M Context, Claude Code Setup"
 description: "Qwen4-Max is Qwen's new 2.4T flagship with a 1M context: API price, specs, Token Plan, and setup in Claude Code and Qwen Code, checked 16 Nov 2026."
 date: 2026-11-16
 category: concepts

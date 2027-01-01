@@ -1,6 +1,6 @@
 ---
-title: "Marblism Alternatives: 5 Tools Like Marblism for AI Employees (Nov 2026)"
-seoTitle: "5 Marblism Alternatives (Nov 2026): AI Employees Compared"
+title: "Marblism Alternatives: 5 Tools Like Marblism for AI Employees"
+seoTitle: "5 Marblism Alternatives: AI Employees Compared"
 description: "Marblism sells seven named AI employees to businesses. Five alternatives, from Sintra to Claude Cowork, with prices checked 12 Nov 2026."
 date: 2026-11-12
 category: comparisons

@@ -1,6 +1,6 @@
 ---
-title: "Codex vs ChatGPT: What Is the Difference? (Dec 2026)"
-seoTitle: "Codex vs ChatGPT (2026): Difference, Plans and Coding"
+title: "Codex vs ChatGPT: What Is the Difference?"
+seoTitle: "Codex vs ChatGPT: Difference, Plans and Coding"
 description: "Codex is OpenAI's coding agent and ChatGPT is its assistant. Which plans include Codex, the limits, where each runs and which to use, updated 25 Dec 2026."
 date: 2026-10-28
 updated: 2026-12-25

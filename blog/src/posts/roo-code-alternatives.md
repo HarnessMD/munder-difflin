@@ -1,6 +1,6 @@
 ---
-title: "Roo Code Alternatives: 6 Picks Now That Roo Code Is Shut Down (Nov 2026)"
-seoTitle: "6 Roo Code Alternatives (Nov 2026): Licences and Prices"
+title: "Roo Code Alternatives: 6 Picks Now That Roo Code Is Shut Down"
+seoTitle: "6 Roo Code Alternatives: Licences and Prices"
 description: "Roo Code was shut down on 15 May 2026. Six alternatives sorted by why you are leaving, with licences and prices checked 4 Nov 2026."
 date: 2026-11-04
 updated: 2026-12-29

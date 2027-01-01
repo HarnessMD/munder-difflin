@@ -1,6 +1,6 @@
 ---
 title: "Gemini CLI vs Claude Code: price, licence, models"
-seoTitle: "Gemini CLI vs Claude Code: Price, Licence, Models (Oct 2026)"
+seoTitle: "Gemini CLI vs Claude Code: Price, Licence, Models"
 description: "Gemini CLI vs Claude Code, checked 7 Oct 2026: whether Gemini CLI is still free, what each costs, licence, models, features and who should pick which."
 date: 2026-10-07
 updated: 2026-12-27

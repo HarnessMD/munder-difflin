@@ -10170,5 +10170,16 @@
       "status": "ready"
     },
     "inline": {}
+  },
+  "what-is-odysseus-ai": {
+    "title": "What Is Odysseus AI? PewDiePie's Free App and the Ajax Model",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/what-is-odysseus-ai/hero.png",
+      "alt": "Pixel art title picture. A small agent in a paper hat stands on the back of a mint sofa and looks through a cardboard tube. A bedsheet on a broom is the sail, blown by a table fan. A glowing home computer is the figurehead, and a gray cat steers with a frying pan. Title: What is Odysseus AI?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
   }
 }

@@ -1,5 +1,5 @@
 ---
-title: "goose Alternatives: 5 Open Source AI Agents (Nov 2026)"
+title: "goose Alternatives: 5 Open Source AI Agents"
 description: "goose is part of the Agentic AI Foundation. Five open source alternatives by licence, release and fit, checked 20 Nov 2026."
 date: 2026-11-20
 category: comparisons

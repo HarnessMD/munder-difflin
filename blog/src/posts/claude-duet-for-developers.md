@@ -1,6 +1,6 @@
 ---
 title: "Is Claude Duet Good for Developers? What It Does With Code and What It Doesn't"
-seoTitle: "Claude Duet for Developers: Can It Code? Duet vs Claude Code (Oct 2026)"
+seoTitle: "Claude Duet for Developers: Can It Code? Duet vs Claude Code"
 description: "Claude Duet can prototype and build web apps, but it is built for business apps, not your repo. What developers get from it, and where Claude Code fits better."
 date: 2026-10-22
 category: comparisons

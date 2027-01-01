@@ -1,6 +1,6 @@
 ---
-title: "GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks (Dec 2026)"
-seoTitle: "GPT-Ada vs GPT-6.3 Astra (Dec 2026): Access, Price, Benchmarks"
+title: "GPT-Ada vs GPT-6.3 Astra: Access, Price and Benchmarks"
+seoTitle: "GPT-Ada vs GPT-6.3 Astra: Access, Price, Benchmarks"
 description: "GPT-Ada beats GPT-6.3 Astra in OpenAI's own tests, 5.0x against 2.1x on a RISC-V core, but it is invite only. Access, price and safety, checked 21 Dec 2026."
 date: 2026-12-21
 category: concepts

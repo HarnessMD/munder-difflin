@@ -1,5 +1,5 @@
 ---
-title: "Orca Alternatives: 6 Picks for Parallel Coding Agents (Nov 2026)"
+title: "Orca Alternatives: 6 Picks for Parallel Coding Agents"
 description: "Orca runs coding agents in parallel worktrees, free under MIT. Six Orca alternatives with platforms, licence and price, checked 19 Nov 2026."
 date: 2026-11-19
 updated: 2026-12-30

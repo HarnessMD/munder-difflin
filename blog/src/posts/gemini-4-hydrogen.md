@@ -1,6 +1,6 @@
 ---
-title: "Gemini 4 Hydrogen: Price, Where to Use It and When to Pick It (Dec 2026)"
-seoTitle: "Gemini 4 Hydrogen (Dec 2026): Price, Access, Pick Rules"
+title: "Gemini 4 Hydrogen: Price, Where to Use It and When to Pick It"
+seoTitle: "Gemini 4 Hydrogen: Price, Access, Pick Rules"
 description: "Gemini 4 Hydrogen costs $1.50 in and $7.50 out per 1M tokens (24 Dec 2026). Where you can use it, what Orchestrator does, and Hydrogen, Helium or Carbon."
 date: 2026-11-13
 updated: 2027-01-01

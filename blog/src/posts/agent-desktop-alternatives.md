@@ -1,6 +1,6 @@
 ---
-title: "agent-desktop Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)"
-seoTitle: "6 agent-desktop Alternatives (Nov 2026): Computer Use Tools"
+title: "agent-desktop Alternatives: 6 Picks by Why You Are Leaving"
+seoTitle: "6 agent-desktop Alternatives: Computer Use Tools"
 description: "agent-desktop is a free computer use CLI from Vercel Labs. Six alternatives by reason for leaving, with platforms and prices checked 4 Nov 2026."
 date: 2026-11-04
 updated: 2026-12-27

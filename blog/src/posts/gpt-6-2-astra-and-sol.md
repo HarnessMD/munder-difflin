@@ -1,6 +1,6 @@
 ---
-title: "GPT-6.2 Astra and Sol: Price, Specs and How to Use Them in Codex (Nov 2026)"
-seoTitle: "GPT-6.2 Astra and Sol (Nov 2026): Price, Context Window, Codex"
+title: "GPT-6.2 Astra and Sol: Price, Specs and How to Use Them in Codex"
+seoTitle: "GPT-6.2 Astra and Sol: Price, Context Window, Codex"
 description: "GPT-6.2 Astra and GPT-6.2 Sol are OpenAI's newest models: API prices, context window, cutoff and how to pick them in Codex, checked 18 Nov 2026."
 date: 2026-11-18
 category: concepts

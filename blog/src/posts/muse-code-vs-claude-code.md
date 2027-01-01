@@ -1,6 +1,6 @@
 ---
 title: "Muse Code vs Claude Code: Plans, Prices, Models and Where They Run"
-seoTitle: "Muse Code vs Claude Code (Oct 2026): Plans, Models, Platforms"
+seoTitle: "Muse Code vs Claude Code: Plans, Models, Platforms"
 description: "Muse Code vs Claude Code, checked 14 Oct 2026: the main plans and monthly prices, the models each runs, where each installs, and which one to pick."
 date: 2026-10-14
 updated: 2026-12-27

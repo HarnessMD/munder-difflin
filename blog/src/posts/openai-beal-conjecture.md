@@ -1,5 +1,5 @@
 ---
-title: "OpenAI's Beal Conjecture Preprint: What It Claims (Dec 2026)"
+title: "OpenAI's Beal Conjecture Preprint: What It Claims"
 seoTitle: "OpenAI Beal Conjecture Preprint: What It Claims"
 description: "On 14 Dec 2026 OpenAI posted a 45 page preprint that claims a proof of Beal's conjecture, plus a Lean proof. What it says and what is still unchecked."
 date: 2026-12-15

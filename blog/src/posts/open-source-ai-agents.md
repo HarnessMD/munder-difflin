@@ -1,6 +1,6 @@
 ---
-title: "Best Open Source AI Agents: 10 Picks by Job, Checked 1 Oct 2026"
-seoTitle: "Best Open Source AI Agents in 2026: 10 Self Hosted Picks"
+title: "Best Open Source AI Agents: 10 Picks by Job"
+seoTitle: "Best Open Source AI Agents: 10 Self Hosted Picks"
 description: "The best open source AI agents in 2026, sorted by job: personal assistants, coding agents, agent teams and a framework. Licences checked 1 Oct 2026."
 date: 2026-10-01
 updated: 2026-12-29

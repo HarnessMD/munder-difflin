@@ -1,6 +1,6 @@
 ---
 title: "OpusClip Alternatives: 6 Picks for AI Clips, Free and Open Source"
-seoTitle: "OpusClip Alternatives (Nov 2026): 6 Picks, Open Source Too"
+seoTitle: "OpusClip Alternatives: 6 Picks, Open Source Too"
 description: "OpusClip's free plan gives 60 credits a month with a watermark. Six alternatives, from open source AutoClip to Klap and Descript, checked 28 Nov 2026."
 date: 2026-11-28
 category: comparisons

@@ -1,6 +1,6 @@
 ---
-title: "GPT-6.3 Astra: Price, Persistent Mode and Benchmarks (Dec 2026)"
-seoTitle: "GPT-6.3 Astra (Dec 2026): Price, Persistent Mode, Benchmarks"
+title: "GPT-6.3 Astra: Price, Persistent Mode and Benchmarks"
+seoTitle: "GPT-6.3 Astra: Price, Persistent Mode, Benchmarks"
 description: "GPT-6.3 Astra costs the same as GPT-6.2 Astra: $8 input, $40 output per 1M tokens. What changed, persistent mode and benchmarks, checked 12 Dec 2026."
 date: 2026-12-12
 category: concepts

@@ -1,6 +1,6 @@
 ---
 title: "Claude Cowork vs Claude Code: Which One Do You Need?"
-seoTitle: "Claude Cowork vs Claude Code: Differences, Plans, Price (2026)"
+seoTitle: "Claude Cowork vs Claude Code: Differences, Plans, Price"
 description: "Claude Cowork does office work, Claude Code writes software. What each is, where it runs, which plans include it and what it can touch, checked 6 Oct 2026."
 date: 2026-10-06
 updated: 2026-12-29

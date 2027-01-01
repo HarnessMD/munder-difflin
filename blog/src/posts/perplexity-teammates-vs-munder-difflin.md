@@ -1,6 +1,6 @@
 ---
-title: "Perplexity Teammates vs Munder Difflin: Hosted Agents or Your Own Computer (Nov 2026)"
-seoTitle: "Perplexity Teammates vs Munder Difflin (Nov 2026)"
+title: "Perplexity Teammates vs Munder Difflin: Hosted Agents or Your Own Computer"
+seoTitle: "Perplexity Teammates vs Munder Difflin"
 description: "Perplexity Teammates are hosted agents for ongoing work on Max. Munder Difflin runs a team of agents on your own computer. Compared, checked 7 Nov 2026."
 date: 2026-11-07
 category: comparisons

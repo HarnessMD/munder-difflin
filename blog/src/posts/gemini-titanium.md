@@ -1,6 +1,6 @@
 ---
 title: "Gemini Titanium: Who Gets Access, What It Costs, What It Is Not"
-seoTitle: "Gemini Titanium: Access, Price and Limits (Dec 2026)"
+seoTitle: "Gemini Titanium: Access, Price and Limits"
 description: "Gemini Titanium is Google's cyber defense model for vetted organizations. Who can apply, the $6 and $30 price, Google's claims and the limits, 17 Dec 2026."
 date: 2026-12-17
 updated: 2026-12-24

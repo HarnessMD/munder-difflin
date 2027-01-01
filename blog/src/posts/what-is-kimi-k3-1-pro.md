@@ -1,6 +1,6 @@
 ---
-title: "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding (Dec 2026)"
-seoTitle: "Kimi K3.1 Pro (2026): Price, Weights, Codex and Claude Code"
+title: "What Is Kimi K3.1 Pro? Price, Weights and How to Use It for Coding"
+seoTitle: "Kimi K3.1 Pro: Price, Weights, Codex and Claude Code"
 description: "Kimi K3.1 Pro is Moonshot's 1M context coding model, now with open weights. Price, Terminal-Bench score and setup in Kimi Code, Codex and Claude Code."
 date: 2026-10-29
 updated: 2026-12-25

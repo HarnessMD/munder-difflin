@@ -1,6 +1,6 @@
 ---
-title: "AionUi Alternatives: 5 Apps for Running Teams of AI Agents (Nov 2026)"
-seoTitle: "5 AionUi Alternatives (Nov 2026): Agent Apps Compared"
+title: "AionUi Alternatives: 5 Apps for Running AI Agents"
+seoTitle: "5 AionUi Alternatives: Agent Apps Compared"
 description: "AionUi is a free Apache 2.0 desktop app over Claude Code, Codex and 20+ agent CLIs. Five alternatives, from Orca to Paperclip, checked 9 Nov 2026."
 date: 2026-11-09
 category: comparisons

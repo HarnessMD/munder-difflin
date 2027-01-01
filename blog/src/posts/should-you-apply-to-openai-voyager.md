@@ -1,6 +1,6 @@
 ---
 title: "Should You Apply to OpenAI Voyager? A Quick Gut Check"
-seoTitle: "Should You Apply to OpenAI Voyager? A Gut Check (Dec 2026)"
+seoTitle: "Should You Apply to OpenAI Voyager? A Gut Check"
 description: "Who OpenAI Voyager is for, who should skip it, and what to use today instead. Six checks from OpenAI's own pages, checked 22 Dec 2026."
 date: 2026-12-22
 category: concepts

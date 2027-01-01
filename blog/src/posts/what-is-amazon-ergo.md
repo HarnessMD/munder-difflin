@@ -1,6 +1,6 @@
 ---
 title: "What Is Amazon Ergo? Amazon's Open Weights Coding Model"
-seoTitle: "Amazon Ergo (2026): Benchmarks, Bedrock Price, Licence"
+seoTitle: "Amazon Ergo: Benchmarks, Bedrock Price, Licence"
 description: "Amazon Ergo is Amazon's open weights model for coding and agents, released 1 Dec 2026. Its size, scores, Bedrock price, licence and limits."
 date: 2026-12-02
 category: concepts

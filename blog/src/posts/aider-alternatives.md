@@ -1,5 +1,5 @@
 ---
-title: "Aider Alternatives: 6 Tools Compared (Nov 2026)"
+title: "Aider Alternatives: 6 Tools Compared"
 description: "Aider's repo shows no commits since 22 May 2026. Six alternatives by licence, latest release and model choice, checked 20 Nov 2026."
 date: 2026-11-20
 category: comparisons

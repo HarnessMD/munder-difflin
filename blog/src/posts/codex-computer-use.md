@@ -1,6 +1,6 @@
 ---
-title: "Codex Computer Use: How to Turn It On, Plans and Limits (Dec 2026)"
-seoTitle: "Codex Computer Use (Dec 2026): Setup, Plans, Safety, vs Claude"
+title: "Codex Computer Use: How to Turn It On, Plans and Limits"
+seoTitle: "Codex Computer Use: Setup, Plans, Safety, vs Claude"
 description: "Codex computer use lets the ChatGPT desktop app see and click apps on macOS and Windows. Setup, which plans get it, locked use and how Claude's compares."
 date: 2026-10-26
 updated: 2026-12-25

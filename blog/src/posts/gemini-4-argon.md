@@ -1,6 +1,6 @@
 ---
 title: "Gemini 4 Argon Left the Gemini API: What to Use Instead"
-seoTitle: "Gemini 4 Argon (Dec 2026): Off the Gemini API, Price, Scores"
+seoTitle: "Gemini 4 Argon: Off the Gemini API, Price, Scores"
 description: "Gemini 4 Argon left the Gemini API on 15 Dec 2026. Calls to it go to Gemini 4 Carbon at $4 and $20 per 1M tokens. Where Argon still runs, and what to use now."
 date: 2026-10-13
 updated: 2026-12-24

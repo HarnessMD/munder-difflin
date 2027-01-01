@@ -1,6 +1,6 @@
 ---
-title: "CLAUDE.md Best Practices: What to Write, Where It Lives, How Long (Oct 2026)"
-seoTitle: "CLAUDE.md Best Practices (Oct 2026): 8 Rules From Anthropic's Docs"
+title: "CLAUDE.md Best Practices: What to Write, Where It Lives, How Long"
+seoTitle: "CLAUDE.md Best Practices: 8 Rules From Anthropic's Docs"
 description: "CLAUDE.md best practices from Anthropic's docs, checked 26 Oct 2026: what to put in it, where each file lives, the 200 line target and how AGENTS.md loads."
 date: 2026-10-26
 category: guides
