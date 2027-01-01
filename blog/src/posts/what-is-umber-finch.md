@@ -3,7 +3,7 @@ title: "What Is Umber Finch? The Claude Desktop File, Explained"
 seoTitle: "What Is Umber Finch? The Claude Desktop File, Explained"
 description: "Umber Finch was a hidden fraud check in Claude Desktop, tested December 15 to 27, 2026. What it collected, how to remove it, and which check stays in the app."
 date: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 category: guides
 categoryLabel: Guides
 type: Non-technical
@@ -54,7 +54,7 @@ sudo apt update && sudo apt upgrade
 
 No. It removes Umber Finch. [Sulat](https://news.sulat.com/2026/12/30/claude-desktop-sift/), a tech news site, found two other fraud checks in version 20.3155.2, and no evidence that either is malware:
 
-* **Sift stays.** Anthropic [lists Sift for fraud detection](https://trust.anthropic.com/subprocessors). Without signing in, Sulat blocked a test browser's request containing 77 browser and device fields. Sulat found [a chat title](https://news.sulat.com/2026/12/31/claude-chat-titles-sift/) and account ID but no messages in one Mac user's request to Sift. Sulat says the script also runs on claude.ai.
+* **Sift stays.** Anthropic [lists Sift for fraud detection](https://trust.anthropic.com/subprocessors). Without signing in, Sulat blocked a test browser's request containing 77 browser and device fields. Anthropic's [notice](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider), read 1 Jan 2027, says it "unintentionally sent chat, project, and artifact titles to Sift" and sometimes mobile location, not full conversations. Sulat says the script also runs on claude.ai.
 * **Glistening Summit is gone** from version 20.10192.1 of the app, Sulat says. It was Anthropic's own check, switched off in the copy inside the earlier version.
 
 Anthropic's help page on Umber Finch mentions neither.
