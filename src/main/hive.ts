@@ -65,6 +65,7 @@ import { preferredAgentRole } from '../shared/agentRole';
 import { applyTaskPatches, mergeTaskLedger } from '../shared/taskLedger';
 import { assignTicketKeys, isTicketPrefix, readTicketMeta, resolveTask, type TicketMeta } from '../shared/ticketKeys';
 import { stampTaskTimes } from '../shared/taskTimes';
+import { AskMeToastTracker, type AskMeCardLike } from '../shared/askMeNotify';
 import { expandTilde } from './fs';
 import { DamagedFiles, fileIdentity, type DamagedFile } from './damagedFile';
 import { isDeepStrictEqual } from 'node:util';
@@ -623,8 +624,12 @@ export class HiveManager {
    *  window's `webContents.send` in the app). Used to animate routed messages
    *  on the office floor; a no-op in tests/headless. */
   private emit?: (channel: string, payload: unknown) => boolean | void;
+  private notify?: (title: string, body: string) => void;
   /** Needs a fix notices no floor has shown yet (0.5.8, degradedPending.ts). */
   private readonly pendingDegraded = new PendingNotices();
+  /** One-shot native toast tracker for newly opened Ask Me questions (#264). */
+  private readonly askMeToasts = new AskMeToastTracker();
+  private askMeToastsRoot: string | null = null;
 
   /**
    * @param host  The office host (src/core/host.ts): the app passes its
@@ -642,6 +647,7 @@ export class HiveManager {
     } else {
       this.getHome = () => host.harnessHome();
       this.emit = (channel, payload) => host.emit(channel, payload);
+      this.notify = (title, body) => host.notify(title, body);
     }
   }
 
@@ -803,12 +809,31 @@ export class HiveManager {
     const prev = Array.isArray(base.tasks) ? base.tasks as unknown[] : [];
     const { tasks } = stampTaskTimes(prev, keyed.tasks, new Date().toISOString());
     this.writeJson(path, { ...base, tasks, ticket: keyed.meta });
-    if (path === this.livePath()) this.tasksSeen = tasks;
+    if (path === this.livePath()) {
+      this.tasksSeen = tasks;
+      const root = this.root();
+      if (root) this.announceNewAsks(root, tasks as readonly AskMeCardLike[]);
+    }
     return tasks;
   }
   private livePath(): string | null {
     const root = this.root();
     return root ? join(root, 'tasks.json') : null;
+  }
+  private syncAskMeRoot(root: string): void {
+    if (this.askMeToastsRoot === null) {
+      this.askMeToastsRoot = root;
+      return;
+    }
+    if (this.askMeToastsRoot === root) return;
+    this.askMeToasts.reset();
+    this.askMeToastsRoot = root;
+  }
+  private announceNewAsks(root: string, cards: readonly AskMeCardLike[]): void {
+    this.syncAskMeRoot(root);
+    for (const toast of this.askMeToasts.observe(cards)) {
+      try { this.notify?.(toast.title, toast.body); } catch { /* best-effort */ }
+    }
   }
 
   /** Agents edit tasks.json by hand. On each router tick, when the file has
@@ -824,7 +849,13 @@ export class HiveManager {
     if (!root) return 0;
     const path = join(root, 'tasks.json');
     let mtime = 0;
-    try { mtime = statSync(path).mtimeMs; } catch { return 0; }
+    try { mtime = statSync(path).mtimeMs; } catch (err) {
+      if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+        this.syncAskMeRoot(root);
+        if (!this.askMeToasts.isPrimed) this.askMeToasts.prime([]);
+      }
+      return 0;
+    }
     if (mtime === this.tasksSeenMtime) return 0;
     let current: unknown;
     try { current = JSON.parse(readFileSync(path, 'utf8')); } catch { return 0; } // mid write or hand broken: next tick
@@ -834,6 +865,7 @@ export class HiveManager {
     const hasMeta = !!(current as { ticket?: unknown }).ticket;
     const stamped = this.tasksSeen ? stampTaskTimes(this.tasksSeen, keyed.tasks, new Date().toISOString()) : { tasks: keyed.tasks, changed: false };
     this.tasksSeen = stamped.tasks;
+    this.announceNewAsks(root, stamped.tasks as readonly AskMeCardLike[]);
     if (!keyed.changed && !stamped.changed && hasMeta) { this.tasksSeenMtime = mtime; return 0; }
     const before = cards.filter((c, i) => c !== keyed.tasks[i]).length;
     this.writeJson(path, { ...(current as Record<string, unknown>), tasks: stamped.tasks, ticket: keyed.meta });
