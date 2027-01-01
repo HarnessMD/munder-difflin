@@ -38,6 +38,7 @@
     ],
     "grok": [
       { "label": "CLI default", "minAppVersion": null, "maxAppVersion": null },
+      { "id": "grok-5-beta", "label": "Grok 5 Beta (Ultra plan or beta access)", "minAppVersion": null, "maxAppVersion": null },
       { "id": "grok-4.7", "label": "Grok 4.7", "minAppVersion": null, "maxAppVersion": null },
       { "id": "grok-4.7-build-fast", "label": "Grok 4.7 Fast", "minAppVersion": null, "maxAppVersion": null },
       { "id": "grok-4.6", "label": "Grok 4.6", "minAppVersion": null, "maxAppVersion": null },
