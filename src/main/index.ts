@@ -808,9 +808,11 @@ const breaker = new CircuitBreaker(() => {
 });
 // 0.5.6: tokens per agent by quarter hour, for the token limits per period
 // (shared/tokenLimits). Fed by the breaker beat below, kept in the hive.
-/** Agents run only while their tokens are counted (0.5.8, liveCount.ts): a Claude agent whose live count never
- *  arrives after its first turn is stopped. */
+/** Agents run only while their tokens are counted (0.5.8, liveCount.ts): a Claude agent given the app's
+ *  telemetry settings, whose live count never arrives after its first turn, is stopped. */
 const liveCount = new LiveCountGuard();
+/** Holds a Claude agent's start until the telemetry collector has tried to start (#932). */
+const collectorGate = new CollectorGate();
 const tokenUsage = new TokenUsage(() => { const root = hive.root(); return root ? join(root, 'token-usage.json') : null; });
 // Always-on beats (decoupled from the optional heartbeat): the live fleet snapshot
 // Michael reads + the breaker beat, so guardrails + monitoring work even when the
@@ -2718,8 +2720,9 @@ function runBreakerBeat(progressWindowMs: number): void {
         live: !!sample?.sessionId,
         turnAt: workerWake.turnHookAt(id)
       });
-      // Only when the app's collector is up: a collector that failed to bind is the app's fault, not the person's.
-      if (v.stop && hive.otelEndpoint()) stopUncounted(id, a.name ?? id);
+      // Never one the app started without its telemetry settings (collector late or not up): that is the app's
+      // fault, not the person's (#932).
+      if (v.stop) stopUncounted(id, a.name ?? id);
     }
     if (id === reg.godId) continue;            // breaker skips god
     // Progress = fresh coordination files OR a recent OTel tool span. The span
@@ -4817,7 +4820,9 @@ function startAgent(opts: AgentSpawnOptions, owner: Electron.WebContents | null)
         }
       }, QUICK_EXIT_MS).unref?.();
     },
-    startedWithSkillsOff: (agentId, folders) => { skillsOffAtLaunch.set(agentId, folders); }
+    startedWithSkillsOff: (agentId, folders) => { skillsOffAtLaunch.set(agentId, folders); },
+    collectorTried: () => collectorGate.ready(),
+    noteTelemetry: (agentId, given) => liveCount.noteStart(agentId, given)
   });
   return boundSpawnAgent(opts, owner);
 }
@@ -6596,6 +6601,7 @@ function sanitizeContextRule(patch: Partial<ContextRule> | undefined, current: C
 }
 import { TokenUsage } from './tokenUsage';
 import { LiveCountGuard } from './liveCount';
+import { CollectorGate } from './collectorGate';
 import { overLimits, periodStart } from '../shared/tokenLimits';
 // 0.5.6: the last minute of token use, which the beat writes at most once a minute.
 app.on('will-quit', () => { try { tokenUsage.flush(Date.now(), true); } catch { /* noop */ } });
@@ -8080,14 +8086,15 @@ function bootstrapHiveServices(): void {
   void hookServer.startHttp().then((ep) => {
     if (!ep) console.error('[hive] hook http listener did not bind; Claude agents keep command hooks');
   });
-  // Bind the telemetry collector BEFORE the renderer spawns any agent, then point
-  // the hive at it so every subsequent spawn is instrumented. Best-effort — a bind
-  // failure just leaves telemetry off (transcript reconciler stays). No breaker.start():
+  // Bind the telemetry collector, then point the hive at it so every subsequent
+  // spawn is instrumented. An agent woken before it is up waits for it
+  // (collectorGate, #932). Best-effort — a bind failure just leaves telemetry off
+  // (transcript reconciler stays). No breaker.start():
   // the breaker is POLICY-only, ticked by the heartbeat beat (#1, ships disabled).
   void telemetry.start().then((r) => {
     if (r.ok && r.endpoint) { hive.setOtelEndpoint(r.endpoint); console.log('[telemetry] collector listening', r.endpoint); }
     else console.error('[telemetry] collector failed to start:', r.error);
-  });
+  }).finally(() => collectorGate.settled());
   // After the login shell's PATH has landed: mempalace is looked for on it.
   void launchEnvReady().then(() => memory.refresh()); // init shared palace + mine loop (no-op without mempalace)
   // A laptop that has synced names its archives -laptop from the first condense (PR 20b).

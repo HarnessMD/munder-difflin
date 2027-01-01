@@ -25,6 +25,15 @@ interface AgentState {
 
 export class LiveCountGuard {
   private readonly agents = new Map<string, AgentState>();
+  /** Agents whose latest start was given the app's telemetry settings. Every start sets it again. */
+  private readonly given = new Set<string>();
+
+  /** An agent starts. One the app starts without its telemetry settings can never report, so it is never stopped
+   *  for not reporting (#932). */
+  noteStart(agentId: string, telemetryGiven: boolean): void {
+    if (telemetryGiven) this.given.add(agentId);
+    else this.given.delete(agentId);
+  }
 
   observe(agentId: string, o: LiveObservation): LiveVerdict {
     let s = this.agents.get(agentId);
@@ -32,7 +41,7 @@ export class LiveCountGuard {
     if (o.live) s.liveSeen = true;
     // The clock runs from the FIRST turn of this run: an agent that keeps working never resets it.
     if (s.firstTurn === null && o.turnAt > s.firstSeen) s.firstTurn = o.turnAt;
-    const stop = !s.liveSeen && !s.stopped && s.firstTurn !== null && o.now - s.firstTurn >= LIVE_WAIT_MS;
+    const stop = this.given.has(agentId) && !s.liveSeen && !s.stopped && s.firstTurn !== null && o.now - s.firstTurn >= LIVE_WAIT_MS;
     if (stop) s.stopped = true;
     return { stop };
   }
