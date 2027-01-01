@@ -3,6 +3,7 @@ title: "Gemini Helium: price, what it is for, and when to use it as a subagent"
 seoTitle: "Gemini Helium: Price and When to Use It as a Subagent"
 description: "Gemini Helium costs $1.50 in and $7.50 out per 1M tokens. A routing table for agents: which jobs go to Helium, and which need a bigger model."
 date: 2026-12-26
+updated: 2027-01-01
 category: guides
 categoryLabel: Guides
 type: Technical
@@ -15,7 +16,7 @@ faq:
   - q: "How much does Gemini Helium cost?"
     a: "Google's Gemini API pricing page, read 26 Dec 2026, lists $1.50 per million input tokens and $7.50 per million output tokens on the Standard paid tier, thinking tokens included. Batch and Flex are $0.75 and $3.75. From 12 January 2027, cache writes cost 1.25 times the input rate, except in Batch jobs."
   - q: "Is Gemini Helium free?"
-    a: "It has a free tier in the Gemini API. The pricing page, read 26 Dec 2026, lists Standard input and output there as free of charge, and marks free tier content as used to improve Google's products."
+    a: "It has a free tier in the Gemini API. The pricing page, read 26 Dec 2026, lists Standard input and output there as free of charge, and marks free tier content as used to improve Google's products. Google's terms exempt you if you're in the European Economic Area, Switzerland or the UK."
   - q: "How big is Gemini Helium's context window?"
     a: "1,048,576 tokens, shared by input and output, per Google's model page read 26 Dec 2026. Output is 65,536 tokens per request by default, or up to 1,048,576. In Google Antigravity, the models page gives up to 512K tokens."
   - q: "Can I use Gemini Helium in Google Antigravity?"

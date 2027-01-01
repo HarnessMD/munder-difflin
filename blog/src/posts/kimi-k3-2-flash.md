@@ -3,7 +3,7 @@ title: "Kimi K3.2 Flash: price, what it costs a month, and how to get it"
 seoTitle: "Kimi K3.2 Flash: Price, Monthly Cost and How to Get It"
 description: "Kimi K3.2 Flash costs $0.30 in and $1.20 out per 1M tokens. Kimi's own API is open now, and OpenRouter lists it too. A sample month beside its rivals."
 date: 2026-12-25
-updated: 2026-12-29
+updated: 2027-01-01
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -53,8 +53,7 @@ About $54 for a made up support tool, at standard list prices read 25 Dec 2026, 
 | DeepSeek V4.1 Flash, peak | $0.30 / $1.20 | $54 |
 | **Kimi K3.2 Flash** | **$0.30 / $1.20** | **$54** |
 | Claude Haiku 5.5, prompts over 100,000 tokens | $0.50 / $2.50 | $100 |
-| Gemini 3.8 Flash, to 31 Dec 2026 | $0.75 / $3.75 | $150 |
-| Gemini 3.8 Flash, from 1 Jan 2027 | $1.50 / $7.50 | $300 |
+| Gemini 3.8 Flash, since 1 Jan 2027 | $1.50 / $7.50 | $300 |
 | Kimi K3.1 Pro | $2 / $10 | $400 |
 
 <figure class="mg" data-scene="bill"><img src="/blog/assets/media/kimi-k3-2-flash/bill.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Five coin stacks rise on an office counter: Claude Haiku 5.5 $20, DeepSeek V4.1 Flash off peak $27, Kimi K3.2 Flash $54, Gemini 3.8 Flash in January $300 and Kimi K3.1 Pro $400. A roll of paper labelled prompts over 100,000 tokens drops down, and the Haiku stack grows to $100, past the Kimi K3.2 Flash stack. Tapping the scene plays it again."><figcaption>A made up month: 100M tokens in, 20M out. List prices from each maker's page, read 25 Dec 2026.</figcaption></figure>
@@ -66,7 +65,7 @@ So it isn't the cheapest on this list. On these prices:
 * **Short prompts:** Haiku 5.5 costs less.
 * **Prompts over 100,000 tokens:** Kimi costs less than Haiku, because its price stays flat across the 1M token window.
 * **Against DeepSeek:** the same at peak, double off peak. DeepSeek's peak is 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays, except Chinese public holidays.
-* **On Gemini 3.8 Flash:** the gap widens on 1 January. Our [Gemini API pricing page](/blog/gemini-api-pricing-2027/) covers that change.
+* **On Gemini 3.8 Flash:** the same month cost $150 at December 2026 rates. Our [Gemini API pricing page](/blog/gemini-api-pricing-2027/) covers that change.
 
 Per million tokens, cached input costs $0.006 for Kimi, $0.01 for Haiku 5.5 on short prompts and $0.003 for DeepSeek off peak. Kimi [bills cache writes](https://platform.kimi.ai/docs/pricing/chat) at $0.30 per million tokens for five minutes by default or $0.60 for an hour (29 Dec 2026).
 

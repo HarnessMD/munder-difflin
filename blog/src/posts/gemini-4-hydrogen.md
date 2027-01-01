@@ -3,7 +3,7 @@ title: "Gemini 4 Hydrogen: Price, Where to Use It and When to Pick It (Dec 2026)
 seoTitle: "Gemini 4 Hydrogen (Dec 2026): Price, Access, Pick Rules"
 description: "Gemini 4 Hydrogen costs $1.50 in and $7.50 out per 1M tokens (24 Dec 2026). Where you can use it, what Orchestrator does, and Hydrogen, Helium or Carbon."
 date: 2026-11-13
-updated: 2026-12-24
+updated: 2027-01-01
 category: concepts
 categoryLabel: Concepts
 type: Non-technical
@@ -52,7 +52,7 @@ Gemini 4 Hydrogen costs $1.50 per 1M input tokens and $7.50 per 1M output tokens
 | Gemini API free tier | Free of charge | Free of charge | Not available |
 | Antigravity plans (models page) | All plans | All plans | Paid Pro, Ultra, Enterprise |
 
-Hydrogen's price stayed put on 1 Dec 2026, when Carbon and Argon doubled from $2.00 and $10.00. Batch halves Hydrogen to $0.75 and $3.75 (24 Dec 2026). One catch on the free tier: the same table marks free tier content as used to improve Google's products, and paid tier content as not.
+Hydrogen's price stayed put on 1 Dec 2026, when Carbon and Argon doubled from $2.00 and $10.00. Batch halves Hydrogen to $0.75 and $3.75 (24 Dec 2026). Google uses free tier content to improve products unless you're in the European Economic Area, Switzerland or the UK ([terms](https://aistudio.google.com/docs/terms), 1 Jan 2027).
 
 <figure class="mg" data-scene="vendingmachine"><img src="/blog/assets/media/gemini-4-hydrogen/vendingmachine.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a lilac vending machine shows three price buttons that light up: Hydrogen $1.50 in $7.50 out, Helium $1.50 in $7.50 out, and Carbon $4.00 in $20.00 out. A sky blue can drops from the Hydrogen shelf into the tray. A yellow card then slides in, joined by dotted lines to Hydrogen and Helium, reading Also on the Gemini API free tier. Tap a button to drop a can."><figcaption>Paid tier prices per 1M tokens on Google's pricing page, read 24 Dec 2026.</figcaption></figure>
 
