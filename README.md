@@ -116,6 +116,8 @@ You need:
 - **Node 22** (Node 20 works too; Node 26 cannot run the native rebuild). `nvm use` reads `.nvmrc`.
 - A C/C++ toolchain for `node-pty`: `xcode-select --install` on macOS, Build Tools on Windows
 - At least one engine CLI from the list above, signed in
+- *Optional (Windows):* if your engine CLIs live inside **WSL2**, set the distro in **Settings → General → Run agents inside WSL2**. Every agent then runs through `wsl.exe -d <distro>` in the same project folder, mounted under `/mnt/<drive>/`.
+- *Optional (Windows):* a project that lives **inside** a WSL2 distro needs no setting. Use the **WSL** button next to **pick** in Add agent, or paste a `\\wsl.localhost\<distro>\home\…` path, and its agent runs in that distro at the real Linux path. Host-side git views can't read such repos until you run `git config --global --add safe.directory '%(prefix)///wsl.localhost/<distro>/*'`.
 
 ```bash
 git clone https://github.com/HarnessMD/munder-difflin.git

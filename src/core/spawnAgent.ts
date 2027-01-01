@@ -33,7 +33,7 @@ import { isPrintModeRun, type CliSetupState } from '../shared/cliSetup';
 import { checkSignedIn, hasSignInCheck } from '../main/cliReadiness';
 import { detectNodeVersion, nodeIsUsable, resolveNodeInstaller } from '../main/nodeInstall';
 import type { PtyOwner } from './host';
-import type { PtyManager, SpawnOptions } from '../main/pty';
+import { wslDistroFor, type PtyManager, type SpawnOptions } from '../main/pty';
 import type { HiveManager, AgentMeta } from '../main/hive';
 import type { HookTransport } from '../main/hookTransport';
 import type { MemoryManager } from '../main/memory';
@@ -233,12 +233,18 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         const ended = endCliSetup(opts.id);
         sendCliSetup(opts.id, ended?.owner ?? owner, null);
       }
+      // WSL2 routing (Windows only): the CLI lives inside the distro, so a host-side
+      // `where` probe would always say "missing" and fire the installer. Skip it.
+      // A project that lives inside a distro (\\wsl.localhost\…) routes even when no
+      // distro is configured.
+      opts.wslDistro = wslDistroFor(opts.cwd, readConfig().wslDistro);
+      const cliHere = !!opts.wslDistro || (!!bin && ptyManager.isCommandAvailable(bin));
       // A spawn of this id whose CLI IS here replaces the card an earlier line
       // left (founder, 24 Sep: a restart on a mistyped line, then on a good one).
       // Without this, pty:cliMissingState kept answering with the old card and a
       // reopened screen drew it over a running agent.
-      if (!bin || opts.noAutoInstall || ptyManager.isCommandAvailable(bin)) pendingCliMissing.delete(opts.id);
-      if (bin && !opts.noAutoInstall && !ptyManager.isCommandAvailable(bin)) {
+      if (!bin || opts.noAutoInstall || cliHere) pendingCliMissing.delete(opts.id);
+      if (bin && !opts.noAutoInstall && !cliHere) {
         // The installer commands are `npm install -g …`. Probe for npm the same way
         // we probe for the engine CLI, so a no-Node machine gets the node-free rung
         // (or an honest manual hint) instead of watching `npm: not found` scroll by.
@@ -458,7 +464,11 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             // The shared palace is mutated by the agent's own `mempalace` calls, so
             // the OS sandbox must let it through (empty when memory is off).
             extraWritableDirs: [memory.env().MEMPALACE_PALACE_PATH].filter((p): p is string => !!p),
-            hookTransport
+            hookTransport,
+            // Windows → WSL2 spawn: HIVE_SOCK is a host named pipe the distro can't
+            // reach, so a --settings whose hooks fail on every tool call would only
+            // add noise. The renderer's idle inbox-wake nudge keeps the inbox draining.
+            noHooks: !!opts.wslDistro
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];

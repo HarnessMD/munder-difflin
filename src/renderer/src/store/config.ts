@@ -108,6 +108,8 @@ export interface HarnessConfig {
    *  resume. Mirrors the main-process field (src/main/config.ts). */
   agentIdleMinutes?: number;
   strongKeepalive?: boolean;
+  /** Windows only: WSL2 distro to run agent CLIs inside. Mirrors src/main/config.ts. */
+  wslDistro?: string;
   /** Update notice from GitHub releases (default ON; Settings → General). */
   autoUpdate?: boolean;
   /** Anonymous product analytics (default ON, opt-out; see TELEMETRY.md).
