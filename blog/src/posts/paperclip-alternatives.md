@@ -1,6 +1,6 @@
 ---
-title: "Paperclip Alternatives: 6 Tools for Running a Team of AI Agents (Nov 2026)"
-seoTitle: "6 Paperclip Alternatives (Nov 2026): AI Agent Teams Compared"
+title: "Paperclip Alternatives: 6 Tools for Running a Team of AI Agents"
+seoTitle: "6 Paperclip Alternatives: AI Agent Teams Compared"
 description: "Paperclip is an MIT licensed server and web UI that runs AI agents as a company. Six alternatives, from AionUi to Herdr, checked 9 Nov 2026."
 date: 2026-11-09
 category: comparisons

@@ -1,6 +1,6 @@
 ---
 title: "Claude Duet Waitlist Is Over: How to Get Claude Duet Now"
-seoTitle: "Claude Duet Waitlist Ended (Dec 2026): How to Get It Now"
+seoTitle: "Claude Duet Waitlist Ended: How to Get It Now"
 description: "The Claude Duet waitlist ended on 10 Dec 2026. Get the app now on Pro, Max, Ultra or Team in 150+ countries; not yet in the UK, EEA or Switzerland."
 date: 2026-10-22
 updated: 2026-12-14

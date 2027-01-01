@@ -1,6 +1,6 @@
 ---
-title: "Rowboat Alternatives: 5 Tools Like Rowboat for an AI Coworker (Nov 2026)"
-seoTitle: "5 Rowboat Alternatives (Nov 2026): AI Coworkers Compared"
+title: "Rowboat Alternatives: 5 Tools Like Rowboat for an AI Coworker"
+seoTitle: "5 Rowboat Alternatives: AI Coworkers Compared"
 description: "Rowboat is a free, open source AI coworker with a local knowledge graph and Spaces for agent teams. Five alternatives, checked 13 Nov 2026."
 date: 2026-11-13
 category: comparisons

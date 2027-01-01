@@ -1,5 +1,5 @@
 ---
-title: "Codex Max Plan? What ChatGPT Pro Gives You in Codex (Dec 2026)"
+title: "Codex Max Plan? What ChatGPT Pro Gives You in Codex"
 description: "There is no Codex Max plan. ChatGPT Pro costs $100, $200 or $500 a month (Dec 2026) with no five hour limit: how the weekly limit works and how to stretch it."
 date: 2026-09-14
 updated: 2026-12-29

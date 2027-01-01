@@ -1,6 +1,6 @@
 ---
 title: "How to Get GPT-Ada Access: Voyager Form, Foundry and Price"
-seoTitle: "How to Get GPT-Ada Access (Dec 2026): Form, Foundry, Price"
+seoTitle: "How to Get GPT-Ada Access: Form, Foundry, Price"
 description: "GPT-Ada is invite only and not in ChatGPT. How the Voyager form and the Microsoft Foundry preview work, and what to use today. Checked 21 Dec 2026."
 date: 2026-12-21
 category: concepts

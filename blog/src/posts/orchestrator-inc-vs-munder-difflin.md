@@ -1,6 +1,6 @@
 ---
-title: "Orchestrator.inc vs Munder Difflin: An Honest Comparison (Nov 2026)"
-seoTitle: "Orchestrator.inc vs Munder Difflin (Nov 2026)"
+title: "Orchestrator.inc vs Munder Difflin: An Honest Comparison"
+seoTitle: "Orchestrator.inc vs Munder Difflin"
 description: "Orchestrator.inc takes coding agents from task to merged PR. Munder Difflin runs a team of agents for all knowledge work. Compared, checked 6 Nov 2026."
 date: 2026-11-06
 category: comparisons

@@ -1,6 +1,6 @@
 ---
-title: "Emdash Alternatives: 6 Tools for Parallel Coding Agents (Nov 2026)"
-seoTitle: "6 Emdash Alternatives (Nov 2026): Agents in Worktrees"
+title: "Emdash Alternatives: 6 Tools for Parallel Coding Agents"
+seoTitle: "6 Emdash Alternatives: Agents in Worktrees"
 description: "Emdash's desktop app is now Emdash Classic, and new development moved to Emdash 2.0. Six alternatives for parallel agents in worktrees, checked 24 Nov 2026."
 date: 2026-11-06
 updated: 2026-12-30

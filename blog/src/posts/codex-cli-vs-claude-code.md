@@ -1,5 +1,5 @@
 ---
-title: "Codex vs Claude Code: Plans, Limits and Computer Use (Dec 2026)"
+title: "Codex vs Claude Code: Plans, Limits and Computer Use"
 description: "Codex vs Claude Code, checked 27 Dec 2026: $20 a month plans (billed monthly) or an API key, usage limits, computer use and AGENTS.md compared."
 date: 2026-09-10
 updated: 2026-12-27

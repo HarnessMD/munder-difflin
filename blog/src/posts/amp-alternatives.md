@@ -1,6 +1,6 @@
 ---
-title: "Amp Alternatives: 5 Picks for the Coding Agent (Nov 2026)"
-seoTitle: "5 Amp Alternatives (Nov 2026): Claude Code, Codex, OpenCode"
+title: "Amp Alternatives: 5 Picks for the Coding Agent"
+seoTitle: "5 Amp Alternatives: Claude Code, Codex, OpenCode"
 description: "Amp swapped its Dial for a model selector on 12 Nov 2026. Five Amp alternatives by fit, price and release, checked 19 Nov 2026."
 date: 2026-11-19
 category: comparisons

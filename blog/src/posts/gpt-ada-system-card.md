@@ -1,5 +1,5 @@
 ---
-title: "GPT-Ada System Card, Explained in Plain Words (Dec 2026)"
+title: "GPT-Ada System Card, Explained in Plain Words"
 seoTitle: "GPT-Ada System Card Explained: Critical, High, Invite Only"
 description: "OpenAI's GPT-Ada system card rates it Critical for cybersecurity and High for bio, chem and AI self improvement. What that means, checked 22 Dec 2026."
 date: 2026-12-22

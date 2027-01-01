@@ -1,5 +1,5 @@
 ---
-title: "Best AI Coding Agents (Sep 2026): 10 Coding Agents Compared"
+title: "Best AI Coding Agents: 10 Coding Agents Compared"
 description: "The best AI coding agents on 29 Sep 2026: Claude Code, Codex, Cursor, Copilot, OpenCode, Cline and more, compared by licence, price and where they run."
 date: 2026-06-05
 updated: 2026-12-29

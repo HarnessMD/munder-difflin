@@ -1,6 +1,6 @@
 ---
 title: "Kilo Code vs Cline: Two Open Source Coding Agents Compared"
-seoTitle: "Kilo Code vs Cline (Oct 2026): Pricing, Models, Where Each Runs"
+seoTitle: "Kilo Code vs Cline: Pricing, Models, Where Each Runs"
 description: "Kilo Code vs Cline, checked 19 Oct 2026: licences, where each runs, how you pay for models, team prices and which one to pick."
 date: 2026-10-19
 updated: 2026-12-29

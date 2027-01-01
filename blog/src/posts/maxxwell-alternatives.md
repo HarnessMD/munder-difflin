@@ -1,6 +1,6 @@
 ---
-title: "Maxxwell Alternatives: 5 Tools for Running Many Coding Agents at Once (Nov 2026)"
-seoTitle: "5 Maxxwell Alternatives (Nov 2026): Many Agents in One Window"
+title: "Maxxwell Alternatives: 5 Tools for Running Many Coding Agents at Once"
+seoTitle: "5 Maxxwell Alternatives: Many Agents in One Window"
 description: "Maxxwell, from YC startup Rindler, runs coding agents in one window under an orchestrator. Five alternatives, from Orca to Agent Deck, checked 11 Nov 2026."
 date: 2026-11-11
 updated: 2026-12-30

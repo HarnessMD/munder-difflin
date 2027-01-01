@@ -1,5 +1,5 @@
 ---
-title: "Devin Alternatives: 6 Picks for Autonomous Coding (Dec 2026)"
+title: "Devin Alternatives: 6 Picks for Autonomous Coding"
 description: "Devin costs $0 to $200 a month. Six Devin alternatives by licence, where they run and price, from OpenHands to OpenComputer, with Google Jules off the list."
 date: 2026-11-21
 updated: 2027-01-01

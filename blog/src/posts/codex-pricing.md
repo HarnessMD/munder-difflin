@@ -1,5 +1,5 @@
 ---
-title: "Codex Pricing: Every Plan, Usage Limit and API Rate (Dec 2026)"
+title: "Codex Pricing: Plans, Usage Limits and API Rates"
 description: "Codex pricing, updated 27 Dec 2026: which ChatGPT plans include Codex, US prices from $0 to $500, the allowance it shares with ChatGPT, credits and API rates."
 date: 2026-10-05
 updated: 2027-01-01

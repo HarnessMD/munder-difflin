@@ -1,6 +1,6 @@
 ---
 title: "Codex Usage Limits vs Claude Code: What Each Plan Gives You"
-seoTitle: "Codex Usage Limits vs Claude Code Usage Limits (Dec 2026)"
+seoTitle: "Codex Usage Limits vs Claude Code Usage Limits"
 description: "Codex usage limits vs Claude Code usage limits, checked 25 Dec 2026: the five hour window, weekly limits, credits and how to check usage on each plan."
 date: 2026-10-10
 updated: 2026-12-25

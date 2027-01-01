@@ -1,6 +1,6 @@
 ---
-title: "Qwen4-Max vs Claude Opus 5.5: Price, Limits and Claude Code Setup (Nov 2026)"
-seoTitle: "Qwen4-Max vs Claude Opus 5.5 (2026): Price and Claude Code"
+title: "Qwen4-Max vs Claude Opus 5.5: Price, Limits and Claude Code Setup"
+seoTitle: "Qwen4-Max vs Claude Opus 5.5: Price and Claude Code"
 description: "Qwen4-Max costs $6 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, Claude Code setup and vendor scores, checked 16 Nov 2026."
 date: 2026-11-16
 category: comparisons

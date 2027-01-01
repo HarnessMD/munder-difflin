@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Pricing (Dec 2026): US and India Plans, Is It Free?"
+title: "Claude Code Pricing: US and India Plans, Is It Free?"
 seoTitle: "Claude Subscription Price in India: Pro From ₹2,000 a Month"
 description: "Claude Pro costs ₹2,000 a month billed annually in India and Max ₹11,999, GST included (13 Dec 2026). In the US, Pro is $20. Every plan, plus API rates."
 date: 2026-09-10

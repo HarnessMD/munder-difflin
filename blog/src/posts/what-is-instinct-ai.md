@@ -1,6 +1,6 @@
 ---
-title: "What Is Instinct AI? App, Access, Privacy and 6 Alternatives (Dec 2026)"
-seoTitle: "What Is Instinct AI? App, Access and Alternatives (2026)"
+title: "What Is Instinct AI? App, Access, Privacy and 6 Alternatives"
+seoTitle: "What Is Instinct AI? App, Access and Alternatives"
 description: "Instinct is a personal AI agent you text, call or use in its own app. How to reach it after WhatsApp, what it costs, its privacy policy and six alternatives."
 date: 2026-10-30
 updated: 2026-12-29

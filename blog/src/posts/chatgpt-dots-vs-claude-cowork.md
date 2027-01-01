@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT Dots vs Claude Cowork: Plans, Price and Safety"
-seoTitle: "ChatGPT Dots vs Claude Cowork (2026): Price, Plans, Files"
+seoTitle: "ChatGPT Dots vs Claude Cowork: Price, Plans, Files"
 description: "ChatGPT Dots keeps an ongoing job moving; Claude Cowork hands back finished files. Plans, prices and safety. Plans checked 28 Dec 2026, the rest 28 Oct."
 date: 2026-10-28
 updated: 2026-12-29

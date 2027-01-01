@@ -1,5 +1,5 @@
 ---
-title: "OpenAI's abc Conjecture Paper: What It Claims (Dec 2026)"
+title: "OpenAI's abc Conjecture Paper: What It Claims"
 seoTitle: "OpenAI abc Conjecture Paper: What It Claims"
 description: "On 12 Dec 2026 OpenAI posted an abc conjecture manuscript written by an unnamed internal model. What it claims, what Lean covers and what experts must check."
 date: 2026-12-13

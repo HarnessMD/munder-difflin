@@ -1,6 +1,6 @@
 ---
 title: "What Is Gemini CLI? Google's Open Source Terminal Agent, Explained"
-seoTitle: "What Is Gemini CLI? Access, Quotas and MCP (Nov 2026)"
+seoTitle: "What Is Gemini CLI? Access, Quotas and MCP"
 description: "Gemini CLI is Google's open source AI agent for the terminal, under Apache 2.0. Access now needs a Code Assist licence or a paid key. Checked 30 Nov 2026."
 date: 2026-11-30
 category: concepts

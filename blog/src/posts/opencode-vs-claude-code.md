@@ -1,6 +1,6 @@
 ---
 title: "OpenCode vs Claude Code: Licence, Price and Models Compared"
-seoTitle: "OpenCode vs Claude Code (Oct 2026): Price, Models, Licence"
+seoTitle: "OpenCode vs Claude Code: Price, Models, Licence"
 description: "OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode."
 date: 2026-10-06
 updated: 2026-11-04

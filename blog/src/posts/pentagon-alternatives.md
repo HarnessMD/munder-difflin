@@ -1,6 +1,6 @@
 ---
-title: "Pentagon Alternatives: 5 Tools Like Pentagon for AI Teammates (Nov 2026)"
-seoTitle: "5 Pentagon Alternatives (Nov 2026): AI Teammates Compared"
+title: "Pentagon Alternatives: 5 Tools Like Pentagon for AI Teammates"
+seoTitle: "5 Pentagon Alternatives: AI Teammates Compared"
 description: "Pentagon puts AI agents on a shared canvas as teammates. Five alternatives with how they run, licence and price, checked 13 Nov 2026."
 date: 2026-11-13
 category: comparisons

@@ -1,6 +1,6 @@
 ---
-title: "Codex vs Gemini CLI: Which Terminal Agent Still Fits in Oct 2026?"
-seoTitle: "Codex vs Gemini CLI (Oct 2026): Plans, Limits, Who Can Use Each"
+title: "Codex vs Gemini CLI: Which Terminal Agent Still Fits?"
+seoTitle: "Codex vs Gemini CLI: Plans, Limits, Who Can Use Each"
 description: "Codex vs Gemini CLI, checked 19 Oct 2026: who can still sign in to Gemini CLI after the move to Antigravity CLI, Codex paid plans from $8, and which to pick."
 date: 2026-10-19
 updated: 2026-12-29

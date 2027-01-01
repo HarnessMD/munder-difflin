@@ -1,5 +1,5 @@
 ---
-title: "Cursor Pricing (Dec 2026): Every Plan After the Grok Build Rename"
+title: "Cursor Pricing: Every Plan After the Grok Build Rename"
 description: "Cursor pricing, checked 2 Dec 2026: Cursor is now Grok Build, and grok.com lists Free, Plus $8, Premium $30, Super $100, Ultra $200. Old plans keep working."
 date: 2026-10-26
 updated: 2026-12-03

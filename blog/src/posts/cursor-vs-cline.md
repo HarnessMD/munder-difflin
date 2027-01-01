@@ -1,6 +1,6 @@
 ---
 title: "Cursor vs Cline: A Paid Editor and an Open Source Agent Compared"
-seoTitle: "Cursor vs Cline (Oct 2026): Pricing, Models, Where Each Runs"
+seoTitle: "Cursor vs Cline: Pricing, Models, Where Each Runs"
 description: "Cursor vs Cline, checked 19 Oct 2026: Cursor's new X Subscription plans, Cline's free open source agent, which models each lets you use and which to pick."
 date: 2026-10-21
 updated: 2026-12-29

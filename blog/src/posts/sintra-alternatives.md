@@ -1,6 +1,6 @@
 ---
-title: "Sintra Alternatives: 5 Tools Like Sintra AI for Small Business (Nov 2026)"
-seoTitle: "5 Sintra Alternatives (Nov 2026): AI Helpers Compared"
+title: "Sintra Alternatives: 5 Tools Like Sintra AI"
+seoTitle: "5 Sintra Alternatives: AI Helpers Compared"
 description: "Sintra sells 12 named AI helpers to small businesses. Five alternatives compared by how they run, open source status and price, checked 14 Nov 2026."
 date: 2026-11-14
 category: comparisons

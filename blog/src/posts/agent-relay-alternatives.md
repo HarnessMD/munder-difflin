@@ -1,6 +1,6 @@
 ---
-title: "Agent Relay Alternatives: 5 Tools for Agents That Talk to Each Other (Nov 2026)"
-seoTitle: "5 Agent Relay Alternatives (Nov 2026): Agent Messaging Compared"
+title: "Agent Relay Alternatives: 5 Tools for Agents That Talk to Each Other"
+seoTitle: "5 Agent Relay Alternatives: Agent Messaging Compared"
 description: "Agent Relay lets teammates' coding agents message each other. We compare 5 alternatives by how they run, licence and price, as of 14 Nov 2026."
 date: 2026-11-14
 category: comparisons

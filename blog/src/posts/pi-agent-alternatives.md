@@ -1,6 +1,6 @@
 ---
-title: "Pi Agent Alternatives: 7 Coding Agents to Try (Oct 2026)"
-seoTitle: "Pi Agent Alternatives (Oct 2026): 7 Coding Agents Compared"
+title: "Pi Agent Alternatives: 7 Coding Agents to Try"
+seoTitle: "Pi Agent Alternatives: 7 Coding Agents Compared"
 description: "Seven Pi agent alternatives checked 26 Oct 2026: OpenCode, Munder Difflin, Claude Code, Codex CLI, Hermes Agent, Goose and Crush, with licences and prices."
 date: 2026-10-26
 category: comparisons

@@ -1,6 +1,6 @@
 ---
-title: "Worktrunk Alternatives: 6 Picks for Parallel AI Agents (Nov 2026)"
-seoTitle: "6 Worktrunk Alternatives (Nov 2026): Git Worktrees for Agents"
+title: "Worktrunk Alternatives: 6 Picks for Parallel AI Agents"
+seoTitle: "6 Worktrunk Alternatives: Git Worktrees for Agents"
 description: "Worktrunk alternatives checked 4 Nov 2026: plain git worktree, Munder Difflin, Claude Squad, Orca, Emdash and Conductor, sorted by why you would leave."
 date: 2026-11-04
 updated: 2026-12-30

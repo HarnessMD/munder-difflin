@@ -1,6 +1,6 @@
 ---
-title: "OpenCode Browse vs agent-browser: Your Browser or a CLI (Nov 2026)"
-seoTitle: "OpenCode Browse vs agent-browser (2026): Which to Pick"
+title: "OpenCode Browse vs agent-browser: Your Browser or a CLI"
+seoTitle: "OpenCode Browse vs agent-browser: Which to Pick"
 description: "OpenCode Browse lets agents drive your signed in browser over MCP; agent-browser is a Rust CLI with its own Chrome. Setup, licence and picks, 11 Nov 2026."
 date: 2026-11-11
 category: comparisons

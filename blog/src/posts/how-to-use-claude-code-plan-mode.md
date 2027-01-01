@@ -1,6 +1,6 @@
 ---
-title: "Claude Code Plan Mode: Shortcut, Exit and Sidebar (Dec 2026)"
-seoTitle: "Claude Code Plan Mode: Shift+Tab, Exit and Default Setting (Dec 2026)"
+title: "Claude Code Plan Mode: Shortcut, Exit and Sidebar"
+seoTitle: "Claude Code Plan Mode: Shift+Tab, Exit and Default Setting"
 description: "Press Shift+Tab until the status bar says plan mode on. How to enter, exit and default to Claude Code plan mode, and why /plan can open a sidebar."
 date: 2026-09-11
 updated: 2026-12-30

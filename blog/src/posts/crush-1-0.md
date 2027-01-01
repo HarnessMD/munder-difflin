@@ -1,6 +1,6 @@
 ---
 title: "Crush 1.0: Real Terminals, New Compaction and Upgrade Notes"
-seoTitle: "Crush 1.0 (Dec 2026): What Is New, Install and Upgrade Notes"
+seoTitle: "Crush 1.0: What Is New, Install and Upgrade Notes"
 description: "Crush 1.0 from Charm adds a real terminal the agent and you share, smarter compaction, a mode picker and saved plans. Install and upgrade, checked 12 Dec 2026."
 date: 2026-12-12
 category: concepts

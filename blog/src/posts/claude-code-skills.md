@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Skills: What They Are, Where They Live and How to Write One"
-seoTitle: "Claude Code Skills: Write, Find and Share Skills (Oct 2026)"
+seoTitle: "Claude Code Skills: Write, Find and Share Skills"
 description: "Claude Code skills, checked 14 Oct 2026: what a skill is, where skill folders live, a first skill file, how Claude picks one and how to share them."
 date: 2026-10-14
 category: guides

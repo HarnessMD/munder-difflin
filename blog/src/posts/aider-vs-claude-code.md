@@ -1,5 +1,5 @@
 ---
-title: "Aider vs Claude Code in 2026: Which Should You Use?"
+title: "Aider vs Claude Code: Which Should You Use?"
 description: "Aider vs Claude Code, checked 15 Sep 2026: how each edits code, which models it runs, what it costs, MCP, and Aider's stalled releases."
 date: 2026-09-15
 updated: 2026-12-27

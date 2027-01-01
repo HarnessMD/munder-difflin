@@ -1,5 +1,5 @@
 ---
-title: "Firecrawl Alternatives: 5 Picks for AI Agent Web Data (Nov 2026)"
+title: "Firecrawl Alternatives: 5 Picks for AI Agent Web Data"
 description: "Firecrawl is mainly AGPL 3.0 and paid plans start at $16 a month billed yearly. Five alternatives for AI agent web data, checked 25 Nov 2026."
 date: 2026-11-25
 category: comparisons

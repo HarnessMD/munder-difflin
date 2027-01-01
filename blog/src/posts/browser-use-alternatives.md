@@ -1,6 +1,6 @@
 ---
-title: "Browser Use Alternatives: 5 Picks After the 1.0 Rewrite (Nov 2026)"
-seoTitle: "5 Browser Use Alternatives (Nov 2026): Stagehand, Skyvern, More"
+title: "Browser Use Alternatives: 5 Picks After the 1.0 Rewrite"
+seoTitle: "5 Browser Use Alternatives: Stagehand, Skyvern, More"
 description: "Browser Use 1.0 rewrote the library and 1.0.6 made a pricier model the default. Five alternatives by licence, price and fit, checked 16 Nov 2026."
 date: 2026-11-16
 category: comparisons

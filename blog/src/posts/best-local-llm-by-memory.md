@@ -73,7 +73,7 @@ For coding, Muse Glimmer 1.5. Our picks by job:
 
 * **Coding and agents:** the build of Muse Glimmer 1.5 in your row.
 * **Speed:** [Qwen4-35B-A3B](/blog/qwen4-35b-a3b/). In one task on a 48 GB MacBook Pro, [Epoch AI](https://epoch.ai/data-insights/laptop-open-models-eci-gap) got 157.4 tokens a second from a third party build and 38.3 from Muse Glimmer 1.5, on different engines. [Meta's table](https://research.meta.ai/blog/muse-glimmer-1-5) ticks its 4 bit form for a 32 GB Mac with an M4 or M5, plus memory for context. Unsloth's 4 bit build scores 59.2 on the leaderboard; with its tables on the SSD it needs 31.6 GB at full context, so a 48 GB Mac by the rule above.
-* **Short text jobs on a small computer:** Gemma 4.
+* **Short text jobs on a small computer:** Gemma 4. For [Odysseus AI](/blog/what-is-odysseus-ai/), check the memory needs of its Ajax model separately.
 * **Facts from memory:** none of them. The best small one got 12.9% on the test Epoch used. Give it the document.
 
 ## How far behind the best models are they?

@@ -1,6 +1,6 @@
 ---
-title: "Gemini CLI Alternatives: 6 Picks Now the Free Tier Has Moved (Nov 2026)"
-seoTitle: "6 Gemini CLI Alternatives (Nov 2026): Models and Prices"
+title: "Gemini CLI Alternatives: 6 Picks Now the Free Tier Has Moved"
+seoTitle: "6 Gemini CLI Alternatives: Models and Prices"
 description: "Gemini CLI lost its free tier on 18 Jun 2026. Six alternatives by reason for leaving, with models and prices checked 4 Nov 2026."
 date: 2026-11-04
 updated: 2026-12-24

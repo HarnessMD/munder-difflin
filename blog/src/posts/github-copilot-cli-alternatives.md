@@ -1,5 +1,5 @@
 ---
-title: "GitHub Copilot CLI Alternatives: 5 Picks Compared (Nov 2026)"
+title: "GitHub Copilot CLI Alternatives: 5 Picks Compared"
 description: "Five GitHub Copilot CLI alternatives, from Claude Code to Qwen Code, with licences, plans and newest releases checked 19 Nov 2026."
 date: 2026-11-19
 category: comparisons

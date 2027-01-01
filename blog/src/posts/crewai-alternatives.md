@@ -1,5 +1,5 @@
 ---
-title: "CrewAI Alternatives: 6 Picks for Teams of Agents (Nov 2026)"
+title: "CrewAI Alternatives: 6 Picks for Teams of Agents"
 description: "CrewAI is a free MIT framework with a cloud from Basic to Enterprise. Six CrewAI alternatives by licence, language and release, checked 24 Nov 2026."
 date: 2026-11-24
 category: comparisons

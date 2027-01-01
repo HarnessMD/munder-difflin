@@ -1,6 +1,6 @@
 ---
-title: "LobeHub Alternatives: 5 Chat and Agent Workspaces Compared (Nov 2026)"
-seoTitle: "5 LobeHub Alternatives (Nov 2026): Agent Workspaces Compared"
+title: "LobeHub Alternatives: 5 Chat and Agent Workspaces Compared"
+seoTitle: "5 LobeHub Alternatives: Agent Workspaces Compared"
 description: "LobeHub is an agent workspace for web, desktop and your own server, under its own licence. Five alternatives by licence and setup, checked 16 Nov 2026."
 date: 2026-11-16
 category: comparisons

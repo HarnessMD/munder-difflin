@@ -1,6 +1,6 @@
 ---
-title: "Reason Machines Alternatives: 5 Tools Like Reason for Team Coding Agents (Nov 2026)"
-seoTitle: "5 Reason Machines Alternatives (Nov 2026), Compared"
+title: "Reason Machines Alternatives: 5 Tools Like Reason for Team Coding Agents"
+seoTitle: "5 Reason Machines Alternatives, Compared"
 description: "Reason Machines runs coding agents that work beside Claude Code and Codex. Five alternatives, from Devin to Cursor Cloud Agents, checked 11 Nov 2026."
 date: 2026-11-11
 category: comparisons

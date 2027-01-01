@@ -1,6 +1,6 @@
 ---
 title: "Claude Duet vs Munder Difflin: One Agent in the Cloud or a Team on Your Computer"
-seoTitle: "Claude Duet vs Munder Difflin (Oct 2026): Cloud Agent or Free Agent Team?"
+seoTitle: "Claude Duet vs Munder Difflin: Cloud Agent or Free Agent Team?"
 description: "Claude Duet is one proactive agent in Anthropic's cloud. Munder Difflin gives you a free team of AI agents for all kinds of work. How they differ, side by side."
 date: 2026-10-22
 category: comparisons

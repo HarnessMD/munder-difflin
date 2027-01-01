@@ -1,5 +1,5 @@
 ---
-title: "Gemini 4 Neon vs Claude Opus 5.5: Price and Limits (Nov 2026)"
+title: "Gemini 4 Neon vs Claude Opus 5.5: Price and Limits"
 description: "Gemini 4 Neon costs $18 for 1M input plus 1M output tokens, Claude Opus 5.5 costs $24. Limits, agent tools and vendor scores, checked 19 Nov 2026."
 date: 2026-11-19
 category: comparisons

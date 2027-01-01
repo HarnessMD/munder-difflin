@@ -1,6 +1,6 @@
 ---
 title: "Claude Cowork Alternatives: 6 AI Agents for Office Work, Free Picks Included"
-seoTitle: "6 Claude Cowork Alternatives, Free and Open Source Included (Oct 2026)"
+seoTitle: "6 Claude Cowork Alternatives, Free and Open Source Included"
 description: "Claude Cowork needs a paid plan and runs in Anthropic's cloud. Six alternatives for office work, from free local apps to ChatGPT Work, checked 27 Oct 2026."
 date: 2026-10-27
 updated: 2026-12-27

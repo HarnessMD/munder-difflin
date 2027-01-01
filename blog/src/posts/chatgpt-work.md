@@ -1,5 +1,5 @@
 ---
-title: "ChatGPT Work: What It Does and How Chat and Work Merged (Dec 2026)"
+title: "ChatGPT Work: What It Does and How Chat and Work Merged"
 description: "ChatGPT Work now lives inside regular chats: slides, sites, files and web tasks in one conversation. What changed on 14 Dec 2026, who gets it, how to switch."
 date: 2026-12-16
 updated: 2026-12-29

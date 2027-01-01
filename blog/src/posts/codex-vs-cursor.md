@@ -1,6 +1,6 @@
 ---
-title: "Codex vs Cursor: Which Should You Pick in 2026?"
-seoTitle: "Codex vs Cursor (2026): Price, Models, Licence Compared"
+title: "Codex vs Cursor: Which Should You Pick?"
+seoTitle: "Codex vs Cursor: Price, Models, Licence Compared"
 description: "Codex vs Cursor, checked 7 Oct 2026: what each is, licence, paid plans from $8 a month, models, where each runs, and whether Codex works inside Cursor."
 date: 2026-10-07
 category: comparisons

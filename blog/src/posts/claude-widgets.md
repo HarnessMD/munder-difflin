@@ -1,5 +1,5 @@
 ---
-title: "Claude Widgets: Make Your Own Home Screen Widgets (Beta, Dec 2026)"
+title: "Claude Widgets: Make Your Own Home Screen Widgets (Beta)"
 seoTitle: "Claude Widgets: Home Screen Widgets on iOS and Android"
 description: "Since 14 Dec 2026 you can ask Claude to build a Home Screen widget on iPhone, iPad or Android, in beta on Pro, Max and Ultra. Plans, limits and setup."
 date: 2026-12-16

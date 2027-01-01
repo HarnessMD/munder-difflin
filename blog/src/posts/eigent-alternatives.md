@@ -1,6 +1,6 @@
 ---
-title: "Eigent Alternatives: 5 Tools for Teams of AI Agents (Nov 2026)"
-seoTitle: "5 Eigent Alternatives (Nov 2026): Open Source and Paid Agent Teams"
+title: "Eigent Alternatives: 5 Tools for Teams of AI Agents"
+seoTitle: "5 Eigent Alternatives: Open Source and Paid Agent Teams"
 description: "Eigent runs a workforce of AI agents on your desktop. We compare 5 alternatives by how they run, licence and price, as of 14 Nov 2026."
 date: 2026-11-14
 category: comparisons

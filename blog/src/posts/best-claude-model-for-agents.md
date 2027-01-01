@@ -1,6 +1,6 @@
 ---
 title: "Best Claude model for agents: Opus 5.6, Sonnet 5.6, Fable 5.2 or Haiku 5.5"
-seoTitle: "Best Claude Model for Agents in Dec 2026, by Job"
+seoTitle: "Best Claude Model for Agents, by Job"
 description: "The best Claude model for agents, by job: Opus 5.6, Sonnet 5.6, Fable 5.2 and Haiku 5.5 compared on Anthropic's advice, speed and price. Checked 22 Dec 2026."
 date: 2026-12-22
 category: concepts

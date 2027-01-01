@@ -1,6 +1,6 @@
 ---
-title: "Nimbalyst Alternatives: 5 Tools Like Nimbalyst for Parallel Agents (Nov 2026)"
-seoTitle: "5 Nimbalyst Alternatives (Nov 2026): Agent Workspaces Compared"
+title: "Nimbalyst Alternatives: 5 Tools Like Nimbalyst for Parallel Agents"
+seoTitle: "5 Nimbalyst Alternatives: Agent Workspaces Compared"
 description: "Nimbalyst wraps Claude Code and Codex sessions with editors and a session kanban. Five alternatives with platforms, licence and price, checked 14 Nov 2026."
 date: 2026-11-14
 updated: 2026-12-30

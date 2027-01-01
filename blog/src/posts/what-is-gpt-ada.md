@@ -1,6 +1,6 @@
 ---
-title: "What Is GPT-Ada? OpenAI's Invite Only Model, Explained (Dec 2026)"
-seoTitle: "GPT-Ada (Dec 2026): What It Is, Benchmarks, Release Date, Access"
+title: "What Is GPT-Ada? OpenAI's Invite Only Model, Explained"
+seoTitle: "GPT-Ada: What It Is, Benchmarks, Release Date, Access"
 description: "GPT-Ada is OpenAI's invite only model, announced 21 Dec 2026 for approved Voyager partners. What it can do, who gets it and what is still unknown."
 date: 2026-12-21
 category: concepts

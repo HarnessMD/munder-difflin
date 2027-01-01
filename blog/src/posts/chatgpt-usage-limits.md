@@ -1,5 +1,5 @@
 ---
-title: "ChatGPT Usage Limits: Chat, Work and Codex Now Share One Allowance (Dec 2026)"
+title: "ChatGPT Usage Limits: When Chat, Work and Codex Share One Allowance"
 seoTitle: "ChatGPT Usage Limits: Chat, Work and Codex Now Shared"
 description: "ChatGPT and Codex now share one usage allowance on Pro and Business, and Plus is getting it. What counts, what stays unlimited, what to do at the limit."
 date: 2026-12-16

@@ -1,6 +1,6 @@
 ---
 title: "What Is OpenAI Voyager? Partners, GPT-Ada and Who Gets In"
-seoTitle: "What Is OpenAI Voyager? Partners, GPT-Ada, Access (Dec 2026)"
+seoTitle: "What Is OpenAI Voyager? Partners, GPT-Ada, Access"
 description: "OpenAI Voyager gives selected companies and research groups models the public cannot use, starting with GPT-Ada. Partners and access, checked 21 Dec 2026."
 date: 2026-12-21
 updated: 2026-12-27

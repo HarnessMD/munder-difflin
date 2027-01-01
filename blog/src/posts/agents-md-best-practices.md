@@ -1,5 +1,5 @@
 ---
-title: "AGENTS.md Best Practices: What to Write, Who Reads It (Nov 2026)"
+title: "AGENTS.md Best Practices: What to Write, Who Reads It"
 description: "AGENTS.md best practices from the format's site and vendor docs, checked 24 Nov 2026: what to write, where files go, which tools read it."
 date: 2026-11-24
 category: guides

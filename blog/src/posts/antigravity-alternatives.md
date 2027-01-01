@@ -1,6 +1,6 @@
 ---
-title: "Antigravity Alternatives: 6 Picks by Why You Are Leaving (Nov 2026)"
-seoTitle: "6 Google Antigravity Alternatives (Nov 2026): Models and Prices"
+title: "Antigravity Alternatives: 6 Picks by Why You Are Leaving"
+seoTitle: "6 Google Antigravity Alternatives: Models and Prices"
 description: "Antigravity added Gemini 4 Neon, Hydrogen and Orchestrator, but your own API key works for Gemini models only. Six alternatives by why you are leaving."
 date: 2026-11-04
 updated: 2026-12-29

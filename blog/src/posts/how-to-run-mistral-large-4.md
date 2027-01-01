@@ -1,6 +1,6 @@
 ---
-title: "How to Run Mistral Large 4 Locally: Hardware, GGUF Sizes and vLLM (Oct 2026)"
-seoTitle: "How to Run Mistral Large 4 Locally (2026): Memory, GGUF, vLLM"
+title: "How to Run Mistral Large 4 Locally: Hardware, GGUF Sizes and vLLM"
+seoTitle: "How to Run Mistral Large 4 Locally: Memory, GGUF, vLLM"
 description: "Mistral Large 4 weights are out. Which file fits your memory, the llama.cpp and vLLM commands, the GPUs Mistral validated and the licence, checked 29 Oct 2026."
 date: 2026-10-29
 category: guides

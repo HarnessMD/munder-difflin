@@ -1,6 +1,6 @@
 ---
-title: "Gemini Transcribe 1: Google's New Speech to Text Model (Dec 2026)"
-seoTitle: "Gemini Transcribe 1 (Dec 2026): Limits, API and Where to Use It"
+title: "Gemini Transcribe 1: Google's Speech to Text Model"
+seoTitle: "Gemini Transcribe 1: Limits, API and Where to Use It"
 description: "Gemini Transcribe 1 is Google's new speech to text model: 8 hour audio, 8 speakers, 1,000 custom terms, 93 languages. API names, checked 12 Dec 2026."
 date: 2026-12-12
 category: concepts

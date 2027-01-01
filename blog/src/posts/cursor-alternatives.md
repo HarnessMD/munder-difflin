@@ -1,6 +1,6 @@
 ---
 title: "Cursor Alternatives: 7 AI Coding Tools to Switch To"
-seoTitle: "7 Cursor Alternatives in 2026: Free, Open Source, Cheaper"
+seoTitle: "7 Cursor Alternatives: Free, Open Source, Cheaper"
 description: "Seven Cursor alternatives by licence and price: Claude Code, Codex, Cline, OpenCode, Zed, Devin Desktop and GitHub Copilot. Cursor plans rechecked 26 Oct 2026."
 date: 2026-10-08
 updated: 2026-12-29

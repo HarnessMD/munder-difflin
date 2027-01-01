@@ -1,6 +1,6 @@
 ---
-title: "Grok Bot Pricing in Dec 2026: Included With Premium, Super, Ultra"
-seoTitle: "Grok Bot Pricing (Dec 2026): Which Plans Include It, Is It Free?"
+title: "Grok Bot Pricing: Included With Premium, Super, Ultra"
+seoTitle: "Grok Bot Pricing: Which Plans Include It, Is It Free?"
 description: "Grok Bot comes with Premium ($30 a month), Super ($100) and Ultra ($200), says its maker's pricing page on 26 Dec 2026. Plus and Free don't include it."
 date: 2026-09-26
 updated: 2026-12-28

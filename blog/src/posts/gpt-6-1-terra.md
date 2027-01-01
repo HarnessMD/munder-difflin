@@ -1,6 +1,6 @@
 ---
-title: "GPT-6.1 Terra: Price, Specs and How to Use It in Codex (Oct 2026)"
-seoTitle: "GPT-6.1 Terra (Oct 2026): Price, Context Window, Codex Setup"
+title: "GPT-6.1 Terra: Price, Specs and How to Use It in Codex"
+seoTitle: "GPT-6.1 Terra: Price, Context Window, Codex Setup"
 description: "GPT-6.1 Terra is OpenAI's fast new model for images, computer use and writing: price, specs and how to pick it in Codex, checked 27 Oct 2026."
 date: 2026-10-27
 category: concepts

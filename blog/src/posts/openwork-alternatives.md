@@ -1,6 +1,6 @@
 ---
-title: "OpenWork Alternatives: 5 Desktop AI Agent Apps for Office Work (Nov 2026)"
-seoTitle: "5 OpenWork Alternatives (Nov 2026): Open Source Cowork Apps Compared"
+title: "OpenWork Alternatives: 5 Desktop AI Agent Apps for Office Work"
+seoTitle: "5 OpenWork Alternatives: Cowork Apps Compared"
 description: "OpenWork is a free, open source Claude Cowork alternative built on OpenCode. We compare 5 alternatives by how they run, licence and price, as of 14 Nov 2026."
 date: 2026-11-14
 category: comparisons

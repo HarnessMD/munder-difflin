@@ -1,6 +1,6 @@
 ---
 title: "What Is Claude Duet? Anthropic's Proactive Agent App, Now Out of Preview"
-seoTitle: "Claude Duet: What It Is, Who Can Get It and How It Works (Dec 2026)"
+seoTitle: "Claude Duet: What It Is, Who Can Get It and How It Works"
 description: "Claude Duet is Anthropic's proactive agent app, out of research preview since 10 Dec 2026 on Pro, Max, Ultra and Team: who gets it, how it works, its limits."
 date: 2026-10-22
 updated: 2026-12-27

@@ -1,6 +1,6 @@
 ---
-title: "OpenHands Alternatives: 5 Picks After v1.42.0 (Nov 2026)"
-seoTitle: "5 OpenHands Alternatives (Nov 2026): OpenCode, goose, Cline"
+title: "OpenHands Alternatives: 5 Picks After v1.42.0"
+seoTitle: "5 OpenHands Alternatives: OpenCode, goose, Cline"
 description: "OpenHands ships as Agent Canvas, a control center for coding agents. Five alternatives by licence, release and fit, checked 19 Nov 2026."
 date: 2026-11-19
 updated: 2026-12-29

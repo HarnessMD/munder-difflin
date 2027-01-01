@@ -1,6 +1,6 @@
 ---
-title: "Paradev Alternatives: 6 Tools for Running Coding Agents in Parallel (Nov 2026)"
-seoTitle: "6 Paradev Alternatives (Nov 2026): Parallel Agents in Worktrees"
+title: "Paradev Alternatives: 6 Tools for Running Coding Agents in Parallel"
+seoTitle: "6 Paradev Alternatives: Parallel Agents in Worktrees"
 description: "Paradev, formerly Superset, runs coding agents in parallel Git worktrees. Six alternatives, from Orca to Claude Code's worktree flag, checked 7 Nov 2026."
 date: 2026-11-07
 updated: 2026-12-30

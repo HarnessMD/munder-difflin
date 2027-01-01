@@ -1,5 +1,5 @@
 ---
-title: "Claude Code vs Cursor: Which Is Better in 2026?"
+title: "Claude Code vs Cursor: Which Is Better?"
 description: "Claude Code vs Cursor, checked 29 Sep 2026: a dated table of models, plans, background agents, MCP and licences, then when to pick each or run both."
 date: 2026-09-14
 updated: 2026-12-27

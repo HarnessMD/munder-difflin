@@ -1,6 +1,6 @@
 ---
-title: "Gemini 4 Carbon: Price, Access, Scores vs Argon (Dec 2026)"
-seoTitle: "Gemini 4 Carbon (Dec 2026): Price, Access, Scores vs Argon"
+title: "Gemini 4 Carbon: Price, Access, Scores vs Argon"
+seoTitle: "Gemini 4 Carbon: Price, Access, Scores vs Argon"
 description: "Gemini 4 Carbon costs $4 input and $20 output per 1M tokens and now answers Gemini API calls to Argon. Who can use it, and how the two compared."
 date: 2026-10-29
 updated: 2026-12-24

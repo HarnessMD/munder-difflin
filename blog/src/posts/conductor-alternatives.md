@@ -1,6 +1,6 @@
 ---
-title: "Conductor Alternatives: 6 Picks Now That Conductor Is Joining Meta (Nov 2026)"
-seoTitle: "6 Conductor Alternatives (Nov 2026): Parallel Agents in Worktrees"
+title: "Conductor Alternatives: 6 Picks Now That Conductor Is at Meta"
+seoTitle: "6 Conductor Alternatives: Parallel Agents in Worktrees"
 description: "Conductor is now at Meta. Its site says \"Conductor Cloud runs on isolated microVMs\" (28 Dec 2026). Six picks for parallel coding agents in worktrees."
 date: 2026-11-06
 updated: 2026-12-30
