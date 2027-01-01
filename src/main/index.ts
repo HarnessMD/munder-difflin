@@ -38,6 +38,7 @@ import { codexFolderListing, codexFoldersNeedingOk, codexLayerLoads, codexLayers
 import { HistoryService } from './historyService';
 import { sessionTurnRead } from './sessionTurn';
 import { installSkill, listLocalSkills, loadCatalog, uninstallSkill, type LocalSkill } from './skills';
+import { installedCatalogUrls } from './skillCatalogInstalled';
 import type { CodexHeldState, CodexWaitingFolder } from '../shared/codexFolders';
 import type { GraphicsStatusView } from '../shared/graphicsMode';
 import { createMissionScheduler, mergeSavedMissions, startArmingWatch, type ArmingWatch } from './automationArming';
@@ -5835,6 +5836,11 @@ ipcMain.handle('skills:local', (_evt, cwd: unknown): LocalSkill[] => {
   const cfg = readConfig();
   const cwds = [...(typeof cwd === 'string' && cwd ? [cwd] : []), ...(cfg.registeredRepos ?? [])];
   try { return listLocalSkills({ cwds, bundledDir: skillsResourceDir() }); } catch (e) { console.error('[skills] local scan failed:', e); return []; }
+});
+ipcMain.handle('skills:installedUrls', (_evt, entries: unknown): string[] => {
+  if (!Array.isArray(entries)) return [];
+  return installedCatalogUrls(entries.filter((e): e is { name: string; url: string } =>
+    !!e && typeof e.name === 'string' && typeof e.url === 'string'));
 });
 ipcMain.handle('skills:catalog', (_evt, force: unknown) =>
   loadCatalog(join(app.getPath('userData'), 'skill-catalog.json'), { force: force === true }));
