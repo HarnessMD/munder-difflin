@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: A Free Design Tool, 31 Dec 2026",
+    "title": "Agent Tools Today: Grok 5 Opens Its Beta, 1 Jan 2027",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 31 Dec 2026. A white card lists Bleed, Hardwire and Flywheel beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 1 Jan 2027. A white card lists Grok 5, River-1-Base and Qwen-Image-3.5 beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
@@ -10023,6 +10023,94 @@
     "hero": {
       "file": "assets/media/what-is-ai-distillation/hero.png",
       "alt": "Pixel art. A gray cat sits very upright on a stool and poses. A big blue agent paints it on a canvas almost as tall as the wall. Beside it a tiny green agent stands on three books, tongue out, looks at the big canvas and paints the same picture on a very small one. Title: What is AI distillation?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "higgsfield-mcp": {
+    "title": "Higgsfield MCP: What It Costs, and How to Use It in Claude or ChatGPT",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/higgsfield-mcp/hero.png",
+      "alt": "Pixel art. A small agent at a wide open window points a remote control as big as a surfboard at a film studio across the street, where lamps, a wind machine and a camera crane are running. A person beside the window eyes the big mint coin meter next to the studio and holds a purse shut with both hands. Title: Higgsfield MCP: who pays for the clip?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "how-to-use-claude-projects": {
+    "title": "How to Use Claude Projects: Stop Explaining the Same Job Twice",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/how-to-use-claude-projects/hero.png",
+      "alt": "Pixel art. A pop up book as big as a double bed lies open on the floor of a sunny room. A small paper office has sprung out of it, with a sheet of rules on the wall, shelves of folders and a lit lamp. A small agent sits at the desk with a pencil, and the owner kneels beside the book with one hand on the cover. Title: How to use Claude projects.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-constitution": {
+    "title": "The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/claude-constitution/hero.png",
+      "alt": "Pixel art. Two enormous polished blue shoes and trouser legs fill a bright office, and a huge hand holds out a sheet of paper as big as a sail. In front, a tiny agent at a tiny desk with an open book looks up and politely raises one finger. Title: Claude's constitution, in plain words.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "chatgpt-for-marketing": {
+    "title": "ChatGPT for Marketing: What It Is, Setup and a Brief to Copy",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/chatgpt-for-marketing/hero.png",
+      "alt": "Pixel art. A shop owner balances a tall stack of seven different hats on their head. A small agent on a ladder lifts an eighth, a top hat, off the top. Title: ChatGPT for Marketing.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ideal-customer-profile-with-ai": {
+    "title": "Ideal Customer Profile Template: Let AI Fill It From Your Own Records",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ideal-customer-profile-with-ai/hero.png",
+      "alt": "Pixel art. A wall sized picture of a small building, made of filing cards, has a hole where the door should be. A small agent on a ladder holds a card back from the hole, and the founder below smiles. Title: Ideal customer profile, from your own records.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "best-claude-code-plugins": {
+    "title": "Best Claude Code Plugins by Job, and What Each One Runs by Itself",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/best-claude-code-plugins/hero.png",
+      "alt": "Pixel art. A crooked tower of power strips grows out of one wall socket up to the ceiling and feeds a fan, a toaster, a disco ball, a fish tank and a tiny piano. A small agent on a ladder holds up one more plug. A person sits on the floor with a coffee, and one neat cable runs to a single shining lamp. Title: Best Claude Code plugins, by job.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "hy4-1-flash": {
+    "title": "Hy4.1 Flash: Can You Run It, and May You Use It at Work?",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/hy4-1-flash/hero.png",
+      "alt": "Pixel art. A wooden crate as tall as the room is rolled through an office door on a trolley, with a tag that reads 215.4 GB. At a tiny desk with a small laptop a person holds up a tape measure and looks at the crate. A colleague kneels beside it and reads a long paper scroll with a big magnifying glass. Title: Hy4.1 flash: can you run it?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "is-chatgpt-bad-for-the-environment": {
+    "title": "Is ChatGPT Bad for the Environment? Power and Water, With Sources",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/is-chatgpt-bad-for-the-environment/hero.png",
+      "alt": "A person on a ladder holds a magnifying glass to a round, pale blue electricity meter as tall as a house, with a thin mint disc turning slowly inside. Below, a small agent holds one tiny speech bubble on a string like a balloon and looks up. Title: Is ChatGPT bad for the environment?",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

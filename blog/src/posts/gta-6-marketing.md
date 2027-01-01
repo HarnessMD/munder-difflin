@@ -95,6 +95,8 @@ Five habits that cost nothing but discipline:
 4. **One fact sheet.** Users and investors hear news the same day.
 5. **Creator rules.** What is fine to post, plus free files.
 
+Planning a launch of your own with ChatGPT? The brief in our [ChatGPT for Marketing](/blog/chatgpt-for-marketing/) guide asks for a mark on every claim that needs proof.
+
 ## What can't a small team copy?
 
 The silence. Our view: Rockstar could go 17 months between trailers because millions kept waiting; a startup quiet for 17 months is just quiet. Nor the reach. Copy the discipline, not the scale.

@@ -101,7 +101,7 @@ The greeting, the sign off and the "we'll keep you posted" line went. The second
 
 Three cases, all from how OpenAI's page says the feature works.
 
-* **Rules for one project.** OpenAI's page, read 27 Dec 2026, says changes apply "to new responses in chats that use them, including existing conversations". So a rule like "use our Q1 numbers" leaks into your recipe questions. Put project rules in that project's own instructions or in the first message of the chat.
+* **Rules for one project.** OpenAI's page, read 27 Dec 2026, says changes apply "to new responses in chats that use them, including existing conversations". So a rule like "use our Q1 numbers" leaks into your recipe questions. Put project rules in that project's own instructions or in the first message of the chat. Using Claude? See [how to use Claude projects](/blog/how-to-use-claude-projects/).
 * **Long reference material.** 1,500 characters is a few short paragraphs. A style guide or a product sheet does not fit, and squeezing it in crowds out the habits that matter.
 * **Private details.** OpenAI's page warns that with third party plugins, "the model may provide plug-in developers with relevant information from your instructions." Leave out client names and anything you would not hand a stranger.
 

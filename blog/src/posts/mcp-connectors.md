@@ -53,6 +53,8 @@ These 12 apps include MCP clients. We checked their setup guides on 19 Dec 2026.
 
 With WebMCP, a proposed web standard, a web page can offer tools to an agent in the browser, without a separate MCP server: see [what WebMCP is](/blog/what-is-webmcp/).
 
+For pictures and short clips, see what [Higgsfield MCP](/blog/higgsfield-mcp/) costs per clip and how to connect it.
+
 ## What commands do I copy for Claude Code, Codex or Antigravity?
 
 Pick your app and run just the line you need in your terminal. The first adds Notion. The second adds Playwright and can download code on first use. Check the package before you approve it.

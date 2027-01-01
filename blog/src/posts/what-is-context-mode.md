@@ -41,7 +41,7 @@ This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=
 
 The problem, in the [README's](https://github.com/mksglu/context-mode) words: "A coding agent reads files, runs commands and fetches pages, and every result goes into its context window."
 
-It installs an MCP server, hooks and skills into each agent. The README says the plugin is "free forever". Context Mode Gateway is "a separate hosted service with its own account and subscription"; this page covers the free plugin only.
+It installs an MCP server, hooks and skills into each agent. The README says the plugin is "free forever". Context Mode Gateway is "a separate hosted service with its own account and subscription"; this page covers the free plugin only. For six plugins by job, and what each one runs by itself, see our [Claude Code plugins list](/blog/best-claude-code-plugins/).
 
 <figure class="mg" data-scene="funnel"><img src="/blog/assets/media/what-is-context-mode/funnel.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On white, a tall stack of yellow paper strips labelled tool output pours into a sky funnel. Most strips drop into a blue box beside it, and one small mint card slides out of the funnel spout into a soft white frame labelled context window. Tap the funnel to pour the stack again."><figcaption>Context Mode keeps tool output out of the context window, per its README, read 15 Dec 2026.</figcaption></figure>
 

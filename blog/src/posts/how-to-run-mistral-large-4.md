@@ -43,7 +43,7 @@ Only the active part runs for each token, but all of it has to sit in memory. Th
 | NVFP4 checkpoint | about 610 GB | vLLM recipe |
 | FP8 checkpoint | about 1.06 TB | vLLM recipe |
 
-[Unsloth's guide](https://unsloth.ai/docs/models/mistral-large-4) says the 1 bit file "should fit on 256GB RAM including a Mac Studio or 2x NVIDIA DGX Sparks", and that its 2 bit file keeps 95.6% of top 1 accuracy against the original. Longer contexts need more memory on top of the file.
+[Unsloth's guide](https://unsloth.ai/docs/models/mistral-large-4) says the 1 bit file "should fit on 256GB RAM including a Mac Studio or 2x NVIDIA DGX Sparks", and that its 2 bit file keeps 95.6% of top 1 accuracy against the original. Longer contexts need more memory on top of the file. A smaller model to compare is Tencent's [Hy4.1 flash](/blog/hy4-1-flash/), with files from 126.1 GB.
 
 ## How to run it on one machine with llama.cpp
 

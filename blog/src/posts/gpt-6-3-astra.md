@@ -75,7 +75,7 @@ Artificial Analysis, the independent benchmarker, puts Astra second on its Intel
 
 Persistent mode lets Astra work on one request for hours, in Codex and the Responses API. OpenAI says it "gives Astra more time to work on a single request than it would typically spend, even at max effort", sometimes "for more than a day". OpenAI's own figures: given up to 24 hours per problem, it scored 78.5% on hard open maths problems, up from 67.3% at max effort.
 
-Artificial Analysis reports the mode costs 3x the cost of max, and that it does not help everywhere: on Terminal-Bench-Science it scored 79%, 4 points below max.
+Artificial Analysis reports the mode costs 3x the cost of max, and that it does not help everywhere: on Terminal-Bench-Science it scored 79%, 4 points below max. Long jobs also use more power than short answers: see [is ChatGPT bad for the environment](/blog/is-chatgpt-bad-for-the-environment/).
 
 <figure class="mg" data-scene="hourglass"><img src="/blog/assets/media/gpt-6-3-astra/hourglass.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. On a white background, a tall lilac hourglass with yellow sand turns over, and a mint progress bar beside it fills from Max effort 67.3% to Persistent 78.5%. A blue tag above reads Up to 24 hours. Tapping the hourglass flips it and the bar fills again."><figcaption>Persistent mode on hard maths problems, in OpenAI's own figures, read 12 Dec 2026.</figcaption></figure>
 
