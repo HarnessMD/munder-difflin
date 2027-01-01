@@ -85,7 +85,7 @@ This is an instruction, not a lock: Higgsfield says agents have no built in cred
 In Claude it's a custom connector, in ChatGPT a plugin, says Higgsfield's [setup page](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent), updated 26 Dec 2026. For Claude:
 
 1. **Check your plan.** [Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) lists custom connectors for Free (one only), Pro, Max, Ultra, Team and Enterprise. For business use in the [European Economic Area or Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf) or the [UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf), use Claude Team or Enterprise. An owner adds the connector first on either plan. On Enterprise, someone with the right custom role can too. If Higgsfield is listed, skip to step 4.
-2. Open [your connectors](https://claude.ai/customize/connectors) and choose Add custom connector.
+2. On a personal plan, open [your connectors](https://claude.ai/customize/connectors) and choose Add custom connector. To add it for Team or Enterprise, open Organization settings and choose Connectors, Add, Custom, then Web.
 3. Name it Higgsfield, paste `https://mcp.higgsfield.ai/mcp` and add it.
 4. Click Connect and sign in to Higgsfield.
 5. In a new chat, ask for your Higgsfield credit balance. If the connection fails, update Claude and sign in to Higgsfield again.
