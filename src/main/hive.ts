@@ -18,6 +18,7 @@
  *
  * Everything here runs in the Electron main process.
  */
+import type { DemandBlock } from '../shared/localDemand';
 import { officePaths } from '../core/paths';
 import { agentIdentity, HIVE_IDENTITY_FILE, writeCursorIdentity } from '../core/agentIdentity';
 import { hookSockTooLong, shortHookSockPath } from '../core/hookSockPlace';
@@ -308,6 +309,39 @@ export interface SpawnInjection {
 const HOP_CAP = 12;
 /** F27. A row this fresh is a start under way, not an agent with no session. */
 const NO_SESSION_GRACE_MS = 60_000;
+
+/** How long mail waits for an agent that is restarting. Agents revived together
+ *  after a sleep start one by one, so this allows for a full floor. */
+const EXPECT_BACK_MS = 15_000;
+
+/** Why nobody reads mail to an agent. */
+type UnreadReason = DemandBlock | 'no-session';
+
+const UNREAD_STATES: Record<Exclude<UnreadReason, 'archived' | 'stopped'>, { state: string; until: string }> = {
+  'unknown': { state: 'is not registered', until: 'an agent is hired under that id' },
+  'temp': { state: 'has no session', until: 'that agent is started' },
+  'no-session': { state: 'has no session', until: 'that agent is started' },
+  'on-hold': { state: 'is on hold with the human', until: 'the human ends the hold' },
+  'restore-hold': { state: 'was stopped and is held back', until: 'a person starts it again' },
+  'roster-unreadable': { state: 'cannot be woken while the floor list is unreadable', until: 'the app can read that list again' },
+  'never-started': { state: 'has not been started yet', until: 'a person starts it' },
+  'off-floor': { state: 'is not on the floor', until: 'a person brings it back' }
+};
+
+/** What the sender is told about it. */
+function unreadNotice(id: string, reason: UnreadReason): { subject: string; body: string } {
+  if (reason === 'archived' || reason === 'stopped') {
+    return {
+      subject: `no one is there to answer — "${id}" is ${reason}`,
+      body: `${id} is ${reason} and the app delivers nothing to it, so it will only be read if ${id} is restored or re-hired under the same id.`
+    };
+  }
+  const { state, until } = UNREAD_STATES[reason];
+  return {
+    subject: `no one is there to answer: "${id}" ${state}`,
+    body: `${id} ${state}, so nothing reads it until ${until}.`
+  };
+}
 
 /** tasks.json is read in full at least this often, whatever its identity says: the safety net for a change
  *  its identity missed (a coarse clock, a copy that kept the times). */
@@ -1988,7 +2022,19 @@ export class HiveManager {
     this.appendLog({ kind: 'agent-sleep', agentId: id, sleeping });
   }
   private demandWake: ((id: string) => void) | null = null;
-  setDemandWake(wake: (id: string) => void): void { this.demandWake = wake; }
+  private demandBlock: ((id: string) => DemandBlock | null) | null = null;
+  /** `block` says why `wake` would refuse an agent, by the same rule. */
+  setDemandWake(wake: (id: string) => void, block: ((id: string) => DemandBlock | null) | null = null): void {
+    this.demandWake = wake;
+    this.demandBlock = block;
+  }
+  private wakeBlock(id: string): DemandBlock | null {
+    try { return this.demandBlock?.(id) ?? null; } catch (e) {
+      console.error('[hive] wake block check failed:', e);
+      this.appendLog({ kind: 'wake-block-failed', agentId: id, error: e instanceof Error ? e.message : String(e) });
+      return null;
+    }
+  }
 
   setArchived(id: string, archived: boolean): void {
     const root = this.root();
@@ -2011,6 +2057,7 @@ export class HiveManager {
    * best effort, never throws. See src/shared/agentLive.ts.
    */
   setStopped(id: string, stopped: boolean, hold?: RestoreHold): void {
+    this.expectedBack.delete(id);
     const root = this.root();
     if (!root) return;
     try {
@@ -2025,6 +2072,19 @@ export class HiveManager {
       this.appendLog({ kind: 'stopped', agentId: id, stopped, ...(hold ? { hold } : {}) });
       this.commit(`hive: ${stopped ? 'stopped' : 'unstopped'} ${id}`);
     } catch { /* best-effort — never crash a lifecycle handler */ }
+  }
+
+  private expectedBack = new Map<string, number>();
+  /** This stopped agent is being started again (a restart, or a revive after the
+   *  computer slept). Mail to it waits in the sender's outbox meanwhile, so the
+   *  sender is not told it is stopped (#1112). Any other stop ends the wait. */
+  expectBack(id: string): void { this.expectedBack.set(id, performance.now() + EXPECT_BACK_MS); }
+  private isRestarting(id: unknown): boolean {
+    if (typeof id !== 'string') return false;
+    const deadline = this.expectedBack.get(id);
+    if (deadline === undefined || performance.now() >= deadline) return false;
+    const agent = this.registry().agents[id];
+    return !!agent?.stopped && !agent.archived;
   }
 
   /**
@@ -2944,12 +3004,18 @@ export class HiveManager {
       // F27: so does a row that reads live with no terminal. Its mail waited
       // and its sender, seeing a live row, waited for an answer.
       const noSession = t !== godId && !!target && isLive(target) && this.hasNoSession(t, target);
-      if (!demandDelivery && t !== godId && target && (!isLive(target) || noSession)) {
-        const gone = target.archived ? 'archived' : 'stopped';
+      const unattended = t !== godId && !!target && (!isLive(target) || noSession);
+      // Mail wakes an agent on the floor, so its sender needs no notice. It does
+      // not wake one that is archived, stopped, held or off the floor (#1112).
+      const block = demandDelivery && unattended ? this.wakeBlock(t) : null;
+      if (unattended && (!demandDelivery || block)) {
         if (this.deliver(msg, t)) delivered.push(t);
-        this.appendLog({ kind: 'archived-recipient', from: msg.from, to: t, id: msg.id, act: msg.act, ...(noSession ? { noSession: true } : target.archived ? {} : { stopped: true }) });
+        this.appendLog({ kind: 'archived-recipient', from: msg.from, to: t, id: msg.id, act: msg.act, ...(noSession ? { noSession: true } : target.archived ? {} : { stopped: true }), ...(block ? { block } : {}) });
         const sender = reg.agents[msg.from];
-        if (msg.requires_reply && sender && isLive(sender)) {
+        // One broadcast can meet many such agents: the log names them, not a notice each.
+        const quiet = !!block && msg.to === 'broadcast';
+        if (!quiet && msg.requires_reply && sender && (isLive(sender) || this.isRestarting(msg.from))) {
+          const notice = unreadNotice(t, block ?? (target.archived ? 'archived' : noSession ? 'no-session' : 'stopped'));
           this.routeMessage(this.normalize({
             to: msg.from,
             act: 'inform',
@@ -2958,13 +3024,8 @@ export class HiveManager {
             work: msg.work,
             hops: msg.hops + 1,
             requires_reply: false,
-            subject: noSession
-              ? `[no one is there to answer: "${t}" has no session] ${msg.subject}`
-              : `[no one is there to answer — "${t}" is ${gone}] ${msg.subject}`,
-            body: (noSession
-              ? `Your ${msg.act} to ${t} was filed in its inbox, but ${t} has no running session, so nothing reads it until ${t} is started. `
-              : `Your ${msg.act} to ${t} was filed in its inbox, but ${t} has no live terminal (${gone}), `
-                + `so it will only be read if ${t} is restored or re-hired under the same id. `)
+            subject: `[${notice.subject}] ${msg.subject}`,
+            body: `Your ${msg.act} to ${t} was filed in its inbox, but ${notice.body} `
               + 'If you need this done now, route it to an agent on the live roster or hire one.'
           }, 'system'));
         }
@@ -3042,9 +3103,10 @@ export class HiveManager {
   setTerminalUp(cb: ((agentId: string) => boolean) | null): void {
     this.terminalUp = cb;
   }
-  /** A row written moments ago is a start under way (ensureAgent runs before its terminal is up). */
-  private hasNoSession(agentId: string, row: { lastSeen?: number }): boolean {
-    if (!this.terminalUp || Date.now() - (row.lastSeen ?? 0) < NO_SESSION_GRACE_MS) return false;
+  /** A row written moments ago is a start under way (ensureAgent runs before its terminal is up),
+   *  unless it is asleep: ensureAgent clears that flag, so a sleeping agent is not starting. */
+  private hasNoSession(agentId: string, row: { lastSeen?: number; sleeping?: boolean }): boolean {
+    if (!this.terminalUp || (!row.sleeping && Date.now() - (row.lastSeen ?? 0) < NO_SESSION_GRACE_MS)) return false;
     try { return !this.terminalUp(agentId); } catch { return false; }
   }
 
@@ -3147,6 +3209,7 @@ export class HiveManager {
         try {
           const raw = readFileSync(full, 'utf8');
           let partial: Partial<HiveMessage>;
+          let repairedText = false;
           try {
             partial = JSON.parse(raw) as Partial<HiveMessage>;
           } catch {
@@ -3163,6 +3226,10 @@ export class HiveManager {
               try { renameSync(full, join(outbox, '.sent', `bad-${f}`)); } catch { /* noop */ }
               continue;
             }
+            repairedText = true;
+          }
+          if (this.isRestarting(partial?.to)) continue; // the next tick asks again
+          if (repairedText) {
             this.appendLog({
               kind: 'outbox-repair',
               from: id,
