@@ -66,7 +66,7 @@
   "description": "Hermes Agent vs OpenClaw, including the latest releases, license, install, channels, models, memory, skills, security notes and who should pick which.",
   "image": ["https://munderdiffl.in/blog/assets/media/hermes-agent-vs-openclaw/hero.png"],
   "datePublished": "2026-10-07T00:00:00.000Z",
-  "dateModified": "2026-12-30T00:00:00.000Z",
+  "dateModified": "2027-01-02T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -99,7 +99,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "Is Hermes Agent better than OpenClaw?", "acceptedAnswer": { "@type": "Answer", "text": "Not across the board. We think Hermes Agent is the better pick if you want a small, capped memory or serverless backends. OpenClaw is the larger project: the GitHub API showed 396,911 stars against 276,567 on 27 Dec 2026, and it has ClawHub, a public skills registry. Both have desktop and phone apps." } },
     { "@type": "Question", "name": "What is the difference between Hermes Agent and OpenClaw memory?", "acceptedAnswer": { "@type": "Answer", "text": "Hermes Agent keeps two small files, `MEMORY.md` (2,200 characters) and `USER.md` (1,375 characters), and searches past sessions in a SQLite database. OpenClaw writes Markdown files in its workspace, including `MEMORY.md` and dated daily notes. Its release 2026.12.21 retired dreaming, the background process that promoted items into long-term memory. Read in each project's docs and release notes on 27 Dec 2026." } },
-    { "@type": "Question", "name": "Are Hermes Agent and OpenClaw free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw's says it has no paid tier, hosted service, or token. You pay for the model you connect, unless you run a local one. Hermes has also offered a free model in its setup since 1.0 (8 Dec 2026)." } },
+    { "@type": "Question", "name": "Are Hermes Agent and OpenClaw free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw's says it has no paid tier, hosted service, or token. Both offer free models. Hermes added a free option in 1.0 (8 Dec 2026). On first install, each user of the computer may get one trial without an account or API key. In OpenClaw setup, choose `No, start free` and sign in with OpenRouter. Daily limits apply. Some free models can train on your messages, so send nothing private. Fallback models you already set up can still cost money." } },
     { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Hermes docs, read 27 Dec 2026, say to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`. It imports your persona file, memory files, skills and messaging settings. Add `--dry-run` to preview. API keys need `--migrate-secrets`. The older `hermes claw migrate` still works once the plugin is installed." } },
     { "@type": "Question", "name": "Who makes Hermes Agent and OpenClaw?", "acceptedAnswer": { "@type": "Answer", "text": "Hermes Agent is built by Nous Research. OpenClaw's README says it is stewarded by the OpenClaw Foundation, an independent 501(c)(3)." } }
     
@@ -188,7 +188,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-07">7 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
+      <span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -206,7 +206,7 @@
         <ol>
           <li><a href="#what-are-hermes-agent-and-openclaw">What are Hermes Agent and OpenClaw?</a></li>
           <li><a href="#what-is-the-latest-release-of-each">What is the latest release of each?</a></li>
-          <li><a href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-updated-30-dec">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases updated 30 Dec</a></li>
+          <li><a href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-and-prices-updated-2-jan-2027">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases and prices updated 2 Jan 2027</a></li>
           <li><a href="#how-do-you-install-each-and-where-does-it-run">How do you install each, and where does it run?</a></li>
           <li><a href="#which-chat-apps-does-each-connect-to">Which chat apps does each connect to?</a></li>
           <li><a href="#which-models-does-each-support">Which models does each support?</a></li>
@@ -230,7 +230,7 @@
           <ol>
             <li><a href="#what-are-hermes-agent-and-openclaw">What are Hermes Agent and OpenClaw?</a></li>
             <li><a href="#what-is-the-latest-release-of-each">What is the latest release of each?</a></li>
-            <li><a href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-updated-30-dec">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases updated 30 Dec</a></li>
+            <li><a href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-and-prices-updated-2-jan-2027">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases and prices updated 2 Jan 2027</a></li>
             <li><a href="#how-do-you-install-each-and-where-does-it-run">How do you install each, and where does it run?</a></li>
             <li><a href="#which-chat-apps-does-each-connect-to">Which chat apps does each connect to?</a></li>
             <li><a href="#which-models-does-each-support">Which models does each support?</a></li>
@@ -262,14 +262,14 @@
         <section class="sec" aria-labelledby="what-is-the-latest-release-of-each">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
           <h2 id="what-is-the-latest-release-of-each" tabindex="-1">What is the latest release of each? <a class="anchor" href="#what-is-the-latest-release-of-each" aria-hidden="true">#</a></h2>
-<p>Hermes Agent’s latest release is v1.1.2, published 28 Dec 2026, and OpenClaw’s is 2026.12.24, published on npm on 30 Dec 2026. We read both on 30 Dec 2026, dates in UTC: Hermes Agent from the GitHub API (<code>gh api repos/NousResearch/hermes-agent/releases/latest</code>), OpenClaw from npm (<code>npm view openclaw dist-tags time</code>). OpenClaw’s GitHub releases page still named 2026.12.23 as the latest that day. Hermes reached 1.0 on 8 Dec 2026.</p>
+<p>Hermes Agent’s latest release is v1.1.3 and OpenClaw’s is 2026.12.27, both published on 1 Jan 2027. We read both on 2 Jan 2027, dates in UTC: Hermes Agent from the GitHub API (<code>gh api repos/NousResearch/hermes-agent/releases/latest</code>), OpenClaw from npm (<code>npm view openclaw dist-tags time</code>). Hermes reached 1.0 on 8 Dec 2026.</p>
 <p>Both projects also publish prereleases: OpenClaw calls them betas, Hermes Agent canary builds.</p>
 
         </section>
-        <section class="sec" aria-labelledby="hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-updated-30-dec">
+        <section class="sec" aria-labelledby="hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-and-prices-updated-2-jan-2027">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
-          <h2 id="hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-updated-30-dec" tabindex="-1">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases updated 30 Dec <a class="anchor" href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-updated-30-dec" aria-hidden="true">#</a></h2>
-<p>Our selection, from each project’s README, docs and the GitHub API.</p>
+          <h2 id="hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-and-prices-updated-2-jan-2027" tabindex="-1">Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases and prices updated 2 Jan 2027 <a class="anchor" href="#hermes-agent-vs-openclaw-at-a-glance-checked-27-dec-2026-with-releases-and-prices-updated-2-jan-2027" aria-hidden="true">#</a></h2>
+<p>Sources include both projects’ READMEs and docs, the GitHub API and npm.</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -292,8 +292,8 @@
 </tr>
 <tr>
 <td>Latest release</td>
-<td>v1.1.2, 28 Dec 2026 (read 30 Dec)</td>
-<td>2026.12.24, 30 Dec 2026 (npm, read 30 Dec)</td>
+<td>v1.1.3, 1 Jan 2027 (read 2 Jan)</td>
+<td>2026.12.27, 1 Jan 2027 (read 2 Jan)</td>
 </tr>
 <tr>
 <td>Prereleases</td>
@@ -307,7 +307,7 @@
 </tr>
 <tr>
 <td>Needs</td>
-<td>Git and curl (Linux, macOS)</td>
+<td>Git, curl, tar and a SHA256 utility (Linux, macOS)</td>
 <td>Node 24.16+ or 26.1+</td>
 </tr>
 <tr>
@@ -327,8 +327,8 @@
 </tr>
 <tr>
 <td>Price</td>
-<td>Free. You pay for the model.</td>
-<td>Free. You pay for the model.</td>
+<td>Free software. Trial without an account on eligible first installs.</td>
+<td>Free software. Sign in to OpenRouter for free models with daily limits.</td>
 </tr>
 </tbody>
 </table>
@@ -399,7 +399,7 @@ curl -fsSL https://openclaw.ai/install.sh | bash
         <section class="sec" aria-labelledby="what-do-they-cost">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
           <h2 id="what-do-they-cost" tabindex="-1">What do they cost? <a class="anchor" href="#what-do-they-cost" aria-hidden="true">#</a></h2>
-<p>Both are free software, and you pay for the model you connect. The Hermes README offers Nous Portal as an optional subscription that covers the model and hosted tools.</p>
+<p>Both offer free and paid model options. Keep private information out of free OpenRouter chats. The Hermes README offers Nous Portal as an optional subscription that covers the model and hosted tools.</p>
 <p>Our view: both are personal assistants. If you want a team instead, there is <a href="https://harnessmd.com/download">Munder Difflin</a>, free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It has no WhatsApp channel. See <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use Munder Difflin</a>.</p>
 
         </section>
@@ -422,7 +422,7 @@ curl -fsSL https://openclaw.ai/install.sh | bash
           <h2 id="faq">FAQ</h2>
           <details open><summary>Is Hermes Agent better than OpenClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Not across the board. We think Hermes Agent is the better pick if you want a small, capped memory or serverless backends. OpenClaw is the larger project: the GitHub API showed 396,911 stars against 276,567 on 27 Dec 2026, and it has ClawHub, a public skills registry. Both have desktop and phone apps.</p></details>
           <details><summary>What is the difference between Hermes Agent and OpenClaw memory?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Hermes Agent keeps two small files, `MEMORY.md` (2,200 characters) and `USER.md` (1,375 characters), and searches past sessions in a SQLite database. OpenClaw writes Markdown files in its workspace, including `MEMORY.md` and dated daily notes. Its release 2026.12.21 retired dreaming, the background process that promoted items into long-term memory. Read in each project&#39;s docs and release notes on 27 Dec 2026.</p></details>
-          <details><summary>Are Hermes Agent and OpenClaw free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw&#39;s says it has no paid tier, hosted service, or token. You pay for the model you connect, unless you run a local one. Hermes has also offered a free model in its setup since 1.0 (8 Dec 2026).</p></details>
+          <details><summary>Are Hermes Agent and OpenClaw free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw&#39;s says it has no paid tier, hosted service, or token. Both offer free models. Hermes added a free option in 1.0 (8 Dec 2026). On first install, each user of the computer may get one trial without an account or API key. In OpenClaw setup, choose `No, start free` and sign in with OpenRouter. Daily limits apply. Some free models can train on your messages, so send nothing private. Fallback models you already set up can still cost money.</p></details>
           <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The Hermes docs, read 27 Dec 2026, say to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`. It imports your persona file, memory files, skills and messaging settings. Add `--dry-run` to preview. API keys need `--migrate-secrets`. The older `hermes claw migrate` still works once the plugin is installed.</p></details>
           <details><summary>Who makes Hermes Agent and OpenClaw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Hermes Agent is built by Nous Research. OpenClaw&#39;s README says it is stewarded by the OpenClaw Foundation, an independent 501(c)(3).</p></details>
         </section>

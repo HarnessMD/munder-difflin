@@ -3,7 +3,7 @@ title: "Hermes Agent vs OpenClaw: which self-hosted AI assistant to pick"
 seoTitle: "Hermes Agent vs OpenClaw: Memory, Channels, Install"
 description: "Hermes Agent vs OpenClaw, including the latest releases, license, install, channels, models, memory, skills, security notes and who should pick which."
 date: 2026-10-07
-updated: 2026-12-30
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -16,7 +16,7 @@ faq:
   - q: "What is the difference between Hermes Agent and OpenClaw memory?"
     a: "Hermes Agent keeps two small files, `MEMORY.md` (2,200 characters) and `USER.md` (1,375 characters), and searches past sessions in a SQLite database. OpenClaw writes Markdown files in its workspace, including `MEMORY.md` and dated daily notes. Its release 2026.12.21 retired dreaming, the background process that promoted items into long-term memory. Read in each project's docs and release notes on 27 Dec 2026."
   - q: "Are Hermes Agent and OpenClaw free?"
-    a: "Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw's says it has no paid tier, hosted service, or token. You pay for the model you connect, unless you run a local one. Hermes has also offered a free model in its setup since 1.0 (8 Dec 2026)."
+    a: "Yes. Both READMEs link an MIT licence, read 27 Dec 2026, and OpenClaw's says it has no paid tier, hosted service, or token. Both offer free models. Hermes added a free option in 1.0 (8 Dec 2026). On first install, each user of the computer may get one trial without an account or API key. In OpenClaw setup, choose `No, start free` and sign in with OpenRouter. Daily limits apply. Some free models can train on your messages, so send nothing private. Fallback models you already set up can still cost money."
   - q: "Can I move from OpenClaw to Hermes Agent?"
     a: "Yes. The Hermes docs, read 27 Dec 2026, say to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`. It imports your persona file, memory files, skills and messaging settings. Add `--dry-run` to preview. API keys need `--migrate-secrets`. The older `hermes claw migrate` still works once the plugin is installed."
   - q: "Who makes Hermes Agent and OpenClaw?"
@@ -37,26 +37,26 @@ Both READMEs link an MIT licence. On 7 Oct 2026 the GitHub API showed 391,524 st
 
 ## What is the latest release of each?
 
-Hermes Agent's latest release is v1.1.2, published 28 Dec 2026, and OpenClaw's is 2026.12.24, published on npm on 30 Dec 2026. We read both on 30 Dec 2026, dates in UTC: Hermes Agent from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest`), OpenClaw from npm (`npm view openclaw dist-tags time`). OpenClaw's GitHub releases page still named 2026.12.23 as the latest that day. Hermes reached 1.0 on 8 Dec 2026.
+Hermes Agent's latest release is v1.1.3 and OpenClaw's is 2026.12.27, both published on 1 Jan 2027. We read both on 2 Jan 2027, dates in UTC: Hermes Agent from the GitHub API (`gh api repos/NousResearch/hermes-agent/releases/latest`), OpenClaw from npm (`npm view openclaw dist-tags time`). Hermes reached 1.0 on 8 Dec 2026.
 
 Both projects also publish prereleases: OpenClaw calls them betas, Hermes Agent canary builds.
 
-## Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases updated 30 Dec
+## Hermes Agent vs OpenClaw at a glance, checked 27 Dec 2026 with releases and prices updated 2 Jan 2027
 
-Our selection, from each project's README, docs and the GitHub API.
+Sources include both projects' READMEs and docs, the GitHub API and npm.
 
 | | Hermes Agent | OpenClaw |
 | --- | --- | --- |
 | Maker | Nous Research | OpenClaw Foundation |
 | Licence | MIT | MIT |
-| Latest release | v1.1.2, 28 Dec 2026 (read 30 Dec) | 2026.12.24, 30 Dec 2026 (npm, read 30 Dec) |
+| Latest release | v1.1.3, 1 Jan 2027 (read 2 Jan) | 2026.12.27, 1 Jan 2027 (read 2 Jan) |
 | Prereleases | Canary builds | Betas |
 | GitHub stars | 276,567 | 396,911 |
-| Needs | Git and curl (Linux, macOS) | Node 24.16+ or 26.1+ |
+| Needs | Git, curl, tar and a SHA256 utility (Linux, macOS) | Node 24.16+ or 26.1+ |
 | Native apps | Desktop and phone | Desktop and phone |
 | Memory | Two capped files, plus session search | Markdown files in the workspace |
 | Skills | Written by the agent, or from a hub | Self-learning, or ClawHub |
-| Price | Free. You pay for the model. | Free. You pay for the model. |
+| Price | Free software. Trial without an account on eligible first installs. | Free software. Sign in to OpenRouter for free models with daily limits. |
 
 ## How do you install each, and where does it run?
 
@@ -111,7 +111,7 @@ Both can now run commands on your other computers over SSH. By default, a machin
 
 ## What do they cost?
 
-Both are free software, and you pay for the model you connect. The Hermes README offers Nous Portal as an optional subscription that covers the model and hosted tools.
+Both offer free and paid model options. Keep private information out of free OpenRouter chats. The Hermes README offers Nous Portal as an optional subscription that covers the model and hosted tools.
 
 Our view: both are personal assistants. If you want a team instead, there is [Munder Difflin](https://harnessmd.com/download), free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. It has no WhatsApp channel. See [how to install and use Munder Difflin](/blog/how-to-install-and-use-munder-difflin/).
 
