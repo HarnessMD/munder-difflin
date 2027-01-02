@@ -34,6 +34,7 @@ import { useAppTheme, toggleAppTheme } from '@/design/theme';
 import type { HarnessConfig } from '@/store/config';
 import { useRtl } from '@/i18n/useDirection';
 import { windowBarRef } from '@/design/windowChrome';
+import { displayHeading, displayText } from '@/design/displayText';
 
 /** Roster rail width. A fixed 232px is right on a 14" laptop but reads as a
  *  sliver on a 27" display, where names truncate for no reason — so it tracks
@@ -353,6 +354,7 @@ export function FullscreenTerminal({ config }: FullscreenTerminalProps) {
           userSelect: 'none'
         }}
       >
+        {/* Brand text keeps the pixel face. */}
         <span style={{
           fontFamily: 'var(--cth-font-display)', fontSize: 12, lineHeight: '20px',
           color: 'var(--cth-ink-900)'
@@ -497,8 +499,7 @@ export function FullscreenTerminal({ config }: FullscreenTerminalProps) {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6,
                     padding: '0 10px 6px',
-                    fontFamily: 'var(--cth-font-display)',
-                    fontSize: scale.group, lineHeight: 1.5,
+                    ...displayHeading(scale.group, scale.group * 1.5),
                     color: 'var(--cth-ink-500)'
                   }}
                 >
@@ -840,20 +841,19 @@ export const SidebarRow = memo(function SidebarRow({
                   flex: 1, minWidth: 0, height: 20, padding: '1px 4px', boxSizing: 'border-box',
                   border: 'none', outline: 'none', background: 'var(--cth-paper-100)',
                   boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)',
-                  fontFamily: 'var(--cth-font-display)', fontSize: scale.name, color: 'var(--cth-ink-900)', textTransform: 'uppercase'
+                  ...displayHeading(scale.name), color: 'var(--cth-ink-900)', textTransform: 'uppercase'
                 }}
               />
             ) : (
               <span style={{
                 flex: 1, minWidth: 0,
                 whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-                fontFamily: 'var(--cth-font-display)',
-                fontSize: scale.name, lineHeight: 1.5
+                ...displayHeading(scale.name, scale.name * 1.5)
               }}>{agent.name.toUpperCase()}</span>
             )}
             {agent.isGod && (
               <span data-boss style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 7, lineHeight: '11px',
+                ...displayText(7, 11),
                 background: 'var(--cth-lemon)', color: 'var(--cth-ink-900)', padding: '1px 4px 0', flexShrink: 0
               }}>{t('agentCard.boss')}</span>
             )}
@@ -913,7 +913,7 @@ export const SidebarRow = memo(function SidebarRow({
               padding: '3px 6px', fontSize: metaSize + 1, lineHeight: 1.35,
               background: 'var(--cth-coral-light)', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)', color: 'var(--cth-ink-900)'
             }}>
-              <b style={{ flexShrink: 0, fontFamily: 'var(--cth-font-display)', fontSize: 7, fontWeight: 400 }}>{crashed ? t('agentRow.crashed') : agent.exit.verdict === 'finished' ? t('agentRow.finished') : t('agentRow.stopped')}</b>
+              <b style={{ flexShrink: 0, ...displayText(7, 7 * 1.35), fontWeight: 400 }}>{crashed ? t('agentRow.crashed') : agent.exit.verdict === 'finished' ? t('agentRow.finished') : t('agentRow.stopped')}</b>
               <span style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {agent.exit.exitCode !== undefined ? `exit ${agent.exit.exitCode}` : agent.exit.signal !== undefined ? `signal ${agent.exit.signal}` : ''}
               </span>
@@ -983,9 +983,7 @@ export const SidebarRow = memo(function SidebarRow({
         >
           <div style={{
             marginBottom: 6,
-            fontFamily: 'var(--cth-font-display)',
-            fontSize: noteLabelSize,
-            lineHeight: `${Math.round(noteLabelSize * 1.5)}px`,
+            ...displayHeading(noteLabelSize, Math.round(noteLabelSize * 1.5)),
             color: 'var(--cth-ink-700)'
           }}>PRIVATE NOTE</div>
           {/* A textarea, not an input: the note is a bullet list, so Enter has
@@ -1073,7 +1071,7 @@ function Header({ agent, onEdit }: { agent: Agent; onEdit: () => void }) {
       boxShadow: 'inset 0 0 0 1px var(--cth-ink-100)'
     }}>
       <span style={{
-        fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '16px',
+        ...displayHeading(10, 16),
         color: 'var(--cth-ink-900)'
       }}>{agent.name.toUpperCase()}</span>
       {/* Edit belongs with the NAME, not with the action cluster on the right:

@@ -10,6 +10,7 @@ import { ProviderLogo } from './ProviderLogo';
 import { useStore, type Agent } from '@/store/store';
 import { OFFICE_CAST, DEFAULT_CHARACTER, type OfficeCharacterName } from '@/scene/office/castRoster';
 import { type AccentColorName } from '@/design/tokens';
+import { displayHeading, displayText } from '@/design/displayText';
 import type { HireManifest } from '@shared/hire';
 import { hireQueueProgress } from '@shared/hireQueue';
 import { nameAfterPick } from '@shared/pickName';
@@ -47,7 +48,7 @@ const ossChip = (active: boolean, accent: AccentColorName): CSSProperties => ({
   color: 'var(--cth-ink-900)', cursor: 'pointer', border: 'none'
 });
 const ossGroupHead: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-500)', textTransform: 'uppercase', marginBottom: 4
 };
 const ossLink: CSSProperties = { color: 'var(--cth-ink-900)', textDecoration: 'underline', cursor: 'pointer' };
@@ -714,7 +715,7 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
                       }}
                     >
                       <span style={{
-                        fontFamily: 'var(--cth-font-display)', fontSize: 9, lineHeight: '13px',
+                        ...displayHeading(9, 13),
                         color: 'var(--cth-ink-900)', textTransform: 'uppercase',
                         display: 'flex', alignItems: 'baseline', gap: 6
                       }}>
@@ -1245,8 +1246,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <span style={{
-        fontFamily: 'var(--cth-font-display)',
-        fontSize: 8, lineHeight: '12px',
+        ...displayText(8, 12),
         color: 'var(--cth-ink-700)',
         textTransform: 'uppercase'
       }}>{label}</span>

@@ -32,6 +32,7 @@ import {
   checkNewFileName, explainCreateError
 } from '@shared/ideNewFile';
 import { ideTextBtn as textBtn } from './chrome';
+import { displayHeading } from '@/design/displayText';
 
 export interface NewFileDialogProps {
   root: string;
@@ -122,7 +123,7 @@ export function NewFileDialog({ root, folderRel, onCreated, onClose }: NewFileDi
         }}
       >
         <div style={{
-          fontFamily: 'var(--cth-font-display)', fontSize: 8, textTransform: 'uppercase',
+          ...displayHeading(8), textTransform: 'uppercase',
           letterSpacing: 1, color: 'var(--cth-ink-700)'
         }}>{t('ide.create.title')}</div>
 

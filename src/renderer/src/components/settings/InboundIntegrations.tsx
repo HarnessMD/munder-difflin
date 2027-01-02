@@ -23,6 +23,7 @@
  * token is used for that one call and never stored.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { displayText } from '@/design/displayText';
 import type { HarnessConfig } from '@/store/config';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '@/store/store';
@@ -268,7 +269,7 @@ export function AddInboundSheet({ initial, godName, onClose, onAdd }: {
   return (
     <ClassicSheet onClose={onClose} width={600} zIndex={1300} title={t('settings.conn.inbound.form.title')}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 18px 10px', boxShadow: 'inset 0 -1px 0 var(--cth-ink-300)' }}>
-        <h2 style={{ margin: 0, fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px', textTransform: 'uppercase', color: 'var(--cth-ink-900)', flex: 1 }}>{t('settings.conn.inbound.form.title')}</h2>
+        <h2 style={{ margin: 0, ...displayText(10, 14), textTransform: 'uppercase', color: 'var(--cth-ink-900)', flex: 1 }}>{t('settings.conn.inbound.form.title')}</h2>
         <CloseButton onClick={onClose} title={t('common.cancel')} />
       </div>
       <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto', minHeight: 0 }} data-inbound-form>

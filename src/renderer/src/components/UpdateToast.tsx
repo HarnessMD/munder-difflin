@@ -41,6 +41,7 @@ import { ReleaseDrop } from '@/components/ReleaseDrop';
 import { dropSeen, offerUnlessSeen, releaseDropKey } from '@/components/releaseDropSeen';
 import { useBootSettled } from '@/store/bootGate';
 import { REPO, type UpdateStatus } from '@shared/updateState';
+import { displayHeading } from '@/design/displayText';
 
 /** The toast is the LOUD half: it only interrupts for a newer release and for
  *  the release page of the version just updated to. Everything else (checking,
@@ -205,7 +206,7 @@ export function UpdateToast() {
       {notes.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{
-            fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+            ...displayHeading(8, 12),
             color: 'var(--cth-ink-500)', textTransform: 'uppercase'
           }}>
             What’s new

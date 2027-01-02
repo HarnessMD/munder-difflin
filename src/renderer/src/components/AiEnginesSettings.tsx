@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayHeading } from '@/design/displayText';
 import type { HarnessConfig, AgentProvider } from '@/store/config';
 import { ProviderLogo } from './ProviderLogo';
 import { OSS_BLOG_LINKS } from '@shared/ossModels';
@@ -29,14 +30,12 @@ const CLIS: Array<{ id: AgentProvider; label: string; hint: string }> = [
 ];
 
 const labelStyle: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)',
-  fontSize: 8,
-  lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-700)',
   textTransform: 'uppercase'
 };
 const headStyle: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-500)', textTransform: 'uppercase', marginBottom: 2
 };
 const linkStyle: CSSProperties = { color: 'var(--cth-ink-900)', textDecoration: 'underline', cursor: 'pointer' };

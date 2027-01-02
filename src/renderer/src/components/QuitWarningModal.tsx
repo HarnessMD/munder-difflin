@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
 import { Icon } from './Icon';
+import { displayHeading } from '@/design/displayText';
 
 export interface QuitWarningModalProps {
   ptyCount: number;
@@ -60,8 +61,7 @@ export function QuitWarningModal({ ptyCount, onCancel, onConfirm }: QuitWarningM
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{
-                  fontFamily: 'var(--cth-font-display)',
-                  fontSize: 12, lineHeight: '20px',
+                  ...displayHeading(12, 20),
                   color: 'var(--cth-ink-900)',
                   marginBottom: 4
                 }}>

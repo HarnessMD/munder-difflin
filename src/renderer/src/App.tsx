@@ -47,6 +47,7 @@ import { AppOverlaySlot } from '@/components/AppSlots';
 import brandLogo from '@brand/logo.png?url';
 import { OWN_FRAME, windowBarRef } from '@/design/windowChrome';
 import { WindowMenuButton } from '@/components/WindowMenuButton';
+import { displayHeading } from '@/design/displayText';
 
 /* The office floor is the ONLY owner of the app's Pixi/WebGL context. Loaded
    lazily so `scene/office` and pixi stay out of the first paint: the hive
@@ -559,7 +560,7 @@ export function App() {
               justifyContent: 'center', alignItems: 'center', gap: 12
             }}>
               <div style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px',
+                ...displayHeading(10, 14),
                 color: 'var(--cth-ink-500)'
               }}>WAKING THE FLOOR</div>
               <p style={{ margin: 0, fontSize: 13, textAlign: 'center', color: 'var(--cth-ink-700)' }}>
@@ -574,7 +575,7 @@ export function App() {
               justifyContent: 'center', alignItems: 'center', gap: 12
             }}>
               <div style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px',
+                ...displayHeading(10, 14),
                 color: 'var(--cth-ink-500)'
               }}>NO AGENT SELECTED</div>
               <p style={{ margin: 0, fontSize: 13, textAlign: 'center', color: 'var(--cth-ink-700)' }}>

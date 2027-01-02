@@ -7,6 +7,7 @@
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayText } from '@/design/displayText';
 import { PixelButton } from '../PixelButton';
 import { PixelPanel } from '../PixelPanel';
 
@@ -39,7 +40,7 @@ export const classicCodeBox: CSSProperties = {
 
 /** The Classic small caps: a heading or a field label. */
 export const classicLabel: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+  ...displayText(8, 12),
   color: 'var(--cth-ink-700)', textTransform: 'uppercase'
 };
 

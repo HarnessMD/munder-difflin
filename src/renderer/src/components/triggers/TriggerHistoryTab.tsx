@@ -7,6 +7,7 @@ import type { TriggerHistoryEntry } from '@shared/triggers';
 import { cloneableIdsOf, resolveWebhookReceiver, type Receiver } from '@shared/responder';
 import { receiverWords } from './receiverOptions';
 import { useRtl } from '@/i18n/useDirection';
+import { displayText } from '@/design/displayText';
 
 /**
  * TRIGGER HISTORY — the ledger of everything an outside party said to this hive
@@ -132,7 +133,7 @@ function clampBody(body: string): { text: string; clipped: boolean } {
 /* ───────────────────────────────── styles ────────────────────────────────── */
 
 const tinyCaps: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 9, lineHeight: '12px',
+  ...displayText(9, 12),
   color: 'var(--cth-ink-500)'
 };
 const uiText: CSSProperties = {
@@ -168,7 +169,7 @@ const linkButton: CSSProperties = {
 
 function badgeStyle(fill: string, line: string): CSSProperties {
   return {
-    fontFamily: 'var(--cth-font-display)', fontSize: 9, lineHeight: '12px',
+    ...displayText(9, 12),
     padding: '3px 5px 2px', background: fill, boxShadow: `inset 0 0 0 1px ${line}`,
     color: 'var(--cth-ink-900)', flexShrink: 0
   };

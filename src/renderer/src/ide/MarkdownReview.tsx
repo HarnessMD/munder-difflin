@@ -27,6 +27,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { useTranslation } from 'react-i18next';
 import { MarkdownPreview } from '@/markdown/MarkdownPreview';
 import { markdownReview, type OutlineEntry } from '@shared/markdownOutline';
+import { displayHeading } from '@/design/displayText';
 
 /** A request to scroll to one heading. The nonce is what makes clicking the
  *  same entry twice scroll back to it. */
@@ -49,7 +50,7 @@ export function OutlinePane({ entries, source, activeIndex, onJump }: {
     }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px 4px', flexShrink: 0,
-        fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px', textTransform: 'uppercase',
+        ...displayHeading(8, 12), textTransform: 'uppercase',
         color: 'var(--cth-ink-700)', borderBottom: '1px solid var(--cth-ink-100)'
       }}>
         <span style={{ flex: 1 }}>{t('ide.md.outline')}</span>

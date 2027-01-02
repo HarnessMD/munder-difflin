@@ -1,5 +1,6 @@
 import { useTypewriter } from '@/hooks/useTypewriter';
 import type { AccentColorName } from '@/design/tokens';
+import { displayText } from '@/design/displayText';
 
 export interface RecentTextProps {
   accent: AccentColorName;
@@ -26,8 +27,7 @@ export function RecentText({ accent, text, seed }: RecentTextProps) {
     }}>
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        fontFamily: 'var(--cth-font-display)',
-        fontSize: 8, lineHeight: '12px',
+        ...displayText(8, 12),
         color: 'var(--cth-ink-700)',
         textTransform: 'uppercase'
       }}>

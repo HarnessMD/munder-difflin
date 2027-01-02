@@ -13,6 +13,7 @@ import { css } from '@codemirror/lang-css';
 import { yaml } from '@codemirror/lang-yaml';
 import { Icon } from './Icon';
 import { PixelButton } from './PixelButton';
+import { displayHeading } from '@/design/displayText';
 
 // ─── Theme matching CTH palette ─────────────────────────────────────────────
 // UNLIKE xterm AND MONACO, CodeMirror can read CSS. It emits real stylesheet
@@ -184,7 +185,7 @@ export function CodeEditor({
           <Icon name="code" size={2} />
         </div>
         <div style={{
-          fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '14px',
+          ...displayHeading(8, 14),
           textTransform: 'uppercase', letterSpacing: 1,
           color: 'var(--cth-ink-700)'
         }}>

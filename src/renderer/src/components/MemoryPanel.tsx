@@ -4,6 +4,7 @@ import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
 import { isComposingKey } from '@shared/imeGuard';
 import { useRtl } from '@/i18n/useDirection';
+import { displayText } from '@/design/displayText';
 
 interface MemoryStatus {
   available: boolean;
@@ -162,7 +163,7 @@ export function MemoryPanel() {
             {/* Model: a benefit-framed choice, not a codename dump. */}
             {status?.available && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontSize: 11, color: 'var(--cth-ink-500)', fontFamily: 'var(--cth-font-display)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <span style={{ ...displayText(11), color: 'var(--cth-ink-500)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
                   {t('memoryPanel.searchLanguage')}
                 </span>
                 <div style={{ display: 'flex', gap: 8 }}>

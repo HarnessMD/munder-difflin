@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
 import { useRtl } from '@/i18n/useDirection';
+import { displayHeading } from '@/design/displayText';
 
 // Derive the message shape from the preload-exposed API so the renderer never
 // reaches across project boundaries for a type (window.cth is globally typed).
@@ -102,15 +103,15 @@ export function ThreadsPanel({ agentId }: ThreadsPanelProps) {
               style={{
                 display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left',
                 padding: '6px 10px', border: 'none', cursor: 'pointer', background: 'var(--cth-cream-200)',
-                fontFamily: 'var(--cth-font-display)', fontSize: 'var(--cth-text-display-sm)',
-                lineHeight: '14px', color: 'var(--cth-ink-900)', boxShadow: 'inset 0 -1px 0 var(--cth-ink-900)'
+                ...displayHeading('var(--cth-text-display-sm)', 14),
+                color: 'var(--cth-ink-900)', boxShadow: 'inset 0 -1px 0 var(--cth-ink-900)'
               }}
             >
               <span style={{ width: 12, flexShrink: 0 }}>{open ? '▾' : '▸'}</span>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {thread.subject.toUpperCase()}
               </span>
-              <span style={{ fontSize: 12, color: 'var(--cth-ink-500)' }}>{thread.messages.length}</span>
+              <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--cth-ink-500)' }}>{thread.messages.length}</span>
             </button>
 
             {open && (

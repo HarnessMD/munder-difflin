@@ -9,6 +9,7 @@ import { clearTerminalDraft, dismissTerminalPicker, terminalAutomationBlockFor, 
 import { promptOnScreen } from '@shared/providerAutomation';
 import type { TerminalAutomationBlock } from './terminalAutomation';
 import { useTerminalFontSize } from './terminalFontSize';
+import { displayHeading, displayText } from '@/design/displayText';
 
 /** Dispatched with `{ detail: { id } }` to focus the composer of that agent. */
 export const FOCUS_COMPOSER_EVENT = 'cth:focus-composer';
@@ -212,7 +213,7 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
       <SeasonCorner agent={agent} crowded={queue.length > 0} />
       {dragOver && (
         <span style={{
-          fontFamily: 'var(--cth-font-display)', fontSize: 9, lineHeight: '12px',
+          ...displayText(9, 12),
           color: 'var(--cth-ink-700)', textAlign: 'center'
         }}>{t('queueComposer.dropToAttach')}</span>
       )}
@@ -236,8 +237,7 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
       {/* Header: label, count, status, clear-all */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{
-          fontFamily: 'var(--cth-font-display)',
-          fontSize: 9, lineHeight: '12px',
+          ...displayHeading(9, 12),
           color: 'var(--cth-ink-700)'
         }}>{t('queueComposer.queue')}</span>
         {queue.length > 0 && (

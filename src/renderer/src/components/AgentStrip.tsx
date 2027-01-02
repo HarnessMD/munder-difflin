@@ -14,6 +14,7 @@ import type { HiveTask } from './TasksKanban';
 import { type HarnessConfig } from '@/store/config';
 import { useRestoreTeam } from '@/hooks/useRestoreTeam';
 import { useRtl } from '@/i18n/useDirection';
+import { displayHeading } from '@/design/displayText';
 
 export interface AgentStripProps {
   /** Needed to rebuild a spawn command when a restorable agent predates the
@@ -186,7 +187,7 @@ export function AgentStrip({ config }: AgentStripProps) {
             fontFamily: 'var(--cth-font-ui)'
           }}>
             <span style={{
-              fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+              ...displayHeading(8, 12),
               color: 'var(--cth-ink-500)', textTransform: 'uppercase'
             }}>
               {t('agentStrip.previousSession')}
@@ -385,7 +386,7 @@ const StripEntry = memo(function StripEntry({
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{
-                  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+                  ...displayHeading(8, 12),
                   color: 'var(--cth-ink-500)'
                 }}>{t('agentStrip.privateNote', { name: agent.name.toUpperCase() })}</span>
                 <button

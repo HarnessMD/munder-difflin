@@ -19,6 +19,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CodexFolderEntry, CodexHeldState } from '@shared/codexFolders';
 import { PixelButton } from './PixelButton';
+import { displayText } from '@/design/displayText';
 
 const overlay: CSSProperties = {
   position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -33,7 +34,7 @@ const box: CSSProperties = {
 const code: CSSProperties = { fontFamily: 'var(--cth-font-mono)', fontSize: 12, color: 'var(--cth-ink-900)', overflowWrap: 'anywhere' };
 // The pixel tag, as the dialog's own boxes.
 const classicTag: CSSProperties = {
-  fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '14px', padding: '0 5px', fontWeight: 400,
+  ...displayText(8, 14), padding: '0 5px', fontWeight: 400,
   color: 'var(--cth-ink-900)', background: 'var(--cth-peach-light)', boxShadow: 'inset 0 0 0 1px var(--cth-ink-300)', whiteSpace: 'nowrap',
 };
 
