@@ -595,7 +595,7 @@ Max, or as an add on for Teams. The project has over 10,000 stars on GitHub.
 ### news
 
 - [Who Is xQc? The Streamer Building Games With AI Agent Swarms](https://munderdiffl.in/blog/who-is-xqc/): Who xQc is, what he is building with AI coding agents, his biggest projects, how much he has spent on tokens and why his streams blew up in December 2026.
-- [Agent Tools Today: Grok 5 Opens Its Beta, 1 Jan 2027](https://munderdiffl.in/blog/agent-tools-today/): Grok 5 enters a closed beta, River AI publishes the weights of a giant model, and fake downloads go after Claude Code logins. Agent news for 1 Jan 2027.
+- [Agent Tools Today: Arcee Neo and Taskling, 2 Jan 2027](https://munderdiffl.in/blog/agent-tools-today/): Arcee publishes two base models and a desktop app for agents, and OpenAI switches off older voice models in its API on 6 January. Agent news for 2 Jan 2027.
 - [Agent Tools Today, 17 Dec 2026: Gemini Titanium, Gemini Live 1, Muse Ember 1.1](https://munderdiffl.in/blog/agent-tools-today-2026-12-17/): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 16 to 17 Dec 2026, each with its source and date.
 - [Agent Tools Today, 16 Dec 2026: Gemini Decision 2, ChatGPT Work, Economic Index](https://munderdiffl.in/blog/agent-tools-today-2026-12-16/): The top launches, skills, multi agent moves, rising repos and talking points in AI agents from 15 to 16 Dec 2026, each with its source and date.
 - [Agent Tools Today, 15 Dec 2026: Skydive, DeepSeek Flash, Gemini Agent](https://munderdiffl.in/blog/agent-tools-today-2026-12-15/): The top launches, MCP servers, multi agent moves, rising repos and talking points in AI agents from 14 to 15 Dec 2026, each with its source and date.
