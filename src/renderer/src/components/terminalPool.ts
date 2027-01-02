@@ -46,7 +46,8 @@ import { sanitizeTerminalSelection } from './terminalSelection';
 import { terminalKeySequence } from './terminalKeys';
 import type { CliMissingState } from '@shared/cliMissing';
 import type { CliSetupState } from '@shared/cliSetup';
-import type { LoginPrompt } from '@shared/cliLogin';
+import { RESUME_INPUT, type LoginPrompt } from '@shared/cliLogin';
+import { withoutRelogin, type LoginStep } from '@shared/loginQueue';
 import i18n from '@/i18n';
 import { showToast } from './toast';
 import { coveredAboveIde, ideChordOpens } from '../ide/ideShortcutRules';
@@ -314,10 +315,21 @@ export function acquireTerminal(ptyId: string, theme?: ThemeMap, fontSize = 14):
   // I2 part 2: the CLI printed its sign in prompt, or the sign in ended. The
   // modal is drawn by the view; a success says so in a toast and the terminal
   // is the CLI's again.
+  // A sign in that expired mid session asks for a new one through the queue
+  // (its single writer, docs/message-queue.md); once signed in, the queue
+  // types the resume input, so the agent goes on where it stopped.
   entry.unsub.push(window.cth.onPtyLogin(ptyId, (e) => {
     if ('prompt' in e) { setLogin(entry, e.prompt); return; }
+    if ('expired' in e) {
+      showToast(i18n.t('terminal.cliLogin.expired'), { tone: 'bad' });
+      if (e.expired.relogin) enqueueForPty(ptyId, e.expired.relogin, 'relogin');
+      return;
+    }
     setLogin(entry, null);
     if (e.done.outcome === 'success') showToast(i18n.t('terminal.cliLogin.signedIn'));
+    // Signed in, or the agent went back to work (a quiet close has no line): a waiting /login is stale.
+    if (e.done.outcome === 'success' || !e.done.line) dropQueuedRelogin(ptyId);
+    if (e.done.outcome === 'success' && e.done.resume) enqueueForPty(ptyId, RESUME_INPUT, 'resume');
   }));
 
   // ── Copy / paste ──────────────────────────────────────────────────────────
@@ -610,7 +622,7 @@ export function isTerminalAutomationSafe(ptyId: string, now = Date.now()): boole
   if (!entry) return true;
   // Batch 2: the terminal belongs to the card, the installer or the login.
   // A queued message typed there would be read by the wrong program.
-  if (entry.cliMissing || entry.cliSetup) return false;
+  if (entry.cliMissing || entry.cliSetup || entry.login) return false;
   return canAutomateTerminal(automationStateOf(entry, now), now);
 }
 
@@ -1303,16 +1315,35 @@ async function existsWhole(abs: string): Promise<boolean> {
 // pure automation helpers that share this file's import graph.
 interface MdStoreShape {
   getState: () => {
-    agents: Array<{ ptyId?: string; cwd: string }>;
+    agents: Array<{ id: string; ptyId?: string; cwd: string }>;
     ideOpen: boolean;
     ideProjectRoot?: string | null;
     openFileInIde: (absPath: string, location?: { line: number; column: number }, root?: string) => void;
+    enqueueMessage: (agentId: string, text: string, meta?: { front?: boolean; login?: LoginStep }) => void;
+    messageQueues: Record<string, Array<{ id: string; login?: LoginStep; stuck?: unknown }>>;
+    removeQueuedMessage: (agentId: string, messageId: string) => void;
   };
 }
 let storeApi: MdStoreShape | null = null;
 void import('@/store/store')
   .then((m) => { storeApi = (m as unknown as { useStore: MdStoreShape }).useStore; })
   .catch(() => { /* store unavailable (tests) — link provider stays inert */ });
+/** Queue input for the agent on this pty, ahead of anything waiting: the sign
+ *  in (and the resume after it) unblocks every later message. */
+function enqueueForPty(ptyId: string, text: string, login: LoginStep): void {
+  const s = storeApi?.getState();
+  const agentId = s?.agents.find((a) => a.ptyId === ptyId)?.id;
+  if (s && agentId) s.enqueueMessage(agentId, text, { front: true, login });
+}
+/** Take back a relogin command that has not been typed yet. */
+function dropQueuedRelogin(ptyId: string): void {
+  const s = storeApi?.getState();
+  const agentId = s?.agents.find((a) => a.ptyId === ptyId)?.id;
+  if (!s || !agentId) return;
+  const queue = s.messageQueues[agentId] ?? [];
+  const kept = new Set(withoutRelogin(queue));
+  for (const m of queue) if (!kept.has(m)) s.removeQueuedMessage(agentId, m.id);
+}
 /** Failure is visible, but never falls back to launching a file or remote URI. */
 function pathLinkFailed(): void { showToast(i18n.t('terminal.pathLinkFailed'), { tone: 'bad' }); }
 
