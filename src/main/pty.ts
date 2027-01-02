@@ -114,6 +114,8 @@ export interface SpawnOptions {
   rows?: number;
   /** Extra environment for the child (merged over the resolved shell env). */
   env?: Record<string, string>;
+  /** Environment keys removed after all inherited and per-agent values merge. */
+  envKeysToRemove?: string[];
   /** When set, run this string as a VISIBLE shell script instead of resolving/
    *  spawning `command`. Used by the missing-CLI auto-install path: the script
    *  (a banner + an install command) streams to the same Terminal tab. Routed
@@ -624,12 +626,12 @@ export class PtyManager {
   /** The environment a child spawned with this agent env would get (same user
    *  PATH and the same strip as spawn()), for a short helper that must see
    *  exactly what the agent sees: the sign in check (batch 2). */
-  childEnv(agentEnv?: Record<string, string>): Record<string, string> {
+  childEnv(agentEnv?: Record<string, string>, removeKeys?: readonly string[]): Record<string, string> {
     const userPath = withHiveRuntimeFallback(
       process.platform === 'win32' ? (process.env.PATH || '') : userShellPath(),
       agentEnv?.HIVE_ROOT
     );
-    return buildPtyEnv(process.env, userPath, agentEnv);
+    return buildPtyEnv(process.env, userPath, agentEnv, process.platform, removeKeys);
   }
 
   /** Look again from scratch: a fresh login shell PATH and no cached `which`.
@@ -900,7 +902,7 @@ export class PtyManager {
         }
       }
       const grid = this.gridFor(opts);
-      const env = buildPtyEnv(process.env, userPath, opts.env);
+      const env = buildPtyEnv(process.env, userPath, opts.env, process.platform, opts.envKeysToRemove);
       const proc = pty.spawn(file, spawnArgs, {
         name: 'xterm-256color',
         cols: grid.cols,
