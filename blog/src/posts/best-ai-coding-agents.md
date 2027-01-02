@@ -2,7 +2,7 @@
 title: "Best AI Coding Agents: 10 Coding Agents Compared"
 description: "The best AI coding agents on 29 Sep 2026: Claude Code, Codex, Cursor, Copilot, OpenCode, Cline and more, compared by licence, price and where they run."
 date: 2026-06-05
-updated: 2026-12-29
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -42,10 +42,10 @@ Every row was checked against the vendor's own page on 29 Sep 2026 unless a cell
 | Agent | Made by | Open source | How you pay | Where it runs | Standout strength |
 |---|---|---|---|---|---|
 | **Claude Code** | Anthropic | No (public repo, no open licence) | Any paid Claude plan (Pro, Max, Team, Enterprise) or an API key | Terminal, VS Code, JetBrains, desktop app, web | Long autonomous sessions with subagents, hooks and skills |
-| **Codex** | OpenAI | CLI yes (Apache 2.0) | Every ChatGPT plan including Free, or an API key | Terminal, IDE extension, desktop app, cloud | Included in ChatGPT, local and cloud in one tool |
+| **Codex** | OpenAI | CLI yes (Apache 2.0) | Every ChatGPT plan (Free and Go: desktop app only, 28 Dec 2026), or an API key | Terminal, IDE extension, desktop app, cloud | Included in ChatGPT, local and cloud in one tool |
 | **Cursor**, [now Grok Build](/blog/cursor-is-now-grok-build/) | SpaceXSI (SpaceX) | Editor no; `grok` CLI source Apache 2.0, last pushed 29 Sep 2026 | Free, Plus $8, Premium $30, Super $100, Ultra $200 a month; other labs' models cost extra, from Premium (27 Dec 2026) | Editor, terminal, cloud agents from Premium | The most polished agent inside an editor |
 | **GitHub Copilot** (agent mode, cloud agent, Copilot CLI) | GitHub | No | Free plan; paid plans include GitHub AI Credits | VS Code and other IDEs, github.com, terminal | Assign an issue, get a pull request built in GitHub Actions |
-| **[OpenCode](/blog/what-is-opencode/)** | Anomaly | Yes (MIT) | Free; bring keys or subscriptions from 75+ providers, or OpenCode Zen | Terminal, desktop app, IDE | Widest model choice, local models included |
+| **[OpenCode](/blog/what-is-opencode/)** | Anomaly | Yes (MIT) | Free; bring keys or subscriptions from 200+ providers, or OpenCode Console credits (28 Dec 2026) | Terminal, desktop app, web | Widest model choice, local models included |
 | **Cline** | Cline, joining Replit | Yes (Apache 2.0) | Free; your own keys or a local model. In [maintenance mode](https://github.com/cline/cline/blob/main/SECURITY.md); Cline credits and ClinePass end 15 Jan 2027 (27 Dec 2026) | VS Code, CLI, JetBrains, desktop app | Open source agent inside stock VS Code |
 | **Aider** | Paul Gauthier and contributors | Yes (Apache 2.0) | Free; your own API keys | Terminal | Git native, commits every change it makes |
 | **Gemini CLI** | Google | Yes (Apache 2.0) | Paid Gemini API key, Gemini Enterprise Agent Platform (formerly Vertex AI), or Code Assist Standard or Enterprise | Terminal | Open source, now aimed at Google Cloud customers |
@@ -63,7 +63,7 @@ Pick by where you work and what you already pay for, not by a leaderboard.
 1. **Pick Claude Code if** you work in the terminal and hand the agent long, multi file tasks. [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) covers the head to head.
 2. **Pick [Munder Difflin](https://harnessmd.com/download) if** you want to run several of these at once, free and open source. It is not a coding agent itself. It is a desktop app that runs seven of the ten tools in this table side by side (all but Cline, Aider and Devin; our Free plan starts only Claude Code, Codex and Antigravity), with an orchestrator you brief, and it is MIT licensed.
 3. **Pick Cursor if** you want the agent inside your editor with the least setup. See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/).
-4. **Pick Codex if** you already have ChatGPT. Every plan includes it, even Free.
+4. **Pick Codex if** you already have ChatGPT. Every plan includes it; for Free and Go, OpenAI lists limited use in the desktop app (28 Dec 2026).
 5. **Pick GitHub Copilot if** your team's issues and reviews already live on GitHub.
 6. **Pick OpenCode if** you want open source and the freedom to swap models, local ones included.
 7. **Pick Cline if** you want an open source agent in VS Code, on your own key, and can accept maintenance mode.

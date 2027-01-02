@@ -18,8 +18,8 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OpenCode vs Claude Code: Price, Models, Licence</title>
-<meta name="description" content="OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode." />
+<title>OpenCode vs Claude Code: Price, Models, Who Asks First</title>
+<meta name="description" content="OpenCode vs Claude Code, checked 28 Dec 2026: licence, price, models, which one asks before it acts, and whether a Claude plan works in OpenCode." />
 <link rel="canonical" href="https://munderdiffl.in/blog/opencode-vs-claude-code/" />
 
 <link rel="icon" type="image/png" href="https://munderdiffl.in/logo.png" />
@@ -29,8 +29,8 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Munder Difflin Blog" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="OpenCode vs Claude Code: Price, Models, Licence" />
-<meta property="og:description" content="OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode." />
+<meta property="og:title" content="OpenCode vs Claude Code: Price, Models, Who Asks First" />
+<meta property="og:description" content="OpenCode vs Claude Code, checked 28 Dec 2026: licence, price, models, which one asks before it acts, and whether a Claude plan works in OpenCode." />
 <meta property="og:url" content="https://munderdiffl.in/blog/opencode-vs-claude-code/" />
 <meta property="og:image" content="https://munderdiffl.in/blog/assets/media/opencode-vs-claude-code/hero.png" />
 <meta property="og:image:width" content="1600" />
@@ -48,8 +48,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="OpenCode vs Claude Code: Price, Models, Licence" />
-<meta name="twitter:description" content="OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode." />
+<meta name="twitter:title" content="OpenCode vs Claude Code: Price, Models, Who Asks First" />
+<meta name="twitter:description" content="OpenCode vs Claude Code, checked 28 Dec 2026: licence, price, models, which one asks before it acts, and whether a Claude plan works in OpenCode." />
 <meta name="twitter:image" content="https://munderdiffl.in/blog/assets/media/opencode-vs-claude-code/hero.png" />
 <meta name="twitter:image:alt" content="Title card on white. OpenCode vs Claude Code in large ink type beside a signpost with two arrows reading any model and Claude plan" />
 
@@ -65,10 +65,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "OpenCode vs Claude Code: Licence, Price and Models Compared",
-  "description": "OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode.",
+  "description": "OpenCode vs Claude Code, checked 28 Dec 2026: licence, price, models, which one asks before it acts, and whether a Claude plan works in OpenCode.",
   "image": ["https://munderdiffl.in/blog/assets/media/opencode-vs-claude-code/hero.png"],
   "datePublished": "2026-10-06T00:00:00.000Z",
-  "dateModified": "2026-11-04T00:00:00.000Z",
+  "dateModified": "2027-01-02T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -99,11 +99,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is OpenCode better than Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Neither wins outright. We think OpenCode is the better fit if you want open source code and a free choice of model, and Claude Code is the better fit if you already pay for a Claude plan. On 6 Oct 2026 OpenCode was MIT licensed and Claude Code's licence file said all rights reserved." } },
-    { "@type": "Question", "name": "Can I use my Claude subscription in OpenCode?", "acceptedAnswer": { "@type": "Answer", "text": "OpenCode's providers page, read 4 Nov 2026, says of plugins for Claude Pro/Max models \"Anthropic explicitly prohibits this\", and OpenCode dropped them in 1.3.0. Its 2.2.3 notes (30 Oct 2026) add a Claude Agent provider using your Claude Code login. An Anthropic API key works, billed per token." } },
-    { "@type": "Question", "name": "Can I use Claude models in OpenCode?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a key you pay for by the token. The Anthropic section of OpenCode's providers page shows a Manually enter API Key option. OpenCode Zen also lists Claude models: Claude Opus 5.5 was $4.00 per 1M input tokens and $20.00 per 1M output tokens on 6 Oct 2026." } },
-    { "@type": "Question", "name": "Does OpenCode have free models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenCode's Zen price list marked 12 models as Free on 6 Oct 2026, Big Pickle among them. The same page says each is available for a limited time, so the list will change. Your prompts still go to a hosted model." } },
-    { "@type": "Question", "name": "Is OpenCode or Codex the better open source agent?", "acceptedAnswer": { "@type": "Answer", "text": "Both have open code: OpenCode is MIT and Codex is Apache 2.0, per GitHub on 6 Oct 2026. Codex is OpenAI's agent, and its README recommends signing in with a ChatGPT plan. OpenCode connects to many providers, and its site says you can log in with a ChatGPT Plus or Pro account there too." } }
+    { "@type": "Question", "name": "Is OpenCode better than Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Neither wins outright. OpenCode fits you if you want open source code and a wide choice of models. Claude Code fits you if you want Anthropic's own agent on a Claude plan. On 28 Dec 2026 OpenCode was under the MIT License, and Claude Code's licence file said all rights reserved." } },
+    { "@type": "Question", "name": "Does OpenCode or Claude Code ask before it acts?", "acceptedAnswer": { "@type": "Answer", "text": "By default, neither asks before most actions. OpenCode 2 allows edits and shell commands without a prompt. Claude Code, from version 2.1.283, starts terminal and VS Code sessions in auto mode, where a classifier model reviews actions and blocks the ones it judges risky. Both can be set to ask. Checked 28 Dec 2026." } },
+    { "@type": "Question", "name": "Can I use my Claude subscription in OpenCode?", "acceptedAnswer": { "@type": "Answer", "text": "OpenCode offers a Claude Agent provider that runs Claude Code on your machine with your Claude plan. Anthropic's legal page, read 28 Dec 2026, says it doesn't permit third-party developers to route requests through Pro or Max credentials on behalf of their users. If your Claude account matters to you, ask Anthropic first or use an API key." } },
+    { "@type": "Question", "name": "Can I use Claude models in OpenCode?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, with an Anthropic API key, billed by use. OpenCode Console also sells Claude models on prepaid credits: on 28 Dec 2026 Claude Opus 5.6 was $4 per million input tokens and $20 per million output tokens, before the fee OpenCode adds when you buy credits." } },
+    { "@type": "Question", "name": "Does OpenCode have free models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenCode's models page listed 11 free entries on 28 Dec 2026, each for a limited time. Ten are chat models, which need no account. They are hosted, so your code leaves your computer, and some may use collected data to improve the model. Read each model's line before you send work code." } },
+    { "@type": "Question", "name": "What is the difference between OpenCode and Codex?", "acceptedAnswer": { "@type": "Answer", "text": "Codex is OpenAI's own agent, and OpenCode connects to 200+ model providers. Both are open source: OpenCode under the MIT License, Codex under Apache 2.0. Codex's README recommends signing in with a ChatGPT plan. OpenCode also accepts a ChatGPT Plus or Pro login. Checked 28 Dec 2026." } }
     
   ]
 }
@@ -183,14 +184,14 @@
       </ol>
     </nav>
     <h1 id="post-title">OpenCode vs Claude Code: Licence, Price and Models Compared</h1>
-    <p class="dek">OpenCode vs Claude Code, checked 6 Oct 2026: licence, price to start, models, where each runs, and whether a Claude subscription works in OpenCode.</p>
+    <p class="dek">OpenCode vs Claude Code, checked 28 Dec 2026: licence, price, models, which one asks before it acts, and whether a Claude plan works in OpenCode.</p>
     <div class="byline">
       <span class="av" aria-hidden="true">MD</span>
       <span>By <strong>Chaitanya Giri</strong></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-06">6 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-11-04">4 Nov 2026</time></span>
+      <span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -208,16 +209,16 @@
       <nav class="toc" aria-label="On this page" id="tocRail">
         <p class="toc-h">On this page</p>
         <ol>
-          <li><a href="#opencode-vs-claude-code-at-a-glance-checked-6-oct-2026">OpenCode vs Claude Code at a glance, checked 6 Oct 2026</a></li>
+          <li><a href="#opencode-vs-claude-code-at-a-glance">OpenCode vs Claude Code at a glance</a></li>
+          <li><a href="#which-one-asks-before-it-acts">Which one asks before it acts?</a></li>
           <li><a href="#which-one-is-open-source">Which one is open source?</a></li>
           <li><a href="#what-does-each-cost-to-start">What does each cost to start?</a></li>
           <li><a href="#which-models-can-each-use">Which models can each use?</a></li>
-          <li><a href="#where-does-each-one-run">Where does each one run?</a></li>
-          <li><a href="#what-does-each-have-that-the-other-lacks">What does each have that the other lacks?</a></li>
+          <li><a href="#what-else-is-different">What else is different?</a></li>
           <li><a href="#can-you-use-a-claude-subscription-in-opencode">Can you use a Claude subscription in OpenCode?</a></li>
-          <li><a href="#opencode-vs-codex">OpenCode vs Codex</a></li>
-          <li><a href="#who-should-pick-which">Who should pick which?</a></li>
+          <li><a href="#which-one-fits-you">Which one fits you?</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
         </ol>
         <div class="walk" aria-hidden="true">
           <div class="walk-track"><div class="walk-fill"></div><img class="walk-sprite px" id="walker" src="/blog/assets/corkboard/cast/kevin-walk-0.png" data-frames="/blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-1.png /blog/assets/corkboard/cast/kevin-walk-0.png /blog/assets/corkboard/cast/kevin-walk-2.png" width="36" height="64" alt=""></div>
@@ -231,16 +232,16 @@
         <details class="toc-m">
           <summary><span class="lblm">On this page</span><span>10 parts <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg></span></summary>
           <ol>
-            <li><a href="#opencode-vs-claude-code-at-a-glance-checked-6-oct-2026">OpenCode vs Claude Code at a glance, checked 6 Oct 2026</a></li>
+            <li><a href="#opencode-vs-claude-code-at-a-glance">OpenCode vs Claude Code at a glance</a></li>
+            <li><a href="#which-one-asks-before-it-acts">Which one asks before it acts?</a></li>
             <li><a href="#which-one-is-open-source">Which one is open source?</a></li>
             <li><a href="#what-does-each-cost-to-start">What does each cost to start?</a></li>
             <li><a href="#which-models-can-each-use">Which models can each use?</a></li>
-            <li><a href="#where-does-each-one-run">Where does each one run?</a></li>
-            <li><a href="#what-does-each-have-that-the-other-lacks">What does each have that the other lacks?</a></li>
+            <li><a href="#what-else-is-different">What else is different?</a></li>
             <li><a href="#can-you-use-a-claude-subscription-in-opencode">Can you use a Claude subscription in OpenCode?</a></li>
-            <li><a href="#opencode-vs-codex">OpenCode vs Codex</a></li>
-            <li><a href="#who-should-pick-which">Who should pick which?</a></li>
+            <li><a href="#which-one-fits-you">Which one fits you?</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
           </ol>
         </details>
         <div class="hero-wrap">
@@ -250,13 +251,13 @@
           </figure>
         </div>
 
-        <p>Pick OpenCode if you want an open source agent that runs almost any model, and Claude Code if you want Anthropic’s own agent on a Claude plan you already pay for. Checked 6 Oct 2026.</p>
-<p>Both read your repo, edit files and run commands. The differences are licence, price, models and login. New to one of them? Read <a href="/blog/what-is-opencode/">what is OpenCode</a> first. See <a href="/blog/opencode-2-0/">what changed in OpenCode 2.0</a> before upgrading. More head to heads sit in our <a href="/blog/topics/comparisons/">Comparisons hub</a>.</p>
+        <p>OpenCode vs Claude Code comes down to models and account. OpenCode fits you if you want an open source agent with models from many makers. Claude Code fits you if you want Anthropic’s own agent on a Claude plan. By default, neither asks before most actions, but Claude Code has a classifier review many of them. Checked 28 Dec 2026.</p>
+<p>This page is on the blog of <a href="https://harnessmd.com/download?src=opencode-vs-claude-code&amp;cta=intro">Munder Difflin</a>, which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the <a href="/blog/how-to-install-and-use-munder-difflin/">install guide</a>.</p>
 
-        <section class="sec" aria-labelledby="opencode-vs-claude-code-at-a-glance-checked-6-oct-2026">
+        <section class="sec" aria-labelledby="opencode-vs-claude-code-at-a-glance">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>01</i></p>
-          <h2 id="opencode-vs-claude-code-at-a-glance-checked-6-oct-2026" tabindex="-1">OpenCode vs Claude Code at a glance, checked 6 Oct 2026 <a class="anchor" href="#opencode-vs-claude-code-at-a-glance-checked-6-oct-2026" aria-hidden="true">#</a></h2>
-<p>OpenCode is open and model neutral, and Claude Code is closed and built around Claude. The rows are our selection, each checked on 6 Oct 2026 against the vendor’s own site, docs or GitHub repo.</p>
+          <h2 id="opencode-vs-claude-code-at-a-glance" tabindex="-1">OpenCode vs Claude Code at a glance <a class="anchor" href="#opencode-vs-claude-code-at-a-glance" aria-hidden="true">#</a></h2>
+<p>Both read your project, edit files and run commands. Checked 28 Dec 2026. Releases updated 30 Dec.</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -275,65 +276,96 @@
 <tr>
 <td>Licence</td>
 <td>MIT</td>
-<td>Proprietary: “All rights reserved”</td>
+<td>“All rights reserved”</td>
 </tr>
 <tr>
-<td>Latest release</td>
-<td>v1.18.34, 30 Sep 2026</td>
-<td>v2.1.291, 6 Oct 2026</td>
+<td>Newest release</td>
+<td><a href="https://github.com/anomalyco/opencode/releases">2.7.0</a>, 29 Dec</td>
+<td><a href="https://github.com/anthropics/claude-code/releases">2.1.358</a>, 24 Dec</td>
 </tr>
 <tr>
-<td>Price to start (6 Oct 2026)</td>
-<td>Free models; Go, $10 a month</td>
-<td>Claude Pro, $20 a month</td>
+<td>Price to start</td>
+<td>Free models, for a limited time</td>
+<td>Claude Pro, $20 billed monthly</td>
 </tr>
 <tr>
 <td>Models</td>
-<td>75+ providers, local models included</td>
-<td>Claude models</td>
+<td>200+ providers, local models too</td>
+<td>Claude</td>
 </tr>
 <tr>
 <td>Runs in</td>
-<td>Terminal, desktop app, IDE extension</td>
-<td>Terminal, IDE, desktop app, web</td>
+<td>Terminal, web app, phone app, desktop app (beta)</td>
+<td><a href="https://code.claude.com/docs/en/overview">Terminal, VS Code, JetBrains, desktop app, web</a>, Claude phone app</td>
 </tr>
 <tr>
-<td>Claude Pro or Max login</td>
-<td>Through the Claude Agent provider (2.2.3, 30 Oct 2026), which uses your Claude Code login</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>Anthropic API key</td>
-<td>Yes</td>
-<td>Yes</td>
+<td>Asks before most actions</td>
+<td>No</td>
+<td>No, but a classifier reviews many</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Sources: <a href="https://opencode.ai/">opencode.ai</a>, the <a href="https://github.com/sst/opencode">OpenCode repo</a> (which GitHub now serves as anomalyco/opencode), <a href="https://claude.com/pricing">Anthropic’s pricing page</a>, the <a href="https://code.claude.com/docs/en/overview">Claude Code docs</a> and the <a href="https://github.com/anthropics/claude-code">Claude Code repo</a>.</p>
+<p>Still on OpenCode 1? See <a href="/blog/opencode-2-0/">what changed in 2.0</a>.</p>
+
+        </section>
+        <section class="sec" aria-labelledby="which-one-asks-before-it-acts">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
+          <h2 id="which-one-asks-before-it-acts" tabindex="-1">Which one asks before it acts? <a class="anchor" href="#which-one-asks-before-it-acts" aria-hidden="true">#</a></h2>
+<p>By default, neither asks before most actions. OpenCode lets them through. Claude Code starts in auto mode, where a classifier model blocks what it judges risky. One hands over the car keys. The other adds a driving instructor.</p>
+<p>From <a href="https://opencode.ai/docs/permissions/">OpenCode’s permissions page</a> and <a href="https://code.claude.com/docs/en/permission-modes">Claude Code’s permission modes page</a>:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>By default</th>
+<th>OpenCode 2</th>
+<th>Claude Code in auto mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edits in your project</td>
+<td>No question</td>
+<td>No question</td>
+</tr>
+<tr>
+<td>Shell commands</td>
+<td>No question</td>
+<td>No routine question; the classifier reviews most that aren’t read-only</td>
+</tr>
+<tr>
+<td>Files outside your project</td>
+<td>No question</td>
+<td>Reads: no question. Edits: the classifier decides</td>
+</tr>
+<tr>
+<td><code>.env</code> files</td>
+<td>The read tool asks; a shell command doesn’t</td>
+<td>No question for reads in your project, unless you add a <a href="https://code.claude.com/docs/en/permissions">rule</a></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Edit tools can’t change project files. Shell commands can, as can General, a helper Plan can start</td>
+<td>In plan mode, its edit tools usually wait for your approval; a shell command can still change files</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Auto mode is the starting mode in a terminal and VS Code on every plan that includes Claude Code, from version 2.1.283. If it isn’t available, say because of the model or your organization’s settings, the session starts in Manual. The desktop app can remember your last choice for a folder. Cloud sessions have no Manual mode. In a wide terminal, <code>/plan</code> can open a sidebar instead of plan mode, and Claude can then edit while it plans. To avoid that, start with <code>claude --permission-mode plan</code>.</p>
+<p>To be asked more:</p>
+<ul>
+<li><strong>Claude Code:</strong> in a terminal, Shift+Tab switches modes, and <code>claude --permission-mode default</code> starts one session in Manual. It asks before most actions that edit files, run shell commands or reach the network.</li>
+<li><strong>OpenCode:</strong> add <code>ask</code> rules to its settings. <a href="/blog/what-is-opencode/">What is OpenCode</a> has a block to copy, and shows where a rule for edits goes.</li>
+</ul>
+<p>Anthropic warns that auto mode “reduces permission prompts but does not guarantee safety”. OpenCode warns that a shell command runs with your user’s rights.</p>
 
         </section>
         <section class="sec" aria-labelledby="which-one-is-open-source">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>02</i></p>
-          <h2 id="which-one-is-open-source" tabindex="-1">Which one is open source? <a class="anchor" href="#which-one-is-open-source" aria-hidden="true">#</a></h2>
-<p>OpenCode is, and Claude Code is not. GitHub listed OpenCode under the MIT licence on 6 Oct 2026. The Claude Code repo is public, but its <a href="https://github.com/anthropics/claude-code/blob/main/LICENSE.md">licence file</a> reads “© Anthropic PBC. All rights reserved.” Our post on <a href="/blog/is-claude-code-open-source/">whether Claude Code is open source</a> covers what that repo does hold.</p>
-<figure class="mg" data-scene="lids"><img src="/blog/assets/media/opencode-vs-claude-code/lids.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two parcels sit side by side. The lid of the parcel marked OpenCode lifts off and a tag reading MIT pops out. A strip of tape wraps the parcel marked Claude Code and a tag reading All rights reserved lands on top."><figcaption>OpenCode is MIT. Claude Code's licence file says all rights reserved. Both from GitHub, 6 Oct 2026.</figcaption></figure>
-
-        </section>
-        <section class="sec" aria-labelledby="what-does-each-cost-to-start">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>03</i></p>
-          <h2 id="what-does-each-cost-to-start" tabindex="-1">What does each cost to start? <a class="anchor" href="#what-does-each-cost-to-start" aria-hidden="true">#</a></h2>
-<p>OpenCode can cost nothing to start, and Claude Code started at $20 a month on 6 Oct 2026. OpenCode’s <a href="https://opencode.ai/docs/zen/">Zen price list</a> marked 12 models as Free on 6 Oct 2026, and says each is available “for a limited time”. <a href="https://opencode.ai/docs/go/">OpenCode Go</a> was an optional plan at $10 a month for open coding models on 6 Oct 2026, with Go Plus at $40.</p>
-<p>On 6 Oct 2026 Anthropic’s pricing page listed Claude Code in Pro ($20 billed monthly, or $17 a month billed annually) and Max (from $100 a month), and not in the Free plan. The docs say an Anthropic Console account works too. Our <a href="/blog/how-much-does-claude-code-cost/">Claude Code pricing</a> post has the full breakdown.</p>
-<figure class="mg" data-scene="jars"><img src="/blog/assets/media/opencode-vs-claude-code/jars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four glass jars stand in a row. Coins drop in one by one: none in the jar marked OpenCode free models, a short stack in OpenCode Go at 10 dollars, a taller stack in Claude Pro at 20 dollars, and the tallest in Claude Max from 100 dollars."><figcaption>Monthly prices to start, from OpenCode's docs and Anthropic's pricing page, 6 Oct 2026.</figcaption></figure>
-<p>Free software is not a free model. Bring your own key to OpenCode and the provider bills you.</p>
-
-        </section>
-        <section class="sec" aria-labelledby="which-models-can-each-use">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
-          <h2 id="which-models-can-each-use" tabindex="-1">Which models can each use? <a class="anchor" href="#which-models-can-each-use" aria-hidden="true">#</a></h2>
-<p>OpenCode connects to almost any model, and Claude Code runs Claude models. OpenCode’s site says “free models included or connect any model from any provider”, with 75+ LLM providers and local models. The Claude Code docs list Anthropic itself plus Amazon Bedrock, Google Cloud’s Agent Platform and Microsoft Foundry as places to get those Claude models.</p>
-<figure class="mg" data-scene="sockets"><img src="/blog/assets/media/opencode-vs-claude-code/sockets.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long power strip marked OpenCode lights up socket by socket as plugs of different shapes click in, with a label reading 75+ providers. Next to it a single wall socket marked Claude Code takes one plug marked Claude and a lamp switches on."><figcaption>OpenCode's site lists 75+ providers. Claude Code runs Claude models. Checked 6 Oct 2026.</figcaption></figure>
+          <h2 id="which-one-is-open-source" tabindex="-1">Which one is open source? <a class="anchor" href="#which-one-is-open-source" aria-hidden="true">#</a></h2>
+<p>OpenCode is. Its <a href="https://github.com/anomalyco/opencode">repository</a> is under the MIT License. Claude Code’s repository is public, but its <a href="https://github.com/anthropics/claude-code/blob/main/LICENSE.md">licence file</a> says “All rights reserved”. See <a href="/blog/is-claude-code-open-source/">is Claude Code open source?</a></p>
+<figure class="mg" data-scene="lids"><img src="/blog/assets/media/opencode-vs-claude-code/lids.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Two parcels sit side by side. The lid of the parcel marked OpenCode lifts off and a tag reading MIT pops out. A strip of tape wraps the parcel marked Claude Code and a tag reading All rights reserved lands on top."><figcaption>OpenCode is MIT. Claude Code's licence file says all rights reserved. Both from GitHub, 28 Dec 2026.</figcaption></figure>
 
           <aside class="usecase" id="usecase" data-feature="subscriptions" data-variants="/blog/assets/corkboard/usecases.json" aria-label="Use case: Munder Difflin" data-nosnippet data-placement="inline" data-event="blog_ad_shown">
   <span class="tape c t-ink"></span>
@@ -351,58 +383,73 @@
 </aside>
 
         </section>
-        <section class="sec" aria-labelledby="where-does-each-one-run">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
-          <h2 id="where-does-each-one-run" tabindex="-1">Where does each one run? <a class="anchor" href="#where-does-each-one-run" aria-hidden="true">#</a></h2>
-<p>Both run in the terminal, in an IDE and in a desktop app, and Claude Code also runs on the web. OpenCode’s site calls it “a terminal interface, desktop app, and IDE extension”, and its repo marks the desktop app as beta. Claude Code’s docs list the terminal, VS Code, JetBrains, a desktop app and a browser version at <a href="http://claude.ai/code">claude.ai/code</a>.</p>
+        <section class="sec" aria-labelledby="what-does-each-cost-to-start">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>04</i></p>
+          <h2 id="what-does-each-cost-to-start" tabindex="-1">What does each cost to start? <a class="anchor" href="#what-does-each-cost-to-start" aria-hidden="true">#</a></h2>
+<p>OpenCode can cost nothing, and Claude Code starts at $20 a month on Claude Pro, checked 28 Dec 2026. US prices before tax; every plan here has usage limits:</p>
+<ul>
+<li><strong>OpenCode:</strong> the app is free, and its <a href="https://opencode.ai/docs/console/models/">free models</a> need no account. <a href="https://opencode.ai/docs/console/go/">OpenCode Go</a>, an optional plan, is $10 a month and Go Plus $40. With your own key, the provider bills you.</li>
+<li><strong>Claude Code:</strong> <a href="https://claude.com/pricing">Pro</a> is $20 billed monthly, or $17 a month billed annually. Max is $100 and Ultra $200. The Free plan doesn’t include it. A <a href="https://code.claude.com/docs/en/setup">Console account</a> pays by use. More in <a href="/blog/how-much-does-claude-code-cost/">Claude Code pricing</a>.</li>
+</ul>
+<p>For work in the EEA, Switzerland or the UK, Claude Code needs a Team, Enterprise or Console account, or a cloud provider such as Amazon Bedrock.</p>
+<figure class="mg" data-scene="jars"><img src="/blog/assets/media/opencode-vs-claude-code/jars.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Four glass jars stand in a row. Coins drop in one by one: none in the jar marked OpenCode free models, a short stack in OpenCode Go at 10 dollars, a taller stack in Claude Pro at 20 dollars, and the tallest in Claude Max at 100 dollars."><figcaption>Monthly prices to start, from OpenCode's docs and Anthropic's pricing page, 28 Dec 2026.</figcaption></figure>
+<p>Free can cost data. Iceman Free and Tidepool Alpha Free keep what they collect and use it to improve the model; Big Pickle and Flint 1.1 Free may use it too. The two free Nemotron models are for trial use only, with nothing personal or confidential. On Claude Pro, Max and Ultra, <a href="https://code.claude.com/docs/en/data-usage">a setting</a> decides whether Anthropic trains on your sessions.</p>
 
         </section>
-        <section class="sec" aria-labelledby="what-does-each-have-that-the-other-lacks">
+        <section class="sec" aria-labelledby="which-models-can-each-use">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>05</i></p>
+          <h2 id="which-models-can-each-use" tabindex="-1">Which models can each use? <a class="anchor" href="#which-models-can-each-use" aria-hidden="true">#</a></h2>
+<p>OpenCode works with models from many makers, and Claude Code runs Claude. <a href="https://opencode.ai/">OpenCode’s site</a> counts “200+ LLM providers through Models.dev, including local models”. Anthropic <a href="https://code.claude.com/docs/en/llm-gateway">doesn’t support</a> sending Claude Code to other makers’ models.</p>
+<figure class="mg" data-scene="sockets"><img src="/blog/assets/media/opencode-vs-claude-code/sockets.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A long power strip marked OpenCode lights up socket by socket as plugs of different shapes click in, with a label reading 200+ providers. Next to it a single wall socket marked Claude Code takes one plug marked Claude and a lamp switches on."><figcaption>OpenCode's site lists 200+ providers. Claude Code runs Claude models. Checked 28 Dec 2026.</figcaption></figure>
+
+        </section>
+        <section class="sec" aria-labelledby="what-else-is-different">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>06</i></p>
-          <h2 id="what-does-each-have-that-the-other-lacks" tabindex="-1">What does each have that the other lacks? <a class="anchor" href="#what-does-each-have-that-the-other-lacks" aria-hidden="true">#</a></h2>
-<p>OpenCode has model choice and open code. Claude Code has cloud features tied to a Claude account. We read both sets of docs on 6 Oct 2026 and picked these.</p>
+          <h2 id="what-else-is-different" tabindex="-1">What else is different? <a class="anchor" href="#what-else-is-different" aria-hidden="true">#</a></h2>
+<p>Language servers, session sharing and what Shift+Tab does.</p>
 <ul>
-<li><strong>OpenCode:</strong> two built in primary agents, Build and Plan, that you switch with Tab. Built in LSP servers, off by default, that can feed diagnostics back to the agent. A <code>/share</code> command that makes a public link to a session. Logins for ChatGPT Plus or Pro and GitHub Copilot.</li>
-<li><strong>Claude Code:</strong> sessions that run in the browser with no local setup. Routines that run on a schedule in the cloud. Remote Control from your phone. A Slack integration that turns a bug report into a pull request.</li>
+<li><strong>Language servers</strong> report code errors as you go. OpenCode 2 <a href="https://opencode.ai/docs/migrate-v1/">“does not run language servers”</a>. Claude Code can, once you install <a href="https://code.claude.com/docs/en/tools-reference">a plugin</a> for your language, though not in cloud sessions.</li>
+<li><strong>Sharing a session:</strong> OpenCode <a href="https://github.com/anomalyco/opencode/releases/tag/v1.19.1">discontinued it</a> in October 2026. Claude Code can share <a href="https://code.claude.com/docs/en/share-sessions">cloud and Remote Control sessions</a> by link. Whoever opens it can read the code, and any keys, that the session shows.</li>
+<li><strong>Shift+Tab:</strong> in OpenCode’s terminal app it switches agents, such as Build and Plan (or type <code>/agents</code>). In Claude Code’s terminal it switches permission modes.</li>
 </ul>
 
         </section>
         <section class="sec" aria-labelledby="can-you-use-a-claude-subscription-in-opencode">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="can-you-use-a-claude-subscription-in-opencode" tabindex="-1">Can you use a Claude subscription in OpenCode? <a class="anchor" href="#can-you-use-a-claude-subscription-in-opencode" aria-hidden="true">#</a></h2>
-<p>OpenCode’s <a href="https://opencode.ai/docs/providers/">providers page</a>, read 4 Nov 2026, says: “There are plugins that allow you to use your Claude Pro/Max models with OpenCode. Anthropic explicitly prohibits this.” It adds that older versions bundled those plugins, “but that is no longer the case as of 1.3.0”.</p>
-<p>Anthropic’s <a href="https://code.claude.com/docs/en/legal-and-compliance">legal page</a>, read 4 Nov 2026, says it “does not permit third-party developers to offer <a href="http://Claude.ai">Claude.ai</a> login into their own applications, or to route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users”, though this does not prevent “an end user from signing in to the unmodified Claude Code binary with their own Claude subscription”.</p>
-<p>OpenCode’s <a href="https://github.com/anomalyco/opencode/releases/tag/v2.2.3">v2.2.3 notes</a> of 30 Oct 2026 add a built in Claude Agent provider: install Claude Code, run <code>claude auth login</code>, and pick Claude Agent in <code>/connect</code> “to use your Claude Code login and models”. Anthropic’s page does not name OpenCode.</p>
-<p>An Anthropic API key does work. The auth menu on the providers page shows “Manually enter API Key”. Zen sells Claude too: on 6 Oct 2026 Claude Opus 5.5 was $4.00 per 1M input tokens and $20.00 per 1M output tokens. The key still cuts fine. The lock was changed.</p>
-<figure class="mg" data-scene="keys"><img src="/blog/assets/media/opencode-vs-claude-code/keys.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. Three labelled keys take turns at a padlock marked OpenCode. The key labelled API key turns and the padlock opens. The key labelled ChatGPT Plus turns and it opens again. The key labelled Claude Pro and Max does not fit and swings back to its place."><figcaption>What OpenCode's providers page said about logins on 6 Oct 2026, before the 2.2.3 Claude Agent provider.</figcaption></figure>
+<p>OpenCode offers it, but read Anthropic’s rules before you connect your account. OpenCode’s <a href="https://opencode.ai/docs/providers/">providers page</a> says: “Use your Claude plan or another Claude Code login. Claude Agent runs Claude Code on your machine”.</p>
+<p>Anthropic’s <a href="https://code.claude.com/docs/en/legal-and-compliance">legal page</a> says it “does not permit third-party developers to offer <a href="http://Claude.ai">Claude.ai</a> login into their own applications, or to route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users”. It also says this doesn’t prevent “an end user from signing in to the unmodified Claude Code binary with their own Claude subscription”, and that it may enforce this “without prior notice”.</p>
+<p>Which of the two covers Claude Agent is for Anthropic to say. If you depend on your account, ask them first, or use an Anthropic API key, billed by use.</p>
 
         </section>
-        <section class="sec" aria-labelledby="opencode-vs-codex">
+        <section class="sec" aria-labelledby="which-one-fits-you">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
-          <h2 id="opencode-vs-codex" tabindex="-1">OpenCode vs Codex <a class="anchor" href="#opencode-vs-codex" aria-hidden="true">#</a></h2>
-<p>OpenCode is the neutral one, and Codex is OpenAI’s own agent. The <a href="https://github.com/openai/codex">Codex repo</a> is Apache 2.0, and its README recommends signing in with a ChatGPT plan. OpenAI’s <a href="https://learn.chatgpt.com/docs/pricing">pricing page</a> listed the CLI from Plus, $20 a month, on 6 Oct 2026. Our view: choose Codex if you only want OpenAI models, and OpenCode if you want to switch. <a href="/blog/codex-cli-vs-claude-code/">Codex vs Claude Code</a> compares the two lab agents.</p>
-
-        </section>
-        <section class="sec" aria-labelledby="who-should-pick-which">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i></p>
-          <h2 id="who-should-pick-which" tabindex="-1">Who should pick which? <a class="anchor" href="#who-should-pick-which" aria-hidden="true">#</a></h2>
-<p>Pick by what you already pay for and how much you care about the licence. We think the price gap matters less than it looks, because a paid model costs money in either tool.</p>
+          <h2 id="which-one-fits-you" tabindex="-1">Which one fits you? <a class="anchor" href="#which-one-fits-you" aria-hidden="true">#</a></h2>
+<p>That depends on your models and the plan you already pay for.</p>
 <ul>
-<li><strong>Pick OpenCode if</strong> you want MIT code, local models, free models to try, or one agent across several providers.</li>
-<li><strong>Pick Claude Code if</strong> you have Claude Pro or Max and want that plan to cover your coding, or you want its web and cloud features.</li>
+<li><strong>OpenCode fits you if</strong> you want open source code, local models, a free model to try, or one agent for several providers.</li>
+<li><strong>Claude Code fits you if</strong> you already pay for Claude, or want a classifier check without writing rules.</li>
+<li><strong><a href="https://github.com/openai/codex">Codex</a> fits you if</strong> you pay for ChatGPT and want OpenAI’s own agent. See <a href="/blog/codex-cli-vs-claude-code/">Codex vs Claude Code</a>.</li>
 </ul>
-<p>Or run both. Nothing stops you installing two agents on one computer. <a href="https://harnessmd.com/download">Munder Difflin</a> is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. You still install each CLI and sign in with your own plan or key, and OpenCode needs our Pro, Max or Teams plan. Start with <a href="/blog/how-to-install-and-use-munder-difflin/">how to install and use it</a>.</p>
-<link rel="stylesheet" href="/blog/assets/media/opencode-vs-claude-code/motion.css"><script defer src="/blog/assets/media/opencode-vs-claude-code/motion.js"></script>
+<p><a href="https://harnessmd.com/download?src=opencode-vs-claude-code&amp;cta=end">Munder Difflin</a> runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. More: <a href="/blog/topics/comparisons/">Comparisons hub</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
-          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>FAQ</span></p>
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is OpenCode better than Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Neither wins outright. We think OpenCode is the better fit if you want open source code and a free choice of model, and Claude Code is the better fit if you already pay for a Claude plan. On 6 Oct 2026 OpenCode was MIT licensed and Claude Code&#39;s licence file said all rights reserved.</p></details>
-          <details><summary>Can I use my Claude subscription in OpenCode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenCode&#39;s providers page, read 4 Nov 2026, says of plugins for Claude Pro/Max models &quot;Anthropic explicitly prohibits this&quot;, and OpenCode dropped them in 1.3.0. Its 2.2.3 notes (30 Oct 2026) add a Claude Agent provider using your Claude Code login. An Anthropic API key works, billed per token.</p></details>
-          <details><summary>Can I use Claude models in OpenCode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with a key you pay for by the token. The Anthropic section of OpenCode&#39;s providers page shows a Manually enter API Key option. OpenCode Zen also lists Claude models: Claude Opus 5.5 was $4.00 per 1M input tokens and $20.00 per 1M output tokens on 6 Oct 2026.</p></details>
-          <details><summary>Does OpenCode have free models?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenCode&#39;s Zen price list marked 12 models as Free on 6 Oct 2026, Big Pickle among them. The same page says each is available for a limited time, so the list will change. Your prompts still go to a hosted model.</p></details>
-          <details><summary>Is OpenCode or Codex the better open source agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Both have open code: OpenCode is MIT and Codex is Apache 2.0, per GitHub on 6 Oct 2026. Codex is OpenAI&#39;s agent, and its README recommends signing in with a ChatGPT plan. OpenCode connects to many providers, and its site says you can log in with a ChatGPT Plus or Pro account there too.</p></details>
+          <details open><summary>Is OpenCode better than Claude Code?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Neither wins outright. OpenCode fits you if you want open source code and a wide choice of models. Claude Code fits you if you want Anthropic&#39;s own agent on a Claude plan. On 28 Dec 2026 OpenCode was under the MIT License, and Claude Code&#39;s licence file said all rights reserved.</p></details>
+          <details><summary>Does OpenCode or Claude Code ask before it acts?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>By default, neither asks before most actions. OpenCode 2 allows edits and shell commands without a prompt. Claude Code, from version 2.1.283, starts terminal and VS Code sessions in auto mode, where a classifier model reviews actions and blocks the ones it judges risky. Both can be set to ask. Checked 28 Dec 2026.</p></details>
+          <details><summary>Can I use my Claude subscription in OpenCode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>OpenCode offers a Claude Agent provider that runs Claude Code on your machine with your Claude plan. Anthropic&#39;s legal page, read 28 Dec 2026, says it doesn&#39;t permit third-party developers to route requests through Pro or Max credentials on behalf of their users. If your Claude account matters to you, ask Anthropic first or use an API key.</p></details>
+          <details><summary>Can I use Claude models in OpenCode?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes, with an Anthropic API key, billed by use. OpenCode Console also sells Claude models on prepaid credits: on 28 Dec 2026 Claude Opus 5.6 was $4 per million input tokens and $20 per million output tokens, before the fee OpenCode adds when you buy credits.</p></details>
+          <details><summary>Does OpenCode have free models?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. OpenCode&#39;s models page listed 11 free entries on 28 Dec 2026, each for a limited time. Ten are chat models, which need no account. They are hosted, so your code leaves your computer, and some may use collected data to improve the model. Read each model&#39;s line before you send work code.</p></details>
+          <details><summary>What is the difference between OpenCode and Codex?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Codex is OpenAI&#39;s own agent, and OpenCode connects to 200+ model providers. Both are open source: OpenCode under the MIT License, Codex under Apache 2.0. Codex&#39;s README recommends signing in with a ChatGPT plan. OpenCode also accepts a ChatGPT Plus or Pro login. Checked 28 Dec 2026.</p></details>
+        </section>
+        <section class="sec sources" aria-labelledby="sources">
+          <p class="sec-n" aria-hidden="true" data-nosnippet><i>10</i><span>Sources</span></p>
+          <h2 id="sources" tabindex="-1">Sources <a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+<p>The makers’ pages linked above, read 28 Dec 2026, releases on 30 Dec.</p>
+<link rel="stylesheet" href="/blog/assets/media/opencode-vs-claude-code/motion.css"><script defer src="/blog/assets/media/opencode-vs-claude-code/motion.js"></script>
+
         </section>
 
         <p class="filed"><span>Filed under</span><a class="chip c-comparisons" href="/blog/topics/comparisons/">Comparisons</a><a class="chip c-plain" href="/blog/tags/claude-code/">Claude Code</a><a class="chip c-plain" href="/blog/tags/cli-agents/">CLI Agents</a><a class="chip c-plain" href="/blog/tags/open-source/">Open Source</a><a class="chip c-plain" href="/blog/tags/cost/">Cost</a></p>

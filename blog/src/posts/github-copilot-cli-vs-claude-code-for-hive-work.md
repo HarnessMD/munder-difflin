@@ -1,120 +1,110 @@
 ---
-title: "Claude Code vs GitHub Copilot: CLI, Editor and Pricing Compared"
-description: "Claude Code vs GitHub Copilot, checked 29 Sep 2026: Copilot CLI and the editor, AI Credits vs Claude plans, models, hooks, and when to pick each."
+title: "Claude Code vs Copilot CLI: How the Two Terminal Agents Compare"
+description: "Copilot CLI vs Claude Code, checked 28 Dec 2026: who asks before it acts, hooks, MCP servers, parallel work, spending caps, and how to run both on one repo."
 date: 2026-07-03
-updated: 2026-12-27
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
-primaryKeyword: "claude code vs github copilot"
-secondaryKeywords: ["github copilot vs claude code", "copilot cli vs claude code", "github copilot cli vs claude code", "claude code vs github copilot pricing", "is claude code better than copilot"]
-tags: ["Comparisons", "Claude Code", "Copilot CLI", "GitHub Copilot", "Engines"]
-author:
-  name: Chaitanya Giri
-  initials: CG
+primaryKeyword: "copilot cli vs claude code"
+secondaryKeywords: ["github copilot cli vs claude code", "claude code vs copilot cli", "copilot harness vs claude code", "is claude code better than copilot"]
+tags: ["Comparisons", "Claude Code", "GitHub Copilot", "Engines"]
 faq:
-  - q: "Is Claude Code better than GitHub Copilot?"
-    a: "For long, multi-file agent work that you hand off and review, Claude Code is usually the stronger tool, because its hooks, permission modes and background sessions go further. For as-you-type completions, IDE coverage and models from several labs on one bill, Copilot is better value. Many developers keep Copilot in the editor and use Claude Code for bigger tasks."
   - q: "Is Copilot CLI the same as Copilot in VS Code?"
-    a: "No. They are separate clients on the same Copilot subscription. Copilot CLI is a terminal agent you start with the copilot command, much like claude, while Copilot in VS Code adds completions, chat and agent mode inside the editor. Both draw on the same monthly AI Credits for chat and agent work."
-  - q: "Can GitHub Copilot use Claude models?"
-    a: "Yes. On 29 Sep 2026 GitHub's supported models page listed Claude Sonnet 5.5, Opus 5.5 and Fable 5.1, plus older Claude models, in Copilot Chat and Copilot CLI. You choose them with /model or --model, and each one spends AI Credits at its own token rate. That gives you Claude models, not the Claude Code tool itself."
-  - q: "Does Copilot still bill premium requests?"
-    a: "Not on the current billing platform. GitHub moved Copilot to usage-based billing on 1 June 2026, so chat, agent and CLI use now spends AI Credits worth one US cent each, priced by tokens. Copilot CLI 1.0.89's own billing help still mentions premium requests, but only for accounts on the legacy platform."
+    a: "No. They are two ways into the same Copilot plan. Copilot CLI is an agent in your terminal that you start with `copilot`. Copilot in VS Code adds completions, chat and agent mode inside the editor. Chat, agent and CLI use all spend the same AI credits. Checked 28 Dec 2026."
+  - q: "Is Copilot CLI free?"
+    a: "You can start for free. GitHub's docs, read 28 Dec 2026, say all plans include Copilot CLI, Copilot Free included. Free comes with an allowance of AI credits, picks the model for you, and can't buy extra credits. If your company provides Copilot, an administrator can switch the CLI off."
   - q: "Does Copilot CLI read CLAUDE.md?"
-    a: "Yes. GitHub's custom instructions docs list `AGENTS.md`, `CLAUDE.md` (also `.claude/CLAUDE.md`) and `GEMINI.md` among the files Copilot CLI loads, next to `.github/copilot-instructions.md`. A repo already set up for Claude Code gives Copilot CLI the same project rules without a second file."
+    a: "Yes. GitHub's docs, read 28 Dec 2026, list `CLAUDE.md`, `.claude/CLAUDE.md`, `AGENTS.md` and `GEMINI.md` next to Copilot's own instruction files. It combines the files it finds and sets no general order between them, so avoid rules that contradict each other."
+  - q: "What is the Copilot harness in VS Code?"
+    a: "It is the program that runs a Copilot agent session in the editor. VS Code's docs, read 28 Dec 2026, say it shares its core with Copilot CLI and the Copilot app. VS Code offers a Claude harness and a Codex harness too. Choosing a Claude model in Copilot doesn't switch you to the Claude harness."
+  - q: "Does Copilot CLI still use premium requests?"
+    a: "For most people, no. GitHub moved all Copilot plans to AI credits on 1 June 2026. Its docs, read 28 Dec 2026, keep premium requests only for Copilot Pro and Pro+ subscribers on an existing annual plan who stayed on the old billing."
 ---
 
-Claude Code is the stronger choice for long, multi-file agent work driven from the terminal. GitHub Copilot is the better value if you want completions as you type, models from several labs and GitHub-native agents on one bill. Plenty of developers pay for both.
+Copilot CLI vs Claude Code: pick Copilot CLI if your work lives in GitHub issues and pull requests, or if you want models from several labs. Pick Claude Code if you hand over whole tasks, want local sessions that outlive the terminal, or need more hooks for scripts. For developers who work in the terminal. Checked 28 Dec 2026.
 
-By Copilot, people mean either the Copilot CLI (`copilot`, a terminal agent much like `claude`) or Copilot inside VS Code and JetBrains. This page covers both, checked on 29 Sep 2026. Both teams ship so often that a comparison table has the shelf life of an open carton of milk, hence the date.
-
-## What is the difference between Claude Code and GitHub Copilot?
-
-Claude Code is an agent first, and GitHub Copilot is a platform. Claude Code takes a task, reads the repo, edits files, runs commands and checks its own work, using Anthropic's models only. If you are on a Max plan, [our Max plan guide](/blog/claude-code-max-plan-tips/) covers how to make that usage last.
-
-Copilot started as autocomplete and grew outwards: completions and next edit suggestions, chat and agent mode, the Copilot CLI, a cloud agent that opens pull requests, and a model picker spanning OpenAI, Anthropic, Google, xAI and others.
-
-If you write most of the code yourself and want help line by line, Copilot is built for that. If you hand off whole tasks and review diffs, Claude Code is.
-
-## Claude Code vs GitHub Copilot at a glance
-
-We ran both version commands on macOS on 29 Sep 2026:
-
-```
-$ claude --version
-2.1.284 (Claude Code)
-$ copilot --version
-GitHub Copilot CLI 1.0.89.
-Run 'copilot update' to check for updates.
-```
-
-{% img "note-1" %}
-
-| | Claude Code | GitHub Copilot |
-|---|---|---|
-| Version checked | 2.1.284 | CLI 1.0.89 |
-| Where it runs | Terminal, VS Code, JetBrains, desktop app, web | VS Code, Visual Studio, JetBrains, Xcode, Eclipse, GitHub.com, terminal |
-| Completions as you type | No | Yes, unlimited on paid plans |
-| Models | Claude only (Fable, Opus, Sonnet, Haiku by plan) | OpenAI, Anthropic, Google, xAI, Moonshot, Microsoft, or `auto` |
-| Project instructions | `CLAUDE.md`, can also read `AGENTS.md` | `.github/copilot-instructions.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` |
-| Hooks | 33 events, such as PreToolUse and Stop | 14 events, such as preToolUse and agentStop |
-| Headless run | `claude -p` | `copilot -p` |
-| Parallel work | Subagents, background sessions (`--bg`) | Subagents, `--fleet` |
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=github-copilot-cli-vs-claude-code-for-hive-work&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
 
 ## Copilot CLI vs Claude Code: how do the terminal agents compare?
 
-Closely: both have a plan mode, a headless `-p` mode, MCP servers, skills, custom agents, hooks and session resume. The differences, read from each tool's `--help` on 29 Sep 2026:
+Closely: both have a plan mode, run from a script with `-p`, pick up old sessions with `--resume`, and take MCP servers, skills, custom agents and hooks. Each is a harness, the program around the model that gives it tools, permissions and memory. Copilot CLI runs Claude models too, so what you choose here is the harness.
 
-* **GitHub is built in on the Copilot side.** Copilot CLI ships GitHub's MCP server by default (`--disable-builtin-mcps` turns it off), so issues, pull requests and Actions need no setup. Claude Code reaches GitHub through `gh` or an MCP server you add.
-* **Spending caps differ.** Copilot CLI has `--max-ai-credits` per session, and its autopilot mode (`--mode autopilot`) pauses after 5 automatic continuations unless you raise `--max-autopilot-continues`. Claude Code's closest cap is `--max-budget-usd`, which only works with `--print`.
-* **Parallelism differs.** `copilot --fleet` runs one prompt as parallel subagents. Claude Code has subagents too, and `claude --bg` starts a background session that `claude attach` picks up later.
-* **Model choice differs.** `copilot --model auto` lets Copilot pick the model. `claude --model` takes aliases such as `opus`, `sonnet` and `fable`; the default is Opus 5.6 on Pro, Max, Ultra and Team and Opus 5.5 on Enterprise (27 Dec 2026), per [Anthropic's model docs](https://code.claude.com/docs/en/model-config).
-* **Permissions are shaped differently.** Copilot uses `--allow-tool`, `--deny-tool` and `--allow-all` (also spelled `--yolo`). Claude Code uses permission modes plus `--allowedTools` and `--disallowedTools`.
+The differences, from both makers' docs, read 28 Dec 2026:
 
-Copilot CLI can run the same Claude models, so the harness is the dividing line: Claude Code has the wider hook surface and first class background sessions, Copilot CLI has GitHub itself. Per [GitHub's custom instructions docs](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions), Copilot CLI also reads `CLAUDE.md`, so switching does not mean rewriting your project rules.
+* **GitHub is built in on the Copilot side.** [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) sets up GitHub's MCP server by itself when you are signed in. `--disable-builtin-mcps` turns it off. In Claude Code you [add a GitHub server](https://code.claude.com/docs/en/mcp) yourself.
+* **One asks, the other mostly doesn't.** In [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools) the default is manual: you say yes to what isn't approved yet, such as a file edit. You can let a model judge instead. Claude Code has started in [auto mode](https://code.claude.com/docs/en/permission-modes) since version 2.1.283, in the terminal and in VS Code, unless a setting says otherwise. A model then checks the actions instead of you. Anthropic says this doesn't guarantee safety. From a script it starts in manual mode, and what you haven't allowed is denied.
+* **Shift+Tab does different things.** In Claude Code it changes the permission mode, so you can go back to being asked. In Copilot CLI it moves between standard, plan and autopilot mode. Autopilot keeps working without a new prompt from you. What it may do is a separate setting.
+* **Parallel work is built differently.** Copilot CLI runs several sessions side by side, with a [sidebar](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions) to switch, until you quit it. `/fleet` splits one prompt among subagents, which Claude Code has too. `claude --bg` starts sessions that keep running after you close the terminal, and [`claude agents`](https://code.claude.com/docs/en/agent-view) shows them on one screen (a research preview).
 
-## Is Claude Code better than Copilot in VS Code?
+## The two command line tools at a glance
 
-Not for typing help: Copilot gives completions and next edit suggestions as you type, which spend no AI Credits on paid plans, and Claude Code has none. Its VS Code and JetBrains extensions are a panel for the agent, with inline diffs, @ mentions, plan review and history, running the same engine as the CLI.
+| | Copilot CLI | Claude Code |
+| --- | --- | --- |
+| Install | [npm, WinGet, Homebrew or a script](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) | [A script, Homebrew, WinGet, npm, apt, dnf or apk](https://code.claude.com/docs/en/setup) |
+| Instruction files | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | `CLAUDE.md`, or `AGENTS.md` if there is no `CLAUDE.md` |
+| By default | Asks you | Auto mode, a model checks |
+| From a script | `copilot -p` | `claude -p` |
+| Parallel work | Sessions sidebar, `/fleet`, `--worktree` | `--bg`, `claude agents`, `--worktree` |
+| Hook events | [14](https://docs.github.com/en/copilot/reference/hooks-reference) | [35](https://code.claude.com/docs/en/hooks) |
+| MCP servers | GitHub's is built in, more with `/mcp` | You add them with `claude mcp add` |
+| Models | OpenAI, Anthropic, Google, Microsoft, Moonshot AI, xAI | Claude. Opus 5.6 is the default on Pro, Max, Ultra and Team |
+| Your own spending cap | `/limits set max-ai-credits`, or `--max-ai-credits` with `-p` | `--max-budget-usd`, only with `-p` |
+| At the plan's limit | Wait for the 1st of the month, upgrade, or set a budget (paid plans) | Wait for the five hour or weekly reset, upgrade, or turn on usage credits |
 
-Copilot's agent mode covers similar ground to Claude Code's panel, with any model on your plan. The two coexist in one editor: Copilot for completions, Claude Code for the tasks you hand off.
+Copilot's own cap is soft: the answer that is running gets finished first. It is in public preview, and 30 credits is the minimum. GitHub's pages disagree on how far it reaches. The [guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) says it counts for the whole session, the command reference says for each response. So look at your usage after the first day. For Claude's two clocks, see our [Claude Code limits page](/blog/codex-vs-claude-code-usage-limits/).
 
-## How much do Claude Code and GitHub Copilot cost?
+## Is Claude Code better than Copilot?
 
-As of 29 Sep 2026, Copilot is cheaper to start: free, then Pro at $10 a month, while Claude Code needs Claude Pro at $20 a month ($17 yearly) or API credit.
+For tasks you hand over, we think so. For help while you type, get Copilot: in the editor it **completes as you type**. Claude Code **takes the whole task**, and **you review** the result. Copilot CLI is closer to Claude Code here: it is an agent for tasks, not for completions.
 
-| Checked 29 Sep 2026 | Claude Code | GitHub Copilot |
-|---|---|---|
-| Free option | None. The Free Claude plan does not include Claude Code | Copilot Free: 2,000 completions a month, limited chat and agent use, Copilot CLI included |
-| Cheapest paid individual plan | Pro: $20 a month, or $17 a month billed yearly ($200 up front) | Pro: $10 a month. No yearly price listed |
-| Top individual plan | Ultra: $200 a month (Max is $100). Monthly only (27 Dec 2026) | Max: $100 a month (Pro+ is $39). No yearly price listed |
-| Team or business seat | Team Standard: $25 a seat a month, or $20 billed yearly. Team Premium: $125 a seat, or $100 billed yearly | Business: $19 a seat a month. No yearly price listed |
-| Enterprise | $20 a seat a month, billed yearly only, plus usage at API rates | $39 a seat a month, on GitHub Enterprise Cloud. No yearly price listed |
-| What the plan includes | Usage limits, not credits, shared with Claude chat: weekly, plus five-hour (not on verified Ultra accounts). Max gives 5x Pro's usage, Ultra 10x a week (27 Dec 2026), a Premium seat 5x a Standard seat. Anthropic's pricing page says there's no fixed message count. Usage based Enterprise includes no usage: all of it bills at API rates | AI Credits (since 1 June 2026) at one cent each, priced by tokens: Pro 1,500 (1,000 base plus 500 flex), Pro+ 7,000 (3,900 plus 3,100), Max 20,000 (10,000 plus 10,000). Business 1,900 and Enterprise 3,900 a seat, pooled across the organisation. Flex can change. Completions unlimited on paid plans |
-| What happens at the limit | Wait for the five-hour or weekly reset, or move up a plan. On Pro, Max and Ultra, turn on usage credits: prepaid, at API rates, under a monthly spending cap you set or no cap. On Team and seat based Enterprise, usage credits stay off until an Owner turns them on (Team prepays, Enterprise is billed monthly), and Owners set org and user spend limits | Wait for the reset at 00:00 UTC on the 1st, or upgrade. Individuals keep working only after they set a dollar budget, and extra credits bill at one cent each. On Business and Enterprise, paid usage past the pool is on by default; admins set budgets or turn it off, and Copilot then pauses until the 1st |
-| Pay per use | API credit through a Claude Console account, billed per token at API rates, no plan needed | Extra AI Credits at one cent each on top of a paid plan. Free cannot buy extra credits |
+<figure class="mg" data-scene="piano"><img src="/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/piano.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two pianos in a bright room. At the left one a person plays and a small agent presses the next key just before the finger lands, labelled completes as you type. At the right one an agent plays the whole piece with four arms while the person sits in an armchair, labelled takes the whole task. Then the person points at one bar, labelled you review, and the agent plays it again. Tapping the scene plays it again."><figcaption>Copilot completes as you type. Claude Code takes the whole task, and you review.</figcaption></figure>
 
-Sources, read 29 Sep 2026: Claude's [pricing page](https://claude.com/pricing), [Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan), [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), [Team and Enterprise extra usage](https://support.claude.com/en/articles/12005970) and [setup](https://code.claude.com/docs/en/setup) docs; GitHub's [plans page](https://github.com/features/copilot/plans), [plans docs](https://docs.github.com/en/copilot/get-started/plans), the [1 June billing changelog](https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans) and billing docs for [individuals](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) and [organisations](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing).
+**Pick Copilot CLI if:**
 
-The practical difference is the meter. Copilot gives you a monthly pot of credits, then bills a cent a credit against your budget or waits for the 1st. Claude Code gives you a weekly limit, plus a five-hour one except on verified Ultra accounts, that reset on their own, then bills API rates only if you turn on usage credits. Copilot's cheapest plan, top individual plan and business seat all cost less (Claude's Enterprise seat is cheaper, $20 against $39, but every token is billed on top), and only Claude lists a yearly price.
+* issues and pull requests on GitHub are where your work starts;
+* you want GPT, Gemini and Claude in one tool;
+* you already pay for Copilot, or want to start for $0.
 
-## Can Copilot use Claude models or Claude Code?
+**Pick Claude Code if:**
 
-Copilot can use Claude models and hand work to a Claude agent on GitHub, but neither is the Claude Code CLI on your machine. GitHub's supported models page, checked 29 Sep 2026, lists Claude Sonnet 5.5, Opus 5.5 and Fable 5.1 in Copilot Chat and Copilot CLI. You can also assign an issue to Anthropic's Claude agent on GitHub.com, which works in the cloud and opens a pull request; GitHub marks that as public preview and bills it in AI Credits plus Actions minutes. Running `claude` locally still takes a Claude plan or API key.
+* you describe a task, let it work across many files and review the result;
+* you want sessions on your machine that keep running after you close the terminal;
+* your own scripts should step in at many points: it has 35 hook events, Copilot CLI 14.
 
-## Can you run Claude Code and Copilot CLI side by side?
+## What do Copilot CLI and Claude Code cost?
 
-Yes, and because Copilot CLI reads `CLAUDE.md`, both agents see the same project rules. You can do it by hand with two terminals and a git worktree each, or use [Munder Difflin](https://harnessmd.com/download), free and open source, which hires both as agents on one floor. There, Copilot needs our Pro, Max or Teams plan.
+Copilot CLI is in every Copilot plan, Copilot Free included, while Claude Code needs a paid Claude plan or pay as you go. **Copilot Pro, $10** a month, has **Sonnet 5.6**. On personal plans, **Opus 5.6** starts at **Pro+, $39**. **Claude Pro, $20**, has Opus 5.6 **up to your limit**. US prices before tax, from [GitHub's plans docs](https://docs.github.com/en/copilot/get-started/plans) and [claude.com/pricing](https://claude.com/pricing), read 28 Dec 2026.
 
-Checked against tag v0.5.3 of the app repo: `src/shared/agentProvider.ts` lists twelve CLIs, Claude Code and Copilot among them. Claude Code can run Michael, the orchestrator, and takes messages between turns. Copilot is driven in print mode, `copilot -p "<prompt>" -s --allow-all-tools --no-ask-user`, with the autonomy flags added only when the floor's auto mode is on. That process exits after each prompt, so the Copilot entry sets `canReceiveInbox: false`: mail for a Copilot worker goes to Michael instead, and `modelProvidersForAgent` in `src/renderer/src/store/config.ts` keeps Copilot off the orchestrator list. That is a real limit, so give Copilot workers self-contained tasks. [The Copilot agent setup guide](/blog/how-to-add-a-github-copilot-cli-agent/) walks through hiring one, and [what a multi-agent harness is](/blog/what-is-a-multi-agent-harness/) explains the rest of the floor.
+<figure class="mg" data-scene="lift"><img src="/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/lift.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two lifts side by side. In the left one a person with a ticket reading Copilot Pro, $10 rides up to a floor labelled Sonnet 5.6. The top button only blinks, and a sign folds out: Opus 5.6: Pro+, $39. In the right lift a ticket reading Claude Pro, $20 goes straight to the top, where an egg timer ticks, labelled up to your limit. Tapping the scene plays it again."><figcaption>Copilot Pro, $10: Sonnet 5.6. Opus 5.6: Pro+, $39. Claude Pro, $20: Opus, up to your limit. Read 28 Dec 2026.</figcaption></figure>
 
-{% img "note-2" %}
+For work in the EEA, Switzerland or the UK, take Claude Team or Enterprise. Anthropic's consumer terms ([EEA, Switzerland](https://assets.claude.com/399b2834d66aef85393d3c0ebe02a68c58dd59a3.pdf), [UK](https://assets.claude.com/cd099a54334ea9929bbd4747c17a95fdfe654021.pdf)) rule out business use of the personal plans.
 
-## Which should you pick: Claude Code or GitHub Copilot?
+## Can Copilot use Claude models?
 
-**Pick Claude Code if** you hand off whole tasks and review diffs, your changes span many files, you want hooks and background sessions, or you already pay for Claude Pro or Max.
+Yes, but that isn't Claude Code. In Copilot CLI you choose one with `/model`, and it spends your Copilot credits. If you choose Opus 5.6 inside Copilot, [GitHub's docs](https://docs.github.com/en/copilot/reference/ai-models/supported-models) say, Anthropic keeps your prompts and outputs by default for its safety checks. The same goes for Fable.
 
-**Pick GitHub Copilot if** you want completions as you type, several labs' models on one bill, your work lives in GitHub issues and pull requests, or you want a free tier and a $10 plan.
+GitHub also has a [Claude agent](https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents), in public preview, that takes an issue and can open a pull request. Its model list, read 28 Dec 2026, has Opus 4.8 and Fable 5.2, not Opus 5.6.
 
-**Pick both if** you want Copilot's completions and Claude Code for agent work. Copilot Pro plus Claude Pro came to $30 a month on 29 Sep 2026.
+## Can you use Claude Code and Copilot CLI together?
+
+Yes. Start each one in its own git worktree, so they don't edit the same files. If Claude Code is new to the repo, run `claude` once first and accept the trust prompt:
+
+```bash
+claude -w auth
+copilot --worktree=docs
+```
+
+[Copilot CLI reads](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions) `CLAUDE.md`, so one file is enough: **same rules, two agents**.
+
+<figure class="mg" data-scene="doormat"><img src="/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/doormat.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A hallway with two front doors and one notice on the wall, labelled with the name of Claude's rules file. A small agent with muddy boots comes in through each door. Both read the notice, look at their boots, wipe their feet in step and walk to two desks, labelled same rules, two agents. Tapping the scene plays it again."><figcaption>One rules file: same rules, two agents.</figcaption></figure>
+
+[Munder Difflin](https://harnessmd.com/download?src=github-copilot-cli-vs-claude-code-for-hive-work&cta=end) can run both in one office, on subscriptions you already pay for. Two limits: Copilot doesn't start on our Free plan (Pro, Max or a Teams seat has it), and it reports no live status to the app, so give it tasks that stand alone. Here is [how to add a Copilot agent](/blog/how-to-add-a-github-copilot-cli-agent/).
+
+Other terminal agents are in our [Copilot CLI alternatives](/blog/github-copilot-cli-alternatives/) and the [Comparisons hub](/blog/topics/comparisons/).
+
+## Sources
+
+The pages of GitHub and Anthropic linked above, and VS Code's page on [agent harnesses](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses), all read 28 Dec 2026.
+
+<link rel="stylesheet" href="/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/motion.css"><script defer src="/blog/assets/media/github-copilot-cli-vs-claude-code-for-hive-work/motion.js"></script>

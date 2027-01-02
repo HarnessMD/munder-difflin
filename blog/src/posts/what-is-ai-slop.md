@@ -63,6 +63,8 @@ Then show the draft without the CUT sentences, and list the CHECK sentences. Add
 
 The first prompt borrows two ideas from Anthropic's page on [reducing hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations), read 27 Dec 2026 and written for Claude: tell it to use only what you provide, and let it admit what it doesn't know. The same page says such techniques reduce made up facts but don't remove them entirely. So read the result against your notes.
 
+Not sure yet what belongs in the brief? Have the AI [ask you questions first](/blog/reverse-prompting/).
+
 <figure class="mg" data-scene="facts"><img src="/blog/assets/media/what-is-ai-slop/facts.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person puts three coloured blocks on an agent's workbench, labelled my facts. The agent fits them into a page, pushes a tub of grey foam away, and hangs a yellow flag reading MISSING in the gap that is left. The person brings the right block from a filing cabinet and it clicks in. Tapping the scene plays it again."><figcaption>Build from my facts. A gap gets a MISSING flag, not padding.</figcaption></figure>
 
 ## How do you spot AI slop in your own draft?

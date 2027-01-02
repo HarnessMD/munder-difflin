@@ -599,29 +599,15 @@
     "youtube": []
   },
   "claude-code-vs-cursor": {
-    "title": "Claude Code vs Cursor: Which Is Better in 2026?",
+    "title": "Claude Code vs Cursor (Now Grok Build): Which Should You Pick?",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/claude-code-vs-cursor/hero.png",
-      "alt": "Hand drawn sketch: a yellow character with a magnifying glass between two windows labelled claude code and cursor",
-      "prompt": "Hero image for a blog post titled \"Claude Code vs Cursor: Which Is Better in 2026?\". The post is about: Claude Code vs Cursor, checked 14 Sep 2026: where each runs, models, plans, the new Claude Code weekly limits, parallel agents and using both.",
+      "alt": "Pixel art. A long yellow car with a front at each end stands in a sunny office. At the end with the plate Cursor, a person drives and a small agent points at a map. At the end with the plate Claude Code, a small agent drives while a person leans back with a coffee and their feet up. A cat sits on the roof. Title: Claude Code or Cursor?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/claude-code-vs-cursor/note-1.png",
-        "alt": "Hand drawn sketch: two windows side by side with a character inspecting one",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/claude-code-vs-cursor/note-2.png",
-        "alt": "Hand drawn sketch: a character presenting a board on an easel",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "claude-squad-alternative": {
     "title": "Looking for a Claude Squad Alternative?",
@@ -1136,29 +1122,15 @@
     "youtube": []
   },
   "github-copilot-cli-vs-claude-code-for-hive-work": {
-    "title": "GitHub Copilot CLI vs Claude Code as Hive Workers",
+    "title": "Claude Code vs Copilot CLI: How the Two Terminal Agents Compare",
     "category": "comparisons",
     "hero": {
       "file": "assets/media/github-copilot-cli-vs-claude-code-for-hive-work/hero.png",
-      "alt": "Illustration: GitHub Copilot CLI vs Claude Code as Hive Workers",
-      "prompt": "Hero image for a blog post titled \"GitHub Copilot CLI vs Claude Code as Hive Workers\". The post is about: How GitHub Copilot CLI and Claude Code behave as agent engines inside a multi-agent harness: hooks, inbox mail, orchestration, session lifecycle — and why the right answer is to run both.",
+      "alt": "Pixel art. A person writes on a sheet of paper as wide as the room with a giant pencil, and a small agent on their arm holds the end of it and finishes the line. Behind them a second agent carries a whole desk away over its head, with a chair, a lamp, a plant and a tall pile of paper on it. The person stares with an open mouth. Title: Claude Code or GitHub Copilot?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/github-copilot-cli-vs-claude-code-for-hive-work/note-1.png",
-        "alt": "Hand-drawn sketch from “GitHub Copilot CLI vs Claude Code as Hive Workers”",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/github-copilot-cli-vs-claude-code-for-hive-work/note-2.png",
-        "alt": "Hand-drawn sketch from “GitHub Copilot CLI vs Claude Code as Hive Workers”",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "give-claude-code-long-term-memory": {
     "title": "Claude Code Memory: What It Remembers by Itself, and How to Correct It",
@@ -4710,29 +4682,15 @@
     "youtube": []
   },
   "what-is-opencode": {
-    "title": "What Is OpenCode? Install, Pricing and How It Compares",
+    "title": "What Is OpenCode? What's Free, What You Pay and the Licence",
     "category": "concepts",
     "hero": {
       "file": "assets/media/what-is-opencode/hero.png",
-      "alt": "Hand drawn sketch: a lightning bolt wired through a bell to a yellow character at a terminal, labelled 75+ providers, local too, and one agent, any model",
-      "prompt": "Hero image for a blog post titled \"What Is OpenCode? Install, Pricing and How It Compares\". The post is about: OpenCode is Anomaly's MIT licensed coding agent for the terminal. What it is, how to install it, what it costs, and how it compares with Claude Code and Codex.",
+      "alt": "Pixel art. A small agent sits on a desk with its head open at the top. Beside it a wall of small drawers, each with a different glowing bulb, has a sign that reads any model. A person on a stepladder puts a bulb shaped like a potato into the agent's head, and the agent beams. Title: What is OpenCode?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },
-    "inline": {
-      "note-1": {
-        "file": "assets/media/what-is-opencode/note-1.png",
-        "alt": "Hand drawn sketch: a bell ringing next to a yellow character with both arms up",
-        "prompt": "",
-        "status": "ready"
-      },
-      "note-2": {
-        "file": "assets/media/what-is-opencode/note-2.png",
-        "alt": "Hand drawn sketch: a yellow character at a desk typing into a terminal",
-        "prompt": "",
-        "status": "ready"
-      }
-    },
-    "youtube": []
+    "inline": {}
   },
   "open-source-ai-agents": {
     "title": "Best Open Source AI Agents: 10 Picks by Job, Checked 1 Oct 2026",
@@ -7093,7 +7051,7 @@
     "category": "ai-tools",
     "hero": {
       "file": "assets/media/magic-eraser-google-photos/hero.png",
-      "alt": "Title card on white. The title Magic Eraser in Google Photos over a yellow underline, the line Remove a person from a photo, no subscription required, a mint pill reading 3 GB RAM, Android 8.0 or iOS 18 and a sky pill reading App only. On the right a soft white polaroid with a yellow clip holding a sky and mint lawn photo with two yellow sparkles.",
+      "alt": "Title card on white. The title Magic Eraser in Google Photos over a yellow underline, the line Remove a person from a photo, no subscription required, a mint pill reading 3 GB RAM, Android 11 or iOS 18 and a sky pill reading App only. On the right a soft white polaroid with a yellow clip holding a sky and mint lawn photo with two yellow sparkles.",
       "prompt": "Title card: the hero scene in assets/media/magic-eraser-google-photos/motion.js, shot at 1600 by 900.",
       "status": "ready"
     }
@@ -10177,6 +10135,94 @@
     "hero": {
       "file": "assets/media/what-is-odysseus-ai/hero.png",
       "alt": "Pixel art title picture. A small agent in a paper hat stands on the back of a mint sofa and looks through a cardboard tube. A bedsheet on a broom is the sail, blown by a table fan. A glowing home computer is the figurehead, and a gray cat steers with a frying pan. Title: What is Odysseus AI?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "everything-claude-code": {
+    "title": "Everything Claude Code (ECC): What to Install First, and What to Leave",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/everything-claude-code/hero.png",
+      "alt": "Pixel art. A huge blue container ship lies across the lawn of a small sunny house, piled up to the clouds with white, mint, yellow and blue containers. High up at the bow a small agent leans over the rail and lets down one teaspoon on a string, right above the open hand of a person in slippers at the door. Title: Everything Claude Code: what to install first.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "autoresearch": {
+    "title": "Autoresearch: What the Loop Does, and Whether It Fits Your Job",
+    "category": "concepts",
+    "hero": {
+      "file": "assets/media/autoresearch/hero.png",
+      "alt": "Pixel art. A hill of crumpled white paper balls fills an office in the early sun, higher than the lamps. On top one perfect paper crane sits on a mint cushion, and a small agent beside it folds the next sheet. Below stands a person in a coat over pyjamas with a cup of coffee, looking up. Title: Autoresearch: does the loop fit your job?",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "hyperframes": {
+    "title": "HyperFrames: Make a Short Video From Your Script, With a Brief to Copy",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/hyperframes/hero.png",
+      "alt": "Pixel art. One web page on two short legs in blue trainers leaps over an office desk. Seven paler copies behind it show every step of the jump, and the lid of the teapot on the page flies higher in each one. At the desk below, a small agent with a stopwatch ducks and holds on to its mug. Title: HyperFrames turns web code into video.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "what-is-coolify": {
+    "title": "What Is Coolify? What It Costs and the Work That Stays With You",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/what-is-coolify/hero.png",
+      "alt": "Pixel art. A fluffy cream puppy as big as a sofa sits in a sunny office with its tongue out, a big blue bow and a tag that says free. In front of it stands a very small founder with a lamp on the head, a towel, a bowl and a brush, looking up. A small agent carries in a second sack of dog food. Title: Coolify: free, and it needs you.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "ralph-loop": {
+    "title": "Ralph Loop: What It Is and How to Run One Safely",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/ralph-loop/hero.png",
+      "alt": "Pixel art. Small identical agents step out of a large glass revolving door, each carrying one mint brick to a low, half finished wall. One agent walks back towards the door with empty hands. A person on a folding chair watches with a mug and a small counter. Title: Ralph loop.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "reverse-prompting": {
+    "title": "Reverse Prompting: Make AI Ask You Questions First",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/reverse-prompting/hero.png",
+      "alt": "Pixel art. A talk show stage in a sunny room. A small agent sits on three stacked cushions behind a desk far too big for it, leans on both elbows and holds cue cards. A founder sits on the guest sofa with one finger on the chin. A big yellow question mark hangs over them like a lamp, and the audience is only office plants. Title: Reverse prompting.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "prompt-chaining": {
+    "title": "Prompt Chaining: Draft, Review, Refine in Three Prompts",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/prompt-chaining/hero.png",
+      "alt": "Pixel art. Three giant chain links in white, yellow and mint hang linked together, and a small agent at each end leans back and holds on tight. The owner sits in the middle link like on a swing and reads a page, and a cat sleeps in the third link. Title: Prompt chaining.",
+      "prompt": "Pixel art title picture by Kelly, Dec 2026.",
+      "status": "ready"
+    },
+    "inline": {}
+  },
+  "claude-for-blender": {
+    "title": "Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe",
+    "category": "guides",
+    "hero": {
+      "file": "assets/media/claude-for-blender/hero.png",
+      "alt": "Pixel art. A creator on a stool speaks through a small megaphone in a bright studio with a grid floor. Three colleagues on scaffolding turn a cube as tall as a house into a cosy home: one lifts off a corner, one rolls in a round window and one hangs a lamp. A second, untouched cube stands under a glass dome. Title: Claude for Blender: tell it what to build.",
       "prompt": "Pixel art title picture by Kelly, Dec 2026.",
       "status": "ready"
     },

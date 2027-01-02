@@ -1,103 +1,117 @@
 ---
-title: "Claude Code vs Cursor: Which Is Better?"
-description: "Claude Code vs Cursor, checked 29 Sep 2026: a dated table of models, plans, background agents, MCP and licences, then when to pick each or run both."
+title: "Claude Code vs Cursor (Now Grok Build): Which Should You Pick?"
+description: "Claude Code vs Cursor, checked 27 Dec 2026: Cursor is now Grok Build. What each plan costs, who pays for Claude models, and how to run both."
 date: 2026-09-14
-updated: 2026-12-27
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
 primaryKeyword: "claude code vs cursor"
 secondaryKeywords: ["cursor vs claude code", "claude code vs cursor pricing", "claude code vs cursor which is better", "cursor vs claude code which is cheaper", "can i use claude code in cursor", "does cursor have a cli like claude code"]
-tags: ["Comparisons", "Claude Code", "IDE", "CLI Agents", "Cost"]
+tags: ["Comparisons", "Claude Code", "Cursor", "Cost"]
 faq:
-  - q: "Is Claude Code better than Cursor?"
-    a: "Neither is better for everyone. Cursor suits you if you want an editor, read each change and switch between models from several labs. Claude Code suits you if you already pay for Claude and prefer to hand over a whole task and review the result."
   - q: "Can I use my Claude subscription inside Cursor?"
-    a: "Yes, through Anthropic's Claude Code extension, which Anthropic's overview page lists with an Install for Cursor link. Claude models picked in Cursor's own model picker are a different thing: Cursor's docs say they draw from its Other Models pool at the model's API price, checked 29 Sep 2026."
-  - q: "Which is cheaper, Claude Code or Cursor?"
-    a: "Both start at $20 a month, per claude.com/pricing and cursor.com/pricing checked 29 Sep 2026. Cursor also has a free Hobby plan, and Claude's Free plan does not include Claude Code. What differs is what happens when you run out: Claude makes you wait for a reset or buy usage credits, Cursor bills on demand at API rates."
-  - q: "Is Claude Code open source?"
-    a: "No. The anthropics/claude-code repository on GitHub holds issues, plugins and examples, and its licence file reads all rights reserved under Anthropic's Commercial Terms, checked 29 Sep 2026. Cursor is closed source too."
+    a: "Yes, through Anthropic's Claude Code extension. Anthropic's help centre, read 27 Dec 2026, says Pro, Max and Ultra cover Claude Code in supported IDEs, Cursor included, and that this use counts toward your normal Claude limits. Claude models picked in Cursor's own model menu are billed by Cursor instead."
+  - q: "Does Cursor have a CLI like Claude Code?"
+    a: "Yes. It is now the Grok Build TUI and starts with `grok`, where Claude Code starts with `claude`. If you still have the older `agent` CLI, Grok Build's docs, read 27 Dec 2026, say `cursor-agent update --channel grok` moves you over, though on a team managed by an organization an admin has to unify the plans first."
   - q: "Did the SpaceX acquisition change Cursor's prices?"
-    a: "Not so far. Cursor joined SpaceX on 14 Aug 2026, and its pricing page on 29 Sep 2026 still lists Pro at $20, Pro+ at $60 and Ultra at $200 a month, with no change notice on the page, the changelog or the blog."
+    a: "For new customers, yes. SpaceX completed the purchase in August 2026, and new customers now buy The X Subscription: Plus $8, Premium $30, Super $100 or Ultra $200 a month. Older plans, such as Pro at $20, keep working as they are for people who have them. Checked 27 Dec 2026."
+  - q: "Is Claude Code open source?"
+    a: "No. Anthropic has a public GitHub repository for it, but the licence file there, read 27 Dec 2026, says \"All rights reserved\" and puts use under Anthropic's Commercial Terms of Service."
+  - q: "Is Claude Code or Cursor better for beginners?"
+    a: "Cursor is easier to try. Its Free plan costs $0 and includes limited agent use, and you see each change in an editor. Claude's Free plan has no Claude Code, so you need a paid Claude plan or a Console account. Checked 27 Dec 2026."
 ---
 
-Pick Cursor if you want an AI editor where you steer agents across models from several labs, and pick Claude Code if you want Anthropic's terminal agent to take whole tasks on the Claude plan you already pay for.
+Claude Code vs Cursor comes down to which models you want. Pick Claude Code if you want Claude to take whole tasks: Claude Pro, $20 a month, includes it. Pick Cursor, now called Grok Build, if you want an editor with Grok models in the price. You can also run both. Checked 27 Dec 2026.
 
-There is a third answer: run both. [Munder Difflin](https://harnessmd.com/download), free and open source, runs a Claude Code agent and a Cursor Agent side by side in one desktop app, each in its own terminal on your machine. In the app, Cursor Agent needs one of our paid plans. If you already pay for Claude Max, our [Claude Code Max plan tips](/blog/claude-code-max-plan-tips/) cover how the limits behave.
+This page is on the blog of [Munder Difflin](https://harnessmd.com/download?src=claude-code-vs-cursor&cta=intro), which is free and open source: a desktop app that runs a team of AI agents for all kinds of knowledge work, coding included, on your own computer. New to it? Start with the [install guide](/blog/how-to-install-and-use-munder-difflin/).
+
+## Is Cursor now Grok Build?
+
+Yes. On 30 Nov 2026 [grok.com announced](https://grok.com/news/cursor-is-now-grok-build) that Cursor becomes the Grok Build desktop app, and that the IDE, your agent sessions and third party models work as before. SpaceX completed its purchase of Cursor in August 2026. We still say Cursor on this page, because that is the name in the question. [What changed for Cursor users](/blog/cursor-is-now-grok-build/) has the details.
 
 ## Claude Code vs Cursor at a glance
 
-Every row was checked against the vendor's own pages on 29 Sep 2026. Prices come from [claude.com/pricing](https://claude.com/pricing), cursor.com/pricing and [Cursor's models and pricing docs](https://cursor.com/docs/models-and-pricing), in US dollars before tax.
+US prices before tax, from the makers' own pages, all read 27 Dec 2026. The Cursor column shows the new plans:
 
-| | Claude Code | Cursor |
-|---|---|---|
-| What it is | Anthropic's coding agent, built in the terminal first | An AI code editor with an Agents Window, a CLI and cloud agents |
-| Models | Claude only: `opus` is Opus 5.6, `sonnet` is Sonnet 5.6, `fable` is Fable 5.2 on the Anthropic API (27 Dec 2026) | Claude Opus 5.5, Sonnet 5.5 and Fable 5.1, GPT-5.6 Sol, Terra and Luna, Gemini 3.1 Pro and 3.8 Flash, Muse Spark 1.3, plus Grok 4.7 and Composer 2.5 in Cursor's own pool |
-| Free plan | Claude Free does not include Claude Code | Hobby: no credit card, limited Agent requests (checked 29 Sep 2026) |
-| Paid plans, checked 29 Sep 2026 | Pro $20 a month ($17 billed yearly), Max $100 for 5x Pro's usage, Ultra $200 for 10x a week (27 Dec 2026), Team seats from $25 a month billed monthly | Pro $20, Pro+ $60, Ultra $200 a month; Teams $40 per user a month, Premium seats $120 |
-| What a plan includes | A weekly limit on Claude models, plus a five hour session limit (not on verified Ultra accounts); Fable bills to usage credits on Pro | Two monthly pools: Cursor Models (Grok, Composer) and Other Models at API price; unlimited Tab on Pro and up |
-| When usage runs out | Wait for the reset or turn on usage credits | Pay on demand at API rates, or upgrade |
-| Agent mode | The default; plan mode, subagents, hooks, skills | Agent, Plan and Ask modes in the editor and the CLI |
-| Background agents | `claude agents` view on your machine (research preview), cloud sessions on the web, Projects (public beta) | Cloud Agents in isolated VMs, as many as you want in parallel, started from the editor, web, phone, Slack or GitHub |
-| MCP | Yes | Yes, in the editor, the CLI (`agent mcp`) and cloud agents |
-| Where it runs | Terminal, VS Code and Cursor extension, JetBrains, desktop app, claude.ai/code | Desktop editor on macOS, Windows and Linux, the `agent` CLI, cloud VMs, iOS |
-| Open source | No: the GitHub repo's licence reads all rights reserved | No |
-
-## Pick Cursor if, pick Claude Code if, use both if
-
-**Pick Cursor if** you want to read every diff in an editor, like Tab completion while you type, or want Claude, GPT, Gemini and Grok behind one picker. Pick it too if you want agents that keep working in the cloud while your laptop is shut, or you want to try before paying.
-
-**Pick Claude Code if** you already pay for Claude, prefer describing a task and reviewing the result, or live in a terminal. Claude models cost you plan usage here, while in Cursor's picker they bill at API rates.
-
-**Use both if** you like Cursor's editor but want Claude Code doing the long jobs. That is a common setup, and there are three ways to wire it, covered below.
+| | Claude Code | Cursor (Grok Build) |
+| --- | --- | --- |
+| Maker | Anthropic | SpaceXSI (SpaceX Super Intelligence) |
+| Where you use it | Terminal, VS Code, JetBrains, desktop app, web, phone | Editor, Agents Window, terminal (`grok`), web, phone |
+| Models in the price | Claude. Opus 5.6 is the default on Pro, Max, Ultra and Team | Grok 4.7, 4.6 and 4.5, Composer 2.5 |
+| Other labs' models | Not supported by Anthropic | Claude, Gemini, GPT and more, from Premium, billed on top |
+| Free plan | Doesn't include Claude Code | Limited agent use, own models only |
+| Paid plans a month | Pro $20 ($17 billed yearly), Max $100, Ultra $200 | Plus $8, Premium $30, Super $100, Ultra $200. Billed yearly, you pay for ten months |
+| Limits reset | Every five hours and every week. Verified Ultra accounts: weekly only | Weekly |
+| When you run out | Wait, upgrade, or turn on usage credits | Wait, upgrade, or buy prepaid credit |
+| Agents in the cloud | Cloud sessions, from Pro | Cloud Agents, from Premium |
+| Team seat a month | $25 or $125 billed monthly | $30, $100 or $200 |
 
 ## Is Claude Code better than Cursor?
 
-Neither wins outright, and the better pick depends on how much of the typing you want to keep.
+Neither is better for everyone. It depends on the models you want and on how much of the work you want to watch.
 
-In Cursor you tend to stay on the code: the agent sits next to the file you have open and its edits land where you can see them. In Claude Code you tend to stay on the task: you write a sentence, it plans, edits across files, runs commands and, per [Anthropic's overview](https://code.claude.com/docs/en/overview), "stages changes, writes commit messages, creates branches, and opens pull requests." Both have skills, hooks, subagents and MCP now, so the gap is posture more than features.
+**Pick Claude Code if:**
 
-{% img "note-1" %}
+* you want Claude for most of your work;
+* you like to hand over the task and review the result;
+* you want to stay in your terminal, VS Code or JetBrains.
+
+**Pick Cursor if:**
+
+* you want an editor where you see each change and Tab completes code as you type;
+* Grok or Composer is good enough for your daily work;
+* you want several labs' models in one menu and accept a second meter for them;
+* you want to start for $0.
+
+<figure class="mg" data-scene="kitchen"><img src="/blog/assets/media/claude-code-vs-cursor/kitchen.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. An office kitchen cut in two. On the left a person stands at the stove beside a small agent and tastes after every step, labelled see each change. On the right a person puts an order slip through a hatch, labelled hand over the task, pans fly behind it, and a covered plate slides out, which the person checks from all sides, labelled review the result. Tapping the scene plays it again."><figcaption>Cursor's editor keeps you at the stove. Claude Code brings you the plate.</figcaption></figure>
 
 ## Which is cheaper, Claude Code or Cursor?
 
-Both start at $20 a month (claude.com and cursor.com, checked 29 Sep 2026), so the real difference is what happens when usage runs out.
+Cursor is cheaper to start, but its new plans don't include Claude models. Plus at $8 runs only Grok and Composer, without Cloud Agents. Premium at $30 lets you pick Claude, then charges for it from the first request, out of prepaid credit.
 
-A Claude plan caps Claude Code with a weekly limit and, except on verified Ultra accounts, a five hour session limit. On 14 Sep 2026 the weekly limit settled at 125% of its pre-May baseline for Pro, Max, Team and seat based Enterprise, down from a temporary 150%. Anthropic's ClaudeDevs account announced the permanent 25% raise, and Anthropic later called the change a 17% cut from the boosted level, as BleepingComputer reported on 29 Aug 2026. Hit it and you wait, or turn on usage credits.
+Here is what that means. [Grok Build's price list](https://docs.grok.com/build/agents-window/models-and-pricing), read 27 Dec 2026, has Opus 5.6 at $4 per million input tokens and $20 per million output tokens. At that price, leaving caching out, a session that reads a million tokens and writes 100,000 costs $6. Five of those cost as much as the plan itself.
 
-Cursor's models and pricing docs, checked 29 Sep 2026, split each paid plan into two pools that reset monthly. The Cursor Models pool covers Grok 4.7, 4.6, 4.5 and Composer 2.5 with much more included usage. The Other Models pool covers everything else at that model's API price. The same page puts daily agent users at $60 to $100 a month in total usage (checked 29 Sep 2026), which is why Cursor's own FAQ recommends Pro+ for them. India gets a Start plan at ₹649 a month with the Cursor Models pool only (checked 29 Sep 2026).
+On Claude Pro the same model is part of the $20, up to your limit. [Anthropic's pricing page](https://claude.com/pricing) gives no message count: how fast you get there depends on the model, the length of your chats and the size of your files. Fable is extra on Pro and costs usage credits.
 
-So if Claude models are what you want all day, a Claude plan usually stretches further. If you are happy on Grok or Composer, Cursor's included pool is generous.
+So: Claude all day, buy a Claude plan. Grok or Composer all day, buy Cursor. Premium's weekly pool is four times that of Plus.
 
-## Which models can you use in Claude Code and Cursor?
+<figure class="mg" data-scene="arcade"><img src="/blog/assets/media/claude-code-vs-cursor/arcade.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. A person shows a card at the turnstile of an office games room, labelled Premium, $30. The first machine plays again and again while a tank on its side slowly sinks, labelled Grok: weekly pool. The second machine wants a coin for every round, labelled Claude: prepaid credit, and the person looks into a thinner wallet. Tapping the scene plays it again."><figcaption>Premium, $30. Grok: weekly pool. Claude: prepaid credit. Grok Build docs, read 27 Dec 2026.</figcaption></figure>
 
-Cursor gives you a picker across labs; Claude Code gives you Claude. Claude Code's model configuration docs (27 Dec 2026) resolve `opus` to Opus 5.6 and `sonnet` to Sonnet 5.6 on the Anthropic API, and `fable` to Fable 5.2 where Fable is available to you. On Bedrock and other clouds the aliases can point at older models, so check the table on that page. Cursor's docs list "frontier models from OpenAI, Anthropic, Google, SpaceXAI, and more", with Grok and Composer in its own pool, and a Claude model picked there bills from the Other Models pool.
+## Should you keep your old Cursor Pro plan?
 
-## Does Cursor have a CLI like Claude Code?
+Yes, if you use Claude or GPT inside Cursor: the old Pro, Pro+ and Ultra include an allowance for them and the new plans don't. [Grok Build's docs](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans), read 27 Dec 2026, call the older plans "Legacy Grok Build plans" and say "They keep working as they are." That covers Pro at $20, Pro+ at $60 and Ultra at $200.
 
-Yes. Cursor's CLI docs install it with `curl https://cursor.com/install -fsS | bash` and start it with `agent`, where Claude Code's is `claude`. It has the editor's Agent, Plan and Ask modes, a print mode (`agent -p "..."`) for scripts and CI, and a handoff: start a message with `&` and the conversation moves to a Cloud Agent that keeps going while you're away.
+If you mostly use Grok or Composer, a new plan may suit you better: the docs promise at least twice the coding usage on those models compared with the plan it replaces. The one that replaces Pro is Premium, at $30. Switching is optional and permanent, so compare first. Our [Cursor pricing page](/blog/cursor-pricing/) shows which new plan matches which old one.
 
-## Do Claude Code and Cursor have background agents?
+## Can you use Claude Code inside Cursor?
 
-Both do, and Cursor's run further from your machine. Cursor's Cloud Agents run in isolated VMs with your repo, dependencies and secrets; its docs say you can run as many as you want in parallel, and the Agents Window moves an agent between local and cloud. Claude Code's `claude agents` view (a research preview) dispatches and tracks background sessions on your machine, each in its own worktree before it edits files. Cloud sessions run on claude.ai/code, and Projects, in public beta on Pro, Max and Ultra (rolling out gradually), Team and Enterprise, let Claude start and track parallel cloud threads for you. Agent teams, a lead with teammates that message each other, stay off until you set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
+Yes. Anthropic's [extension docs](https://code.claude.com/docs/en/vs-code) have an "Install for Cursor" link, and you sign in with your Claude plan. What you do there counts toward your Claude limits. Install it in the editor, where Grok Build's docs place VS Code extensions.
 
-{% img "note-2" %}
+That makes a cheap pair: Cursor Free plus Claude Pro is $20 a month (27 Dec 2026). Don't mix it up with choosing Claude in Cursor's own model menu, which needs Premium and prepaid credit.
 
-## Can you use Claude Code and Cursor together?
+## How do you run both at the same time?
 
-Yes, and there are three sensible ways to do it.
+Give each agent its own copy of the repo. Run `claude` once and accept its trust prompt, then start each one in a separate git worktree:
 
-1. **Claude Code inside Cursor.** Anthropic's overview has an "Install for Cursor" link for the Claude Code extension. You keep Cursor's editor and bill the agent work to your Claude plan.
-2. **Munder Difflin, both CLIs from one app.** Every agent you hire picks its own engine and model, so a Claude Code agent and a Cursor Agent (say on `composer-2.5`) work side by side, each in a real terminal, optionally in its own git worktree, on subscriptions you already pay for. If Cursor's CLI is missing, the app installs it with Cursor's own script. Checked in the v0.5.3 release source (`src/shared/agentProvider.ts`, `src/shared/hire.ts`). Cursor Agent needs our Pro, Max or Teams plan, and there is no Cursor hook bridge yet, so a Cursor agent gets messages typed into its terminal when it goes quiet, while Claude Code reports live status through hooks. It drives Cursor's CLI, not its editor or cloud agents.
-3. **By hand.** Open two terminals and give each agent its own worktree, for example `claude -w auth` in one and `agent -w ui` in the other. Two agents in one checkout is how you get a merge conflict with yourself.
+```bash
+claude -w auth
+grok -w ui
+```
 
-Weighing Codex too? Read [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/), or see [the best AI coding agents](/blog/best-ai-coding-agents/) sorted by category.
+In the same folder, two agents can overwrite each other's work. With one worktree each, you merge two finished pieces of work. `grok` starts without a branch, so create one there before you merge. Both tools can read `AGENTS.md`, so one rules file can serve both. Claude Code (2.1.277 or later) reads it when the repo has no `CLAUDE.md`.
 
-## Is Claude Code or Cursor open source?
+<figure class="mg" data-scene="canvas"><img src="/blog/assets/media/claude-code-vs-cursor/canvas.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation in pixel art. Two small agents paint on one canvas and their brushes tangle, labelled same folder. A person claps, a second easel rolls in, and each agent paints alone, labelled one worktree each. The two pictures hang side by side and join into one house. Tapping the scene plays it again."><figcaption>Same folder: a tangle. One worktree each: two clean halves.</figcaption></figure>
 
-Neither is. The [anthropics/claude-code repository](https://github.com/anthropics/claude-code) holds issues, plugins and examples, but its licence file reads "All rights reserved" under Anthropic's Commercial Terms (checked 29 Sep 2026). Cursor's editor, CLI and cloud agents are proprietary. If an open licence matters to you, the orchestration layer can be open even when the agents are not: Munder Difflin's classic office is MIT licensed.
+[Munder Difflin](https://harnessmd.com/download?src=claude-code-vs-cursor&cta=end) can put both in one office, each in its own terminal, on subscriptions you already pay for. Two limits: on our Free plan the `grok` command starts and the older `cursor-agent` doesn't, and the app runs the terminal tool, not Cursor's editor or Cloud Agents.
 
-## Claude Code or Cursor for beginners?
+Still weighing other tools? See [Codex vs Cursor](/blog/codex-vs-cursor/) or our [Comparisons hub](/blog/topics/comparisons/).
 
-Cursor is the easier start. Its Hobby plan needs no credit card (cursor.com/pricing, 29 Sep 2026), and you watch every change land in a file you can see. Claude's Free plan does not include Claude Code, so trying it means a paid plan or API credits. Claude Code's hands off style pays off once you know what a good diff looks like.
+## Sources
+
+Read 27 Dec 2026:
+
+* SpaceXSI: [grok.com pricing](https://grok.com/pricing), [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), [CLI reference](https://docs.grok.com/build/cli/reference)
+* Anthropic: [Claude Code overview](https://code.claude.com/docs/en/overview), [model defaults](https://code.claude.com/docs/en/model-config), [Claude Code on paid plans](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+
+<link rel="stylesheet" href="/blog/assets/media/claude-code-vs-cursor/motion.css"><script defer src="/blog/assets/media/claude-code-vs-cursor/motion.js"></script>

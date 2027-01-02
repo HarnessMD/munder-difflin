@@ -83,6 +83,8 @@ Keep the team small and cap every agent. These eight steps do it.
 
 <figure class="mg" data-scene="models"><img src="/blog/assets/media/vibe-code-like-xqc-on-a-budget/models.png" width="1600" height="1200" loading="lazy" decoding="async" alt="Animation. A lead desk carries a large chip marked best model. Three worker desks below carry smaller chips marked cheaper, cheaper and local. Work cards flow from the lead down to the workers."><figcaption>The best model leads. Cheaper and local models do the routine work.</figcaption></figure>
 
+Building a web app instead of a game? [What Is Coolify?](/blog/what-is-coolify/) covers what your own server costs and the work that stays with you.
+
 ## How does Munder Difflin keep the token bill down?
 
 It is built around the steps above. Each agent runs the real CLI you already use, such as Claude Code, Codex, Gemini CLI or OpenCode, signed in with your own plan, so you start from what you already pay for. You can give each agent its own engine and model, and point some at local models from Ollama, LM Studio or vLLM. See [how to run a mixed engine office](/blog/run-a-mixed-engine-office/).

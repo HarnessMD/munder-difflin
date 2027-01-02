@@ -2,6 +2,7 @@
 title: "What is Pi agent? The open source coding agent harness, explained"
 description: "Pi agent is Earendil's MIT licensed coding agent harness. What it is, how to install it, what Pi 1.0 and Pi Durable add, and how it compares."
 date: 2026-10-02
+updated: 2027-01-02
 category: concepts
 categoryLabel: Concepts
 type: Technical
@@ -99,7 +100,7 @@ Pi if you want an agent you reshape yourself, Claude Code for Anthropic's own ag
 | Munder Difflin | Munder Difflin | MIT, free and open source | Desktop app download | Whatever each CLI you run supports |
 | Claude Code | Anthropic | Proprietary | `curl -fsSL https://claude.ai/install.sh \| bash` | Claude only |
 | Codex CLI | OpenAI | Apache-2.0 | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` | OpenAI, Ollama or LM Studio with `--oss` |
-| OpenCode | Anomaly | MIT | `curl -fsSL https://opencode.ai/install \| bash` | 75+ providers, local models |
+| OpenCode | Anomaly | MIT | `curl -fsSL https://opencode.ai/v2/install \| bash` | 200+ providers (28 Dec 2026), local models |
 
 **Pick Pi if** you want a small core, plan mode and sub-agents only when you add them, and a TUI you can rewrite from inside.
 
@@ -107,7 +108,7 @@ Pi if you want an agent you reshape yourself, Claude Code for Anthropic's own ag
 
 **Pick Claude Code if** you're on a Claude plan and want Anthropic's agent with permissions built in. [Pi vs Claude Code](/blog/pi-vs-claude-code/) compares the two in detail.
 
-**Pick Codex CLI or OpenCode if** you want guard rails out of the box: approval modes in Codex, a read only Plan agent in OpenCode. Our [what is OpenCode](/blog/what-is-opencode/) explainer and [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) cover both. For seven more options, see [Pi agent alternatives](/blog/pi-agent-alternatives/).
+**Pick Codex CLI if** you want guard rails out of the box: it has approval modes. OpenCode must be [set to ask](https://opencode.ai/docs/permissions/) first. Our [what is OpenCode](/blog/what-is-opencode/) explainer and [Codex CLI vs Claude Code](/blog/codex-cli-vs-claude-code/) cover both. For seven more options, see [Pi agent alternatives](/blog/pi-agent-alternatives/).
 
 ## Can you run Pi agents inside Munder Difflin?
 

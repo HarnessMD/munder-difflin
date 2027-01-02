@@ -4,9 +4,73 @@
   <subtitle>Guides, comparisons and pricing for AI agents and coding tools such as Claude Code, Codex and Cursor, each checked and dated. From the makers of Munder Difflin.</subtitle>
   <link href="https://munderdiffl.in/blog/feed.xml" rel="self" />
   <link href="https://munderdiffl.in/blog/" />
-  <updated>2027-01-01T00:00:00.000Z</updated>
+  <updated>2027-01-02T00:00:00.000Z</updated>
   <id>https://munderdiffl.in/blog/</id>
   <author><name>Chaitanya Giri</name><uri>https://munderdiffl.in</uri></author>
+  <entry>
+    <title>Autoresearch: What the Loop Does, and Whether It Fits Your Job</title>
+    <link href="https://munderdiffl.in/blog/autoresearch/" />
+    <id>https://munderdiffl.in/blog/autoresearch/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Concepts" />
+    <summary>Autoresearch in plain words: an agent changes one thing, reads one score, keeps or undoes it. Which jobs fit, a brief to copy, and how the loop fools you.</summary>
+  </entry>
+  <entry>
+    <title>Claude for Blender: How to Connect It, What It Can Make and How to Stay Safe</title>
+    <link href="https://munderdiffl.in/blog/claude-for-blender/" />
+    <id>https://munderdiffl.in/blog/claude-for-blender/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Claude for Blender: two ways to connect Claude to your scene and who makes each, what it can make, what it runs on your computer, and three requests to copy.</summary>
+  </entry>
+  <entry>
+    <title>Everything Claude Code (ECC): What to Install First, and What to Leave</title>
+    <link href="https://munderdiffl.in/blog/everything-claude-code/" />
+    <id>https://munderdiffl.in/blog/everything-claude-code/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Everything Claude Code, now ECC, holds 329 skills. What to install first, what each part costs in context, what runs by itself, and how to remove it.</summary>
+  </entry>
+  <entry>
+    <title>HyperFrames: Make a Short Video From Your Script, With a Brief to Copy</title>
+    <link href="https://munderdiffl.in/blog/hyperframes/" />
+    <id>https://munderdiffl.in/blog/hyperframes/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>HyperFrames turns web code into video through your AI agent. A brief for a first 20 second video, what it can&#39;t make, what is free, and Remotion compared.</summary>
+  </entry>
+  <entry>
+    <title>Prompt Chaining: Draft, Review, Refine in Three Prompts</title>
+    <link href="https://munderdiffl.in/blog/prompt-chaining/" />
+    <id>https://munderdiffl.in/blog/prompt-chaining/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Prompt chaining splits one job into separate prompts so you can fix the middle. Three prompts to copy, a worked example, and when one prompt is enough.</summary>
+  </entry>
+  <entry>
+    <title>Ralph Loop: What It Is and How to Run One Safely</title>
+    <link href="https://munderdiffl.in/blog/ralph-loop/" />
+    <id>https://munderdiffl.in/blog/ralph-loop/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>A Ralph loop runs a coding agent on the same prompt file again and again. What it is, a capped script for Claude Code or Codex, and why tests must decide.</summary>
+  </entry>
+  <entry>
+    <title>Reverse Prompting: Make AI Ask You Questions First</title>
+    <link href="https://munderdiffl.in/blog/reverse-prompting/" />
+    <id>https://munderdiffl.in/blog/reverse-prompting/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Reverse prompting makes the AI ask you questions before it writes. A prompt to copy, a worked example with the gap it found, and when to skip it.</summary>
+  </entry>
+  <entry>
+    <title>What Is Coolify? What It Costs and the Work That Stays With You</title>
+    <link href="https://munderdiffl.in/blog/what-is-coolify/" />
+    <id>https://munderdiffl.in/blog/what-is-coolify/</id>
+    <published>2027-01-02T00:00:00.000Z</published>
+    <updated>2027-01-02T00:00:00.000Z</updated><category term="Guides" />
+    <summary>Coolify is free, open source software that runs your app on a server you rent. What it costs, which jobs stay yours each month, and a list to copy.</summary>
+  </entry>
   <entry>
     <title>Best Claude Code Plugins by Job, and What Each One Runs by Itself</title>
     <link href="https://munderdiffl.in/blog/best-claude-code-plugins/" />
@@ -422,69 +486,5 @@
     <published>2026-12-30T00:00:00.000Z</published>
     <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
     <summary>Want T3 Code with more fun? Pixel Agents, Munder Difflin, pixtuoid and Claude Office show your AI agents as small characters at work.</summary>
-  </entry>
-  <entry>
-    <title>Was Gemini Hacked? What Google Says Was Copied, and What to Do</title>
-    <link href="https://munderdiffl.in/blog/was-gemini-hacked/" />
-    <id>https://munderdiffl.in/blog/was-gemini-hacked/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Google says an attacker copied code from two Gemini models in December 2026. What it says about your data, what it hasn&#39;t said, and a note for your team.</summary>
-  </entry>
-  <entry>
-    <title>What Is Agent Reach? What It Reads, What Needs Your Login, and Safe Setup</title>
-    <link href="https://munderdiffl.in/blog/what-is-agent-reach/" />
-    <id>https://munderdiffl.in/blog/what-is-agent-reach/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Agent Reach lets Claude Code or Codex read videos, forums and social sites. What works without an account, what your login risks, cost and safe setup.</summary>
-  </entry>
-  <entry>
-    <title>What Is CodeGraph? Install, Safety, and CodeGraph vs Graphify</title>
-    <link href="https://munderdiffl.in/blog/what-is-codegraph/" />
-    <id>https://munderdiffl.in/blog/what-is-codegraph/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>CodeGraph gives Claude Code, Codex or Cursor a local map of your code. How to install it, what it sends out, when it saves little, and how Graphify differs.</summary>
-  </entry>
-  <entry>
-    <title>What Is Codex Cloud? Plans, Setup and iPhone App Previews</title>
-    <link href="https://munderdiffl.in/blog/what-is-codex-cloud/" />
-    <id>https://munderdiffl.in/blog/what-is-codex-cloud/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Codex Cloud runs coding tasks on OpenAI&#39;s computers while yours sleeps. Which ChatGPT plans have it, how to start and what the new iPhone app preview can do.</summary>
-  </entry>
-  <entry>
-    <title>What Is MotionSites? What Is Free, the Claude Skill and Client Work</title>
-    <link href="https://munderdiffl.in/blog/what-is-motionsites/" />
-    <id>https://munderdiffl.in/blog/what-is-motionsites/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Guides" />
-    <summary>MotionSites sells website designs with their AI prompts and gives away a Claude skill. What is free, how to add it, a prompt to copy and what clients may get.</summary>
-  </entry>
-  <entry>
-    <title>What Is Strata LLM? What Fits Your Graphics Card, and Strata vs Ollama</title>
-    <link href="https://munderdiffl.in/blog/what-is-strata/" />
-    <id>https://munderdiffl.in/blog/what-is-strata/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>Strata runs AI models bigger than your graphics card by sharing them with RAM and disk. What fits 8 to 32 GB, what you give up, and when Ollama is simpler.</summary>
-  </entry>
-  <entry>
-    <title>What Is T3 Code? What It Does, What It Costs and Who It&#39;s For</title>
-    <link href="https://munderdiffl.in/blog/what-is-t3-code/" />
-    <id>https://munderdiffl.in/blog/what-is-t3-code/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Concepts" />
-    <summary>What is T3 Code? A free app that controls coding agents you already have, such as Claude Code and Codex. What you still pay, and how to try it safely.</summary>
-  </entry>
-  <entry>
-    <title>Why T3 Code Sucks to Use in 2027: 8 Open Bugs, With Links</title>
-    <link href="https://munderdiffl.in/blog/why-t3-code-sucks/" />
-    <id>https://munderdiffl.in/blog/why-t3-code-sucks/</id>
-    <published>2026-12-30T00:00:00.000Z</published>
-    <updated>2026-12-30T00:00:00.000Z</updated><category term="Comparisons" />
-    <summary>Why T3 Code sucks for some heavy users. Eight open reports on crashes, disk writes and stuck agents, plus who might want to stay.</summary>
   </entry>
 </feed>

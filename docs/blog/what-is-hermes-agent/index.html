@@ -66,7 +66,7 @@
   "description": "Hermes Agent 1.1 explained: Nous Research's MIT licensed agent with memory, skills and chat channels. What changed, how to install it and what it costs.",
   "image": ["https://munderdiffl.in/blog/assets/media/what-is-hermes-agent/hero.png"],
   "datePublished": "2026-10-03T00:00:00.000Z",
-  "dateModified": "2026-12-30T00:00:00.000Z",
+  "dateModified": "2027-01-02T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -97,8 +97,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Hermes Agent free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The code is MIT licensed and costs nothing to install. You pay for the model you connect: your own API key, a supported subscription, or a Nous Portal plan. Since 1.0, setup offers a free model with no account and no API key." } },
-    { "@type": "Question", "name": "What is new in Hermes Agent 1.1?", "acceptedAnswer": { "@type": "Answer", "text": "Version 1.1.0, \"The Marquee Release\", came out on 23 Dec 2026. One chat can work on your other computers over SSH, computer use plans several steps at a time, you can set allow, ask or deny per tool, and video is an optional extra. The newest stable release on 28 Dec 2026 was v1.1.2, a patch." } },
+    { "@type": "Question", "name": "Is Hermes Agent free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The code is MIT licensed and costs nothing to install. Model costs vary. On first install, each user of the computer may get one free model trial without an account or API key. You can also use your own key, a supported subscription or Nous Portal." } },
+    { "@type": "Question", "name": "What is new in Hermes Agent 1.1?", "acceptedAnswer": { "@type": "Answer", "text": "Version 1.1.0, \"The Marquee Release\", came out on 23 Dec 2026. One chat can work on your other computers over SSH, computer use plans several steps at a time, you can set allow, ask or deny per tool, and video is an optional extra. The newest stable release on 2 Jan 2027 was v1.1.3, a patch that adds ready made agents to the Marketplace." } },
     { "@type": "Question", "name": "Does Hermes Agent support MCP?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since 1.0 (8 Dec 2026), typing `/mcp` or `hermes mcp` shows every MCP server, and the release notes say you can \"turn individual tools on and off live\". The [MCP docs](https://hermesagent.com/docs/user-guide/features/mcp) show `hermes mcp add deepwiki --url https://mcp.deepwiki.com/mcp` to add one." } },
     { "@type": "Question", "name": "Can I move from OpenClaw to Hermes Agent?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The README, checked 27 Dec 2026, says to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`, with `--dry-run` to preview. It brings over your persona file, memories, skills and messaging settings, and API keys only with `--migrate-secrets`. `hermes claw migrate` \"still works as the older spelling\"." } },
     { "@type": "Question", "name": "Does Hermes Agent run on Windows?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The README says \"Native Windows is fully supported\" through a PowerShell installer, with no WSL needed. The v1.1.1 notes also list desktop installers for Windows and a Microsoft Store app; both need Windows 11 22H2 or later. On older Windows, use the PowerShell installer." } }
@@ -188,7 +188,7 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-03">3 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
-      <span>Updated <time datetime="2026-12-30">30 Dec 2026</time></span>
+      <span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span>
       <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
@@ -266,7 +266,7 @@
 <li><strong>Skills.</strong> Hermes no longer installs or updates skills from <code>skills.sh</code> and ClawHub.</li>
 <li><strong>Defaults that can cost you.</strong> Goals run up to 250 turns, not 20; <code>goals.max_turns</code> limits that. Suggested next prompts are on, at one extra model request each.</li>
 </ul>
-<p>The newest stable release on 28 Dec 2026 was <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">v1.1.2</a>, a patch. If a phone app can’t sign in to a v1.1.0 gateway, update: v1.1.1 of 24 Dec fixed that. Since <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">version 1.0</a> of 8 Dec 2026, new installs run in the background at login unless you opt out in setup.</p>
+<p>The newest stable release on 2 Jan 2027 was <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3">v1.1.3</a>, a patch. It adds 13 ready made agents to the Marketplace. By default, Hermes transcribes speech where it runs. A cloud service you chose may still receive your audio. If a phone app can’t sign in to a v1.1.0 gateway, update: v1.1.1 of 24 Dec fixed that. Since <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">version 1.0</a> of 8 Dec 2026, new installs run in the background at login unless you opt out in setup.</p>
 
         </section>
         <section class="sec" aria-labelledby="does-switching-a-machine-off-keep-hermes-out">
@@ -315,7 +315,7 @@
 </tbody>
 </table>
 </div>
-<p>After that, <code>hermes setup</code> asks one question, how you want to power Hermes, and <code>hermes doctor</code> diagnoses a broken install. To add the app after a command line install, run <code>hermes desktop</code>, say the <a href="https://hermesagent.com/docs/getting-started/installation">install docs</a>.</p>
+<p>On first use, <code>hermes setup</code> may offer to import OpenClaw settings, including saved API keys. Check the preview before confirming. <code>hermes doctor</code> diagnoses problems. To add the app after a command line install, run <code>hermes desktop</code>, say the <a href="https://hermesagent.com/docs/getting-started/installation">install docs</a>.</p>
 <figure class="fig fig-inline"><img src="/blog/assets/media/what-is-hermes-agent/note-1.png" alt="Hand drawn sketch: a yellow character asleep at a desk while a terminal window keeps running" loading="lazy" decoding="async" /></figure>
 
         </section>
@@ -343,13 +343,13 @@
         <section class="sec" aria-labelledby="is-hermes-agent-free">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>07</i></p>
           <h2 id="is-hermes-agent-free" tabindex="-1">Is Hermes Agent free? <a class="anchor" href="#is-hermes-agent-free" aria-hidden="true">#</a></h2>
-<p>Yes, the software is free and MIT licensed. What you pay for is the model. Since 1.0, setup offers a free model: the notes say “you are chatting with no account and no API key”. Bring your own key and you pay that provider. Or use Nous Portal: hundreds of models, plus hosted tools, under one login. On 27 Dec 2026, <a href="https://portal.nousresearch.com/">Portal</a> listed a Free plan limited to free models, then Plus at $20, Super at $100 and Ultra at $200 per month. Paid plans include model and tool usage, within limits that reset daily, weekly and monthly, and one Cloud agent up to a set size.</p>
+<p>Yes, the software is free and MIT licensed. Model costs vary. On first install, each user of the computer may get one free model trial without an account or API key. With your own key, check your provider’s rates. Or use Nous Portal: hundreds of models, plus hosted tools, under one login. On 27 Dec 2026, <a href="https://portal.nousresearch.com/">Portal</a> listed a Free plan limited to free models, then Plus at $20, Super at $100 and Ultra at $200 per month. Paid plans include model and tool usage, within limits that reset daily, weekly and monthly, and one Cloud agent up to a set size.</p>
 
         </section>
         <section class="sec" aria-labelledby="hermes-agent-vs-munder-difflin-openclaw-claude-code-and-pi-which-should-you-use">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>08</i></p>
           <h2 id="hermes-agent-vs-munder-difflin-openclaw-claude-code-and-pi-which-should-you-use" tabindex="-1">Hermes Agent vs Munder Difflin, OpenClaw, Claude Code and Pi: which should you use? <a class="anchor" href="#hermes-agent-vs-munder-difflin-openclaw-claude-code-and-pi-which-should-you-use" aria-hidden="true">#</a></h2>
-<p>Hermes for an always on assistant in your chat apps, Munder Difflin for a team of agents, OpenClaw for another assistant in your chats, Claude Code or Pi for one coding agent in a terminal. More picks: <a href="/blog/openclaw-alternatives/">OpenClaw alternatives</a>, <a href="/blog/hermes-agent-alternatives/">Hermes Agent alternatives</a> and <a href="/blog/hermes-agent-vs-openclaw/">Hermes Agent vs OpenClaw</a>. We checked releases through GitHub’s API on 28 Dec 2026 and updated the OpenClaw row from npm on 30 Dec. Dates are in UTC.</p>
+<p>Hermes for an always on assistant in your chat apps, Munder Difflin for a team of agents, OpenClaw for another assistant in your chats, Claude Code or Pi for one coding agent in a terminal. More picks: <a href="/blog/openclaw-alternatives/">OpenClaw alternatives</a>, <a href="/blog/hermes-agent-alternatives/">Hermes Agent alternatives</a> and <a href="/blog/hermes-agent-vs-openclaw/">Hermes Agent vs OpenClaw</a>. We checked releases through GitHub’s API and npm on 2 Jan 2027. Dates are in UTC.</p>
 <div class="table-scroll">
 <table>
 <thead>
@@ -367,7 +367,7 @@
 <td>MIT</td>
 <td>Your computer, a VPS or Hermes Cloud</td>
 <td>An always on agent that learns</td>
-<td>v1.1.2, 28 Dec 2026</td>
+<td>v1.1.3, 1 Jan 2027</td>
 </tr>
 <tr>
 <td>Munder Difflin</td>
@@ -381,7 +381,7 @@
 <td>MIT</td>
 <td>Your own devices</td>
 <td>A personal assistant in your chats</td>
-<td>2026.12.24, 30 Dec 2026 (npm)</td>
+<td>2026.12.27, 1 Jan 2027</td>
 </tr>
 <tr>
 <td>Claude Code</td>
@@ -400,14 +400,14 @@
 </tbody>
 </table>
 </div>
-<p>Pick Hermes if you have a machine to keep it on. Moving from OpenClaw later is cheap: <code>hermes import-agent openclaw</code> imports its setup. For Pi, see <a href="/blog/what-is-pi-agent/">what is Pi agent</a>.</p>
+<p>Pick Hermes if you have a machine to keep it on. To import from OpenClaw, run <code>hermes plugins install agent-importers</code> first, then <code>hermes import-agent openclaw</code>. For Pi, see <a href="/blog/what-is-pi-agent/">what is Pi agent</a>.</p>
 
         </section>
         <section class="sec faq" aria-labelledby="faq">
           <p class="sec-n" aria-hidden="true" data-nosnippet><i>09</i><span>FAQ</span></p>
           <h2 id="faq">FAQ</h2>
-          <details open><summary>Is Hermes Agent free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The code is MIT licensed and costs nothing to install. You pay for the model you connect: your own API key, a supported subscription, or a Nous Portal plan. Since 1.0, setup offers a free model with no account and no API key.</p></details>
-          <details><summary>What is new in Hermes Agent 1.1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Version 1.1.0, &quot;The Marquee Release&quot;, came out on 23 Dec 2026. One chat can work on your other computers over SSH, computer use plans several steps at a time, you can set allow, ask or deny per tool, and video is an optional extra. The newest stable release on 28 Dec 2026 was v1.1.2, a patch.</p></details>
+          <details open><summary>Is Hermes Agent free?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The code is MIT licensed and costs nothing to install. Model costs vary. On first install, each user of the computer may get one free model trial without an account or API key. You can also use your own key, a supported subscription or Nous Portal.</p></details>
+          <details><summary>What is new in Hermes Agent 1.1?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Version 1.1.0, &quot;The Marquee Release&quot;, came out on 23 Dec 2026. One chat can work on your other computers over SSH, computer use plans several steps at a time, you can set allow, ask or deny per tool, and video is an optional extra. The newest stable release on 2 Jan 2027 was v1.1.3, a patch that adds ready made agents to the Marketplace.</p></details>
           <details><summary>Does Hermes Agent support MCP?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. Since 1.0 (8 Dec 2026), typing `/mcp` or `hermes mcp` shows every MCP server, and the release notes say you can &quot;turn individual tools on and off live&quot;. The [MCP docs](https://hermesagent.com/docs/user-guide/features/mcp) show `hermes mcp add deepwiki --url https://mcp.deepwiki.com/mcp` to add one.</p></details>
           <details><summary>Can I move from OpenClaw to Hermes Agent?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The README, checked 27 Dec 2026, says to run `hermes plugins install agent-importers` once, then `hermes import-agent openclaw`, with `--dry-run` to preview. It brings over your persona file, memories, skills and messaging settings, and API keys only with `--migrate-secrets`. `hermes claw migrate` &quot;still works as the older spelling&quot;.</p></details>
           <details><summary>Does Hermes Agent run on Windows?<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary><p>Yes. The README says &quot;Native Windows is fully supported&quot; through a PowerShell installer, with no WSL needed. The v1.1.1 notes also list desktop installers for Windows and a Microsoft Store app; both need Windows 11 22H2 or later. On older Windows, use the PowerShell installer.</p></details>
@@ -421,6 +421,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/autoresearch/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-02">2 Jan 2027</time></p>
+    <h3><a href="/blog/autoresearch/">Autoresearch: What the Loop Does, and Whether It Fits Your Job</a></h3>
+    <p>Autoresearch in plain words: an agent changes one thing, reads one score, keeps or undoes it. Which jobs fit, a brief to copy, and how the loop fools you.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-desktop-uploads-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
@@ -434,14 +442,6 @@
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
     <h3><a href="/blog/claude-chat-titles/">Did Claude Share Your Chat Titles? What Anthropic Says</a></h3>
     <p>Anthropic says it sent Claude chat titles to Sift, a fraud check company, by mistake. Which products and months are affected, what stayed out, and what to do.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-constitution/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
-    <h3><a href="/blog/claude-constitution/">The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line</a></h3>
-    <p>The Claude constitution for people who give Claude work: whose words count, why a line in a file is not an order, when Claude asks, and a request to copy.</p>
   </div>
 </div>
 

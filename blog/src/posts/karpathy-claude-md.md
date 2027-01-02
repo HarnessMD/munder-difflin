@@ -62,7 +62,7 @@ Each rule answers one habit:
 | 3. Surgical | Every changed line traces to the request | Edits outside the task |
 | 4. Goals | Turn "add validation" into tests that must pass | Work that is never checked |
 
-Rule 4 draws on a second quote the README gives: "Don't tell it what to do, give it success criteria and watch it go."
+Rule 4 draws on a second quote the README gives: "Don't tell it what to do, give it success criteria and watch it go." Karpathy's [autoresearch loop](/blog/autoresearch/) works like that: the agent changes one file, reads one score, and keeps or undoes the change.
 
 ## What changes with the file? One real run
 

@@ -67,7 +67,7 @@
   "description": "OpenCode 2.0 from Anomaly: the background service, Code Mode, background subagents, the new plugin API and SDK, and how to upgrade. Checked 15 Oct 2026.",
   "image": ["https://munderdiffl.in/blog/assets/media/opencode-2-0/hero.png"],
   "datePublished": "2026-10-15T00:00:00.000Z",
-  "dateModified": "2026-10-15T00:00:00.000Z",
+  "dateModified": "2027-01-02T00:00:00.000Z",
   "author": { "@type": "Person", "name": "Chaitanya Giri" },
   "publisher": {
     "@type": "Organization",
@@ -189,6 +189,8 @@
       <span class="sep" aria-hidden="true"></span>
       <span>Published <time datetime="2026-10-15">15 Oct 2026</time></span>
       <span class="sep" aria-hidden="true"></span>
+      <span>Updated <time datetime="2027-01-02">2 Jan 2027</time></span>
+      <span class="sep" aria-hidden="true"></span>
       <span>5 min read</span>
     </div>
     <div class="head-chips">
@@ -294,7 +296,7 @@
 <tr>
 <td>Instruction files</td>
 <td><code>AGENTS.md</code>, with a <code>CLAUDE.md</code> fallback</td>
-<td><code>AGENTS.md</code> only, currently</td>
+<td>The same, by the guide read 28 Dec 2026</td>
 </tr>
 </tbody>
 </table>
@@ -365,7 +367,7 @@
 <li>Terminal settings move from <code>tui.json(c)</code> files to one global <code>~/.config/opencode/cli.json</code>, with supported settings migrated on the first V2 terminal start.</li>
 </ol>
 <p>The Migrate from V1 guide also says both versions use the <code>opencode</code> command and “are no longer installed side by side by default”, so remove a package-managed 1.x install first. The guide says V2 reads your existing config “without rewriting the source file”, and converting it to the V2 shape is optional.</p>
-<p>Two more catches in the Migrate from V1 guide: V2 “does not run language servers”, and it “currently only discovers <code>AGENTS.md</code>”, so move any <code>CLAUDE.md</code> guidance there. The guide says to keep your 1.x setup until V2 does what you need.</p>
+<p>Two more catches in the Migrate from V1 guide: V2 “does not run language servers”, and it opens paths outside your project without asking, unless you <a href="https://opencode.ai/docs/permissions/">set it to ask</a>. Your <code>CLAUDE.md</code> guidance stays: the guide, read again on 28 Dec 2026, says “V2 keeps the V1 <code>CLAUDE.md</code> fallback”. The guide says to keep your 1.x setup until V2 does what you need.</p>
 
         </section>
         <section class="sec" aria-labelledby="opencode-in-munder-difflin">
@@ -393,6 +395,14 @@
 <section class="wrap related" aria-labelledby="related-h">
   <h2 id="related-h">Keep reading in Concepts</h2>
   <div class="rel-grid"><div class="pcard">
+  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/autoresearch/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+  <div class="body">
+    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-02">2 Jan 2027</time></p>
+    <h3><a href="/blog/autoresearch/">Autoresearch: What the Loop Does, and Whether It Fits Your Job</a></h3>
+    <p>Autoresearch in plain words: an agent changes one thing, reads one score, keeps or undoes it. Which jobs fit, a brief to copy, and how the loop fools you.</p>
+  </div>
+</div>
+<div class="pcard">
   <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/chatgpt-desktop-uploads-code/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
   <div class="body">
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
@@ -406,14 +416,6 @@
     <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
     <h3><a href="/blog/claude-chat-titles/">Did Claude Share Your Chat Titles? What Anthropic Says</a></h3>
     <p>Anthropic says it sent Claude chat titles to Sift, a fraud check company, by mistake. Which products and months are affected, what stayed out, and what to do.</p>
-  </div>
-</div>
-<div class="pcard">
-  <div class="thumb" aria-hidden="true"><img src="/blog/assets/media/claude-constitution/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-  <div class="body">
-    <p class="meta"><span class="chip c-concepts">Concepts</span><time datetime="2027-01-01">1 Jan 2027</time></p>
-    <h3><a href="/blog/claude-constitution/">The Claude Constitution in Plain Words: Why Claude Asks, Refuses or Ignores a Line</a></h3>
-    <p>The Claude constitution for people who give Claude work: whose words count, why a line in a file is not an order, when Claude asks, and a request to copy.</p>
   </div>
 </div>
 

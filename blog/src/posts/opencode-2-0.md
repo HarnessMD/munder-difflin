@@ -2,6 +2,7 @@
 title: "OpenCode 2.0: what changed and how to upgrade"
 description: "OpenCode 2.0 from Anomaly: the background service, Code Mode, background subagents, the new plugin API and SDK, and how to upgrade. Checked 15 Oct 2026."
 date: 2026-10-15
+updated: 2027-01-02
 category: concepts
 categoryLabel: Concepts
 type: Technical
@@ -41,7 +42,7 @@ The table is our selection, built from Anomaly's 2.0 post and the Migrate from V
 | TUI plugins | Experimental | Stable |
 | Terminal config | Layered `tui.json(c)` files | One global `~/.config/opencode/cli.json`, auto migrated |
 | MCP config | Servers under `mcp`, with `enabled` | Servers under `mcp.servers`, with `disabled` |
-| Instruction files | `AGENTS.md`, with a `CLAUDE.md` fallback | `AGENTS.md` only, currently |
+| Instruction files | `AGENTS.md`, with a `CLAUDE.md` fallback | The same, by the guide read 28 Dec 2026 |
 
 ## What is the OpenCode service?
 
@@ -99,7 +100,7 @@ The Migrate from V1 guide lists three breaking changes:
 
 The Migrate from V1 guide also says both versions use the `opencode` command and "are no longer installed side by side by default", so remove a package-managed 1.x install first. The guide says V2 reads your existing config "without rewriting the source file", and converting it to the V2 shape is optional.
 
-Two more catches in the Migrate from V1 guide: V2 "does not run language servers", and it "currently only discovers `AGENTS.md`", so move any `CLAUDE.md` guidance there. The guide says to keep your 1.x setup until V2 does what you need.
+Two more catches in the Migrate from V1 guide: V2 "does not run language servers", and it opens paths outside your project without asking, unless you [set it to ask](https://opencode.ai/docs/permissions/). Your `CLAUDE.md` guidance stays: the guide, read again on 28 Dec 2026, says "V2 keeps the V1 `CLAUDE.md` fallback". The guide says to keep your 1.x setup until V2 does what you need.
 
 ## OpenCode in Munder Difflin
 
