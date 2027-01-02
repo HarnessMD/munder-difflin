@@ -25,7 +25,10 @@ import { analytics } from '../main/analytics';
 import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
 import { pickResumableSession } from '../shared/resumeKey';
-import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
+import { chooseResumeSession, providerSessionStore, sessionIdFits, storeHasSession, type DirLister, type StoreContext } from '../shared/resumeStore';
+import { takeTrailingResume, withoutResume } from '../shared/resumeRetry';
+import { homeOf } from './museHooks';
+import { withoutBriefPointer } from './agentIdentity';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
 import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
 import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from '../main/cliInstall';
@@ -165,6 +168,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     d.startedWithSkillsOff?.(agentId, [...folders]);
     return skillsOffNamesOnDisk(folders, skillRootsFor(cwd));
   }
+
+  /** Agents whose failed brief was already reported, so a retrying wake reports it once. */
+  const briefFailureShown = new Set<string>();
 
   async function spawnAgentCore(opts: AgentSpawnOptions, owner: O | null): Promise<SpawnResult> {
     // An agent never starts with a short PATH: a start that beats the login
@@ -310,6 +316,11 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         return res;
       }
     }
+    // The missing-CLI and installer paths above keep opts for relaunch. Only
+    // take resume out of the command once we are starting the engine itself.
+    const trailing = providerPreset(provider).trailingResumeSubcommand;
+    const typedResume = opts.hive && trailing ? takeTrailingResume(opts.args ?? [], providerPreset(provider), opts.command) : undefined;
+    if (typedResume) opts.args = typedResume.args;
     // A hive Codex agent loads its project's own `.codex` folders
     // without asking (its folder is seeded trusted), so it waits for the
     // person's OK on each one. Checked on the folder given, before a worktree
@@ -334,6 +345,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // `isolate:true` recipe spawned against an already-existing worktree path would
     // make addWorktree below conflict (path/branch exists) and fall back to the base
     // cwd — reuse-existing-worktree handling here is the follow-up.
+    let newWorktree: { path: string; origin: string; base: string } | undefined;
     if (opts.isolate === true && await isRepo(opts.cwd)) {
       try {
         const origCwd = opts.cwd;
@@ -355,6 +367,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             worktreePaths.set(opts.id, wtPath);
             worktreeOrigins.set(opts.id, origCwd);
             worktreeBases.set(opts.id, baseBranch);
+            newWorktree = { path: wtPath, origin: origCwd, base: baseBranch };
             const deps = await linkWorktreeDeps(origCwd, wtPath);
             if (!deps.ok) console.error('[worktree] dependency link failed:', deps.error);
           } else {
@@ -458,11 +471,19 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
             // The shared palace is mutated by the agent's own `mempalace` calls, so
             // the OS sandbox must let it through (empty when memory is off).
             extraWritableDirs: [memory.env().MEMPALACE_PALACE_PATH].filter((p): p is string => !!p),
-            hookTransport
+            hookTransport,
+            cli: {
+              command: opts.command,
+              args: opts.args ?? [],
+              cwd: opts.cwd,
+              env: ptyManager.childEnv(opts.env),
+              throughCmd: () => ptyManager.runsThroughCmd(opts.command)
+            }
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
         seedPrompt = inj.seedPrompt;
+        briefFailureShown.delete(opts.hive.id);
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
         // setting. The hive already logged it and pushed hive:degraded to the floor.
@@ -471,8 +492,31 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         // enterprise knowledge store (both no-ops / empty when their flags are off).
         opts.env = { ...(opts.env ?? {}), ...inj.env, ...memory.env(), ...knowledge.env() };
       } catch (e) {
-        // Hive provisioning is best-effort; never block a spawn on it.
         console.error('[hive] ensureAgent failed:', e);
+        // Best-effort for every other CLI; without its brief file this one would start knowing nothing of the hive.
+        if (providerPreset(provider).initialPromptViaFile) {
+          // Callers read "already exists" in an error as a terminal that is running, so a file error goes by its code.
+          const { code, path: failedPath, message } = e as NodeJS.ErrnoException;
+          const cause = code ? `${code} ${failedPath ?? ''}`.trim() : message ?? String(e);
+          let error = `${opts.hive.name} was not started: its hive brief could not be prepared (${cause}). Check the hive folder, then start it again.`;
+          // Never a worktree from an earlier start: it can hold work.
+          if (newWorktree) {
+            const gone = await discardNewWorktree(newWorktree.origin, newWorktree.path, newWorktree.base);
+            if (gone.ok) {
+              worktreePaths.delete(opts.id);
+              worktreeOrigins.delete(opts.id);
+              worktreeBases.delete(opts.id);
+            } else {
+              console.error('[worktree] a start with no brief could not take its new worktree back:', gone.error);
+              error += ` Its new worktree is still at ${newWorktree.path}.`;
+            }
+          }
+          if (!briefFailureShown.has(opts.hive.id)) {
+            briefFailureShown.add(opts.hive.id);
+            hive.emitDegraded(opts.hive.id, opts.hive.name, 'hive-brief', error);
+          }
+          return { ok: false, error };
+        }
       }
     }
     // Batch 2: the sign in step after an install. Here, and not earlier, because
@@ -511,6 +555,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // The session id a resume attached, whatever the engine, so the exit handler
     // can mark it refused when the CLI will not reopen it (shared/resumeRetry.ts).
     let resumedSession: string | undefined;
+    let missingBrief: string | undefined;
+    let usedCommandInstead = false;
     // Claude-only: these are Claude Code model, naming, turn-limit and resume
     // flags. The permission posture for every provider was applied above.
     if (opts.hive && claudeProvider) {
@@ -599,7 +645,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       // back to this agent's own recorded session (restart-in-place). Previously
       // resumeSessionId was read ONLY in the Claude branch, so a Codex agent
       // silently ignored it and started a brand-new empty session.
-      const typedSid = typeof opts.resumeSessionId === 'string' ? opts.resumeSessionId.trim() : '';
+      const askedSid = typeof opts.resumeSessionId === 'string' ? opts.resumeSessionId.trim() : '';
       // The founder, 24 Sep 2026: a restart must not lose the session for ANY
       // provider. The same three rules the Claude path got in bug 1, for every
       // CLI with a resume form: walk the recorded keys (the current one first,
@@ -615,10 +661,15 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       // Nor one in a form this engine refuses on sight (resumeStore.ts sessionIdFits): an agent that changed
       // engine keeps the old engine's ids, and OpenCode was handed Claude's at every start. None left: fresh, and said.
       const fits = (s: string | undefined): s is string => !!s && sessionIdFits(provider, s);
-      const typedOk = fits(typedSid) && hive.isRefusedSession?.(opts.hive.id, typedSid) !== true;
-      const recorded = opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [];
-      const walked = typedOk ? [typedSid] : recorded.filter(fits);
-      if (!typedOk && !walked.length && recorded.some(Boolean)) {
+      const agentId = opts.hive.id;
+      const usable = (s: string): boolean => fits(s) && hive.isRefusedSession?.(agentId, s) !== true;
+      const typedOk = usable(askedSid);
+      const requireAskedId = !!trailing && !!askedSid && opts.requireResume === true;
+      const recorded = opts.resume === true && !requireAskedId ? hive.resumeCandidates(agentId) : [];
+      const walked = typedOk ? [askedSid] : recorded.filter(fits);
+      // A trailing resume is already out of the command. Check it separately below.
+      const commandResumes = trailing ? !!typedResume?.resume : withoutResume(opts.args ?? [], preset).length !== (opts.args ?? []).length;
+      if (!trailing && !typedOk && !walked.length && ((askedSid && !commandResumes) || recorded.some(Boolean))) {
         console.warn(`[resume] ${opts.hive.id}: no recorded session is in ${provider}'s own form - starting a fresh session`);
         resumeNotFound = true;
       }
@@ -675,6 +726,40 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           if (args[0] !== rsub) { opts.args = [rsub, sid, ...args]; didResume = true; resumedSession = sid; }
           console.log('[resume] codex resume', sid, 'in', ownerHome);
         }
+      } else if (trailing && typedResume) {
+        const args = opts.args ?? [];
+        const options = withoutBriefPointer(args, preset.initialPromptFlag);
+        const brief = options.length < args.length ? args[args.length - 1] : undefined;
+        const commandPrompt = typedResume.prompt?.slice(1).join(' ').trim();
+        // A restart continues the existing conversation without repeating its first task.
+        if (!commandPrompt || opts.resume === true) {
+          // A required id is never swapped for another session.
+          const commandSid = typedResume.sessionId;
+          if (!requireAskedId && commandSid && !walked.includes(commandSid) && usable(commandSid)) walked.push(commandSid);
+          if (walked.length) {
+            const env = ptyManager.childEnv(opts.env);
+            const store = providerSessionStore(provider, { env, home: homeOf(env), cwd: opts.cwd, readText: () => null });
+            // Other engines use UUIDs too. Only hand Muse one it has on disk.
+            sid = walked.find((id) => !store || storeHasSession(store, id, (dir) => listDir(resolve(opts.cwd, dir))));
+          }
+          const byName = !requireAskedId && !commandSid ? typedResume.resume : undefined;
+          const resumeArgs = sid ? [trailing, sid] : byName;
+          if (resumeArgs) {
+            opts.args = [...options, ...resumeArgs];
+            didResume = true;
+            resumedSession = sid;
+            usedCommandInstead = !!askedSid && askedSid !== sid && (!sid || sid === commandSid);
+            if (brief && hive.isHookless(agentId) && (!sid || !hive.resumeCandidates(agentId).includes(sid))) {
+              missingBrief = brief;
+            }
+          }
+        }
+        if (!didResume && commandPrompt && typedResume.prompt) {
+          // Muse takes one prompt, so the brief and the request share it.
+          const prompt = brief ? `${brief} Then follow this request: ${commandPrompt}` : commandPrompt;
+          opts.args = [...options, typedResume.prompt[0], prompt];
+        }
+        resumeNotFound = !didResume && !!(askedSid || commandResumes || recorded.length);
       }
     }
     if (opts.requireResume === true && !didResume) {
@@ -807,6 +892,14 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         ...(resumedSession ? { resumedSession } : {})
       });
     } else agentRuns.delete(opts.id);
+    if (res.ok && opts.hive && usedCommandInstead) {
+      hive.emitDegraded(opts.hive.id, opts.hive.name, 'muse-resume-fallback',
+        `${opts.hive.name} could not use the session ID you entered. Muse is using the resume in your command instead.`);
+    }
+    if (res.ok && opts.hive && missingBrief) {
+      hive.emitDegraded(opts.hive.id, opts.hive.name, 'muse-resume-brief',
+        `${opts.hive.name} is resuming without hive hooks. This session may not know the hive rules. Send it this instruction: ${missingBrief}`);
+    }
     syncKeepAwake(); // arm the power-save blocker while ≥1 agent PTY is alive (#18)
     // Hand the resolved worktree path back to the renderer so it can persist it on
     // the agent (only set when isolation actually provisioned a worktree above).
@@ -815,7 +908,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     const worktreePath = worktreePaths.get(opts.id);
     // `cwd` echoes back the TILDE-EXPANDED absolute path so the renderer's agent
     // record matches what the registry and the PTY actually used.
-    return { ...res, cwd: opts.cwd, ...(worktreePath ? { worktreePath } : {}), ...(resumeNotFound ? { resumeNotFound: true } : {}), ...(didResume ? { resumed: true } : {}), ...(seedPrompt ? { seedPrompt } : {}) };
+    return { ...res, cwd: opts.cwd, ...(worktreePath ? { worktreePath } : {}), ...(resumeNotFound ? { resumeNotFound: true } : {}), ...(res.ok && didResume ? { resumed: true } : {}), ...(seedPrompt ? { seedPrompt } : {}) };
   }
 
   return spawnAgentCore;

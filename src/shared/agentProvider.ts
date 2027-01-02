@@ -34,6 +34,7 @@ export type AgentProvider =
   | 'pi'
   | 'copilot'
   | 'cursor'
+  | 'muse'
   | 'custom';
 
 /** Structured descriptor for how a NON-hiveAware provider gets hive lifecycle
@@ -51,7 +52,7 @@ export type AgentProvider =
  *               and `inboxDelivery` is how mail reaches it ('terminal' work-order
  *               handoff today; 'serve' reserved for a future HTTP push path). */
 export type BridgeDescriptor =
-  | { kind: 'hooks'; shim: 'agy' | 'codex' | 'pi' | 'opencode' | 'grok' | 'gemini' }
+  | { kind: 'hooks'; shim: 'agy' | 'codex' | 'pi' | 'opencode' | 'grok' | 'gemini' | 'muse' }
   | {
       kind: 'proxy';
       api: 'openai' | 'anthropic';
@@ -127,6 +128,10 @@ export interface AgentProviderPreset {
    *  provider has no flag form; positional delivery must be declared explicitly
    *  with `positionalInitialPrompt`. */
   initialPromptFlag?: string;
+  /** Pass the brief as a file path: cmd.exe cuts an argument at its first newline. */
+  initialPromptViaFile?: boolean;
+  /** Text this CLI shows only while it waits for a person (promptOnScreen). */
+  blockingScreenTexts?: readonly string[];
   /** How the hive protocol seed is delivered for a CLI that takes NEITHER a flag
    *  nor a positional seed. `'type-into-tui'` = the CLI is a bare interactive TUI
    *  that rejects a positional initial prompt (Crush: its first positional is read
@@ -167,6 +172,14 @@ export interface AgentProviderPreset {
    *  flag is not appended). Defaults to the auto flag's own leading token. */
   autoStanceTokens?: string[];
   resumeSubcommand?: string; // CLIs that resume via a subcommand instead of a flag (Codex: `codex resume [OPTIONS] [SESSION_ID]`)
+  /** Resume subcommand that goes after the options and takes no prompt (`muse [options] resume <id>`). */
+  trailingResumeSubcommand?: string;
+  /** Options followed by a value, so a value that reads `resume` is not taken for the subcommand. */
+  optionsWithValue?: string[];
+  /** Options taking a value only when the following word is a recognized mode. */
+  optionModes?: Record<string, string[]>;
+  /** Non-interactive commands that must not be mistaken for an opening prompt. */
+  subcommands?: string[];
 }
 
 export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
@@ -628,6 +641,51 @@ export const AGENT_PROVIDER_PRESETS: AgentProviderPreset[] = [
     docsUrl: 'https://cursor.com/docs/cli/install'
   },
   {
+    // Flags and screens checked against Muse Code 1.5.5.
+    id: 'muse',
+    label: 'Muse Code',
+    defaultCommand: 'muse',
+    commandGroups: [],
+    // --yolo also turns off Muse's sandbox, and leaves its question tool on.
+    autoModeFlag: '--yolo --disable-request-user-input',
+    autoFlag: '--yolo --disable-request-user-input',
+    autoStanceTokens: [
+      '--disable-approval', '--disable-sandbox', '--approval-mode',
+      '--approval-judge', '--permission-profile', '--sandbox-network'
+    ],
+    supportsModel: true,
+    modelFlag: '--model',
+    hiveAware: false,
+    bridge: { kind: 'hooks', shim: 'muse' },
+    // Not tried as the orchestrator yet, so workers only.
+    canReceiveInbox: false,
+    trailingResumeSubcommand: 'resume',
+    subcommands: [
+      'exec', 'config', 'export', 'trace', 'model-profile', 'skills', 'voice', 'plugins', 'sandbox', 'schema',
+      'serve', 'attach', 'acp', 'session-message', 'sessions', 'mcp', 'auth', 'login', 'logout', 'usage', 'init'
+    ],
+    optionModes: { '-w': ['off', 'create', 'existing'], '--worktree': ['off', 'create', 'existing'] },
+    optionsWithValue: [
+      '--agents', '--provider', '--preset', '--model', '--contributor-mode', '-c', '--config', '--reasoning-effort', '--effort',
+      '--base-url', '--image', '--workspace', '--worktree-base', '--worktree-existing', '--approval-mode',
+      '--permission-profile', '--approval-judge', '--echo-delay-ms', '--sandbox-network'
+    ],
+    initialPromptFlag: '--',
+    initialPromptViaFile: true,
+    blockingScreenTexts: [
+      'Allow this stage once',
+      'Change approval defaults in /permissions',
+      'Enter to select · ↑/↓ to move',
+      'Use Up/Down or 1/2, then Enter.',
+      'Waiting for approval…'
+    ],
+    nativeInstallCommand: {
+      posix: 'curl -fsSL https://dev.meta.ai/install.sh | bash',
+      win32: 'powershell -c irm https://dev.meta.ai/install.ps1 ^| iex'
+    },
+    docsUrl: 'https://dev.meta.ai/docs/muse-code'
+  },
+  {
     id: 'custom',
     label: 'Custom',
     defaultCommand: '',
@@ -654,6 +712,7 @@ export function isAgentProvider(value: unknown): value is AgentProvider {
     value === 'pi' ||
     value === 'copilot' ||
     value === 'cursor' ||
+    value === 'muse' ||
     value === 'custom'
   );
 }
@@ -682,6 +741,11 @@ export function canReceiveInbox(provider: AgentProvider | undefined): boolean {
   return providerPreset(provider ?? 'claude').canReceiveInbox;
 }
 
+/** Whether this engine can reopen an earlier session by its id. */
+export function supportsResume(preset: AgentProviderPreset): boolean {
+  return !!(preset.resumeFlag || preset.resumeSubcommand || preset.trailingResumeSubcommand);
+}
+
 /** The bare executable from a command string ('agy --model x' → 'agy'). */
 function commandBinary(command: string | undefined): string {
   const first = (command ?? '').trim().split(/\s+/)[0] ?? '';
@@ -708,6 +772,7 @@ export function inferAgentProvider(command: string | undefined, explicit?: unkno
   // Cursor ships as `cursor-agent`; `agent` is a shorter alias (generic name — check last).
   if (bin === 'cursor-agent') return 'cursor';
   if (bin === 'agent') return 'cursor';
+  if (bin === 'muse') return 'muse';
   if (bin === 'claude' || !bin) return 'claude';
   return 'custom';
 }

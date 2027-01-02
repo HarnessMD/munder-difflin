@@ -47,6 +47,15 @@ test('cursor prefers its native curl installer (no npm package)', () => {
   assert.match(withoutNpm.command, /cursor\.com\/install/);
 });
 
+test('muse installs from its own script on every platform', () => {
+  for (const [platform, script] of [['win32', 'install.ps1'], ['darwin', 'install.sh'], ['linux', 'install.sh']]) {
+    const rung = chooseInstallRung(installInfoForProvider('muse', platform), true);
+    assert.equal(rung.kind, 'native', platform);
+    assert.ok(rung.command.includes(`https://dev.meta.ai/${script}`), rung.command);
+    assert.ok(!rung.command.includes('"'), 'the Windows form is wrapped in double quotes');
+  }
+});
+
 test('with npm absent and no native installer, NOTHING is run', () => {
   const info = installInfoForProvider('codex');
   assert.equal(info.nativeCommand, undefined, 'fixture assumes codex has no native installer');

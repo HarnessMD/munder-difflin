@@ -162,9 +162,11 @@ export const AGENT_IGNORE_LINES: string[] = [
   'sleep-screen.json',
   'settings.json',
   'cursor.json',
+  'hive-brief.md',
   'inbox/',
   'outbox/',
   '.codex/',
+  '.muse-hive/',
   // 0.5.5: the broker handle (main/brokerAccess.ts). A live token, never history.
   '.broker',
   // A file gateway handle an earlier build wrote. Same rule.

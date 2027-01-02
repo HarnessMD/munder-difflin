@@ -136,6 +136,24 @@ test('gemini global auto-mode only fills an absent approval stance', () => {
   assert.deepStrictEqual(ap.argsWithAutoModeFlag([], true, 'gemini'), ['--approval-mode=yolo']);
 });
 
+test('muse is a worker engine that takes its brief as a file', () => {
+  assert.ok(ap.isAgentProvider('muse'));
+  for (const command of ['muse', 'C:\\Users\\me\\AppData\\Local\\Programs\\muse\\muse.cmd', '/home/me/.local/bin/muse --model x']) {
+    assert.strictEqual(ap.inferAgentProvider(command), 'muse', command);
+  }
+  assert.strictEqual(ap.canReceiveInbox('muse'), false);
+  assert.deepStrictEqual(ap.bridgeOf('muse'), { kind: 'hooks', shim: 'muse' });
+  assert.strictEqual(ap.providerPreset('muse').initialPromptViaFile, true);
+});
+
+test('a brief passed as a file has a flag to go under and no other way in', () => {
+  for (const preset of ap.AGENT_PROVIDER_PRESETS.filter((p) => p.initialPromptViaFile)) {
+    assert.ok(preset.initialPromptFlag, preset.id);
+    assert.strictEqual(preset.seedDelivery, undefined, preset.id);
+    assert.ok(!preset.positionalInitialPrompt, preset.id);
+  }
+});
+
 if (failures > 0) {
   console.log(`\n${failures} test(s) failed`);
   process.exit(1);

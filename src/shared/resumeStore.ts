@@ -100,6 +100,11 @@ export function providerSessionStore(provider: AgentProvider, ctx: StoreContext)
       if (set(env.CURSOR_CONFIG_DIR) || set(env.CURSOR_DATA_DIR) || set(env.XDG_CONFIG_HOME)) return null;
       return { root: joinPath(home, '.cursor'), segments: ['chats', '*'], match: (e, sid) => e === sid };
     }
+    case 'muse': {
+      const data = set(env.XDG_DATA_HOME) ? env.XDG_DATA_HOME : joinPath(joinPath(home, '.local'), 'share');
+      // sessions/<year>/<month>/<day>/<id>
+      return { root: joinPath(data, 'muse'), segments: ['sessions', '*', '*', '*'], match: (e, sid) => e === sid };
+    }
     default: return null;
   }
 }
@@ -146,6 +151,7 @@ export function sessionIdFits(provider: AgentProvider | undefined, sid: string):
   // session: `qwen --resume` cannot open it, and recorded it flipped the key against Qwen's own id from the usage
   // reader (qwenUsage.ts) on every response, rewriting registry.json each time (Dwight, PR #985 F1).
   if (provider === 'qwen') return !sid.startsWith('proxy-');
+  if (provider === 'muse') return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(sid);
   return true;
 }
 

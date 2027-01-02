@@ -19,7 +19,8 @@
  * Everything here runs in the Electron main process.
  */
 import { officePaths } from '../core/paths';
-import { agentIdentity, HIVE_IDENTITY_FILE, writeCursorIdentity } from '../core/agentIdentity';
+import { agentIdentity, HIVE_IDENTITY_FILE, writeCursorIdentity, writeHiveBrief } from '../core/agentIdentity';
+import { MUSE_HOOK_EVENTS, museHookCommand, museHooksConflict, museHooksSetting, type CliStart } from '../core/museHooks';
 import { hookSockTooLong, shortHookSockPath } from '../core/hookSockPlace';
 import { PendingNotices, type DegradedNotice } from './degradedPending';
 import {
@@ -700,6 +701,12 @@ export class HiveManager {
   private degraded(n: DegradedNotice): void {
     this.pendingDegraded.add(n);
     this.emit?.('hive:degraded', n);
+  }
+
+  /** Agents whose engine has hooks but whose start could not set them up. */
+  private hookless = new Set<string>();
+  isHookless(agentId: string): boolean {
+    return this.hookless.has(agentId);
   }
 
   /** The notices no floor has shown yet; none wait after (`hive:takeDegraded`). */
@@ -1588,11 +1595,14 @@ export class HiveManager {
        *  decided by the caller (hookTransport.ts chooseHookTransport). Undefined
        *  means nobody decided, so the command hooks are written as before. */
       hookTransport?: HookTransport;
+      /** How the CLI is started, for the hooks that ride on its command line (Muse). */
+      cli?: CliStart;
     } = {}
   ): Promise<SpawnInjection> {
     const root = this.root();
     if (!root) return { args: [], env: {} };
     this.ensureHive();
+    this.hookless.delete(meta.id);
 
     const dir = this.agentDir(meta.id);
     if (opts.semanticMemory) this.writeMempalaceShim(opts.mempalaceBin);
@@ -1629,6 +1639,11 @@ export class HiveManager {
     ensureMineIgnore(dir); // keep settings.json / cursor / messages out of mempalace's index
     const cursor = join(dir, 'cursor.json');
     if (!existsSync(cursor)) this.writeJson(cursor, { lastProcessed: null });
+
+    // Before the registry row, so a failed brief never leaves a row that says the agent is up.
+    const briefPointer = providerPreset(meta.provider ?? 'claude').initialPromptViaFile
+      ? writeHiveBrief(dir, this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath))
+      : undefined;
 
     // upsert registry — spread the PRIOR entry first so a respawn preserves
     // fields the spawn `meta` doesn't carry, above all `sessionId`. Without this,
@@ -1723,7 +1738,7 @@ export class HiveManager {
     if (!isHiveAwareProvider(meta.provider)) {
       const preset = providerPreset(meta.provider ?? 'claude');
       const flag = preset.initialPromptFlag;
-      const prompt = this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
+      const prompt = briefPointer ?? this.injectedPrompt(meta, dir, root, opts.semanticMemory ?? false, opts.knowledgeGraph ?? false, opts.kgCliPath);
       // agy, codex, and grok expose a Claude-style lifecycle-hook surface, so each
       // gets the SAME live status + Stop→inbox-drain Claude does — selected by the
       // preset's `hookBridge`. agy needs a translating shim (its hook stdin/stdout
@@ -1828,6 +1843,18 @@ export class HiveManager {
             }
             else if (desc.shim === 'grok') {
               this.installGrokHooks();
+            }
+            else if (desc.shim === 'muse') {
+              try {
+                const cli = opts.cli ?? { command: preset.defaultCommand, args: [], cwd: meta.cwd, env: process.env, throughCmd: () => false };
+                const conflict = museHooksConflict(cli);
+                if (conflict) throw new Error(conflict);
+                preArgs.push('-c', museHooksSetting(this.installMuseHooks(dir, meta.id, sock), cli.throughCmd()));
+              } catch (e) {
+                this.hookless.add(meta.id);
+                degraded = `${meta.name} is running without hive events: ${e instanceof Error ? e.message : String(e)}. Its status is read from the terminal only, and mail can wait while a background command runs.`;
+                this.degraded({ agentId: meta.id, name: meta.name, reason: 'muse-hooks', message: degraded });
+              }
             }
           } else if (desc.kind === 'proxy') {
             // Stable per-spawn session id, stamped on every synthesized payload so
@@ -3737,6 +3764,39 @@ export class HiveManager {
     if (ours) this.installAgyHooks();
   }
 
+  /** Write one Muse agent's hooks file, script and context, and return the hooks file. Throws when it cannot. */
+  private installMuseHooks(dir: string, agentId: string, sock: string): string {
+    const home = join(dir, '.muse-hive');
+    const shim = join(home, 'muse-hook.cjs');
+    mkdirSync(home, { recursive: true });
+    writeFileSync(shim, MUSE_HOOK_SHIM, 'utf8');
+    writeFileSync(join(home, 'hook-context.json'), JSON.stringify({ agentId, sock }), 'utf8');
+    const launcher = this.nodeLauncher();
+    // Never a bare `node`: cmd.exe would look for it in the project folder first.
+    if (!launcher) throw new Error("the app's Node launcher is missing");
+    let command: string;
+    if (process.platform === 'win32') {
+      // cmd.exe cannot take two quoted paths here, so a script beside the shim holds them, relative to itself.
+      const toLauncher = relative(home, launcher);
+      if (!hookWrapperSafe(toLauncher)) throw new Error(`Windows cannot run a hook from this path: ${toLauncher}`);
+      const target = !isAbsolute(toLauncher) ? `%~dp0${toLauncher}` : toLauncher;
+      const wrapper = join(home, 'muse-hook.cmd');
+      writeFileSync(wrapper, `@"${target}" "%~dp0muse-hook.cjs" %1\r\n`, 'utf8');
+      command = museHookCommand(wrapper);
+    } else {
+      command = `${museHookCommand(launcher)} ${museHookCommand(shim)}`;
+    }
+    // Identify the tool gate even when stdin is too large or incomplete to parse.
+    const hooks = Object.fromEntries(MUSE_HOOK_EVENTS.map((event) => {
+      const line = event === 'PreToolUse' ? `${command} PreToolUse` : command;
+      return [event, [{ hooks: [{ type: 'command', command: line }] }]];
+    }));
+    const file = join(home, 'hooks.json');
+    // Without the outer `hooks` key Muse ignores the file and says nothing.
+    writeFileSync(file, JSON.stringify({ hooks }, null, 2), 'utf8');
+    return file;
+  }
+
   /** Official Google Gemini CLI lifecycle bridge. Gemini's hook payload is
    *  already snake_case; the shim maps event names into HookServer's common
    *  vocabulary and translates deny/steering replies back to Gemini.
@@ -5011,9 +5071,9 @@ const GENERATED_HIVE_DOCS = [
 // real logic lives in the main process (HookServer). Never blocks a stop on error.
 const HOOK_PHASE_TIMEOUT_MS = 5_000;
 const HOOK_STATUS_PHASE_TIMEOUT_MS = 1_500;
-// Bounded stdin read for every hook shim. Set into template strings: no backticks or dollar braces.
+// Bounded stdin read for every hook shim; `onFail` is optional. Set into template strings: no backticks or dollar braces.
 const HOOK_STDIN_READER = `
-function readHookStdin(timeoutMs, onComplete) {
+function readHookStdin(timeoutMs, onComplete, onFail) {
   let inputText = '';
   let inputState = 'reading';
   // A host that sends the whole event but never closes the pipe still gets its answer, or a deny would be lost.
@@ -5045,12 +5105,16 @@ function readHookStdin(timeoutMs, onComplete) {
       process.stdin.pause();
       process.stdin.destroy();
     } catch { process.exit(0); }
+    if (onFail) onFail(reason);
   }
   process.stdin.on('error', () => failInput('stdin_error'));
   process.stdin.on('close', () => failInput('stdin_closed'));
   try {
     process.stdin.setEncoding('utf8');
-    process.stdin.on('data', (chunk) => { if (inputState === 'reading') inputText += chunk; });
+    process.stdin.on('data', (chunk) => {
+      if (inputState !== 'reading') return;
+      inputText += chunk;
+    });
     process.stdin.on('end', finishInput);
   } catch { failInput('stdin_error'); }
 }
@@ -5646,6 +5710,138 @@ readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
     setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS}).unref();
   } catch (_) { process.exit(0); }
 });
+`;
+
+// ─── muse-hook shim (written to <agentDir>/.muse-hive/muse-hook.cjs) ────────
+// Muse clears a hook's environment, so the id and socket come from a file. Always exits 0.
+export const MUSE_HOOK_SHIM = `#!/usr/bin/env node
+'use strict';
+const fs = require('fs');
+const net = require('net');
+const path = require('path');
+${HOOK_FRAME_FIT}
+${HOOK_STDIN_READER}
+const EVENTS = ${JSON.stringify(MUSE_HOOK_EVENTS)};
+const text = (value) => (typeof value === 'string' ? value : undefined);
+// Set while a tool waits for the app's answer: with no usable answer it is denied, so a gate still holds.
+let toolWaits = false;
+let leaving = false;
+function quit(problem) {
+  if (leaving) return;
+  leaving = true;
+  if (problem) { try { process.stderr.write('[munder-hive-hook] ' + problem + '\\n'); } catch (_) {} }
+  if (toolWaits) return print(denial('The hive did not answer (' + problem + '), so this tool was not run. Try again.'));
+  process.exit(0);
+}
+const denial = (reason) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
+function print(answer) {
+  leaving = true;
+  setTimeout(() => process.exit(0), ${HOOK_PHASE_TIMEOUT_MS});
+  process.stdout.write(JSON.stringify(answer), () => process.exit(0));
+}
+process.on('uncaughtException', () => (leaving ? process.exit(0) : quit('handler_error')));
+let context = null;
+try { context = JSON.parse(fs.readFileSync(path.join(__dirname, 'hook-context.json'), 'utf8')); } catch (_) {}
+if (!context || !text(context.agentId) || !text(context.sock)) quit('context_unreadable');
+toolWaits = process.argv[2] === 'PreToolUse';
+
+function send(payload, onAnswer) {
+  let answer = '';
+  let frame;
+  // Input nested too deep to write goes without what the tool was asked.
+  try { frame = JSON.stringify(payload); } catch (_) { delete payload.tool_input; frame = JSON.stringify(payload); }
+  const timer = setTimeout(() => quit('app_timeout'), ${HOOK_PHASE_TIMEOUT_MS});
+  let connected = false;
+  const c = net.createConnection(context.sock, () => { connected = true; c.write(frame + '\\n'); });
+  c.setEncoding('utf8');
+  c.on('data', (d) => { answer += d; });
+  c.on('end', () => { clearTimeout(timer); onAnswer(answer); });
+  c.on('error', () => {
+    if (connected) return quit('app_connection_lost');
+    // With no app to ask, the tool goes on, as with every other engine.
+    toolWaits = false;
+    quit('app_unreachable');
+  });
+}
+const fault = (reason) => send({ hook_event_name: 'HookFault', agent_id: context.agentId, message: reason }, () => quit(reason));
+
+function toHive(event) {
+  const name = event.hook_event_name;
+  const tool = text(event.tool_name);
+  const payload = {
+    hook_event_name: name,
+    agent_id: context.agentId,
+    session_id: text(event.session_id),
+    cwd: text(event.cwd),
+    model: text(event.model),
+    tool_name: tool === 'bash' || tool === 'powershell' ? 'Bash' : tool,
+    engine_tool_name: tool,
+    tool_input: event.tool_input,
+    stop_hook_active: event.stop_hook_active === true,
+    prompt: text(event.prompt),
+    source: text(event.source),
+    notification_type: text(event.notification_type),
+    message: text(event.message)
+  };
+  if (name === 'PermissionRequest') {
+    payload.hook_event_name = 'Notification';
+    payload.notification_type = 'permission_prompt';
+  } else if (payload.notification_type === 'question_prompt') {
+    payload.notification_type = 'agent_needs_input';
+  }
+  return payload;
+}
+
+// HookServer returns {} to let the tool proceed, or a halt or denial.
+// A parseable error response must not count as permission.
+function validToolAnswer(answer) {
+  if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return false;
+  if (Object.keys(answer).length === 0) return true;
+  if (answer.continue === false) return answer.stopReason === undefined || typeof answer.stopReason === 'string';
+  const output = answer.hookSpecificOutput;
+  return output?.hookEventName === 'PreToolUse' && output.permissionDecision === 'deny'
+    && (output.permissionDecisionReason === undefined || typeof output.permissionDecisionReason === 'string');
+}
+
+/** The app's Claude-shaped answer as Muse takes it, or null. */
+function toMuse(name, answer) {
+  if (!answer || typeof answer !== 'object' || name === 'PermissionRequest' || name === 'Notification') return null;
+  if (answer.continue === false) {
+    // Muse runs the tool anyway on a continue:false before it, so the tool is denied.
+    return name === 'PreToolUse'
+      ? denial(answer.stopReason)
+      : { continue: false, stopReason: answer.stopReason };
+  }
+  return answer.hookSpecificOutput ? { hookSpecificOutput: answer.hookSpecificOutput } : null;
+}
+
+function relay(data) {
+  let event = null;
+  try { event = JSON.parse(data); } catch (_) {}
+  if (!event || EVENTS.indexOf(event.hook_event_name) === -1) return fault('invalid_input');
+  if (toolWaits && event.hook_event_name !== 'PreToolUse') return fault('invalid_input');
+  // Muse's own reminder check, not the agent's work: it also runs after Stop.
+  if (event.tool_name === 'submit_reminder_decision') {
+    toolWaits = false;
+    return quit();
+  }
+  const payload = toHive(event);
+  // The app reads a notification that says nothing as idle.
+  if (payload.hook_event_name === 'Notification' && !payload.notification_type && !payload.message) return fault('invalid_input');
+  toolWaits = event.hook_event_name === 'PreToolUse';
+  send(fitFrame(payload), (raw) => {
+    let answer = null;
+    try { answer = JSON.parse(raw); } catch (_) { return quit('app_answer_unreadable'); }
+    if (toolWaits && !validToolAnswer(answer)) return quit('app_answer_unreadable');
+    const out = toMuse(event.hook_event_name, answer);
+    if (out) return print(out);
+    toolWaits = false;
+    quit();
+  });
+}
+readHookStdin(${HOOK_PHASE_TIMEOUT_MS}, (data) => {
+  try { relay(data); } catch (_) { quit('handler_error'); }
+}, fault);
 `;
 
 /** A PowerShell literal: nothing in it expands. A `$` or a backtick in a folder

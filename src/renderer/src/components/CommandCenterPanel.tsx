@@ -24,7 +24,7 @@ import { usePtyParser } from '@/hooks/usePtyParser';
 import { useReopenAgent } from '@/hooks/useReopenAgent';
 import { AGENT_PROVIDER_PRESETS, type AgentProvider, buildSpawnCommand, type HarnessConfig, decodeProviderModel, encodeProviderModel, inferAgentProvider, isClaudeProvider, modelProvidersForAgent, modelsForProvider, modelWord, providerPreset, tokenizeCommand } from '@/store/config';
 import { orchestratorEngineOptions } from '../../../shared/engineOptions';
-import { canReceiveInbox } from '@shared/agentProvider';
+import { canReceiveInbox, supportsResume } from '@shared/agentProvider';
 import { isComposingKey } from '@shared/imeGuard';
 import { useRtl } from '@/i18n/useDirection';
 import { CommandField } from './CommandField';
@@ -886,7 +886,7 @@ function FloorTab({ seed }: { seed: { text: string; seq: number } }) {
                   resuming the prior conversation (--resume). Use this to redraw a
                   garbled TUI (e.g. after dragging the window across displays)
                   without losing the thread. */}
-              {(agentProvider === 'claude' || agentPreset.resumeFlag || agentPreset.resumeSubcommand) && <>
+              {(agentProvider === 'claude' || supportsResume(agentPreset)) && <>
                 <span style={{ flex: 1 }} />
                 <PixelButton
                   variant="secondary"

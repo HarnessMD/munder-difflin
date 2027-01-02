@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const loadTs = require('./load-ts.cjs');
 
 const {
@@ -9,6 +11,7 @@ const {
   compactionCommandForProvider,
   contextCommandsForProvider,
   isCompactionCommand,
+  promptOnScreen,
   remoteControlCommandForProvider,
   terminalReadySettleMs,
   terminalReadyToReceive
@@ -58,7 +61,7 @@ test('each provider receives only its supported compaction syntax', () => {
   assert.equal(compactionCommandForProvider('pi', ''), '/compact');
 
   // No command we can trust → no keystrokes at all.
-  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'custom']) {
+  for (const p of ['antigravity', 'crush', 'copilot', 'cursor', 'muse', 'custom']) {
     assert.equal(compactionCommandForProvider(p), null, p);
   }
 });
@@ -97,7 +100,7 @@ test('clearing uses each CLI own verb, not a hardcoded /clear', () => {
   assert.equal(clearCommandForProvider('opencode'), '/new');
   assert.equal(clearCommandForProvider('pi'), '/new');
   // Palette-only TUI, print-mode CLI, Cursor (unverified slash surface), unknown binary.
-  for (const p of ['crush', 'copilot', 'cursor', 'custom']) {
+  for (const p of ['crush', 'copilot', 'cursor', 'muse', 'custom']) {
     assert.equal(clearCommandForProvider(p), null, p);
   }
 });
@@ -139,4 +142,33 @@ test('continuous TUI repainting cannot block terminal readiness', () => {
   assert.equal(terminalReadyToReceive(true, 499, 'codex'), false);
   assert.equal(terminalReadyToReceive(true, 500, 'codex'), true);
   assert.equal(terminalReadyToReceive(undefined, 500, 'codex'), true);
+});
+
+const MUSE_SCREENS = fs.readFileSync(path.join(__dirname, 'fixtures', 'muse-screens.txt'), 'utf8')
+  .replace(/\r/g, '').split(/^=== /m).slice(1)
+  .map((part) => { const [name, ...lines] = part.trimEnd().split('\n'); return { name, lines }; });
+
+test('a Muse screen that waits for a person is a prompt, and no other Muse screen is', () => {
+  assert.equal(MUSE_SCREENS.length, 11);
+  for (const { name, lines } of MUSE_SCREENS) {
+    assert.equal(promptOnScreen(lines, 'muse'), name.startsWith('blocked:'), name);
+  }
+});
+
+test('the Muse texts change nothing for another engine', () => {
+  for (const { name, lines } of MUSE_SCREENS) {
+    for (const provider of [undefined, 'claude', 'codex', 'cursor', 'custom']) {
+      assert.equal(promptOnScreen(lines, provider), false, `${name}, ${provider}`);
+    }
+  }
+  const claudePermission = [' Do you want to proceed?', ' ❯ 1. Yes', '   2. No'];
+  for (const provider of [undefined, 'claude', 'muse']) assert.equal(promptOnScreen(claudePermission, provider), true);
+});
+
+test('a Muse prompt text far up in the chat is not a prompt', () => {
+  const { lines } = MUSE_SCREENS.find((screen) => screen.name === 'free: idle');
+  const box = lines.findIndex((line) => line.startsWith('── Voice input'));
+  const reply = Array.from({ length: 12 }, (_, index) => `reply line ${index}`);
+  assert.equal(promptOnScreen([...lines.slice(0, box), 'Allow this stage once', ...reply, ...lines.slice(box)], 'muse'), false);
+  assert.equal(promptOnScreen([], 'muse'), false);
 });

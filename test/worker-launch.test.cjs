@@ -114,6 +114,15 @@ test('an explicit stance wins for non-claude providers too (no doubled flag)', (
   assert.deepEqual(l.args, ['--dangerously-bypass-approvals-and-sandbox']);
 });
 
+test('muse gets its whole auto flag, and none when a posture is stated', () => {
+  const auto = ['--yolo', '--disable-request-user-input'];
+  assert.deepEqual(launch({ requestCommand: 'muse', autoMode: true }).args, auto);
+  assert.deepEqual(launch({ requestCommand: 'muse', autoMode: false }).args, []);
+  for (const stance of ['--sandbox-network=restricted', '--sandbox-network restricted', '--permission-profile=ask', '--approval-mode never', '--disable-approval', '--yolo']) {
+    assert.deepEqual(launch({ requestCommand: `muse ${stance}`, autoMode: true }).args, stance.split(' '), stance);
+  }
+});
+
 test('a provider whose preset declares no auto flag gets nothing appended', () => {
   assert.deepEqual(launch({ requestCommand: 'my-own-tool', autoMode: true }).args, []);
 });

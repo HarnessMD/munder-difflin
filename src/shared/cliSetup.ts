@@ -123,7 +123,8 @@ const LOGIN_ARGS: Partial<Record<AgentProvider, string[]>> = {
   grok: ['login'],
   kimi: ['login'],
   cursor: ['login'],
-  opencode: ['auth', 'login']
+  opencode: ['auth', 'login'],
+  muse: ['login']
 };
 
 /** The login argv for this provider's binary, or null when there is none. */

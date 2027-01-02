@@ -964,10 +964,11 @@ function inboxWakeFor(agentId: string): string | null {
   const mail = wakeFiling.pending(agentId, hive.inbox(agentId));
   if (!mail.length) return null;
   const provider = inferAgentProvider(undefined, hive.registry().agents[agentId]?.provider);
+  const wakeOptions = wakeOptionsFor(provider, hive.isHookless(agentId));
   const step = switchClear.wakeStep(agentId, switchFactsFor(agentId, mail));
   if (step.kind === 'handoff') return handoffRequestText(step.work, handoffPathFor(agentId));
-  if (step.cleared) return withClearedLead(inboxNudgeText(mail, hive.inboxPath(agentId), wakeOptionsFor(provider)), handoffPathFor(agentId), wakeOptionsFor(provider).oneLine, lastSessionKept(agentId));
-  return inboxNudgeText(mail, hive.inboxPath(agentId), wakeOptionsFor(provider));
+  if (step.cleared) return withClearedLead(inboxNudgeText(mail, hive.inboxPath(agentId), wakeOptions), handoffPathFor(agentId), wakeOptions.oneLine, lastSessionKept(agentId));
+  return inboxNudgeText(mail, hive.inboxPath(agentId), wakeOptions);
 }
 hookServer.setUsageObserver(({ agentId, transcriptPath, sessionId, model }) => {
   codexUsage.schedule(agentId, transcriptPath, sessionId, model);
@@ -2088,7 +2089,7 @@ ptyManager.setExitHandler((id, exitCode, info) => {
     // The terminal clears the refusal and says, in one quiet line, that it started fresh.
     try { wc?.send(`pty:relaunch:${id}`, { startedFresh: true }); } catch { /* window gone */ }
     if (agentId) { try { liveWebContents()?.send('hive:agentStartedFresh', { agentId }); } catch { /* window gone */ } }
-    void spawnAgentCore({ ...run.opts, args: withoutResume(run.opts.args ?? [], providerPreset(run.provider)), resume: false, requireResume: false, resumeSessionId: undefined }, run.owner)
+    void spawnAgentCore({ ...run.opts, args: withoutResume(run.opts.args ?? [], providerPreset(run.provider), run.opts.command), resume: false, requireResume: false, resumeSessionId: undefined }, run.owner)
       .catch((e) => console.error('[resume] the fresh start after a refused resume failed:', e));
   }
   if (signInOffer && run) {
@@ -4807,6 +4808,7 @@ function startAgent(opts: AgentSpawnOptions, owner: Electron.WebContents | null)
     },
     noteSpawn: (agentId) => {
       switchClear.noteSpawn(agentId);
+      hookServer.noteSpawn(agentId);
       // 0.5.8 crash loop guard (src/shared/agentLive.ts): a run that is still up
       // after QUICK_EXIT_MS has lasted, so its quick exit count goes back to none.
       // Here rather than at its exit because a quit ends it with no exit at all.
@@ -6062,6 +6064,7 @@ ipcMain.handle('worktrees:remove', (_evt, path: unknown, confirmed: unknown) => 
 // 0.5.6: the wake as it is to be typed right now, asked for by the renderer's
 // drain at delivery. Null: nothing is pending that an earlier wake has not
 // already carried, so the queued wake is dropped.
+ipcMain.handle('hive:isHookless', (_evt, id: unknown) => typeof id === 'string' && hive.isHookless(id));
 ipcMain.handle('hive:wakeText', (_evt, id: unknown) => (typeof id === 'string' ? inboxWakeFor(id) : null));
 // trigger-prompt-058: mail a wake typed with no proof it was taken (WakeFiling.unconfirmed). Said on the agent's
 // queue, and typed again only on the person's word (Type again): the watchdog's next wake prints it, once.
@@ -8127,7 +8130,7 @@ function nudgeWorker(ptyId: string, mail: HiveMessage[] = [], agentId = ptyToAge
   // told what was typed so that mail is filed when the turn ends.
   // The absolute inbox path rides along (public #559) for a body too long to type.
   const inboxPath = agentId ? hive.inboxPath(agentId) : null;
-  const text = inboxNudgeText(mail, inboxPath, wakeOptionsFor(provider));
+  const text = inboxNudgeText(mail, inboxPath, wakeOptionsFor(provider, !!agentId && hive.isHookless(agentId)));
   // A press submits the older wake in the box, not this text: the mail it did
   // not carry is announced again by a later beat.
   if (action === 'press' && agentId) workerWake.unannounce(agentId);
