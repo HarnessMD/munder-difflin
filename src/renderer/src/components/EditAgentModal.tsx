@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { modelInCommand } from '@shared/liveModel';
 import { PixelPanel } from './PixelPanel';
 import { PixelButton } from './PixelButton';
 import { CharacterPicker } from './CharacterPicker';
@@ -10,7 +11,7 @@ import {
   type AgentProvider,
   type HarnessConfig,
   AGENT_PROVIDER_PRESETS,
-  buildSpawnCommand,
+  rebuiltSpawnCommand,
   modelsForProvider,
   inferAgentProvider,
   providerPreset,
@@ -33,13 +34,14 @@ export function EditAgentModal({ agent, onClose }: EditAgentModalProps) {
   const updateAgent = useStore((s) => s.updateAgent);
   const [config, setConfig] = useState<HarnessConfig | null>(null);
 
+  const previousProvider = inferAgentProvider(agent.command, agent.provider);
+  const previousModel = agent.model || modelInCommand(agent.command, previousProvider);
+
   const [name, setName] = useState(agent.name);
   const [character, setCharacter] = useState<OfficeCharacterName>(agent.character);
   const [accent, setAccent] = useState<AccentColorName>(agent.accent);
-  const [provider, setProvider] = useState<AgentProvider>(
-    inferAgentProvider(agent.command, agent.provider)
-  );
-  const [model, setModel] = useState<string | undefined>(agent.model);
+  const [provider, setProvider] = useState<AgentProvider>(previousProvider);
+  const [model, setModel] = useState<string | undefined>(previousModel);
   const [description, setDescription] = useState(agent.description);
   const [goal, setGoal] = useState(agent.goal ?? '');
 
@@ -52,8 +54,9 @@ export function EditAgentModal({ agent, onClose }: EditAgentModalProps) {
     setName(agent.name);
     setCharacter(agent.character);
     setAccent(agent.accent);
-    setProvider(inferAgentProvider(agent.command, agent.provider));
-    setModel(agent.model);
+    setProvider(previousProvider);
+    // A missing stored model can still be explicitly set in the command.
+    setModel(previousModel);
     setDescription(agent.description);
     setGoal(agent.goal ?? '');
   }, [agent.id]);
@@ -70,14 +73,14 @@ export function EditAgentModal({ agent, onClose }: EditAgentModalProps) {
 
   const preset = providerPreset(provider);
   // The Engine note is said only once the provider or model differs from the agent's (0.5.8, god, 9 Nov 2026).
-  const engineEdited = provider !== inferAgentProvider(agent.command, agent.provider) || (model ?? '') !== (agent.model ?? '');
+  const engineEdited = provider !== previousProvider || (model ?? '') !== (previousModel ?? '');
 
   const save = () => {
     const trimmedName = name.trim() || agent.name;
     const trimmedDescription = description.trim() || 'a fresh harness';
     const trimmedGoal = goal.trim();
     const command = config
-      ? buildSpawnCommand(config, model, provider)
+      ? rebuiltSpawnCommand(agent.command, previousProvider, config, model ?? '', provider)
       : agent.command;
 
     updateAgent(agent.id, {
