@@ -2,7 +2,7 @@
 title: "Claude Code Alternatives: 6 to Switch To, and 3 to Think Twice About"
 description: "Claude Code alternatives checked 27 Dec 2026: six agents by reason to leave, free and open source picks, how to move your setup, and what a cost study found."
 date: 2026-10-05
-updated: 2026-12-28
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Non-technical
@@ -61,7 +61,7 @@ Pick by your reason for leaving:
 2. **Keep Claude Code and add others: Munder Difflin.** This is ours, and it doesn't replace Claude Code: it runs Claude Code, Codex and others as a team. Our Free plan starts those two, Antigravity and Grok Build's `grok`, but not OpenCode, Pi or Copilot.
 3. **Any model, or a local one: OpenCode.** See [OpenCode vs Claude Code](/blog/opencode-vs-claude-code/).
 4. **An editor where you see each change: Cursor.** See [Claude Code vs Cursor](/blog/claude-code-vs-cursor/).
-5. **Issues and pull requests on GitHub: Copilot CLI.** On personal plans, Opus 5.6 starts at $39. See [Claude Code vs GitHub Copilot](/blog/github-copilot-cli-vs-claude-code-for-hive-work/).
+5. **Issues and pull requests on GitHub: Copilot CLI.** On personal plans, Opus 5.6 starts at $39. See [Claude Code vs Copilot CLI](/blog/github-copilot-cli-vs-claude-code-for-hive-work/).
 6. **Google's models, or no budget: Antigravity CLI.** By default Google may use your sessions to improve the product; you can opt out in the settings. See [Claude Code vs Antigravity](/blog/claude-code-vs-antigravity/).
 7. **Your own build: Pi.** You add what you need. It doesn't ask before every action, so run it in a container. See [Pi vs Claude Code](/blog/pi-vs-claude-code/).
 

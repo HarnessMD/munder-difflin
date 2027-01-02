@@ -81,7 +81,7 @@
         const d = seg(t, 4.9, 5.3), bounce = Math.sin(seg(t, 5.3, 5.7) * Math.PI) * -10;
         arr.setAttribute("transform", `translate(0 ${-BH - LH - 34 - 170 * (1 - d * d) + bounce}) rotate(${-3 + 8 * (1 - d)})`);
         arr.setAttribute("opacity", seg(t, 4.9, 5.05) * (1 - seg(t, 9, 9.4)));
-        cap.textContent = pinned >= 0 ? LINES[pinned] : t >= 1 && t < 3.4 ? "OpenCode is MIT licensed" : t >= 3.4 && t < 6.6 ? LINES[1] : "Both checked on GitHub, 6 Oct 2026";
+        cap.textContent = pinned >= 0 ? LINES[pinned] : t >= 1 && t < 3.4 ? "OpenCode is MIT licensed" : t >= 3.4 && t < 6.6 ? LINES[1] : "Both checked on GitHub, 28 Dec 2026";
       };
     },
   };
@@ -94,10 +94,10 @@
       txt(svg, 756, 62, "tap a jar", { "text-anchor": "end", "font-size": 20, fill: MUTE, "font-weight": 500 });
       const G = 436, JW = 124, JH = 250, CW = 90, CH = 21, X = (i) => 130 + i * 180;
       const IT = [
-        ["OpenCode", "free models", 0, "Free", "OpenCode's Zen price list marked 12 models as Free"],
-        ["OpenCode", "Go", 1, "$10", "OpenCode Go was $10 a month"],
+        ["OpenCode", "free models", 0, "Free", "OpenCode's models page listed 11 free entries"],
+        ["OpenCode", "Go", 1, "$10", "OpenCode Go is $10 a month"],
         ["Claude", "Pro", 2, "$20", "Claude Pro: $20 billed monthly"],
-        ["Claude", "Max", 10, "from $100", "Claude Max: from $100 a month"],
+        ["Claude", "Max", 10, "$100", "Claude Max: $100 a month"],
       ];
       el("path", { d: `M30 ${G + 2} H770`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       const key = el("g", { transform: "translate(44 92)" }, svg);
@@ -131,7 +131,7 @@
           s.lab.setAttribute("opacity", (p <= 0.01 ? 0 : 1) * (1 - out));
           if (t >= s.done - 0.15) last = i;
         });
-        cap.textContent = pinned >= 0 ? IT[pinned][4] : t >= END && t < 10.6 ? "Free software is not a free model" : last < 0 || t >= 10.6 ? "Monthly prices to start, 6 Oct 2026" : IT[last][4];
+        cap.textContent = pinned >= 0 ? IT[pinned][4] : t >= END && t < 10.6 ? "Free software is not a free model" : last < 0 || t >= 10.6 ? "Monthly prices to start, 28 Dec 2026" : IT[last][4];
       };
     },
   };
@@ -179,7 +179,7 @@
       txt(cp, 0, 8, "Claude", { "text-anchor": "middle", "font-size": 24, "font-weight": 700 });
       txt(svg, 273, G + 62, "OpenCode", { "text-anchor": "middle", "font-size": 28, "font-weight": 700 });
       txt(svg, 660, G + 62, "Claude Code", { "text-anchor": "middle", "font-size": 28, "font-weight": 700 });
-      const p1 = pill(svg, "75+ providers, local models included", MINT), p2 = pill(svg, "Claude models", YEL);
+      const p1 = pill(svg, "200+ providers, local models included", MINT), p2 = pill(svg, "Claude models", YEL);
       const CT = 6.3;
       return (t) => {
         const out = seg(t, 10.2, 10.8);
@@ -276,7 +276,7 @@
       el("path", { d: "M66 304 H536", stroke: YEL, "stroke-width": 14, "stroke-linecap": "round" }, svg);
       txt(svg, 64, 362, "Licence, price and models compared", { "font-size": 25, "font-weight": 500, fill: MUTE });
       el("rect", { x: 64, y: 400, width: 262, height: 50, rx: 25, fill: SOFT, stroke: INK, "stroke-width": 3 }, svg);
-      txt(svg, 195, 433, "Checked 6 Oct 2026", { "text-anchor": "middle", "font-size": 22, "font-weight": 700 });
+      txt(svg, 195, 433, "Checked 28 Dec 2026", { "text-anchor": "middle", "font-size": 22, "font-weight": 700 });
       const PX = 752;
       el("path", { d: `M${PX - 150} 462 H${PX + 150}`, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, svg);
       el("path", { d: `M${PX - 96} 462 q6 -20 12 0 q6 -26 12 0 M${PX + 70} 462 q6 -22 12 0 q6 -16 12 0`, stroke: INK, "stroke-width": 3, fill: MINT, "stroke-linejoin": "round" }, svg);

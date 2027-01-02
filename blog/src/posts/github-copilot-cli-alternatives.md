@@ -2,6 +2,7 @@
 title: "GitHub Copilot CLI Alternatives: 5 Picks Compared"
 description: "Five GitHub Copilot CLI alternatives, from Claude Code to Qwen Code, with licences, plans and newest releases checked 19 Nov 2026."
 date: 2026-11-19
+updated: 2027-01-02
 category: comparisons
 categoryLabel: Comparisons
 type: Technical
@@ -68,7 +69,7 @@ Five, checked on 19 Nov 2026. The four from other makers each shipped a stable r
 
 ## 1. Claude Code: the closest match
 
-Claude Code is the nearest fit. Anthropic's [docs](https://code.claude.com/docs/en/overview), read 19 Nov 2026, call it "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools", and say it is "Available in your terminal, IDE, desktop app, and browser." [Claude's pricing page](https://claude.com/pricing) says "Claude Code is included in all paid plans", with Pro at $17 a month billed yearly or "$20 if billed monthly" on 19 Nov 2026. [v2.1.328](https://github.com/anthropics/claude-code/releases/tag/v2.1.328) came out on 19 Nov 2026. We think it suits people who want Claude models in Anthropic's own harness. Feature by feature: [Claude Code vs GitHub Copilot](/blog/github-copilot-cli-vs-claude-code-for-hive-work/).
+Claude Code is the nearest fit. Anthropic's [docs](https://code.claude.com/docs/en/overview), read 19 Nov 2026, call it "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools", and say it is "Available in your terminal, IDE, desktop app, and browser." [Claude's pricing page](https://claude.com/pricing) says "Claude Code is included in all paid plans", with Pro at $17 a month billed yearly or "$20 if billed monthly" on 19 Nov 2026. [v2.1.328](https://github.com/anthropics/claude-code/releases/tag/v2.1.328) came out on 19 Nov 2026. We think it suits people who want Claude models in Anthropic's own harness. Feature by feature: [Claude Code vs Copilot CLI](/blog/github-copilot-cli-vs-claude-code-for-hive-work/).
 
 ## 2. Munder Difflin: keep Copilot CLI and add a team
 

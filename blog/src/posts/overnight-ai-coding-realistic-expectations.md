@@ -96,7 +96,7 @@ You set it up with small, checkable tasks and clear rules. Here is the honest ch
    ("tests green," "build passes," "endpoint returns 200"). If you cannot state the check, it is not an
    overnight task; it is a morning conversation.
 2. **Scope small.** Several narrow tasks beat one sprawling one. Small tasks fail cheaply and review
-   fast.
+   fast. A [Ralph loop](/blog/ralph-loop/) does one small task per pass.
 3. **Contain the damage.** Branches or worktrees per agent, never the shared main checkout.
 4. **Set the escalation rules.** Decide up front what the agents may do alone and what must wait
    for you. Send the unclear cases to "ask."

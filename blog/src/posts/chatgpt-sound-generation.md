@@ -138,6 +138,8 @@ Run five quick checks:
 
 [Munder Difflin](https://harnessmd.com/download?src=chatgpt-sound-generation&cta=end) runs engines such as Claude Code and Codex as a team of agents on your own computer, on subscriptions you already pay for. To cut the video, see [video editing with an FFmpeg skill](/blog/claude-code-ffmpeg-skill-video-editing/). More how tos are in the [Guides hub](/blog/topics/guides/).
 
+Want the whole short film, not only the sound? Our [HyperFrames guide](/blog/hyperframes/) has a brief to copy for a first 20 second video.
+
 ## Sources
 
 * OpenAI, [Generating sound in ChatGPT and Codex](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex), read 27 Dec 2026

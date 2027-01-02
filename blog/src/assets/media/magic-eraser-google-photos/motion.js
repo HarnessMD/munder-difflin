@@ -67,7 +67,7 @@
       for (let i = 0; i < 30; i++) el("circle", { cx: 302 + ((i * 47) % 196), cy: 156 + (i % 3) * 120 + ((i * 31) % 88), r: 3 + (i % 3) * 1.6, fill: SKY }, scr);
       const bands = [0, 1, 2].map((i) => el("rect", { x: 288, y: 140 + i * 120, width: 0, height: 120, fill: "#fff" }, scr));
       el("rect", { x: 288, y: 140, width: 224, height: 360, rx: 20, fill: "none", stroke: INK, "stroke-width": 2.5 }, card);
-      const tags = [["3 GB RAM", YEL], ["Android 8.0", MINT], ["iOS 18", SKY]].map(([s, c], i) => { const g = el("g", {}, card); pill(g, 400, 200 + i * 120, 200, 56, c, s); return g; });
+      const tags = [["3 GB RAM", YEL], ["Android 11", MINT], ["iOS 18", SKY]].map(([s, c], i) => { const g = el("g", {}, card); pill(g, 400, 200 + i * 120, 200, 56, c, s); return g; });
       const sq = el("g", {}, svg);
       [[INK, 20, BLUE, 14, "M-4 8 L-54 80"], [INK, 30, SKY, 24, "M-52 78 L-68 100"]].forEach(([c1, w1, c2, w2, d]) => { el("path", { d, stroke: c1, "stroke-width": w1, "stroke-linecap": "round" }, sq); el("path", { d, stroke: c2, "stroke-width": w2, "stroke-linecap": "round" }, sq); });
       el("rect", { x: -18, y: -56, width: 26, height: 112, rx: 8, fill: BLUE, stroke: INK, "stroke-width": 3 }, sq);
@@ -223,7 +223,7 @@
       const ul = el("path", { d: "M66 252 H470", stroke: YEL, "stroke-width": 12, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "1 1" }, svg);
       const s1 = txt(svg, 64, 304, "Remove a person from a photo,", { "font-size": 26, "font-weight": 500, fill: MUTE });
       const s2 = txt(svg, 64, 338, "no subscription required", { "font-size": 26, "font-weight": 500, fill: MUTE });
-      const chips = [["3 GB RAM, Android 8.0 or iOS 18", MINT, 384], ["App only", SKY, 446]].map(([s, c, y]) => {
+      const chips = [["3 GB RAM, Android 11 or iOS 18", MINT, 384], ["App only", SKY, 446]].map(([s, c, y]) => {
         const g = el("g", {}, svg), w = s.length * 12 + 44;
         el("rect", { x: 68, y: y + 5, width: w, height: 46, rx: 23, fill: LIL }, g);
         el("rect", { x: 64, y, width: w, height: 46, rx: 23, fill: c, stroke: INK, "stroke-width": 2.5 }, g);

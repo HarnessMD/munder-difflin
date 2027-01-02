@@ -94,6 +94,8 @@ When the chat is short, when the detail is the point, or when the note is thin.
 
 For the bigger picture of what an agent should hold in its window, see [context engineering for AI agents](/blog/context-engineering-for-ai-agents/). To stop retyping the same rules at the start of each fresh chat, put them in [ChatGPT custom instructions](/blog/chatgpt-custom-instructions/). For keeping repeated context cheap in agents, see [prompt caching](/blog/prompt-caching-for-ai-agents/).
 
+Is it one job with several steps? [Prompt chaining](/blog/prompt-chaining/) shows how to split it and what to check before the next prompt.
+
 Next time a chat starts repeating itself, do not argue with it. Ask for the note and move.
 
 <link rel="stylesheet" href="/blog/assets/media/context-rot/motion.css"><script defer src="/blog/assets/media/context-rot/motion.js"></script>

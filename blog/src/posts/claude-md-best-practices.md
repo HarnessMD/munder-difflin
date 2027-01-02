@@ -71,7 +71,7 @@ Write lines you could check. The docs give examples: "Use 2-space indentation" i
 
 A procedure with many steps, or a rule for one corner of the repo, belongs in a [skill](/blog/claude-code-skills/) or a path scoped rule. For web pages, write your colours and typefaces down and let the [Claude frontend design skill](/blog/claude-frontend-design-skill/) plan the look.
 
-For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes.
+For general behaviour rules (ask before guessing, keep changes small), see the [Karpathy `CLAUDE.md`](/blog/karpathy-claude-md/): four rules a repo author wrote from Andrej Karpathy's notes. Looking at a big ready made set instead? See [what to install first from Everything Claude Code](/blog/everything-claude-code/).
 
 ## How long should `CLAUDE.md` be?
 
