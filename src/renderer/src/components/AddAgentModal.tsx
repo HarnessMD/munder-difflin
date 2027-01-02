@@ -242,8 +242,8 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
     setCommand(buildSpawnCommand(config, id, provider));
   };
   // Switching provider resets the model to that CLI's default and rebuilds the
-  // command from the provider's preset binary (so Antigravity spawns `agy` and
-  // Codex spawns `codex`, not the configured `claude`). For 'custom' we keep the
+  // command for that CLI (so Antigravity spawns `agy` and Codex spawns
+  // `codex`, not the configured `claude`). For 'custom' we keep the
   // user's typed command rather than blanking it.
   const pickProvider = (id: AgentProvider) => {
     setProvider(id);
