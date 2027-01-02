@@ -11,6 +11,7 @@
  * and nothing else.
  */
 import { useTranslation } from 'react-i18next';
+import { displayHeading } from '@/design/displayText';
 import { useUpdatesSection } from './updates/useUpdatesSection';
 import { PixelButton } from './PixelButton';
 
@@ -21,7 +22,7 @@ export function UpdatesSection() {
   return (
     <div>
       <div style={{
-        fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+        ...displayHeading(8, 12),
         color: 'var(--cth-ink-500)', textTransform: 'uppercase', marginBottom: 10
       }}>
         {t('updatesSection.title')}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayHeading, displayText } from '@/design/displayText';
 import type { HarnessConfig } from '@/store/config';
 import { MCP_CATALOG, type McpTier } from '@shared/mcpCatalog';
 
@@ -20,9 +21,7 @@ const TIER_NOTE: Record<McpTier, [string, string]> = {
 };
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-display)',
-  fontSize: 8,
-  lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-500)',
   textTransform: 'uppercase'
 };
@@ -67,7 +66,7 @@ export function McpDefaultsSettings({ config }: McpDefaultsSettingsProps) {
           <div key={tier} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               <span style={{
-                fontFamily: 'var(--cth-font-display)', fontSize: 8, lineHeight: '12px',
+                ...displayHeading(8, 12),
                 color: isConsent ? '#6E1423' : 'var(--cth-ink-500)',
                 textTransform: 'uppercase'
               }}>
@@ -117,9 +116,7 @@ export function McpDefaultsSettings({ config }: McpDefaultsSettingsProps) {
                           : 'var(--cth-cream-200)',
                         boxShadow: `inset 0 0 0 1px ${on ? 'var(--cth-ink-900)' : 'var(--cth-ink-700)'}`,
                         border: 'none',
-                        fontFamily: 'var(--cth-font-display)',
-                        fontSize: 8,
-                        lineHeight: '14px',
+                        ...displayText(8, 14),
                         color: 'var(--cth-ink-900)',
                         cursor: 'pointer',
                         textTransform: 'uppercase'

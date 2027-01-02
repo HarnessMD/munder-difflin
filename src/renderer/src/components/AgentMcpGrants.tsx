@@ -6,15 +6,14 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayHeading } from '@/design/displayText';
 import type { HarnessConfig } from '@/store/config';
 import { useStore } from '@/store/store';
 import { MCP_CATALOG } from '@shared/mcpCatalog';
 import { hasOwnMcpRow, mcpEnabledFor, withAgentMcp } from '@shared/agentMcp';
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-display)',
-  fontSize: 8,
-  lineHeight: '12px',
+  ...displayHeading(8, 12),
   color: 'var(--cth-ink-500)',
   textTransform: 'uppercase'
 };
