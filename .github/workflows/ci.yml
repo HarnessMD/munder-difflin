@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, 'release/**']
+    branches: [main, staging, 'release/**']
   pull_request:
-    branches: [main, 'release/**']
+    branches: [main, staging, 'release/**']
 
 jobs:
   typecheck:
@@ -40,6 +40,38 @@ jobs:
       # it on the release branch, before a tag, instead of on launch day.
       - name: Release links consistent
         run: npm run check:links
+
+  # The same suite on the other two systems the app supports. Not a required
+  # check: a red result here says what breaks on that system and does not block a
+  # merge. fail-fast is off so that one system's failure never hides the other's.
+  test-other-systems:
+    name: Tests (${{ matrix.system }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: Linux
+            os: ubuntu-latest
+          # windows-latest now carries Visual Studio 2026, which the node-gyp that
+          # @electron/rebuild 3 installs does not know, so npm ci fails there. This
+          # image has Visual Studio 2022. Go back once #505 updates @electron/rebuild.
+          - system: Windows
+            os: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      # Node 22 as in .nvmrc. test:focused passes a glob, and npm on Windows runs it
+      # in cmd, which leaves globs alone: Node 20 cannot expand one, Node 22 can.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test
+        timeout-minutes: 15
+        run: npm run test:focused
 
   build:
     name: Build
