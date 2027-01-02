@@ -10,6 +10,7 @@ import { MCP_CATALOG, defaultMcpDefaults } from '../shared/mcpCatalog';
 import { sanitizeAgentCustomMcp, sanitizeAgentMcp, withAgentCustomMcp, withAgentMcp, type AgentCustomMcpMap } from '../shared/agentMcp';
 import { withAgentSkillOff, type AgentSkillsOffMap } from '../shared/agentSkills';
 import { withCodexMemory } from '../shared/codexMemory';
+import { MEMORY_MIN_BYTES } from '../shared/memoryShape';
 import { type TokenLimits } from '../shared/tokenLimits';
 import { MAX_AGENT_TOKEN_CAP } from '../shared/tokenCaps';
 import { expandTilde, normalizeHiveHome } from './fs';
@@ -609,7 +610,7 @@ const DEFAULTS: HarnessConfig = {
   reflectByteTriggerPct: 50,
   reflectSectionTrigger: 50,
   reflectRecentKeep: 12,
-  reflectMinBytes: 16_384,
+  reflectMinBytes: MEMORY_MIN_BYTES,
   // Enterprise Knowledge Graph — opt-in; dark until the user enables it.
   // v0.3.4 fix: default OFF, matching the field's own documentation ("Default
   // OFF / dark until enabled") — the true default contradicted it. Existing

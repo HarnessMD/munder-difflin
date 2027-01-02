@@ -17,6 +17,7 @@
  * sections move word for word to the raw archive. Pure, so the job, the
  * prompt builder and a test share one definition.
  */
+import { byLine, isHeadingLine, scanSections, type BlockSpan, type Doubt, type MarkdownScan } from './markdownSections';
 import { utf8Bytes } from './memoryShape';
 
 export const HANDOFF_FILE = 'handoff.md';
@@ -51,25 +52,27 @@ interface Span extends HandoffSection { start: number; end: number }
  *  wrote without them still dates its section. */
 const TOUCHED_LINE = /^_?touched:\s*(.*?)_?$/i;
 
-function spansOf(lines: string[]): Span[] {
-  const starts: number[] = [];
-  lines.forEach((l, i) => { if (/^##\s/.test(l)) starts.push(i); });
-  return starts.map((start, k) => {
-    const end = k + 1 < starts.length ? starts[k + 1] : lines.length;
-    const heading = lines[start].replace(/^##\s+/, '').trim();
+function spansOf(lines: string[], { sections, blocks }: MarkdownScan): Span[] {
+  const codeKind = new Map<number, BlockSpan['kind']>();
+  for (const block of blocks) for (let i = block.start; i < block.end; i++) codeKind.set(i, block.kind);
+  return sections.map(({ start, end, heading: line }) => {
+    const heading = line.replace(/^##\s+/, '').trim();
     const bar = heading.indexOf('|');
-    // The first line that holds a time counts.
+    // The first line that holds a time counts: never one in a fenced example,
+    // and one that is code by its indent only when there is no other.
     let touched: number | null = null;
+    let indented: number | null = null;
     for (let i = start + 1; i < end && touched === null; i++) {
-      const m = TOUCHED_LINE.exec(lines[i].trim());
+      const m = codeKind.get(i) === 'fence' ? null : TOUCHED_LINE.exec(lines[i].trim());
       const t = m ? Date.parse(m[1].trim()) : NaN;
-      if (!Number.isNaN(t)) touched = t;
+      if (Number.isNaN(t)) continue;
+      if (codeKind.has(i)) indented ??= t; else touched = t;
     }
     return {
       workId: (bar < 0 ? heading : heading.slice(0, bar)).trim(),
       title: bar < 0 ? '' : heading.slice(bar + 1).trim(),
-      touched,
-      text: lines.slice(start, end).join('\n').replace(/\s+$/, ''),
+      touched: touched ?? indented,
+      text: lines.slice(start, end).join('\n').trimEnd(),
       start,
       end
     };
@@ -96,6 +99,9 @@ export interface HandoffTrim {
   /** The sections that leave, oldest first. Empty when the file is within
    *  both limits. */
   moved: HandoffSection[];
+  /** The lines that leave it open where a section ends, when the file is over a
+   *  limit: nothing moves until they are mended. Empty otherwise. */
+  doubts: readonly Doubt[];
 }
 
 /**
@@ -112,16 +118,21 @@ export function planHandoffTrim(
   const maxSections = Math.max(1, opts.maxSections ?? HANDOFF_MAX_SECTIONS);
   const maxBytes = opts.maxBytes ?? HANDOFF_MAX_BYTES;
   const lines = text.split('\n');
-  const oldestFirst = spansOf(lines).sort(byAge);
+  const scan = scanSections(lines);
+  const oldestFirst = spansOf(lines, scan).sort(byAge);
   // A line costs its bytes and the newline that joins it to the next.
   const cost = (s: Span): number => lines.slice(s.start, s.end).reduce((n, l) => n + utf8Bytes(l) + 1, 0);
   let drop = Math.max(0, oldestFirst.length - maxSections);
   let bytes = utf8Bytes(text);
   for (let i = 0; i < drop; i++) bytes -= cost(oldestFirst[i]);
   while (bytes > maxBytes && drop < oldestFirst.length - 1) { bytes -= cost(oldestFirst[drop]); drop += 1; }
-  if (drop === 0) return { keep: text, moved: [] };
+  const doubts: Doubt[] = [...scan.doubts, ...scan.strays.map((line): Doubt => ({ line, cause: 'fence' }))].sort(byLine);
+  // A block left open hides the headings below it, so they count here as well.
+  const overLimit = drop > 0 || bytes > maxBytes || lines.filter(isHeadingLine).length > maxSections;
+  if (doubts.length && overLimit) return { keep: text, moved: [], doubts };
+  if (drop === 0) return { keep: text, moved: [], doubts: [] };
   const gone = oldestFirst.slice(0, drop);
   const out = new Set<number>();
   for (const s of gone) for (let i = s.start; i < s.end; i++) out.add(i);
-  return { keep: lines.filter((_, i) => !out.has(i)).join('\n'), moved: gone.map(plain) };
+  return { keep: lines.filter((_, i) => !out.has(i)).join('\n'), moved: gone.map(plain), doubts: [] };
 }
