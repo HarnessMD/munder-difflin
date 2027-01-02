@@ -1,8 +1,8 @@
 /**
  * The window's drag strip on the screens that have no app bar (the blank hold
  * while the records load, the onboarding, the hive picker, the
- * takeover), off the Mac only (design/windowChrome.ts). With no system title
- * bar, nothing else would move the window there, and the system's window
+ * takeover), on every platform. With no system title bar, nothing else would
+ * move the window there (on the Mac, #305), and off the Mac the system's window
  * controls would sit in their default colour over the page (Kevin's gate of
  * PR 674).
  *
@@ -17,14 +17,14 @@
  * the control under the band (the onboarding back link, Kevin's gate of 674).
  * pickBar still finds it, as the only bar while none is mounted. While it is
  * up, a change to the page under it matches the controls again (windowBandRef).
- * The Mac is unchanged: nothing is drawn there.
+ * On the Mac it only moves the window: the traffic lights keep their own look.
  */
 import { useSyncExternalStore } from 'react';
-import { OWN_FRAME, onWindowBars, windowBandRef, windowBarsMounted } from '../design/windowChrome';
+import { onWindowBars, windowBandRef, windowBarsMounted } from '../design/windowChrome';
 
 export function WindowDragStrip() {
   const bars = useSyncExternalStore(onWindowBars, windowBarsMounted);
-  if (!OWN_FRAME || bars > 0) return null;
+  if (bars > 0) return null;
   return (
     <div
       ref={windowBandRef}

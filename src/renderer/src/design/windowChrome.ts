@@ -5,7 +5,7 @@
  * system title bar and no File / Edit / View / Window row. The system's
  * minimise, maximise and close are drawn over the bar's right end, and the menu
  * opens from a button at its left (WindowMenuButton). The Mac keeps its traffic
- * lights and its own menu; nothing here runs there.
+ * lights and its own menu; only the bar count and WindowDragStrip run there.
  *
  *   OWN_FRAME              true off the Mac.
  *   startWindowControls()  once per page: marks <html> `cth-own-frame` (the
@@ -121,7 +121,7 @@ let behind: MutationObserver | null = null;
 export function windowBandRef(el: HTMLElement | null): void {
   behind?.disconnect();
   behind = null;
-  if (!el) return;
+  if (!el || !OWN_FRAME) return;
   behind = new MutationObserver(syncWindowControls);
   behind.observe(document.body, { childList: true, subtree: true });
   syncWindowControls();
