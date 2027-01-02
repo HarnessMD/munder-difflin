@@ -139,3 +139,11 @@ linux:
     - target: AppImage
       arch: [x64]
   artifactName: Munder-Difflin-${version}-linux-x86_64.AppImage
+
+appImage:
+  # electron-builder supplies X-AppImage-Version from the build version.
+  desktop:
+    X-AppImage-Name: Munder Difflin
+    X-AppImage-Arch: x86_64
+    X-AppImage-Homepage: https://github.com/HarnessMD/munder-difflin
+    X-AppImage-UpdateURL: https://github.com/HarnessMD/munder-difflin
