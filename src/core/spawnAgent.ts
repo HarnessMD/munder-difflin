@@ -21,6 +21,7 @@ import { expandTilde } from '../main/fs';
 import { getBranch, isRepo, addWorktree, discardNewWorktree } from '../main/git';
 import { linkWorktreeDeps } from '../main/worktreeDeps';
 import { seedSessionTranscript } from '../main/transcript';
+import { claudeConfigDir } from '../shared/claudeConfigDir';
 import { analytics } from '../main/analytics';
 import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
@@ -559,7 +560,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const candidates = [explicitSid || undefined, ...(opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [])];
       if (!args.includes('--resume') && candidates.some(Boolean)) {
         const cwd = opts.cwd;
-        const sid = pickResumableSession(candidates, (s) => seedSessionTranscript(cwd, s));
+        const claudeEnv = { ...process.env, ...(opts.env ?? {}) };
+        const sid = pickResumableSession(candidates, (s) => seedSessionTranscript(cwd, s, claudeEnv));
         if (sid) {
           if (sid !== candidates.find(Boolean)) console.warn(`[resume] ${opts.hive.id}: recorded session has no transcript, resuming the earlier session "${sid}"`);
           args.push('--resume', sid);
@@ -569,7 +571,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           // a background session holds the id ("attach or stop it"). The old
           // agent process may still be exiting, or the session was sent to the
           // background; free it first (claudeSessionRelease.ts).
-          const claudeDir = opts.env?.CLAUDE_CONFIG_DIR || process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
+          const claudeDir = claudeConfigDir(claudeEnv);
           const released = await releaseClaudeSession(sid, claudeDir, resolveCliCommand(opts.command || 'claude'));
           if (released.length > 0) console.warn(`[resume] ${opts.hive.id}: freed session ${sid}: ${released.join(', ')}`);
         } else {
@@ -699,7 +701,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // interactive prompt it can't answer and exit code 1. Best-effort, never blocks.
     // Claude-only — other CLIs handle their own permission UX.
     if (claudeProvider) {
-      try { ensureClaudePermissionsAccepted(opts.cwd); } catch { /* never block spawn */ }
+      try { ensureClaudePermissionsAccepted(opts.cwd, { ...process.env, ...(opts.env ?? {}) }); } catch { /* never block spawn */ }
     }
     // Suppress first-run interactive prompts for providers that need it (e.g. Codex
     // directory-trust gate via CODEX_NON_INTERACTIVE). Merges into any env already
