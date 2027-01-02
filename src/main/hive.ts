@@ -45,6 +45,7 @@ import type { MemoryIndexRow } from './memoryIndex';
 import { COMMAND_GROUPS } from '../shared/claudeCommands';
 import { askLabels, validRawChosen } from '../shared/askOptions';
 import { askClosed, isDoneCard } from '../shared/humanAsk';
+import { RESUME_NOTE } from '../shared/resumeIntro';
 import { pushRefusedSession, pushSessionHistory, resumableCandidates } from '../shared/resumeKey';
 import { sessionIdFits } from '../shared/resumeStore';
 import { normalizeClaudeOutputStyle } from '../shared/outputStyle';
@@ -266,6 +267,8 @@ export interface RegistryAgent extends AgentMeta {
    *  shared/resumeKey.ts. A restart walks these when the current key has no
    *  transcript, so the real session is still findable. */
   sessionHistory?: string[];
+  /** Completed intro turn. Older introSession markers proved only that a PTY started. */
+  confirmedIntroSession?: string;
   /** Sessions the CLI refused to reopen, most recent first, bounded (0.5.8). A
    *  restart never tries one of these again: see shared/resumeRetry.ts. */
   refusedSessions?: string[];
@@ -292,6 +295,7 @@ export interface Registry {
 
 /** Build env + extra spawn args that make an agent process hive-aware. */
 export interface SpawnInjection {
+  intro?: { full: string; short: string };
   args: string[];
   env: Record<string, string>;
   /** The hive-protocol seed to TYPE into the TUI after boot rather than pass on
@@ -1643,6 +1647,7 @@ export class HiveManager {
     reg.agents[meta.id] = {
       ...prev,
       ...meta,
+      confirmedIntroSession: prev?.confirmedIntroSession,
       capabilities: meta.capabilities ?? prev?.capabilities ?? [],
       role,
       status: 'idle',
@@ -1891,8 +1896,9 @@ export class HiveManager {
       const deg = degraded ? { degraded } : {};
       if (preset.seedDelivery === 'type-into-tui') return { args: [...preArgs], env, seedPrompt: prompt, ...deg };
       // If a provider somehow exposes neither a flag nor a positional prompt, spawn bare.
-      if (flag) return { args: [...preArgs, flag, prompt], env, ...deg };
-      if (preset.positionalInitialPrompt) return { args: [...preArgs, prompt], env, ...deg };
+      const intro = { full: prompt, short: [...this.introHeader(meta, dir, root), RESUME_NOTE].join('\n') };
+      if (flag) return { args: [...preArgs, flag, prompt], intro, env, ...deg };
+      if (preset.positionalInitialPrompt) return { args: [...preArgs, prompt], intro, env, ...deg };
       return { args: preArgs, env, ...deg };
     }
 
@@ -2229,6 +2235,80 @@ export class HiveManager {
     } catch {
       return { ok: false, error: 'Could not rename agent' };
     }
+  }
+
+  private readonly pendingIntro = new Map<string, {
+    ptyId: string; launch: string; sid?: string; prompt: string; submitted?: boolean;
+  }>();
+
+  expectIntro(agentId: string, ptyId: string, launch: string, prompt: string, sid?: string): void {
+    this.pendingIntro.set(agentId, { ptyId, launch, prompt, sid });
+  }
+
+  cancelPendingIntro(agentId: string, ptyId: string): void {
+    if (this.pendingIntro.get(agentId)?.ptyId === ptyId) this.pendingIntro.delete(agentId);
+  }
+
+  /** SessionStart and usage samples identify a session, not a completed prompt.
+   * Require the exact initial input and the end of that turn from the same launch. */
+  noteIntroHook(agentId: string, launch: string, event: string, sid?: string, prompt?: string): void {
+    const pending = this.pendingIntro.get(agentId);
+    if (!pending || pending.launch !== launch) return;
+    // The daemon can run another thread during this turn. It cannot claim the intro.
+    if (sid && pending.sid && sid !== pending.sid && (event === 'SessionStart' || event === 'UserPromptSubmit')) return;
+    if (event === 'SessionStart' && !pending.submitted && sid && (!pending.sid || pending.sid === sid)) {
+      pending.sid = sid;
+      return;
+    }
+    if (event === 'UserPromptSubmit' && !pending.submitted && sid && (!pending.sid || pending.sid === sid)
+        && prompt === pending.prompt) {
+      pending.sid = sid;
+      pending.submitted = true;
+      return;
+    }
+    this.pendingIntro.delete(agentId);
+    if (event === 'Stop' && pending.submitted && sid && sid === pending.sid) this.markIntroduced(agentId, sid);
+  }
+
+  introducedSession(agentId: string): string | undefined {
+    const { agents } = this.registry();
+    return Object.hasOwn(agents, agentId) ? agents[agentId].confirmedIntroSession : undefined;
+  }
+
+  markIntroduced(agentId: string, sid: string): void {
+    this.setIntroSession(agentId, sid);
+  }
+
+  forgetIntroduced(agentId: string, sessionId?: string): void {
+    if (sessionId) {
+      for (const [id, pending] of this.pendingIntro) {
+        if (pending.sid === sessionId) this.pendingIntro.delete(id);
+      }
+    }
+    this.setIntroSession(agentId, undefined, sessionId);
+  }
+
+  private setIntroSession(agentId: string, sid: string | undefined, invalidated?: string): void {
+    this.pendingIntro.delete(agentId);
+    const root = this.root();
+    if (!root) return;
+    try {
+      const reg = this.registry();
+      if (!Object.hasOwn(reg.agents, agentId)) return;
+      const agent = reg.agents[agentId];
+      let changed = agent.confirmedIntroSession !== sid;
+      agent.confirmedIntroSession = sid;
+      // An adopted session can also be resumed by its original owner.
+      if (invalidated) {
+        for (const peer of Object.values(reg.agents)) {
+          if (peer.provider === agent.provider && peer.confirmedIntroSession === invalidated) {
+            delete peer.confirmedIntroSession;
+            changed = true;
+          }
+        }
+      }
+      if (changed) this.atomicWriteJson(join(root, 'registry.json'), reg);
+    } catch { /* best effort, as for recordSession */ }
   }
 
   /**
@@ -2620,6 +2700,13 @@ export class HiveManager {
     return agentIdentity(meta, this.agentDir(agentId), root);
   }
 
+  private introHeader(meta: AgentMeta, dir: string, root: string): string[] {
+    return [
+      `You are "${meta.name}" (${meta.id}), an autonomous agent in a collaborating office of AI agents.`,
+      `Your private workspace is ${dir}. The shared hive is ${root}. Full protocol: ${join(root, 'PROTOCOL.md')}.`,
+    ];
+  }
+
   /**
    * The system-prompt prefix injected into every spawn via --append-system-prompt.
    *
@@ -2780,8 +2867,7 @@ export class HiveManager {
     const sectionsWaitLine = `SORT YOUR PINNED NOTES: the sections of your memory.md are over their limit, and no whole section moves to the archive until the file has a "${RULES_HEADING}" heading. This task, add that heading above your first section and move every rule under it, word for word. A line is a rule when it says what to do or never do, and breaking it causes harm that is hard to undo or goes against the person's word; in doubt it is a rule. Leave everything else where it is; the oldest sections then move to the archive.`;
     const rulesTooLongLine = `YOUR RULES LIST IS TOO LONG: the "${RULES_HEADING}" part of your memory.md is over ${Math.round(RULES_CAP_BYTES / 1024)} KB. Trim it this task: keep only what you must always or never do, and move the rest into your pinned notes.`;
     return [
-      `You are "${meta.name}" (${meta.id}), an autonomous agent in a collaborating office of AI agents.`,
-      `Your private workspace is ${dir}. The shared hive is ${root}. Full protocol: ${inRoot('PROTOCOL.md')}.`,
+      ...this.introHeader(meta, dir, root),
       wordsLine,
       'HIVE PROTOCOL, follow it every task:',
       // 0.5.6: five rules in the space of the old four and the MEMORY SHAPE
@@ -5066,6 +5152,7 @@ readHookStdin(isStatus ? ${HOOK_STATUS_PHASE_TIMEOUT_MS} : ${HOOK_PHASE_TIMEOUT_
   let payload = {};
   try { payload = JSON.parse(data || '{}'); } catch (_) {}
   if (!payload.agent_id) payload.agent_id = process.env.AGENT_ID || null;
+  payload.intro_launch = process.env.MD_INTRO_LAUNCH;
   // What a tool gave back is never read by the app, and an image or a PDF read made the frame 310 to 327 KB,
   // over the listener's 256 KB, so the whole event was refused. It goes nowhere now. A payload still too large (a
   // very long prompt, a tool asked to write a large file) keeps the prompt's end, which proves it was taken, and

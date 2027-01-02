@@ -787,7 +787,7 @@ export class PtyManager {
     }
   }
 
-  spawn(opts: SpawnOptions, owner: PtyOwner | null = null): { ok: boolean; error?: string } {
+  spawn(opts: SpawnOptions, owner: PtyOwner | null = null): { ok: boolean; error?: string; cmdFallback?: boolean } {
     if (this.sessions.has(opts.id)) {
       return { ok: false, error: `pty already exists for id ${opts.id}` };
     }
@@ -997,7 +997,7 @@ export class PtyManager {
         this.reaper.unref?.();
       }
 
-      return { ok: true };
+      return needsCmd && !shimSpawn ? { ok: true, cmdFallback: true } : { ok: true };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }
