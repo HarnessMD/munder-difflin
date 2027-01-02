@@ -41,7 +41,7 @@ export function writeFleet(d: FleetDeps): void {
     const hiveRoot = hive.root();
     if (hiveRoot) void costTotals.refresh(join(hiveRoot, 'cost-ledger.jsonl'));
     const agents = Object.entries(reg.agents)
-      .filter(([, a]) => isLive(a) || a.sleeping)
+      .filter(([, a]) => isLive(a) || (!a.archived && a.sleeping))
       .map(([id, a]) => {
         const u = usageById.get(id);
         const spans = snap.spans[id] ?? [];

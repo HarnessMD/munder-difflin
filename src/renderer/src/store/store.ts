@@ -332,7 +332,10 @@ interface State {
    *  they move to `archivedAgents` instead of being started at launch. See
    *  src/shared/restoreGate.ts. */
   retireRestorable: (ids: string[]) => void;
-  removeRestorableAgent: (id: string) => void;
+  /** Drop one restorable card. A person's dismiss also archives it in the
+   *  registry; `archiveRegistry: false` is for a card retired because its agent
+   *  is already live. */
+  removeRestorableAgent: (id: string, opts?: { archiveRegistry?: boolean }) => void;
   reorderAgents: (fromId: string, toId: string) => void; // move agent fromId into toId's slot (AgentStrip drag-reorder) and persist the new order
   /** One-shot request to open a Command-Center tab (e.g. clicking the office
    *  task board → 'tasks'). `seq` makes repeated identical requests distinct. */
@@ -571,6 +574,18 @@ function slimAgents(agents: Agent[]): PersistedAgent[] {
     void recentAssistantText; void recentTextTs; void blockReason; void contextTokens; void contextLimit; void seedPrompt; void exit;
     return rest;
   });
+}
+
+/** Tell the hive registry a person took this agent off the floor (#1112).
+ *  Killing a live terminal archives it in main (teardownPty), but an agent with
+ *  no live terminal — sleeping, or whose terminal already ended — never reaches
+ *  that path, and stayed `archived: false` in registry.json. Called from the
+ *  store so no UI caller can miss it. Best effort: no bridge in unit tests. */
+function archiveInRegistry(id: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    void window.cth?.hiveSetArchived?.(id, true)?.catch(() => { /* best effort */ });
+  } catch { /* best effort */ }
 }
 
 function persistAgents(agents: Agent[], selectedId: string | null): void {
@@ -1027,6 +1042,7 @@ export const useStore = create<State>((set, get) => ({
     set((s) => {
       const target = s.agents.find((a) => a.id === id);
       if (!target) return s;
+      archiveInRegistry(id);
       const agents = s.agents.filter((a) => a.id !== id);
       // Retain a flagged copy; the PTY is gone, so clear all live run-state.
       const archivedEntry: Agent = {
@@ -1060,6 +1076,7 @@ export const useStore = create<State>((set, get) => ({
       if (!s.archivedAgents.some((a) => a.id === id)) return s;
       const archivedAgents = s.archivedAgents.filter((a) => a.id !== id);
       persistArchived(archivedAgents);
+      archiveInRegistry(id);
       return { archivedAgents };
     }),
   retireRestorable: (ids) =>
@@ -1078,13 +1095,15 @@ export const useStore = create<State>((set, get) => ({
       if (!next) return s;
       persistRestorable(next.restorable);
       persistArchived(next.archived);
+      for (const a of s.restorableAgents) if (!next.restorable.includes(a)) archiveInRegistry(a.id);
       return { restorableAgents: next.restorable, archivedAgents: next.archived };
     }),
-  removeRestorableAgent: (id) =>
+  removeRestorableAgent: (id, opts) =>
     set((s) => {
       if (!s.restorableAgents.some((a) => a.id === id)) return s;
       const restorableAgents = s.restorableAgents.filter((a) => a.id !== id);
       persistRestorable(restorableAgents);
+      if (opts?.archiveRegistry !== false) archiveInRegistry(id);
       return { restorableAgents };
     }),
   reorderAgents: (fromId, toId) =>

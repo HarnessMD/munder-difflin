@@ -98,3 +98,37 @@ export function floorCardIds(roster: { agents?: unknown; restorable?: unknown } 
   }
   return ids;
 }
+
+/** How many cards a roster.json snapshot holds, across its three lists. */
+function rosterEntryCount(roster: { agents?: unknown; archived?: unknown; restorable?: unknown }): number {
+  return [roster.agents, roster.archived, roster.restorable]
+    .reduce((n: number, list) => n + (Array.isArray(list) ? list.length : 0), 0);
+}
+
+/**
+ * Registry agents that are not archived although their card is no longer on the
+ * floor (#1112). Until the renderer told the registry about every removal, an
+ * agent archived or dismissed without a live terminal kept `archived: false`,
+ * and once the startup sweep marked it sleeping, fleet.json listed it: the
+ * orchestrator's LIVE ROSTER named agents the floor no longer showed.
+ *
+ * A card is on the floor when it is in roster `agents` or `restorable`
+ * (floorCardIds). Only a populated roster can say who left: with no roster.json,
+ * or an empty one (the floor may then live in localStorage, see
+ * renderer store/rosterSource.ts), nothing is returned. God, the assistant and
+ * an agent with a live terminal (`liveIds`) are never returned.
+ */
+export function offFloorAgentIds(
+  agents: Record<string, LivenessFlags & { isGod?: boolean; isAssistant?: boolean }>,
+  godId: string | null,
+  roster: { agents?: unknown; archived?: unknown; restorable?: unknown } | null,
+  liveIds: readonly string[] = []
+): string[] {
+  if (!roster || rosterEntryCount(roster) === 0) return [];
+  const floor = new Set(floorCardIds(roster));
+  const live = new Set(liveIds);
+  return Object.entries(agents)
+    .filter(([id, a]) => !!a && !a.archived && id !== godId && !a.isGod && !a.isAssistant
+      && !floor.has(id) && !live.has(id))
+    .map(([id]) => id);
+}
