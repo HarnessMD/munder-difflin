@@ -373,8 +373,8 @@ export function realtimeReadTools(): ReturnType<typeof tool>[] {
           // Direct text fallback across every agent's memory.md (INCLUDING archived
           // agents), the board, and tasks — works with or without the semantic
           // memory CLI, so a query can never dead-end. Optionally narrow to one agent.
-          // Main matches the WORDS of the question now (shared/voiceMemory), so a
-          // spoken sentence finds the line that carries half of it.
+          // Main matches the whole query as one piece of text, case ignored, so
+          // a spoken sentence only finds a line that holds all of it.
           const textFallback = async (q: string, onlyAgent?: string): Promise<string> => {
             const res = await window.cth.textSearch(q);
             if (!res.ok || !res.results.length) return '';
