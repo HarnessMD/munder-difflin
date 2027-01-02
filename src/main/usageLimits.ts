@@ -72,6 +72,8 @@ export class UsageLimits {
   private readonly readings = new Map<LimitEngine, Reading>();
   private readonly asked = new Map<LimitEngine, number>();
   private readonly inFlight = new Map<LimitEngine, Promise<void>>();
+  /** Claude accounts made in the app: account id to the rate limits its agents last reported. */
+  private readonly accountReadings = new Map<string, { windows: LimitWindow[]; asOf: number }>();
   /** Engines whose last ask came back with nothing usable. */
   private readonly failed = new Set<LimitEngine>();
   /** The sign in each engine last named. Only a plan's name and whether it is an API key. */
@@ -93,6 +95,22 @@ export class UsageLimits {
     const windows = parseClaudeRateLimits(raw);
     if (!windows.length) return;
     this.readings.set('claude', { windows, plan: null, asOf: this.now(), fromAgent: agentId ?? null, source: 'status-line' });
+  }
+
+  /** A Claude agent bound to an account: its status line tick is that account's reading, kept apart from the one
+   *  the default account has. Never shown as the engine's own, and never sent to an agent: the Accounts list reads it. */
+  noteClaudeAccountStatus(accountId: string, raw: unknown): void {
+    const windows = parseClaudeRateLimits(raw);
+    if (!windows.length) return;
+    this.accountReadings.set(accountId, { windows, asOf: this.now() });
+  }
+
+  /** An account was removed: its numbers must not show under the same name if one is made again. */
+  forgetClaudeAccount(accountId: string): void { this.accountReadings.delete(accountId); }
+
+  /** What an account's agents last reported, or null before any did. */
+  readClaudeAccount(accountId: string): { windows: LimitWindow[]; asOf: number } | null {
+    return this.accountReadings.get(accountId) ?? null;
   }
 
   /** The newest rate limits a Codex agent's session file holds. An older row than the reading kept is dropped. */

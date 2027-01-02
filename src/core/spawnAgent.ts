@@ -9,7 +9,7 @@
  * is any `PtyOwner`. Config and the secret store come from main through the
  * deps.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, sep, dirname } from 'node:path';
 import { homedir } from 'node:os';
 import { resolveCommand as resolveCliCommand } from '../main/shellEnv';
@@ -21,6 +21,11 @@ import { expandTilde } from '../main/fs';
 import { getBranch, isRepo, addWorktree, discardNewWorktree } from '../main/git';
 import { linkWorktreeDeps } from '../main/worktreeDeps';
 import { seedSessionTranscript } from '../main/transcript';
+import { claudeConfigDir } from '../shared/claudeConfigDir';
+import { claudeAccountDir, claudeAccountEnv, identityMismatch, parseIdentityStatus } from '../shared/claudeAccounts';
+import { askClaudeAuthStatus } from '../main/usageLimits';
+import { officePaths } from './paths';
+import { noteBoundAccount } from './boundAccounts';
 import { analytics } from '../main/analytics';
 import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
@@ -48,6 +53,9 @@ import type * as IntegrationsModule from '../main/integrations';
 import { githubStartEnv, githubToken } from '../shared/githubToken';
 import type { AgentProvider } from '../shared/agentProvider';
 import type { CliMissingState } from '../shared/cliMissing';
+
+/** The longest an account-bound start waits for `claude auth status` (it takes about 40 ms). */
+const ACCOUNT_CHECK_MS = 10_000;
 
 /** One live agent run, as main keeps it (the spawn path writes it). */
 export interface AgentRun<O extends PtyOwner> {
@@ -325,6 +333,27 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const refused = d.codexHold!.hold(opts, held, owner, codexCard);
       if (refused) return refused;
     }
+    // A per-agent Claude account (config.agentClaudeAccount). Resolved here, before
+    // a worktree or anything else is made, so a refusal leaves nothing behind. A
+    // stored id that is not valid refuses the spawn: dropping it would run the
+    // agent as the default account without saying so. A clone reads its source's row.
+    let accountDir: string | null = null;
+    if (opts.hive && claudeProvider) {
+      const rows = readConfig().agentClaudeAccount;
+      const key = opts.mcpAs ?? opts.hive.id;
+      const stored = rows && Object.hasOwn(rows, key) ? rows[key] : undefined;
+      if (stored !== undefined) {
+        accountDir = claudeAccountDir(officePaths().userData(), stored);
+        if (!accountDir) return { ok: false, error: 'Not started: this agent\'s Claude account is not valid. Choose another account for it.' };
+        try {
+          mkdirSync(accountDir, { recursive: true, mode: 0o700 });
+          // The mode above is ignored for a folder that already exists. (Windows keeps the per user ACL of userData.)
+          if (process.platform !== 'win32') for (const p of [dirname(accountDir), accountDir]) chmodSync(p, 0o700);
+        } catch {
+          return { ok: false, error: 'Not started: the Claude account\'s folder could not be created.' };
+        }
+      }
+    }
     // Git isolation: when requested and the cwd is a real repo, give this agent
     // its own worktree on an `agent/<id>` branch so it can't clobber other agents'
     // (or the user's) working tree. Best-effort — a failure falls back to the
@@ -475,6 +504,16 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
         console.error('[hive] ensureAgent failed:', e);
       }
     }
+    // A per-agent Claude account (config.agentClaudeAccount, resolved above): the
+    // agent runs with the account's own CLAUDE_CONFIG_DIR and every identity
+    // variable blanked, so its login is the account's and not an exported key.
+    // After every layer that could add one, and before the sign in step and the
+    // resume walk below, which both read opts.env; applied once more just before
+    // the pty starts.
+    const applyAccount = (): void => {
+      if (accountDir) opts.env = { ...(opts.env ?? {}), ...claudeAccountEnv(accountDir, { ...process.env, ...(opts.env ?? {}) }) };
+    };
+    applyAccount();
     // Batch 2: the sign in step after an install. Here, and not earlier, because
     // the hive has just put the agent's own CLI home into opts.env (CODEX_HOME,
     // PI_CODING_AGENT_DIR and the rest): a login run with any other environment
@@ -500,6 +539,37 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       }
       return { ...res, cwd: opts.cwd };
     }
+    // An account-bound agent is only started as the account's own login. Env
+    // blanking cannot reach a project `apiKeyHelper` or a provider switch in a
+    // settings file, so the CLI is asked who it is, in the folder it will run in
+    // and with the env built so far (the secrets, GitHub and broker layers added
+    // after this carry no identity; the blanks are applied again at the end). The
+    // folder's trust is recorded first, so a project setting the CLI ignores in an
+    // untrusted folder is seen as the CLI will see it. Only a positive mismatch
+    // refuses (signed out and an unreadable or late answer start: the CLI's own
+    // sign in handles the first). Before the resume walk, which stops sessions, and
+    // before any state is recorded for this spawn. Logs no identity.
+    if (accountDir && opts.hive) {
+      try { ensureClaudePermissionsAccepted(opts.cwd, { ...process.env, ...(opts.env ?? {}) }); } catch { /* best effort, as below */ }
+      const bin = opts.command.trim().split(/\s+/)[0] || opts.command;
+      const asked = askClaudeAuthStatus(ptyManager.commandPath(bin) ?? bin, ptyManager.childEnv(opts.env), opts.cwd);
+      const status = parseIdentityStatus(await Promise.race([asked, new Promise<null>((r) => setTimeout(() => r(null), ACCOUNT_CHECK_MS))]));
+      // The folder can be gone by now: the check above awaits, and an unbind then a remove in Settings fits in that time.
+      const why = identityMismatch(status, accountDir) ?? (existsSync(accountDir) ? null : 'this agent\'s Claude account was removed');
+      if (why) {
+        console.warn(`[account] ${opts.hive.id}: not started: ${why}`);
+        // The worktree made for this spawn goes back, as a held Codex start's does.
+        if (opts.cwd !== asGiven.cwd && worktreePaths.get(opts.id) === opts.cwd) {
+          const gone = await discardNewWorktree(worktreeOrigins.get(opts.id) ?? asGiven.cwd, opts.cwd, worktreeBases.get(opts.id) ?? 'main');
+          if (gone.ok) { worktreePaths.delete(opts.id); worktreeOrigins.delete(opts.id); worktreeBases.delete(opts.id); }
+          else console.error('[worktree] a refused account start could not take its new worktree back:', gone.error);
+        }
+        return { ok: false, error: `Not started: ${why}.` };
+      }
+      if (!status) console.warn(`[account] ${opts.hive.id}: the identity check gave no answer; starting`);
+    }
+    // What this agent's CLI really runs as (a clone reads its source's row), for the readers of its files.
+    if (opts.hive) noteBoundAccount(opts.hive.id, claudeProvider ? accountDir : null);
     // Long-run guardrails + tiering (Lane A #6.4/#6.6). All additive to the args
     // already assembled (incl. the hive injection); an explicit choice always wins.
     // Set when an explicit Add Agent "resume session" id couldn't be located and we
@@ -559,7 +629,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const candidates = [explicitSid || undefined, ...(opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [])];
       if (!args.includes('--resume') && candidates.some(Boolean)) {
         const cwd = opts.cwd;
-        const sid = pickResumableSession(candidates, (s) => seedSessionTranscript(cwd, s));
+        const claudeEnv = { ...process.env, ...(opts.env ?? {}) };
+        const sid = pickResumableSession(candidates, (s) => seedSessionTranscript(cwd, s, claudeEnv));
         if (sid) {
           if (sid !== candidates.find(Boolean)) console.warn(`[resume] ${opts.hive.id}: recorded session has no transcript, resuming the earlier session "${sid}"`);
           args.push('--resume', sid);
@@ -569,8 +640,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           // a background session holds the id ("attach or stop it"). The old
           // agent process may still be exiting, or the session was sent to the
           // background; free it first (claudeSessionRelease.ts).
-          const claudeDir = opts.env?.CLAUDE_CONFIG_DIR || process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
-          const released = await releaseClaudeSession(sid, claudeDir, resolveCliCommand(opts.command || 'claude'));
+          const claudeDir = claudeConfigDir(claudeEnv);
+          const released = await releaseClaudeSession(sid, claudeDir, resolveCliCommand(opts.command || 'claude'), undefined, accountDir ? claudeEnv : undefined);
           if (released.length > 0) console.warn(`[resume] ${opts.hive.id}: freed session ${sid}: ${released.join(', ')}`);
         } else {
           // A session was on record and none of it is on disk. We start FRESH rather
@@ -699,7 +770,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // interactive prompt it can't answer and exit code 1. Best-effort, never blocks.
     // Claude-only — other CLIs handle their own permission UX.
     if (claudeProvider) {
-      try { ensureClaudePermissionsAccepted(opts.cwd); } catch { /* never block spawn */ }
+      try { ensureClaudePermissionsAccepted(opts.cwd, { ...process.env, ...(opts.env ?? {}) }); } catch { /* never block spawn */ }
     }
     // Suppress first-run interactive prompts for providers that need it (e.g. Codex
     // directory-trust gate via CODEX_NON_INTERACTIVE). Merges into any env already
@@ -791,6 +862,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // restore mints a new grant against this launch's port. Not in asGiven, so a
     // later restart is granted fresh too.
     if (opts.hive) opts.env = { ...(opts.env ?? {}), ...brokerGrants.grant(opts.id, opts.env?.AGENT_DIR) };
+    applyAccount();
     const res = ptyManager.spawn(opts, owner);
     if (!res.ok && opts.hive) brokerGrants.release(opts.id);
     if (res.ok) analytics.track('agent_spawned', { provider });
