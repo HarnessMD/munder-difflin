@@ -11,11 +11,11 @@
     }
   },
   "agent-tools-today": {
-    "title": "Agent Tools Today: Grok 5 Opens Its Beta, 1 Jan 2027",
+    "title": "Agent Tools Today: Arcee Neo and Taskling, 2 Jan 2027",
     "category": "news",
     "hero": {
       "file": "assets/media/agent-tools-today/today.png",
-      "alt": "Agent Tools Today, 1 Jan 2027. A white card lists Grok 5, River-1-Base and Qwen-Image-3.5 beside yellow, blue and lilac squares.",
+      "alt": "Agent Tools Today, 2 Jan 2027. A white card lists Arcee Neo, Taskling and SkyCUA-27B beside yellow, blue and lilac squares.",
       "prompt": "Title card from the hero scene in motion.js",
       "status": "ready"
     },
