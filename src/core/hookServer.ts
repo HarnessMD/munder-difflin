@@ -728,7 +728,8 @@ export class HookServer {
       // path bypassed terminal-draft/HITL safety and could spend credits while a
       // user was answering a question. Inbox files remain durable; the renderer
       // wakes the agent later through its guarded idle-only delivery path.
-      this.notify(agentId ?? 'Agent', 'finished — idle');
+      // No toast: a turn ending is routine, and a toast on every one buried the
+      // ones that need the person (issue #264).
       this.emit(agentId, event, p);
       return {};
     }
