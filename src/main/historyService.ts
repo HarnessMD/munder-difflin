@@ -39,6 +39,7 @@ import {
 import { normalizeLine } from './historyNormalize';
 import { readLinesBackward, readLinesForward, type LineRef, type TailLimits } from './historyTail';
 import { projectDir } from './transcript';
+import { claudeConfigDir } from '../shared/claudeConfigDir';
 
 export interface HistoryAgentFacts {
   provider?: string;
@@ -94,8 +95,8 @@ const NEWEST_GUESS_MS = 3_000;
  */
 export function claudeProjectRoots(env: NodeJS.ProcessEnv = process.env): string[] {
   const roots = [path.join(os.homedir(), '.claude', 'projects')];
-  const cfg = env.CLAUDE_CONFIG_DIR?.trim();
-  if (cfg) roots.push(path.join(cfg, 'projects'));
+  // The same untrimmed value projectDir() uses, or a transcript it finds is refused here.
+  if (env.CLAUDE_CONFIG_DIR) roots.push(path.join(claudeConfigDir(env), 'projects'));
   return roots;
 }
 
