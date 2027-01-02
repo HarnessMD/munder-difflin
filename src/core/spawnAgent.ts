@@ -26,6 +26,7 @@ import { customSecretEnv, customSecretNames } from '../shared/customSecrets';
 import { withCodexFolder } from '../shared/codexRemote';
 import { pickResumableSession } from '../shared/resumeKey';
 import { chooseResumeSession, providerSessionStore, sessionIdFits, type DirLister, type StoreContext } from '../shared/resumeStore';
+import { withResume } from '../shared/resumeRetry';
 import { slowSpawnDelayMs } from '../shared/restoreSlow';
 import { argsWithAutoModeFlag, inferAgentProvider, isClaudeProvider, nonInteractiveEnvForProvider, providerPreset, installInfoForProvider } from '../shared/agentProvider';
 import { buildMissingCliScript, chooseInstallRung, describeMissingCli } from '../main/cliInstall';
@@ -429,6 +430,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
     // seedDelivery:'type-into-tui') rather than passed on argv. Surfaced in the spawn
     // result so the renderer types it through the per-pty write-chain. (ondev-b)
     let seedPrompt: string | undefined;
+    // How many words at the end of the argv are a first prompt behind `--` (Maki).
+    let promptArgs = 0;
     if (opts.hive && hive.enabled()) {
       try {
         const hookTransport = claudeProvider ? await claudeHookTransport(opts.command, opts.cwd) : undefined;
@@ -462,6 +465,9 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           }
         );
         opts.args = [...(opts.args ?? []), ...inj.args];
+        // Counted from the hive's own `--`, so the resume flag stays in front of the brief if the hive adds more words.
+        const brief = providerPreset(provider).initialPromptFlag === '--' ? inj.args.lastIndexOf('--') : -1;
+        if (brief >= 0) promptArgs = inj.args.length - brief;
         seedPrompt = inj.seedPrompt;
         // A degraded spawn (proxy bridge never bound) is told to the user the same
         // way breaker escalations are: a native toast, gated on the notifications
@@ -618,8 +624,8 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
       const typedOk = fits(typedSid) && hive.isRefusedSession?.(opts.hive.id, typedSid) !== true;
       const recorded = opts.resume === true ? hive.resumeCandidates(opts.hive.id) : [];
       const walked = typedOk ? [typedSid] : recorded.filter(fits);
-      if (!typedOk && !walked.length && recorded.some(Boolean)) {
-        console.warn(`[resume] ${opts.hive.id}: no recorded session is in ${provider}'s own form - starting a fresh session`);
+      if (!typedOk && !walked.length && (typedSid || recorded.some(Boolean))) {
+        console.warn(`[resume] ${opts.hive.id}: no typed or recorded session is one ${provider} can open (${[typedSid, ...recorded].filter(Boolean).join(', ')}) - starting a fresh session`);
         resumeNotFound = true;
       }
       const listDir: DirLister = (d) => { try { return readdirSync(d); } catch { return null; } };
@@ -646,7 +652,7 @@ export function createSpawnAgent<O extends PtyOwner>(d: SpawnDeps<O>): (opts: Ag
           resumeNotFound = true;
         } else {
           const args = opts.args ?? [];
-          if (!args.includes(rf)) { args.push(rf, sid); opts.args = args; didResume = true; resumedSession = sid; }
+          if (!args.includes(rf)) { opts.args = withResume(args, rf, sid, promptArgs); didResume = true; resumedSession = sid; }
         }
       } else if (sid && rsub) {
         // Subcommand form (Codex): `codex resume [OPTIONS] [SESSION_ID]` — the

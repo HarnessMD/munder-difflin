@@ -138,6 +138,12 @@ const CONTEXT_COMMANDS: Record<AgentProvider, ProviderContextCommands> = {
   // auto-compact. Revisit when a shipped command table is transcribed.
   cursor: NO_CONTEXT_COMMANDS,
 
+  // Maki has `/compact [guidance]` and `/new`, both checked in 0.8.2. But an
+  // engine with no hook bridge gets the house style typed in front of every
+  // queued message (useHive.ts withResponseStyle), so a queued command would
+  // reach it as a prompt. Null until Maki has a bridge.
+  maki: NO_CONTEXT_COMMANDS,
+
   // An arbitrary user binary. We cannot know its command surface, and guessing
   // means typing slashes into someone's unknown REPL.
   custom: NO_CONTEXT_COMMANDS
@@ -601,7 +607,26 @@ const ASK_ON_SCREEN: readonly RegExp[] = [
   // Codex: an approval.
   /\bWould you like to (?:run|make|apply|allow)\b|\bAllow command\?|\bpress enter to confirm or esc to cancel\b|\bYes, proceed\b/i
 ];
-export function promptOnScreen(lines: readonly string[]): boolean {
+/** Maki asks in a box that takes the place of its input box, so the box is
+ *  closed right above the status row (folder trust: on the last row with text).
+ *  Its login list floats in the middle of the screen instead. A message pasted
+ *  into one is lost, and in its Question and Folder Trust boxes the Return after
+ *  it picks an answer (0.8.2). The place decides, never the title alone: the
+ *  chat can hold a copy of such a box, pasted or from a file. */
+function makiAsks(lines: readonly string[]): boolean {
+  if (lines.filter((l) => l.trim() !== '').slice(-2).some((l) => l.startsWith('╰'))) return true;
+  const cols = lines.filter(isBoxRule).pop()?.length ?? 0; // the rule under the input box spans the screen
+  return lines.some((l, top) => {
+    const box = /^(.*)╭ Login ─+╮/.exec(l);
+    if (!box) return false;
+    const left = box[1].length;
+    const bottom = lines.findIndex((r, i) => i > top && r[left] === '╰');
+    return Math.abs(left - (cols - box[0].length)) <= 1 && Math.abs(top - (lines.length - 1 - bottom)) <= 1;
+  });
+}
+export function promptOnScreen(lines: readonly string[], provider?: AgentProvider): boolean {
+  // Only a Maki agent is read for them: another engine can have such a box in its transcript.
+  if (provider === 'maki' && makiAsks(lines)) return true;
   let lastRule = -1;
   lines.forEach((l, i) => { if (isBoxRule(l)) lastRule = i; });
   const tail = (lastRule >= 0 ? lines.slice(lastRule + 1) : lines).filter((l) => l.trim() !== '').slice(-ASK_ROWS);

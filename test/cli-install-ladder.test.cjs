@@ -47,6 +47,17 @@ test('cursor prefers its native curl installer (no npm package)', () => {
   assert.match(withoutNpm.command, /cursor\.com\/install/);
 });
 
+test('maki installs with its own script on every platform (no npm package)', () => {
+  assert.equal(installInfoForProvider('maki').command, undefined, 'maki is not an npm global package');
+  for (const platform of ['linux', 'darwin', 'win32']) {
+    const info = installInfoForProvider('maki', platform);
+    const rung = chooseInstallRung(info, true);
+    assert.equal(rung.kind, 'native', `${platform}: native rung even when npm exists`);
+    assert.match(rung.command, platform === 'win32' ? /powershell .*maki\.sh\/install\.ps1/ : /maki\.sh\/install\.sh/);
+    assert.ok(!rung.command.includes('"'), `${platform}: no double quote (the win32 form runs inside cmd /c "...")`);
+  }
+});
+
 test('with npm absent and no native installer, NOTHING is run', () => {
   const info = installInfoForProvider('codex');
   assert.equal(info.nativeCommand, undefined, 'fixture assumes codex has no native installer');

@@ -41,6 +41,7 @@ export const ENGINE_NAME: Record<AgentProvider, string> = {
   pi: 'Pi',
   copilot: 'Copilot',
   cursor: 'Cursor',
+  maki: 'Maki',
   custom: 'Custom'
 };
 
@@ -57,6 +58,7 @@ export const ENGINE_MONOGRAM: Record<AgentProvider, string> = {
   pi: 'Pi',
   copilot: 'Cp',
   cursor: 'Cu',
+  maki: 'Ma',
   custom: '>_'
 };
 

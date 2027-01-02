@@ -1757,6 +1757,8 @@ export class HiveManager {
       if (identity) {
         writeFileSync(join(dir, HIVE_IDENTITY_FILE), identity, 'utf8');
         if (meta.provider === 'cursor') preArgs.push('--plugin-dir', writeCursorIdentity(dir, identity));
+        // Maki sends this with every turn, so `/new` and a compaction keep it.
+        if (meta.provider === 'maki') preArgs.push('--append-system-prompt', identity);
       }
       let degraded: string | undefined;
       // Dispatch on the structured bridge descriptor (the foundation's `bridgeOf`
