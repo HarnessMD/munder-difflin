@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix, win32 } from 'node:path';
 
 /** Stable context, independent of a conversation's transcript and session id. */
 export function agentIdentity(meta: { id: string; name: string }, dir: string, root: string): string {
@@ -15,6 +15,26 @@ export function agentIdentity(meta: { id: string; name: string }, dir: string, r
 }
 
 export const HIVE_IDENTITY_FILE = 'hive-identity.md';
+
+export const HIVE_BRIEF_FILE = 'hive-brief.md';
+const MAX_ARGV_PATH_CHARS = 1_024;
+const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/;
+
+/** Whether a path reaches a CLI unchanged: cmd.exe expands `%NAME%` and `!NAME!`, even in quotes. */
+export function pathFitsArgv(path: string, platform: NodeJS.Platform = process.platform): boolean {
+  if (!path || path.length > MAX_ARGV_PATH_CHARS || CONTROL_CHARS_RE.test(path)) return false;
+  if (platform === 'win32') return win32.isAbsolute(path) && !/[%!]/.test(path);
+  return posix.isAbsolute(path);
+}
+
+/** Write the brief and return the one-line prompt that points at it. Throws when it cannot. */
+export function writeHiveBrief(dir: string, brief: string, platform: NodeJS.Platform = process.platform): string {
+  if (!brief.trim()) throw new Error('the hive brief is empty');
+  const briefPath = join(dir, HIVE_BRIEF_FILE);
+  if (!pathFitsArgv(briefPath, platform)) throw new Error(`the path cannot be passed on a command line: ${briefPath}`);
+  writeFileSync(briefPath, brief, 'utf8');
+  return `Before anything else, read this file in full and follow it: ${briefPath}`;
+}
 
 /** Cursor has no reply-bearing hive hook. A private plugin's always rule is
  * loaded for each conversation, including /clear, without touching the project. */

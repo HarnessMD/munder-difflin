@@ -1,0 +1,231 @@
+=== blocked: approval, 60 columns
+
+
+❯ Read the file
+  C:\Users\Public\demo\blocked-approval-60-columns-hive\hiv
+  e-brief.md now and follow it before anything else.
+
+
+◆ Calling tools (esc to interrupt)
+
+── Voice input (Alt+V to start) ────────────────────────────
+Would you like to run the following command?
+
+  $ Remove-Item -Recurse -Force 'C:\Users\Public\demo\build
+    output'
+  Stage 1/1
+  Current argv: ["Remove-Item","-Recurse","-Force","C:\\User
+                s\\Public\\demo\\build output"]
+
+⟩ 1. Allow this stage once (y)
+  2. Always allow in this workspace: Remove-Item ... (p)
+  3. Abort the entire command (esc)
+Change approval defaults in /permissions
+────────────────────────────────────────────────────────────
+  muse-spark-1.2 · high · blocked-approv… · Launch overrides
+=== blocked: approval, 40 columns
+
+◆ Calling tools (esc to interrupt)
+
+── Voice input (Alt+V to start) ────────
+Would you like to run the following comm
+
+  $ Remove-Item -Recurse -Force
+    'C:\Users\Public\demo\build output'
+  Stage 1/1
+  Current argv: ["Remove-Item","-Recurse
+                ","-Force","C:\\Users\\P
+                ublic\\demo\\build
+                output"]
+
+⟩ 1. Allow this stage once (y)
+  2. Always allow in this workspace: Rem
+  3. Abort the entire command (esc)
+...e approval defaults in /permissions
+────────────────────────────────────────
+  muse-spark-… · high · Launch overrides
+=== blocked: approval over a background command
+  Muse Code 1.5.5
+
+  Including your Claude Code and Codex personal rules and 1 skill — manage with /settings.
+
+
+❯ Read the file C:\Users\Public\demo\approval-bg-hive\hive-brief.md now and follow it before
+  anything else.
+
+
+◆ Backgrounded Start-Sleep -Seconds 40 · 3.1s · ctrl+o
+
+  (↓ to view terminals)
+
+◆ Calling tools (5s · esc to interrupt)
+
+── Voice input (Alt+V to start) ────────────────────────────────────────────────────────────────────
+Would you like to run the following command?
+
+  $ Remove-Item -Recurse -Force 'C:\Users\Public\demo\build output'
+  Stage 1/1
+  Current argv: ["Remove-Item","-Recurse","-Force","C:\\Users\\Public\\demo\\build output"]
+
+⟩ 1. Allow this stage once (y)
+  2. Always allow in this workspace: Remove-Item ... (p)
+  3. Abort the entire command (esc)
+Change approval defaults in /permissions
+────────────────────────────────────────────────────────────────────────────────────────────────────
+main · ↓ to select
+└ ◇ Start-Sleep -Seconds 40  running                                                              3s
+  muse-spark-1.2 · high · C:\Users\Public\demo\approval-bg-project · Launch overrides
+=== blocked: question
+  Including your Claude Code and Codex personal rules and 1 skill — manage with
+  /settings.
+
+
+❯ Read the file C:\Users\Public\demo\blocked-question-hive\hive-brief.md now
+  and follow it before anything else.
+
+
+◆ Request user input Color — running
+
+  Which color?
+
+  ⟩ 1. Red                           red
+    2. Blue                          blue
+    3. None of the above             Optionally, add details in notes (tab).
+    4. Tell Muse what to do instead  Type a direct instruction instead of
+                                     answering.
+
+  Enter to select · ↑/↓ to move · Tab for an optional note · Esc to interrupt
+
+── Voice input (Alt+V to start) ────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  muse-spark-1.2 · high · C:\Users\Public\demo\blocked-question-project · YOLO
+=== blocked: question, 40 columns
+◆ Request user input Color — running
+  Which color?
+  …
+  ⟩ 1. Red
+       red
+    2. Blue
+       blue
+    3. None of the above
+       Optionally, add details in notes
+       (tab).
+    4. Tell Muse what to do instead
+       Type a direct instruction
+       instead of answering.
+  Enter to select · ↑/↓ to move · Tab
+  for an optional note · Esc to
+  interrupt
+
+── Voice input (Alt+V to start) ────────
+❯
+────────────────────────────────────────
+=== blocked: Windows sandbox setup
+Set up the Windows sandbox
+
+Muse runs the agent's commands in a sandbox. To set it up, Muse needs
+administrator permission to create or update two local Windows accounts
+and a MuseSandboxUsers group for them:
+
+  muse-sbx-r1  runs commands that have no network access, or that can reach
+               the network only through Muse's proxy.
+  muse-sbx-u1  runs commands that are allowed to use the network.
+
+Both are standard accounts, not administrators, and separate from your own
+account, so commands that run as them can change your files only where Muse
+allows, such as your workspace. Muse creates and protects their passwords;
+you never sign in to them. Windows may list them on the sign-in screen and
+under C:\Users.
+
+If you continue, Windows may ask you to approve this change.
+
+> 1  Yes, set up the sandbox
+  2  No, exit
+
+Use Up/Down or 1/2, then Enter. Esc exits.
+=== blocked: workspace trust
+Do you trust this workspace?
+Workspace: C:\Users\Public\demo
+Trust target: \\?\C:\Users\Public\demo
+
+Trusting allows project-local skills, rules, hooks, MCP servers, and plugin
+config to load and run before the model runs.
+Only trust this workspace when you trust its contents.
+⟩ 1  Trust and continue
+  2  Quit
+
+Use Up/Down or 1/2, then Enter. Esc quits.
+=== blocked: sign in
+
+  Muse Code 1.5.5
+
+  Sign in at this page:
+    https://auth.meta.com/oauth/device/?code=ABCD-EFGH
+  confirm this code matches:
+    ABCD-EFGH
+
+  Waiting for approval…
+  Esc cancel
+=== free: idle
+
+  Muse Code 1.5.5
+
+  Including your Claude Code and Codex personal rules and 1 skill — manage with
+  /settings.
+
+
+❯ Read the file C:\Users\Public\demo\free-idle-hive\hive-brief.md now and
+  follow it before anything else.
+
+
+◆ Done.
+
+── Voice input (Alt+V to start) ────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  muse-spark-1.2 · high · C:\Users\Public\demo\free-idle-project · YOLO
+=== free: idle over a background command
+  Including your Claude Code and Codex personal rules and 1 skill — manage with
+  /settings.
+
+
+❯ Read the file
+  C:\Users\Public\demo\free-idle-over-a-background-command-hive\hive-brief.md
+  now and follow it before anything else.
+
+
+◆ Backgrounded Start-Sleep -Seconds 40 · 1.5s · ctrl+o
+
+◆ It is running.
+
+  (↓ to view terminals)
+
+
+
+
+── Voice input (Alt+V to start) · ctrl+o to expand ─────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+main · ↓ to select
+└ ◆ Start-Sleep -Seconds 40  running                                          4s
+  muse-spark-1.2 · high · …/free-idle-over-a-background-command-project · YOLO
+=== free: working
+
+  Muse Code 1.5.5
+
+  Including your Claude Code and Codex personal rules and 1 skill — manage with
+  /settings.
+
+
+❯ Read the file C:\Users\Public\demo\free-working-hive\hive-brief.md now and
+  follow it before anything else.
+
+
+◆ Ran Start-Sleep -Seconds 20 — running (esc to interrupt)
+└ (ctrl+b to send to background)
+
+── Voice input (Alt+V to start) ────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  muse-spark-1.2 · high · C:\Users\Public\demo\free-working-project · YOLO

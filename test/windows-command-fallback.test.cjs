@@ -46,6 +46,13 @@ test('Antigravity fallback lookup normalizes command case and an exe suffix', ()
   }
 });
 
+test('muse adds the folder its installer writes to', () => {
+  assert.deepEqual(windowsFallbackCandidates('muse', WINDOWS_ENV), [
+    ...genericCandidates('muse'),
+    'C:\\Users\\Tester\\AppData\\Local\\Programs\\muse\\muse.cmd'
+  ]);
+});
+
 test('fallbacks do not map agy to the unverified antigravity.cmd launcher', () => {
   assert.ok(
     windowsFallbackCandidates('agy', WINDOWS_ENV).every((candidate) => !candidate.endsWith('antigravity.cmd'))

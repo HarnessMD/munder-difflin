@@ -162,6 +162,7 @@ export const AGENT_IGNORE_LINES: string[] = [
   'sleep-screen.json',
   'settings.json',
   'cursor.json',
+  'hive-brief.md',
   'inbox/',
   'outbox/',
   '.codex/',

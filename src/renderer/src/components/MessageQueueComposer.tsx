@@ -7,6 +7,7 @@ import { Icon } from './Icon';
 import { useStore, type Agent, type QueuedMessage } from '@/store/store';
 import { clearTerminalDraft, dismissTerminalPicker, terminalAutomationBlockFor, terminalScreenLines } from './terminalPool';
 import { promptOnScreen } from '@shared/providerAutomation';
+import { inferAgentProvider, type AgentProvider } from '@shared/agentProvider';
 import type { TerminalAutomationBlock } from './terminalAutomation';
 import { useTerminalFontSize } from './terminalFontSize';
 
@@ -162,7 +163,7 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
   const block = useTerminalBlock(agent.ptyId, queue.length > 0);
   // A permission or a question waits for the person on the terminal's screen: nothing is typed into it, and no Enter
   // is pressed there (trigger-prompt-058, main/ptySubmit.ts), so the queue says why it waits.
-  const asking = useTerminalAsking(agent.ptyId, queue.length > 0);
+  const asking = useTerminalAsking(agent.ptyId, inferAgentProvider(agent.command, agent.provider), queue.length > 0);
   // Mail a wake typed with no proof it was taken (trigger-prompt-058): never typed again by itself, so it is said here,
   // and Type again is the person's word.
   const [doubt, readDoubt] = useWakeUnconfirmed(agent.id);
@@ -450,15 +451,15 @@ function useWakeUnconfirmed(agentId: string): [string[], () => void] {
 }
 
 /** Poll the terminal's screen for a prompt that asks the person (promptOnScreen) while something waits on it. */
-function useTerminalAsking(ptyId: string | undefined, active: boolean): boolean {
+function useTerminalAsking(ptyId: string | undefined, provider: AgentProvider, active: boolean): boolean {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
     if (!ptyId || !active) { setAsking(false); return; }
-    const read = () => { const lines = terminalScreenLines(ptyId); setAsking(!!lines && promptOnScreen(lines)); };
+    const read = () => { const lines = terminalScreenLines(ptyId); setAsking(!!lines && promptOnScreen(lines, provider)); };
     read();
     const iv = setInterval(read, 1000);
     return () => clearInterval(iv);
-  }, [ptyId, active]);
+  }, [ptyId, provider, active]);
   return asking;
 }
 
