@@ -5140,7 +5140,7 @@ readHookStdin(isStatus ? ${HOOK_STATUS_PHASE_TIMEOUT_MS} : ${HOOK_PHASE_TIMEOUT_
 `;
 
 // ─── the frame fit every other engine's script carries ─────────────
-// The same rule as HOOK_SHIM's, set into the Gemini, Antigravity, Grok, Pi and proxy scripts: what a tool
+// The same rule as HOOK_SHIM's, set into the Gemini, Antigravity, Grok, Pi, OpenCode and proxy scripts: what a tool
 // gave back is never read by the app and goes nowhere; a payload still over HOOK_FRAME_ROOM drops what the tool was
 // asked and keeps the last 4096 characters of the prompt, the reply and the message; one still over it keeps only
 // the fields the listener reads (core/hookServer.ts HookPayload), each string at most its last 4096 characters. So
@@ -5330,12 +5330,14 @@ module.exports.default = module.exports;
 // renderer idle inbox-wake nudge delivers mail. ESM (OpenCode runs on Bun). Fully
 // wrapped. LIVE-UNVERIFIED (plugin auto-load + session.idle firing need BYOK keys).
 const OPENCODE_PLUGIN = `import { createConnection } from 'node:net';
+${HOOK_FRAME_FIT}
 const SOCK = process.env.HIVE_SOCK;
 const AGENT = process.env.AGENT_ID || null;
 function post(payload) {
   try {
     if (!SOCK) return;
     payload.agent_id = payload.agent_id || AGENT;
+    fitFrame(payload);
     const c = createConnection(SOCK, () => { try { c.end(JSON.stringify(payload) + '\\n'); } catch (e) {} });
     c.on('error', () => {});
   } catch (e) {}
@@ -5349,7 +5351,7 @@ export const HiveBridge = async () => {
       try { post({ hook_event_name: 'PreToolUse', tool_name: input && (input.tool || input.name) }); } catch (e) {}
     },
     'tool.execute.after': async (input) => {
-      try { post({ hook_event_name: 'PostToolUse', tool_name: input && (input.tool || input.name) }); } catch (e) {}
+      try { post({ hook_event_name: 'PostToolUse', tool_name: input && (input.tool || input.name), tool_input: input && input.args }); } catch (e) {}
     },
     // The line OpenCode took, said as Claude's UserPromptSubmit says it. Without it nothing proved a line
     // typed into OpenCode was sent: the queue row stayed, and mail typed after it was held. The words typed (its text parts), not what OpenCode adds of its own (synthetic).
