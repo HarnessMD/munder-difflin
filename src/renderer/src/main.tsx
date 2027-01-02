@@ -53,7 +53,7 @@ startWindowControls();
 
 createRoot(root).render(
   <StrictMode>
-    {/* First in the page: off the Mac, the window's drag band while no app bar is up. */}
+    {/* First in the page: the window's drag band while no app bar is up. */}
     <WindowDragStrip />
     <RootBoundary>
       <App />
