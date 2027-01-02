@@ -106,6 +106,15 @@ test("auto-mode appends the PROVIDER'S flag, not claude's", () => {
   assert.deepEqual(kimi.args, ['--auto']);
 });
 
+test('a quoted Codex path gets the same auto-mode flags as a bare command', () => {
+  const bin = 'C:\\Program Files\\Codex\\codex.exe';
+  const command = `"${bin}" --model "test model"`;
+  const worker = launch({ requestCommand: command, autoMode: true });
+  assert.equal(worker.bin, bin);
+  assert.deepEqual(worker.args, ['--model', 'test model', '-a', 'never', '-s', 'workspace-write']);
+  assert.deepEqual(launch({ requestCommand: command }).args, ['--model', 'test model']);
+});
+
 test('an explicit stance wins for non-claude providers too (no doubled flag)', () => {
   const l = launch({
     requestCommand: 'codex --dangerously-bypass-approvals-and-sandbox',
