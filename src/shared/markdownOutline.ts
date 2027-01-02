@@ -82,7 +82,8 @@ const NOT_PARAGRAPH = /^ {0,3}(?:[-*+][ \t]|\d+[.)][ \t]|>|#{1,6}[ \t]|={2,}[ \t
  */
 export function markdownOutline(source: string): OutlineEntry[] {
   const text = typeof source === 'string' ? source : '';
-  const lines = text.split('\n');
+  // CRLF files reach here unnormalized; a trailing `\r` defeats every `$` below.
+  const lines = text.split(/\r?\n/);
   const out: OutlineEntry[] = [];
   const used = new Map<string, number>();
 
