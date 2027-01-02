@@ -2447,5 +2447,22 @@
     "unsafeSegment": "경로에 구분자 또는 ..가 인코딩되어 있습니다",
     "loading": "불러오는 중",
     "decodeFailed": "디코딩할 수 없습니다"
+  },
+  "claudeAccounts": {
+    "label": "Claude 계정",
+    "default": "기본 계정",
+    "defaultTitle": "이 컴퓨터에서 claude CLI가 로그인한 계정",
+    "new": "+ 새 계정",
+    "namePlaceholder": "이름, 예: 업무",
+    "create": "만들기",
+    "cancel": "취소",
+    "createFailed": "계정을 만들 수 없습니다.",
+    "signedIn": "로그인됨",
+    "signedInPlan": "로그인됨, {{plan}}",
+    "signedOut": "로그아웃됨",
+    "other": "다른 방식으로 로그인됨",
+    "note": "각 계정은 앱이 관리하는 폴더에 자신의 로그인을 보관합니다. 계정이 다른 에이전트는 신원과 청구가 분리되지만, 이 컴퓨터에서 접근할 수 있는 범위는 분리되지 않습니다. 계정을 쓰는 에이전트는 기본 계정의 내 Claude 스킬, CLAUDE.md, 설정을 보지 못합니다.",
+    "signedOutNote": "이 계정은 아직 로그인되지 않았습니다. 에이전트가 시작될 때 Claude 자체의 로그인을 표시합니다.",
+    "otherNote": "CLI가 이 계정의 것이 아닌 로그인(내보낸 키 또는 다른 설정 폴더)을 보고합니다. 이를 제거할 때까지 에이전트가 시작되지 않습니다."
   }
 }

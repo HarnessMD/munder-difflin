@@ -1,9 +1,9 @@
 import { closeSync, cpSync, existsSync, fstatSync, mkdirSync, openSync, readSync, readdirSync, statSync } from 'node:fs';
 import { openGuarded } from '../core/guardedFile';
 import { open } from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { estimateCostUsd, normalizeModel } from './pricing';
+import { claudeConfigDir, claudeConfigDirUsable } from '../shared/claudeConfigDir';
 
 /** Claude Code's project key: the absolute cwd with EVERY non-alphanumeric
  *  character turned into a dash — the leading slash and any dots included.
@@ -26,7 +26,7 @@ function legacyProjectKey(cwd: string): string {
 }
 
 /** Resolve the Claude Code transcript directory for a given working directory:
- *  ~/.claude/projects keyed by cwd.
+ *  `<config dir>/projects` (~/.claude, or CLAUDE_CONFIG_DIR) keyed by cwd.
  *
  *  We used to emit the legacy key unconditionally on POSIX, which silently
  *  stopped matching once Claude Code moved to dashing every non-alphanumeric.
@@ -42,12 +42,12 @@ function legacyProjectKey(cwd: string): string {
  *  our own stale copies forever. When neither exists we return the CURRENT
  *  spelling, because callers that go on to create the directory must create the
  *  one Claude Code will actually read. */
-function sessionFilesRoot(): string {
-  return path.join(os.homedir(), '.claude/projects');
+function sessionFilesRoot(env: NodeJS.ProcessEnv = process.env): string {
+  return path.join(claudeConfigDir(env), 'projects');
 }
 
-export function projectDir(cwd: string): string {
-  const root = sessionFilesRoot();
+export function projectDir(cwd: string, env: NodeJS.ProcessEnv = process.env): string {
+  const root = sessionFilesRoot(env);
   const current = path.join(root, projectKey(cwd));
   if (existsSync(current)) return current;
   // For cwd '/' the legacy key is the empty string, and path.join(root, '')
@@ -69,6 +69,7 @@ export function projectDir(cwd: string): string {
  *  - Already present in the target project dir → no-op, returns true.
  *  - Found under a DIFFERENT project dir (resumed from another cwd — the Add
  *    Agent "resume session" flow, #2) → copied across, returns true.
+ *  - CLAUDE_CONFIG_DIR is relative → returns false, nothing is copied.
  *  - Not found anywhere → returns false, so the caller can fall back to a fresh
  *    session instead of launching a broken `--resume`.
  *
@@ -78,12 +79,13 @@ export function projectDir(cwd: string): string {
  *  crafted id like `../../x` would otherwise traverse out of the project dirs). */
 const VALID_SESSION_ID = /^[A-Za-z0-9_-]+$/;
 
-export function seedSessionTranscript(cwd: string, sessionId: string): boolean {
+export function seedSessionTranscript(cwd: string, sessionId: string, env: NodeJS.ProcessEnv = process.env): boolean {
   try {
     if (!sessionId || !VALID_SESSION_ID.test(sessionId)) return false;
-    const target = path.join(projectDir(cwd), `${sessionId}.jsonl`);
+    if (!claudeConfigDirUsable(env)) return false;
+    const target = path.join(projectDir(cwd, env), `${sessionId}.jsonl`);
     if (existsSync(target)) return true;
-    const projectsRoot = sessionFilesRoot();
+    const projectsRoot = sessionFilesRoot(env);
     if (!existsSync(projectsRoot)) return false;
     for (const dir of readdirSync(projectsRoot)) {
       const candidate = path.join(projectsRoot, dir, `${sessionId}.jsonl`);
@@ -103,13 +105,13 @@ export function seedSessionTranscript(cwd: string, sessionId: string): boolean {
  *  Agent "resume session" auto-fill. The cwd is read from a transcript RECORD
  *  (every line carries a `cwd` field) — deliberately NOT by un-dashing the
  *  project-dir name, which is lossy when the path itself contains dashes. Searches
- *  every `~/.claude/projects/<dir>/<sessionId>.jsonl`; if more than one matches
+ *  every `<config dir>/projects/<dir>/<sessionId>.jsonl`; if more than one matches
  *  (shouldn't — session ids are unique UUIDs) the most-recently-modified wins.
  *  Returns the cwd string, or null if not found / unreadable / no cwd record. */
-export function resolveSessionCwd(sessionId: string): string | null {
+export function resolveSessionCwd(sessionId: string, env: NodeJS.ProcessEnv = process.env): string | null {
   try {
     if (!sessionId || !VALID_SESSION_ID.test(sessionId)) return null;
-    const projectsRoot = sessionFilesRoot();
+    const projectsRoot = sessionFilesRoot(env);
     if (!existsSync(projectsRoot)) return null;
     let best: { file: string; mtime: number } | null = null;
     for (const dir of readdirSync(projectsRoot)) {
@@ -188,6 +190,8 @@ export interface ReadUsageOptions {
    *  every `.jsonl` under the shared project dir. When unset, all are summed
    *  (the legacy behavior, used when the agent's session id isn't yet known). */
   sessionId?: string;
+  /** The environment of the agent whose transcripts these are (its account's CLAUDE_CONFIG_DIR). */
+  env?: NodeJS.ProcessEnv;
 }
 
 /** Per-file incremental parse state for the usage cache. Transcripts are
@@ -461,7 +465,7 @@ function readFileUsage(dir: string, file: string): FileUsageEntry | typeof PENDI
 export function readAgentUsage(cwd: string, opts: ReadUsageOptions = {}): AgentUsage | null {
   const usage = zero();
   try {
-    const dir = projectDir(cwd);
+    const dir = projectDir(cwd, opts.env);
     if (!existsSync(dir)) return usage;
     // A known session reads only its own transcript: Claude Code writes one
     // file per session, named for it, holding only that session's records (see

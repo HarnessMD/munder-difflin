@@ -2447,5 +2447,22 @@
     "unsafeSegment": "le chemin encode un séparateur ou ..",
     "loading": "chargement",
     "decodeFailed": "décodage impossible"
+  },
+  "claudeAccounts": {
+    "label": "Compte Claude",
+    "default": "Compte par défaut",
+    "defaultTitle": "Le compte avec lequel la CLI claude est connectée sur cet ordinateur",
+    "new": "+ Nouveau compte",
+    "namePlaceholder": "Nom, par exemple Travail",
+    "create": "Créer",
+    "cancel": "Annuler",
+    "createFailed": "Le compte n'a pas pu être créé.",
+    "signedIn": "connecté",
+    "signedInPlan": "connecté, {{plan}}",
+    "signedOut": "déconnecté",
+    "other": "connecté autrement",
+    "note": "Chaque compte garde sa propre connexion dans un dossier que l'application gère. Les agents de comptes différents sont séparés pour l'identité et la facturation, pas pour ce qu'ils peuvent atteindre sur cet ordinateur. Un agent sur un compte ne voit pas vos propres skills Claude, CLAUDE.md ni les réglages du compte par défaut.",
+    "signedOutNote": "Ce compte n'est pas encore connecté. L'agent affiche la connexion propre à Claude au démarrage.",
+    "otherNote": "La CLI signale une connexion qui n'est pas celle de ce compte (une clé exportée ou un autre dossier de configuration). L'agent ne démarrera pas tant que cela n'est pas retiré."
   }
 }

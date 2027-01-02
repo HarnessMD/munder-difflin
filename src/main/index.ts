@@ -6,6 +6,8 @@ import { localDemandAllowed } from '../shared/localDemand';
 import { joinCommandLine, tokenizeCommand } from '../shared/commandLine';
 import { commandWithModel } from '../shared/liveModel';
 import { officePaths } from '../core/paths';
+import { accountDirForAgent, claudeEnvForNextStart } from '../core/boundAccounts';
+import { claudeAccountDir, claudeAccountEnv, isAccountId, withoutAccountKeys } from '../shared/claudeAccounts';
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, net, powerMonitor, powerSaveBlocker, screen, shell, Notification } from 'electron';
 import { spawn } from 'node:child_process';
 import { rmSync, existsSync, readFileSync, readdirSync, statSync, cpSync, writeFileSync, unlinkSync, mkdirSync, renameSync, lstatSync, readlinkSync, symlinkSync, realpathSync } from 'node:fs';
@@ -27,7 +29,7 @@ import { CodexDaemons } from './codexDaemons';
 import { resolveCommand as resolveCliCommand, isSafeCommandName, shellPathGeneration, shellPathReady } from './shellEnv';
 import { initUpdateNotice } from './updater';
 import { RealtimeFloorWatcher } from './realtimeFloorWatcher';
-import { readConfig, writeConfig, setAgentMcp, setAgentSkillOff, setAgentCodexMemory, saveAvatar, deleteAvatar, resetConfig, onConfigWritten, configFileStamp, ensureHarnessHome, ensureClaudePermissionsAccepted, configIntegrityIssues, configDamagedPath, setGraphicsMode, allowCodexLayerFolders, withdrawCodexLayerFolder, modelForRole, HEARTBEAT_MISSION, COMPACT_MAINTENANCE_MISSION, type HarnessConfig, type ScheduledMission, pruneRecentHivesOnDisk } from './config';
+import { readConfig, writeConfig, setAgentMcp, setAgentSkillOff, setAgentCodexMemory, createClaudeAccount, renameClaudeAccount, removeClaudeAccount, assertAccountRemovable, setAgentClaudeAccount, saveAvatar, deleteAvatar, resetConfig, onConfigWritten, configFileStamp, ensureHarnessHome, ensureClaudePermissionsAccepted, configIntegrityIssues, configDamagedPath, setGraphicsMode, allowCodexLayerFolders, withdrawCodexLayerFolder, modelForRole, HEARTBEAT_MISSION, COMPACT_MAINTENANCE_MISSION, type HarnessConfig, type ScheduledMission, pruneRecentHivesOnDisk } from './config';
 import { asAttachWant, attachDialogOptions, attachName } from '../shared/attachDialog';
 import { listDir, readFileText, readFileBinary, writeFileText, statAbs, expandTilde, folderState, searchInRoot, makeDirIn, createFileIn, renameIn, safeResolve, type SearchOptions } from './fs';
 import { readToolsStatus } from './toolsStatus';
@@ -114,7 +116,9 @@ import { CodexUsageScheduler } from './codexUsage';
 import { AgyUsageScheduler } from './agyUsage';
 import { QwenUsageScheduler, qwenTargetOf } from './qwenUsage';
 import { readPlainText } from './readPlainText';
-import { UsageLimits, engineEnv } from './usageLimits';
+import { UsageLimits, engineEnv, askClaudeAuthStatus } from './usageLimits';
+import { accountIdsOnDisk, ensureAccountFolder, removeAccountFolder } from './claudeAccountFiles';
+import { createAccountStatus } from './claudeAccountStatus';
 import { limitsAnswer } from '../shared/limitsText';
 import { CostLedgerTotals } from './costLifetime';
 import { analytics, isRendererMessageSurface } from './analytics';
@@ -973,7 +977,8 @@ hookServer.setUsageObserver(({ agentId, transcriptPath, sessionId, model }) => {
   codexUsage.schedule(agentId, transcriptPath, sessionId, model);
   agyUsage.schedule(agentId, sessionId, model);
 });
-hookServer.setRateLimitsObserver((agentId, raw) => usageLimits.noteClaudeStatus(agentId, raw));
+// A bound agent's limits are its account's, not the default account's: its tick must not replace the one reading kept.
+hookServer.setRateLimitsObserver((agentId, raw) => { if (!accountDirForAgent(agentId)) usageLimits.noteClaudeStatus(agentId, raw); });
 // God's live roster carries them in one line; `md-limits` reads them through the broker (below).
 hive.setUsageLimits(() => usageLimits.read());
 /** 0.5.10 (founder on RC13): a hook that says the agent is at work (WORK_EVENTS) also closes a sign in sheet still
@@ -4680,7 +4685,25 @@ ipcMain.handle('pty:spawn', async (evt, opts: AgentSpawnOptions) => {
   // Record the spawning window as the PTY's owner so its output routes ONLY back
   // to that floor, then run the shared spawn core.
   const owner = BrowserWindow.fromWebContents(evt.sender)?.webContents ?? null;
-  return spawnAgentCore(opts, owner);
+  // A new Claude agent chosen to run as an account (Add Agent): the row is written here, by the setter,
+  // so the window never writes it, and it is taken back if the agent did not start.
+  const asked = (opts as { claudeAccount?: unknown }).claudeAccount;
+  let boundHere: string | null = null;
+  if (asked !== undefined && asked !== null && asked !== '') {
+    const agentId = opts.hive?.id;
+    const provider = inferAgentProvider(opts.command, opts.provider);
+    if (!agentId || !isClaudeProvider(provider)) return { ok: false, error: 'An account can be chosen for a Claude agent only.' };
+    if (Object.hasOwn(hive.registry().agents, agentId)) return { ok: false, error: 'This agent already exists: change its account in Settings.' };
+    try { setAgentClaudeAccount(agentId, asked); boundHere = agentId; } catch (e) { return { ok: false, error: (e as Error).message }; }
+  }
+  let started = false;
+  try {
+    const res = await spawnAgentCore(opts, owner);
+    started = res.ok;
+    return res;
+  } finally {
+    if (boundHere && !started) { try { setAgentClaudeAccount(boundHere, null); } catch { /* a stale row for an agent that never started */ } }
+  }
 });
 
 /** 0.5.5 perf, item 6: native http hooks for this Claude spawn, or the command
@@ -5178,8 +5201,9 @@ ipcMain.handle('hive:takeDegraded', () => hive.takeDegraded());
 // Resolve a pasted Claude session id to the cwd it originally ran in, so the Add
 // Agent dialog can auto-fill the folder for a resume (#2 zero-step resume). Reads
 // the cwd from a transcript record; null when the id is invalid/unknown.
-ipcMain.handle('session:resolveCwd', (_evt, sessionId: unknown) =>
-  (typeof sessionId === 'string' ? resolveSessionCwd(sessionId) : null));
+// With an agent id it looks in the folder of the account that agent's next start will use (a bound agent's sessions are not in ~/.claude).
+ipcMain.handle('session:resolveCwd', (_evt, sessionId: unknown, agentId?: unknown) =>
+  (typeof sessionId === 'string' ? resolveSessionCwd(sessionId, claudeEnvForNextStart(typeof agentId === 'string' ? agentId : undefined)) : null));
 
 // ─── IPC: clipboard ─────────────────────────────────────────────────────────
 ipcMain.handle('app:copyToClipboard', (_evt, text: unknown) => {
@@ -5447,7 +5471,9 @@ if (DEV_NO_GOD) console.log('[dev] --no-god: the orchestrator will not be spawne
 ipcMain.handle('dev:noGod', (): boolean => DEV_NO_GOD);
 ipcMain.handle('config:update', (_evt, patch: Partial<HarnessConfig>) => updateLocalConfig(patch));
 
-function updateLocalConfig(patch: Partial<HarnessConfig>): HarnessConfig {
+function updateLocalConfig(given: Partial<HarnessConfig>): HarnessConfig {
+  // The account keys are written by their own setters only (shared/claudeAccounts.ts).
+  const patch = withoutAccountKeys(given);
   // The cap on a context rule's message holds for this call too, not only for
   // the trigger form's own (`triggers:setContext`).
   if (patch && 'contextTrigger' in patch && contextMessageOverCap(patch.contextTrigger, readConfig().contextTrigger)) throw new Error(CONTEXT_MESSAGE_TOO_LONG);
@@ -5531,6 +5557,48 @@ ipcMain.handle('config:skillsOffAtLaunch', () => Object.fromEntries(skillsOffAtL
 // in main against the config on disk, like the two handlers above.
 ipcMain.handle('config:saveAvatar', (_evt, input: unknown) => saveAvatar(input));
 ipcMain.handle('config:deleteAvatar', (_evt, id: unknown) => deleteAvatar(id));
+
+// Claude accounts (shared/claudeAccounts.ts): the list the person keeps, each one a folder the CLI signs in to.
+// Every id is checked by the setters and by claudeAccountDir; a label is only ever shown, never logged.
+const claudeAccountStatus = createAccountStatus({
+  dir: (id) => claudeAccountDir(officePaths().userData(), id),
+  // The environment a bound agent gets, asked from the account's own folder (never a project).
+  ask: async (id) => {
+    // Asked from the folder only if it is there (a folder is made when the account is made or its agent starts); a missing one is signed out.
+    const dir = claudeAccountDir(officePaths().userData(), id);
+    const bin = ptyManager.commandPath('claude');
+    if (!dir || !bin) return null;
+    if (!existsSync(dir)) return JSON.stringify({ loggedIn: false });
+    return askClaudeAuthStatus(bin, ptyManager.childEnv(claudeAccountEnv(dir, process.env)), dir);
+  }
+});
+/** The agents running on an account now (their pty is alive and the CLI was started with that folder). */
+function agentsRunningOnAccount(id: string): string[] {
+  const dir = claudeAccountDir(officePaths().userData(), id);
+  if (!dir) return [];
+  return [...new Set(ptyToAgent.values())].filter((a) => accountDirForAgent(a) === dir);
+}
+ipcMain.handle('claude:accounts:create', async (_evt, label: unknown) => {
+  const userData = officePaths().userData();
+  const made = createClaudeAccount(label, accountIdsOnDisk(userData));
+  if (!ensureAccountFolder(userData, made.id)) {
+    try { removeClaudeAccount(made.id); } catch { /* the entry goes with the next write */ }
+    throw new Error('The account folder could not be made.');
+  }
+  return made;
+});
+ipcMain.handle('claude:accounts:rename', (_evt, id: unknown, label: unknown) => renameClaudeAccount(id, label));
+ipcMain.handle('claude:accounts:remove', async (_evt, id: unknown) => {
+  const running = agentsRunningOnAccount(String(id));
+  assertAccountRemovable(id, running);
+  claudeAccountStatus.forget(String(id));
+  // The folder first: its login and the sessions the CLI kept there go with it (on macOS the CLI's Keychain
+  // entry stays). If it cannot be removed the account stays in the list, so the person can try again.
+  const gone = removeAccountFolder(officePaths().userData(), id);
+  if (!gone.ok) throw new Error(gone.error ?? 'The account folder could not be removed.');
+  return { config: removeClaudeAccount(id, running) };
+});
+ipcMain.handle('claude:accounts:status', (_evt, id: unknown, fresh: unknown) => (isAccountId(id) && Object.hasOwn(readConfig().claudeAccounts ?? {}, id) ? claudeAccountStatus.read(id, fresh === true) : { state: 'unknown', plan: null }));
 ipcMain.handle('config:ensureHome', (_evt, path: unknown) => {
   if (typeof path !== 'string' || path.length === 0) return { ok: false, error: 'invalid path' };
   return ensureHarnessHome(path);

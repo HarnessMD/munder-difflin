@@ -34,6 +34,7 @@ import {
   isClaudeProvider
 } from '@/store/config';
 import { useRtl } from '@/i18n/useDirection';
+import { ClaudeAccountPicker } from './ClaudeAccountPicker';
 import { BooCopied, WebTick, settle, useKitOn } from './season/Kit';
 
 const ACCENTS: AccentColorName[] = ['coral', 'mint', 'sky', 'lemon', 'lilac', 'peach'];
@@ -266,6 +267,8 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
   const preset = providerPreset(provider);
   const [goal, setGoal] = useState(pendingHire?.goal ?? '');
   const [isolate, setIsolate] = useState(pendingHire?.isolate ?? false);
+  /** The Claude account the new agent runs as ('' is the default account). */
+  const [claudeAccount, setClaudeAccount] = useState('');
   // #2 — optional Claude session id to continue. When set, the spawn seeds that
   // session's transcript into the cwd's project dir and launches `--resume`.
   const [resumeSessionId, setResumeSessionId] = useState('');
@@ -470,6 +473,8 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
       // Forced OFF when resuming a session — `--resume` needs the real cwd's
       // transcript, not a fresh worktree with a different (empty) project dir.
       isolate: resuming ? false : isolate,
+      // A new Claude agent runs as the account chosen above. A resumed session belongs to the default account, so it is not offered there.
+      claudeAccount: isClaudeProvider(provider) && !resuming && claudeAccount && config.claudeAccounts && Object.hasOwn(config.claudeAccounts, claudeAccount) ? claudeAccount : undefined,
       // #2 — continue an existing Claude session in this agent's cwd.
       resumeSessionId: resuming ? resumeSessionId.trim() : undefined,
       // Provision this agent in the hive (memory + mailbox + identity/protocol).
@@ -993,6 +998,18 @@ export function AddAgentModal({ onClose, config, onConfigChange }: AddAgentModal
                       </div>
                     </Row>}
 
+                    {isClaudeProvider(provider) && !resuming && (
+                      <Row group label={tr('claudeAccounts.label')}>
+                        <ClaudeAccountPicker
+                          accounts={config.claudeAccounts}
+                          value={claudeAccount}
+                          onChange={setClaudeAccount}
+                          onConfig={(c) => onConfigChange?.(c)}
+                          accent={accent}
+                        />
+                      </Row>
+                    )}
+
                     {/* OSS-model quick-picks (ondev-c) — local + third-party-provider
                         shortlists from the verified catalog. Clicking sets the
                         engine-correct slug (OpenCode `local/<tag>`, Crush/pi
@@ -1241,9 +1258,11 @@ const inputStyle: React.CSSProperties = {
   outline: 'none'
 };
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+/** `group`: a row of several buttons, in a div. A <label> hands a click on its text to its first button, which would change the choice. */
+function Row({ label, children, group }: { label: string; children: React.ReactNode; group?: boolean }) {
+  const Wrap = group ? 'div' : 'label';
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <Wrap {...(group ? { role: 'group', 'aria-label': label } : {})} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <span style={{
         fontFamily: 'var(--cth-font-display)',
         fontSize: 8, lineHeight: '12px',
@@ -1251,6 +1270,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
         textTransform: 'uppercase'
       }}>{label}</span>
       {children}
-    </label>
+    </Wrap>
   );
 }

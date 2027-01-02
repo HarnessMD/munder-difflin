@@ -2447,5 +2447,22 @@
     "unsafeSegment": "la ruta codifica un separador o ..",
     "loading": "cargando",
     "decodeFailed": "no se pudo decodificar"
+  },
+  "claudeAccounts": {
+    "label": "Cuenta de Claude",
+    "default": "Cuenta predeterminada",
+    "defaultTitle": "La cuenta con la que la CLI claude ha iniciado sesión en este equipo",
+    "new": "+ Cuenta nueva",
+    "namePlaceholder": "Nombre, por ejemplo Trabajo",
+    "create": "Crear",
+    "cancel": "Cancelar",
+    "createFailed": "No se pudo crear la cuenta.",
+    "signedIn": "sesión iniciada",
+    "signedInPlan": "sesión iniciada, {{plan}}",
+    "signedOut": "sesión cerrada",
+    "other": "sesión iniciada de otra forma",
+    "note": "Cada cuenta conserva su propio inicio de sesión en una carpeta que gestiona la aplicación. Los agentes de cuentas distintas están separados en identidad y facturación, no en lo que pueden alcanzar en este equipo. Un agente con cuenta no ve tus propias skills de Claude, CLAUDE.md ni los ajustes de la cuenta predeterminada.",
+    "signedOutNote": "Esta cuenta aún no ha iniciado sesión. El agente muestra el inicio de sesión propio de Claude al arrancar.",
+    "otherNote": "La CLI indica un inicio de sesión que no es el de esta cuenta (una clave exportada u otra carpeta de configuración). El agente no arrancará hasta que se quite."
   }
 }

@@ -15,6 +15,7 @@ const realUserProfile = process.env.USERPROFILE;
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'md-claude-config-'));
 process.env.HOME = home;
 process.env.USERPROFILE = home;
+delete process.env.CLAUDE_CONFIG_DIR; // a developer's own config dir must not redirect this test
 assert.equal(os.homedir(), home, 'home redirect failed; refusing to run against the real home');
 
 const userData = path.join(home, 'user-data');

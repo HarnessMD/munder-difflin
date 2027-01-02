@@ -74,9 +74,9 @@ function alive(pid: number): boolean {
   try { process.kill(pid, 0); return true; } catch (e) { return (e as NodeJS.ErrnoException).code === 'EPERM'; }
 }
 
-function run(file: string, args: string[], timeoutMs: number): Promise<{ ok: boolean; out: string }> {
+function run(file: string, args: string[], timeoutMs: number, env?: NodeJS.ProcessEnv): Promise<{ ok: boolean; out: string }> {
   return new Promise((resolve) => {
-    execFile(file, args, { timeout: timeoutMs, windowsHide: true }, (err, stdout) => {
+    execFile(file, args, { timeout: timeoutMs, windowsHide: true, ...(env ? { env: { ...process.env, ...env } } : {}) }, (err, stdout) => {
       resolve({ ok: !err, out: String(stdout ?? '') });
     });
   });
@@ -99,12 +99,13 @@ export async function releaseClaudeSession(
   sessionId: string,
   claudeDir: string,
   claudeExe: string,
-  waitMs = 3000
+  waitMs = 3000,
+  env?: NodeJS.ProcessEnv
 ): Promise<string[]> {
   const done: string[] = [];
   for (const h of findSessionHolders(sessionId, claudeDir)) {
     if (h.kind === 'background' && h.shortId) {
-      const r = await run(claudeExe, ['stop', h.shortId], 15000);
+      const r = await run(claudeExe, ['stop', h.shortId], 15000, env);
       done.push(`stop ${h.shortId} ${r.ok ? 'ok' : 'failed'}`);
       continue;
     }

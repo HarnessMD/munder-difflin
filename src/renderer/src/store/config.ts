@@ -151,6 +151,10 @@ export interface HarnessConfig {
   agentMcp?: Record<string, Record<string, { enabled: boolean }>>;
   /** Skills turned off per agent, agent id → skill folder names (shared/agentSkills.ts). */
   agentSkillsOff?: Record<string, string[]>;
+  /** The Claude accounts made in the app, account id to label (shared/claudeAccounts.ts). */
+  claudeAccounts?: Record<string, { label: string }>;
+  /** The account each agent runs as, agent id to account id. */
+  agentClaudeAccount?: Record<string, string>;
   /** Codex agents whose own memories are copied into search; off for every other (shared/codexMemory.ts). */
   agentCodexMemoryOn?: string[];
   autoDeliveryPausedAgents?: string[];
