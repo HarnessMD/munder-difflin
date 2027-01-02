@@ -138,6 +138,12 @@ const CONTEXT_COMMANDS: Record<AgentProvider, ProviderContextCommands> = {
   // auto-compact. Revisit when a shipped command table is transcribed.
   cursor: NO_CONTEXT_COMMANDS,
 
+  // Rovo CLI's bundled release notes name `/prune` (with `more`, `most`,
+  // `images`) for shrinking the context, `/compact` only for models with
+  // native compaction, and `/new` for a fresh session. None was run here
+  // against a live session, so nothing is typed until one is.
+  rovo: NO_CONTEXT_COMMANDS,
+
   // An arbitrary user binary. We cannot know its command surface, and guessing
   // means typing slashes into someone's unknown REPL.
   custom: NO_CONTEXT_COMMANDS
@@ -962,4 +968,16 @@ export function terminalReadyToReceive(
     return elapsedMs >= terminalReadySettleMs(provider);
   }
   return hasOutput !== false && elapsedMs >= terminalReadySettleMs(provider);
+}
+
+/**
+ * A line an engine's own TUI draws only once it takes input, for an engine
+ * that prints long before then; null for the rest (first output plus a
+ * settle). Rovo CLI: its `rovo` launcher first runs an upgrade check, and may
+ * upgrade or ask, then the TUI sets up the terminal and draws its input. Keys
+ * sent before that are lost: a hive seed typed 13.5 s after spawn was, while a
+ * paste 0.4 s after this footer was taken (Rovo CLI 202612.18.1).
+ */
+export function terminalReadyLine(provider: AgentProvider): RegExp | null {
+  return provider === 'rovo' ? /Uses AI\. Verify results/ : null;
 }

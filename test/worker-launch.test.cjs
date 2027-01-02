@@ -146,6 +146,17 @@ test('provider-only resolution starts OpenCode with its own auto flag', () => {
   assert.deepEqual(l.args, ['--auto']);
 });
 
+test('provider-only resolution starts Rovo CLI with its run subcommand first and its own auto flag', () => {
+  const l = launch({ requestProvider: 'rovo', defaultCommand: 'claude', autoMode: true });
+  assert.equal(l.bin, 'rovo');
+  assert.deepEqual(l.args, ['run', '--yolo']);
+  // Either spelling of Rovo's flag is the request's own stance: nothing is doubled.
+  assert.deepEqual(launch({ requestCommand: 'rovo run --disable-permission-checks', autoMode: true }).args,
+    ['run', '--disable-permission-checks']);
+  assert.deepEqual(launch({ requestCommand: 'rovo run --yolo', autoMode: true }).args, ['run', '--yolo']);
+  assert.deepEqual(launch({ requestProvider: 'rovo', autoMode: false }).args, ['run']);
+});
+
 test('custom and invalid providers preserve the configured command fallback', () => {
   const custom = launch({ requestProvider: 'custom', defaultCommand: 'company-agent', autoMode: true });
   assert.equal(custom.bin, 'company-agent');

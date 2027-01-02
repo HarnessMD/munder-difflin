@@ -93,6 +93,21 @@ test('cursor preset is interactive (no -p), uses force+trust auto flags, types s
   assert.strictEqual(ap.bridgeOf('cursor'), undefined, 'no hook/proxy bridge yet');
 });
 
+test('rovo global auto-mode keeps the run subcommand first and honours both flag spellings', () => {
+  assert.deepStrictEqual(ap.argsWithAutoModeFlag(['run'], true, 'rovo'), ['run', '--yolo']);
+  assert.deepStrictEqual(ap.argsWithAutoModeFlag(['run'], false, 'rovo'), ['run']);
+  for (const stance of ['--yolo', '--disable-permission-checks']) {
+    assert.strictEqual(ap.hasAutoModeStance(['run', stance], 'rovo'), true, stance);
+    assert.deepStrictEqual(ap.argsWithAutoModeFlag(['run', stance], true, 'rovo'), ['run', stance], stance);
+  }
+  assert.strictEqual(ap.bridgeOf('rovo'), undefined, 'no hook/proxy bridge');
+  assert.strictEqual(ap.canReceiveInbox('rovo'), false, 'no inbox drain, so mail bounces to the god');
+  assert.strictEqual(ap.installInfoForProvider('rovo', 'win32').nativeCommand,
+    'powershell -c irm https://acli.atlassian.com/plugins/rovodev/install.ps1 ^| iex');
+  assert.strictEqual(ap.installInfoForProvider('rovo', 'linux').nativeCommand,
+    'curl -fsSL https://teamwork-graph.atlassian.com/cli/rovo-install | bash');
+});
+
 test('codex preset still resolves (no regression)', () => {
   assert.strictEqual(ap.inferAgentProvider('codex'), 'codex');
   assert.strictEqual(ap.providerPreset('codex').defaultCommand, 'codex');
