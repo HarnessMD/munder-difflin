@@ -785,9 +785,10 @@ const api = {
   voiceTerminal: (ptyId: string, rows: string[], lines?: number): Promise<{ ok: boolean; lines: string[]; source: 'screen' | 'stream' | 'none' }> =>
     ipcRenderer.invoke('voice:terminal', ptyId, rows, lines),
   /** Resolve a Claude session id to the cwd it originally ran in (Add Agent
-   *  resume auto-fill), or null if the id is invalid/unknown. */
-  resolveSessionCwd: (sessionId: string): Promise<string | null> =>
-    ipcRenderer.invoke('session:resolveCwd', sessionId),
+   *  resume auto-fill), or null if the id is invalid/unknown. With `agentId` it
+   *  looks in that agent's Claude account folder, not the default one. */
+  resolveSessionCwd: (sessionId: string, agentId?: string): Promise<string | null> =>
+    ipcRenderer.invoke('session:resolveCwd', sessionId, agentId),
   onPtyData: (id: string, cb: (data: string) => void): (() => void) => {
     const channel = `pty:data:${id}`;
     const listener = (_e: IpcRendererEvent, data: string) => cb(data);

@@ -30,6 +30,7 @@ const path = require('node:path');
 const FAKE_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'home-'));
 process.env.HOME = FAKE_HOME;
 process.env.USERPROFILE = FAKE_HOME;
+delete process.env.CLAUDE_CONFIG_DIR; // a developer's own config dir must not redirect this test
 
 const loadTs = require('./load-ts.cjs');
 const { TelemetryCollector } = loadTs('src/main/telemetry.ts');

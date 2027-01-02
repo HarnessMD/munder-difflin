@@ -31,6 +31,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { readAgentUsage } from './transcript';
+import { claudeEnvForAgent } from '../core/boundAccounts';
 import { normalizeModel } from './pricing';
 
 // ─── The locked cross-lane contract (do not change without re-agreeing) ───────
@@ -447,7 +448,7 @@ export class TelemetryCollector {
     if (!cwd) return null;
     const sessionId = this.resolveSessionId?.(agentId);
     if (!sessionId) return null;
-    const u = readAgentUsage(cwd, { sessionId });
+    const u = readAgentUsage(cwd, { sessionId, env: claudeEnvForAgent(agentId) });
     if (!u || (!u.inputTokens && !u.outputTokens && !u.cacheReadTokens && !u.cacheWriteTokens)) return null;
     return {
       agentId,
