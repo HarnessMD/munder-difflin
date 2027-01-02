@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayHeading } from '@/design/displayText';
 import type { HarnessConfig } from '@/store/config';
 import {
   DEFAULT_RESPONSE_STYLE,
@@ -59,7 +60,7 @@ export function ResponseStyleSection({ config }: ResponseStyleSectionProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <div style={labelStyle}>{t('responseStyle.title')}</div>
+        <div style={{ ...labelStyle, ...displayHeading(8, 12) }}>{t('responseStyle.title')}</div>
         <span style={{ fontSize: 12, lineHeight: '16px', color: 'var(--cth-ink-500)' }}>
           {t('responseStyle.desc')}
         </span>

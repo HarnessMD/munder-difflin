@@ -18,6 +18,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayText } from '@/design/displayText';
 import { useRealtimeMichael } from './session';
 import { useStore } from '@/store/store';
 
@@ -44,9 +45,7 @@ async function listDevices(kind: 'audioinput' | 'audiooutput'): Promise<AudioDev
 }
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--cth-font-display)',
-  fontSize: 8,
-  lineHeight: '12px',
+  ...displayText(8, 12),
   color: 'var(--cth-ink-500)',
   textTransform: 'uppercase'
 };

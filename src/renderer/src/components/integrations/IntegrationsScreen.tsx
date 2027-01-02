@@ -27,6 +27,7 @@
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { displayText } from '@/design/displayText';
 import type { HarnessConfig } from '@/store/config';
 import { useStore } from '@/store/store';
 import { integrationsClient, type IntegrationRecordView, type IntegrationTemplate } from '@/integrations/registryClient';
@@ -502,7 +503,7 @@ const GROUP_HEAD: CSSProperties = {
   ...classicLabel, display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: 0, padding: '12px 10px 6px', color: 'var(--cth-ink-500)'
 };
 const SHEET_TITLE: CSSProperties = {
-  margin: 0, fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px', textTransform: 'uppercase', color: 'var(--cth-ink-900)'
+  margin: 0, ...displayText(10, 14), textTransform: 'uppercase', color: 'var(--cth-ink-900)'
 };
 const QUIET_LINE: CSSProperties = { margin: 0, fontSize: 13, lineHeight: '18px', color: 'var(--cth-ink-500)' };
 const BODY_LINE: CSSProperties = { margin: '0 0 8px', fontSize: 13, lineHeight: '18px', color: 'var(--cth-ink-700)' };
@@ -524,7 +525,7 @@ function HubTabs({ value, onChange }: { value: HubTab; onChange: (v: HubTab) => 
             flex: 1, height: 32, padding: '0 10px', border: 'none', cursor: 'pointer',
             background: active ? 'var(--cth-cream-100)' : 'transparent',
             boxShadow: active ? 'inset 0 0 0 1px var(--cth-ink-900)' : 'none',
-            fontFamily: 'var(--cth-font-display)', fontSize: 10, lineHeight: '14px', textTransform: 'uppercase',
+            ...displayText(10, 14), textTransform: 'uppercase',
             color: active ? 'var(--cth-ink-900)' : 'var(--cth-ink-500)'
           }}>{t(`integrations.hub.tab.${v}`)}</button>
         );

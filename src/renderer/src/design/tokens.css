@@ -99,6 +99,12 @@
   --cth-lh-body-sm:    18px;
   --cth-lh-mono:       20px;
 
+  /* Display text, read by design/displayText.ts. Set per language below. */
+  --cth-font-display-localized: var(--cth-font-display);
+  --cth-display-min:    0px;
+  --cth-display-lh-min: 0px;
+  --cth-display-heading-weight: 400;
+
   /* Hard drop shadow — no blur, softer than before */
   --cth-shadow-hard: 3px 3px 0 rgba(26, 19, 32, 0.14);
 
@@ -201,4 +207,31 @@
 
   /* Hard shadow reads as depth, not void */
   --cth-shadow-hard: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Languages Press Start 2P cannot fully draw. :where() lets a :root[data-...] block override. */
+:root:where(:lang(zh-TW), :lang(zh-CN), :lang(ja), :lang(ko), :lang(ar), :lang(tr)) {
+  --cth-display-min:    11px;
+  --cth-display-lh-min: 16px;
+  --cth-display-heading-weight: 700;
+}
+:root:where(:lang(zh-TW)) {
+  --cth-font-display-localized: "Inter", "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", var(--cth-font-ui);
+}
+:root:where(:lang(zh-CN)) {
+  --cth-font-display-localized: "Inter", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", var(--cth-font-ui);
+}
+:root:where(:lang(ja)) {
+  /* Without this, Chromium overlaps Yu Gothic UI's punctuation. */
+  text-spacing-trim: space-all;
+  --cth-font-display-localized: "Inter", "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", var(--cth-font-ui);
+}
+:root:where(:lang(ko)) {
+  --cth-font-display-localized: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", var(--cth-font-ui);
+}
+:root:where(:lang(ar)) {
+  --cth-font-display-localized: "Inter", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", var(--cth-font-ui);
+}
+:root:where(:lang(tr)) {
+  --cth-font-display-localized: var(--cth-font-ui);
 }
