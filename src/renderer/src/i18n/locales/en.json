@@ -92,6 +92,7 @@
     "noteAria": "Note for {{name}}"
   },
   "askMe": {
+    "inboxTitle": "Needs you · {{count}}",
     "emptyTitle": "Nothing needs you right now. 🌿",
     "emptySub": "When the team blocks a task on your input — a question to answer or a to-do only you can perform — it shows up here (and on the ASK ME board on the floor).",
     "openDetail": "open the full task detail",
@@ -1560,7 +1561,19 @@
     "uncapped": "uncapped",
     "preserved": "Preserved worktrees ({{count}})",
     "preservedIntro": "Finished temps whose worktree held unintegrated work. Kept, never discarded automatically, and reclaimed once the work lands in its base branch.",
-    "keptAgo": "kept {{age}} ago"
+    "keptAgo": "kept {{age}} ago",
+    "startTempTitle": "Start a temp",
+    "startTemp": "Start a temp from {{name}}",
+    "tempFor": "One job for {{name}}",
+    "tempObjective": "What should this worker do?",
+    "tempStart": "start temp",
+    "tempStarting": "starting…",
+    "tempCancel": "cancel",
+    "tempHint": "One job, then the worker closes.",
+    "tempStarted": "Temp started.",
+    "tempQueued": "Temp queued — waiting for a free seat.",
+    "tempFailed": "Could not start the temp.",
+    "tempNeedAgent": "Select a lasting agent first."
   },
   "memoryGraph": {
     "topics": "topics",

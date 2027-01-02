@@ -16,6 +16,7 @@ export function requestComposerFocus(id: string): void {
   window.dispatchEvent(new CustomEvent(FOCUS_COMPOSER_EVENT, { detail: { id } }));
 }
 import { isComposingKey } from '@shared/imeGuard';
+import { AskMeStrip } from './AskMeStrip';
 import { useRtl } from '@/i18n/useDirection';
 import { attachWants, type AttachWant } from '@shared/attachDialog';
 import { SeasonCorner } from './season/SeasonCorner';
@@ -189,6 +190,8 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
     : t('queueComposer.sendingOneByOne', { name: agent.name });
 
   return (
+    <>
+    <AskMeStrip agent={agent} />
     <div
       onDragOver={(e) => { e.preventDefault(); if (!dragOver) setDragOver(true); }}
       onDragLeave={(e) => {
@@ -413,6 +416,7 @@ export function MessageQueueComposer({ agent }: MessageQueueComposerProps) {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
