@@ -227,6 +227,18 @@ export function remoteControlCommandForProvider(
   return name ? `/remote-control ${name}` : '/remote-control';
 }
 
+/** Startup /remote-control command for the orchestrator, gated by the user's
+ *  `orchestratorRemoteControl` setting (default ON). Returns null when off or
+ *  when the provider is not Claude. */
+export function startupRemoteControlCommand(
+  provider: AgentProvider,
+  sessionName: string | undefined,
+  enabled: boolean | undefined
+): string | null {
+  if (enabled === false) return null;
+  return remoteControlCommandForProvider(provider, sessionName);
+}
+
 /**
  * The gap, in milliseconds, between writing a message into a TUI and writing
  * the Return that submits it. The text goes first (as a bracketed paste when it
